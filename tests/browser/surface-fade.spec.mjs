@@ -58,13 +58,22 @@ for (const [slug, selector] of [["popover", ".forma-popover"], ["menu", ".forma-
     await page.goto("/tests/browser/fixture/overlay-motion.html");
     await page.locator("main").evaluate((element, html) => { element.innerHTML = html; }, fs.readFileSync(`patterns/${slug}.html`, "utf8"));
     const result = await page.locator(selector).first().evaluate(async element => {
+      // Native popover state changes queue the @starting-style transition for
+      // the next rendering update (WebKit does so after getComputedStyle too),
+      // so a synchronous getAnimations() can be empty while opacity is still
+      // the pre-transition 0. Observe after one rendered frame, then require
+      // every transition that exists to have finished.
+      const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const settle = () => Promise.all(element.getAnimations().map(animation => animation.finished.catch(() => {})));
       element.showPopover();
       const durations = getComputedStyle(element).transitionDuration.split(",").map(value => parseFloat(value));
-      await Promise.all(element.getAnimations().map(animation => animation.finished.catch(() => {})));
+      await frame();
+      await settle();
       const opacity = getComputedStyle(element).opacity;
       const transitions = element.getAnimations().length;
       element.hidePopover();
-      await Promise.all(element.getAnimations().map(animation => animation.finished.catch(() => {})));
+      await frame();
+      await settle();
       return { opacity, transitions, durations, display: getComputedStyle(element).display };
     });
     result.durations.forEach(duration => expect(duration).toBeLessThanOrEqual(0.00001));
