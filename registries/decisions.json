@@ -62,5 +62,46 @@
     "title": "Allow build-stamped runtime version diagnostics",
     "type": "decision-record",
     "updated": "2026-10-21"
+  },
+  {
+    "created": "2026-11-30",
+    "id": "DF-FORMA-2026-0003",
+    "path": "research/decisions/DF-FORMA-2026-0003--allow-site-only-documentation-demo-behavior.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261130T130655601Z-f6272079": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-11-30T13:43:10.585Z",
+          "operations": [
+            "created"
+          ],
+          "reason": "Record the site-only documentation demo behavior decision for WI-0070"
+        }
+      }
+    },
+    "related_documents": [
+      "docs/decisions/ADR-0002-zero-runtime-html-css-components.md",
+      "research/decisions/DF-FORMA-2026-0002--allow-build-stamped-runtime-version-diagnostics.md",
+      "requirements/QUALITY-AND-DISTRIBUTION.md",
+      "docs/UNIVERSAL-UI-CONFORMANCE.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "documentation-site",
+      "ui-conformance",
+      "zero-runtime"
+    ],
+    "title": "Allow site-only demonstration behavior in the documentation site",
+    "type": "decision-record",
+    "updated": "2026-11-30"
   }
 ]
