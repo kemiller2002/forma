@@ -7,6 +7,30 @@ published as GitHub release tarballs
 and to npm. Earlier releases are described in `docs/CONSUMING-FORMA.md` and
 `HANDOFF.md`.
 
+## 1.2.0
+
+Minor release (QD-004: new classes and attributes; nothing removed or renamed). WI-0014, the requirement-defined P0 components that had no Forma styling. Seven components, each with CSS in `forma.components`, a canonical pattern, a catalog entry (documentation page, three or more examples, a phone example), a Figma contract entry and tests.
+
+### Added
+- **Breadcrumbs** (`.forma-breadcrumbs`): a `nav` with an ordered list; generated slash separators with an empty text alternative, wrapping items, 44px link targets, a bold current page with `aria-current="page"`.
+- **Data table** (`.forma-table`, `.forma-table-region`): styling for a semantic `table` (caption, scoped headers, tinted header, row rules, tabular numerals), `data-forma-align="end|center"`, `data-forma-striped`, `aria-sort` arrows, `aria-selected` / `aria-current` rows with a thick start edge, `data-forma-density` support, and a named, focusable scroll region so a wide table never widens the page.
+- **Chip** (`.forma-chip`, `.forma-chip-list`, `.forma-chip__label`, `.forma-chip__remove`, `.forma-chip__input`): static, removable (44px remove button) and selectable (native checkbox or radio; a check mark and a 2px border mark the checked state).
+- **Icon button** (`.forma-icon-button`): a square 44 by 44px button or link for one icon with a visually hidden name; `aria-pressed="true"` toggles add a 3px border and a tint; works with `data-forma-variant`.
+- **Keyboard shortcut** (`.forma-shortcut`): key caps for native `kbd` elements, as a group or as a single key.
+- **Separator** (`.forma-separator`): a hairline `hr`, or a vertical `role="separator"` with `aria-orientation="vertical"`.
+- **Inline message** (`.forma-inline-message`, `.forma-inline-message__label`, `data-forma-status="info|success|warning|danger"`): a status sentence with a glyph and a lead word that states the status.
+- Every new component keeps text status in words, uses logical properties (right-to-left safe), draws system-colour borders in forced-colors mode, and does not animate.
+
+### Changed
+- `catalog/planned.json` no longer lists these components, nor the field disabled, read-only and invalid styling that 1.1.2 had already delivered. `docs/COMPONENT-INVENTORY.md` is regenerated: 181 components, 20 still planned.
+- Button variants (`data-forma-variant="primary|destructive"`) shipped in 1.1.0 and are unchanged.
+
+### Tests
+- `tests/p0-components-css.test.mjs`, `tests/p0-components-catalog.test.mjs`, `tests/browser/p0-components.spec.mjs`: rendering at 320 and 1280px with long labels, axe (WCAG 2.2 AA, light and dark), 44px targets, forced colors, right-to-left, reduced motion, keyboard operation. The catalog-wide conformance sweep (320 and 390px at 200% text) covers every new example.
+
+### Not included
+Avatar, application shell and progress circle remain in `catalog/planned.json`; captured as a follow-up work item.
+
 ## 1.1.2
 
 Patch release (QD-004: behaviour and markup fixes; no class, attribute, token or export was added, renamed or removed). WI-0013, component defects found while documenting every component (`catalog/known-issues.json`, 41 entries before, 25 after).

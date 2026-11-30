@@ -141,6 +141,16 @@
       }
     },
     {
+      "id": "breadcrumbs",
+      "figmaName": "Forma / Breadcrumbs",
+      "source": "patterns/breadcrumbs.html",
+      "codeConnect": {
+        "id": "Forma/breadcrumbs",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
       "id": "button",
       "figmaName": "Forma / Button",
       "source": "patterns/button.html",
@@ -256,6 +266,16 @@
       "source": "patterns/checkbox.html",
       "codeConnect": {
         "id": "Forma/checkbox",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
+      "id": "chip",
+      "figmaName": "Forma / Chip",
+      "source": "patterns/chip.html",
+      "codeConnect": {
+        "id": "Forma/chip",
         "nodeUrl": null,
         "status": "requires-published-figma-component"
       }
@@ -416,6 +436,16 @@
       "source": "patterns/data-grid.html",
       "codeConnect": {
         "id": "Forma/data-grid",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
+      "id": "data-table",
+      "figmaName": "Forma / Data Table",
+      "source": "patterns/data-table.html",
+      "codeConnect": {
+        "id": "Forma/data-table",
         "nodeUrl": null,
         "status": "requires-published-figma-component"
       }
@@ -791,6 +821,16 @@
       }
     },
     {
+      "id": "icon-button",
+      "figmaName": "Forma / Icon Button",
+      "source": "patterns/icon-button.html",
+      "codeConnect": {
+        "id": "Forma/icon-button",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
       "id": "identifier",
       "figmaName": "Forma / Identifier",
       "source": "patterns/identifier.html",
@@ -811,11 +851,31 @@
       }
     },
     {
+      "id": "inline-message",
+      "figmaName": "Forma / Inline Message",
+      "source": "patterns/inline-message.html",
+      "codeConnect": {
+        "id": "Forma/inline-message",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
       "id": "key-value-list",
       "figmaName": "Forma / Key Value List",
       "source": "patterns/key-value-list.html",
       "codeConnect": {
         "id": "Forma/key-value-list",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
+      "id": "keyboard-shortcut",
+      "figmaName": "Forma / Keyboard Shortcut",
+      "source": "patterns/keyboard-shortcut.html",
+      "codeConnect": {
+        "id": "Forma/keyboard-shortcut",
         "nodeUrl": null,
         "status": "requires-published-figma-component"
       }
@@ -1396,6 +1456,16 @@
       "source": "patterns/semantic-differential.html",
       "codeConnect": {
         "id": "Forma/semantic-differential",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
+      "id": "separator",
+      "figmaName": "Forma / Separator",
+      "source": "patterns/separator.html",
+      "codeConnect": {
+        "id": "Forma/separator",
         "nodeUrl": null,
         "status": "requires-published-figma-component"
       }
