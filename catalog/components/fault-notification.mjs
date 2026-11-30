@@ -32,7 +32,7 @@ export default {
       title: "Background sync needs sign-in",
       description: "An error raised by a background synchronization. Aegis supplied the Sign in capability. The dismiss button's accessible name starts with its visible label, so speech users can say \"Dismiss\".",
       html: `<forma-fault-notification class="forma-component-tag">
-  <aside class="forma-toast forma-fault-notification" role="status" data-forma-intent="notification" data-forma-severity="error" data-forma-motion-weight="standard" data-forma-motion-entry aria-labelledby="fault-notification-reauthenticate-title">
+  <div class="forma-toast forma-fault-notification" role="status" data-forma-intent="notification" data-forma-severity="error" data-forma-motion-weight="standard" data-forma-motion-entry aria-labelledby="fault-notification-reauthenticate-title">
     <div class="forma-fault-notification__marker" aria-hidden="true">!</div>
     <div class="forma-fault-notification__body">
       <p class="forma-fault__severity">Error</p>
@@ -44,7 +44,7 @@ export default {
       </div>
     </div>
     <button type="button" class="forma-fault-notification__dismiss" data-forma-action="dismiss" aria-label="Dismiss calendar sync notification">Dismiss</button>
-  </aside>
+  </div>
 </forma-fault-notification>`
     },
     {
@@ -71,7 +71,7 @@ export default {
       title: "Critical notification that cannot be dismissed",
       description: "Current application policy does not allow dismissal while diagnostics are disconnected, so no dismiss button is rendered. The only way forward is the Aegis-supplied recovery action or resolution upstream.",
       html: `<forma-fault-notification class="forma-component-tag">
-  <aside class="forma-toast forma-fault-notification" role="status" data-forma-intent="notification" data-forma-severity="critical" data-forma-motion-entry aria-labelledby="fault-notification-not-dismissible-title">
+  <div class="forma-toast forma-fault-notification" role="status" data-forma-intent="notification" data-forma-severity="critical" data-forma-motion-entry aria-labelledby="fault-notification-not-dismissible-title">
     <div class="forma-fault-notification__marker" aria-hidden="true">!!</div>
     <div class="forma-fault-notification__body">
       <p class="forma-fault__severity">Critical</p>
@@ -82,7 +82,7 @@ export default {
         <button type="button" data-forma-aegis-capability="CanRestoreSink">Reconnect diagnostics</button>
       </div>
     </div>
-  </aside>
+  </div>
 </forma-fault-notification>`
     },
     {
@@ -100,7 +100,7 @@ export default {
         ]
       },
       html: `<forma-fault-notification class="forma-component-tag">
-  <aside class="forma-toast forma-fault-notification" role="status" data-forma-intent="notification" data-forma-severity="warning" data-forma-motion-entry aria-labelledby="fault-notification-mobile-sync-title">
+  <div class="forma-toast forma-fault-notification" role="status" data-forma-intent="notification" data-forma-severity="warning" data-forma-motion-entry aria-labelledby="fault-notification-mobile-sync-title">
     <div class="forma-fault-notification__marker" aria-hidden="true">!</div>
     <div class="forma-fault-notification__body">
       <p class="forma-fault__severity">Warning</p>
@@ -112,7 +112,7 @@ export default {
       </div>
     </div>
     <button type="button" class="forma-fault-notification__dismiss" data-forma-action="dismiss" aria-label="Dismiss photo upload notification">Dismiss</button>
-  </aside>
+  </div>
 </forma-fault-notification>`
     }
   ],

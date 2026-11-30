@@ -31,14 +31,14 @@ export default {
       title: "Stale data warning",
       description: "A persistent alert rendered with the page, so it has no entry cue. It explains that figures are out of date and offers the recovery action beside the explanation. `role=\"status\"` is kept because the message is informative, not urgent.",
       html: `<forma-alert class="forma-component-tag">
-  <aside class="forma-alert" role="status" aria-labelledby="alert-stale-data-warning-title">
+  <div class="forma-alert" role="status" aria-labelledby="alert-stale-data-warning-title">
     <div class="forma-alert__icon" aria-hidden="true">!</div>
     <div>
       <h3 class="forma-alert__title" id="alert-stale-data-warning-title">Figures last refreshed 3 hours ago</h3>
       <p>The ledger sync has not completed since 09:12. Totals below may not include recent postings.</p>
     </div>
     <button type="button">Refresh now</button>
-  </aside>
+  </div>
 </forma-alert>`
     },
     {
@@ -46,13 +46,13 @@ export default {
       title: "Confirmed outcome without an action",
       description: "A newly inserted confirmation that opts into the entry cue with `data-forma-motion-entry`. With no action button the trailing grid column collapses and the text uses the full width.",
       html: `<forma-alert class="forma-component-tag">
-  <aside class="forma-alert" role="status" data-forma-motion-entry aria-labelledby="alert-confirmed-save-title">
+  <div class="forma-alert" role="status" data-forma-motion-entry aria-labelledby="alert-confirmed-save-title">
     <div class="forma-alert__icon" aria-hidden="true">✓</div>
     <div>
       <h3 class="forma-alert__title" id="alert-confirmed-save-title">Policy published</h3>
       <p>Version 14 of the retention policy is now in effect for all workspaces.</p>
     </div>
-  </aside>
+  </div>
 </forma-alert>`
     },
     {
@@ -61,7 +61,7 @@ export default {
       title: "Urgent interruption",
       description: "A time-sensitive warning inserted by the application with `role=\"alert\"`, so assistive technology announces it immediately. Two actions sit in a [[cluster]] in the trailing column. Reserve `role=\"alert\"` for messages that must interrupt.",
       html: `<forma-alert class="forma-component-tag">
-  <aside class="forma-alert" role="alert" data-forma-motion-entry data-forma-motion-weight="standard" aria-labelledby="alert-urgent-session-expiry-title">
+  <div class="forma-alert" role="alert" data-forma-motion-entry data-forma-motion-weight="standard" aria-labelledby="alert-urgent-session-expiry-title">
     <div class="forma-alert__icon" aria-hidden="true">⏱</div>
     <div>
       <h3 class="forma-alert__title" id="alert-urgent-session-expiry-title">Your session ends in 2 minutes</h3>
@@ -71,7 +71,7 @@ export default {
       <button type="button">Stay signed in</button>
       <button type="button">Save and sign out</button>
     </div>
-  </aside>
+  </div>
 </forma-alert>`
     },
     {
@@ -89,14 +89,14 @@ export default {
         ]
       },
       html: `<forma-alert class="forma-component-tag">
-  <aside class="forma-alert" role="status" aria-labelledby="alert-mobile-review-alert-title">
+  <div class="forma-alert" role="status" aria-labelledby="alert-mobile-review-alert-title">
     <div class="forma-alert__icon" aria-hidden="true">!</div>
     <div>
       <h3 class="forma-alert__title" id="alert-mobile-review-alert-title">Two values changed since you opened this record</h3>
       <p>Another reviewer updated the credit limit and the review date. Nothing you entered has been saved yet.</p>
     </div>
     <button type="button">Review changes</button>
-  </aside>
+  </div>
 </forma-alert>`
     }
   ],

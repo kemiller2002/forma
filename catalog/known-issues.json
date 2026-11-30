@@ -2,59 +2,14 @@
   "$comment": "Implementation issues found while documenting every component (WI-0011). They are reported, not silently fixed: each changes shipped CSS or canonical markup and belongs in its own work item. Remove an entry when it is fixed. Rendered into docs/COMPONENT-INVENTORY.md.",
   "issues": [
     {
-      "component": "alert, fault-banner, fault-notification, toast",
-      "issue": "aside elements carry role=\"status\" or role=\"alert\", which ARIA in HTML does not allow on aside (axe aria-allowed-role).",
-      "location": "patterns/alert.html, patterns/fault-banner.html, patterns/fault-notification.html, patterns/toast.html"
-    },
-    {
-      "component": "text-field, textarea, date-time-field, select",
-      "issue": "Native inputs have no Forma styling for :disabled, :read-only, [aria-invalid] or :user-invalid; author colors also override the browser's disabled look, so a disabled field looks enabled.",
-      "location": "src/styles/foundations.css (input/textarea/select rule)"
-    },
-    {
-      "component": "button",
-      "issue": "Application-layer disabled buttons look enabled apart from losing hover; a.forma-button stays inline so its 44px min-block-size does not apply; .forma-actions ships only in the marketing stylesheet.",
-      "location": "src/styles/foundations.css:59-90; src/marketing/components.css:191"
-    },
-    {
-      "component": "popover, menu, tooltip",
-      "issue": "Surfaces have margin: 0 and no anchor positioning fallback, so without CSS anchor positioning they open at the viewport's top-left corner.",
-      "location": "src/styles/components.css (.forma-popover, .forma-menu, .forma-tooltip__surface)"
-    },
-    {
-      "component": "overflow-command-disclosure, hierarchical-choice, hierarchy-tree, navigation-shell, fault-details",
-      "issue": "summary elements use display: flex, which removes the native disclosure marker; collapsed and expanded look the same.",
-      "location": "src/styles/components.css (.forma-overflow-commands > summary, .forma-hierarchy-tree, .forma-navigation-shell__compact, .forma-fault-details > summary); src/styles/assessment.css (.forma-hierarchy summary)"
-    },
-    {
-      "component": "stack",
-      "issue": "Spacing is doubled: the foundation gap and the component-layer margin-block-start both apply (32px by default, 24px with data-density=compact).",
-      "location": "src/styles/foundations.css (.forma-stack); src/styles/components.css (.forma-stack > * + *)"
-    },
-    {
-      "component": "cluster, switcher",
-      "issue": "--forma-cluster-gap is overridden by the component layer's --forma-cluster-space; --forma-switcher-threshold is declared but never used.",
-      "location": "src/styles/components.css (.forma-cluster, .forma-switcher)"
-    },
-    {
-      "component": "section",
-      "issue": ".forma-section > * + * child rhythm is not scoped to .forma-site, so application pages loading all.css get marketing spacing.",
-      "location": "src/marketing/layouts.css:56"
+      "component": "switcher",
+      "issue": "--forma-switcher-threshold is declared but never used.",
+      "location": "src/styles/components.css (.forma-switcher)"
     },
     {
       "component": "container",
       "issue": ".forma-breakout does not break out of a narrower container; it is min(100%, 90rem) of its parent.",
       "location": "src/styles/foundations.css (.forma-breakout)"
-    },
-    {
-      "component": "sidebar, rail, priority-stack, focus-stage",
-      "issue": "Canonical patterns place <main> inside <section>.",
-      "location": "patterns/sidebar.html, patterns/rail.html, patterns/priority-stack.html, patterns/focus-stage.html"
-    },
-    {
-      "component": "key-value-list, diff-viewer",
-      "issue": "dd keeps the browser's 40px inline-start margin, indenting values even when stacked on phones.",
-      "location": "src/styles/components.css (.forma-key-value-list, .forma-diff-viewer)"
     },
     {
       "component": "data-grid",
@@ -65,16 +20,6 @@
       "component": "fault-notification, toast",
       "issue": "Fixed bottom-right placement with physical offsets (not mirrored in RTL) and no stacking; several open notifications overlap. The documentation site contains them per example with contain: layout.",
       "location": "src/styles/components.css (.forma-toast, .forma-fault-notification)"
-    },
-    {
-      "component": "fault-notification",
-      "issue": "Dismiss button shows \"Close\" but is named \"Dismiss notification\" (WCAG 2.5.3 Label in Name).",
-      "location": "patterns/fault-notification.html"
-    },
-    {
-      "component": "fault-inline, status-lozenge, date-range, rule-builder, question, security-posture",
-      "issue": "aria-label, aria-labelledby or aria-describedby on an element with no role, which ARIA does not reliably expose.",
-      "location": "patterns/fault-inline.html, patterns/status-lozenge.html, patterns/date-range.html, patterns/rule-builder.html, patterns/question.html, patterns/security-posture.html"
     },
     {
       "component": "numeric-stepper, slider, combobox",
@@ -95,11 +40,6 @@
       "component": "image-choice",
       "issue": "The selected media card differs only by border and background color (the indicator is removed).",
       "location": "src/styles/assessment.css (.forma-choice--media::before)"
-    },
-    {
-      "component": "image-choice",
-      "issue": "The canonical pattern referenced nonexistent /path/to/*.png images. Fixed in WI-0011 with inline SVG data URIs.",
-      "location": "patterns/image-choice.html"
     },
     {
       "component": "alert, feed-item, security-posture, readiness-checklist, best-worst, selection status, range-entry, rule-builder",
@@ -123,8 +63,8 @@
     },
     {
       "component": "tabs",
-      "issue": "The canonical pattern's aria-controls point at panels that do not exist; unselected tabs get no hover or press feedback.",
-      "location": "patterns/tabs.html; src/styles/components.css (.forma-tabs)"
+      "issue": "Unselected tabs get no hover or press feedback.",
+      "location": "src/styles/components.css (.forma-tabs)"
     },
     {
       "component": "wizard",
@@ -135,11 +75,6 @@
       "component": "semantic-differential",
       "issue": "Hard-coded to seven columns.",
       "location": "src/styles/assessment.css"
-    },
-    {
-      "component": "flyout",
-      "issue": "Logical inset but physical translate, so the slide direction is wrong in right-to-left pages.",
-      "location": "src/styles/components.css (.forma-flyout)"
     },
     {
       "component": "mobile-action-bar",
@@ -155,11 +90,6 @@
       "component": "character-grid-selection",
       "issue": "A validation-severity message uses role=status; requirements/CHARACTER-GRID.md says validation and error use role=alert.",
       "location": "patterns/character-grid-selection.html"
-    },
-    {
-      "component": "code-sample",
-      "issue": "The pre is named with aria-labelledby but has no role.",
-      "location": "patterns/code-sample.html"
     },
     {
       "component": "card-grid",
@@ -192,19 +122,9 @@
       "location": "src/styles/components.css (.forma-workspace-shell)"
     },
     {
-      "component": "lane-board",
-      "issue": "The board scrolls sideways and has a :focus-visible style, but the canonical pattern has no tabindex, so keyboard users cannot focus it to scroll.",
-      "location": "patterns/lane-board.html"
-    },
-    {
       "component": "key-value-list",
       "issue": "Reflows only at a viewport breakpoint, so in a narrow column on a wide screen it can overflow by a few pixels.",
       "location": "src/styles/components.css (.forma-key-value-list)"
-    },
-    {
-      "component": "composer, spatial-canvas, emphasis-budget",
-      "issue": "composer's submit button has no form; aria-label on role-less divs in composer and spatial-canvas; emphasis-budget pattern contains literal \\n text nodes.",
-      "location": "patterns/composer.html, patterns/spatial-canvas.html, patterns/emphasis-budget.html"
     }
   ]
 }

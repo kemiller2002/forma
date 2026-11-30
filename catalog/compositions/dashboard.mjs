@@ -29,14 +29,14 @@ export default {
   </forma-record-header>
 
   <forma-alert class="forma-component-tag">
-    <aside class="forma-alert" role="status" data-tone="attention">
+    <div class="forma-alert" role="status" data-tone="attention">
       <div class="forma-alert__icon" aria-hidden="true">!</div>
       <div>
         <h3 class="forma-alert__title">Error rate above objective</h3>
         <p>2.4% of requests failed in the last 15 minutes. The objective is 1%.</p>
       </div>
       <button type="button">Investigate</button>
-    </aside>
+    </div>
   </forma-alert>
 
   <forma-dashboard-grid class="forma-component-tag">

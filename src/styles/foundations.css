@@ -79,6 +79,16 @@
       border-color var(--forma-motion-perceptual-duration, 120ms) var(--forma-motion-perceptual-easing, cubic-bezier(0.2, 0, 0, 1));
   }
 
+  /* An anchor is inline, so min-block-size would not apply; lay it out like a
+     button so link and button actions share one 44px target. */
+  a.forma-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    text-decoration: none;
+  }
+
   :where(button, .forma-button):where(:not(:disabled)):hover {
     --forma-color-text-secondary: var(--forma-color-text-on-secondary-surface, #303030);
     --forma-color-text-muted: var(--forma-color-text-on-secondary-surface, #303030);
@@ -199,7 +209,7 @@
     box-shadow: 0 0 0 5px var(--forma-color-focus-ring, #161616);
   }
 
-  .forma-stack { display: flex; flex-direction: column; gap: var(--forma-stack-gap, var(--forma-primitive-spacing-4, 1rem)); }
+  .forma-stack { display: flex; flex-direction: column; gap: var(--forma-stack-gap, var(--forma-stack-space, var(--forma-primitive-spacing-4, 1rem))); }
   .forma-cluster { display: flex; flex-wrap: wrap; gap: var(--forma-cluster-gap, var(--forma-primitive-spacing-3, 0.75rem)); align-items: center; }
   /* .forma-actions (catalog: button) is an application-layer row of related actions; it was styled only in marketing.css (forma#93 gap). */
   /* min-inline-size: 0 lets an action row shrink inside a flex or grid parent

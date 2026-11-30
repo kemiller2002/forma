@@ -1005,6 +1005,9 @@
   .forma-hierarchy__tree { padding-inline-start: 0; }
   .forma-hierarchy details { border-inline-start: 2px solid var(--forma-color-border-subtle, #d8d8d8); padding-inline-start: 0.75rem; }
   .forma-hierarchy summary { min-block-size: 2.75rem; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+  .forma-hierarchy summary { flex-wrap: wrap; }
+  .forma-hierarchy summary::after { content: "+"; margin-inline-start: auto; padding-inline-start: 0.5rem; font-family: var(--forma-primitive-font-family-mono, ui-monospace, monospace); }
+  .forma-hierarchy details[open] > summary::after { content: "\2212"; }
   .forma-hierarchy label { min-block-size: 2.75rem; display: flex; align-items: center; gap: 0.5rem; }
 
   @media (width < 48rem) {

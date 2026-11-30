@@ -113,7 +113,8 @@ export default {
       { name: "href", on: "links", values: "URL", default: "—", description: "Destination for each leaf or branch overview." }
     ],
     hooks: {
-      "forma-hierarchy-tree": "Root nav. Nested lists lose bullets and indent 1rem per level (0.5rem below 30rem); summaries and links become 44px flex rows; [aria-current=\"page\"] is bold."
+      "forma-hierarchy-tree": "Root nav. Nested lists lose bullets and indent 1rem per level (0.5rem below 30rem); summaries and links become 44px flex rows; [aria-current=\"page\"] is bold.",
+      "open": "Native open state. `[open]` changes the summary marker from + to a minus sign."
     },
     keyboard: [
       { keys: "Tab / Shift+Tab", action: "Moves through visible summaries and links in document order; content inside collapsed branches is skipped." },

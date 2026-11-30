@@ -722,7 +722,9 @@
   .forma-menu {
     max-inline-size: min(30rem, calc(100vw - 2rem));
     max-block-size: min(80dvh, calc(100dvh - 2rem));
-    margin: 0;
+    /* Without anchor positioning the surface stays centred in the viewport
+       (the UA popover placement). margin: 0 would pin it to the top-left. */
+    margin: auto;
     padding: var(--forma-primitive-spacing-4, 1rem);
     border: 1px solid var(--forma-color-border-functional, #555555);
     background: var(--forma-color-surface-primary, #fafafa);
@@ -750,6 +752,19 @@
   .forma-menu {
     min-inline-size: min(14rem, calc(100vw - 2rem));
     padding: 0.4rem;
+  }
+
+  /* Where anchor positioning is supported, open beside the invoker
+     (popovertarget is the implicit anchor) and flip inward at viewport edges. */
+  @supports (position-area: block-end) {
+    .forma-popover,
+    .forma-menu {
+      position-area: block-end span-inline-end;
+      position-try-fallbacks:
+        block-start span-inline-end,
+        block-end span-inline-start,
+        block-start span-inline-start;
+    }
   }
 
   .forma-menu__list {
@@ -823,7 +838,7 @@
   .forma-tooltip__surface {
     inline-size: max-content;
     max-inline-size: min(20rem, calc(100vw - 2rem));
-    margin: 0;
+    margin: auto;
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--forma-color-border-functional, #555555);
     background: var(--forma-color-surface-inverse, #232323);
@@ -873,6 +888,7 @@
          beyond its area, so it cannot overflow the viewport. */
       position-try-order: most-inline-size;
       max-inline-size: min(20rem, 100%);
+      margin: 0;
       margin-block-end: 0.375rem;
     }
   }
@@ -1096,6 +1112,12 @@
     margin-inline: 0;
     border-inline-end: 0;
   }
+
+  /* translate is physical but the edge is logical (inset-inline-*): in a
+     right-to-left page the inline-end edge is on the left, so mirror the slide. */
+  .forma-flyout:dir(rtl) { --forma-flyout-closed-x: -100%; }
+  .forma-flyout[data-forma-side="left"]:dir(rtl) { --forma-flyout-closed-x: 100%; }
+  .forma-flyout[data-forma-side="right"]:dir(rtl) { --forma-flyout-closed-x: -100%; }
 
   .forma-flyout[open] { translate: 0 0; }
 
@@ -2293,12 +2315,47 @@
   .forma-master-detail__detail { padding: 1.25rem; min-inline-size: 0; }
 
   .forma-key-value-list { margin: 1rem 0 0; }
+  .forma-key-value-list dd, .forma-diff-viewer dd { margin: 0; }
   .forma-key-value-list > div {
     display: grid;
     grid-template-columns: minmax(7rem, 0.35fr) minmax(0, 1fr);
     gap: 1rem;
     padding-block: 0.5rem;
     border-block-end: 1px solid var(--forma-color-border-subtle, #d8d8d8);
+  }
+
+  /* The marker must never widen the page: let it wrap below a label that
+     already fills the row (200% text in a narrow column, ULI-L05). */
+  :where(
+    .forma-overflow-commands > summary,
+    .forma-hierarchy-tree summary,
+    .forma-navigation-shell__compact > summary,
+    .forma-fault-details > summary
+  ) {
+    flex-wrap: wrap;
+  }
+
+  /* Disclosure markers for summaries made display: flex, which removes the
+     native marker. A text glyph states collapsed (+) and expanded (minus);
+     it is static, so it adds no motion. */
+  :where(
+    .forma-overflow-commands > summary,
+    .forma-hierarchy-tree summary,
+    .forma-navigation-shell__compact > summary,
+    .forma-fault-details > summary
+  )::after {
+    content: "+";
+    margin-inline-start: auto;
+    padding-inline-start: 0.5rem;
+    font-family: var(--forma-primitive-font-family-mono, ui-monospace, monospace);
+  }
+  :where(
+    .forma-overflow-commands,
+    .forma-hierarchy-tree details,
+    .forma-navigation-shell__compact,
+    .forma-fault-details
+  )[open] > summary::after {
+    content: "\2212";
   }
 
   /* Provenance and preview --------------------------------------------- */
@@ -3231,15 +3288,16 @@
     flex-direction: column;
     justify-content: flex-start;
   }
+  /* Spacing comes from the foundation layer's gap alone (it honours
+     data-density); a margin here would double it. */
   .forma-stack > * { margin-block: 0; }
-  .forma-stack > * + * { margin-block-start: var(--forma-stack-space); }
 
   .forma-cluster {
     --forma-cluster-space: var(--forma-primitive-spacing-3, 0.75rem);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--forma-cluster-space);
+    gap: var(--forma-cluster-gap, var(--forma-cluster-space));
   }
 
   .forma-sidebar {
@@ -5605,7 +5663,9 @@
   .forma-app-identity[data-forma-size="64"] { --forma-app-identity-size: 4rem; font-size: var(--forma-primitive-font-size-xl, 1.5rem); }
 
   a.forma-app-identity {
-    min-block-size: 2.75rem;
+    /* 44px target. The 0.02px (just over one layout unit) keeps a fractional
+       block offset from rounding the painted box to 43.999996px in Firefox. */
+    min-block-size: calc(2.75rem + 0.02px);
   }
 
   a.forma-app-identity:hover .forma-app-identity__name {
