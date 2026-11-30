@@ -17,8 +17,14 @@ const componentUrl = slug => `/site-dist/components/${slug}/`;
 
 const escapeRegExp = value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-// Declared expectation -> helper outcome. All three are native outcomes.
-const outcomeOf = (action, scope) => {
+// Declared expectation -> helper outcome. open/checked/value/url are native
+// outcomes. announce and attribute are produced by the site-only demo script
+// (site/demo.js): announce is the exact text of the demo log the script adds
+// to the demo root (`root`: the example canvas, a motion-weight sample or a
+// frame's body); attribute is an ARIA state on the action control itself.
+const outcomeOf = (action, scope, root) => {
+  if ("announce" in action.expect) return { kind: "text", target: { role: "status", name: "Demo result", scope: root }, expected: action.expect.announce };
+  if ("attribute" in action.expect) return { kind: "attribute", target: { role: action.role, name: action.name, scope }, attribute: action.expect.attribute.name, expected: action.expect.attribute.value };
   if ("open" in action.expect) return { kind: "open", target: "controlled", expected: action.expect.open };
   if ("checked" in action.expect) return { kind: "checked", target: { role: action.role, name: action.name, scope }, expected: action.expect.checked };
   if ("value" in action.expect) return { kind: "value", target: { ...action.prepare.target, scope }, expected: action.expect.value };
@@ -65,7 +71,7 @@ const runDeclaredActions = async (page, scope, actions) => {
       ruleId: "ULI-A02",
       scope: actionScope,
       action: { role: action.role, name: action.name },
-      outcome: outcomeOf(action, actionScope)
+      outcome: outcomeOf(action, actionScope, scope)
     }));
   }
   return reports;

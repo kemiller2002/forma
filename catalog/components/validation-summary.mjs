@@ -57,7 +57,15 @@ export default {
     },
     {
       id: "form-with-field-errors",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "link", name: "Enter the vendor's legal name.", expect: { url: "#validation-summary-form-with-field-errors-name" } },
+          { role: "link", name: "Enter a tax ID with 9 digits.", expect: { url: "#validation-summary-form-with-field-errors-tax" } },
+          { role: "button", name: "Save vendor", expect: { announce: "Demo 1: the form passed the browser's validation and “Save vendor” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Summary above field-level messages",
       description: "The full composition after a failed submit: the summary at the top of the form, and a matching [[validation-message]] at each field. Link text matches the field message so users recognize it when they arrive.",
       html: `<forma-validation-summary class="forma-component-tag">

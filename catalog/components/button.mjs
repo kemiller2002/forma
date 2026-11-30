@@ -25,11 +25,25 @@ export default {
       "`data-forma-variant=\"primary\"` is the only filled button; `data-forma-variant=\"destructive\"` is the only button with a 2px outline, so neither depends on colour alone."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior", "placeholder-navigation"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Save changes", expect: { announce: "Demo 1: “Save changes” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Cancel", expect: { announce: "Demo 2: “Cancel” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "link", name: "Read the help article", expect: { announce: "Demo 3: “Read the help article” links to a placeholder destination (#button-help) that does not exist on this site, so it was not followed." } }
+    ]
+  },
   examples: [
     {
       id: "unavailable-submit",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Cancel", expect: { announce: "Demo 1: “Cancel” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Unavailable submit with a stated reason",
       description: "A natively disabled submit button beside an active Cancel. The disabled button is removed from focus order and cannot submit the form. In the application layer the disabled button looks the same as an enabled one apart from losing hover feedback, so the visible sentence above the actions carries the reason.",
       html: `<forma-button class="forma-component-tag">
@@ -44,7 +58,13 @@ export default {
     },
     {
       id: "pending-save",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Cancel", expect: { announce: "Demo 1: “Cancel” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Save in progress",
       description: "The application set `aria-busy=\"true\"` and `aria-disabled=\"true\"` on the button it just submitted and changed the label to name the work. Forma draws an in-place busy ring before the label; the button keeps its size and place, stays focusable, and loses hover feedback. The status line beside it carries the announcement. The application must ignore further activation until the save completes or fails.",
       html: `<forma-button class="forma-component-tag">
@@ -59,7 +79,7 @@ export default {
     },
     {
       id: "icon-with-hidden-label",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: { kind: "static", reasons: ["indistinct-actions"] },
       title: "Icon button with a visually hidden label",
       description: "Remove buttons on applied filters. The glyph is decorative (aria-hidden) and the accessible name comes from `forma-visually-hidden` text that names both the action and the object, so each button is distinguishable in a screen-reader button list. Forma has no icon-only variant: the button keeps the standard padding and 44px minimum height.",
       html: `<forma-button class="forma-component-tag">
@@ -77,7 +97,15 @@ export default {
     },
     {
       id: "primary-and-destructive",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Submit request", expect: { announce: "Demo 1: the form passed the browser's validation and “Submit request” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "Cancel", expect: { announce: "Demo 2: “Cancel” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Revoke access for this member", expect: { announce: "Demo 3: “Revoke access for this member” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "One primary action and a destructive action",
       description: "An application form with one filled primary action, an ordinary Cancel and a destructive action that names what it removes. The destructive label states the verb and the object; the application confirms it in a [[dialog]] that repeats the same words. Both variants keep their colours while pending or disabled.",
       html: `<forma-button class="forma-component-tag">
@@ -112,7 +140,15 @@ export default {
     },
     {
       id: "mobile-wrapping-actions",
-      interaction: { kind: "static", reasons: ["application-behavior", "placeholder-navigation"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Enregistrer les modifications", expect: { announce: "Demo 1: “Enregistrer les modifications” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Enregistrer comme brouillon", expect: { announce: "Demo 2: “Enregistrer comme brouillon” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "link", name: "Aide", expect: { announce: "Demo 3: “Aide” links to a placeholder destination (#button-mobile-wrapping-actions-help) that does not exist on this site, so it was not followed." } }
+        ]
+      },
       title: "Wrapping action row on a phone",
       description: "Three actions with long, translated labels in `forma-actions`. At 320px the row wraps instead of shrinking targets or scrolling sideways, and long labels break inside their button.",
       mobile: {

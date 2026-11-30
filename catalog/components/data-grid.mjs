@@ -25,11 +25,23 @@ export default {
       "Status is expected to be text (for example a [[status-lozenge]]), never cell color alone."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: { kind: "static", reasons: ["indistinct-actions"] },
   examples: [
     {
       id: "descending-sort",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Due ↓", expect: { announce: "Demo 1: sorted the rows by “Due”, ascending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Invoice", expect: { announce: "Demo 2: sorted the rows by “Invoice”, ascending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Customer", expect: { announce: "Demo 3: sorted the rows by “Customer”, ascending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Status", expect: { announce: "Demo 4: sorted the rows by “Status”, ascending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Open INV-1051", expect: { announce: "Demo 5: “Open INV-1051” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Open INV-1047", expect: { announce: "Demo 6: “Open INV-1047” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Open INV-1042", expect: { announce: "Demo 7: “Open INV-1042” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Sorted by due date, newest first",
       description: "The application has sorted by Due in descending order, so only that header carries `aria-sort=\"descending\"` and shows a down arrow. Row actions name their record so a list of Open buttons is not ambiguous out of context.",
       html: `<forma-data-grid class="forma-component-tag">
@@ -74,7 +86,17 @@ export default {
     },
     {
       id: "empty-result",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Due ↑", expect: { announce: "Demo 1: sorted the rows by “Due”, descending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Invoice", expect: { announce: "Demo 2: sorted the rows by “Invoice”, ascending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Customer", expect: { announce: "Demo 3: sorted the rows by “Customer”, ascending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Status", expect: { announce: "Demo 4: sorted the rows by “Status”, ascending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Show all invoices", expect: { announce: "Demo 5: “Show all invoices” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Empty result",
       description: "The query returned no records. The header row stays so the columns still explain what would appear, and an [[empty-state]] after the region says why the table is empty and how to recover. Forma does not decide between empty, loading and failed; the application renders the right one.",
       html: `<forma-data-grid class="forma-component-tag">
@@ -104,7 +126,20 @@ export default {
     },
     {
       id: "wide-record-set",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Shipment ↑", expect: { announce: "Demo 1: sorted the rows by “Shipment”, descending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Consignee", expect: { announce: "Demo 2: sorted the rows by “Consignee”, ascending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Origin", expect: { announce: "Demo 3: sorted the rows by “Origin”, ascending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Destination", expect: { announce: "Demo 4: sorted the rows by “Destination”, ascending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Weight", expect: { announce: "Demo 5: sorted the rows by “Weight”, ascending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Status", expect: { announce: "Demo 6: sorted the rows by “Status”, ascending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Open SHP-2026-000418", expect: { announce: "Demo 7: “Open SHP-2026-000418” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Open SHP-2026-000419", expect: { announce: "Demo 8: “Open SHP-2026-000419” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Many columns and long values",
       description: "Seven columns exceed a tablet-width container, so the table scrolls inside the labelled region rather than widening the page. The region is focusable, so keyboard users can scroll it with the arrow keys. Long customer names wrap inside their cells.",
       html: `<forma-data-grid class="forma-component-tag">
@@ -148,7 +183,17 @@ export default {
     },
     {
       id: "mobile-record-projection",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Ticket ↑", expect: { announce: "Demo 1: sorted the rows by “Ticket”, descending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Subject", expect: { announce: "Demo 2: sorted the rows by “Subject”, ascending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Status", expect: { announce: "Demo 3: sorted the rows by “Status”, ascending. Only this page's copy of the table changed." } },
+          { role: "button", name: "Open SUP-3120", expect: { announce: "Demo 4: “Open SUP-3120” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Open SUP-3124", expect: { announce: "Demo 5: “Open SUP-3124” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile record projection",
       description: "At phone width the header row disappears and each row becomes a bordered record whose cells print their `data-label`. The row action stretches to the full record width.",
       mobile: {

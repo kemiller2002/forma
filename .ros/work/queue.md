@@ -125,3 +125,6 @@
 | WI-0067 | Release trigger: watch only shipped schemas so Praxis governance schema updates stop failing Release Forma package | complete |  | medium |
 | WI-0068 | Release guard: compare packed content with the published vX.Y.Z asset instead of commits, so identical packages are a no-op | complete |  | medium |
 | WI-0069 | Regenerate the component inventory after the release guard tests landed | complete |  | medium |
+| WI-0070 | Site-only live demo behaviors for catalog examples that show application behavior (ULI-A01, ULI-A10); zero-runtime package guard | active |  | medium |
+| WI-0071 | Docs canvas: fixed-position fault-notification overflows its example canvas and motion-weight samples, so page content covers its actions (found by WI-0070 demo outcome tests) | captured |  | medium |
+| WI-0072 | forma-conformance inventoryActions: YAML-quoted aria snapshot names (names containing ': ') and hidden controls fall back to approximate textContent names that getByRole cannot resolve (found by WI-0070) | captured |  | medium |

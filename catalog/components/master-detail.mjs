@@ -45,7 +45,16 @@ export default {
     },
     {
       id: "blocked-record",
-      interaction: { kind: "static", reasons: ["application-behavior", "placeholder-navigation"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "link", name: "PO-7781 Consolidated Freight & Warehousing Partners (EMEA)", expect: { announce: "Demo 1: “PO-7781Consolidated Freight & Warehousing Partners (EMEA)” links to a placeholder destination (#master-detail-blocked-record-7781) that does not exist on this site, so it was not followed." } },
+          { role: "link", name: "PO-7782 Hanseatische Maschinenbau- und Anlagentechnik GmbH", expect: { url: "#master-detail-blocked-record-7782" } },
+          { role: "link", name: "PO-7790 Blue Harbor Co.", expect: { announce: "Demo 2: “PO-7790Blue Harbor Co.” links to a placeholder destination (#master-detail-blocked-record-7790) that does not exist on this site, so it was not followed." } },
+          { role: "button", name: "Request certificate", expect: { announce: "Demo 3: “Request certificate” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Blocked record with long names",
       description: "A selected record in a blocked state, with long customer names wrapping inside the list rows. Status is a text lozenge with a symbol, and the only legal action shown is the one the application allows.",
       html: `<forma-master-detail class="forma-component-tag">

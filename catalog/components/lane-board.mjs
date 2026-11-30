@@ -52,7 +52,14 @@ export default {
     },
     {
       id: "move-without-drag",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Move Amara Okafor to Interview", expect: { announce: "Demo 1: “Move Amara Okafor to Interview” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Move Luis Ferreira to Offer", expect: { announce: "Demo 2: “Move Luis Ferreira to Offer” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Moving an item without dragging",
       description: "Each item has a native button that moves it to the next lane, the non-drag path the application must provide. The target lane shows the shared `data-forma-drop=\"candidate\"` cue (a dashed outline, not only color) and a live message reports the outcome in text. A light motion weight keeps any settle of moved cards quick.",
       html: `<forma-lane-board class="forma-component-tag">

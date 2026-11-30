@@ -25,7 +25,13 @@ export default {
   examples: [
     {
       id: "form-with-summary",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Continue to payment", expect: { announce: "Demo 1: the form passed the browser's validation and “Continue to payment” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Form beside its order summary",
       description: "A checkout form as the primary region and a live order summary as the secondary aside. Both columns start at the top, and the summary keeps its 16rem minimum.",
       html: `<forma-split-pane class="forma-component-tag">

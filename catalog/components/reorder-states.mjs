@@ -22,11 +22,29 @@ export default {
       "All hooks are attribute selectors, so they work on any element; mass comes from the nearest motion scope such as `.forma-ranking[data-forma-motion-weight]`."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Move Reliability down", expect: { announce: "Demo 1: moved “Reliability” down to position 2 of 3. Nothing was saved." } },
+      { role: "button", name: "Move Delivery speed down", expect: { announce: "Demo 2: moved “Delivery speed” down to position 2 of 3. Nothing was saved." } },
+      { role: "button", name: "Move Delivery speed up", expect: { announce: "Demo 3: moved “Delivery speed” up to position 1 of 3. Nothing was saved." } },
+      { role: "button", name: "Move Cost efficiency up", expect: { announce: "Demo 4: moved “Cost efficiency” up to position 2 of 3. Nothing was saved." } }
+    ]
+  },
   examples: [
     {
       id: "accepted-drop",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Move Delivery speed down", expect: { announce: "Demo 1: moved “Delivery speed” down to position 2 of 3. Nothing was saved." } },
+          { role: "button", name: "Move Reliability down", expect: { announce: "Demo 2: moved “Reliability” down to position 2 of 3. Nothing was saved." } },
+          { role: "button", name: "Move Reliability up", expect: { announce: "Demo 3: moved “Reliability” up to position 1 of 3. Nothing was saved." } },
+          { role: "button", name: "Move Cost efficiency up", expect: { announce: "Demo 4: moved “Cost efficiency” up to position 2 of 3. Nothing was saved." } }
+        ]
+      },
       title: "Accepted drop settling into place",
       description: "The application accepted the move of Delivery speed to position 1. The moved item shows the solid accepted outline while it settles, its former neighbor is marked displaced, and the live region states the new order in words.",
       html: `<forma-reorder-states class="forma-component-tag">
@@ -64,7 +82,14 @@ export default {
     },
     {
       id: "keyboard-move-light",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Move Security review down", expect: { announce: "Demo 1: moved “Security review” down to position 2 of 2. Nothing was saved." } },
+          { role: "button", name: "Move Onboarding documentation up", expect: { announce: "Demo 2: “Onboarding documentation” is already first; nothing moved." } }
+        ]
+      },
       title: "Keyboard move with a light motion weight",
       description: "The user pressed Move down on Onboarding. There is no drag and no drop target: the application swaps the items and writes `settling` on the moved item and `displaced` on the sibling, so the keyboard path ends in the same visual state as a drag. The light weight on the ranking scope shortens the settle.",
       html: `<forma-reorder-states class="forma-component-tag">
@@ -94,7 +119,14 @@ export default {
     },
     {
       id: "mobile-drag-in-progress",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Move Email down", expect: { announce: "Demo 1: moved “Email” down to position 2 of 2. Nothing was saved." } },
+          { role: "button", name: "Move Text message up", expect: { announce: "Demo 2: “Text message” is already first; nothing moved." } }
+        ]
+      },
       title: "Mobile drag in progress",
       description: "A touch drag at phone width. The dragged item is offset by the application-written `--forma-drag-y` and lifted with a shadow; the item under it is the drop candidate with a dashed outline. The move buttons stay available as the non-drag path.",
       mobile: {

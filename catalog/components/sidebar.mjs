@@ -26,7 +26,16 @@ export default {
   examples: [
     {
       id: "settings-navigation",
-      interaction: { kind: "static", reasons: ["application-behavior", "placeholder-navigation"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "link", name: "Profile", expect: { url: "#sidebar-settings-navigation-profile" } },
+          { role: "link", name: "Security", expect: { announce: "Demo 1: “Security” links to a placeholder destination (#sidebar-settings-navigation-security) that does not exist on this site, so it was not followed." } },
+          { role: "link", name: "Billing", expect: { announce: "Demo 2: “Billing” links to a placeholder destination (#sidebar-settings-navigation-billing) that does not exist on this site, so it was not followed." } },
+          { role: "button", name: "Save profile", expect: { announce: "Demo 3: “Save profile” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Settings with section navigation",
       description: "Account settings: a local navigation list in the sidebar and a form in the content region. On a wide screen they sit side by side; in a narrow pane the navigation wraps above the form.",
       html: `<forma-sidebar class="forma-component-tag">
@@ -75,7 +84,13 @@ export default {
     },
     {
       id: "mobile-filters",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Apply filters", expect: { announce: "Demo 1: the form passed the browser's validation and “Apply filters” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Mobile filters above results",
       description: "A filter panel beside search results. At phone width the viewport fallback makes the sidebar a one-column grid, so filters stack above results in source order.",
       mobile: {

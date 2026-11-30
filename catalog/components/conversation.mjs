@@ -24,11 +24,23 @@ export default {
       "Below 48rem each turn is one column and turn actions are full width."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Review understanding", expect: { announce: "Demo 1: “Review understanding” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "multi-party",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Review proposed updates", expect: { announce: "Demo 1: “Review proposed updates” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Multi-party care conversation",
       description: "Two people and an application in one history. Every turn names its speaker; the application turn contains a structured list and an action to review its proposal. Nothing about layout or color says whose statement is correct.",
       html: `<forma-conversation class="forma-component-tag">
@@ -63,7 +75,14 @@ export default {
     },
     {
       id: "failed-turn",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Try again", expect: { announce: "Demo 1: “Try again” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Contact an agent", expect: { announce: "Demo 2: “Contact an agent” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Application turn that could not complete",
       description: "The application could not finish a request. Its turn says so in text with a status lozenge and offers a retry, and the user's original message stays visible so nothing they wrote is lost.",
       html: `<forma-conversation class="forma-component-tag">
@@ -91,7 +110,13 @@ export default {
     },
     {
       id: "mobile-history",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Start a taxi claim", expect: { announce: "Demo 1: “Start a taxi claim” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile history",
       description: "At phone width the speaker label sits above each turn's content and actions become full-width buttons.",
       mobile: {

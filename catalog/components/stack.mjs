@@ -22,7 +22,13 @@ export default {
       "The stack draws no border, background or padding, so it adds no visual noise to a composition."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Continue", expect: { announce: "Demo 1: “Continue” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "settings-panel",
@@ -54,7 +60,14 @@ export default {
     },
     {
       id: "compact-density",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Save shipment", expect: { announce: "Demo 1: the form passed the browser's validation and “Save shipment” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "Clear", prepare: { kind: "fill", target: { role: "textbox", name: "Reference" }, value: "Changed for the demo" }, expect: { value: "" } }
+        ]
+      },
       title: "Compact density for an expert form",
       description: "The same kind of content under `data-density=\"compact\"`. The posture reduces the stack gap so more fields fit on screen for repeated data entry; field order, labels and target sizes do not change.",
       html: `<forma-stack class="forma-component-tag">

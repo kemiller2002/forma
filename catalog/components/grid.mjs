@@ -25,7 +25,15 @@ export default {
   examples: [
     {
       id: "plan-comparison",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Choose Starter", expect: { announce: "Demo 1: “Choose Starter” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Choose Team", expect: { announce: "Demo 2: “Choose Team” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Talk to sales", expect: { announce: "Demo 3: “Talk to sales” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Plan comparison",
       description: "Three plan panels with a wider minimum track (`--forma-grid-min: 18rem`) so each panel keeps a readable measure. The panels sit in three columns on a wide screen and drop to fewer columns as the container narrows.",
       html: `<forma-grid class="forma-component-tag">

@@ -24,7 +24,14 @@ export default {
   examples: [
     {
       id: "eligible-approver",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Approve release", expect: { announce: "Demo 1: “Approve release” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Reject", expect: { announce: "Demo 2: “Reject” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Viewer can give the final approval",
       description: "A two-person release where the viewer is an eligible second approver. Only now does the application render Approve and Reject; Approve is the primary action.",
       html: `<forma-approval-quorum class="forma-component-tag">

@@ -22,11 +22,42 @@ export default {
       "Application states are rendered by changing values, `aria-invalid`, message content and the status indicator, never the structure."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior", "form-handling"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Enter=Search", expect: { announce: "Demo 1: the form passed the browser's validation and “Enter=Search” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "Clear=Erase", expect: { announce: "Demo 2: the form passed the browser's validation and “Clear=Erase” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "Reset=Unlock", within: { role: "region", name: "CUSTOMER INQUIRY" }, expect: { announce: "Demo 3: “Reset=Unlock” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "PF1=Help", within: { role: "region", name: "CUSTOMER INQUIRY" }, expect: { announce: "Demo 4: the form passed the browser's validation and “PF1=Help” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "PF3=Exit", expect: { announce: "Demo 5: the form passed the browser's validation and “PF3=Exit” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "Enter=Refresh", expect: { announce: "Demo 6: the form passed the browser's validation and “Enter=Refresh” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "PF3=Return", within: { role: "region", name: "ACCOUNT DETAIL" }, expect: { announce: "Demo 7: the form passed the browser's validation and “PF3=Return” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "PF5=Transactions", expect: { announce: "Demo 8: the form passed the browser's validation and “PF5=Transactions” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "PF12=Inquiry", within: { role: "region", name: "ACCOUNT DETAIL" }, expect: { announce: "Demo 9: the form passed the browser's validation and “PF12=Inquiry” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "PF1=Help", within: { role: "region", name: "ACCOUNT DETAIL" }, expect: { announce: "Demo 10: the form passed the browser's validation and “PF1=Help” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "Enter=Apply dates", expect: { announce: "Demo 11: the form passed the browser's validation and “Enter=Apply dates” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "PF3=Return", within: { role: "region", name: "TRANSACTION HISTORY" }, expect: { announce: "Demo 12: the form passed the browser's validation and “PF3=Return” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "PF7=Back", expect: { announce: "Demo 13: the form passed the browser's validation and “PF7=Back” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "PF8=Forward", expect: { announce: "Demo 14: the form passed the browser's validation and “PF8=Forward” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "PF12=Inquiry", within: { role: "region", name: "TRANSACTION HISTORY" }, expect: { announce: "Demo 15: the form passed the browser's validation and “PF12=Inquiry” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "Reset=Unlock", within: { role: "region", name: "TRANSACTION HISTORY" }, expect: { announce: "Demo 16: “Reset=Unlock” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "PF1=Help", within: { role: "region", name: "TRANSACTION HISTORY" }, expect: { announce: "Demo 17: the form passed the browser's validation and “PF1=Help” would submit it. The consuming application handles submission; nothing was sent." } }
+    ]
+  },
   examples: [
     {
       id: "inquiry-validation",
-      interaction: { kind: "static", reasons: ["application-behavior", "form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Enter=Search", expect: { announce: "Demo 1: the form passed the browser's validation and “Enter=Search” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "Clear=Erase", expect: { announce: "Demo 2: the form passed the browser's validation and “Clear=Erase” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "Reset=Unlock", expect: { announce: "Demo 3: “Reset=Unlock” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "PF3=Exit", expect: { announce: "Demo 4: the form passed the browser's validation and “PF3=Exit” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Inquiry validation",
       description: "The application rejected the date of birth after Enter. The field has `aria-invalid=\"true\"` and is described by its format hint and the message, which becomes `role=\"alert\"` with the INVALID severity word. The insert cursor (initial focus) would go to this field; that is application behavior.",
       html: `<forma-character-grid-workflow class="forma-component-tag">
@@ -60,7 +91,15 @@ export default {
     },
     {
       id: "history-empty",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Enter=Apply dates", expect: { announce: "Demo 1: the form passed the browser's validation and “Enter=Apply dates” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "PF3=Return", expect: { announce: "Demo 2: the form passed the browser's validation and “PF3=Return” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "PF12=Inquiry", expect: { announce: "Demo 3: the form passed the browser's validation and “PF12=Inquiry” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "History with no transactions",
       description: "Transaction History after the user narrowed the dates. The table states the empty result in one full-width row, the paging position says 0 of 0 and the information message confirms the period. PF7 and PF8 are omitted because there is nothing to page.",
       html: `<forma-character-grid-workflow class="forma-component-tag">
@@ -99,7 +138,15 @@ export default {
     },
     {
       id: "history-error-mobile",
-      interaction: { kind: "static", reasons: ["application-behavior", "form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Enter=Retry", expect: { announce: "Demo 1: the form passed the browser's validation and “Enter=Retry” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "PF3=Return", expect: { announce: "Demo 2: the form passed the browser's validation and “PF3=Return” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "Reset=Unlock", expect: { announce: "Demo 3: “Reset=Unlock” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Service error on a phone",
       description: "Transaction History when the transaction service failed, at phone width. The table says the history is unavailable, the error message is an alert, and the Operator Information Area shows X SYSTEM until Reset.",
       mobile: {

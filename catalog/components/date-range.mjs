@@ -22,11 +22,27 @@ export default {
       "Below 48rem the two dates stack and the arrow separator is hidden."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "This month", expect: { announce: "Demo 1: “This month” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Last 30 days", expect: { announce: "Demo 2: “Last 30 days” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Year to date", expect: { announce: "Demo 3: “Year to date” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "bounded-report",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Last month", expect: { announce: "Demo 1: “Last month” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Last quarter", expect: { announce: "Demo 2: “Last quarter” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Last 12 months", expect: { announce: "Demo 3: “Last 12 months” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Report period with limits",
       description: "A billing report limited to the last year of retained data. Both dates are required and bounded with min and max; the description states the limit. Presets are grouped with role=group so their accessible name is exposed.",
       html: `<forma-date-range class="forma-component-tag">
@@ -67,7 +83,16 @@ export default {
     },
     {
       id: "mobile-activity-filter",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Today", expect: { announce: "Demo 1: “Today” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Last 7 days", expect: { announce: "Demo 2: “Last 7 days” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Last 30 days", expect: { announce: "Demo 3: “Last 30 days” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "This year", expect: { announce: "Demo 4: “This year” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile activity filter",
       description: "An activity-log filter at phone width. The dates stack and the presets wrap into rows of full-size buttons.",
       mobile: {

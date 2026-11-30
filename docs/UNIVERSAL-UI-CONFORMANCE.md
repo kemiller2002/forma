@@ -25,13 +25,19 @@ Reference browser helpers: the dev-only package `@echelon-foundry/forma-conforma
 
 Every catalog example that renders an enabled action control declares, in `catalog/components/*.mjs`, either
 
-- `interaction: { kind: "live", actions: [{ role, name, expect, within? }] }`: each action has a native, observable outcome (`open` for disclosures, popovers and dialogs, `url` for valid in-page fragments, `checked` for native switches); or
-- `interaction: { kind: "static", reasons: [...] }`: the example renders inert with a visible "Static specimen" label explaining why (`application-behavior`, `placeholder-navigation`, `form-handling`).
+- `interaction: { kind: "live", actions: [{ role, name, expect, within?, prepare? }] }`: each action has a native, observable outcome (`open` for disclosures, popovers and dialogs, `url` for valid in-page fragments, `checked` for native switches, `value` for a reset after a `prepare` fill); or
+- `interaction: { kind: "live", demo: true, actions: [...] }`: a live demo that also uses the documentation site's own demonstration script (below). Its actions may additionally declare `announce` (the exact text of the example's demo log) or `attribute` (`aria-selected`/`aria-pressed` on the action control); or
+- `interaction: { kind: "static", reasons: [...] }`: the example renders inert with a visible "Static specimen" label explaining why (`placeholder-navigation`, `application-behavior`, `form-handling`, `indistinct-actions`, `application-revealed`, `canvas-layout-defect`).
 
-The documentation site runs no script (enforced by `tests/site-build.test.mjs`) and issue #156 requires Forma to stay zero-runtime, so only native behavior can be live. Wiring application behavior into the documentation site would need a deliberate change to that policy; it is not done here.
+### Site-only demo behavior (DF-FORMA-2026-0003)
+
+The documentation site may run one site-only module, `site/demo.js`, on pages that render a `demo: true` example; the build marks only those examples' canvases (or frame bodies) `data-demo`. It leaves native behavior to the browser, changes local presentation state for real (tab selection, pressed state, table sort, moving or removing an item), lets native constraint validation decide whether a form would submit, and reports application actions in a visible demo log ("activated … this page sent nothing and saved nothing") rather than faking success. It makes no network request, never navigates and stores nothing. Each demo page says plainly that it is a demonstration.
+
+The script never ships in the package: `site/` is not in `package.json` `files` or `exports`, and `tests/zero-runtime.test.mjs` fails when the demo script or its markers reach `dist/` or the `npm pack` output, or when the pack's JavaScript differs from an audited allowlist. `tests/support/site-scripts.mjs` defines the site's script allowance (the runtime diagnostic on every page, the demo script only where a `data-demo` example renders) for `tests/site-build.test.mjs` and `tests/catalog-coverage.test.mjs`.
 
 - `npm run catalog:check` fails when an example renders an enabled action without a declaration, or a live declaration does not cover every rendered action.
-- `tests/site-browser/catalog-interactions.spec.mjs` runs **every** declared live action in order with `expectActionOutcome` (reset: fresh page per example, fragment cleared before each fragment link), also at 320px (`mobile.html`) and in every motion-weight copy, and compares the runtime action inventory with the declaration. It also proves that static specimens and undeclared examples expose no operable action.
+- `tests/site-browser/catalog-interactions.spec.mjs` runs **every** declared live action in order with `expectActionOutcome` (reset: fresh page per example, fragment cleared before each fragment link), also at 320px (`mobile.html`) and in every motion-weight copy, and compares the runtime action inventory with the declaration. Demo outcomes are asserted as the demo log's exact text or the control's ARIA state. It also proves that static specimens and undeclared examples expose no operable action.
+- `tests/site-browser/site-conformance.spec.mjs` accepts a control inside a `data-demo` example as declared behavior; its outcome is asserted by the interaction spec above.
 - `docs/COMPONENT-INVENTORY.md` and `site-dist/site-manifest.json` report the classification.
 
 ## Layout primitives and geometry evidence
@@ -52,7 +58,9 @@ Remaining:
 
 - Firefox and WebKit evidence for the conformance suites. They are Chromium-only because of text scaling.
 - Review of the `ui-conformance` CI job (`.github/workflows/forma-site-validation.yml`, blocking since the pilot) for runtime and false positives as the catalog grows.
-- A product decision on whether the documentation site may run demo scripts. Without that, application-behavior examples stay labelled static specimens.
+- Placeholder-navigation examples stay static specimens: their links point to destinations that do not exist on this site.
+- WI-0071: the fixed-position fault notification overflows its documentation canvas, so two of its examples stay static (`canvas-layout-defect`).
+- WI-0072: `inventoryActions` falls back to approximate names for YAML-quoted snapshot names and hidden controls, so a few examples stay static (`indistinct-actions`).
 - Compositions pages and icon pages are not yet classified example by example.
 
 Report passes, fails, unknowns and accepted exceptions separately. Do not mark the catalog fully conformant until the remaining items are closed.

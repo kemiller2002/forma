@@ -22,11 +22,27 @@ export default {
       "Items keep their intrinsic width; the cluster never stretches or shrinks them to fill the row."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior", "placeholder-navigation"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Primary action", expect: { announce: "Demo 1: “Primary action” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Secondary action", expect: { announce: "Demo 2: “Secondary action” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "link", name: "View details", expect: { announce: "Demo 3: “View details” links to a placeholder destination (#details) that does not exist on this site, so it was not followed." } }
+    ]
+  },
   examples: [
     {
       id: "form-actions",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Send invoice", expect: { announce: "Demo 1: “Send invoice” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Save as draft", expect: { announce: "Demo 2: “Save as draft” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Discard changes", expect: { announce: "Demo 3: “Discard changes” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Form actions",
       description: "The primary and secondary actions of a form footer. When the translated labels no longer fit on one line, the secondary actions wrap below the primary one instead of overflowing.",
       html: `<forma-cluster class="forma-component-tag">
@@ -71,7 +87,16 @@ export default {
     },
     {
       id: "mobile-toolbar",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Comment", expect: { announce: "Demo 1: “Comment” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Suggest edit", expect: { announce: "Demo 2: “Suggest edit” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Share", expect: { announce: "Demo 3: “Share” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Download PDF", expect: { announce: "Demo 4: “Download PDF” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile toolbar",
       description: "Four toolbar buttons at phone width. The row wraps into two lines rather than scrolling or shrinking the buttons.",
       mobile: {

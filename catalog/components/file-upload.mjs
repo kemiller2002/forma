@@ -21,11 +21,25 @@ export default {
       "Unknown outcome is distinct from failure: the application could not confirm what happened."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Cancel", expect: { announce: "Demo 1: “Cancel” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "mixed-outcomes",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Check status", expect: { announce: "Demo 1: “Check status” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Retry", expect: { announce: "Demo 2: “Retry” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Remove", expect: { announce: "Demo 3: “Remove” removed this item from the page. Reload to restore it; nothing was saved." } }
+        ]
+      },
       title: "Failed, unknown and waiting files",
       description: "A queue after a network interruption: one file was rejected for size (Failed lozenge with the reason), one lost its connection mid-transfer so the outcome is unknown and offers Check status, one is waiting (an indeterminate progress element with no value), and one failed on the server and offers Retry.",
       html: `<forma-file-upload class="forma-component-tag">
@@ -83,7 +97,13 @@ export default {
     },
     {
       id: "mobile-evidence",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Cancel", expect: { announce: "Demo 1: “Cancel” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile evidence upload",
       description: "An evidence queue at phone width. Queue rows stack their parts and actions become full-width buttons.",
       mobile: {

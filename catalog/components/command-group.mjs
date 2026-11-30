@@ -23,11 +23,29 @@ export default {
       "The group expresses no priority, legality or permission; it only arranges what the application renders."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Cut", expect: { announce: "Demo 1: “Cut” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Copy", expect: { announce: "Demo 2: “Copy” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Paste", expect: { announce: "Demo 3: “Paste” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "document-toolbar",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Bold", expect: { announce: "Demo 1: “Bold” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Italic", expect: { announce: "Demo 2: “Italic” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Insert link", expect: { announce: "Demo 3: “Insert link” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Copy link", expect: { announce: "Demo 4: “Copy link” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Invite people", expect: { announce: "Demo 5: “Invite people” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Document toolbar with two groups",
       description: "Two labelled groups side by side in a [[cluster]]. Each section is named by its own heading, so the two sets of commands stay distinguishable in the landmark and heading lists even though both sit in one toolbar row.",
       html: `<forma-command-group class="forma-component-tag">
@@ -52,7 +70,14 @@ export default {
     },
     {
       id: "unavailable-command",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Request review", expect: { announce: "Demo 1: “Request review” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Close pull request", expect: { announce: "Demo 2: “Close pull request” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Command unavailable with a visible reason",
       description: "The application has decided Merge is not currently legal. The button is natively disabled, and a sentence inside the group states why, because the application-layer disabled button looks almost identical to an enabled one. Forma does not decide legality; it only renders the state it is given.",
       html: `<forma-command-group class="forma-component-tag">
@@ -69,7 +94,17 @@ export default {
     },
     {
       id: "mobile-record-commands",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Send reminder", expect: { announce: "Demo 1: “Send reminder” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Record payment", expect: { announce: "Demo 2: “Record payment” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Download PDF", expect: { announce: "Demo 3: “Download PDF” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Duplicate", expect: { announce: "Demo 4: “Duplicate” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Void invoice", expect: { announce: "Demo 5: “Void invoice” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Record commands on a phone",
       description: "A group of five commands with longer labels at phone width. The commands wrap into several rows under the label; nothing is hidden or scrolled.",
       mobile: {

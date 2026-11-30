@@ -23,11 +23,30 @@ export default {
       "Opening is instant; nothing animates."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "disclosure", name: "More commands", expect: { open: true } },
+      { role: "button", name: "Duplicate", expect: { announce: "Demo 1: “Duplicate” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Archive", expect: { announce: "Demo 2: “Archive” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "record-toolbar-overflow",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "disclosure", name: "More record commands", expect: { open: true } },
+          { role: "button", name: "Edit", expect: { announce: "Demo 1: “Edit” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Send message", expect: { announce: "Demo 2: “Send message” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Merge duplicates", expect: { announce: "Demo 3: “Merge duplicates” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Export history", expect: { announce: "Demo 4: “Export history” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Archive customer", expect: { announce: "Demo 5: “Archive customer” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Record toolbar with overflow",
       description: "The common case: the frequent commands stay visible in a [[command-group]], and three secondary commands sit behind a disclosure at the end of the same row. The panel label repeats the summary text so the revealed buttons are announced as one group.",
       html: `<forma-overflow-command-disclosure class="forma-component-tag">
@@ -50,7 +69,19 @@ export default {
     },
     {
       id: "open-by-default",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Assign to a teammate", expect: { announce: "Demo 1: “Assign to a teammate” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Change priority", expect: { announce: "Demo 2: “Change priority” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Add labels", expect: { announce: "Demo 3: “Add labels” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Move to another project", expect: { announce: "Demo 4: “Move to another project” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Export as CSV", expect: { announce: "Demo 5: “Export as CSV” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Close selected items", expect: { announce: "Demo 6: “Close selected items” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "disclosure", name: "Bulk commands for 24 selected items", expect: { open: false } }
+        ]
+      },
       title: "Open on arrival with many commands",
       description: "The `open` attribute renders the disclosure expanded on first load, for example when the application restores the user's last choice. Six commands with long labels wrap inside the panel. After load the browser owns the state; the attribute reflects it.",
       html: `<forma-overflow-command-disclosure class="forma-component-tag">
@@ -69,7 +100,18 @@ export default {
     },
     {
       id: "mobile-overflow",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "disclosure", name: "More review commands", expect: { open: true } },
+          { role: "button", name: "Approve", expect: { announce: "Demo 1: “Approve” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Request changes", expect: { announce: "Demo 2: “Request changes” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Reassign reviewer", expect: { announce: "Demo 3: “Reassign reviewer” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Copy review link", expect: { announce: "Demo 4: “Copy review link” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Mark as spam", expect: { announce: "Demo 5: “Mark as spam” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Overflow on a phone",
       description: "At phone width the disclosure keeps secondary commands out of the way until requested. Once open, the panel wraps its commands onto new lines below the summary and pushes the following content down.",
       mobile: {

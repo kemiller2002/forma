@@ -22,11 +22,36 @@ export default {
       "Unavailable keys are struck through and muted, a cue that survives grayscale and forced colors."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior", "form-handling"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Enter=Search", expect: { announce: "Demo 1: the browser blocked submission: 1 field needs attention (Record). Nothing was sent." } },
+      { role: "button", name: "Clear=Erase", expect: { announce: "Demo 2: the form passed the browser's validation and “Clear=Erase” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "Reset=Unlock", expect: { announce: "Demo 3: “Reset=Unlock” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "PF1=Help", expect: { announce: "Demo 4: the form passed the browser's validation and “PF1=Help” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "PF3=Exit", expect: { announce: "Demo 5: the form passed the browser's validation and “PF3=Exit” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "PF12=Cancel", expect: { announce: "Demo 6: the form passed the browser's validation and “PF12=Cancel” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "PF8=Forward", expect: { announce: "Demo 7: the form passed the browser's validation and “PF8=Forward” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "F10=Export CSV", expect: { announce: "Demo 8: the browser blocked submission: 1 field needs attention (Record). Nothing was sent." } }
+    ]
+  },
   examples: [
     {
       id: "work-with-f-keys",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Enter=Filter", expect: { announce: "Demo 1: the form passed the browser's validation and “Enter=Filter” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "F3=Exit", expect: { announce: "Demo 2: the form passed the browser's validation and “F3=Exit” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "F5=Refresh", expect: { announce: "Demo 3: the form passed the browser's validation and “F5=Refresh” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "F12=Cancel", expect: { announce: "Demo 4: the form passed the browser's validation and “F12=Cancel” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "Help=Info", expect: { announce: "Demo 5: the form passed the browser's validation and “Help=Info” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "Page Up=Back", expect: { announce: "Demo 6: the form passed the browser's validation and “Page Up=Back” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "Page Down=More", expect: { announce: "Demo 7: the form passed the browser's validation and “Page Down=More” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "5250-style F-key bar",
       description: "The same contract with 5250 vocabulary: `F3=Exit`, `F12=Cancel` and named roll actions. Only the key names and `data-forma-action` values change; Enter stays the first submit key.",
       html: `<forma-character-grid-keys class="forma-component-tag">
@@ -52,7 +77,13 @@ export default {
     },
     {
       id: "input-inhibited",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Reset=Unlock", expect: { announce: "Demo 1: “Reset=Unlock” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Input inhibited while waiting",
       description: "While a request is outstanding the application disables every key except Reset and shows the X SYSTEM indicator. Disabled keys are skipped by Tab and struck through; Reset stays a `type=\"button\"` key that sends nothing.",
       html: `<forma-character-grid-keys class="forma-component-tag">
@@ -76,7 +107,15 @@ export default {
     },
     {
       id: "named-actions",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Ctrl+S Save", expect: { announce: "Demo 1: the form passed the browser's validation and “Ctrl+S Save” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "Ctrl+E Export", expect: { announce: "Demo 2: the form passed the browser's validation and “Ctrl+E Export” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "Ctrl+Q Quit", expect: { announce: "Demo 3: the form passed the browser's validation and “Ctrl+Q Quit” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Modern named actions",
       description: "A modern character-grid tool with named actions and a space instead of `=` between key and label. The vocabulary is open: `data-forma-action` can be any application name, and the buttons still work by pointer and Tab before any shortcut mapping exists.",
       html: `<forma-character-grid-keys class="forma-component-tag">
@@ -98,7 +137,16 @@ export default {
     },
     {
       id: "key-bar-mobile",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Enter=Refresh", expect: { announce: "Demo 1: the form passed the browser's validation and “Enter=Refresh” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "PF3=Exit", expect: { announce: "Demo 2: the form passed the browser's validation and “PF3=Exit” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "PF7=Back", expect: { announce: "Demo 3: the form passed the browser's validation and “PF7=Back” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "PF8=Forward", expect: { announce: "Demo 4: the form passed the browser's validation and “PF8=Forward” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Key bar on a phone",
       description: "Keys on the two bottom rows of a 40-column screen. Every key is a 44px-tall button that can be tapped, which matters on phones that have no function keys at all.",
       mobile: {

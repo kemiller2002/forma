@@ -66,7 +66,13 @@ Follow-up tracked in OPS-4412.</textarea>
     },
     {
       id: "mobile-feedback",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Send feedback", expect: { announce: "Demo 1: the form passed the browser's validation and “Send feedback” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Mobile feedback form",
       description: "A feedback textarea at phone width with a submit button below it. The field fills the width and grows only as tall as its rows until the user resizes it.",
       mobile: {

@@ -84,12 +84,17 @@ for (const url of PAGES) {
         type: element.type ?? null,
         native: element.tagName === "SUMMARY" || (element.tagName === "INPUT" && element.type === "checkbox") ||
           element.hasAttribute("popovertarget") || element.hasAttribute("commandfor") || Boolean(element.closest("form[method=dialog]")),
+        // A control inside a declared demo example (data-demo) is driven by
+        // the site-only demo script; catalog-interactions.spec.mjs asserts
+        // its declared outcome, including placeholder links it intercepts.
+        demo: Boolean(element.closest("[data-demo]")),
         excluded: element.matches(":disabled") || element.getAttribute("aria-disabled") === "true" || Boolean(element.closest("[inert]"))
       })).filter(item => !item.excluded));
     expect(details.length).toBe(actions.length);
     const findings = [];
     const checked = new Map();
     for (const item of details) {
+      if (item.demo) continue;
       if (item.tag === "a") {
         const target = new URL(item.href, page.url());
         if (!/^https?:$/.test(target.protocol) && target.protocol !== "mailto:") { findings.push(`invalid link protocol ${item.href}`); continue; }
@@ -109,7 +114,7 @@ for (const url of PAGES) {
           if (!exists) findings.push(`${item.href}: target #${id} does not exist on ${key}`);
         }
       } else if (!item.native) {
-        findings.push(`${item.tag}${item.type ? `[type=${item.type}]` : ""} has no native behavior on a script-free page`);
+        findings.push(`${item.tag}${item.type ? `[type=${item.type}]` : ""} has neither native behavior nor a declared demo outcome`);
       }
     }
     expect(findings, findings.join("\n")).toEqual([]);

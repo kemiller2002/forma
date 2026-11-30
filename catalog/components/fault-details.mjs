@@ -58,7 +58,14 @@ export default {
     },
     {
       id: "inside-inline-fault",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "disclosure", name: "Safe diagnostic details", expect: { open: true } },
+          { role: "button", name: "Try again", expect: { announce: "Demo 1: “Try again” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Collapsed details under an inline fault",
       description: "The disclosure composed inside the body of an inline fault, after the reference. The fault's message and recovery action remain visible whether or not the details are expanded.",
       html: `<forma-fault-details class="forma-component-tag">

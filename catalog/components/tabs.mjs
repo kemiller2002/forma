@@ -23,11 +23,27 @@ export default {
       "The motion scope defaults to the light preset; the pattern states it explicitly with `data-forma-motion-weight=\"light\"`."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "tab", name: "History", expect: { attribute: { name: "aria-selected", value: "true" } } },
+      { role: "tab", name: "Evidence", expect: { attribute: { name: "aria-selected", value: "true" } } },
+      { role: "tab", name: "Overview", expect: { attribute: { name: "aria-selected", value: "true" } } }
+    ]
+  },
   examples: [
     {
       id: "history-selected",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "tab", name: "Overview", expect: { attribute: { name: "aria-selected", value: "true" } } },
+          { role: "tab", name: "Payments", expect: { attribute: { name: "aria-selected", value: "true" } } },
+          { role: "tab", name: "History", expect: { attribute: { name: "aria-selected", value: "true" } } }
+        ]
+      },
       title: "Second tab selected with roving focus",
       description: "History is selected. The application has applied roving tabindex (only the selected tab is in the tab order), hidden the other panels, and marked the visible panel with data-forma-motion-entry so it fades in when shown.",
       html: `<forma-tabs class="forma-component-tag">
@@ -55,7 +71,19 @@ export default {
     },
     {
       id: "overflowing-tabs",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "tab", name: "Deployments", expect: { attribute: { name: "aria-selected", value: "true" } } },
+          { role: "tab", name: "Alerts", expect: { attribute: { name: "aria-selected", value: "true" } } },
+          { role: "tab", name: "Dependencies", expect: { attribute: { name: "aria-selected", value: "true" } } },
+          { role: "tab", name: "Owners", expect: { attribute: { name: "aria-selected", value: "true" } } },
+          { role: "tab", name: "Costs", expect: { attribute: { name: "aria-selected", value: "true" } } },
+          { role: "tab", name: "Audit log", expect: { attribute: { name: "aria-selected", value: "true" } } },
+          { role: "tab", name: "Summary", expect: { attribute: { name: "aria-selected", value: "true" } } }
+        ]
+      },
       title: "Many tabs overflowing the list",
       description: "Seven tabs in a narrow container. The list scrolls horizontally inside its own bounds with a thin scrollbar rather than wrapping; the page itself does not scroll sideways.",
       html: `<forma-tabs class="forma-component-tag">
@@ -81,7 +109,16 @@ export default {
     },
     {
       id: "mobile-scrolling-list",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "tab", name: "Shipping", expect: { attribute: { name: "aria-selected", value: "true" } } },
+          { role: "tab", name: "Returns", expect: { attribute: { name: "aria-selected", value: "true" } } },
+          { role: "tab", name: "Customer messages", expect: { attribute: { name: "aria-selected", value: "true" } } },
+          { role: "tab", name: "Items", expect: { attribute: { name: "aria-selected", value: "true" } } }
+        ]
+      },
       title: "Tabs on a phone",
       description: "Four tabs at phone width. The list becomes horizontally scrollable when the labels no longer fit; each tab keeps its full label and 44px height.",
       mobile: {

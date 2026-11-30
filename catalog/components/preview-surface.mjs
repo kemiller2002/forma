@@ -22,11 +22,27 @@ export default {
       "The footer is the place for the commit status in words and the next legal action supplied by the application."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Desktop", expect: { announce: "Demo 1: “Desktop” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Mobile", expect: { announce: "Demo 2: “Mobile” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Continue review", expect: { announce: "Demo 3: “Continue review” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "announcement-before-send",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Desktop", expect: { attribute: { name: "aria-pressed", value: "false" } } },
+          { role: "button", name: "Mobile", expect: { attribute: { name: "aria-pressed", value: "true" } } },
+          { role: "button", name: "Send announcement", expect: { announce: "Demo 3: “Send announcement” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Announcement before sending",
       description: "An email announcement previewed before it goes to every customer. The view controls are toggle buttons with aria-pressed, the footer states the audience and that nothing has been sent, and the send action is a separate application-owned button.",
       html: `<forma-preview-surface class="forma-component-tag">
@@ -53,7 +69,13 @@ export default {
     },
     {
       id: "blocked-publish",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Return to editor", expect: { announce: "Demo 1: “Return to editor” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Preview with a blocking problem",
       description: "The preview renders, but the application has found a problem that blocks publishing. The footer says so in text and offers only the legal next step; there is no disabled Publish button that looks available.",
       html: `<forma-preview-surface class="forma-component-tag">
@@ -76,7 +98,13 @@ export default {
     },
     {
       id: "mobile-invoice",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Issue invoice", expect: { announce: "Demo 1: “Issue invoice” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile invoice preview",
       description: "At phone width the header and footer stack, the canvas padding shrinks and the previewed page fills the width.",
       mobile: {
