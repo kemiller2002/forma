@@ -26,7 +26,7 @@ export default {
     kind: "live",
     actions: [
       { role: "button", name: "Show notification", expect: { open: true } },
-      { role: "button", name: "Dismiss notification", expect: { open: false } }
+      { role: "button", name: "Dismiss", expect: { open: false } }
     ]
   },
   examples: [
@@ -37,7 +37,7 @@ export default {
       description: "A confirmation with a recovery action. The Undo button is a normal button the application wires up; the Close button is a native hide invoker. Both sit in the header row beside the text.",
       html: `<forma-toast class="forma-component-tag">
   <button type="button" popovertarget="toast-undo-archive-notice" popovertargetaction="show">Archive 3 threads</button>
-  <aside class="forma-toast" id="toast-undo-archive-notice" popover="manual" role="status" aria-labelledby="toast-undo-archive-title">
+  <div class="forma-toast" id="toast-undo-archive-notice" popover="manual" role="status" aria-labelledby="toast-undo-archive-title">
     <div class="forma-toast__header">
       <div>
         <h3 class="forma-toast__title" id="toast-undo-archive-title">3 threads archived</h3>
@@ -45,10 +45,10 @@ export default {
       </div>
       <div class="forma-cluster">
         <button type="button">Undo</button>
-        <button type="button" popovertarget="toast-undo-archive-notice" popovertargetaction="hide" aria-label="Dismiss archive notification">Close</button>
+        <button type="button" popovertarget="toast-undo-archive-notice" popovertargetaction="hide" aria-label="Dismiss archive notification">Dismiss</button>
       </div>
     </div>
-  </aside>
+  </div>
 </forma-toast>`
     },
     {
@@ -65,15 +65,15 @@ export default {
       description: "A toggle invoker (no `popovertargetaction`) that shows and hides the same toast, and a download link inside the notification. The link is the useful content; the toast only draws attention to it.",
       html: `<forma-toast class="forma-component-tag">
   <button type="button" popovertarget="toast-export-ready-notice">Toggle export notice</button>
-  <aside class="forma-toast" id="toast-export-ready-notice" popover="manual" role="status" aria-labelledby="toast-export-ready-title">
+  <div class="forma-toast" id="toast-export-ready-notice" popover="manual" role="status" aria-labelledby="toast-export-ready-title">
     <div class="forma-toast__header">
       <div>
         <h3 class="forma-toast__title" id="toast-export-ready-title">Audit export is ready</h3>
         <p><a href="#toast-export-ready-notice">audit-2026-09.csv</a> (1,000 records)</p>
       </div>
-      <button type="button" popovertarget="toast-export-ready-notice" popovertargetaction="hide" aria-label="Dismiss export notification">Close</button>
+      <button type="button" popovertarget="toast-export-ready-notice" popovertargetaction="hide" aria-label="Dismiss export notification">Dismiss</button>
     </div>
-  </aside>
+  </div>
 </forma-toast>`
     },
     {
@@ -89,12 +89,12 @@ export default {
       description: "A single-line confirmation with no body paragraph, using the light weight for a quicker, less settled entry. Weight is presentation only and says nothing about importance.",
       html: `<forma-toast class="forma-component-tag">
   <button type="button" popovertarget="toast-light-copy-notice" popovertargetaction="show">Copy share link</button>
-  <aside class="forma-toast" id="toast-light-copy-notice" popover="manual" role="status" data-forma-motion-weight="light" aria-labelledby="toast-light-copy-title">
+  <div class="forma-toast" id="toast-light-copy-notice" popover="manual" role="status" data-forma-motion-weight="light" aria-labelledby="toast-light-copy-title">
     <div class="forma-toast__header">
       <h3 class="forma-toast__title" id="toast-light-copy-title">Link copied</h3>
-      <button type="button" popovertarget="toast-light-copy-notice" popovertargetaction="hide" aria-label="Dismiss copy notification">Close</button>
+      <button type="button" popovertarget="toast-light-copy-notice" popovertargetaction="hide" aria-label="Dismiss copy notification">Dismiss</button>
     </div>
-  </aside>
+  </div>
 </forma-toast>`
     },
     {
@@ -119,15 +119,15 @@ export default {
       },
       html: `<forma-toast class="forma-component-tag">
   <button type="button" popovertarget="toast-mobile-saved-notice" popovertargetaction="show">Save draft</button>
-  <aside class="forma-toast" id="toast-mobile-saved-notice" popover="manual" role="status" aria-labelledby="toast-mobile-saved-title">
+  <div class="forma-toast" id="toast-mobile-saved-notice" popover="manual" role="status" aria-labelledby="toast-mobile-saved-title">
     <div class="forma-toast__header">
       <div>
         <h3 class="forma-toast__title" id="toast-mobile-saved-title">Draft saved to this device and your account</h3>
         <p>You can continue on another device.</p>
       </div>
-      <button type="button" popovertarget="toast-mobile-saved-notice" popovertargetaction="hide" aria-label="Dismiss save notification">Close</button>
+      <button type="button" popovertarget="toast-mobile-saved-notice" popovertargetaction="hide" aria-label="Dismiss save notification">Dismiss</button>
     </div>
-  </aside>
+  </div>
 </forma-toast>`
     }
   ],

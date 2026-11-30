@@ -108,7 +108,8 @@ export default {
     ],
     hooks: {
       "forma-overflow-commands": "Root `details` element. Positioned relative so application enhancements can anchor to it.",
-      "forma-overflow-commands__panel": "The revealed wrapping row of commands, with a top gap under the summary. Uses `--forma-command-space` from an enclosing [[command-group]] when present."
+      "forma-overflow-commands__panel": "The revealed wrapping row of commands, with a top gap under the summary. Uses `--forma-command-space` from an enclosing [[command-group]] when present.",
+      "open": "Native open state. `[open]` changes the summary marker from + to a minus sign."
     },
     keyboard: [
       { keys: "Tab / Shift+Tab", action: "Moves to the summary, then into the revealed commands when open." },

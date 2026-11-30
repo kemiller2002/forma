@@ -34,7 +34,7 @@ export default {
     <label class="forma-choice"><input type="radio" name="special-cards-tenure" value="0-2" required><span class="forma-choice__content"><strong>0 to 2 years</strong></span></label>
     <label class="forma-choice"><input type="radio" name="special-cards-tenure" value="3-9"><span class="forma-choice__content"><strong>3 to 9 years</strong></span></label>
     <label class="forma-choice"><input type="radio" name="special-cards-tenure" value="10+"><span class="forma-choice__content"><strong>10 years or more</strong></span></label>
-    <div class="forma-special-choices" aria-label="Other responses">
+    <div class="forma-special-choices" aria-label="Other responses" role="group">
       <label class="forma-special-choice"><input type="radio" name="special-cards-tenure" value="declined"><span>Prefer not to say</span></label>
     </div>
   </fieldset>

@@ -36,7 +36,7 @@ export default {
       <label class="forma-binary-option"><input type="radio" name="binary-unknown-encryption" value="true" required><span>True</span></label>
       <label class="forma-binary-option"><input type="radio" name="binary-unknown-encryption" value="false"><span>False</span></label>
     </div>
-    <div class="forma-special-choices" aria-label="Other responses">
+    <div class="forma-special-choices" aria-label="Other responses" role="group">
       <label class="forma-special-choice"><input type="radio" name="binary-unknown-encryption" value="unknown"><span>Don't know</span></label>
     </div>
   </fieldset>

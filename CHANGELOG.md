@@ -7,6 +7,28 @@ published as GitHub release tarballs
 and to npm. Earlier releases are described in `docs/CONSUMING-FORMA.md` and
 `HANDOFF.md`.
 
+## 1.1.2
+
+Patch release (QD-004: behaviour and markup fixes; no class, attribute, token or export was added, renamed or removed). WI-0013, component defects found while documenting every component (`catalog/known-issues.json`, 41 entries before, 25 after).
+
+### Fixed
+- Disclosure: `summary` elements made `display: flex` lost their native marker, so collapsed and expanded looked the same. `.forma-overflow-commands`, `.forma-hierarchy-tree`, `.forma-hierarchy`, `.forma-navigation-shell__compact` and `.forma-fault-details` now draw a `+` / minus glyph (static, no motion).
+- Popover, menu: `margin: 0` pinned them to the viewport's top-left without anchor positioning. They now stay centred (the UA placement) and, where `position-area` is supported, open beside the invoker and flip at viewport edges. The tooltip surface got the same centred fallback.
+- Stack: spacing was applied twice (the foundation `gap` and a component-layer margin), 32px by default and 24px at `data-density="compact"`. It is now applied once: **16px by default and 8px compact**, and `--forma-stack-space` is honoured.
+- Cluster: `--forma-cluster-gap` was overridden by the component layer; it now wins over `--forma-cluster-space`.
+- `a.forma-button` is now `inline-flex`, so its 44px minimum block size applies to links as it does to buttons.
+- `dd` inside `.forma-key-value-list` and `.forma-diff-viewer` no longer keeps the browser's 40px inline-start margin.
+- Flyout: the slide-in/out direction is mirrored in right-to-left pages.
+- Marketing: the `.forma-section > * + *` child rhythm is scoped to `.forma-site`, so application pages loading `all.css` no longer get marketing spacing.
+- Canonical patterns and catalog examples: `aside` no longer carries `role="status"`/`role="alert"` (now `div`); `aria-label`/`aria-labelledby`/`aria-describedby` on role-less `div`, `span` and `pre` elements got `role="group"` or `role="region"` (or visually hidden text for the rule-builder operator and the security-posture lozenge); the fault-notification and toast dismiss buttons now read "Dismiss" (visible label equals the accessible name, WCAG 2.5.3); `main` is no longer nested in a `section` landmark (sidebar, rail, priority-stack, focus-stage, split-pane); the tabs pattern ships the panels its `aria-controls` name; the lane board is focusable; the composer is a `form`; stray literal `\n` text was removed from the emphasis-budget pattern.
+- Removed known-issue entries that were already fixed: native field disabled/read-only/invalid styling, disabled button appearance, `.forma-actions` in the application layer, and the image-choice placeholder images.
+
+### Tests
+- `tests/component-defects.test.mjs` (markup contracts across every pattern and catalog example) and `tests/browser/component-defects.spec.mjs` (rendered behaviour) fail on the pre-fix sources.
+
+### Left listed
+Items that need a new class, attribute or a visual redesign remain in `catalog/known-issues.json` for a minor release or a later work item (for example `.forma-breakout`, toast stacking and RTL placement, wizard/semantic-differential column counts, `data-tone` state styling).
+
 ## 1.1.1
 
 Patch release (QD-004: token value corrections, no new or removed names). WI-0012, systemic contrast on the secondary surface.

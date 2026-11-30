@@ -45,7 +45,7 @@ export default {
       description: "A reference the user keeps open while working. `popover=\"manual\"` disables light dismiss, so clicking the page or pressing Escape does not close it; the Close button and the invoker (which toggles) do. The popover is named by its heading through aria-labelledby.",
       html: `<forma-popover class="forma-component-tag">
   <button type="button" popovertarget="popover-manual-reference-panel">Keyboard shortcuts</button>
-  <div class="forma-popover" id="popover-manual-reference-panel" popover="manual" aria-labelledby="popover-manual-reference-panel-title">
+  <div class="forma-popover" id="popover-manual-reference-panel" popover="manual" aria-labelledby="popover-manual-reference-panel-title" role="group">
     <h2 id="popover-manual-reference-panel-title">Keyboard shortcuts</h2>
     <dl class="forma-key-value-list">
       <div><dt><kbd>N</kbd></dt><dd>New work item</dd></div>
@@ -69,7 +69,7 @@ export default {
       description: "An auto popover with more content than fits. The surface stops at `min(80dvh, 100dvh - 2rem)` and scrolls internally without scrolling the page. `data-forma-motion-weight=\"standard\"` gives the larger surface a slightly slower settle than the light default.",
       html: `<forma-popover class="forma-component-tag">
   <button type="button" popovertarget="popover-long-change-history">Change history (12)</button>
-  <div class="forma-popover" id="popover-long-change-history" popover data-forma-motion-weight="standard" aria-labelledby="popover-long-change-history-title">
+  <div class="forma-popover" id="popover-long-change-history" popover data-forma-motion-weight="standard" aria-labelledby="popover-long-change-history-title" role="group">
     <h2 id="popover-long-change-history-title">Change history</h2>
     <ol>
       <li>30 Sep 14:02 — Priority changed from Medium to High by Dana.</li>
@@ -112,7 +112,7 @@ export default {
     <p class="forma-field__description" id="popover-mobile-field-help-hint">Up to 34 letters and numbers, starting with a country code.</p>
     <button type="button" popovertarget="popover-mobile-field-help">Where do I find my IBAN?</button>
   </div>
-  <div class="forma-popover" id="popover-mobile-field-help" popover aria-labelledby="popover-mobile-field-help-title">
+  <div class="forma-popover" id="popover-mobile-field-help" popover aria-labelledby="popover-mobile-field-help-title" role="group">
     <h2 id="popover-mobile-field-help-title">Finding your IBAN</h2>
     <p>It is printed on your bank statement and shown in your banking app under account details. It starts with two letters for the country, for example DE or NL.</p>
     <button type="button" popovertarget="popover-mobile-field-help" popovertargetaction="hide">Close help</button>

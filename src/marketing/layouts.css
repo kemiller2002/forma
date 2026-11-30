@@ -58,8 +58,8 @@
     padding-inline: min(calc(var(--forma-layout-block-space) * 2), 12.5vw);
   }
 
-  .forma-section > * + * { margin-block-start: var(--forma-layout-stack-space); }
-  .forma-section > .forma-section-heading + * { margin-block-start: 0; }
+  .forma-site .forma-section > * + * { margin-block-start: var(--forma-layout-stack-space); }
+  .forma-site .forma-section > .forma-section-heading + * { margin-block-start: 0; }
 
   /* Split: primary content with a supporting column that wraps below it. */
   .forma-split {

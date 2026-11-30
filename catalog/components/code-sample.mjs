@@ -31,7 +31,7 @@ export default {
   <div class="forma-site">
     <figure class="forma-code-figure">
       <figcaption id="code-sample-long-command-caption">Download the pinned installer</figcaption>
-      <pre class="forma-code" tabindex="0" aria-labelledby="code-sample-long-command-caption"><code>curl -fsSLO https://raw.githubusercontent.com/kemiller2002/forma/v0.3.0/actions/install-presentation/install.sh</code></pre>
+      <pre class="forma-code" tabindex="0" aria-labelledby="code-sample-long-command-caption" role="region"><code>curl -fsSLO https://raw.githubusercontent.com/kemiller2002/forma/v0.3.0/actions/install-presentation/install.sh</code></pre>
     </figure>
   </div>
 </forma-code-sample>`
@@ -47,7 +47,7 @@ export default {
       <p>The workflow installs exactly what the lock pins before the site build.</p>
       <figure class="forma-code-figure">
         <figcaption id="code-sample-workflow-file-caption">.github/workflows/deploy-pages.yml</figcaption>
-        <pre class="forma-code" tabindex="0" aria-labelledby="code-sample-workflow-file-caption"><code>jobs:
+        <pre class="forma-code" tabindex="0" aria-labelledby="code-sample-workflow-file-caption" role="region"><code>jobs:
   build:
     runs-on: ubuntu-latest
     steps:
@@ -78,7 +78,7 @@ export default {
   <div class="forma-site">
     <figure class="forma-code-figure">
       <figcaption id="code-sample-mobile-lock-file-caption">forma.lock</figcaption>
-      <pre class="forma-code" tabindex="0" aria-labelledby="code-sample-mobile-lock-file-caption"><code>forma 0.3.0
+      <pre class="forma-code" tabindex="0" aria-labelledby="code-sample-mobile-lock-file-caption" role="region"><code>forma 0.3.0
 repository kemiller2002/forma
 destination assets/forma
 asset forma-marketing.css sha256:9f2c4e1a7b3d5c8e0f6a2b4d6e8f0a1c3e5b7d9f1a3c5e7b9d1f3a5c7e9b1d3f</code></pre>

@@ -31,7 +31,7 @@ export default {
       title: "Degraded read-only mode",
       description: "An error-severity banner above a workspace while the storage service is unavailable. Aegis supplied Reload as the only recovery action. Error severity keeps the standard 2px block borders.",
       html: `<forma-fault-banner class="forma-component-tag">
-  <aside class="forma-alert forma-fault-banner" role="status" data-forma-intent="banner" data-forma-severity="error" data-forma-motion-entry aria-labelledby="fault-banner-read-only-mode-title">
+  <div class="forma-alert forma-fault-banner" role="status" data-forma-intent="banner" data-forma-severity="error" data-forma-motion-entry aria-labelledby="fault-banner-read-only-mode-title">
     <div class="forma-alert__icon" aria-hidden="true">!</div>
     <div class="forma-fault-banner__body">
       <p class="forma-fault__severity">Error</p>
@@ -42,7 +42,7 @@ export default {
     <div class="forma-recovery-actions" role="group" aria-label="Recovery actions">
       <button type="button" data-forma-aegis-capability="CanReload">Reload</button>
     </div>
-  </aside>
+  </div>
 </forma-fault-banner>`
     },
     {
@@ -67,7 +67,7 @@ export default {
       title: "Critical condition with two recovery paths",
       description: "Critical severity thickens the top and bottom borders to 3px. Two Aegis capabilities are offered in the order supplied; neither is a bypass.",
       html: `<forma-fault-banner class="forma-component-tag">
-  <aside class="forma-alert forma-fault-banner" role="status" data-forma-intent="banner" data-forma-severity="critical" data-forma-motion-entry aria-labelledby="fault-banner-critical-two-actions-title">
+  <div class="forma-alert forma-fault-banner" role="status" data-forma-intent="banner" data-forma-severity="critical" data-forma-motion-entry aria-labelledby="fault-banner-critical-two-actions-title">
     <div class="forma-alert__icon" aria-hidden="true">!!</div>
     <div class="forma-fault-banner__body">
       <p class="forma-fault__severity">Critical</p>
@@ -79,7 +79,7 @@ export default {
       <button type="button" data-forma-aegis-capability="CanReauthenticate">Sign in</button>
       <button type="button" data-forma-aegis-capability="CanReload">Reload</button>
     </div>
-  </aside>
+  </div>
 </forma-fault-banner>`
     },
     {
@@ -97,7 +97,7 @@ export default {
         ]
       },
       html: `<forma-fault-banner class="forma-component-tag">
-  <aside class="forma-alert forma-fault-banner" role="status" data-forma-intent="banner" data-forma-severity="critical" data-forma-motion-entry aria-labelledby="fault-banner-mobile-diagnostics-title">
+  <div class="forma-alert forma-fault-banner" role="status" data-forma-intent="banner" data-forma-severity="critical" data-forma-motion-entry aria-labelledby="fault-banner-mobile-diagnostics-title">
     <div class="forma-alert__icon" aria-hidden="true">!!</div>
     <div class="forma-fault-banner__body">
       <p class="forma-fault__severity">Critical</p>
@@ -108,7 +108,7 @@ export default {
     <div class="forma-recovery-actions" role="group" aria-label="Recovery actions">
       <button type="button" data-forma-aegis-capability="CanRestoreSink">Reconnect diagnostics</button>
     </div>
-  </aside>
+  </div>
 </forma-fault-banner>`
     }
   ],

@@ -419,6 +419,15 @@ It exits 1 on any error. The installed package is the source of truth: its token
 
 Application-owned properties such as `--causa-*` are never reported. Keep `forma-color` for color-role pairing rules; the two validators agree on the color namespace.
 
+## 1.1.2
+
+Patch release (WI-0013): component defects. No class, attribute, token name or export changed. Two changes alter what an existing page renders, so check them when upgrading:
+
+- `.forma-stack` spacing is now applied once. It was doubled (32px by default, 24px compact); it is now 16px by default and 8px at `data-density="compact"`. Set `--forma-stack-gap` to keep a larger value.
+- `.forma-popover` and `.forma-menu` open next to their `popovertarget` invoker where CSS anchor positioning is supported, and stay centred otherwise (they were pinned to the top-left corner).
+
+Smaller fixes: visible `+`/minus markers on flex `summary` disclosures, `a.forma-button` honours the 44px minimum, `--forma-cluster-gap` works, `dd` margins in key-value and diff lists are reset, the flyout mirrors in right-to-left pages, and the marketing section rhythm is scoped to `.forma-site`. Canonical markup changed in `patterns/`: `aside role="status|alert"` became `div`, role-less `aria-label` elements gained a role, `main` is no longer inside a `section`, and the dismiss buttons read "Dismiss". If you copied those snippets, re-copy them.
+
 ## 1.1.1
 
 Patch release (WI-0012): contrast. Every foreground role documented for `surface.primary` now also reaches 4.5:1 on `surface.secondary` in every theme, computed from `tokens/forma.tokens.json` by `tests/contrast-pairs.test.mjs`. No class, attribute, token name or export changed. Two themes shift a few colour values by a few percent of lightness:

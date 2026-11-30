@@ -29,7 +29,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Button | `<forma-button>` | Actions | implemented | complete | 6 | 1 | yes | yes | yes | release-guard.test.mjs, marketing.spec.mjs | command-group, overflow-command-disclosure, menu, mobile-action-bar, cta |
 | Command group | `<forma-command-group>` | Actions | implemented | complete | 3 | 1 | yes | yes | yes | generic only | button, overflow-command-disclosure, menu, collection-toolbar, command-palette |
 | Mobile action bar | `<forma-mobile-action-bar>` | Actions | implemented | complete | 3 | 1 | yes | yes | yes | generic only | button, command-group, overflow-command-disclosure, flyout |
-| Overflow command disclosure | `<forma-overflow-command-disclosure>` | Actions | implemented | complete | 3 | 1 | yes | yes | yes | generic only | command-group, menu, disclosure, mobile-action-bar |
+| Overflow command disclosure | `<forma-overflow-command-disclosure>` | Actions | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs | command-group, menu, disclosure, mobile-action-bar |
 | Checkbox | `<forma-checkbox>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | core-controls-motion.spec.mjs, physics-motion.spec.mjs, selection-alignment.spec.mjs | switch, multi-choice, binary-choice, choice-group |
 | Combobox | `<forma-combobox>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | generic only | select, search, text-field, command-palette |
 | Date and time field | `<forma-date-time-field>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | generic only | date-range, text-field, numeric-stepper |
@@ -46,7 +46,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Text field | `<forma-text-field>` | Form inputs | implemented | complete | 5 | 1 | yes | yes | yes | pattern-contrast.spec.mjs, type-roles.spec.mjs | textarea, date-time-field, numeric-stepper, search, validation-message |
 | Textarea | `<forma-textarea>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | generic only | text-field, composer, validation-message |
 | Choice group | `<forma-choice-group>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | assessment-motion.spec.mjs, selection-alignment.spec.mjs | multi-choice, image-choice, segmented-control, ordinal-scale, binary-choice |
-| Hierarchical choice | `<forma-hierarchical-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | generic only | hierarchical-multi-choice, hierarchy-tree, choice-group, disclosure |
+| Hierarchical choice | `<forma-hierarchical-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs | hierarchical-multi-choice, hierarchy-tree, choice-group, disclosure |
 | Hierarchical multi-choice | `<forma-hierarchical-multi-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | generic only | hierarchical-choice, multi-choice, checkbox, hierarchy-tree |
 | Image choice | `<forma-image-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | generic only | choice-group, multi-choice, segmented-control, select |
 | Multi-choice | `<forma-multi-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | generic only | choice-group, checkbox, hierarchical-multi-choice, image-choice, special-choice |
@@ -63,12 +63,12 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Special choice | `<forma-special-choice>` | Assessment and survey | implemented | complete | 3 | 1 | yes | yes | yes | assessment-motion.spec.mjs, assessment.spec.mjs | ordinal-scale, multi-choice, choice-group |
 | Survey progress | `<forma-survey-progress>` | Assessment and survey | implemented | complete | 3 | 1 | yes | yes | yes | generic only | progress-bar, wizard, question |
 | Symbol rating | `<forma-symbol-rating>` | Assessment and survey | implemented | complete | 3 | 1 | yes | yes | yes | assessment-motion.spec.mjs | ordinal-scale, image-choice, semantic-differential |
-| Hierarchy tree | `<forma-hierarchy-tree>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | generic only | scope-trail, hierarchical-choice, disclosure, navigation-shell |
-| Navigation shell | `<forma-navigation-shell>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | generic only | workspace-shell, sidebar, flyout, skip-link |
+| Hierarchy tree | `<forma-hierarchy-tree>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs | scope-trail, hierarchical-choice, disclosure, navigation-shell |
+| Navigation shell | `<forma-navigation-shell>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs | workspace-shell, sidebar, flyout, skip-link |
 | Pagination | `<forma-pagination>` | Navigation | implemented | complete | 4 | 1 | yes | yes | yes | generic only | collection-toolbar, data-grid, wizard |
 | Scope trail | `<forma-scope-trail>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | generic only | hierarchy-tree, spatial-canvas, provenance-trail, pagination |
 | Skip link | `<forma-skip-link>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, marketing.spec.mjs | marketing-shell, site-header, visually-hidden |
-| Tabs | `<forma-tabs>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | generic only | segmented-control, navigation-shell, wizard, disclosure |
+| Tabs | `<forma-tabs>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.test.mjs | segmented-control, navigation-shell, wizard, disclosure |
 | Wizard | `<forma-wizard>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | operational-mobile.spec.mjs | survey-progress, steps, readiness-checklist, tabs |
 | Alert | `<forma-alert>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | generic only | toast, callout, operation-status, fault-banner |
 | Batch outcome | `<forma-batch-outcome>` | Feedback and status | implemented | complete | 3 | 1 | yes | yes | yes | application-ui.spec.mjs | operation-status, progress-bar, approval-quorum |
@@ -93,18 +93,18 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Fault | `<forma-fault>` | Faults and recovery | implemented | complete | 4 | 1 | yes | yes | yes | generic only | fault-inline, fault-notification, fault-banner, fault-blocking, recovery-actions, alert |
 | Fault banner | `<forma-fault-banner>` | Faults and recovery | implemented | complete | 4 | 1 | yes | yes | yes | generic only | alert, fault-notification, fault-blocking, diagnostic-status |
 | Fault blocking | `<forma-fault-blocking>` | Faults and recovery | implemented | complete | 3 | 1 | yes | yes | yes | generic only | dialog, fault-banner, recovery-actions, fault-details |
-| Fault details | `<forma-fault-details>` | Faults and recovery | implemented | complete | 3 | 1 | yes | yes | yes | generic only | disclosure, key-value-list, fault-reference |
+| Fault details | `<forma-fault-details>` | Faults and recovery | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs | disclosure, key-value-list, fault-reference |
 | Fault inline | `<forma-fault-inline>` | Faults and recovery | implemented | complete | 4 | 1 | yes | yes | yes | pattern-contrast.spec.mjs | fault, validation-message, fault-summary, fault-notification |
 | Fault notification | `<forma-fault-notification>` | Faults and recovery | implemented | complete | 4 | 1 | yes | yes | yes | aegis-faults.spec.mjs | toast, fault-banner, fault-inline, fault |
 | Fault reference | `<forma-fault-reference>` | Faults and recovery | implemented | complete | 3 | 1 | yes | yes | yes | generic only | identifier, fault-details, fault |
 | Fault summary | `<forma-fault-summary>` | Faults and recovery | implemented | complete | 3 | 1 | yes | yes | yes | aegis-faults.spec.mjs | validation-summary, fault-inline, fault |
 | Recovery actions | `<forma-recovery-actions>` | Faults and recovery | implemented | complete | 3 | 1 | yes | yes | yes | generic only | button, command-group, fault, fault-blocking |
-| Action menu | `<forma-menu>` | Overlays and disclosure | implemented | complete | 3 | 1 | yes | yes | yes | surface-fade.spec.mjs | popover, overflow-command-disclosure, command-group, command-palette, select |
+| Action menu | `<forma-menu>` | Overlays and disclosure | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs, surface-fade.spec.mjs | popover, overflow-command-disclosure, command-group, command-palette, select |
 | Dialog | `<forma-dialog>` | Overlays and disclosure | implemented | complete | 3 | 1 | yes | yes | yes | css-source.test.mjs, overlay-motion.spec.mjs | flyout, popover, fault-blocking, button, toast |
 | Disclosure | `<forma-disclosure>` | Overlays and disclosure | implemented | complete | 3 | 1 | yes | yes | yes | progressive-motion.spec.mjs | overview-disclosure, overflow-command-disclosure, tabs, popover |
 | Flyout | `<forma-flyout>` | Overlays and disclosure | implemented | complete | 3 | 1 | yes | yes | yes | css-source.test.mjs, flyout-containment.spec.mjs, overlay-motion.spec.mjs | dialog, sidebar, split-pane, popover, mobile-action-bar |
 | Overview disclosure | `<forma-overview-disclosure>` | Overlays and disclosure | implemented | complete | 3 | 1 | yes | yes | yes | generic only | disclosure, verification-frame, state-survivability, status-lozenge, freshness |
-| Popover | `<forma-popover>` | Overlays and disclosure | implemented | complete | 3 | 1 | yes | yes | yes | surface-fade.spec.mjs | tooltip, menu, dialog, disclosure |
+| Popover | `<forma-popover>` | Overlays and disclosure | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs, surface-fade.spec.mjs | tooltip, menu, dialog, disclosure |
 | Tooltip / contextual hint | `<forma-tooltip>` | Overlays and disclosure | implemented | complete | 3 | 1 | yes | yes | yes | surface-fade.spec.mjs, tooltip.spec.mjs | popover, text-field, visually-hidden, callout |
 | Bounded overflow | `<forma-bounded-overflow>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | dense-ledger, comparison-grid, data-grid, code-sample |
 | Cluster | `<forma-cluster>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | generic only | stack, command-group, status-lozenge, switcher |
@@ -118,7 +118,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Priority stack | `<forma-priority-stack>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | focus-stage, responsive-grid, switcher, stack |
 | Rail | `<forma-rail>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | sidebar, focus-stage, switcher, workspace-shell |
 | Responsive grid | `<forma-responsive-grid>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | grid, mosaic, priority-stack, dashboard-grid |
-| Section | `<forma-section>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | generic only | section-heading, container, hero, surface |
+| Section | `<forma-section>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | component-defects.test.mjs | section-heading, container, hero, surface |
 | Sidebar | `<forma-sidebar>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | composition.spec.mjs | rail, switcher, split-pane, workspace-shell |
 | Split | `<forma-split>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | switcher, hero, split-pane, container |
 | Stack | `<forma-stack>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | generic only | cluster, grid, surface, prose |
@@ -155,7 +155,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Work queue | `<forma-work-queue>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | application-ui.spec.mjs | feed-item, obligation-panel, readiness-checklist, operation-status |
 | Approval quorum | `<forma-approval-quorum>` | Workflow and diagrams | implemented | complete | 3 | 1 | yes | yes | yes | application-ui.spec.mjs | readiness-checklist, provenance-trail, batch-outcome |
 | Diagram | `<forma-diagram>` | Workflow and diagrams | implemented | complete | 6 | 1 | yes | yes | yes | diagram-m2.spec.mjs, diagram-nontext-contrast.spec.mjs, diagram.spec.mjs, workflow-embed.spec.mjs, workflow-static.spec.mjs | lane-board, spatial-canvas, provenance-trail, relationship-index |
-| Lane board | `<forma-lane-board>` | Workflow and diagrams | implemented | complete | 3 | 1 | yes | yes | yes | generic only | work-queue, ranking, reorder-states, diagram |
+| Lane board | `<forma-lane-board>` | Workflow and diagrams | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.test.mjs | work-queue, ranking, reorder-states, diagram |
 | Spatial canvas | `<forma-spatial-canvas>` | Workflow and diagrams | implemented | complete | 3 | 1 | yes | yes | yes | machine-operability.spec.mjs | diagram, scope-trail, relationship-index, bounded-overflow |
 | Character grid | `<forma-character-grid>` | Command and keyboard-first | implemented | complete | 4 | 1 | yes | yes | yes | character-grid-3270.spec.mjs, character-grid-field.spec.mjs, character-grid-helpers.mjs, character-grid-keys-status.spec.mjs, character-grid-reveal.spec.mjs, character-grid-selection.spec.mjs, character-grid-verification.spec.mjs, character-grid-workflow.spec.mjs, character-grid.spec.mjs | character-grid-field, character-grid-keys, character-grid-status, character-grid-3270, data-grid |
 | Character grid 3270 profile | `<forma-character-grid-3270>` | Command and keyboard-first | implemented | complete | 4 | 1 | yes | yes | yes | generic only | character-grid, character-grid-workflow, character-grid-status |
@@ -166,12 +166,12 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Character grid status | `<forma-character-grid-status>` | Command and keyboard-first | implemented | complete | 4 | 1 | yes | yes | yes | generic only | character-grid, character-grid-field, character-grid-keys, alert |
 | Character grid workflow | `<forma-character-grid-workflow>` | Command and keyboard-first | implemented | complete | 3 | 1 | yes | yes | yes | generic only | character-grid-3270, character-grid-keys, character-grid-status, wizard |
 | Command palette | `<forma-command-palette>` | Command and keyboard-first | implemented | complete | 4 | 1 | yes | yes | yes | operational-mobile.spec.mjs | dialog, menu, combobox, search |
-| Composer | `<forma-composer>` | Human–agent interaction | implemented | complete | 3 | 1 | yes | yes | yes | generic only | conversation, understanding, textarea, file-upload |
+| Composer | `<forma-composer>` | Human–agent interaction | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.test.mjs | conversation, understanding, textarea, file-upload |
 | Conversation | `<forma-conversation>` | Human–agent interaction | implemented | complete | 3 | 1 | yes | yes | yes | generic only | composer, understanding, handoff-summary, timeline |
 | Handoff summary | `<forma-handoff-summary>` | Human–agent interaction | implemented | complete | 3 | 1 | yes | yes | yes | generic only | understanding, verification-frame, conversation, facts |
 | Understanding review | `<forma-understanding>` | Human–agent interaction | implemented | complete | 3 | 1 | yes | yes | yes | generic only | composer, conflict-review, readiness-checklist, handoff-summary |
 | Attention path | `<forma-attention-path>` | Attention and verification | implemented | complete | 3 | 1 | yes | yes | yes | generic only | emphasis-budget, verification-frame, overview-disclosure, priority-stack |
-| Emphasis budget | `<forma-emphasis-budget>` | Attention and verification | implemented | complete | 3 | 1 | yes | yes | yes | emphasis-budget.spec.mjs | attention-path, verification-frame, priority-stack, callout |
+| Emphasis budget | `<forma-emphasis-budget>` | Attention and verification | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.test.mjs, emphasis-budget.spec.mjs | attention-path, verification-frame, priority-stack, callout |
 | Verification frame | `<forma-verification-frame>` | Attention and verification | implemented | complete | 3 | 1 | yes | yes | yes | visual-engineering-verification.spec.mjs | identifier, attention-path, readiness-checklist, understanding |
 | Security blockers | `<forma-security-blockers>` | Security posture | implemented | complete | 3 | 1 | yes | yes | yes | generic only | security-posture, security-unknown, security-invariant-result, obligation-panel |
 | Security evidence age | `<forma-security-evidence-age>` | Security posture | implemented | complete | 3 | 1 | yes | yes | yes | generic only | freshness, security-evidence-chain, security-state-matrix |
@@ -186,12 +186,12 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Call to action | `<forma-cta>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, marketing-containment.spec.mjs | hero, button, section |
 | Callout | `<forma-callout>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | callout.spec.mjs | prose, alert, cta |
 | Card grid | `<forma-card-grid>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, site-css-policy.test.mjs, marketing-containment.spec.mjs, marketing.spec.mjs | facts, entry-index, metric-card, surface |
-| Code sample | `<forma-code-sample>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | generic only | prose, steps, diff-viewer, identifier |
+| Code sample | `<forma-code-sample>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.test.mjs | prose, steps, diff-viewer, identifier |
 | Documentation layout | `<forma-documentation-layout>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, marketing.spec.mjs | prose, marketing-shell, sidebar, rail |
 | Entry index | `<forma-entry-index>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | generic only | card-grid, steps, relationship-index |
 | Facts | `<forma-facts>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | generic only | card-grid, key-value-list, metric-card, hero |
 | Hero | `<forma-hero>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, marketing.spec.mjs | section-heading, facts, text-roles, split |
-| Marketing shell | `<forma-marketing-shell>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | application-ui.spec.mjs, marketing.spec.mjs, type-roles.spec.mjs | site-header, site-footer, skip-link, documentation-layout, workspace-shell |
+| Marketing shell | `<forma-marketing-shell>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.test.mjs, application-ui.spec.mjs, marketing.spec.mjs, type-roles.spec.mjs | site-header, site-footer, skip-link, documentation-layout, workspace-shell |
 | Prose | `<forma-prose>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | generic only | callout, code-sample, documentation-layout, measure |
 | Section heading | `<forma-section-heading>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | generic only | hero, section, text-roles |
 | Site footer | `<forma-site-footer>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, marketing.spec.mjs | site-header, marketing-shell, cta |
@@ -281,44 +281,28 @@ Recorded from reading every pattern and its CSS during the catalog upgrade (WI-0
 
 | Component | Issue | Location |
 | --- | --- | --- |
-| alert, fault-banner, fault-notification, toast | aside elements carry role="status" or role="alert", which ARIA in HTML does not allow on aside (axe aria-allowed-role). | patterns/alert.html, patterns/fault-banner.html, patterns/fault-notification.html, patterns/toast.html |
-| text-field, textarea, date-time-field, select | Native inputs have no Forma styling for :disabled, :read-only, [aria-invalid] or :user-invalid; author colors also override the browser's disabled look, so a disabled field looks enabled. | src/styles/foundations.css (input/textarea/select rule) |
-| button | Application-layer disabled buttons look enabled apart from losing hover; a.forma-button stays inline so its 44px min-block-size does not apply; .forma-actions ships only in the marketing stylesheet. | src/styles/foundations.css:59-90; src/marketing/components.css:191 |
-| popover, menu, tooltip | Surfaces have margin: 0 and no anchor positioning fallback, so without CSS anchor positioning they open at the viewport's top-left corner. | src/styles/components.css (.forma-popover, .forma-menu, .forma-tooltip__surface) |
-| overflow-command-disclosure, hierarchical-choice, hierarchy-tree, navigation-shell, fault-details | summary elements use display: flex, which removes the native disclosure marker; collapsed and expanded look the same. | src/styles/components.css (.forma-overflow-commands > summary, .forma-hierarchy-tree, .forma-navigation-shell__compact, .forma-fault-details > summary); src/styles/assessment.css (.forma-hierarchy summary) |
-| stack | Spacing is doubled: the foundation gap and the component-layer margin-block-start both apply (32px by default, 24px with data-density=compact). | src/styles/foundations.css (.forma-stack); src/styles/components.css (.forma-stack > * + *) |
-| cluster, switcher | --forma-cluster-gap is overridden by the component layer's --forma-cluster-space; --forma-switcher-threshold is declared but never used. | src/styles/components.css (.forma-cluster, .forma-switcher) |
-| section | .forma-section > * + * child rhythm is not scoped to .forma-site, so application pages loading all.css get marketing spacing. | src/marketing/layouts.css:56 |
+| switcher | --forma-switcher-threshold is declared but never used. | src/styles/components.css (.forma-switcher) |
 | container | .forma-breakout does not break out of a narrower container; it is min(100%, 90rem) of its parent. | src/styles/foundations.css (.forma-breakout) |
-| sidebar, rail, priority-stack, focus-stage | Canonical patterns place <main> inside <section>. | patterns/sidebar.html, patterns/rail.html, patterns/priority-stack.html, patterns/focus-stage.html |
-| key-value-list, diff-viewer | dd keeps the browser's 40px inline-start margin, indenting values even when stacked on phones. | src/styles/components.css (.forma-key-value-list, .forma-diff-viewer) |
 | data-grid | thead is hidden at 30rem and below, which also hides the sort buttons on phones. | src/styles/components.css (.forma-data-grid narrow rule) |
 | fault-notification, toast | Fixed bottom-right placement with physical offsets (not mirrored in RTL) and no stacking; several open notifications overlap. The documentation site contains them per example with contain: layout. | src/styles/components.css (.forma-toast, .forma-fault-notification) |
-| fault-notification | Dismiss button shows "Close" but is named "Dismiss notification" (WCAG 2.5.3 Label in Name). | patterns/fault-notification.html |
-| fault-inline, status-lozenge, date-range, rule-builder, question, security-posture | aria-label, aria-labelledby or aria-describedby on an element with no role, which ARIA does not reliably expose. | patterns/fault-inline.html, patterns/status-lozenge.html, patterns/date-range.html, patterns/rule-builder.html, patterns/question.html, patterns/security-posture.html |
 | numeric-stepper, slider, combobox | Help text sits inside the wrapping label (becoming part of the accessible name) or is not linked with aria-describedby. | patterns/numeric-stepper.html, patterns/slider.html, patterns/combobox.html |
 | combobox | The indicator glyph overlaps long typed text; no padding is reserved for it. | src/styles/components.css (.forma-combobox__indicator) |
 | file-upload | The visually hidden file input gives no visible focus on its label.forma-button; .forma-file-upload__drop is not position: relative. | src/styles/components.css (.forma-file-upload__drop) |
 | image-choice | The selected media card differs only by border and background color (the indicator is removed). | src/styles/assessment.css (.forma-choice--media::before) |
-| image-choice | The canonical pattern referenced nonexistent /path/to/*.png images. Fixed in WI-0011 with inline SVG data URIs. | patterns/image-choice.html |
 | alert, feed-item, security-posture, readiness-checklist, best-worst, selection status, range-entry, rule-builder | State attributes used by patterns are not styled: data-tone on alert, data-state="warning"/"danger" on status lozenges, readiness incomplete/warning, data-forma-state on best-worst, selection status and range-entry status, data-forma-operator on rule groups. | patterns/*.html; src/styles/*.css |
 | status-lozenge, entry-index | white-space: nowrap can overflow at 320px with long labels. | src/styles/components.css (.forma-status-lozenge); src/marketing/components.css (.forma-index__link) |
 | badge, entry-index, site-footer, navigation-shell | Link targets are about 24–34px tall rather than approximately 44px. | src/marketing/components.css (a.forma-badge, .forma-index__link, .forma-site-footer__nav a); src/styles/components.css (.forma-navigation-shell__compact) |
 | navigation-shell, path-summary | aria-current (page/step) has no visual styling. | src/styles/components.css |
-| tabs | The canonical pattern's aria-controls point at panels that do not exist; unselected tabs get no hover or press feedback. | patterns/tabs.html; src/styles/components.css (.forma-tabs) |
+| tabs | Unselected tabs get no hover or press feedback. | src/styles/components.css (.forma-tabs) |
 | wizard | The completed-step check glyph overlaps the step number; the step rail is hard-coded to four columns; the header progress has no accent color. | src/styles/components.css (.forma-wizard) |
 | semantic-differential | Hard-coded to seven columns. | src/styles/assessment.css |
-| flyout | Logical inset but physical translate, so the slide direction is wrong in right-to-left pages. | src/styles/components.css (.forma-flyout) |
 | mobile-action-bar | The primary action is indistinguishable in forced colors; the pattern wraps actions in a nav landmark. | src/styles/components.css; patterns/mobile-action-bar.html |
 | command-palette | The canonical pattern is a non-modal open dialog that shows an Esc hint, but Escape only closes modal dialogs; headings are styled only as h3/h4. | patterns/command-palette.html; src/styles/components.css |
 | character-grid-selection | A validation-severity message uses role=status; requirements/CHARACTER-GRID.md says validation and error use role=alert. | patterns/character-grid-selection.html |
-| code-sample | The pre is named with aria-labelledby but has no role. | patterns/code-sample.html |
 | card-grid | A linked card's stretched ::after covers the card, so a second link or control inside it is unreachable by pointer. | src/marketing/components.css (.forma-card__link) |
 | visually-hidden | Two near-duplicate utilities (.forma-visually-hidden and .forma-sr-only) with different clipping; neither reveals on focus. | src/styles/components.css; src/styles/assessment.css |
 | security-evidence-chain, security-posture | Default figure margin is not reset (about 40px inset at 320px); the posture blockers list has a border but no padding. | src/styles/components.css |
 | security family | requirements/TUTELA-SECURITY-RESULTS.md names classes that do not exist (forma-unknown-result, forma-exception-status, forma-evidence-chain, forma-boundary-map). | requirements/TUTELA-SECURITY-RESULTS.md |
 | marketing family | requirements/MARKETING-PRESENTATION.md mentions a hover lift that the CSS does not implement (the text looks stale). | requirements/MARKETING-PRESENTATION.md |
 | workspace-shell | The inspector column and its gap are always reserved, leaving an empty column when a shell has no inspector. | src/styles/components.css (.forma-workspace-shell) |
-| lane-board | The board scrolls sideways and has a :focus-visible style, but the canonical pattern has no tabindex, so keyboard users cannot focus it to scroll. | patterns/lane-board.html |
 | key-value-list | Reflows only at a viewport breakpoint, so in a narrow column on a wide screen it can overflow by a few pixels. | src/styles/components.css (.forma-key-value-list) |
-| composer, spatial-canvas, emphasis-budget | composer's submit button has no form; aria-label on role-less divs in composer and spatial-canvas; emphasis-budget pattern contains literal \n text nodes. | patterns/composer.html, patterns/spatial-canvas.html, patterns/emphasis-budget.html |

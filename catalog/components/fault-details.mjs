@@ -126,7 +126,8 @@ export default {
       "forma-fault-details": "Root native details element with top and bottom borders.",
       "forma-fault-details__content": "Wrapper for the expanded content with bottom padding.",
       "forma-fault-details__list": "Description list of approved term/value pairs; each pair is a div laid out as a two-column grid (terms at least 7rem) that stacks below 48rem.",
-      "forma-fault-details__boundary": "Optional small note stating that only approved, sanitized values appear."
+      "forma-fault-details__boundary": "Optional small note stating that only approved, sanitized values appear.",
+      "open": "Native open state. `[open]` changes the summary marker from + to a minus sign."
     },
     keyboard: [
       { keys: "Tab / Shift+Tab", action: "Moves focus to and from the summary." },

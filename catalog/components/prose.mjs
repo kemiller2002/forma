@@ -41,7 +41,7 @@ export default {
       <p>Record the version and checksum of every asset in <code>forma.lock</code>, then install exactly what it pins.</p>
       <figure class="forma-code-figure">
         <figcaption id="prose-guide-with-code-caption">Install what the lock pins</figcaption>
-        <pre class="forma-code" tabindex="0" aria-labelledby="prose-guide-with-code-caption"><code>bash install.sh</code></pre>
+        <pre class="forma-code" tabindex="0" aria-labelledby="prose-guide-with-code-caption" role="region"><code>bash install.sh</code></pre>
       </figure>
       <aside class="forma-callout" data-forma-callout="note" aria-labelledby="prose-guide-with-code-note">
         <p class="forma-callout__label" id="prose-guide-with-code-note">Note</p>

@@ -107,7 +107,7 @@ export default {
       <label class="forma-ordinal-option"><input type="radio" name="ordinal-mobile-oncall" value="6"><span class="forma-ordinal-option__marker" aria-hidden="true">6</span><span class="forma-ordinal-option__label">Agree</span></label>
       <label class="forma-ordinal-option"><input type="radio" name="ordinal-mobile-oncall" value="7"><span class="forma-ordinal-option__marker" aria-hidden="true">7</span><span class="forma-ordinal-option__label">Strongly agree</span></label>
     </div>
-    <div class="forma-special-choices" aria-label="Other responses">
+    <div class="forma-special-choices" aria-label="Other responses" role="group">
       <label class="forma-special-choice"><input type="radio" name="ordinal-mobile-oncall" value="na"><span>Not applicable: I am not on call</span></label>
     </div>
   </fieldset>

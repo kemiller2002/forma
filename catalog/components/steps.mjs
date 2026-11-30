@@ -41,7 +41,7 @@ export default {
         </div>
         <figure class="forma-code-figure">
           <figcaption id="steps-install-procedure-code">Collect a baseline</figcaption>
-          <pre class="forma-code" tabindex="0" aria-labelledby="steps-install-procedure-code"><code>example-quality collect --baseline</code></pre>
+          <pre class="forma-code" tabindex="0" aria-labelledby="steps-install-procedure-code" role="region"><code>example-quality collect --baseline</code></pre>
         </figure>
       </div>
     </section>

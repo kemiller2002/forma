@@ -104,7 +104,8 @@ export default {
       "forma-navigation-shell__compact": "Native details disclosure shown at or below 48rem; its summary is a 44px row.",
       "forma-navigation-shell__content": "The content region (normally the page's main element). It can shrink to avoid overflow.",
       "--forma-navigation-width": "Width track of the navigation column. Default `minmax(11rem, 16rem)`.",
-      "--forma-navigation-space": "Gap between navigation and content. Default 1rem."
+      "--forma-navigation-space": "Gap between navigation and content. Default 1rem.",
+      "open": "Native open state. `[open]` changes the summary marker from + to a minus sign."
     },
     keyboard: [
       { keys: "Tab / Shift+Tab", action: "Moves through the visible navigation links, then into the content." },

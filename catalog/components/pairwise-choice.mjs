@@ -73,7 +73,7 @@ export default {
         <span>Stay within the current infrastructure budget.</span>
       </label>
     </div>
-    <div class="forma-special-choices" aria-label="Other responses">
+    <div class="forma-special-choices" aria-label="Other responses" role="group">
       <label class="forma-special-choice"><input type="radio" name="pairwise-tie-priority" value="no-preference"><span>No preference</span></label>
     </div>
   </fieldset>

@@ -36,7 +36,7 @@ export default {
       </div>
       <figure class="forma-code-figure">
         <figcaption id="split-product-code-sample-caption">forma.lock</figcaption>
-        <pre class="forma-code" tabindex="0" aria-labelledby="split-product-code-sample-caption"><code>forma 0.3.0
+        <pre class="forma-code" tabindex="0" aria-labelledby="split-product-code-sample-caption" role="region"><code>forma 0.3.0
 destination assets/forma</code></pre>
       </figure>
     </div>
