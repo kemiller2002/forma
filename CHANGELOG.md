@@ -7,6 +7,18 @@ published as GitHub release tarballs
 and to npm. Earlier releases are described in `docs/CONSUMING-FORMA.md` and
 `HANDOFF.md`.
 
+## 1.1.1
+
+Patch release (QD-004: token value corrections, no new or removed names). WI-0012, systemic contrast on the secondary surface.
+
+### Fixed
+- Every foreground role documented for `surface.primary` (`text.secondary`, `text.muted`, `accent.primary`, `accent.secondary`, `accent.hover`, `status.success|warning|danger|info`) now reaches 4.5:1 on `surface.secondary` in all 18 themes and both example brands. The default `light` and `dark` themes already passed; the failures were in two themes: `warm-earth` (`accent.primary` 4.44:1; status success 4.26, warning 4.18, danger 4.17, info 4.36) and `muted-professional` (`accent.secondary` 4.28:1; status danger 4.46, warning 4.48).
+- Token changes: `primitive.color.comp-rust` `#9a3f19` to `#963d18`, `primitive.color.muted-teal` `#356b64` to `#32665f`; new primitives `status-success-on-tint`, `status-warning-on-tint`, `status-danger-on-tint`, `status-info-on-tint` (`#1d653a`, `#804c00`, `#a42d27`, `#225b91`) used by the status roles of `warm-earth` and `muted-professional` only. Minimum ratios 4.60:1 to 4.66:1.
+- Removed the stale known issue about links in `.forma-surface` at about 4.38:1; the component layer already re-pairs them (FORMA-A11Y-002).
+
+### Tests
+- `tests/contrast-pairs.test.mjs` adds the `surface-secondary` pairs to the documented pair table and checks that table against `tokens/forma.tokens.json` directly, in every semantic theme, so a regression fails before a build. It also asserts `text-secondary` and `accent-primary` on `surface-secondary` explicitly.
+
 ## 1.1.0
 
 Minor release (QD-004: new classes, attributes, tokens and package exports; no removals). Application UI additions from a consumer audit (forma#186, #199 to #207; work item WI-0064).

@@ -419,6 +419,16 @@ It exits 1 on any error. The installed package is the source of truth: its token
 
 Application-owned properties such as `--causa-*` are never reported. Keep `forma-color` for color-role pairing rules; the two validators agree on the color namespace.
 
+## 1.1.1
+
+Patch release (WI-0012): contrast. Every foreground role documented for `surface.primary` now also reaches 4.5:1 on `surface.secondary` in every theme, computed from `tokens/forma.tokens.json` by `tests/contrast-pairs.test.mjs`. No class, attribute, token name or export changed. Two themes shift a few colour values by a few percent of lightness:
+
+- `warm-earth`: `accent.primary` (`comp-rust`) `#9a3f19` to `#963d18`; the four status roles use new `status-*-on-tint` primitives.
+- `muted-professional`: `accent.secondary` (`muted-teal`, also used by `neutral-editorial`) `#356b64` to `#32665f`; the four status roles use the same `status-*-on-tint` primitives.
+- `complementary-energy` also picks up the darker `comp-rust`.
+
+Applications that pin colours copied from these themes should re-copy them; applications that consume the tokens need no change. The component-level re-pairing on `.forma-surface` is unchanged and still applies.
+
 ## 1.1.0
 
 Minor release: application UI additions requested by a consumer audit of

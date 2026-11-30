@@ -83,7 +83,12 @@ const PAIRS = [
   ...["text-primary", "text-heading", "text-secondary", "text-on-secondary-surface", "accent-primary", "accent-secondary",
     "text-muted", "accent-hover", "status-success", "status-warning", "status-danger", "status-info"]
     .map((foreground) => [foreground, "surface-primary", 4.5]),
-  ...["text-primary", "text-heading", "text-on-secondary-surface"].map((foreground) => [foreground, "surface-secondary", 4.5]),
+  // WI-0012: every foreground role documented for surface-primary also holds
+  // on surface-secondary, so text-secondary and the accent roles no longer
+  // depend on the component-level re-pairing alone.
+  ...["text-primary", "text-heading", "text-secondary", "text-on-secondary-surface", "accent-primary", "accent-secondary",
+    "text-muted", "accent-hover", "status-success", "status-warning", "status-danger", "status-info"]
+    .map((foreground) => [foreground, "surface-secondary", 4.5]),
   ["text-primary", "surface-elevated", 4.5],
   ["text-inverse", "surface-inverse", 4.5],
   // Application surface roles (forma#201). Pairings are explicit: secondary
@@ -148,9 +153,56 @@ test("every documented token pair meets its WCAG AA minimum in every theme and b
   assert.deepEqual(failures, []);
 });
 
-test("the token pair that failed in 0.3.0 is not a documented pair", () => {
-  // Documents the root cause: graphite on stone is below AA, which is why
-  // secondary text must be re-paired on the secondary surface.
+test("the 0.3.0 graphite-on-stone pair stays below AA and is not used by any theme", () => {
+  // The 0.3.0 failure: #686d68 on #e3e0d7 is 4.0:1. The component layer still
+  // re-pairs text on the secondary surface; the tokens now also pass directly.
   assert.ok(contrast("#686d68", "#e3e0d7") < 4.5);
-  assert.ok(!PAIRS.some(([foreground, background]) => foreground === "text-secondary" && background === "surface-secondary"));
+});
+
+// WI-0012: the same pairs computed from the token SOURCE (not the compiled
+// CSS), so a regression in tokens/forma.tokens.json fails before any build.
+function resolveSourceThemes() {
+  const tokens = JSON.parse(read("tokens/forma.tokens.json"));
+  const lookup = (reference) => reference.slice(1, -1).split(".").reduce((node, key) => node?.[key], tokens);
+  const hexOf = (value, seen = 0) => {
+    assert.ok(seen < 8, `alias loop at ${JSON.stringify(value)}`);
+    if (typeof value === "string" && value.startsWith("{")) return hexOf(lookup(value)?.$value, seen + 1);
+    return value?.hex?.toLowerCase();
+  };
+  return Object.entries(tokens.semantic).map(([theme, body]) => {
+    const colors = {};
+    for (const [group, roles] of Object.entries(body.color)) {
+      for (const [role, token] of Object.entries(roles)) {
+        const hex = hexOf(token.$value);
+        if (/^#[0-9a-f]{6}$/.test(hex ?? "")) colors[`${group}-${role}`] = hex;
+      }
+    }
+    return { id: theme, colors };
+  });
+}
+
+test("every documented token pair meets its WCAG AA minimum in every theme of the token source", () => {
+  const themes = resolveSourceThemes();
+  assert.ok(themes.length >= 18, "expected every semantic theme in the token source");
+  const failures = [];
+  let checked = 0;
+  for (const { id, colors } of themes) {
+    for (const [foreground, background, minimum] of PAIRS) {
+      if (!colors[foreground] || !colors[background]) continue;
+      checked += 1;
+      const ratio = contrast(colors[foreground], colors[background]);
+      if (ratio + 1e-4 < minimum) failures.push(`${id}: ${foreground} ${colors[foreground]} on ${background} ${colors[background]} = ${ratio.toFixed(2)}:1 < ${minimum}:1`);
+    }
+  }
+  assert.ok(checked > themes.length * 20, `only ${checked} pairs checked; the source resolver is not reading the roles`);
+  assert.deepEqual(failures, []);
+});
+
+test("text-secondary and accent-primary reach 4.5:1 on surface-secondary in every theme", () => {
+  for (const { id, colors } of resolveSourceThemes()) {
+    for (const role of ["text-secondary", "accent-primary"]) {
+      assert.ok(colors[role] && colors["surface-secondary"], `${id} lacks ${role} or surface-secondary`);
+      assert.ok(contrast(colors[role], colors["surface-secondary"]) >= 4.5, `${id}: ${role} on surface-secondary`);
+    }
+  }
 });

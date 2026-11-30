@@ -37,11 +37,6 @@
       "location": "src/styles/components.css (.forma-cluster, .forma-switcher)"
     },
     {
-      "component": "surface",
-      "issue": "Links inside .forma-surface use the primary accent on the secondary surface at about 4.38:1, below 4.5:1.",
-      "location": "src/styles/foundations.css (.forma-surface)"
-    },
-    {
       "component": "section",
       "issue": ".forma-section > * + * child rhythm is not scoped to .forma-site, so application pages loading all.css get marketing spacing.",
       "location": "src/marketing/layouts.css:56"
