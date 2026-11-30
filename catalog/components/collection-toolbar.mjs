@@ -32,7 +32,14 @@ export default {
   examples: [
     {
       id: "active-filters",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "disclosure", name: "Filters 2 active", expect: { open: true } },
+          { role: "button", name: "Clear filters", expect: { announce: "Demo 1: “Clear filters” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Search term with active filters",
       description: "A search term and two applied filters. The filter panel is closed, but its summary text states \"2 active\", so the state stays visible. On wide screens the panel, when opened, is positioned over the content below the toolbar.",
       html: `<forma-collection-toolbar class="forma-component-tag">

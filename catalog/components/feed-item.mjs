@@ -23,11 +23,24 @@ export default {
       "Below 30rem the grid becomes one column and the meta row aligns to the start."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Review", expect: { announce: "Demo 1: “Review” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "mention-with-actions",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Reply to Priya Raman on INV-1042", expect: { announce: "Demo 1: “Reply to Priya Raman on INV-1042” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Mark Priya Raman's mention as read", expect: { announce: "Demo 2: “Mark Priya Raman's mention as read” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mention with several actions",
       description: "A comment mention with two owned actions. The buttons name the item they act on, because many feed items can carry a Reply button.",
       html: `<forma-feed-item class="forma-component-tag">
@@ -68,7 +81,13 @@ export default {
     },
     {
       id: "feed-list-long-title",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Examiner la validation du rapport trimestriel", expect: { announce: "Demo 1: “Examiner la validation du rapport trimestriel” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Feed list with a long title",
       description: "Several items stacked in a labelled section. A long, translated title wraps in the start column while the meta column keeps its natural width.",
       html: `<forma-feed-item class="forma-component-tag">
@@ -99,7 +118,13 @@ export default {
     },
     {
       id: "mobile-feed-item",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "View blocked checks for rel-2026.09.29", expect: { announce: "Demo 1: “View blocked checks for rel-2026.09.29” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile feed item",
       description: "A blocked deployment item at phone width. Status and time move under the title; the summary and action follow in reading order.",
       mobile: {

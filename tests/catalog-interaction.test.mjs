@@ -60,3 +60,29 @@ test("same-named actions in different landmarks are distinct declarations", () =
   ];
   assert.deepEqual(interactionProblems({ kind: "live", actions: scoped }, html), []);
 });
+
+test("demo-script outcomes require demo: true, and demo: true requires a demo-script outcome", () => {
+  const html = `<button type="button">Refresh now</button>`;
+  const announce = { role: "button", name: "Refresh now", expect: { announce: "Demo 1: “Refresh now” activated." } };
+  assert.deepEqual(interactionProblems({ kind: "live", demo: true, actions: [announce] }, html), []);
+  assert.match(interactionProblems({ kind: "live", actions: [announce] }, html).join(), /without demo: true/);
+  assert.match(interactionProblems({ kind: "live", demo: "yes", actions: [announce] }, html).join(), /demo must be true/);
+  const fragment = `<a href="#t">Jump</a>`;
+  assert.match(interactionProblems({ kind: "live", demo: true, actions: [{ role: "link", name: "Jump", expect: { url: "#t" } }] }, fragment).join(), /native demos must not load the demo script/);
+  assert.match(interactionProblems({ kind: "live", demo: true, actions: [{ ...announce, expect: { announce: "Saved!" } }] }, html).join(), /announce has an invalid value/);
+  assert.match(interactionProblems({ kind: "live", demo: true, actions: [announce], extra: 1 }, html).join(), /unexpected field "extra"/);
+});
+
+test("attribute outcomes name an ARIA selection or pressed state with its expected value", () => {
+  const html = `<button type="button" aria-pressed="false">Desktop</button>`;
+  const declaration = value => ({ kind: "live", demo: true, actions: [{ role: "button", name: "Desktop", expect: { attribute: value } }] });
+  assert.deepEqual(interactionProblems(declaration({ name: "aria-pressed", value: "true" }), html), []);
+  assert.match(interactionProblems(declaration({ name: "class", value: "on" }), html).join(), /attribute has an invalid value/);
+  assert.match(interactionProblems(declaration({ name: "aria-pressed", value: true }), html).join(), /attribute has an invalid value/);
+});
+
+test("the static reasons for examples the demo script cannot serve explain why on the page", () => {
+  assert.match(staticExplanation({ reasons: ["indistinct-actions"] }), /share one accessible name/);
+  assert.match(staticExplanation({ reasons: ["application-revealed"] }), /hidden until the consuming application reveals it/);
+  assert.match(staticExplanation({ reasons: ["canvas-layout-defect"] }), /known documentation layout defect/);
+});

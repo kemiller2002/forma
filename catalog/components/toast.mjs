@@ -32,7 +32,15 @@ export default {
   examples: [
     {
       id: "undo-archive",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Archive 3 threads", expect: { open: true } },
+          { role: "button", name: "Undo", expect: { announce: "Demo 1: “Undo” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Dismiss archive notification", expect: { open: false } }
+        ]
+      },
       title: "Undo after archiving",
       description: "A confirmation with a recovery action. The Undo button is a normal button the application wires up; the Close button is a native hide invoker. Both sit in the header row beside the text.",
       html: `<forma-toast class="forma-component-tag">

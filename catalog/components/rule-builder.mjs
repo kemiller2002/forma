@@ -22,11 +22,27 @@ export default {
       "The summary restates the rule in words so users can check it without parsing the clauses."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Add condition", expect: { announce: "Demo 1: “Add condition” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Remove condition", expect: { announce: "Demo 2: “Remove condition” removed this item from the page. Reload to restore it; nothing was saved." } }
+    ]
+  },
   examples: [
     {
       id: "nested-any-group",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Add condition", expect: { announce: "Demo 1: “Add condition” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Remove condition: Customer plan is Enterprise", expect: { announce: "Demo 2: “Remove condition: Customer plan is Enterprise” removed this item from the page. Reload to restore it; nothing was saved." } },
+          { role: "button", name: "Remove condition: Severity is Critical", expect: { announce: "Demo 3: “Remove condition: Severity is Critical” removed this item from the page. Reload to restore it; nothing was saved." } },
+          { role: "button", name: "Remove condition: Open hours more than 4", expect: { announce: "Demo 4: “Remove condition: Open hours more than 4” removed this item from the page. Reload to restore it; nothing was saved." } }
+        ]
+      },
       title: "Routing rule with a nested OR group",
       description: "An AND group containing one clause and a nested OR group of two clauses. Each group is a named role=group, the visible operator badge is hidden from assistive technology because the group name says the same thing, and remove buttons name their clause.",
       html: `<forma-rule-builder class="forma-component-tag">
@@ -86,7 +102,14 @@ export default {
     },
     {
       id: "incomplete-clause",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Add condition", expect: { announce: "Demo 1: “Add condition” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Remove condition: Q4 Team size", expect: { announce: "Demo 2: “Remove condition: Q4 Team size” removed this item from the page. Reload to restore it; nothing was saved." } }
+        ]
+      },
       title: "Incomplete condition",
       description: "The application rejected a clause with no value chosen. The empty value select is marked invalid and linked to a validation message; the summary says the rule cannot be applied yet instead of guessing its meaning.",
       html: `<forma-rule-builder class="forma-component-tag">
@@ -123,7 +146,15 @@ export default {
     },
     {
       id: "mobile-audience-rule",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Add condition", expect: { announce: "Demo 1: “Add condition” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Remove condition: Role is Administrator", expect: { announce: "Demo 2: “Remove condition: Role is Administrator” removed this item from the page. Reload to restore it; nothing was saved." } },
+          { role: "button", name: "Remove condition: Last sign-in within 30 days", expect: { announce: "Demo 3: “Remove condition: Last sign-in within 30 days” removed this item from the page. Reload to restore it; nothing was saved." } }
+        ]
+      },
       title: "Mobile audience rule",
       description: "A two-clause AND rule at phone width. The header and each clause stack so every control gets the full width.",
       mobile: {

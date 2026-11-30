@@ -22,11 +22,27 @@ export default {
       "The group is named with `role=\"group\"` and `aria-label` so screen readers announce it as a set of recovery options."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Try again", expect: { announce: "Demo 1: “Try again” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Sign in", expect: { announce: "Demo 2: “Sign in” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Open read-only", expect: { announce: "Demo 3: “Open read-only” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "localized-labels",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Réessayer", expect: { announce: "Demo 1: “Réessayer” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Recharger", expect: { announce: "Demo 2: “Recharger” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Reconnecter les diagnostics", expect: { announce: "Demo 3: “Reconnecter les diagnostics” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Localized labels",
       description: "French labels for three capabilities. The visible text changes; the capability identity in data-forma-aegis-capability does not, so application code maps clicks exactly as before.",
       html: `<forma-recovery-actions class="forma-component-tag">
@@ -39,7 +55,14 @@ export default {
     },
     {
       id: "import-recovery",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Process again", expect: { announce: "Demo 1: “Process again” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Set aside", expect: { announce: "Demo 2: “Set aside” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Recovery for a failed import",
       description: "The group inside an inline fault for a data import. Aegis supplied Process again and Set aside; both keep their default labels. The group name includes the affected batch because several import faults can be on one page.",
       html: `<forma-recovery-actions class="forma-component-tag">
@@ -59,7 +82,15 @@ export default {
     },
     {
       id: "mobile-stacked",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Sign in", expect: { announce: "Demo 1: “Sign in” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Open read-only", expect: { announce: "Demo 2: “Open read-only” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Reload", expect: { announce: "Demo 3: “Reload” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Stacked actions on a phone",
       description: "Three recovery actions at phone width.",
       mobile: {

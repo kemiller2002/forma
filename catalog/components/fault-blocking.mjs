@@ -23,11 +23,26 @@ export default {
       "Respects viewport and dynamic viewport bounds on phones, scrolling internally when content is long."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Preview blocking fault", expect: { open: true } },
+      { role: "button", name: "Open read-only", expect: { announce: "Demo 1: “Open read-only” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Reload", expect: { announce: "Demo 2: “Reload” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "sign-in-required",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Preview sign-in fault", expect: { open: true } },
+          { role: "button", name: "Sign in", expect: { announce: "Demo 1: “Sign in” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Sign-in required to continue",
       description: "An error-severity blocking fault with a single Aegis capability. The invoker uses the native command attributes to open the dialog modally for this preview; in an application Limen opens it when the Aegis intent is Blocking.",
       html: `<forma-fault-blocking class="forma-component-tag">
@@ -52,7 +67,17 @@ export default {
     },
     {
       id: "corrupt-local-copy",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Preview local copy fault", expect: { open: true } },
+          { role: "disclosure", name: "Safe diagnostic details", expect: { open: true } },
+          { role: "button", name: "Open read-only", expect: { announce: "Demo 1: “Open read-only” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Set aside", expect: { announce: "Demo 2: “Set aside” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Reload", expect: { announce: "Demo 3: “Reload” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Unverifiable local copy with safe details",
       description: "A critical blocking fault offering three Aegis capabilities. Approved, already-sanitized details sit in a collapsed disclosure inside the dialog body; nothing developer-only is rendered.",
       html: `<forma-fault-blocking class="forma-component-tag">
@@ -88,7 +113,15 @@ export default {
     },
     {
       id: "mobile-reload",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Preview blocking fault", expect: { open: true } },
+          { role: "button", name: "Reload", expect: { announce: "Demo 1: “Reload” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Open read-only", expect: { announce: "Demo 2: “Open read-only” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Blocking fault on a phone",
       description: "A critical blocking fault opened at phone width, with two recovery actions stacked full width.",
       mobile: {

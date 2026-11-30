@@ -24,11 +24,18 @@ export default {
       "Choose `forma-visually-hidden` for application markup; `forma-sr-only` is used by the assessment patterns and when a later rule must be able to reveal the text."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: { kind: "static", reasons: ["indistinct-actions"] },
   examples: [
     {
       id: "row-action-context",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Edit invoice INV-1042", expect: { announce: "Demo 1: “Edit invoice INV-1042” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Edit invoice INV-1043", expect: { announce: "Demo 2: “Edit invoice INV-1043” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Repeated actions with context",
       description: "Each row has a visible Edit button. The hidden suffix makes every accessible name unique (\"Edit invoice INV-1042\"), so a screen reader's list of buttons is usable.",
       html: `<forma-visually-hidden class="forma-component-tag">
@@ -46,7 +53,13 @@ export default {
     },
     {
       id: "search-label",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Search", expect: { announce: "Demo 1: the form passed the browser's validation and “Search” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Search field with a hidden label",
       description: "The Search button makes the field's purpose obvious on screen, but the input still needs a real `label`. The label is visually hidden and remains the input's accessible name; the placeholder is only an example query.",
       html: `<forma-visually-hidden class="forma-component-tag">
@@ -76,7 +89,16 @@ export default {
     },
     {
       id: "mobile-icon-toolbar",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Reply", expect: { announce: "Demo 1: “Reply” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Forward", expect: { announce: "Demo 2: “Forward” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Archive message", expect: { announce: "Demo 3: “Archive message” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Delete message", expect: { announce: "Demo 4: “Delete message” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Icon toolbar on a phone",
       description: "A compact toolbar of symbol buttons for a narrow screen. Each glyph is `aria-hidden` and each button is named by visually hidden text.",
       mobile: {

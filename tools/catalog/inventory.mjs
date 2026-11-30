@@ -58,7 +58,7 @@ checker (\`npm run catalog:check\`) fails when a canonical pattern or a public
 
 - Public components: **${catalog.components.length}** in **${catalog.categories.length}** families
 - Rendered examples on the documentation site: **${catalog.components.reduce((total, component) => total + component.examples.length + 1, 0)}** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **${interaction.live}** live demos with **${interaction.liveActions}** declared, outcome-tested actions; **${interaction.static}** static specimens (rendered inert and labelled); **${interaction.noActions}** examples render no action control
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **${interaction.live}** live demos with **${interaction.liveActions}** declared, outcome-tested actions (**${interaction.demo}** of them use the documentation site's own demonstration script, which is not part of the package); **${interaction.static}** static specimens (rendered inert and labelled); **${interaction.noActions}** examples render no action control
 - Compositions: **${catalog.compositions.length}** (${catalog.compositions.map(item => item.title).join(", ")})
 - Requirement-defined components not yet implemented: **${planned.length}**
 

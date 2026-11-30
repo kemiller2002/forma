@@ -25,7 +25,13 @@ export default {
   examples: [
     {
       id: "form-with-help",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Save account", expect: { announce: "Demo 1: the form passed the browser's validation and “Save account” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Form with help text",
       description: "A payment details form with a help panel. The form is the primary region; the help panel sits beside it on wide screens and below it when the pane narrows.",
       html: `<forma-switcher class="forma-component-tag">

@@ -27,7 +27,13 @@ export default {
   examples: [
     {
       id: "sign-in-credentials",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Sign in", expect: { announce: "Demo 1: the browser blocked submission: 2 fields need attention (Email address, Password). Nothing was sent." } }
+        ]
+      },
       title: "Sign-in credentials",
       description: "Email and password fields with the autocomplete tokens password managers rely on. The password description states the rule up front instead of waiting for an error.",
       html: `<forma-text-field class="forma-component-tag">

@@ -1,6 +1,6 @@
 // The standardized component page. Every public component renders through
 // this one template so humans and agents can learn one page and read all.
-import { breadcrumbs, catalogNav, codeViewer, exampleBlock, interactionAttributes, interactionNote, mobileExampleBlock, page, table, viewportDemo } from "./render-layout.mjs";
+import { breadcrumbs, catalogNav, codeViewer, demoAttribute, demoScript, exampleBlock, interactionAttributes, interactionNote, mobileExampleBlock, page, table, usesDemoScript, viewportDemo } from "./render-layout.mjs";
 import { categoryHref, componentHref, describeValues, escapeHtml, inline, join, list, namespaceSnippet, when, wrapTag } from "./html.mjs";
 import { ownedHooks, siblings } from "./load.mjs";
 
@@ -248,7 +248,7 @@ export const renderComponentPage = (context, component) => {
       <h2 id="section-motion-title">Motion</h2>
       ${list(component.motion, context)}
       ${when(weightRoot && !isPageLevel(component), () => `<h3>Motion weights</h3><p>Forma motion is physics-derived: perceived mass changes how a surface accelerates and settles, never what state it is in. Compare the three presentation weights of the same markup:</p>
-      <div class="example-block" data-example="motion-weights"${interactionAttributes(component.basicInteraction ?? null)}><div class="example-canvas"${component.basicInteraction?.kind === "static" ? " inert" : ""}><!--live-->${motionWeightSpecimens(component, weightRoot)}<!--/live--></div></div>`)}
+      <div class="example-block" data-example="motion-weights"${interactionAttributes(component.basicInteraction ?? null)}><div class="example-canvas"${component.basicInteraction?.kind === "static" ? " inert" : ""}${demoAttribute(component.basicInteraction ?? null)}><!--live-->${motionWeightSpecimens(component, weightRoot)}<!--/live--></div></div>`)}
     </section>
 
     <section class="doc-section" id="guidance" aria-labelledby="section-guidance-title">
@@ -278,7 +278,8 @@ export const renderComponentPage = (context, component) => {
     ${pager(context, component)}
   </main>
 </div>`;
-  return page({ title: component.name, rootPath: context.rootPath, body, navSection: "components", navSubpage: true, description: `${component.name} (<${component.tag}>): ${component.summary}` });
+  const demo = [component.basicInteraction, ...component.examples.filter(example => !example.mobile).map(example => example.interaction)].some(usesDemoScript);
+  return page({ title: component.name, rootPath: context.rootPath, body, navSection: "components", navSubpage: true, description: `${component.name} (<${component.tag}>): ${component.summary}`, head: demo ? demoScript(context.rootPath) : "" });
 };
 
 export const componentRawFiles = component => [

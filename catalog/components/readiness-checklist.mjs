@@ -21,11 +21,23 @@ export default {
       "The header lozenge summarizes progress in words, such as \"5 of 7 complete\"."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Review", expect: { announce: "Demo 1: “Review” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "ready-to-publish",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Publish release", expect: { announce: "Demo 1: “Publish release” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "All prerequisites met",
       description: "Every item is complete. The header lozenge switches to the ok glyph and the transition button is available below the list, supplied by the application.",
       html: `<forma-readiness-checklist class="forma-component-tag">
@@ -70,7 +82,13 @@ export default {
     },
     {
       id: "mobile-month-close",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Review", expect: { announce: "Demo 1: “Review” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile month-end close",
       description: "The canonical close checklist at phone width with an action on an incomplete item.",
       mobile: {

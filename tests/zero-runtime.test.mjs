@@ -42,3 +42,60 @@ test("component source is CSS and HTML only", () => {
   ];
   assert.equal(componentFiles.some(file => /\.(?:js|mjs|cjs|wasm|fs)$/i.test(file)), false);
 });
+
+// Site-only demonstration behavior (site/demo.js, DF-FORMA-2026-0003) runs
+// only on the documentation site. Prove it can never reach a consumer: not
+// through package.json "files" or "exports", not through dist/, and not in
+// the packed tarball. The pack's executable surface is an explicit allowlist,
+// so any new JavaScript in the package fails here until it is audited.
+const PACKED_EXECUTABLE_ALLOWLIST = [
+  "dist/runtime.js",
+  "tools/color-contract/build.mjs",
+  "tools/color-contract/cli.mjs",
+  "tools/color-contract/index.mjs"
+];
+const SITE_ONLY_MARKERS = ["data-demo", "Demo result", "assets/demo.js", "SITE-ONLY. This file is copied to site-dist"];
+
+test("site-only demo code is outside every published package path", () => {
+  const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+  const published = [...pkg.files, ...Object.values(pkg.exports)];
+  for (const entry of published) {
+    assert.doesNotMatch(entry, /^(?:\.\/)?site(?:-dist)?(?:\/|$)/, `package.json publishes ${entry}`);
+    assert.doesNotMatch(entry, /demo\.js$/, `package.json publishes ${entry}`);
+  }
+  assert.equal(fs.existsSync(path.join("dist", "demo.js")), false, "dist/ must not contain the site demo script");
+});
+
+test("the packed package contains no site-only demo code and only allowlisted JavaScript", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const packed = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { encoding: "utf8" }))[0];
+  const files = packed.files.map(file => file.path);
+  assert.deepEqual(files.filter(file => /^site(?:-dist)?\//.test(file) || /(?:^|\/)demo\.js$/.test(file)), []);
+  assert.deepEqual(files.filter(file => /\.(?:js|mjs|cjs|wasm)$/i.test(file)).sort(), PACKED_EXECUTABLE_ALLOWLIST);
+  const textual = files.filter(file => /\.(?:js|mjs|cjs|css|html|json|md|svg|fs|fsproj)$/i.test(file) && fs.existsSync(file));
+  const leaking = textual.flatMap(file => {
+    const content = fs.readFileSync(file, "utf8");
+    return SITE_ONLY_MARKERS.filter(marker => content.includes(marker)).map(marker => `${file}: ${marker}`);
+  });
+  assert.deepEqual(leaking, [], "site-only demo markup or code leaked into a packed file");
+});
+
+test("the site demo script makes no network request, navigation or storage call", () => {
+  const source = fs.readFileSync(path.join("site", "demo.js"), "utf8");
+  const forbidden = [
+    /\bfetch\s*\(/, /XMLHttpRequest/, /WebSocket/, /EventSource/, /sendBeacon/, /\bimport\s*\(/, /^\s*import\s/m,
+    /\blocation\s*[.=]/, /\bwindow\.open\b/, /localStorage|sessionStorage|indexedDB|document\.cookie/,
+    /\beval\s*\(/, /\bnew\s+Function\b/, /innerHTML|outerHTML|insertAdjacentHTML/, /\.submit\s*\(/, /requestSubmit/
+  ];
+  for (const pattern of forbidden) assert.doesNotMatch(source, pattern, `site/demo.js uses ${pattern}`);
+});
+
+test("canonical patterns and catalog example markup carry no demo hooks", async () => {
+  for (const file of filesUnder("patterns").filter(file => file.endsWith(".html"))) {
+    assert.doesNotMatch(fs.readFileSync(file, "utf8"), /data-demo|demo\.js/, file);
+  }
+  for (const file of fs.readdirSync(path.join("catalog", "components"))) {
+    const entry = (await import(path.resolve("catalog", "components", file))).default;
+    for (const example of entry.examples ?? []) assert.doesNotMatch(example.html, /data-demo|demo\.js|<script\b/i, `${file} / ${example.id}`);
+  }
+});

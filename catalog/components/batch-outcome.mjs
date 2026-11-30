@@ -21,7 +21,20 @@ export default {
       "Unknown offers \"Check status\"; failed offers a review or correction; succeeded and pending usually need no action."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior", "placeholder-navigation"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "link", name: "Request 2041", expect: { url: "#batch-outcome-title" } },
+      { role: "button", name: "Check status", expect: { announce: "Demo 1: “Check status” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "link", name: "Request 2038", expect: { url: "#batch-outcome-title" } },
+      { role: "button", name: "Review request 2038", expect: { announce: "Demo 2: “Review request 2038” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "link", name: "Request 2040", expect: { url: "#batch-outcome-title" } },
+      { role: "link", name: "Request 2036", expect: { url: "#batch-outcome-title" } },
+      { role: "link", name: "Request 2037", expect: { url: "#batch-outcome-title" } },
+      { role: "link", name: "Request 2039", expect: { url: "#batch-outcome-title" } }
+    ]
+  },
   examples: [
     {
       id: "all-succeeded",
@@ -46,7 +59,19 @@ export default {
     },
     {
       id: "unknown-and-failed",
-      interaction: { kind: "static", reasons: ["application-behavior", "placeholder-navigation"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "link", name: "Payment 5512", expect: { url: "#batch-outcome-unknown-and-failed-title" } },
+          { role: "link", name: "Payment 5513", expect: { url: "#batch-outcome-unknown-and-failed-title" } },
+          { role: "link", name: "Payment 5519", expect: { url: "#batch-outcome-unknown-and-failed-title" } },
+          { role: "button", name: "Check status", expect: { announce: "Demo 1: “Check status” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "link", name: "Payment 5507", expect: { url: "#batch-outcome-unknown-and-failed-title" } },
+          { role: "button", name: "Update payee details", expect: { announce: "Demo 2: “Update payee details” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "link", name: "View the 16 sent payments", expect: { url: "#batch-outcome-unknown-and-failed-title" } }
+        ]
+      },
       title: "Unknown outcomes after a timeout",
       description: "A payment run timed out after sending three items. Their outcome is unknown, so the group offers Check status and explains why retrying is unsafe.",
       html: `<forma-batch-outcome class="forma-component-tag">
@@ -80,7 +105,17 @@ export default {
     },
     {
       id: "mobile-mixed",
-      interaction: { kind: "static", reasons: ["application-behavior", "placeholder-navigation"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "link", name: "Supplier agreement for Northwind Logistics", expect: { url: "#batch-outcome-mobile-mixed-title" } },
+          { role: "button", name: "Check status", expect: { announce: "Demo 1: “Check status” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "link", name: "Lease renewal, unit 4", expect: { url: "#batch-outcome-mobile-mixed-title" } },
+          { role: "link", name: "Consulting statement of work", expect: { url: "#batch-outcome-mobile-mixed-title" } },
+          { role: "link", name: "Office cleaning contract", expect: { url: "#batch-outcome-mobile-mixed-title" } }
+        ]
+      },
       title: "Mixed result on a phone",
       description: "A batch review result at phone width.",
       mobile: {

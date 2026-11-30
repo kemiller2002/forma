@@ -45,7 +45,13 @@ export default {
     },
     {
       id: "billing-summary",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Change plan", expect: { announce: "Demo 1: “Change plan” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Billing summary panel",
       description: "A surface on a section groups a heading, key facts and an action. The section supplies the landmark semantics and the surface supplies the boundary.",
       html: `<forma-surface class="forma-component-tag">
@@ -74,7 +80,13 @@ export default {
     },
     {
       id: "nested-content",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Schedule a report", expect: { announce: "Demo 1: “Schedule a report” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Empty state inside a surface",
       description: "A surface holding an empty result message and the action that resolves it. The panel keeps the empty region visibly bounded so it is not mistaken for missing page content.",
       html: `<forma-surface class="forma-component-tag">
@@ -87,7 +99,13 @@ export default {
     },
     {
       id: "mobile-panel",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Send test event", expect: { announce: "Demo 1: “Send test event” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile panel",
       description: "A surface at phone width with a long unbroken reference value. The panel fills the column and the value wraps inside the padding.",
       mobile: {

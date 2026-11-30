@@ -24,11 +24,11 @@ export default {
       "Enters with the standard perceived motion weight (a short fade and a small downward settle); motion never encodes severity."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: { kind: "static", reasons: ["canvas-layout-defect"] },
   examples: [
     {
       id: "reauthenticate",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: { kind: "static", reasons: ["canvas-layout-defect"] },
       title: "Background sync needs sign-in",
       description: "An error raised by a background synchronization. Aegis supplied the Sign in capability. The dismiss button's accessible name starts with its visible label, so speech users can say \"Dismiss\".",
       html: `<forma-fault-notification class="forma-component-tag">
@@ -49,7 +49,13 @@ export default {
     },
     {
       id: "informational-rerender",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Dismiss search index notification", expect: { announce: "Demo 1: “Dismiss search index notification” removed this item from the page. Reload to restore it; nothing was saved." } }
+        ]
+      },
       title: "Restored notification without re-announcement",
       description: "A diagnostic notification re-rendered after navigation. It has no role=status because it was already announced when first inserted, no recovery actions because Aegis supplied none, and no data-forma-motion-entry so it does not animate again.",
       html: `<forma-fault-notification class="forma-component-tag">
@@ -67,7 +73,13 @@ export default {
     },
     {
       id: "not-dismissible",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Reconnect diagnostics", expect: { announce: "Demo 1: “Reconnect diagnostics” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Critical notification that cannot be dismissed",
       description: "Current application policy does not allow dismissal while diagnostics are disconnected, so no dismiss button is rendered. The only way forward is the Aegis-supplied recovery action or resolution upstream.",
       html: `<forma-fault-notification class="forma-component-tag">
@@ -87,7 +99,14 @@ export default {
     },
     {
       id: "mobile-sync",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Try again", expect: { announce: "Demo 1: “Try again” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Dismiss photo upload notification", expect: { announce: "Demo 2: “Dismiss photo upload notification” removed this item from the page. Reload to restore it; nothing was saved." } }
+        ]
+      },
       title: "Sync failure on a phone",
       description: "A warning notification at phone width with a recovery action and a dismiss control.",
       mobile: {

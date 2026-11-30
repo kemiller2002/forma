@@ -23,11 +23,23 @@ export default {
       "Uses `role=\"status\"` for the first insertion only; a persistent banner must not announce again on every render."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Reconnect diagnostics", expect: { announce: "Demo 1: “Reconnect diagnostics” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "read-only-mode",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Reload", expect: { announce: "Demo 1: “Reload” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Degraded read-only mode",
       description: "An error-severity banner above a workspace while the storage service is unavailable. Aegis supplied Reload as the only recovery action. Error severity keeps the standard 2px block borders.",
       html: `<forma-fault-banner class="forma-component-tag">
@@ -63,7 +75,14 @@ export default {
     },
     {
       id: "critical-two-actions",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Sign in", expect: { announce: "Demo 1: “Sign in” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Reload", expect: { announce: "Demo 2: “Reload” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Critical condition with two recovery paths",
       description: "Critical severity thickens the top and bottom borders to 3px. Two Aegis capabilities are offered in the order supplied; neither is a bypass.",
       html: `<forma-fault-banner class="forma-component-tag">
@@ -84,7 +103,13 @@ export default {
     },
     {
       id: "mobile-diagnostics",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Reconnect diagnostics", expect: { announce: "Demo 1: “Reconnect diagnostics” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Diagnostics banner on a phone",
       description: "A critical banner at the top of a phone layout, with its recovery action below the text.",
       mobile: {

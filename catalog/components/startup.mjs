@@ -2,7 +2,7 @@ export default {
   name: "Start-up screen",
   category: "feedback",
   behavior: "Application state",
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: { kind: "static", reasons: ["application-revealed"] },
   summary: "The first thing a script- or WebAssembly-driven application shows: its identity, indeterminate activity and a meaningful status, rendered from the initial HTML before any runtime exists, with slow, failed, timed-out and no-script states.",
   purpose: {
     description: "A start-up screen covers the time between the first HTML arriving and the application's own runtime taking over. It is authored in the initial HTML and needs only Forma CSS, so it is visible while a WebAssembly or script bundle is still downloading. It shows the application's identity, an indeterminate activity indicator with a status sentence that says what is starting, and a note that appears by itself if the start is slow. The host page's loader marks a failed or timed-out start and the screen replaces the activity with an explanation and a recovery action. The application removes the screen, or sets hidden, once it has mounted.",
@@ -26,7 +26,7 @@ export default {
   examples: [
     {
       id: "slow-start",
-      interaction: {kind: "static",reasons: ["application-behavior"]},
+      interaction: { kind: "static", reasons: ["application-revealed"] },
       title: "Slow connection: still starting",
       description: "The host marked the start as slow (`data-forma-state=\"slow\"`), so the \"still starting\" note is visible at once. Without the attribute the same note appears by itself after `--forma-startup-slow-after` (8 seconds), with no script. Setting the attribute makes the announcement dependable, because the note then changes inside the status region.",
       html: `<forma-startup class="forma-component-tag">
@@ -57,7 +57,13 @@ export default {
     },
     {
       id: "failed-start",
-      interaction: {kind: "static",reasons: ["application-behavior"]},
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "link", name: "Reload", expect: { announce: "Demo 1: “Reload” links to a placeholder destination (#startup-failed) that does not exist on this site, so it was not followed." } }
+        ]
+      },
       title: "Runtime failed to load",
       description: "The host caught a failed download and set `data-forma-state=\"failed\"`. The activity indicator and status are removed so nothing keeps spinning, and the alert explains the failure and offers a reload. Do not offer retry or cancel actions the application cannot perform safely.",
       html: `<forma-startup class="forma-component-tag">
@@ -88,7 +94,13 @@ export default {
     },
     {
       id: "timed-out-start",
-      interaction: {kind: "static",reasons: ["application-behavior"]},
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "link", name: "Reload", expect: { announce: "Demo 1: “Reload” links to a placeholder destination (#startup-timed-out) that does not exist on this site, so it was not followed." } }
+        ]
+      },
       title: "Start timed out",
       description: "The host gave up after its own deadline and set `data-forma-state=\"timed-out\"`. It is presented like a failure but says the application ran out of time, which tells the person that reloading may work.",
       html: `<forma-startup class="forma-component-tag">
@@ -119,7 +131,7 @@ export default {
     },
     {
       id: "mobile-start",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: { kind: "static", reasons: ["application-revealed"] },
       title: "Phone start-up",
       description: "The start-up surface at phone width.",
       mobile: {

@@ -22,11 +22,28 @@ export default {
       "The same required, invalid, disabled and focus cues as other grid fields."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["form-handling"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Enter=Process", expect: { announce: "Demo 1: the browser blocked submission: 1 field needs attention (opt-00902-1177-40). Nothing was sent." } },
+      { role: "button", name: "PF3=Exit", expect: { announce: "Demo 2: the form passed the browser's validation and “PF3=Exit” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "PF5=Refresh", expect: { announce: "Demo 3: the form passed the browser's validation and “PF5=Refresh” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "PF12=Cancel", expect: { announce: "Demo 4: the form passed the browser's validation and “PF12=Cancel” would submit it. The consuming application handles submission; nothing was sent." } }
+    ]
+  },
   examples: [
     {
       id: "work-with-jobs",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Enter=Process", expect: { announce: "Demo 1: the form passed the browser's validation and “Enter=Process” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "F3=Exit", expect: { announce: "Demo 2: the form passed the browser's validation and “F3=Exit” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "F5=Refresh", expect: { announce: "Demo 3: the form passed the browser's validation and “F5=Refresh” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Options typed before Enter",
       description: "A \"Work with jobs\" list where the operator has typed options on two rows but not yet pressed Enter. The legend uses a different vocabulary; only the codes and labels change.",
       html: `<forma-character-grid-selection class="forma-component-tag">
@@ -60,7 +77,14 @@ export default {
     },
     {
       id: "empty-list",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "PF3=Exit", expect: { announce: "Demo 1: the form passed the browser's validation and “PF3=Exit” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "PF12=Cancel", expect: { announce: "Demo 2: the form passed the browser's validation and “PF12=Cancel” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Empty result",
       description: "No records match the filter, so there are no option fields. The table states the empty result in a full-width row instead of leaving blank lines, and the legend is omitted because no option can be typed.",
       html: `<forma-character-grid-selection class="forma-component-tag">
@@ -91,7 +115,14 @@ export default {
     },
     {
       id: "selection-mobile",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Enter=Process", expect: { announce: "Demo 1: the form passed the browser's validation and “Enter=Process” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "PF3=Exit", expect: { announce: "Demo 2: the form passed the browser's validation and “PF3=Exit” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Option column on a phone",
       description: "A narrow list on a 40-column grid. On phones each one-cell option field widens to the 44px touch minimum, which extends into its three-cell column plus two-cell gutter and never into the next column.",
       mobile: {

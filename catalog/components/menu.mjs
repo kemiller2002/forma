@@ -25,11 +25,30 @@ export default {
       "Forma does not anchor the menu to its trigger; it opens at the viewport's block-start, inline-start corner unless the application positions it."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "More actions", expect: { open: true } },
+      { role: "button", name: "Duplicate record", expect: { announce: "Demo 1: “Duplicate record” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Export record", expect: { announce: "Demo 2: “Export record” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Archive record", expect: { announce: "Demo 3: “Archive record” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "row-actions-mixed",
-      interaction: { kind: "static", reasons: ["application-behavior", "placeholder-navigation"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Actions for INV-20931", expect: { open: true } },
+          { role: "link", name: "View invoice", expect: { announce: "Demo 1: “View invoice” links to a placeholder destination (#menu-row-actions-mixed-view) that does not exist on this site, so it was not followed." } },
+          { role: "link", name: "Download PDF", expect: { announce: "Demo 2: “Download PDF” links to a placeholder destination (#menu-row-actions-mixed-pdf) that does not exist on this site, so it was not followed." } },
+          { role: "button", name: "Duplicate invoice", expect: { announce: "Demo 3: “Duplicate invoice” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Void invoice", expect: { announce: "Demo 4: “Void invoice” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Row actions mixing links and commands",
       description: "Actions for one invoice in a table row. View and Download are links (navigation, so the page change closes the menu); Duplicate and Void are buttons whose effects, and closing the menu afterwards, belong to the application. The trigger names its object so several row menus are distinguishable.",
       html: `<forma-menu class="forma-component-tag">
@@ -46,7 +65,15 @@ export default {
     },
     {
       id: "unavailable-and-long-labels",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Weitere Aktionen", expect: { open: true } },
+          { role: "button", name: "Projekt in einen anderen Arbeitsbereich verschieben", expect: { announce: "Demo 1: “Projekt in einen anderen Arbeitsbereich verschieben” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Alle Mitglieder über Änderungen benachrichtigen", expect: { announce: "Demo 2: “Alle Mitglieder über Änderungen benachrichtigen” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Unavailable action and long labels",
       description: "A standard-weight menu with one natively disabled action and long, translated labels. Labels wrap inside their rows rather than widening the menu past its 30rem limit. The disabled item is skipped by Tab; its label says why it is unavailable because Forma adds no disabled styling to menu items.",
       html: `<forma-menu class="forma-component-tag">
@@ -62,7 +89,18 @@ export default {
     },
     {
       id: "mobile-record-menu",
-      interaction: { kind: "static", reasons: ["application-behavior", "placeholder-navigation"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "More actions", expect: { open: true } },
+          { role: "button", name: "Edit details", expect: { announce: "Demo 1: “Edit details” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Change owner", expect: { announce: "Demo 2: “Change owner” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Copy link", expect: { announce: "Demo 3: “Copy link” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "link", name: "View history", expect: { announce: "Demo 4: “View history” links to a placeholder destination (#menu-mobile-record-menu-history) that does not exist on this site, so it was not followed." } },
+          { role: "button", name: "Delete record", expect: { announce: "Demo 5: “Delete record” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Record menu on a phone",
       description: "A five-item menu at phone width. The menu is bounded to the viewport and its rows keep full touch targets.",
       mobile: {

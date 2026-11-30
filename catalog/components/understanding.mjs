@@ -23,11 +23,11 @@ export default {
       "Below 48rem items and the header stack, and item actions become full width."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: { kind: "static", reasons: ["indistinct-actions"] },
   examples: [
     {
       id: "conflict-with-record",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: { kind: "static", reasons: ["indistinct-actions"] },
       title: "Conflict with the existing record",
       description: "The application found that a new statement contradicts what is recorded. The conflict item states both values in text and offers resolution; the header summarizes how many items need attention.",
       html: `<forma-understanding class="forma-component-tag">
@@ -62,7 +62,7 @@ export default {
     },
     {
       id: "all-understood",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: { kind: "static", reasons: ["indistinct-actions"] },
       title: "Everything understood",
       description: "Every item is understood. The header states this in text with an ok lozenge, and each item still links to its source so the user can check before the application moves on.",
       html: `<forma-understanding class="forma-component-tag">
@@ -92,7 +92,14 @@ export default {
     },
     {
       id: "mobile-review",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Source", expect: { announce: "Demo 1: “Source” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Answer", expect: { announce: "Demo 2: “Answer” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile review with a question",
       description: "At phone width each item stacks state, content and action, and every action is a full-width button so answering and checking sources stay reachable.",
       mobile: {

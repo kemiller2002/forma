@@ -25,7 +25,13 @@ export default {
   examples: [
     {
       id: "terms-consent",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Create account", expect: { announce: "Demo 1: the browser blocked submission: 1 field needs attention (I agree to the data processing terms (required) You can read the terms at example.com/dpa before continuing.). Nothing was sent." } }
+        ]
+      },
       title: "Required consent",
       description: "A required agreement before creating an account. The native required constraint blocks submission while unchecked; the label names what is being agreed to and links the document.",
       html: `<forma-checkbox class="forma-component-tag">

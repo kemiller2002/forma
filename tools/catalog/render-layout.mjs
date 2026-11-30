@@ -91,14 +91,15 @@ export const frameDocument = ({ title, rootPath, source, interaction = null }) =
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)}</title>
   <link rel="stylesheet" href="${rootPath}assets/forma.css">
-  <script type="module" src="${rootPath}assets/runtime.js"></script>
+  <script type="module" src="${rootPath}assets/runtime.js"></script>${usesDemoScript(interaction) ? demoScript(rootPath) : ""}
   <style>
     html, body { inline-size: 100%; max-inline-size: 100%; overflow-x: clip; }
     body { margin: 0; padding: 12px; }
-    main { inline-size: 100%; max-inline-size: 100%; }
+    main { inline-size: 100%; max-inline-size: 100%; }${usesDemoScript(interaction) ? `
+    .demo-log { margin-block: 12px 0; padding: 8px 12px; border: 1px dashed currentColor; font-size: 0.875rem; overflow-wrap: anywhere; }` : ""}
   </style>
 </head>
-<body${interactionAttributes(interaction)}${interaction?.kind === "static" ? " inert" : ""}>
+<body${interactionAttributes(interaction)}${interaction?.kind === "static" ? " inert" : ""}${demoAttribute(interaction)}>
   ${/<main\b/.test(source) ? source : `<main>${source}</main>`}
 </body>
 </html>`;
@@ -148,6 +149,10 @@ export const codeViewer = ({ id, label, source, rawHref }) => `<figure class="fo
 // actions work and are tested; a static specimen says why its controls are
 // not operable here and renders inert. Examples without actions get no label.
 export const interactionNote = (id, interaction) => {
+  if (interaction?.kind === "live" && interaction.demo === true) {
+    const count = interaction.actions.length;
+    return `<p class="example-interaction example-interaction--live example-interaction--demo" id="${id}-interaction"><strong>Live demo.</strong> ${count} ${count === 1 ? "action works" : "actions work"} here and ${count === 1 ? "is" : "are"} verified by an outcome test. This is a demonstration: browser-native behavior runs as it would in an application, this documentation site's own script changes local presentation state, and application actions only report in the demo log that they were activated. Nothing is sent or saved, and the script is not part of Forma.</p>`;
+  }
   if (interaction?.kind === "live") {
     const count = interaction.actions.length;
     return `<p class="example-interaction example-interaction--live" id="${id}-interaction"><strong>Live demo.</strong> ${count} native ${count === 1 ? "action works" : "actions work"} here and ${count === 1 ? "is" : "are"} verified by an outcome test.</p>`;
@@ -161,13 +166,19 @@ export const interactionNote = (id, interaction) => {
 export const interactionAttributes = interaction =>
   interaction ? ` data-interaction="${interaction.kind}"` : ' data-interaction="none"';
 
+// Site-only demo behavior (site/demo.js) runs inside elements marked
+// data-demo; only examples that declare `demo: true` are marked.
+export const usesDemoScript = interaction => interaction?.kind === "live" && interaction.demo === true;
+export const demoAttribute = interaction => usesDemoScript(interaction) ? " data-demo" : "";
+export const demoScript = rootPath => `\n  <script type="module" src="${rootPath}assets/demo.js"></script>`;
+
 export const exampleBlock = ({ id, kicker, title, description, live, source, rawHref, context, canvasClass = "", attributes = "", interaction = null }) => `<section class="example-block" id="${id}" data-example="${id}" aria-labelledby="${id}-title"${interactionAttributes(interaction)}${attributes}>
   <div class="example-heading">
     <div><span class="component-kicker">${escapeHtml(kicker)}</span><h3 id="${id}-title">${escapeHtml(title)}</h3></div>
     <p>${inline(description, context)}</p>
     ${interactionNote(id, interaction)}
   </div>
-  <div class="example-canvas ${canvasClass}"${interaction?.kind === "static" ? ` inert aria-describedby="${id}-interaction"` : ""}><!--live-->${live}<!--/live--></div>
+  <div class="example-canvas ${canvasClass}"${interaction?.kind === "static" ? ` inert aria-describedby="${id}-interaction"` : ""}${demoAttribute(interaction)}><!--live-->${live}<!--/live--></div>
   ${codeViewer({ id: `${id}-code`, label: `HTML · ${title}`, source, rawHref })}
 </section>`;
 

@@ -25,7 +25,14 @@ export default {
   examples: [
     {
       id: "sign-on",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Enter=Sign on", expect: { announce: "Demo 1: the browser blocked submission: 2 fields need attention (User ID, Password). Nothing was sent." } },
+          { role: "button", name: "PF3=Exit", expect: { announce: "Demo 2: the form passed the browser's validation and “PF3=Exit” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Sign-on with required fields",
       description: "Two required fields and one optional field. Password fields keep their native type and autocomplete tokens; each requirement is stated in a visible hint as well as by the double underline.",
       html: `<forma-character-grid-field class="forma-component-tag">
@@ -54,7 +61,14 @@ export default {
     },
     {
       id: "address-validation",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Enter=Update", expect: { announce: "Demo 1: the form passed the browser's validation and “Enter=Update” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "PF12=Cancel", expect: { announce: "Demo 2: the form passed the browser's validation and “PF12=Cancel” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Validation error after Enter",
       description: "The application rejected two values. Each invalid field has `aria-invalid=\"true\"` and lists both its format hint and the shared message in `aria-describedby`. The message reserves two rows with `data-forma-height` because its length varies.",
       html: `<forma-character-grid-field class="forma-component-tag">
@@ -106,7 +120,14 @@ export default {
     },
     {
       id: "payment-mobile",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Enter=Pay", expect: { announce: "Demo 1: the browser blocked submission: 1 field needs attention (Amount). Nothing was sent." } },
+          { role: "button", name: "PF3=Exit", expect: { announce: "Demo 2: the form passed the browser's validation and “PF3=Exit” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Payment entry on a phone",
       description: "A small entry screen at phone width. Rows grow to the 44px touch pitch and the numeric field asks the on-screen keyboard for digits with `inputmode`.",
       mobile: {

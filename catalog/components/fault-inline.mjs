@@ -24,11 +24,23 @@ export default {
       "Recovery actions are only the ones Aegis supplied, as native buttons with `data-forma-aegis-capability`."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Try again", expect: { announce: "Demo 1: “Try again” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "field-save",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Try again", expect: { announce: "Demo 1: “Try again” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Field that failed to save",
       description: "An autosaved field whose last save failed. The input lists the fault in aria-describedby after its own help text, so a screen reader announces the failure when the field is focused, without any global announcement.",
       html: `<forma-fault-inline class="forma-component-tag">
@@ -53,7 +65,14 @@ export default {
     },
     {
       id: "import-row",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Process again", expect: { announce: "Demo 1: “Process again” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Set aside", expect: { announce: "Demo 2: “Set aside” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Import batch that could not be processed",
       description: "A warning inside a batch detail region. Aegis supplied two capabilities, Process again and Set aside, which are rendered with their default labels. The region's aria-describedby points at the fault.",
       html: `<forma-fault-inline class="forma-component-tag">
@@ -94,7 +113,14 @@ export default {
     },
     {
       id: "mobile-upload",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Try again", expect: { announce: "Demo 1: “Try again” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Sign in", expect: { announce: "Demo 2: “Sign in” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Upload failure on a phone",
       description: "An upload fault inside a narrow form. The two recovery buttons stack at full width beneath the message.",
       mobile: {

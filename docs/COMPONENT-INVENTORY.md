@@ -9,7 +9,7 @@ checker (`npm run catalog:check`) fails when a canonical pattern or a public
 
 - Public components: **174** in **18** families
 - Rendered examples on the documentation site: **757** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **91** live demos with **234** declared, outcome-tested actions; **326** static specimens (rendered inert and labelled); **340** examples render no action control
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **796** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **109** static specimens (rendered inert and labelled); **341** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
 - Requirement-defined components not yet implemented: **28**
 

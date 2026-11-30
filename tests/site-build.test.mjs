@@ -10,8 +10,13 @@ const patterns = fs.readdirSync(path.join(root, "patterns"))
   .map(file => path.basename(file, ".html"))
   .sort();
 
+import { scriptProblems, stripAllowedScripts } from "./support/site-scripts.mjs";
+
 const stripRuntimeStamp = html => html.replace(/\s*<script type="module" src="[^"]*assets\/runtime\.js"><\/script>/g, "");
-const assertNoBehaviorScript = (html, label) => assert.equal(/<script\b/i.test(stripRuntimeStamp(html)), false, label);
+// Component markup never carries a script. A page may run only the audited
+// runtime diagnostic and, where it renders a data-demo example, the site-only
+// demo script (tests/support/site-scripts.mjs).
+const assertNoBehaviorScript = (html, label) => assert.equal(/<script\b/i.test(stripAllowedScripts(html)), false, label);
 
 test("site documents every implemented Forma pattern", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(output, "site-manifest.json"), "utf8"));
@@ -98,7 +103,7 @@ test("physics examples remain zero-runtime and namespaced", () => {
   }
 });
 
-test("published Forma documentation loads only the version diagnostic runtime", () => {
+test("published Forma documentation loads only the version diagnostic runtime and, on demo pages, the site-only demo script", () => {
   const files = [];
   const walk = dir => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -111,9 +116,7 @@ test("published Forma documentation loads only the version diagnostic runtime", 
   walk(output);
   for (const file of files) {
     const html = fs.readFileSync(file, "utf8");
-    const scripts = html.match(/<script\b[^>]*><\/script>/gi) ?? [];
-    assert.equal(scripts.length, 1, `${path.relative(root, file)} must load one runtime diagnostic`);
-    assert.match(scripts[0], /type="module" src="[^"]*assets\/runtime\.js"/);
+    assert.deepEqual(scriptProblems(html), [], path.relative(root, file));
     assertNoBehaviorScript(html, `unexpected runtime script found in ${path.relative(root, file)}`);
   }
 });
@@ -347,4 +350,33 @@ test("top navigation selects only the owning section, never permanent Agent use"
     assert.deepEqual(selected, [{ name: active, current: expectedCurrent }], file + ": navigation active state incorrect");
     assert.ok(!nav.includes("pill-link"), file + ": permanent Agent use highlight returned");
   }
+});
+
+// Site-only demonstration behavior (DF-FORMA-2026-0003): the built asset is
+// the reviewed source, and only examples that declare `demo: true` are wired.
+test("the site demo script is the reviewed source and wires exactly the declared demo examples", () => {
+  assert.equal(fs.readFileSync(path.join(output, "assets", "demo.js"), "utf8"), fs.readFileSync(path.join(root, "site", "demo.js"), "utf8"));
+  const manifest = JSON.parse(fs.readFileSync(path.join(output, "site-manifest.json"), "utf8"));
+  let demoExamples = 0;
+  for (const component of manifest.components) {
+    const dir = path.join(output, "components", component.slug);
+    const html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+    const inPage = [
+      { id: "basic", interaction: component.basicInteraction },
+      ...component.examples.filter(example => !example.mobile)
+    ];
+    for (const { id, interaction } of inPage) {
+      const canvas = new RegExp(`id="example-${id}"[\\s\\S]*?<div class="example-canvas[^"]*"([^>]*)>`).exec(html)?.[1] ?? "";
+      assert.equal(/\sdata-demo(?=[\s>]|$)/.test(canvas), interaction.demo === true, `${component.slug}/${id}: data-demo must match the declaration`);
+      if (interaction.demo === true) demoExamples += 1;
+    }
+    for (const example of component.examples.filter(item => item.mobile)) {
+      const frame = fs.readFileSync(path.join(dir, `mobile-${example.id}.html`), "utf8");
+      assert.equal(/<body[^>]*\sdata-demo[\s>]/.test(frame), example.interaction.demo === true, `${component.slug}/mobile-${example.id}.html`);
+      if (example.interaction.demo === true) demoExamples += 1;
+    }
+    const mobile = fs.readFileSync(path.join(dir, "mobile.html"), "utf8");
+    assert.equal(/<body[^>]*\sdata-demo[\s>]/.test(mobile), component.basicInteraction.demo === true, `${component.slug}/mobile.html`);
+  }
+  assert.ok(demoExamples > 0, "no example uses the demo script");
 });

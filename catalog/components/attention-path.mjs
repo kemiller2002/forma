@@ -23,11 +23,25 @@ export default {
       "Order is always source order: the path is declared, not rearranged."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Reconcile consumer", expect: { announce: "Demo 1: “Reconcile consumer” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Inspect evidence", expect: { announce: "Demo 2: “Inspect evidence” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "payment-release",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Request second approval", expect: { announce: "Demo 1: “Request second approval” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "View invoice", expect: { announce: "Demo 2: “View invoice” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Blocked payment release",
       description: "A treasury screen where the primary step is a blocked payment that needs a second approver. Evidence and context are supporting steps. Status is text, and the critical amount uses `.forma-critical-value` for deliberate reading.",
       html: `<forma-attention-path class="forma-component-tag">
@@ -60,7 +74,13 @@ export default {
     },
     {
       id: "reconciling-state",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Status aktualisieren", expect: { announce: "Demo 1: “Status aktualisieren” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Reconciling state with long localized text",
       description: "The primary issue is an application-reported reconciling state, shown as its own state rather than collapsed into failure. Long German text wraps inside every region, and a supporting region without a declared step simply has no priority label.",
       html: `<forma-attention-path class="forma-component-tag">
@@ -90,7 +110,14 @@ export default {
     },
     {
       id: "mobile-review",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Extend 30 days", expect: { announce: "Demo 1: “Extend 30 days” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Remove access", expect: { announce: "Demo 2: “Remove access” removed this item from the page. Reload to restore it; nothing was saved." } }
+        ]
+      },
       title: "Mobile review path",
       description: "At phone width the supporting steps stack under the primary region and the primary actions become full-width buttons.",
       mobile: {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "echelon-design-system",
-  "nextSeq": 71,
+  "nextSeq": 74,
   "items": [
     {
       "id": "WI-0001",
@@ -1756,6 +1756,69 @@
       "attachments": [],
       "createdAt": "2026-11-30T13:37:39.582Z",
       "updatedAt": "2026-11-30T13:38:19Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0071",
+      "title": "Site-only live demo behaviors for catalog examples that show application behavior (ULI-A01, ULI-A10); zero-runtime package guard (supersedes PR #217, whose WI-0070 collided with #216)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-30T15:02:23.791Z",
+      "updatedAt": "2026-11-30T15:09:24.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0072",
+      "title": "Docs canvas: fixed-position fault-notification overflows its example canvas and motion-weight samples, so page content covers its actions (found by the site demo outcome tests)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-11-30T15:02:24.217Z",
+      "updatedAt": "2026-11-30T15:02:24.217Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0073",
+      "title": "forma-conformance inventoryActions: YAML-quoted aria snapshot names (names containing ': ') and hidden controls fall back to approximate textContent names that getByRole cannot resolve",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-11-30T15:02:24.654Z",
+      "updatedAt": "2026-11-30T15:02:24.654Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",

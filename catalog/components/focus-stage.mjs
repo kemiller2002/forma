@@ -22,11 +22,23 @@ export default {
       "At 48rem and below the stage is one column, primary first."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Apply", expect: { announce: "Demo 1: “Apply” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "article-editor",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Request review", expect: { announce: "Demo 1: “Request review” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Article editor with publishing checklist",
       description: "The article body is the dominant surface; a readiness checklist and the publish action sit in the support column. The support column is labelled so it can be reached as a landmark.",
       html: `<forma-focus-stage class="forma-component-tag">
@@ -49,7 +61,13 @@ export default {
     },
     {
       id: "narrow-support",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Flag for repair", expect: { announce: "Demo 1: “Flag for repair” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Compact support column",
       description: "The support track is narrowed with `--forma-focus-stage-support` and the gap tightened with `--forma-focus-stage-space`, for a dense review screen where the support holds only a few properties.",
       html: `<forma-focus-stage class="forma-component-tag">
@@ -68,7 +86,13 @@ export default {
     },
     {
       id: "mobile-stacked",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Submit claim", expect: { announce: "Demo 1: the form passed the browser's validation and “Submit claim” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Mobile stacked support",
       description: "At phone width the support column moves below the primary work, keeping the form first in both reading and focus order.",
       mobile: {

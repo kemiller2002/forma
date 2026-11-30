@@ -22,11 +22,25 @@ export default {
       "Actions are supplied by the application and wrap in their own row."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Reconcile", expect: { announce: "Demo 1: “Reconcile” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "View details", expect: { announce: "Demo 2: “View details” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "payment-failed",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Update card", expect: { announce: "Demo 1: “Update card” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Pay another way", expect: { announce: "Demo 2: “Pay another way” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Payment declined",
       description: "A confirmed failure. The lozenge says Failed, the text states that no money moved, and the only actions offered are the ones the application allows: update the card or choose another method.",
       html: `<forma-operation-status class="forma-component-tag">
@@ -65,7 +79,13 @@ export default {
     },
     {
       id: "blocked-by-permission",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Request approval", expect: { announce: "Demo 1: “Request approval” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Blocked by a missing approval",
       description: "The operation was not attempted because a prerequisite is missing. The lozenge says Blocked and the single action takes the user to request the approval.",
       html: `<forma-operation-status class="forma-component-tag">
@@ -84,7 +104,14 @@ export default {
     },
     {
       id: "mobile-unknown-save",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Check submission log", expect: { announce: "Demo 1: “Check submission log” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "View details", expect: { announce: "Demo 2: “View details” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile unknown outcome",
       description: "The canonical unknown-outcome state at phone width.",
       mobile: {

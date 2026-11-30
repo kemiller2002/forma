@@ -61,7 +61,13 @@ export default {
     },
     {
       id: "custom-width",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Request access", expect: { announce: "Demo 1: the browser blocked submission: 1 field needs attention (Work email). Nothing was sent." } }
+        ]
+      },
       title: "Custom width for a sign-up form",
       description: "A form container narrower than the narrow preset, set with `--forma-container-width: 28rem`. It stays centered and still shrinks to 100% on small screens.",
       html: `<forma-container class="forma-component-tag">

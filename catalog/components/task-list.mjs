@@ -37,7 +37,13 @@ export default {
     },
     {
       id: "single-signature",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Review and sign", expect: { announce: "Demo 1: “Review and sign” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "One task with a long title",
       description: "A single task whose title and reason are long. The ring keeps its size, the text wraps beside it and the one action stays a full-size target.",
       html: `<forma-task-list class="forma-component-tag">
