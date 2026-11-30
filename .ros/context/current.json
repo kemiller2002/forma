@@ -4116,7 +4116,27 @@
       "updatedAt": "2026-11-30T13:37:43Z",
       "telemetryExecutionIds": [
         "EXE-20261130T133744337Z-edf8cb3f"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "21fa563db4aea5e07e6a9add",
+        "recordedAt": "2026-11-30T13:38:11Z",
+        "executionId": "EXE-20261130T133744337Z-edf8cb3f",
+        "repository": "echelon-design-system",
+        "branch": "claude/forma-surface-fade-webkit",
+        "commit": "191cb6495590c76dbc14b48dfe0de1437b30fe96",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma"
+        },
+        "remoteBranch": "claude/forma-surface-fade-webkit",
+        "remoteCommit": "191cb6495590c76dbc14b48dfe0de1437b30fe96",
+        "summary": "Test now waits a rendered frame before collecting animations; 120/120 WebKit repeats pass",
+        "nextAction": "Complete work item, open draft PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      }
     }
   ]
 }
