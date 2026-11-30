@@ -4,7 +4,7 @@
   "repository": "echelon-design-system",
   "actor": "openai/codex",
   "startedAt": "2026-09-22T05:56:29.390Z",
-  "updatedAt": "2026-11-26T13:56:44Z",
+  "updatedAt": "2026-11-30T06:44:34Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -4022,6 +4022,48 @@
         "EXE-20261126T135631943Z-ad6fd5d8"
       ],
       "completedAt": "2026-11-26T13:56:44Z"
+    },
+    {
+      "id": "WI-0012",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tokens/forma.tokens.json"
+        },
+        {
+          "type": "tests",
+          "path": "tests/contrast-pairs.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-11-30T06:44:34Z",
+      "telemetryExecutionIds": [
+        "EXE-20261130T064358757Z-2394eb52"
+      ],
+      "latestCheckpoint": {
+        "id": "f19ff188a47947473cd2c0c3",
+        "recordedAt": "2026-11-30T06:44:26Z",
+        "executionId": "EXE-20261130T064358757Z-2394eb52",
+        "repository": "echelon-design-system",
+        "branch": "claude/forma-wi-0012-contrast",
+        "commit": "71e1b09b276aebf2fafdafa66716ecade7994500",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma"
+        },
+        "remoteBranch": "claude/forma-wi-0012-contrast",
+        "remoteCommit": "71e1b09b276aebf2fafdafa66716ecade7994500",
+        "summary": "Forma token pairs on surface-secondary meet 4.5:1 in all 18 themes and both example brands; source-derived contrast test added; version 1.1.1",
+        "nextAction": "Dispatcher review and merge; follow-up in echelon-design-system for the Echelon brand's secondary-surface pairs",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-30T06:44:34Z",
+      "conclusion": "Forma-owned secondary-surface pairs fixed at the token root; Echelon brand values need a follow-up in echelon-design-system"
     }
   ]
 }
