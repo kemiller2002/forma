@@ -2324,6 +2324,17 @@
     border-block-end: 1px solid var(--forma-color-border-subtle, #d8d8d8);
   }
 
+  /* The marker must never widen the page: let it wrap below a label that
+     already fills the row (200% text in a narrow column, ULI-L05). */
+  :where(
+    .forma-overflow-commands > summary,
+    .forma-hierarchy-tree summary,
+    .forma-navigation-shell__compact > summary,
+    .forma-fault-details > summary
+  ) {
+    flex-wrap: wrap;
+  }
+
   /* Disclosure markers for summaries made display: flex, which removes the
      native marker. A text glyph states collapsed (+) and expanded (minus);
      it is static, so it adds no motion. */
@@ -2335,7 +2346,7 @@
   )::after {
     content: "+";
     margin-inline-start: auto;
-    padding-inline-start: 0.75rem;
+    padding-inline-start: 0.5rem;
     font-family: var(--forma-primitive-font-family-mono, ui-monospace, monospace);
   }
   :where(
@@ -5652,7 +5663,9 @@
   .forma-app-identity[data-forma-size="64"] { --forma-app-identity-size: 4rem; font-size: var(--forma-primitive-font-size-xl, 1.5rem); }
 
   a.forma-app-identity {
-    min-block-size: 2.75rem;
+    /* 44px target. The 0.02px (just over one layout unit) keeps a fractional
+       block offset from rounding the painted box to 43.999996px in Firefox. */
+    min-block-size: calc(2.75rem + 0.02px);
   }
 
   a.forma-app-identity:hover .forma-app-identity__name {

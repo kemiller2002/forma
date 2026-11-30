@@ -21,6 +21,7 @@ Patch release (QD-004: behaviour and markup fixes; no class, attribute, token or
 - Flyout: the slide-in/out direction is mirrored in right-to-left pages.
 - Marketing: the `.forma-section > * + *` child rhythm is scoped to `.forma-site`, so application pages loading `all.css` no longer get marketing spacing.
 - Canonical patterns and catalog examples: `aside` no longer carries `role="status"`/`role="alert"` (now `div`); `aria-label`/`aria-labelledby`/`aria-describedby` on role-less `div`, `span` and `pre` elements got `role="group"` or `role="region"` (or visually hidden text for the rule-builder operator and the security-posture lozenge); the fault-notification and toast dismiss buttons now read "Dismiss" (visible label equals the accessible name, WCAG 2.5.3); `main` is no longer nested in a `section` landmark (sidebar, rail, priority-stack, focus-stage, split-pane); the tabs pattern ships the panels its `aria-controls` name; the lane board is focusable; the composer is a `form`; stray literal `\n` text was removed from the emphasis-budget pattern.
+- Disclosure markers wrap below a label that fills the row, so they never widen the page at 200% text (ULI-L05). `a.forma-app-identity` keeps its 44px minimum with a 0.02px margin so a fractional offset cannot paint it 43.999996px tall in Firefox.
 - Removed known-issue entries that were already fixed: native field disabled/read-only/invalid styling, disabled button appearance, `.forma-actions` in the application layer, and the image-choice placeholder images.
 
 ### Tests
