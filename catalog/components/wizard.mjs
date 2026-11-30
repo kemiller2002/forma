@@ -23,11 +23,26 @@ export default {
       "Actions sit at opposite ends of the footer and wrap on narrow screens."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Back", expect: { announce: "Demo 1: “Back” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Continue", expect: { announce: "Demo 2: “Continue” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "validation-blocked",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "link", name: "Enter an owning team.", expect: { url: "#wizard-blocked-owner" } },
+          { role: "button", name: "Save and exit", expect: { announce: "Demo 1: “Save and exit” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Continue", expect: { announce: "Demo 2: “Continue” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Advance blocked by validation",
       description: "The user pressed Continue on step 1 with a missing field. Ordo refused the transition; the application rendered a focusable validation summary in the body and marked the field invalid. The rail and position are unchanged.",
       html: `<forma-wizard class="forma-component-tag">
@@ -64,7 +79,15 @@ export default {
     },
     {
       id: "resumed-final-step",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Back", expect: { announce: "Demo 1: “Back” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Save and exit", expect: { announce: "Demo 2: “Save and exit” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Publish release", expect: { announce: "Demo 3: “Publish release” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Resumed at the final step",
       description: "A draft resumed from a saved session. Three steps are complete and Publish is current; the footer offers Back, Save and exit, and the final action.",
       html: `<forma-wizard class="forma-component-tag">
@@ -92,7 +115,14 @@ export default {
     },
     {
       id: "mobile-current-step",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Back", expect: { announce: "Demo 1: “Back” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Continue", expect: { announce: "Demo 2: “Continue” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Wizard on a phone",
       description: "Below 48rem the header stacks, the rail shows only the current step with a Current step note, and actions wrap if they do not fit.",
       mobile: {

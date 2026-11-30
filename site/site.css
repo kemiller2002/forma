@@ -568,6 +568,17 @@
     border-inline-start-color: var(--site-accent);
   }
 
+  /* Demo log written by the site-only demo script (site/demo.js). It sits
+     at the end of a live demo's canvas and reports each demonstrated action. */
+  .example-canvas .demo-log {
+    margin: 1rem 0 0;
+    padding-block: .5rem;
+    padding-inline: .75rem;
+    border: 1px dashed var(--site-gray-800);
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+  }
+
   .example-canvas {
     min-inline-size: 0;
     max-inline-size: 100%;

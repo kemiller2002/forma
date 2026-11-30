@@ -23,11 +23,23 @@ export default {
       "Forma has no tone variants: every alert uses the same accent border. Distinguish kinds of alert with words and icon glyphs, not color."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Review changes", expect: { announce: "Demo 1: “Review changes” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "stale-data-warning",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Refresh now", expect: { announce: "Demo 1: “Refresh now” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Stale data warning",
       description: "A persistent alert rendered with the page, so it has no entry cue. It explains that figures are out of date and offers the recovery action beside the explanation. `role=\"status\"` is kept because the message is informative, not urgent.",
       html: `<forma-alert class="forma-component-tag">
@@ -57,7 +69,14 @@ export default {
     },
     {
       id: "urgent-session-expiry",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Stay signed in", expect: { announce: "Demo 1: “Stay signed in” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Save and sign out", expect: { announce: "Demo 2: “Save and sign out” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Urgent interruption",
       description: "A time-sensitive warning inserted by the application with `role=\"alert\"`, so assistive technology announces it immediately. Two actions sit in a [[cluster]] in the trailing column. Reserve `role=\"alert\"` for messages that must interrupt.",
       html: `<forma-alert class="forma-component-tag">
@@ -76,7 +95,13 @@ export default {
     },
     {
       id: "mobile-review-alert",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Review changes", expect: { announce: "Demo 1: “Review changes” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile review prompt",
       description: "The canonical review alert at phone width. The three grid columns collapse into one, so the icon, text and a full-width action stack vertically.",
       mobile: {

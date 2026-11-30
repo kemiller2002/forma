@@ -8,26 +8,43 @@
 //   interaction: { kind: "static", reasons: [...] }
 // which renders the example as labelled, non-interactive documentation.
 // The canonical Basic example declares the same shape as `basicInteraction`.
-// The documentation site runs no script, so only native behavior can be live.
-// An action may name the landmark it sits in, `within: { role, name? }`, when
+// A live demo is native, or declares `demo: true`: the documentation site's
+// site-only demonstration script (site/demo.js, DF-FORMA-2026-0003) then
+// performs local state changes and reports application actions in a demo log
+// whose text is the asserted `announce` outcome. The script never ships in
+// the package. An action may name the landmark it sits in, `within: { role, name? }`, when
 // the same accessible name legitimately appears in several landmarks (a
 // header and a hero "Get started"). Reset strategy (ULI-A05): the runner
 // clears the URL fragment before each fragment link, and every example
 // starts from a fresh page load.
 
 export const STATIC_REASONS = Object.freeze({
-  "application-behavior": "Its buttons stand for application actions that the consuming application implements; this script-free documentation does not perform them.",
+  "application-behavior": "Its buttons stand for application actions that the consuming application implements; this specimen is not wired to the documentation's demonstration script.",
   "placeholder-navigation": "Its links point to placeholder destinations that do not exist on this site.",
-  "form-handling": "Submitting or resetting it needs the consuming application's form handling, which this documentation does not have."
+  "form-handling": "Submitting or resetting it needs the consuming application's form handling, which this documentation does not have.",
+  "indistinct-actions": "Its actions cannot yet be declared and verified one by one: several controls share one accessible name in the same region, or have names the site's action inventory does not yet resolve exactly, so the documentation's demonstration script is not enabled for it.",
+  "application-revealed": "Its only action stays hidden until the consuming application reveals it (for example after a failed start), so there is nothing to operate here.",
+  "canvas-layout-defect": "Part of this component currently renders outside its documentation canvas, where page content covers its controls (a known documentation layout defect, WI-0072), so they are not operable here yet."
 });
 
-// Outcomes a live action may declare, each observable without script.
+// Outcomes a live action may declare. The first four are native and
+// observable without script; `announce` (the demo log's exact text) and
+// `attribute` (an ARIA state on the action control itself) need the
+// documentation demo script and therefore `demo: true`.
 export const EXPECT_KINDS = Object.freeze({
   open: value => typeof value === "boolean",
   url: value => typeof value === "string" && value.startsWith("#") && value.length > 1,
   checked: value => typeof value === "boolean",
-  value: value => typeof value === "string"
+  value: value => typeof value === "string",
+  announce: value => typeof value === "string" && /^Demo \d+: \S/.test(value),
+  attribute: value => value !== null && typeof value === "object" && /^aria-(?:selected|pressed)$/.test(value.name) && typeof value.value === "string" &&
+    Object.keys(value).every(key => ["name", "value"].includes(key))
 });
+
+export const DEMO_EXPECT_KINDS = Object.freeze(["announce", "attribute"]);
+
+// Whether an action's declared outcome is produced by the demo script.
+export const usesDemo = action => DEMO_EXPECT_KINDS.some(kind => kind in (action?.expect ?? {}));
 
 const ACTION_ROLES = new Set(["button", "link", "menuitem", "menuitemcheckbox", "menuitemradio", "tab", "switch"]);
 const BUTTON_INPUTS = new Set(["submit", "button", "reset", "image"]);
@@ -96,16 +113,21 @@ export const interactionProblems = (declaration, html) => {
     const actions = declaration.actions ?? [];
     if (!rendered.length) return ["declares a live demo but renders no enabled action control"];
     if (!Array.isArray(actions) || !actions.length) return ["a live demo must declare its actions"];
+    const scripted = actions.some(usesDemo);
     const renderedByRole = countBy(rendered, "role");
     const key = action => [action.role, action.name, action.within?.role ?? "", action.within?.name ?? ""].join("\u0000");
     const distinct = [...new Map(actions.map(action => [key(action), action])).values()];
     const declaredByRole = countBy(distinct, "role");
     return [
+      ...Object.keys(declaration).filter(key => !["kind", "actions", "demo"].includes(key)).map(key => `live declaration has unexpected field "${key}"`),
+      declaration.demo !== undefined && declaration.demo !== true && "interaction.demo must be true when present",
+      scripted && declaration.demo !== true && `declares a demo-script outcome (${DEMO_EXPECT_KINDS.join(", ")}) without demo: true`,
+      !scripted && declaration.demo === true && "declares demo: true but no action uses a demo-script outcome; native demos must not load the demo script",
       ...actions.flatMap(actionProblems),
       ...Object.entries(renderedByRole).filter(([role, count]) => (declaredByRole[role] ?? 0) < count)
         .map(([role, count]) => `renders ${count} enabled ${role} control(s) but declares ${declaredByRole[role] ?? 0}; every enabled live action needs an expected outcome`),
       ...Object.keys(declaredByRole).filter(role => !(role in renderedByRole)).map(role => `declares a ${role} action that the markup does not render`)
-    ];
+    ].filter(Boolean);
   }
   return [`interaction.kind must be "live" or "static" (got ${JSON.stringify(declaration.kind)})`];
 };
@@ -129,6 +151,7 @@ export const interactionSummary = catalog => {
     live: live.length,
     static: all.filter(item => item.interaction?.kind === "static").length,
     noActions: all.filter(item => !item.interaction).length,
+    demo: live.filter(item => item.interaction.demo === true).length,
     liveActions: live.reduce((total, item) => total + item.interaction.actions.length, 0)
   };
 };

@@ -21,11 +21,23 @@ export default {
       "The symbol is decorative; the heading carries the explanation."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Clear filters", expect: { announce: "Demo 1: “Clear filters” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "first-use",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Add vendor", expect: { announce: "Demo 1: “Add vendor” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "First use",
       description: "A collection that has never had records. The heading names the object, the text says what it is for, and the primary action creates the first one.",
       html: `<forma-empty-state class="forma-component-tag">
@@ -39,7 +51,14 @@ export default {
     },
     {
       id: "search-no-matches",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Clear search", expect: { announce: "Demo 1: “Clear search” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "link", name: "Search tips", expect: { url: "#empty-state-search-no-matches-title" } }
+        ]
+      },
       title: "Search with no matches",
       description: "A search that returned nothing. The query is repeated so the user can spot a typo, and two recovery actions are grouped in a [[cluster]]: clear the search or open help.",
       html: `<forma-empty-state class="forma-component-tag">
@@ -68,7 +87,14 @@ export default {
     },
     {
       id: "mobile-filtered-list",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Clear filters", expect: { announce: "Demo 1: “Clear filters” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Last 90 days", expect: { announce: "Demo 2: “Last 90 days” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile filtered list",
       description: "A filtered list with no results at phone width, with a long heading and two actions.",
       mobile: {

@@ -35,7 +35,13 @@ export default {
     },
     {
       id: "transfer-verification",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Approve transfer", expect: { announce: "Demo 1: “Approve transfer” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Transfer amount and destination to verify",
       description: "Before approving a transfer, the destination account and amount are marked for deliberate verification. The reference is only an identifier; the fee is consequential but not flagged for verification. The double underline invites checking; it does not mean the value is correct.",
       html: `<forma-identifier class="forma-component-tag">

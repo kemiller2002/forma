@@ -25,11 +25,24 @@ export default {
       "Nested budgets are allowed and are evaluated separately, against their own direct children."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Reconcile consumer", expect: { announce: "Demo 1: “Reconcile consumer” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "access-request",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Grant for 8 hours", expect: { announce: "Demo 1: “Grant for 8 hours” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Decline", expect: { announce: "Demo 2: “Decline” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Access request decision",
       description: "A single budget for an access request: the primary region holds the decision, the secondary region the requester's justification, and three supporting facts sit in the support grid. Only the primary region contains actions.",
       html: `<forma-emphasis-budget class="forma-component-tag">
@@ -59,7 +72,13 @@ export default {
     },
     {
       id: "nested-budgets",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Send request", expect: { announce: "Demo 1: “Send request” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Nested independent budgets",
       description: "The page-level decision has one primary region. A supporting region contains its own independent budget, with its own single primary for a separate sub-decision. Each budget is counted against its direct children only, so this is valid.",
       html: `<forma-emphasis-budget class="forma-component-tag">
@@ -84,7 +103,13 @@ export default {
     },
     {
       id: "mobile-decision",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Refund $84.00 to card ending 4412", expect: { announce: "Demo 1: “Refund $84.00 to card ending 4412” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile decision",
       description: "At phone width all levels stack in source order and the primary action becomes a wrapping, full-height button.",
       mobile: {

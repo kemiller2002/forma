@@ -23,11 +23,31 @@ export default {
       "The announcement paragraph is visually hidden but remains in the accessibility tree as a polite live region."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Move Reliability down", expect: { announce: "Demo 1: moved “Reliability” down to position 2 of 3. Nothing was saved." } },
+      { role: "button", name: "Move Delivery speed down", expect: { announce: "Demo 2: moved “Delivery speed” down to position 2 of 3. Nothing was saved." } },
+      { role: "button", name: "Move Delivery speed up", expect: { announce: "Demo 3: moved “Delivery speed” up to position 1 of 3. Nothing was saved." } },
+      { role: "button", name: "Move Cost efficiency up", expect: { announce: "Demo 4: moved “Cost efficiency” up to position 2 of 3. Nothing was saved." } }
+    ]
+  },
   examples: [
     {
       id: "after-keyboard-move",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Move Delivery speed down", expect: { announce: "Demo 1: moved “Delivery speed” down to position 2 of 4. Nothing was saved." } },
+          { role: "button", name: "Move Reliability down", expect: { announce: "Demo 2: moved “Reliability” down to position 2 of 4. Nothing was saved." } },
+          { role: "button", name: "Move Reliability up", expect: { announce: "Demo 3: moved “Reliability” up to position 1 of 4. Nothing was saved." } },
+          { role: "button", name: "Move Accessibility fixes up", expect: { announce: "Demo 4: moved “Accessibility fixes” up to position 2 of 4. Nothing was saved." } },
+          { role: "button", name: "Move Accessibility fixes down", expect: { announce: "Demo 5: moved “Accessibility fixes” down to position 3 of 4. Nothing was saved." } },
+          { role: "button", name: "Move Cost efficiency up", expect: { announce: "Demo 6: moved “Cost efficiency” up to position 3 of 4. Nothing was saved." } }
+        ]
+      },
       title: "After moving an item up",
       description: "Delivery speed has just been moved to first place with its Move up button. The application renumbered the list, disabled the impossible moves at the ends and wrote the announcement.",
       html: `<forma-ranking class="forma-component-tag">
@@ -73,7 +93,14 @@ export default {
     },
     {
       id: "long-labels-heavy",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Move unencrypted exports down", expect: { announce: "Demo 1: moved “unencrypted exports” down to position 2 of 2. Nothing was saved." } },
+          { role: "button", name: "Move untested failover up", expect: { announce: "Demo 2: “untested failover” is already first; nothing moved." } }
+        ]
+      },
       title: "Long item labels with heavy motion weight",
       description: "Items with sentence-length labels that wrap within the middle column. Heavy motion weight gives any application-driven settle (via the reorder hooks) a slower, more damped feel; it does not change the order logic.",
       html: `<forma-ranking class="forma-component-tag">
@@ -104,7 +131,16 @@ export default {
     },
     {
       id: "mobile-full-width-controls",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Move Early down", expect: { announce: "Demo 1: moved “Early” down to position 2 of 3. Nothing was saved." } },
+          { role: "button", name: "Move Standard down", expect: { announce: "Demo 2: moved “Standard” down to position 2 of 3. Nothing was saved." } },
+          { role: "button", name: "Move Standard up", expect: { announce: "Demo 3: moved “Standard” up to position 1 of 3. Nothing was saved." } },
+          { role: "button", name: "Move Late up", expect: { announce: "Demo 4: moved “Late” up to position 2 of 3. Nothing was saved." } }
+        ]
+      },
       title: "Ranking on a phone",
       description: "Below 48rem the move buttons drop under the item text and split the row width, giving large touch targets.",
       mobile: {

@@ -121,3 +121,22 @@ npm run catalog:check         # whole-catalog coverage and integrity
 node tools/catalog/validate.mjs switch select   # check specific entries
 npm run site:check            # build site, structural tests, mobile/a11y browser tests
 ```
+
+## Interaction declarations
+
+Every example that renders an enabled action declares how its actions behave
+on the documentation site (`interaction`, or `basicInteraction` for the Basic
+example); `npm run catalog:check` fails otherwise. The schema, outcome kinds
+and static reasons live in `tools/catalog/interaction.mjs`; the policy is in
+[`UNIVERSAL-UI-CONFORMANCE.md`](UNIVERSAL-UI-CONFORMANCE.md).
+
+- Prefer a native live demo (`open`, `url`, `checked`, `value`).
+- When the actions stand for application behavior, declare `demo: true` and
+  the outcome the site-only demo script (`site/demo.js`,
+  DF-FORMA-2026-0003) produces: `announce` (the demo log's exact text) or
+  `attribute` (`aria-selected`/`aria-pressed`). Order actions so each one
+  changes something: open a disclosure before using what it reveals, and
+  remove or close last.
+- Never put demo hooks, scripts or event handlers in the example markup; the
+  site adds `data-demo` to its own wrapper.
+- Use a static specimen only with a reason that is true for that example.

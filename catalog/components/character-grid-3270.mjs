@@ -22,11 +22,27 @@ export default {
       "Forced colors replace the palette while boundaries, focus and severity shapes remain."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior", "form-handling"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Enter=Select", expect: { announce: "Demo 1: the browser blocked submission: 1 field needs attention (Option). Nothing was sent." } },
+      { role: "button", name: "PF1=Help", expect: { announce: "Demo 2: the form passed the browser's validation and “PF1=Help” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "PF3=Exit", expect: { announce: "Demo 3: the form passed the browser's validation and “PF3=Exit” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "PF12=Cancel", expect: { announce: "Demo 4: the form passed the browser's validation and “PF12=Cancel” would submit it. The consuming application handles submission; nothing was sent." } },
+      { role: "button", name: "Reset=Unlock", expect: { announce: "Demo 5: “Reset=Unlock” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "host-error",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Reset=Unlock", expect: { announce: "Demo 1: “Reset=Unlock” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Host error with input inhibited",
       description: "The host did not respond. The error message uses `role=\"alert\"` and reverse video, the Operator Information Area on row 11 shows X SYSTEM, and only Reset is enabled until the application unlocks input.",
       html: `<forma-character-grid-3270 class="forma-component-tag">
@@ -53,7 +69,14 @@ export default {
     },
     {
       id: "field-states",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Enter=Update", expect: { announce: "Demo 1: the form passed the browser's validation and “Enter=Update” would submit it. The consuming application handles submission; nothing was sent." } },
+          { role: "button", name: "PF12=Cancel", expect: { announce: "Demo 2: the form passed the browser's validation and “PF12=Cancel” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Field states in the 3279 palette",
       description: "Required, invalid and disabled fields in green on black. The state cues are the same shapes as the default presentation (double underline, dashed rules, dotted underline); focused fields add a block caret and a dark green focus background.",
       html: `<forma-character-grid-3270 class="forma-component-tag">
@@ -81,7 +104,13 @@ export default {
     },
     {
       id: "without-profile",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Reset=Unlock", expect: { announce: "Demo 1: “Reset=Unlock” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Same screen without the profile",
       description: "The host-error screen with `data-forma-profile` removed. Every run stays on the same cell; only tokens change, so it follows the application's light or dark theme. This is how a profile is verified to be presentation-only.",
       html: `<forma-character-grid-3270 class="forma-component-tag">
@@ -108,7 +137,14 @@ export default {
     },
     {
       id: "menu-mobile",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Enter=Select", expect: { announce: "Demo 1: the browser blocked submission: 1 field needs attention (Option). Nothing was sent." } },
+          { role: "button", name: "PF3=Exit", expect: { announce: "Demo 2: the form passed the browser's validation and “PF3=Exit” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "3270 menu on a phone",
       description: "An 80-column menu at phone width. The profile does not change containment: the black screen scrolls inside its viewport and the page stays still.",
       mobile: {

@@ -23,11 +23,27 @@ export default {
       "No border or background of its own: place it in a [[surface]] or another frame when it needs separation."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Approve", expect: { announce: "Demo 1: “Approve” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Reject", expect: { announce: "Demo 2: “Reject” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Request changes", expect: { announce: "Demo 3: “Request changes” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "database-migration",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Approve migration", expect: { announce: "Demo 1: “Approve migration” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Reject", expect: { announce: "Demo 2: “Reject” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Request lock-time test", expect: { announce: "Demo 3: “Request lock-time test” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Database migration proposal",
       description: "An agent proposes a schema migration. The summary names the agent, the exact migration identifier, the evidence and its scope, the uncertainty that remains, and who must approve. The decision actions follow the facts.",
       html: `<forma-handoff-summary class="forma-component-tag">
@@ -50,7 +66,14 @@ export default {
     },
     {
       id: "review-only",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Forward to marketing lead", expect: { announce: "Demo 1: “Forward to marketing lead” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Add comment", expect: { announce: "Demo 2: “Add comment” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Reviewer without approval authority",
       description: "The current user can review but does not hold the authority to approve. The summary says so in text and the application renders only the actions this user may take; there is no disabled Approve button pretending to be available.",
       html: `<forma-handoff-summary class="forma-component-tag">
@@ -72,7 +95,14 @@ export default {
     },
     {
       id: "mobile-approval",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Approve merge", expect: { announce: "Demo 1: “Approve merge” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Reject", expect: { announce: "Demo 2: “Reject” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile approval",
       description: "At phone width each fact stacks its label above its value, and the actions wrap below the facts.",
       mobile: {

@@ -21,7 +21,14 @@ export default {
       "Staged text is not a live region; screen readers read it immediately and in order."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["form-handling"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Enter=Sign on", expect: { announce: "Demo 1: the browser blocked submission: 1 field needs attention (Operator). Nothing was sent." } },
+      { role: "button", name: "PF3=Exit", expect: { announce: "Demo 2: the form passed the browser's validation and “PF3=Exit” would submit it. The consuming application handles submission; nothing was sent." } }
+    ]
+  },
   examples: [
     {
       id: "title-only",
@@ -80,7 +87,14 @@ export default {
     },
     {
       id: "banner-mobile",
-      interaction: { kind: "static", reasons: ["form-handling"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Enter=Sign on", expect: { announce: "Demo 1: the browser blocked submission: 1 field needs attention (Technician). Nothing was sent." } },
+          { role: "button", name: "PF3=Exit", expect: { announce: "Demo 2: the form passed the browser's validation and “PF3=Exit” would submit it. The consuming application handles submission; nothing was sent." } }
+        ]
+      },
       title: "Sign-on banner on a phone",
       description: "A 40-column sign-on banner. The reveal timing depends on cell positions, not on viewport width, so it looks the same on a phone.",
       mobile: {

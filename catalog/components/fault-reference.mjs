@@ -22,7 +22,13 @@ export default {
       "Selecting the reference with a pointer or keyboard works without the copy button."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Copy fault reference AG-4F82C", expect: { announce: "Demo 1: “Copy fault reference AG-4F82C” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "text-only",
@@ -35,7 +41,13 @@ export default {
     },
     {
       id: "localized-with-copy",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Copiar referencia AG-6YH2D", expect: { announce: "Demo 1: “Copiar referencia AG-6YH2D” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Localized label with copy action",
       description: "A Spanish label and copy button. The copy button's accessible name contains its visible text and the reference, so it is unambiguous when several references are on a page. Clipboard behavior is supplied by the application.",
       html: `<forma-fault-reference class="forma-component-tag">
@@ -48,7 +60,13 @@ export default {
     },
     {
       id: "mobile-long-reference",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Copy fault reference AG-4F82C-BILLING-RECIPIENTS-2026-09-30", expect: { announce: "Demo 1: “Copy fault reference AG-4F82C-BILLING-RECIPIENTS-2026-09-30” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Long reference on a phone",
       description: "An unusually long reference with a copy button at phone width.",
       mobile: {

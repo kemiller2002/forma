@@ -23,11 +23,35 @@ export default {
       "Orientation is plain text, so scope never depends on reading position or size."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "disclosure", name: "Objects in this view", expect: { open: true } },
+      { role: "button", name: "Zoom out", expect: { announce: "Demo 1: “Zoom out” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Reset view", expect: { announce: "Demo 2: “Reset view” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Zoom in", expect: { announce: "Demo 3: “Zoom in” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "link", name: "Billing", expect: { url: "#billing" } },
+      { role: "link", name: "Chrona", expect: { url: "#chrona" } }
+    ]
+  },
   examples: [
     {
       id: "floor-plan-scope",
-      interaction: { kind: "static", reasons: ["application-behavior", "placeholder-navigation"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "link", name: "Campus", expect: { announce: "Demo 1: “Campus” links to a placeholder destination (#spatial-canvas-floor-plan-scope-campus) that does not exist on this site, so it was not followed." } },
+          { role: "link", name: "Building C", expect: { announce: "Demo 2: “Building C” links to a placeholder destination (#spatial-canvas-floor-plan-scope-building) that does not exist on this site, so it was not followed." } },
+          { role: "button", name: "Zoom out to building", expect: { announce: "Demo 3: “Zoom out to building” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Reset view", expect: { announce: "Demo 4: “Reset view” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "link", name: "C-301", expect: { url: "#spatial-canvas-floor-plan-scope-c301" } },
+          { role: "link", name: "C-302", expect: { url: "#spatial-canvas-floor-plan-scope-c302" } },
+          { role: "link", name: "C-303", expect: { url: "#spatial-canvas-floor-plan-scope-c303" } },
+          { role: "disclosure", name: "Desks in this view (3)", expect: { open: false } }
+        ]
+      },
       title: "Scoped view with a scope trail",
       description: "A facilities map zoomed into one floor. A [[scope-trail]] shows ancestry, the orientation line states zoom and region in words, the view controls are grouped and named, and the index is open so every desk in view is one link away.",
       html: `<forma-spatial-canvas class="forma-component-tag">
@@ -56,7 +80,14 @@ export default {
     },
     {
       id: "empty-region",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "disclosure", name: "Objects in this view (0)", expect: { open: true } },
+          { role: "button", name: "Reset view", expect: { announce: "Demo 1: “Reset view” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Empty region",
       description: "The user has panned to an area with no objects. The orientation line says so in text and offers a way back, so the empty surface is not mistaken for a loading failure; the index states that nothing is in view.",
       html: `<forma-spatial-canvas class="forma-component-tag">
@@ -77,7 +108,17 @@ export default {
     },
     {
       id: "mobile-index-first",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "disclosure", name: "Zones in this view", expect: { open: true } },
+          { role: "button", name: "Zoom out", expect: { announce: "Demo 1: “Zoom out” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Zoom in", expect: { announce: "Demo 2: “Zoom in” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "link", name: "Dock A", expect: { url: "#spatial-canvas-mobile-dock" } },
+          { role: "link", name: "Cold store", expect: { url: "#spatial-canvas-mobile-cold" } }
+        ]
+      },
       title: "Mobile map with object index",
       description: "At phone width the surface scrolls inside its viewport and the index is the practical way to reach objects.",
       mobile: {

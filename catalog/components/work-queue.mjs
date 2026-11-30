@@ -23,11 +23,27 @@ export default {
       "Below 48rem each item becomes one column and its button stretches to full width."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Review", expect: { announce: "Demo 1: “Review” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Reconcile", expect: { announce: "Demo 2: “Reconcile” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Inspect", expect: { announce: "Demo 3: “Inspect” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "mixed-states",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Review INV-1042", expect: { announce: "Demo 1: “Review INV-1042” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Reconcile PAY-88122", expect: { announce: "Demo 2: “Reconcile PAY-88122” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "View blockers for quarter close", expect: { announce: "Demo 3: “View blockers for quarter close” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Overdue, unknown and blocked work",
       description: "Three items with different application states, each written as text with a [[status-lozenge]]. The unknown write outcome asks for reconciliation rather than a retry, and the blocked item's action is to view the blocker because nothing else is legal.",
       html: `<forma-work-queue class="forma-component-tag">
@@ -73,7 +89,14 @@ export default {
     },
     {
       id: "mobile-queue",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Review rel-2026.09.29", expect: { announce: "Demo 1: “Review rel-2026.09.29” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Inspect publication warnings", expect: { announce: "Demo 2: “Inspect publication warnings” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile work queue",
       description: "Two items at phone width. Each item stacks its reason above a full-width action, and the header stacks the count under the title.",
       mobile: {

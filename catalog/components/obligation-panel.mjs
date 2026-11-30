@@ -26,7 +26,13 @@ export default {
   examples: [
     {
       id: "single-blocking",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Review restatement", expect: { announce: "Demo 1: “Review restatement” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "One blocking obligation",
       description: "A single obligation that blocks publication. The heading and count agree, and the action is a button because it starts work in place rather than navigating.",
       html: `<forma-obligation-panel class="forma-component-tag">

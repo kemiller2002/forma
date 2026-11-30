@@ -60,7 +60,13 @@ export default {
     },
     {
       id: "stalled-load",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Try again", expect: { announce: "Demo 1: “Try again” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Stalled load with explanation",
       description: "Loading is taking longer than expected. The application sets `aria-busy=\"false\"` so the shimmer stops, and shows a plain text note with a retry action instead of letting the placeholder shimmer indefinitely.",
       html: `<forma-skeleton class="forma-component-tag">

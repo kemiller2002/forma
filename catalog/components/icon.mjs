@@ -34,7 +34,13 @@ export default {
   examples: [
     {
       id: "toolbar-search",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Search", expect: { announce: "Demo 1: “Search” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Search command with visible label",
       description: "Decorative search icon inside a native, visibly named button. Both pointer activation and Playwright role/name lookup belong to the button, never to the icon.",
       html: `<forma-icon class="forma-component-tag">
@@ -51,7 +57,14 @@ export default {
     },
     {
       id: "mobile-icon-action",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Edit document", expect: { announce: "Demo 1: “Edit document” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Close document", expect: { announce: "Demo 2: “Close document” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Icon action on a narrow screen",
       description: "The accessible name comes from aria-label on the native 44px button; the SVG remains aria-hidden. No gesture, coordinate selector or icon-generated event is required.",
       mobile: {

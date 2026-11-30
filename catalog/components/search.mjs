@@ -21,11 +21,23 @@ export default {
       "Forma renders states; it does not fetch, debounce, rank or clear."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Clear", expect: { announce: "Demo 1: “Clear” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "no-results",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Clear", expect: { announce: "Demo 1: “Clear” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "No matching records",
       description: "A query that matched nothing. The status line announces zero results and says what to try next; the query stays in the field so it can be corrected.",
       html: `<forma-search class="forma-component-tag">
@@ -41,7 +53,13 @@ export default {
     },
     {
       id: "pending-search",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Clear", expect: { announce: "Demo 1: “Clear” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Search in progress",
       description: "The application is waiting for results. The status line says so in text, and the previous count is not shown as if it were current.",
       html: `<forma-search class="forma-component-tag">
@@ -57,7 +75,13 @@ export default {
     },
     {
       id: "mobile-library-search",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Clear", expect: { announce: "Demo 1: “Clear” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile document search",
       description: "Document search at phone width. The Clear button moves below the input so the query field keeps the full width.",
       mobile: {

@@ -22,11 +22,27 @@ export default {
       "Every part has `min-inline-size: 0`, so long filter values wrap instead of overflowing."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Clear all", expect: { announce: "Demo 1: “Clear all” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Remove Status: Open filter", expect: { announce: "Demo 2: “Remove Status: Open filter” removed this item from the page. Reload to restore it; nothing was saved." } },
+      { role: "button", name: "Remove Owner: Me filter", expect: { announce: "Demo 3: “Remove Owner: Me filter” removed this item from the page. Reload to restore it; nothing was saved." } }
+    ]
+  },
   examples: [
     {
       id: "fixed-scope",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Clear filters", expect: { announce: "Demo 1: “Clear filters” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Remove Due: 1–30 Sep 2026 filter", expect: { announce: "Demo 2: “Remove Due: 1–30 Sep 2026 filter” removed this item from the page. Reload to restore it; nothing was saved." } },
+          { role: "button", name: "Remove Status: Overdue filter", expect: { announce: "Demo 3: “Remove Status: Overdue filter” removed this item from the page. Reload to restore it; nothing was saved." } }
+        ]
+      },
       title: "Fixed scope with removable filters",
       description: "The workspace scope is shown but has no remove button because it is set by the page, not by the user's query. The date range and status filters can be removed individually.",
       html: `<forma-active-filter-summary class="forma-component-tag">
@@ -58,7 +74,18 @@ export default {
     },
     {
       id: "mobile-many-filters",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Clear all", expect: { announce: "Demo 1: “Clear all” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Remove Status: Awaiting reply filter", expect: { announce: "Demo 2: “Remove Status: Awaiting reply filter” removed this item from the page. Reload to restore it; nothing was saved." } },
+          { role: "button", name: "Remove Owner: Me filter", expect: { announce: "Demo 3: “Remove Owner: Me filter” removed this item from the page. Reload to restore it; nothing was saved." } },
+          { role: "button", name: "Remove Product: Reporting and analytics exports filter", expect: { announce: "Demo 4: “Remove Product: Reporting and analytics exports filter” removed this item from the page. Reload to restore it; nothing was saved." } },
+          { role: "button", name: "Remove Priority: High filter", expect: { announce: "Demo 5: “Remove Priority: High filter” removed this item from the page. Reload to restore it; nothing was saved." } },
+          { role: "button", name: "Remove Updated: Last 7 days filter", expect: { announce: "Demo 6: “Remove Updated: Last 7 days filter” removed this item from the page. Reload to restore it; nothing was saved." } }
+        ]
+      },
       title: "Mobile summary with many filters",
       description: "Five filters on a phone. Filters wrap onto several rows and a long value wraps within its own item, next to its remove button.",
       mobile: {

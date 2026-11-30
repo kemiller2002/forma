@@ -25,7 +25,14 @@ export default {
   examples: [
     {
       id: "case-context-rail",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Reply", expect: { announce: "Demo 1: “Reply” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Escalate", expect: { announce: "Demo 2: “Escalate” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Case record with context rail",
       description: "A support case: a start rail with customer context and the conversation as primary content. The rail is first in the source, so it is read first and shown first when stacked.",
       html: `<forma-rail class="forma-component-tag">

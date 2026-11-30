@@ -21,11 +21,26 @@ export default {
       "Actions sit at the end of the footer and wrap on narrow screens."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "button", name: "Reload current", expect: { announce: "Demo 1: “Reload current” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Cancel", expect: { announce: "Demo 2: “Cancel” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "multiple-fields",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Reapply my change to version 8", expect: { announce: "Demo 1: “Reapply my change to version 8” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Keep current version", expect: { announce: "Demo 2: “Keep current version” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Cancel", expect: { announce: "Demo 3: “Cancel” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Several fields changed",
       description: "A vendor record where two of three fields changed. Each side is a [[diff-viewer]] column with `forma-diff-row` entries, and `data-change=\"changed\"` marks the rows that differ. The application offers three legal recoveries.",
       html: `<forma-conflict-review class="forma-component-tag">
@@ -65,7 +80,14 @@ export default {
     },
     {
       id: "record-deleted",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Start a new claim with my changes", expect: { announce: "Demo 1: “Start a new claim with my changes” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Discard my changes", expect: { announce: "Demo 2: “Discard my changes” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Record deleted by someone else",
       description: "There is no current version to compare, so the diff is omitted. The header explains what happened and the only actions are ones that cannot overwrite anything.",
       html: `<forma-conflict-review class="forma-component-tag">
@@ -84,7 +106,14 @@ export default {
     },
     {
       id: "mobile-balance-conflict",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Reload current", expect: { announce: "Demo 1: “Reload current” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Cancel", expect: { announce: "Demo 2: “Cancel” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile balance conflict",
       description: "A single-field conflict at phone width.",
       mobile: {

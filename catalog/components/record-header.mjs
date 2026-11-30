@@ -23,11 +23,30 @@ export default {
       "Below 48rem the header is one column and every action becomes full width."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior", "placeholder-navigation"] },
+  basicInteraction: {
+    kind: "live",
+    demo: true,
+    actions: [
+      { role: "disclosure", name: "More", expect: { open: true } },
+      { role: "link", name: "Home", expect: { announce: "Demo 1: “Home” links to a placeholder destination (#home) that does not exist on this site, so it was not followed." } },
+      { role: "link", name: "Records", expect: { announce: "Demo 2: “Records” links to a placeholder destination (#records) that does not exist on this site, so it was not followed." } },
+      { role: "button", name: "Primary action", expect: { announce: "Demo 3: “Primary action” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "Export", expect: { announce: "Demo 4: “Export” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+      { role: "button", name: "View history", expect: { announce: "Demo 5: “View history” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+    ]
+  },
   examples: [
     {
       id: "blocked-case",
-      interaction: { kind: "static", reasons: ["application-behavior", "placeholder-navigation"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "link", name: "Support", expect: { announce: "Demo 1: “Support” links to a placeholder destination (#record-header-blocked-case-home) that does not exist on this site, so it was not followed." } },
+          { role: "link", name: "Cases", expect: { announce: "Demo 2: “Cases” links to a placeholder destination (#record-header-blocked-case-cases) that does not exist on this site, so it was not followed." } },
+          { role: "button", name: "Add note", expect: { announce: "Demo 3: “Add note” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Blocked case with restricted actions",
       description: "A case that is blocked on another team. Status is text with a symbol, the context line explains why, and the application renders only the actions that are legal now; there is no More menu because there are no secondary actions.",
       html: `<forma-record-header class="forma-component-tag">
@@ -48,7 +67,21 @@ export default {
     },
     {
       id: "long-identity",
-      interaction: { kind: "static", reasons: ["application-behavior", "placeholder-navigation"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "disclosure", name: "More", expect: { open: true } },
+          { role: "link", name: "Procurement", expect: { announce: "Demo 1: “Procurement” links to a placeholder destination (#record-header-long-identity-home) that does not exist on this site, so it was not followed." } },
+          { role: "link", name: "Purchase orders", expect: { announce: "Demo 2: “Purchase orders” links to a placeholder destination (#record-header-long-identity-orders) that does not exist on this site, so it was not followed." } },
+          { role: "button", name: "Approve", expect: { announce: "Demo 3: “Approve” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Request changes", expect: { announce: "Demo 4: “Request changes” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Duplicate", expect: { announce: "Demo 5: “Duplicate” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Export PDF", expect: { announce: "Demo 6: “Export PDF” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "View history", expect: { announce: "Demo 7: “View history” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Cancel order", expect: { announce: "Demo 8: “Cancel order” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Long identifier and several secondary actions",
       description: "Content stress: a long supplier name and a long reference number wrap in the identity column while the action column keeps its natural width. Four secondary actions are collapsed into the More disclosure.",
       html: `<forma-record-header class="forma-component-tag">
@@ -79,7 +112,17 @@ export default {
     },
     {
       id: "mobile-actions",
-      interaction: { kind: "static", reasons: ["application-behavior", "placeholder-navigation"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "disclosure", name: "More", expect: { open: true } },
+          { role: "link", name: "Visits", expect: { announce: "Demo 1: “Visits” links to a placeholder destination (#record-header-mobile-visits) that does not exist on this site, so it was not followed." } },
+          { role: "button", name: "Share report", expect: { announce: "Demo 2: “Share report” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Reopen", expect: { announce: "Demo 3: “Reopen” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Download photos", expect: { announce: "Demo 4: “Download photos” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Mobile record with collapsed actions",
       description: "At phone width identity comes first, then the primary action and the More disclosure as full-width rows.",
       mobile: {

@@ -23,11 +23,11 @@ export default {
       "Unavailable commands stay visible as disabled buttons with a reason, instead of disappearing."
     ]
   },
-  basicInteraction: { kind: "static", reasons: ["application-behavior"] },
+  basicInteraction: { kind: "static", reasons: ["indistinct-actions"] },
   examples: [
     {
       id: "toolbar-invoker",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: { kind: "static", reasons: ["indistinct-actions"] },
       title: "Opened from a toolbar button",
       description: "The palette opened as a modal with a native invoker (`commandfor` and `command=\"show-modal\"`), so the browser handles focus, Escape and returning focus to the button. A Close button gives touch users an explicit way out.",
       html: `<forma-command-palette class="forma-component-tag">
@@ -73,7 +73,13 @@ export default {
     },
     {
       id: "unavailable-commands",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Preview report Ctrl P", expect: { announce: "Demo 1: “Preview reportCtrl P” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Unavailable commands with reasons",
       description: "Commands the user may run but that are blocked right now stay listed as disabled buttons, each with a reason inside the button so it is part of the accessible name. Commands the user is not authorized to run are not rendered at all.",
       html: `<forma-command-palette class="forma-component-tag">
@@ -95,7 +101,15 @@ export default {
     },
     {
       id: "mobile-full-screen",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Items needing attention in the Northern Europe distribution region", expect: { announce: "Demo 1: “Items needing attention in the Northern Europe distribution region” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Open invoice INV-1042", expect: { announce: "Demo 2: “Open invoice INV-1042” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
+          { role: "button", name: "Account settings", expect: { announce: "Demo 3: “Account settings” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
       title: "Full-screen palette on a phone",
       description: "At phone width the palette fills the viewport without a border. Long command names wrap and shortcut hints stay at the inline end.",
       mobile: {

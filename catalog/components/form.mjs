@@ -102,7 +102,6 @@ export default {
     },
     {
       id: "pending-submission",
-      interaction: { kind: "static", reasons: ["application-behavior"] },
       title: "Submission pending",
       description: "After a valid submit the application marks the form `aria-busy=\"true\"`, wraps its fields in `<fieldset disabled>` so the browser refuses edits and a second submission, and marks the submit button pending. A status message names the work. When the save completes or fails, the application removes all three and reports the outcome.",
       html: `<forma-form class="forma-component-tag">
