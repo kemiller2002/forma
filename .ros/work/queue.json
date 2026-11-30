@@ -279,10 +279,10 @@
         "forma,accessibility,tokens"
       ],
       "priority": "high",
-      "status": "captured",
+      "status": "ready",
       "attachments": [],
       "createdAt": "2026-09-30T13:49:47.447Z",
-      "updatedAt": "2026-09-30T13:49:47.447Z",
+      "updatedAt": "2026-11-30T06:43:57Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
