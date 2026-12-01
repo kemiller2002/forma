@@ -69,7 +69,7 @@
 | WI-0011 | Upgrade Forma documentation site into a complete component catalog (inventory, taxonomy, per-component reference pages, composed examples, coverage enforcement) | complete | forma,documentation,catalog,mobile,accessibility | high |
 | WI-0012 | Fix systemic contrast: text-secondary and accent-primary on surface-secondary are below 4.5:1 (catalog/known-issues.json, tests/site-browser/axe-baseline.json) | complete | forma,accessibility,tokens | high |
 | WI-0013 | Resolve documentation-discovered component defects in catalog/known-issues.json (aside role=status, disclosure markers, popover anchoring, stack spacing, field disabled/invalid styling, pattern ARIA naming) | complete | forma,catalog,defects | high |
-| WI-0014 | Implement P0 requirement-defined components listed in catalog/planned.json (breadcrumbs, table styling, chip, icon button, button variants, kbd, separator, inline message, progress circle) | captured | forma,catalog,requirements | medium |
+| WI-0014 | Implement P0 requirement-defined components listed in catalog/planned.json (breadcrumbs, table styling, chip, icon button, button variants, kbd, separator, inline message, progress circle) | complete | forma,catalog,requirements | medium |
 | WI-0015 | Decide whether the documentation site may carry a progressive-enhancement script for a clipboard Copy button and search (currently forbidden by ADR-0002 scope and tests/site-build.test.mjs) | captured | forma,documentation,decision | low |
 | WI-0016 | Evaluate a reusable settings-list row primitive (evidence: catalog/compositions/mobile-settings.mjs) | captured | forma,catalog,candidate | low |
 | WI-0017 | Site axe checks sample the settled state, not entry-motion frames | complete | site,accessibility,flaky | high |
@@ -129,3 +129,4 @@
 | WI-0071 | Site-only live demo behaviors for catalog examples that show application behavior (ULI-A01, ULI-A10); zero-runtime package guard (supersedes PR #217, whose WI-0070 collided with #216) | complete |  | medium |
 | WI-0072 | Docs canvas: fixed-position fault-notification overflows its example canvas and motion-weight samples, so page content covers its actions (found by the site demo outcome tests) | captured |  | medium |
 | WI-0073 | forma-conformance inventoryActions: YAML-quoted aria snapshot names (names containing ': ') and hidden controls fall back to approximate textContent names that getByRole cannot resolve | captured |  | medium |
+| WI-0074 | Implement the remaining P0 components in catalog/planned.json: avatar, application shell (.forma-app-shell) and progress circle (.forma-progress-circle); deferred from WI-0014 | captured |  | medium |

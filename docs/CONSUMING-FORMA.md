@@ -419,6 +419,10 @@ It exits 1 on any error. The installed package is the source of truth: its token
 
 Application-owned properties such as `--causa-*` are never reported. Keep `forma-color` for color-role pairing rules; the two validators agree on the color namespace.
 
+## 1.2.0
+
+Minor release (WI-0014): seven new components and no change to existing markup. Nothing is renamed or removed, so upgrading needs no migration. New classes are `forma-breadcrumbs`, `forma-table`, `forma-table-region`, `forma-chip`, `forma-chip-list`, `forma-icon-button`, `forma-shortcut`, `forma-separator` and `forma-inline-message`, plus the attributes `data-forma-align`, `data-forma-striped` and `data-forma-status` documented on each component's page. Plain `table`, `hr` and `kbd` elements are not restyled; opt in with the classes. Each pattern is in `patterns/` and each page is in the documentation site.
+
 ## 1.1.2
 
 Patch release (WI-0013): component defects. No class, attribute, token name or export changed. Two changes alter what an existing page renders, so check them when upgrading:

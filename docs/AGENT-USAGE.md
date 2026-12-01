@@ -128,6 +128,12 @@ Prefer the most semantic existing primitive.
 - Required approvers and an independence rule: `approval-quorum`.
 - Mixed per-item results of a batch, Unknown distinct: `batch-outcome`.
 - Status as the main fact on a consumer record: `status-lozenge` with `data-forma-variant="sentence"`.
+- The path to the current page in a hierarchy: `breadcrumbs` (a labelled `nav` with an `ol`; the last item is `aria-current="page"` and not a link).
+- Read-mostly rows and columns: `data-table` (a captioned semantic `table` in a `forma-table-region`); sortable, selectable or keyboard-navigated cells use `data-grid`.
+- An applied, removable or selectable short value: `chip`; a static page label stays a `badge`.
+- An action with an icon and no visible label: `icon-button` with visually hidden text naming the action and its object.
+- Keys that trigger a command: `keyboard-shortcut` (native `kbd` elements, plus signs as text).
+- A rule between groups: `separator` (native `hr`); a short status sentence beside the thing it concerns: `inline-message` with a lead word that states the status.
 - Complex ranking or rule construction: use the Forma visual contract and put
   behavior in Limen/application code.
 

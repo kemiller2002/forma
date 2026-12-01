@@ -218,3 +218,19 @@ test("only publish.yml publishes to npm, and only a version npm does not have", 
   assert.ok(step.indexOf("npm view") >= 0 && step.indexOf("npm view") < step.indexOf("npm publish"), "publish.yml must check npm before publishing");
 });
 
+
+// WI-0014 (1.2.0): the seven P0 components ship as canonical patterns in the
+// package, and the stylesheet that the package exports styles every one.
+test("1.2.0 ships the P0 component patterns and styles them in dist/all.css", () => {
+  const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+  assert.ok(pkg.files.includes("patterns"), "patterns/ is packaged");
+  assert.equal(pkg.exports?.["./patterns/*"], "./dist/patterns/*");
+  const css = fs.readFileSync("dist/all.css", "utf8");
+  const roots = { breadcrumbs: "forma-breadcrumbs", "data-table": "forma-table", chip: "forma-chip", "icon-button": "forma-icon-button", "keyboard-shortcut": "forma-shortcut", separator: "forma-separator", "inline-message": "forma-inline-message" };
+  for (const [slug, root] of Object.entries(roots)) {
+    assert.ok(fs.existsSync(`patterns/${slug}.html`), `patterns/${slug}.html`);
+    assert.ok(fs.existsSync(`dist/patterns/${slug}.html`), `dist/patterns/${slug}.html is built for the package`);
+    assert.match(css, new RegExp(`\\.${root}(?![a-z0-9-])`), `dist/all.css styles .${root}`);
+    assert.match(fs.readFileSync(`patterns/${slug}.html`, "utf8"), new RegExp(`class="[^"]*${root}`), `${slug} pattern uses .${root}`);
+  }
+});
