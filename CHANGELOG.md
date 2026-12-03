@@ -7,6 +7,23 @@ published as GitHub release tarballs
 and to npm. Earlier releases are described in `docs/CONSUMING-FORMA.md` and
 `HANDOFF.md`.
 
+## 1.3.0
+
+Minor release (QD-004: new classes and attributes; nothing removed or renamed). WI-0074, the last three requirement-defined P0 components, deferred from 1.2.0. Each has CSS in `forma.components`, a canonical pattern, a catalog entry (documentation page, three scenario examples, a phone example), a Figma contract entry and tests. With these, `catalog/planned.json` lists no P0 component.
+
+### Added
+- **Avatar** (`.forma-avatar`, `.forma-avatar__image`, `.forma-avatar-group`, `data-forma-size="small|large"`, `data-forma-shape="square"`, `--forma-avatar-size`): an image or initials in a circle, or a rounded square for a team, organisation or service; sizes in rem; initials on the secondary surface with its paired text colour; a 3:1 border; an overlapping, wrapping group that can end with a count.
+- **Application shell** (`.forma-app-shell` with `__header`, `__alerts`, `__nav`, `__main`, `__rail`, `__footer`; `--forma-app-shell-nav-size`, `--forma-app-shell-rail-size`, `--forma-app-shell-space`, `--forma-app-shell-min-block-size`): the page frame as real landmarks on one named grid. At 64rem and wider navigation, main and rail sit side by side; from 48 to 64rem the rail moves under the main region; below 48rem every region stacks in source order. Absent regions take no space; the alerts region is a stable polite live region that takes no space while empty; navigation links are 44px tall and the current one has a thick start edge; as the `body` or its direct child the shell fills the viewport height. Overlays use the browser's top layer.
+- **Progress circle** (`.forma-progress-circle` with `__ring`, `__track`, `__arc`, `__text`, `__label`, `__value`, `__native`; `data-forma-size="large"`, `--forma-progress-circle-size`): determinate progress as a ring. A visually hidden native `progress` element is the accessible progressbar; the application writes the arc's `stroke-dasharray` against `pathLength="100"` from the same value, and Forma never overrides it or animates it. The arc is twice the track's thickness. Without a value the arc is hidden and the track is dashed; nothing spins.
+- Every new component uses semantic tokens only and logical properties, draws system colours in forced-colors mode, and does not animate.
+
+### Changed
+- `catalog/planned.json` no longer lists avatar, application shell or progress circle. `docs/COMPONENT-INVENTORY.md` is regenerated: 184 components, 17 still planned, none of them P0.
+- `tests/p0-components-catalog.test.mjs` (WI-0014) no longer requires the three deferred components to stay planned.
+
+### Tests
+- `tests/p0-components-wi0074-css.test.mjs`, `tests/p0-components-wi0074-catalog.test.mjs`, `tests/browser/p0-components-wi0074.spec.mjs` (Chromium, Firefox and WebKit): rendering at 320, 800 and 1280px, axe (WCAG 2.2 AA, light and dark), right-to-left, 200% text, reduced motion, forced colours, 44px navigation targets, the shell's three layouts and source order, the skip link, ring geometry against the reported value, the indeterminate ring, and non-text contrast of the arc and avatar border in four themes. The catalog-wide conformance sweep covers every new example.
+
 ## 1.2.0
 
 Minor release (QD-004: new classes and attributes; nothing removed or renamed). WI-0014, the requirement-defined P0 components that had no Forma styling. Seven components, each with CSS in `forma.components`, a canonical pattern, a catalog entry (documentation page, three or more examples, a phone example), a Figma contract entry and tests.

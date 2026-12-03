@@ -133,6 +133,9 @@ Prefer the most semantic existing primitive.
 - An applied, removable or selectable short value: `chip`; a static page label stays a `badge`.
 - An action with an icon and no visible label: `icon-button` with visually hidden text naming the action and its object.
 - Keys that trigger a command: `keyboard-shortcut` (native `kbd` elements, plus signs as text).
+- Who owns, did or is assigned something: `avatar` (an image with `alt`, or initials with `role="img"` and the full name; hidden when the name is written beside it); several people: a `ul.forma-avatar-group`.
+- The outer frame of an application page (header, alerts, navigation, main, contextual rail, footer): `app-shell`; a task screen's own regions inside its main region: `workspace-shell`.
+- Progress in a compact square space: `progress-circle` (a visually hidden native `progress` plus a ring whose arc `stroke-dasharray` the application writes from the same value); with room for a bar, `progress-bar`.
 - A rule between groups: `separator` (native `hr`); a short status sentence beside the thing it concerns: `inline-message` with a lead word that states the status.
 - Complex ranking or rule construction: use the Forma visual contract and put
   behavior in Limen/application code.

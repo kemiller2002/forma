@@ -71,6 +71,16 @@
       }
     },
     {
+      "id": "app-shell",
+      "figmaName": "Forma / Application Shell",
+      "source": "patterns/app-shell.html",
+      "codeConnect": {
+        "id": "Forma/app-shell",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
       "id": "approval-quorum",
       "figmaName": "Forma / Approval Quorum",
       "source": "patterns/approval-quorum.html",
@@ -86,6 +96,16 @@
       "source": "patterns/attention-path.html",
       "codeConnect": {
         "id": "Forma/attention-path",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
+      "id": "avatar",
+      "figmaName": "Forma / Avatar",
+      "source": "patterns/avatar.html",
+      "codeConnect": {
+        "id": "Forma/avatar",
         "nodeUrl": null,
         "status": "requires-published-figma-component"
       }
@@ -1146,6 +1166,16 @@
       "source": "patterns/progress-bar.html",
       "codeConnect": {
         "id": "Forma/progress-bar",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
+      "id": "progress-circle",
+      "figmaName": "Forma / Progress Circle",
+      "source": "patterns/progress-circle.html",
+      "codeConnect": {
+        "id": "Forma/progress-circle",
         "nodeUrl": null,
         "status": "requires-published-figma-component"
       }

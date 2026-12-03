@@ -234,3 +234,16 @@ test("1.2.0 ships the P0 component patterns and styles them in dist/all.css", ()
     assert.match(fs.readFileSync(`patterns/${slug}.html`, "utf8"), new RegExp(`class="[^"]*${root}`), `${slug} pattern uses .${root}`);
   }
 });
+
+// WI-0074 (1.3.0): avatar, application shell and progress circle ship as
+// canonical patterns in the package and are styled by dist/all.css.
+test("1.3.0 ships the remaining P0 component patterns and styles them in dist/all.css", () => {
+  const css = fs.readFileSync("dist/all.css", "utf8");
+  const roots = { avatar: "forma-avatar", "app-shell": "forma-app-shell", "progress-circle": "forma-progress-circle" };
+  for (const [slug, root] of Object.entries(roots)) {
+    assert.ok(fs.existsSync(`patterns/${slug}.html`), `patterns/${slug}.html`);
+    assert.ok(fs.existsSync(`dist/patterns/${slug}.html`), `dist/patterns/${slug}.html is built for the package`);
+    assert.match(css, new RegExp(`\\.${root}(?![a-z0-9-])`), `dist/all.css styles .${root}`);
+    assert.match(fs.readFileSync(`patterns/${slug}.html`, "utf8"), new RegExp(`class="[^"]*${root}`), `${slug} pattern uses .${root}`);
+  }
+});
