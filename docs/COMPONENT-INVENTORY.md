@@ -7,11 +7,11 @@ the component catalog (`catalog/components/*.mjs`), the canonical patterns
 checker (`npm run catalog:check`) fails when a canonical pattern or a public
 `.forma-*` block class is missing from this list.
 
-- Public components: **181** in **18** families
-- Rendered examples on the documentation site: **789** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **796** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **126** static specimens (rendered inert and labelled); **356** examples render no action control
+- Public components: **184** in **18** families
+- Rendered examples on the documentation site: **804** (each component: canonical Basic + scenario examples + mobile examples)
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **796** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **131** static specimens (rendered inert and labelled); **366** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
-- Requirement-defined components not yet implemented: **20**
+- Requirement-defined components not yet implemented: **17**
 
 ## How the inventory was established
 
@@ -70,7 +70,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Navigation shell | `<forma-navigation-shell>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs | workspace-shell, sidebar, flyout, skip-link |
 | Pagination | `<forma-pagination>` | Navigation | implemented | complete | 4 | 1 | yes | yes | yes | generic only | collection-toolbar, data-grid, wizard |
 | Scope trail | `<forma-scope-trail>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | generic only | hierarchy-tree, spatial-canvas, provenance-trail, pagination |
-| Skip link | `<forma-skip-link>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, marketing.spec.mjs | marketing-shell, site-header, visually-hidden |
+| Skip link | `<forma-skip-link>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, marketing.spec.mjs, p0-components-wi0074.spec.mjs | marketing-shell, site-header, visually-hidden |
 | Tabs | `<forma-tabs>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.test.mjs | segmented-control, navigation-shell, wizard, disclosure |
 | Wizard | `<forma-wizard>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | operational-mobile.spec.mjs | survey-progress, steps, readiness-checklist, tabs |
 | Alert | `<forma-alert>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | generic only | toast, callout, operation-status, fault-banner |
@@ -82,6 +82,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Obligation panel | `<forma-obligation-panel>` | Feedback and status | implemented | complete | 3 | 1 | yes | yes | yes | generic only | readiness-checklist, work-queue, operation-status, validation-summary |
 | Operation status | `<forma-operation-status>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | causa-representative.spec.mjs | alert, conflict-review, state-survivability, recovery-actions |
 | Progress bar | `<forma-progress-bar>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | generic only | spinner, measure, survey-progress, steps |
+| Progress circle | `<forma-progress-circle>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | p0-components-wi0074-css.test.mjs, p0-components-wi0074.spec.mjs | progress-bar, spinner, measure, steps |
 | Readiness checklist | `<forma-readiness-checklist>` | Feedback and status | implemented | complete | 3 | 1 | yes | yes | yes | generic only | obligation-panel, wizard, state-survivability |
 | Scroll progress | `<forma-scroll-progress>` | Feedback and status | implemented | complete | 3 | 1 | yes | yes | yes | progressive-motion.spec.mjs | progress-bar, entry-index, documentation-layout |
 | Skeleton | `<forma-skeleton>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | loading-progress.spec.mjs | spinner, empty-state, progress-bar |
@@ -130,6 +131,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Surface | `<forma-surface>` | Layout primitives | implemented | complete | 5 | 1 | yes | yes | yes | conformance-package.test.mjs, css-source.test.mjs, dist-css.test.mjs, forced-colors-projection.spec.mjs, pattern-contrast.spec.mjs, type-roles.spec.mjs, word-integrity.spec.mjs | card-grid, callout, preview-surface, stack |
 | Switcher | `<forma-switcher>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | sidebar, rail, split, cluster |
 | Application identity | `<forma-app-identity>` | Workspaces and shells | implemented | complete | 5 | 1 | yes | yes | yes | ais-001.spec.mjs | startup, navigation-shell, site-header |
+| Application shell | `<forma-app-shell>` | Workspaces and shells | implemented | complete | 4 | 1 | yes | yes | yes | p0-components-wi0074-css.test.mjs, p0-components-wi0074.spec.mjs | workspace-shell, navigation-shell, skip-link, alert |
 | Dashboard grid | `<forma-dashboard-grid>` | Workspaces and shells | implemented | complete | 3 | 1 | yes | yes | yes | causa-representative.spec.mjs | metric-card, responsive-grid, mosaic, work-queue |
 | Focus stage | `<forma-focus-stage>` | Workspaces and shells | implemented | complete | 3 | 1 | yes | yes | yes | generic only | split-pane, rail, workspace-shell, preview-surface |
 | Master/detail workspace | `<forma-master-detail>` | Workspaces and shells | implemented | complete | 3 | 1 | yes | yes | yes | operational-mobile.spec.mjs | data-grid, work-queue, split-pane, record-header |
@@ -139,6 +141,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Split pane | `<forma-split-pane>` | Workspaces and shells | implemented | complete | 3 | 1 | yes | yes | yes | causa-representative.spec.mjs, direct-manipulation.spec.mjs | resizable-split-pane, sidebar, switcher, focus-stage, workspace-shell |
 | Workspace shell | `<forma-workspace-shell>` | Workspaces and shells | implemented | complete | 4 | 1 | yes | yes | yes | generic only | navigation-shell, master-detail, split-pane, focus-stage, landmark-region |
 | Active filter summary | `<forma-active-filter-summary>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | collection-toolbar, scope-trail, empty-state, status-lozenge |
+| Avatar | `<forma-avatar>` | Data display | implemented | complete | 4 | 1 | yes | yes | yes | p0-components-wi0074-css.test.mjs, p0-components-wi0074.spec.mjs | frame, badge, icon |
 | Collection toolbar | `<forma-collection-toolbar>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | active-filter-summary, search, data-grid, flyout, pagination |
 | Comparison grid | `<forma-comparison-grid>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | comparison-pairs, dense-ledger, bounded-overflow, data-grid |
 | Comparison pairs | `<forma-comparison-pairs>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | diff-viewer, comparison-grid, conflict-review, verification-frame |
@@ -215,12 +218,12 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 - **Selection and choice** (`/components/selection/`, 7): Radio- and checkbox-backed choice structures: segmented controls, choice cards, multi-select guidance and hierarchical selection.
 - **Assessment and survey** (`/components/assessment/`, 12): Question shells and response scales that keep Unanswered distinct, keep radio semantics per row, and never compute scores.
 - **Navigation** (`/components/navigation/`, 8): Where am I and where can I go: shells, tabs, pagination, scope trails, trees, wizards and skip links.
-- **Feedback and status** (`/components/feedback/`, 20): Alerts, notifications, validation, loading and progress, and explicit operation states that never collapse unknown into failure.
+- **Feedback and status** (`/components/feedback/`, 21): Alerts, notifications, validation, loading and progress, and explicit operation states that never collapse unknown into failure.
 - **Faults and recovery** (`/components/faults/`, 10): The Aegis fault presentation family: safe inline, notification, banner and blocking faults with application-authorized recovery.
 - **Overlays and disclosure** (`/components/overlays/`, 7): Native dialog, Popover API and details/summary surfaces: modal dialogs, edge flyouts, popovers, tooltips, menus and disclosure.
 - **Layout primitives** (`/components/layout/`, 19): Intrinsic, container-aware composition primitives that recompose by available space without reordering source.
-- **Workspaces and shells** (`/components/workspaces/`, 9): Multi-region application compositions: workspace shells, master/detail, split panes, dashboards and record headers.
-- **Data display** (`/components/data/`, 21): Tables, ledgers, key-value lists, metrics, timelines, diffs, collections and relationship displays.
+- **Workspaces and shells** (`/components/workspaces/`, 10): Multi-region application compositions: workspace shells, master/detail, split panes, dashboards and record headers.
+- **Data display** (`/components/data/`, 22): Tables, ledgers, key-value lists, metrics, timelines, diffs, collections and relationship displays.
 - **Workflow and diagrams** (`/components/workflow/`, 4): Presentation-only building blocks for boards, diagrams and spatial canvases; geometry, routing and editing stay in the application.
 - **Command and keyboard-first** (`/components/keyboard/`, 10): Command palette and the CharacterGrid terminal family for keyboard-driven, fixed-cell interfaces.
 - **Human–agent interaction** (`/components/assisted/`, 4): Composer, conversation, understanding review and handoff surfaces that keep agent proposals inspectable and human authority explicit.
@@ -235,9 +238,6 @@ These appear in requirements but have no markup contract yet, so they have no ca
 
 | Component | Family | Priority | Requirement | Note |
 | --- | --- | --- | --- | --- |
-| Application shell | Workspaces and shells | P0 | requirements/COMPONENT-CATALOG.md §4 Application shell (.forma-app-shell) | workspace-shell and navigation-shell cover the regions; .forma-app-shell is not implemented. |
-| Avatar | Data display | P0 | requirements/COMPONENT-CATALOG.md §9 Content and utility | — |
-| Progress circle | Feedback and status | P0 | requirements/COMPONENT-CATALOG.md §6 Feedback and status (forma-progress-circle) | — |
 | Settings list row | Layout primitives | candidate | catalog/compositions/mobile-settings.mjs | The Mobile settings composition uses plain links for navigation rows. Evidence for a reusable row primitive; not yet a requirement. |
 | Multi-range slider | Form inputs | P1 | requirements/COMPONENT-CATALOG.md §2 Multi-range slider (.forma-range-slider) | range-entry provides direct endpoint entry. |
 | Multiselect | Selection and choice | P1 | requirements/COMPONENT-CATALOG.md §2 Multiselect (.forma-multiselect) | — |

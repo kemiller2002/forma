@@ -6645,3 +6645,336 @@
     .forma-inline-message::before { color: CanvasText; }
   }
 }
+
+@layer forma.components {
+  /* P0 requirement-defined components, second set (WI-0074) ------------- */
+  /*
+   * Avatar, application shell and progress circle. As with WI-0014, semantic
+   * or native HTML carries the meaning and these rules only present it:
+   * semantic tokens only (no colour literals), logical properties, nothing
+   * animates, and a forced-colors branch keeps every boundary and state.
+   */
+
+  /* Avatar ------------------------------------------------------------- */
+  /*
+   * A person or organisation pictured by an image or by initials. The box is
+   * sized in rem, so it grows with text size; the initials scale with it.
+   * Initials use the secondary surface with its paired foreground.
+   */
+  .forma-avatar {
+    --forma-avatar-size: 2.5rem;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--forma-avatar-size);
+    block-size: var(--forma-avatar-size);
+    overflow: hidden;
+    border: 1px solid var(--forma-color-border-functional);
+    border-radius: var(--forma-primitive-radius-pill, 999px);
+    --forma-color-text-secondary: var(--forma-color-text-on-secondary-surface);
+    --forma-color-text-muted: var(--forma-color-text-on-secondary-surface);
+    --forma-surface-accent-text-color: var(--forma-color-text-primary);
+    background: var(--forma-color-surface-secondary);
+    color: var(--forma-color-text-on-secondary-surface);
+    font-size: calc(var(--forma-avatar-size) * 0.4);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .forma-avatar[data-forma-size="small"] { --forma-avatar-size: 1.5rem; }
+  .forma-avatar[data-forma-size="large"] { --forma-avatar-size: 4rem; }
+
+  /* A non-person (team, organisation, service) is a rounded square, so the
+     shape says what kind of thing it is without relying on colour. */
+  .forma-avatar[data-forma-shape="square"] { border-radius: var(--forma-primitive-radius-medium, 0.5rem); }
+
+  .forma-avatar__image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  /* A row of avatars that overlap. Each one keeps a ring in the page
+     surface, so the overlap stays legible; the last item can be a count. */
+  .forma-avatar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: var(--forma-primitive-space-1, 0.25rem);
+    margin: 0;
+    padding: 0;
+    padding-inline-start: var(--forma-primitive-space-1, 0.25rem);
+    list-style: none;
+  }
+
+  /* A small overlap, so two initials stay readable under the next member. */
+  .forma-avatar-group > li {
+    display: flex;
+    margin-inline-start: calc(var(--forma-primitive-space-1, 0.25rem) * -1);
+  }
+
+  .forma-avatar-group .forma-avatar {
+    box-shadow: 0 0 0 2px var(--forma-color-surface-primary);
+  }
+
+  /* Application shell -------------------------------------------------- */
+  /*
+   * The page frame: header, alerts, navigation, main, contextual rail and
+   * footer as real landmarks on one named grid. Source order is the reading
+   * and focus order at every width. Absent regions take no space. Routing,
+   * which destination is current and what the rail shows belong to the
+   * application; transient overlays (native dialog and popover) render in
+   * the browser's top layer above every region, so the shell keeps no
+   * z-index stack of its own.
+   */
+  .forma-app-shell {
+    --forma-app-shell-nav-size: 13rem;
+    --forma-app-shell-rail-size: 17rem;
+    --forma-app-shell-space: var(--forma-primitive-spacing-4, 1rem);
+    display: grid;
+    grid-template-areas:
+      "header header header"
+      "alerts alerts alerts"
+      "nav main rail"
+      "footer footer footer";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto 1fr auto;
+    min-inline-size: 0;
+    min-block-size: var(--forma-app-shell-min-block-size, auto);
+    background: var(--forma-color-surface-primary);
+    color: var(--forma-color-text-primary);
+  }
+
+  /* As the page's outermost frame it fills the viewport, so a short page
+     keeps its footer at the bottom. Nested in other content it is as tall as
+     what it holds. */
+  body.forma-app-shell,
+  body > .forma-app-shell { --forma-app-shell-min-block-size: 100dvh; }
+
+  .forma-app-shell__header,
+  .forma-app-shell__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--forma-primitive-spacing-2, 0.5rem) var(--forma-app-shell-space);
+    min-inline-size: 0;
+    padding: var(--forma-primitive-spacing-3, 0.75rem) var(--forma-app-shell-space);
+  }
+
+  .forma-app-shell__header {
+    grid-area: header;
+    border-block-end: 1px solid var(--forma-color-border-functional);
+  }
+
+  .forma-app-shell__footer {
+    grid-area: footer;
+    border-block-start: 1px solid var(--forma-color-border-functional);
+    color: var(--forma-color-text-secondary);
+    font-size: 0.875rem;
+  }
+
+  /* Alerts: a stable, labelled place for page-level messages. It exists from
+     page load so a polite live region on it is already registered when the
+     application inserts a message; it takes no space while empty. */
+  .forma-app-shell__alerts {
+    grid-area: alerts;
+    display: grid;
+    gap: var(--forma-primitive-spacing-2, 0.5rem);
+    min-inline-size: 0;
+  }
+
+  .forma-app-shell__alerts:has(> *) { padding: var(--forma-primitive-spacing-3, 0.75rem) var(--forma-app-shell-space) 0; }
+
+  .forma-app-shell__nav,
+  .forma-app-shell__rail,
+  .forma-app-shell__main {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: var(--forma-app-shell-space);
+    overflow-wrap: break-word;
+  }
+
+  .forma-app-shell__nav {
+    grid-area: nav;
+    inline-size: var(--forma-app-shell-nav-size);
+    border-inline-end: 1px solid var(--forma-color-border-functional);
+  }
+
+  .forma-app-shell__main { grid-area: main; }
+
+  .forma-app-shell__rail {
+    grid-area: rail;
+    inline-size: var(--forma-app-shell-rail-size);
+    border-inline-start: 1px solid var(--forma-color-border-functional);
+  }
+
+  /* Navigation lists stack inside the region; links keep a 44px target. */
+  .forma-app-shell__nav :where(ul, ol) {
+    display: grid;
+    gap: var(--forma-primitive-space-1, 0.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .forma-app-shell__nav a {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: var(--forma-primitive-space-2, 0.5rem);
+    border-inline-start: 0.25rem solid transparent;
+  }
+
+  /* The current destination is marked by a thick start edge and weight, not
+     colour alone. */
+  .forma-app-shell__nav a[aria-current="page"] {
+    border-inline-start-color: var(--forma-color-accent-primary);
+    color: var(--forma-color-text-heading);
+    font-weight: 700;
+  }
+
+  /* Below the desktop breakpoint the rail moves under the main region. */
+  @media (width < 64rem) {
+    .forma-app-shell {
+      grid-template-areas:
+        "header header"
+        "alerts alerts"
+        "nav main"
+        "nav rail"
+        "footer footer";
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr auto auto;
+    }
+
+    .forma-app-shell__rail {
+      inline-size: auto;
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--forma-color-border-functional);
+    }
+  }
+
+  /* Below the tablet breakpoint every region is full width, in source order. */
+  @media (width < 48rem) {
+    .forma-app-shell {
+      grid-template-areas: "header" "alerts" "nav" "main" "rail" "footer";
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto auto 1fr auto auto;
+    }
+
+    .forma-app-shell__nav {
+      inline-size: auto;
+      border-inline-end: 0;
+      border-block-end: 1px solid var(--forma-color-border-functional);
+    }
+
+    .forma-app-shell__nav :where(ul, ol) {
+      display: flex;
+      flex-wrap: wrap;
+    }
+  }
+
+  /* Progress circle ---------------------------------------------------- */
+  /*
+   * Determinate progress drawn as a ring. A native `progress` element (kept
+   * visually hidden) carries the role and value; the ring is a decorative
+   * projection of the same authoritative value, written by the application
+   * as the arc's `stroke-dasharray` presentation attribute against
+   * `pathLength="100"`. Forma never sets the dash array on the arc, so CSS
+   * cannot override the reported value, and nothing transitions, so the
+   * ring cannot lag behind or overshoot it. The arc is thicker than the
+   * track, so its extent is visible without colour.
+   */
+  .forma-progress-circle {
+    --forma-progress-circle-size: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: var(--forma-primitive-space-3, 0.75rem);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .forma-progress-circle[data-forma-size="large"] { --forma-progress-circle-size: 4rem; }
+
+  .forma-progress-circle__ring {
+    display: block;
+    flex: none;
+    inline-size: var(--forma-progress-circle-size);
+    block-size: var(--forma-progress-circle-size);
+    overflow: visible;
+    transform: rotate(-90deg);
+  }
+
+  .forma-progress-circle__track,
+  .forma-progress-circle__arc { fill: none; }
+
+  .forma-progress-circle__track {
+    stroke: var(--forma-color-border-subtle);
+    stroke-width: 2.5;
+  }
+
+  .forma-progress-circle__arc {
+    stroke: var(--forma-color-control-active);
+    stroke-width: 5;
+    stroke-linecap: butt;
+  }
+
+  /* Indeterminate: no value, so no arc. The track is dashed and the text
+     says the total is not known; nothing spins. */
+  .forma-progress-circle:has(> .forma-progress-circle__native:indeterminate) .forma-progress-circle__arc { display: none; }
+
+  .forma-progress-circle:has(> .forma-progress-circle__native:indeterminate) .forma-progress-circle__track {
+    stroke: var(--forma-color-border-functional);
+    stroke-dasharray: 4 4;
+  }
+
+  .forma-progress-circle__text {
+    display: grid;
+    gap: 0.125rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .forma-progress-circle__label { font-weight: 700; }
+
+  .forma-progress-circle__value {
+    color: var(--forma-color-text-secondary);
+    font-family: var(--forma-primitive-font-family-mono, ui-monospace, monospace);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The native element is the accessible progressbar; it is not drawn. */
+  .forma-progress-circle__native {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (forced-colors: active) {
+    .forma-avatar,
+    .forma-app-shell__header,
+    .forma-app-shell__footer,
+    .forma-app-shell__nav,
+    .forma-app-shell__rail { border-color: CanvasText; }
+
+    .forma-avatar { background: Canvas; color: CanvasText; }
+
+    .forma-app-shell__nav a[aria-current="page"] { border-inline-start-color: Highlight; }
+
+    .forma-progress-circle__track { stroke: CanvasText; }
+
+    .forma-progress-circle__arc { stroke: Highlight; }
+  }
+}

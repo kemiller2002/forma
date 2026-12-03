@@ -419,6 +419,10 @@ It exits 1 on any error. The installed package is the source of truth: its token
 
 Application-owned properties such as `--causa-*` are never reported. Keep `forma-color` for color-role pairing rules; the two validators agree on the color namespace.
 
+## 1.3.0
+
+Minor release (WI-0074): three new components and no change to existing markup. Nothing is renamed or removed, so upgrading needs no migration. New classes are `forma-avatar` (with `forma-avatar__image`), `forma-avatar-group`, `forma-app-shell` (with its `__header`, `__alerts`, `__nav`, `__main`, `__rail` and `__footer` regions) and `forma-progress-circle` (with `__ring`, `__track`, `__arc`, `__text`, `__label`, `__value` and `__native`), plus `data-forma-size` and `data-forma-shape` on the avatar and `data-forma-size="large"` on the progress circle. The progress circle's ring is drawn from the arc's `stroke-dasharray`, which the application writes from the same value it gives the native `progress` element. If an application already frames its pages with `workspace-shell` or `navigation-shell`, nothing changes; `app-shell` is the page-level frame they can sit inside. Each pattern is in `patterns/` and each page is in the documentation site.
+
 ## 1.2.0
 
 Minor release (WI-0014): seven new components and no change to existing markup. Nothing is renamed or removed, so upgrading needs no migration. New classes are `forma-breadcrumbs`, `forma-table`, `forma-table-region`, `forma-chip`, `forma-chip-list`, `forma-icon-button`, `forma-shortcut`, `forma-separator` and `forma-inline-message`, plus the attributes `data-forma-align`, `data-forma-striped` and `data-forma-status` documented on each component's page. Plain `table`, `hr` and `kbd` elements are not restyled; opt in with the classes. Each pattern is in `patterns/` and each page is in the documentation site.

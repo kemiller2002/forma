@@ -55,14 +55,13 @@ test("the markup contracts are accessible by construction", () => {
   assert.match(html("inline-message"), /data-forma-status="warning"><span class="forma-inline-message__label">Warning:<\/span>/);
 });
 
-test("catalog/planned.json no longer lists what is implemented and keeps the follow-up work", () => {
+test("catalog/planned.json no longer lists what is implemented", () => {
   const names = planned.map(item => item.name);
   for (const gone of ["Breadcrumbs", "Data table styling", "Tag / chip", "Icon and icon button", "Keyboard shortcut display", "Separator / divider", "Inline message"]) {
     assert.ok(!names.includes(gone), `${gone} is implemented and must leave planned.json`);
   }
-  for (const kept of ["Application shell", "Avatar", "Progress circle"]) {
-    assert.ok(names.includes(kept), `${kept} is deferred and stays planned`);
-  }
+  // Application shell, avatar and progress circle were deferred to WI-0074,
+  // which implements them; tests/p0-components-wi0074-catalog.test.mjs pins that.
 });
 
 test("the release is a minor version with a changelog and consumer note", () => {
