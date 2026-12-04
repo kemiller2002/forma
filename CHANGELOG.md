@@ -7,6 +7,16 @@ published as GitHub release tarballs
 and to npm. Earlier releases are described in `docs/CONSUMING-FORMA.md` and
 `HANDOFF.md`.
 
+## 1.3.1
+
+Patch release (QD-004: no class or attribute added, removed or renamed). WI-0075, recorded from Signal WI-0139 (signal#139 review).
+
+### Fixed
+- **Best-worst row at narrow widths.** Below 44rem the row was a three-column grid whose two control columns were each at least 2.75rem, so at 320px with 200% text they left the option's column almost no width and the option was set a letter or two per line. The row is now a wrapping flex line: the option takes what the two 44px controls leave but never less than 9rem, and when it would, the controls wrap onto their own end-aligned line. The page does not overflow, the option reads at full row width, the controls stay at least 2.75rem square, and a long unbroken option still wraps inside the row. At 44rem and wider the layout is unchanged.
+
+### Tests
+- `tests/browser/best-worst-narrow.spec.mjs` (Chromium, Firefox and WebKit): 320px with 200% text (no page overflow, option at least 6em wide, 44px controls inside the row, a long unbroken option), 320px at normal text (one line), and 800px (three columns).
+
 ## 1.3.0
 
 Minor release (QD-004: new classes and attributes; nothing removed or renamed). WI-0074, the last three requirement-defined P0 components, deferred from 1.2.0. Each has CSS in `forma.components`, a canonical pattern, a catalog entry (documentation page, three scenario examples, a phone example), a Figma contract entry and tests. With these, `catalog/planned.json` lists no P0 component.

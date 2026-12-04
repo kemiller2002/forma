@@ -419,6 +419,10 @@ It exits 1 on any error. The installed package is the source of truth: its token
 
 Application-owned properties such as `--causa-*` are never reported. Keep `forma-color` for color-role pairing rules; the two validators agree on the color namespace.
 
+## 1.3.1
+
+Patch release (WI-0075): one defect. No class, attribute, token name or export changed and no markup changes. Below 44rem a best-worst row (`forma-best-worst__row`) is now a wrapping line instead of a three-column grid: the option keeps at least 9rem and the two 44px Best and Worst controls drop onto their own end-aligned line when they would not leave it that much, as at 320px with 200% text, where the option used to be set a letter or two per line. At 44rem and wider, and on phones at normal text size, the row looks as before.
+
 ## 1.3.0
 
 Minor release (WI-0074): three new components and no change to existing markup. Nothing is renamed or removed, so upgrading needs no migration. New classes are `forma-avatar` (with `forma-avatar__image`), `forma-avatar-group`, `forma-app-shell` (with its `__header`, `__alerts`, `__nav`, `__main`, `__rail` and `__footer` regions) and `forma-progress-circle` (with `__ring`, `__track`, `__arc`, `__text`, `__label`, `__value` and `__native`), plus `data-forma-size` and `data-forma-shape` on the avatar and `data-forma-size="large"` on the progress circle. The progress circle's ring is drawn from the arc's `stroke-dasharray`, which the application writes from the same value it gives the native `progress` element. If an application already frames its pages with `workspace-shell` or `navigation-shell`, nothing changes; `app-shell` is the page-level frame they can sit inside. Each pattern is in `patterns/` and each page is in the documentation site.
