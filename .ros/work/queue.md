@@ -130,4 +130,4 @@
 | WI-0072 | Docs canvas: fixed-position fault-notification overflows its example canvas and motion-weight samples, so page content covers its actions (found by the site demo outcome tests) | captured |  | medium |
 | WI-0073 | forma-conformance inventoryActions: YAML-quoted aria snapshot names (names containing ': ') and hidden controls fall back to approximate textContent names that getByRole cannot resolve | captured |  | medium |
 | WI-0074 | Implement the remaining P0 components in catalog/planned.json: avatar, application shell (.forma-app-shell) and progress circle (.forma-progress-circle); deferred from WI-0014 | complete |  | medium |
-| WI-0075 | Narrow best-worst row leaves the option column no width at 320px with 200% text (cross-ref Signal WI-0139, signal#139 review) | active |  | medium |
+| WI-0075 | Narrow best-worst row leaves the option column no width at 320px with 200% text (cross-ref Signal WI-0139, signal#139 review) | complete |  | medium |
