@@ -1099,10 +1099,19 @@
     .forma-matrix__choices { grid-auto-flow: row; grid-template-columns: 1fr; }
     .forma-matrix__choices label { grid-template-columns: auto 1fr; justify-items: start; text-align: start; }
     .forma-best-worst__header { display: none; }
+    /* The option takes whatever the two 44px controls leave, but never less
+       than 9rem: when it would, the row wraps and the controls sit on their
+       own line, end-aligned, so large text keeps the option readable and the
+       row inside a 320px viewport (WI-0075). The basis is in rem, so it grows
+       with the text; the controls stay at least 2.75rem square. */
     .forma-best-worst__row {
-      grid-template-columns: minmax(0, 1fr) minmax(2.75rem, auto) minmax(2.75rem, auto);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
       padding-inline: 0.4rem;
     }
+    .forma-best-worst__row > :first-child { flex: 1 1 9rem; }
+    .forma-best-worst__row label { flex: 0 0 2.75rem; }
 
     .forma-pairwise__options { grid-template-columns: 1fr; }
     .forma-pairwise__versus { justify-self: center; }
