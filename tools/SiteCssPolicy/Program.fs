@@ -35,7 +35,19 @@ let identityTokens =
           "--forma-color-accent-secondary"
           "--forma-site-backdrop"
           "--forma-site-backdrop-size"
-          "--forma-site-backdrop-opacity" ]
+          "--forma-site-backdrop-opacity"
+          // Editorial masthead name treatment (forma#224): token references only.
+          "--forma-site-header-name-color"
+          "--forma-site-header-name-family"
+          "--forma-site-header-name-size"
+          "--forma-site-header-name-weight" ]
+
+// Identity properties whose values are keywords or lengths rather than
+// colors, so a literal cannot break validated contrast. Each accepts a Forma
+// token reference or a value matching its pattern.
+let identityLiterals =
+    Map [ "--forma-site-header-name-tracking", @"^(?:normal|-?(?:\d+\.?\d*|\.\d+)em)$"
+          "--forma-site-header-name-transform", @"^(?:none|uppercase|lowercase|capitalize)$" ]
 
 let lineAt (text: string) (index: int) =
     text.AsSpan(0, index).Count('\n') + 1
@@ -132,6 +144,17 @@ let tokenReferenceOnly (value: string) =
     let stripped = Regex.Replace(value, @"var\(\s*--forma-[a-z0-9-]+\s*\)", "").Trim()
     stripped = "" && value.Contains("var(--forma-")
 
+let isIdentity (property: string) =
+    identityTokens.Contains property || identityLiterals.ContainsKey property
+
+// A value an identity property may take: a Forma token reference, or for a
+// literal-capable property, a value matching its pattern.
+let identityValue (property: string) (value: string) =
+    tokenReferenceOnly value
+    || (match identityLiterals.TryFind property with
+        | Some pattern -> Regex.IsMatch(value.Trim(), pattern)
+        | None -> false)
+
 let paletteOf (formaCss: string) =
     Regex.Matches(formaCss, @"--forma-[a-z0-9-]*color[a-z0-9-]*:\s*(#[0-9a-fA-F]{6})\b")
     |> Seq.map (fun m -> m.Groups[1].Value.ToLowerInvariant())
@@ -146,7 +169,7 @@ let check (palette: Set<string>) (file: string) (rules: Rule list) : Finding lis
     let identityOnly (rule: Rule) =
         let decls = declarations rule.Declarations |> List.filter (fun (p, _) -> p <> "")
         not decls.IsEmpty
-        && decls |> List.forall (fun (p, v) -> identityTokens.Contains p && tokenReferenceOnly v)
+        && decls |> List.forall (fun (p, v) -> isIdentity p && identityValue p v)
 
     let ruleFindings (rule: Rule) =
         if identityOnly rule then []
@@ -166,9 +189,9 @@ let check (palette: Set<string>) (file: string) (rules: Rule list) : Finding lis
               declarations rule.Declarations
               |> List.choose (fun (property, value) ->
                   if not (property.StartsWith("--forma-", StringComparison.Ordinal)) then None
-                  elif not (identityTokens.Contains property) then
+                  elif not (isIdentity property) then
                       Some(finding rule "TOKEN-OVERRIDE" $"'{property}' is a Forma token; only identity tokens may be retargeted locally")
-                  elif not (tokenReferenceOnly value) then
+                  elif not (identityValue property value) then
                       Some(finding rule "IDENTITY-VALUE" $"'{property}' must reference Forma tokens (var(--forma-...)), not literal values, so contrast stays validated")
                   else None)
           let copiedPalette =

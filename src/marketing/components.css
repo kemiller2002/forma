@@ -155,23 +155,112 @@
     border-block-end-color: var(--forma-tone-action-text);
   }
 
-  /* Opt-in editorial masthead (forma#224). Identity and destinations form
-     separate bands without changing the compact default or native links. */
+  /* Editorial masthead (opt-in, forma#224) ------------------------------
+     data-forma-variant="editorial" on the header recomposes the same markup
+     into an identity band above a navigation band, divided by a fine rule.
+     Source order stays identity, optional utility region, navigation; the
+     grid places it, nothing is reordered. Every rule below is scoped to the
+     variant except the utility region's own intrinsic layout, so a header
+     without the attribute renders exactly as before.
+
+     Brand treatment is set through custom properties (a theme sets them at
+     :root, or on the header), never through local overrides of these classes.
+     Each falls back to the value the name already had: */
+  .forma-site-header[data-forma-variant="editorial"] .forma-site-header__name {
+    color: var(--forma-site-header-name-color, var(--forma-tone-text));
+    font-family: var(--forma-site-header-name-family, var(--forma-type-family-body));
+    font-size: var(--forma-site-header-name-size, 1em);
+    font-weight: var(--forma-site-header-name-weight, var(--forma-type-weight-strong));
+    letter-spacing: var(--forma-site-header-name-tracking, var(--forma-type-tracking-body));
+    line-height: var(--forma-type-leading-heading);
+    text-transform: var(--forma-site-header-name-transform, none);
+  }
+
+  /* Optional utility region: a few native links or buttons (search, sign in,
+     subscribe). Absent, it takes no space; it carries no landmark or state. */
+  .forma-site-header__utility {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--forma-space-2);
+    min-inline-size: 0;
+  }
+
   .forma-site-header[data-forma-variant="editorial"] .forma-site-header__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--forma-space-3);
-    padding-block: var(--forma-space-5) var(--forma-space-2);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "identity utility"
+      "nav nav";
+    align-items: center;
+    gap: var(--forma-space-3) 0;
+    padding-block: var(--forma-space-5) var(--forma-space-1);
+  }
+
+  .forma-site-header[data-forma-variant="editorial"] .forma-site-header__identity { grid-area: identity; }
+
+  .forma-site-header[data-forma-variant="editorial"] .forma-site-header__utility {
+    grid-area: utility;
+    justify-content: flex-end;
+    /* Beside the identity the region keeps its controls on one line and the
+       name wraps instead; the narrow layout below lets it wrap again. */
+    min-inline-size: max-content;
+    /* The only column gap: it exists only when the region does. */
+    margin-inline-start: var(--forma-space-5);
   }
 
   .forma-site-header[data-forma-variant="editorial"] .forma-site-nav {
+    grid-area: nav;
     min-inline-size: 0;
+    padding-block-start: var(--forma-space-1);
     border-block-start: var(--forma-shape-border-width) solid var(--forma-tone-rule);
-    padding-block-start: var(--forma-space-2);
   }
 
-  .forma-site-header[data-forma-variant="editorial"] .forma-site-nav__list {
-    justify-content: flex-start;
+  .forma-site-header[data-forma-variant="editorial"] .forma-site-nav__list { justify-content: flex-start; }
+
+  /* data-forma-align="center": the identity centers on the page axis (the
+     utility region keeps the inline end) and the navigation centers below. */
+  .forma-site-header[data-forma-variant="editorial"][data-forma-align="center"] .forma-site-header__inner {
+    /* Equal outer columns keep the identity on the page axis; the end column
+       never shrinks below the utility region, so they never overlap. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(min-content, 1fr);
+    grid-template-areas:
+      ". identity utility"
+      "nav nav nav";
+  }
+
+  .forma-site-header[data-forma-variant="editorial"][data-forma-align="center"] .forma-site-header__identity {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .forma-site-header[data-forma-variant="editorial"][data-forma-align="center"] .forma-site-header__utility { justify-self: end; }
+
+  .forma-site-header[data-forma-variant="editorial"][data-forma-align="center"] .forma-site-nav__list { justify-content: center; }
+
+  /* A narrow header stacks the bands: identity, utility, navigation, each on
+     its own row in source order, with no column gap left behind. */
+  @container forma-site-header (inline-size < 40rem) {
+    .forma-site-header[data-forma-variant="editorial"] .forma-site-header__inner,
+    .forma-site-header[data-forma-variant="editorial"][data-forma-align="center"] .forma-site-header__inner {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "identity"
+        "utility"
+        "nav";
+    }
+
+    .forma-site-header[data-forma-variant="editorial"] .forma-site-header__utility {
+      justify-content: flex-start;
+      min-inline-size: 0;
+      margin-inline-start: 0;
+    }
+
+    .forma-site-header[data-forma-variant="editorial"][data-forma-align="center"] .forma-site-header__utility {
+      justify-self: stretch;
+      justify-content: center;
+    }
   }
 
   /* Text roles --------------------------------------------------------- */
@@ -747,6 +836,7 @@
     .forma-site::before,
     .forma-skip-link,
     .forma-site-nav,
+    .forma-site-header__utility,
     .forma-site-footer .forma-actions { display: none; }
     .forma-site-header { position: static; backdrop-filter: none; background: none; }
     .forma-site [data-forma-tone] { background: none; color: CanvasText; }

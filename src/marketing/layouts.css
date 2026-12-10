@@ -20,8 +20,12 @@
 */
 @layer forma.marketing.layouts {
   @media (width >= 48rem) and (min-height: 36rem) {
-    .forma-site-header:not([data-forma-variant="editorial"]) { position: sticky; inset-block-start: 0; }
+    .forma-site-header { position: sticky; inset-block-start: 0; }
   }
+
+  /* The editorial masthead (opt-in) is taller than the compact header, so it
+     scrolls away at every width instead of reserving that height. */
+  .forma-site-header[data-forma-variant="editorial"] { position: relative; }
 
   .forma-site__main {
     flex: 1 0 auto;
@@ -111,7 +115,7 @@
 
   .forma-doc__content { --forma-type-size-h1: var(--forma-type-size-h2); }
 
-  /* An editorial masthead scrolls away; the rail reserves no sticky masthead space. */
+  /* Under a masthead that scrolls away, sticky rails need no header clearance. */
   .forma-site:has(> .forma-site-header[data-forma-variant="editorial"]) .forma-doc {
     --forma-layout-header-offset: var(--forma-space-4);
   }

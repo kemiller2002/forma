@@ -8,8 +8,8 @@ checker (`npm run catalog:check`) fails when a canonical pattern or a public
 `.forma-*` block class is missing from this list.
 
 - Public components: **184** in **18** families
-- Rendered examples on the documentation site: **804** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **796** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **131** static specimens (rendered inert and labelled); **366** examples render no action control
+- Rendered examples on the documentation site: **806** (each component: canonical Basic + scenario examples + mobile examples)
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **796** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **133** static specimens (rendered inert and labelled); **366** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
 - Requirement-defined components not yet implemented: **17**
 
@@ -205,7 +205,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Prose | `<forma-prose>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | generic only | callout, code-sample, documentation-layout, measure |
 | Section heading | `<forma-section-heading>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | generic only | hero, section, text-roles |
 | Site footer | `<forma-site-footer>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, marketing.spec.mjs | site-header, marketing-shell, cta |
-| Site header | `<forma-site-header>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, marketing.spec.mjs | marketing-shell, site-footer, navigation-shell, skip-link |
+| Site header | `<forma-site-header>` | Site and editorial | implemented | complete | 4 | 2 | yes | yes | yes | marketing-distribution.test.mjs, site-css-policy.test.mjs, editorial-masthead.spec.mjs, marketing.spec.mjs | marketing-shell, site-footer, navigation-shell, skip-link |
 | Steps | `<forma-steps>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | marketing-containment.spec.mjs | wizard, timeline, entry-index, code-sample |
 | Icon | `<forma-icon>` | Utilities | implemented | complete | 3 | 1 | yes | yes | yes | icons.test.mjs, icons.spec.mjs | button, status-lozenge, visually-hidden |
 | Text roles | `<forma-text-roles>` | Utilities | implemented | complete | 4 | 1 | yes | yes | yes | generic only | section-heading, hero, prose, callout |

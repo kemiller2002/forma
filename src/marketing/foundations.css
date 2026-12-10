@@ -232,6 +232,8 @@
 
   /* Anchored targets must land below a sticky header (see layouts.css). */
   @media (width >= 48rem) and (min-height: 36rem) {
-    :where(html):has(.forma-site-header:not([data-forma-variant="editorial"])) { scroll-padding-block-start: var(--forma-layout-header-offset); }
+    :where(html):has(.forma-site-header) { scroll-padding-block-start: var(--forma-layout-header-offset); }
+    /* An editorial masthead is not sticky, so anchors need no clearance. */
+    :where(html):has(.forma-site-header[data-forma-variant="editorial"]) { scroll-padding-block-start: auto; }
   }
 }
