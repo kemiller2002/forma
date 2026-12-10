@@ -4,7 +4,7 @@
   "repository": "echelon-design-system",
   "actor": "openai/codex",
   "startedAt": "2026-09-22T05:56:29.390Z",
-  "updatedAt": "2026-12-10T20:23:53.000Z",
+  "updatedAt": "2026-12-10T22:43:07.000Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -4368,33 +4368,56 @@
     {
       "id": "WI-0077",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-10T20:23:53.000Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/theme-bootstrap/forma-theme-bootstrap.js"
+        },
+        {
+          "type": "decision",
+          "path": "research/decisions/DF-FORMA-2026-0004--opt-in-theme-bootstrap-release-asset.md"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/THEME-CHOICE.md"
+        },
+        {
+          "type": "tests",
+          "path": "tests/theme-bootstrap.test.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/theme-bootstrap.spec.mjs"
+        }
+      ],
+      "updatedAt": "2026-12-10T22:43:07.000Z",
       "telemetryExecutionIds": [
         "EXE-20261210T202354455Z-55eb9686"
       ],
       "latestCheckpoint": {
-        "id": "b9a36596ed2baa25888e3d5e",
-        "recordedAt": "2026-12-10T21:06:09.000Z",
+        "id": "cf50268a3f07bbd9c607521e",
+        "recordedAt": "2026-12-10T22:43:02.000Z",
         "executionId": "EXE-20261210T202354455Z-55eb9686",
         "repository": "echelon-design-system",
         "branch": "claude/theme-choice-contract-223",
-        "commit": "eebed66d9ccbc0084c15a599481ef63183c7d63e",
+        "commit": "f79a1f5181054c8d049c71d7f1331e589857c1bc",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/theme-choice-contract-223",
-        "remoteCommit": "eebed66d9ccbc0084c15a599481ef63183c7d63e",
-        "summary": "Theme choice contract implemented: control anatomy, opt-in bootstrap release asset, docs, DF-FORMA-2026-0004, unit and browser tests; PR #228 open",
-        "nextAction": "Await CI on PR #228, complete WI-0077, merge, verify v1.5.0 release assets",
+        "remoteCommit": "f79a1f5181054c8d049c71d7f1331e589857c1bc",
+        "summary": "Implementation, docs, decision record and tests complete; CI green except Firefox no-script context seeding, fixed in this head",
+        "nextAction": "Complete WI-0077, merge PR #228, verify v1.5.0 release assets",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
         }
-      }
+      },
+      "completedAt": "2026-12-10T22:43:07.000Z",
+      "conclusion": "Theme choice contract (forma#223) implemented for 1.5.0: control anatomy in the package, opt-in pre-paint bootstrap as a release asset with published hashes"
     }
   ]
 }

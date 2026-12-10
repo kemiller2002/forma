@@ -1901,10 +1901,10 @@
         "forma,theme,accessibility"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-12-10T20:23:50.855Z",
-      "updatedAt": "2026-12-10T20:23:53.000Z",
+      "updatedAt": "2026-12-10T22:43:07.000Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",
