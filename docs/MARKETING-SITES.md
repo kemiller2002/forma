@@ -156,6 +156,13 @@ defaults apply. On `<html>`:
 - Set `data-forma-theme="light"` for a light-only site.
 - Set `data-forma-theme="dark"` for the validated dark map.
 - Omit the attribute to follow the operating-system preference.
+- To let visitors choose Light, Dark or System (remembered, correct before
+  first paint, with no control shown without script), load the opt-in theme
+  bootstrap and place the `.forma-theme-choice` control as described in
+  [`THEME-CHOICE.md`](THEME-CHOICE.md). The bootstrap is a separate release
+  asset (`forma-theme-bootstrap.js`, with `.sha256` and an integrity JSON
+  carrying the CSP hash for inline use) and then owns `data-forma-theme` on
+  `<html>`.
 
 For product identity, retarget only the identity tokens, and only to other
 Forma tokens:

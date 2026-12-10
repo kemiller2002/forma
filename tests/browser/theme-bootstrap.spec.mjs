@@ -1,0 +1,291 @@
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import fs from "node:fs";
+
+// forma#223 (WI-0077, DF-FORMA-2026-0004): the opt-in theme bootstrap and the
+// theme-choice control, in a real browser. Pages are generated here and served
+// through request interception so each test controls the exact head, the
+// Content-Security-Policy and a deliberately stalled resource; the bootstrap
+// itself is the built release asset, served by the test server.
+const ASSET = "/build/theme-bootstrap/forma-theme-bootstrap.js";
+const source = () => fs.readFileSync(`.${ASSET}`, "utf8");
+const manifest = () => JSON.parse(fs.readFileSync("dist/theme-bootstrap.json", "utf8"));
+const ORIGIN = "http://127.0.0.1:4173";
+const wcag = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+const selectControl = (labels = ["System", "Light", "Dark"], name = "Theme") => `<div class="forma-theme-choice" data-forma-theme-choice hidden>
+        <label class="forma-theme-choice__label" for="theme-input">${name}</label>
+        <select class="forma-theme-choice__input" id="theme-input">
+          <option value="system">${labels[0]}</option>
+          <option value="light">${labels[1]}</option>
+          <option value="dark">${labels[2]}</option>
+        </select>
+      </div>`;
+
+const radioControl = () => `<fieldset class="forma-theme-choice" data-forma-theme-choice hidden>
+        <legend>Theme</legend>
+        <label><input type="radio" name="theme" value="system"> System</label>
+        <label><input type="radio" name="theme" value="light"> Light</label>
+        <label><input type="radio" name="theme" value="dark"> Dark</label>
+      </fieldset>`;
+
+const pageHtml = ({ title = "Page A", bootstrap = "external", csp = null, control = selectControl(), slow = false, next = "/theme-test/b.html", rootAttributes = "" } = {}) => `<!doctype html>
+<html lang="en"${rootAttributes}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">${csp ? `
+  <meta http-equiv="Content-Security-Policy" content="${csp}">` : ""}
+  <title>${title}</title>${bootstrap === "external" ? `
+  <script src="${ASSET}"></script>` : bootstrap === "inline" ? `
+  <script>${source()}</script>` : ""}
+  <link rel="stylesheet" href="/dist/marketing/forma-marketing.css">
+</head>
+<body class="forma-site" data-forma-layout="marketing">
+  <header class="forma-site-header">
+    <div class="forma-site-header__inner">
+      <div class="forma-site-header__identity"><a class="forma-site-header__brand" href="/theme-test/a.html"><span class="forma-site-header__name">Theme fixture</span></a></div>
+      <div class="forma-site-header__utility">
+      ${control}
+      </div>
+    </div>
+  </header>${slow ? `
+  <script src="/theme-test/slow.js"></script>` : ""}
+  <main id="main-content" class="forma-section"><h1>${title}</h1><p><a href="${next}">Next page</a></p></main>
+</body>
+</html>`;
+
+// Serves generated pages under /theme-test/. `pages` maps a file name to the
+// options of document(); a stalled /theme-test/slow.js is released by the
+// returned function.
+async function serve(context, pages) {
+  let release;
+  const released = new Promise(resolve => { release = resolve; });
+  await context.route("**/theme-test/**", async route => {
+    const name = new URL(route.request().url()).pathname.replace("/theme-test/", "");
+    if (name === "slow.js") {
+      await released;
+      return route.fulfill({ contentType: "text/javascript", body: "" });
+    }
+    const options = pages[name];
+    return options ? route.fulfill({ contentType: "text/html; charset=utf-8", body: pageHtml(options) }) : route.fulfill({ status: 404, body: "" });
+  });
+  return release;
+}
+
+// Records, in every document, the root theme at the moment <body> is inserted
+// (before any body content exists, so before anything can be painted) and in
+// the first animation frame (which runs before that frame's first paint),
+// with the body background the first frame would paint.
+const recordFirstPaint = () => {
+  window.__themeTrace = [];
+  const theme = () => document.documentElement.getAttribute("data-forma-theme");
+  new MutationObserver((records, observer) => {
+    if (!document.body) return;
+    window.__themeTrace.push({ at: "body-inserted", theme: theme() });
+    observer.disconnect();
+  }).observe(document, { childList: true, subtree: true });
+  requestAnimationFrame(() => window.__themeTrace.push({
+    at: "first-frame",
+    theme: theme(),
+    background: getComputedStyle(document.body ?? document.documentElement).backgroundColor
+  }));
+};
+
+const storageState = value => ({ cookies: [], origins: value === null ? [] : [{ origin: ORIGIN, localStorage: [{ name: "forma-theme", value }] }] });
+const trace = page => page.evaluate(() => window.__themeTrace);
+const rootTheme = page => page.evaluate(() => document.documentElement.getAttribute("data-forma-theme"));
+const bodyBackground = page => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+const stored = page => page.evaluate(() => localStorage.getItem("forma-theme"));
+
+// The painted backgrounds of an explicit light and dark page, as references.
+async function references(browser) {
+  const context = await browser.newContext({ colorScheme: "light" });
+  await serve(context, {
+    "light.html": { bootstrap: "none", rootAttributes: ' data-forma-theme="light"' },
+    "dark.html": { bootstrap: "none", rootAttributes: ' data-forma-theme="dark"' }
+  });
+  const page = await context.newPage();
+  await page.goto("/theme-test/light.html");
+  const light = await bodyBackground(page);
+  await page.goto("/theme-test/dark.html");
+  const dark = await bodyBackground(page);
+  await context.close();
+  expect(light).not.toBe(dark);
+  return { light, dark };
+}
+
+const errorsOf = page => {
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
+  return errors;
+};
+
+test.describe("theme bootstrap", () => {
+  test("cold load with a stored choice applies it before first paint and while the body is still parsing", async ({ browser }) => {
+    const colors = await references(browser);
+    for (const [system, choice] of [["light", "dark"], ["dark", "light"]]) {
+      const context = await browser.newContext({ colorScheme: system, storageState: storageState(choice) });
+      await context.addInitScript(recordFirstPaint);
+      const releaseSlow = await serve(context, { "a.html": { slow: true } });
+      const page = await context.newPage();
+      const errors = errorsOf(page);
+
+      await page.goto("/theme-test/a.html", { waitUntil: "commit" });
+      // The parser is stalled on slow.js at the end of the header: the page can
+      // paint the header, never the rest. Whatever paints is in the stored theme.
+      await page.waitForFunction(() => window.__themeTrace?.some(entry => entry.at === "first-frame"));
+      expect(await page.evaluate(() => document.querySelector("main"))).toBeNull();
+      expect(await trace(page)).toEqual([
+        { at: "body-inserted", theme: choice },
+        { at: "first-frame", theme: choice, background: colors[choice] }
+      ]);
+      expect(await bodyBackground(page)).toBe(colors[choice]);
+
+      releaseSlow();
+      await page.waitForLoadState("load");
+      await expect(page.getByRole("combobox", { name: "Theme" })).toHaveValue(choice);
+      expect(errors).toEqual([]);
+      await context.close();
+    }
+  });
+
+  test("a choice persists across reload and navigation and is applied before first paint on each page", async ({ browser }) => {
+    const colors = await references(browser);
+    const context = await browser.newContext({ colorScheme: "light" });
+    await context.addInitScript(recordFirstPaint);
+    await serve(context, { "a.html": { title: "Page A", next: "/theme-test/b.html" }, "b.html": { title: "Page B", next: "/theme-test/a.html" } });
+    const page = await context.newPage();
+
+    await page.goto("/theme-test/a.html");
+    const theme = page.getByRole("combobox", { name: "Theme" });
+    await expect(theme).toHaveValue("system");
+    expect(await rootTheme(page)).toBeNull();
+
+    await theme.selectOption("dark");
+    expect(await rootTheme(page)).toBe("dark");
+    expect(await stored(page)).toBe("dark");
+    expect(await bodyBackground(page)).toBe(colors.dark);
+
+    await page.reload();
+    expect((await trace(page)).map(entry => entry.theme)).toEqual(["dark", "dark"]);
+    await expect(theme).toHaveValue("dark");
+
+    await page.getByRole("link", { name: "Next page" }).click();
+    await expect(page).toHaveTitle("Page B");
+    expect(await trace(page)).toEqual([
+      { at: "body-inserted", theme: "dark" },
+      { at: "first-frame", theme: "dark", background: colors.dark }
+    ]);
+    await expect(page.getByRole("combobox", { name: "Theme" })).toHaveValue("dark");
+
+    // Returning to System removes the override and the stored key.
+    await page.getByRole("combobox", { name: "Theme" }).selectOption("system");
+    expect(await rootTheme(page)).toBeNull();
+    expect(await stored(page)).toBeNull();
+    await page.reload();
+    expect((await trace(page)).map(entry => entry.theme)).toEqual([null, null]);
+    expect(await bodyBackground(page)).toBe(colors.light);
+    await context.close();
+  });
+
+  test("storage that throws or refuses writes is harmless: the choice still applies to the page and nothing errors", async ({ browser }) => {
+    const blockers = {
+      "localStorage getter throws": () => Object.defineProperty(window, "localStorage", { configurable: true, get() { throw new DOMException("blocked", "SecurityError"); } }),
+      "writes throw": () => { Storage.prototype.setItem = () => { throw new DOMException("full", "QuotaExceededError"); }; }
+    };
+    for (const [name, blocker] of Object.entries(blockers)) {
+      const context = await browser.newContext({ colorScheme: "light" });
+      await context.addInitScript(blocker);
+      await serve(context, { "a.html": {} });
+      const page = await context.newPage();
+      const errors = errorsOf(page);
+      await page.goto("/theme-test/a.html");
+      const theme = page.getByRole("combobox", { name: "Theme" });
+      await expect(theme, name).toBeVisible();
+      await theme.selectOption("dark");
+      expect(await rootTheme(page), name).toBe("dark");
+      await page.reload();
+      expect(await rootTheme(page), name).toBeNull();
+      await expect(theme, name).toHaveValue("system");
+      expect(errors, name).toEqual([]);
+      await context.close();
+    }
+  });
+
+  test("the select is operable from the keyboard alone", async ({ page }) => {
+    await serve(page.context(), { "a.html": { control: selectControl(), next: "#main-content" } });
+    await page.goto("/theme-test/a.html");
+    await page.keyboard.press("Tab"); // brand link
+    await page.keyboard.press("Tab");
+    const theme = page.getByRole("combobox", { name: "Theme" });
+    await expect(theme).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(theme).toHaveValue("light");
+    expect(await rootTheme(page)).toBe("light");
+    await page.keyboard.press("ArrowDown");
+    await expect(theme).toHaveValue("dark");
+    expect(await rootTheme(page)).toBe("dark");
+    await page.reload();
+    expect(await rootTheme(page)).toBe("dark");
+  });
+
+  test("a radio group inside the control is kept in step and operable with arrow keys", async ({ page }) => {
+    await serve(page.context(), { "a.html": { control: radioControl() } });
+    await page.goto("/theme-test/a.html");
+    const group = page.getByRole("group", { name: "Theme" });
+    await expect(group).toBeVisible();
+    await expect(page.getByRole("radio", { name: "System" })).toBeChecked();
+    await page.getByRole("radio", { name: "System" }).focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("radio", { name: "Light" })).toBeChecked();
+    expect(await rootTheme(page)).toBe("light");
+    await page.reload();
+    await expect(page.getByRole("radio", { name: "Light" })).toBeChecked();
+  });
+
+  test("the enabled control has an accessible name, announces its state and passes axe in both themes", async ({ page }) => {
+    await serve(page.context(), { "a.html": { control: selectControl(["Match my device", "Daylight", "Nightfall"], "Appearance") } });
+    await page.goto("/theme-test/a.html");
+    const theme = page.getByRole("combobox", { name: "Appearance" });
+    await expect(theme).toBeVisible();
+    for (const [value, label] of [["light", "Daylight"], ["dark", "Nightfall"]]) {
+      await theme.selectOption(value);
+      const snapshot = await page.locator(".forma-theme-choice").ariaSnapshot();
+      expect(snapshot).toContain('combobox "Appearance"');
+      expect(snapshot).toContain(`option "${label}" [selected]`);
+      const results = await new AxeBuilder({ page }).include(".forma-site-header").withTags(wcag).analyze();
+      expect(results.violations.map(violation => violation.id), value).toEqual([]);
+      // The native control follows the explicit theme, not the operating system.
+      expect(await theme.evaluate(element => getComputedStyle(element).colorScheme)).toBe(value);
+    }
+  });
+
+  test("inline in the page under a Content-Security-Policy that allows only its published hash", async ({ browser }) => {
+    const { csp } = manifest();
+    for (const [policy, applied] of [[csp, true], ["'sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='", false]]) {
+      const context = await browser.newContext({ storageState: storageState("dark") });
+      await serve(context, { "a.html": { bootstrap: "inline", csp: `default-src 'self'; script-src ${policy}; style-src 'self'` } });
+      const page = await context.newPage();
+      await page.goto("/theme-test/a.html");
+      expect(await rootTheme(page), policy).toBe(applied ? "dark" : null);
+      await expect(page.locator(".forma-theme-choice"), policy).toBeVisible({ visible: applied });
+      await context.close();
+    }
+  });
+
+  test("without script the operating-system preference applies and no control is shown", async ({ browser }) => {
+    const colors = await references(browser);
+    for (const system of ["light", "dark"]) {
+      const context = await browser.newContext({ javaScriptEnabled: false, colorScheme: system, storageState: storageState(system === "light" ? "dark" : "light") });
+      await serve(context, { "a.html": {} });
+      const page = await context.newPage();
+      await page.goto("/theme-test/a.html");
+      await expect(page.locator(".forma-theme-choice")).toBeHidden();
+      await expect(page.getByRole("combobox")).toHaveCount(0);
+      const painted = await page.locator("body").evaluate(body => [body.ownerDocument.documentElement.getAttribute("data-forma-theme"), getComputedStyle(body).backgroundColor]);
+      expect(painted).toEqual([null, colors[system]]);
+      await context.close();
+    }
+  });
+});

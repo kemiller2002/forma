@@ -11,6 +11,19 @@ To release new package contents, bump `package.json` (and `package-lock.json`),
 add the final `CHANGELOG.md` entry and a `docs/CONSUMING-FORMA.md` note for the
 version (`tests/package-contract.test.mjs` checks all three), and merge.
 
+## Release assets beside the package
+
+Besides the npm tarball, each release attaches flat assets that sites pin
+without npm: the marketing CSS with its manifest and checksums
+(`docs/MARKETING-SITES.md`) and, from 1.5.0, the opt-in theme bootstrap
+(`forma-theme-bootstrap.js`, `forma-theme-bootstrap.sha256`,
+`forma-theme-bootstrap.json`; `docs/THEME-CHOICE.md`, `DF-FORMA-2026-0004`).
+The bootstrap is never in the tarball, but its integrity manifest is
+(`dist/theme-bootstrap.json`), so changing the script changes the packed
+content and the content guard below requires a version bump. The workflow
+verifies the asset's checksum and that the packed manifest describes it before
+creating the release.
+
 ## When the release workflow runs
 
 `release-forma.yml` runs on pushes to `main` that touch a watched path: the

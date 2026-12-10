@@ -99,3 +99,19 @@ test("canonical patterns and catalog example markup carry no demo hooks", async 
     for (const example of entry.examples ?? []) assert.doesNotMatch(example.html, /data-demo|demo\.js|<script\b/i, `${file} / ${example.id}`);
   }
 });
+
+// The opt-in theme bootstrap (DF-FORMA-2026-0004, docs/THEME-CHOICE.md) is a
+// separate release asset. It must never reach dist/ or the packed package:
+// consumers who do not opt in execute nothing from Forma. Only its integrity
+// manifest (JSON) ships, so a change to the script changes the package.
+test("the opt-in theme bootstrap stays outside dist/ and the package; only its integrity manifest ships", async () => {
+  const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+  for (const entry of [...pkg.files, ...Object.values(pkg.exports)]) {
+    assert.doesNotMatch(entry, /^(?:\.\/)?(?:src\/theme-bootstrap|build)(?:\/|$)|theme-bootstrap\.js$/, `package.json publishes ${entry}`);
+  }
+  assert.equal(filesUnder("dist").some(file => /theme-bootstrap\.js$/.test(file)), false);
+  const { execFileSync } = await import("node:child_process");
+  const packed = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { encoding: "utf8" }))[0];
+  const files = packed.files.map(file => file.path);
+  assert.deepEqual(files.filter(file => /theme-bootstrap/.test(file)), ["dist/theme-bootstrap.json"]);
+});

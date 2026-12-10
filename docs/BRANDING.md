@@ -136,8 +136,13 @@ preference when an explicit theme is absent.
 </section>
 ```
 
-Theme selection or persistence at runtime belongs to the consuming application,
-normally through Limen. Forma only supplies the static presentation contract.
+To let people choose Light, Dark or System, with the choice remembered and
+applied before first paint, use the sanctioned theme-choice contract in
+[`THEME-CHOICE.md`](THEME-CHOICE.md): the `.forma-theme-choice` control
+(`patterns/theme-choice.html`) and the opt-in theme bootstrap, a small script
+Forma publishes as a release asset beside, never inside, this zero-runtime
+package (`DF-FORMA-2026-0004`). Without the bootstrap Forma supplies only the
+static presentation contract above.
 
 ## Skins
 

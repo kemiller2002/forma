@@ -208,6 +208,29 @@ test("release workflow watches versioned icon and site assets without weakening 
     "a published stable release must never be overwritten");
 });
 
+// WI-0077 (1.5.0, DF-FORMA-2026-0004): the opt-in theme bootstrap is released
+// as assets beside the package, verified against the manifest the package
+// ships, and a change to it triggers the release (and so needs a version bump).
+test("release workflow publishes and verifies the theme bootstrap assets beside the package", () => {
+  const workflow = fs.readFileSync(".github/workflows/release-forma.yml", "utf8");
+  const onPush = workflow.split("on:\n")[1]?.split("  workflow_dispatch:")[0] ?? "";
+  for (const path of ["src/theme-bootstrap/**", "tools/theme-bootstrap/**", "docs/THEME-CHOICE.md"]) {
+    assert.ok(onPush.includes(`- "${path}"`), "release trigger does not watch " + path);
+  }
+  for (const asset of ["forma-theme-bootstrap.js", "forma-theme-bootstrap.sha256", "forma-theme-bootstrap.json"]) {
+    assert.ok(workflow.includes(`build/theme-bootstrap/${asset}`), `release does not attach ${asset}`);
+  }
+  assert.ok(workflow.includes('"${theme[@]}"'), "gh release create must attach the theme bootstrap assets");
+  assert.ok(workflow.includes("sha256sum -c forma-theme-bootstrap.sha256"), "the asset checksum must be verified before release");
+  assert.ok(workflow.includes("package/dist/theme-bootstrap.json"), "the packaged manifest must match the released asset");
+  const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+  assert.equal(pkg.exports["./theme-bootstrap.json"], "./dist/theme-bootstrap.json");
+  assert.ok(pkg.files.includes("docs/THEME-CHOICE.md"), "docs/THEME-CHOICE.md ships in the package");
+  assert.ok(fs.existsSync("patterns/theme-choice.html"), "patterns/theme-choice.html");
+  assert.match(fs.readFileSync("dist/all.css", "utf8"), /\.forma-theme-choice\[hidden\]/, "dist/all.css keeps a hidden theme choice hidden");
+  assert.match(fs.readFileSync("dist/marketing/forma-marketing.css", "utf8"), /\.forma-theme-choice\[hidden\]/, "forma-marketing.css keeps a hidden theme choice hidden");
+});
+
 // FORMA-1.0.0-REVIEW-01 R6: exactly one workflow publishes to npm, so a merge
 // cannot race two publishes of the same version.
 test("only publish.yml publishes to npm, and only a version npm does not have", () => {

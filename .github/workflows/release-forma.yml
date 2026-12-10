@@ -51,6 +51,11 @@ on:
       - "tests/site-build.test.mjs"
       - "tests/package-contract.test.mjs"
       - "tools/release-guard.mjs"
+      # The opt-in theme bootstrap is a release asset beside the package
+      # (DF-FORMA-2026-0004); its integrity manifest ships in the package.
+      - "src/theme-bootstrap/**"
+      - "tools/theme-bootstrap/**"
+      - "docs/THEME-CHOICE.md"
       - ".github/workflows/release-forma.yml"
   workflow_dispatch:
 
@@ -286,6 +291,20 @@ jobs:
           test ! -e dist/marketing/forma-echelon-marketing.css
           test ! -e dist/marketing/forma-marketing-theme-echelon.css
 
+      - name: Verify theme bootstrap assets
+        shell: bash
+        run: |
+          # DF-FORMA-2026-0004: the bootstrap is published beside the package,
+          # never inside it. Its checksum and the manifest packed in the
+          # tarball must describe these exact bytes.
+          (cd build/theme-bootstrap && sha256sum -c forma-theme-bootstrap.sha256)
+          cmp build/theme-bootstrap/forma-theme-bootstrap.js src/theme-bootstrap/forma-theme-bootstrap.js
+          tar -xzOf "$ARCHIVE" package/dist/theme-bootstrap.json | cmp - build/theme-bootstrap/forma-theme-bootstrap.json
+          if tar -tzf "$ARCHIVE" | grep -q 'theme-bootstrap\.js$'; then
+            echo "::error title=Theme bootstrap::the bootstrap script must not be in the package"
+            exit 1
+          fi
+
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -296,6 +315,8 @@ jobs:
           # site can pin them without npm (see docs/MARKETING-SITES.md). The
           # content guard above keeps a released version's contents immutable.
           marketing=(dist/marketing/*.css dist/marketing/forma-marketing.manifest.json dist/marketing/forma-marketing.sha256)
+          # The opt-in theme bootstrap and its checksums (DF-FORMA-2026-0004).
+          theme=(build/theme-bootstrap/forma-theme-bootstrap.js build/theme-bootstrap/forma-theme-bootstrap.sha256 build/theme-bootstrap/forma-theme-bootstrap.json)
           case "$GUARD_OUTCOME" in
             noop)
               echo "$RELEASE_TAG is already released with identical package content; nothing to do."
@@ -306,9 +327,9 @@ jobs:
                 echo "::error title=Forma release appeared concurrently::$RELEASE_TAG was created after the content check; not modifying it."
                 exit 1
               fi
-              gh release create "$RELEASE_TAG" "$ARCHIVE" "${marketing[@]}" --target "$GITHUB_SHA" \
+              gh release create "$RELEASE_TAG" "$ARCHIVE" "${marketing[@]}" "${theme[@]}" --target "$GITHUB_SHA" \
                 --title "$RELEASE_TAG" \
-                --notes "Forma ${RELEASE_TAG#v}: zero-runtime, brand-neutral design system. Marketing sites pin forma-marketing.css through forma.lock and load an organization theme after it; see docs/MARKETING-SITES.md."
+                --notes "Forma ${RELEASE_TAG#v}: zero-runtime, brand-neutral design system. Marketing sites pin forma-marketing.css through forma.lock and load an organization theme after it; see docs/MARKETING-SITES.md. A Light/Dark/System theme choice uses the opt-in forma-theme-bootstrap.js asset; see docs/THEME-CHOICE.md."
               ;;
             *)
               echo "::error title=Forma release guard::unexpected outcome '$GUARD_OUTCOME'"
