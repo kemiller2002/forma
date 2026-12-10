@@ -79,6 +79,9 @@ A scoped brand shall respect an explicit `data-forma-theme` on the same element 
 ### BRAND-SCOPE-005 Cheap theme switching
 Changing theme or brand shall not require replacing canonical component DOM. The presentation contract is custom-property based.
 
+### BRAND-SCOPE-006 Sanctioned theme choice
+Forma shall provide one reusable contract for an explicit Light, Dark or System choice (`docs/THEME-CHOICE.md`, `DF-FORMA-2026-0004`): a native, labelled control whose values are fixed and whose labels the consumer supplies; persistence where storage is available and harmless behavior where it is not; the chosen theme applied before first paint on every load; and, without script, no visible control and the operating-system preference. Any script it needs shall be an opt-in artifact published outside the zero-runtime package (`DS-ARCH-004`, `DS-PERF-002`, `BRAND-004`).
+
 ## 5. Skins
 
 ### SKIN-001 Identity independence

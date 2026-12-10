@@ -820,6 +820,40 @@
     }
   }
 
+  /* Theme choice ------------------------------------------------------ */
+  /* An explicit light / dark / system preference (docs/THEME-CHOICE.md,
+     DF-FORMA-2026-0004). The markup ships with the `hidden` attribute and only
+     the opt-in theme bootstrap removes it, so a page without script never
+     shows a control that cannot work; the operating-system preference then
+     applies. The control is a native select: the browser owns its keyboard,
+     picker, accessible name (the label) and announced value. */
+  .forma-theme-choice {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--forma-space-2, 0.5rem);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    color: var(--forma-tone-text, var(--forma-color-text-primary));
+    font-size: var(--forma-type-size-small, 0.875rem);
+  }
+
+  .forma-theme-choice[hidden] { display: none; }
+
+  .forma-theme-choice__label { font-weight: var(--forma-type-weight-strong, 600); }
+
+  .forma-theme-choice__input {
+    min-block-size: var(--forma-layout-target-min, 2.75rem);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding-inline: var(--forma-space-2, 0.5rem);
+    border: var(--forma-shape-border-width, 1px) solid var(--forma-tone-rule-strong, var(--forma-color-border-functional));
+    border-radius: var(--forma-shape-radius, 0.25rem);
+    background: var(--forma-tone-background, var(--forma-color-surface-primary));
+    color: inherit;
+    font: inherit;
+  }
+
   @media (forced-colors: active) {
     .forma-site-header__mark,
     .forma-site [data-forma-tone]:not([data-forma-tone="page"]),
@@ -837,6 +871,7 @@
     .forma-skip-link,
     .forma-site-nav,
     .forma-site-header__utility,
+    .forma-theme-choice,
     .forma-site-footer .forma-actions { display: none; }
     .forma-site-header { position: static; backdrop-filter: none; background: none; }
     .forma-site [data-forma-tone] { background: none; color: CanvasText; }

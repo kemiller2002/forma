@@ -132,3 +132,4 @@
 | WI-0074 | Implement the remaining P0 components in catalog/planned.json: avatar, application shell (.forma-app-shell) and progress circle (.forma-progress-circle); deferred from WI-0014 | complete |  | medium |
 | WI-0075 | Narrow best-worst row leaves the option column no width at 320px with 200% text (cross-ref Signal WI-0139, signal#139 review) | complete |  | medium |
 | WI-0076 | Opt-in editorial site-header masthead (forma#224, PR #227): two-tier identity/navigation bands, optional utility region, identity alignment and brand name custom properties; release 1.4.0 | complete |  | medium |
+| WI-0077 | Theme choice contract (forma#223): light/dark/system control anatomy, opt-in pre-paint theme bootstrap release asset with published hashes, persistence, no-script fallback; release after 1.4.0 | complete | forma,theme,accessibility | high |

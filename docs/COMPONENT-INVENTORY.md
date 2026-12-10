@@ -7,9 +7,9 @@ the component catalog (`catalog/components/*.mjs`), the canonical patterns
 checker (`npm run catalog:check`) fails when a canonical pattern or a public
 `.forma-*` block class is missing from this list.
 
-- Public components: **184** in **18** families
-- Rendered examples on the documentation site: **806** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **796** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **133** static specimens (rendered inert and labelled); **366** examples render no action control
+- Public components: **185** in **18** families
+- Rendered examples on the documentation site: **810** (each component: canonical Basic + scenario examples + mobile examples)
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **796** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **133** static specimens (rendered inert and labelled); **370** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
 - Requirement-defined components not yet implemented: **17**
 
@@ -205,8 +205,9 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Prose | `<forma-prose>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | generic only | callout, code-sample, documentation-layout, measure |
 | Section heading | `<forma-section-heading>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | generic only | hero, section, text-roles |
 | Site footer | `<forma-site-footer>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, marketing.spec.mjs | site-header, marketing-shell, cta |
-| Site header | `<forma-site-header>` | Site and editorial | implemented | complete | 4 | 2 | yes | yes | yes | marketing-distribution.test.mjs, site-css-policy.test.mjs, editorial-masthead.spec.mjs, marketing.spec.mjs | marketing-shell, site-footer, navigation-shell, skip-link |
+| Site header | `<forma-site-header>` | Site and editorial | implemented | complete | 4 | 2 | yes | yes | yes | marketing-distribution.test.mjs, site-css-policy.test.mjs, editorial-masthead.spec.mjs, marketing.spec.mjs, theme-bootstrap.spec.mjs | marketing-shell, site-footer, navigation-shell, skip-link |
 | Steps | `<forma-steps>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | marketing-containment.spec.mjs | wizard, timeline, entry-index, code-sample |
+| Theme choice | `<forma-theme-choice>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | theme-bootstrap.spec.mjs | site-header, select, segmented-control |
 | Icon | `<forma-icon>` | Utilities | implemented | complete | 3 | 1 | yes | yes | yes | icons.test.mjs, icons.spec.mjs | button, status-lozenge, visually-hidden |
 | Text roles | `<forma-text-roles>` | Utilities | implemented | complete | 4 | 1 | yes | yes | yes | generic only | section-heading, hero, prose, callout |
 | Visually hidden | `<forma-visually-hidden>` | Utilities | implemented | complete | 4 | 1 | yes | yes | yes | generic only | skip-link, tooltip, text-roles |
@@ -229,7 +230,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 - **Human–agent interaction** (`/components/assisted/`, 4): Composer, conversation, understanding review and handoff surfaces that keep agent proposals inspectable and human authority explicit.
 - **Attention and verification** (`/components/verification/`, 3): Visual Engineering contracts for first-glance priority, bounded emphasis, and recognize-verify-act flows.
 - **Security posture** (`/components/security/`, 9): Security results, evidence, exceptions and unknowns presented with explicit text state rather than color-only pass/fail.
-- **Site and editorial** (`/components/site/`, 15): The brand-neutral marketing and documentation presentation family: shell, header, hero, sections, cards, prose and footer.
+- **Site and editorial** (`/components/site/`, 16): The brand-neutral marketing and documentation presentation family: shell, header, hero, sections, cards, prose and footer.
 - **Utilities** (`/components/utilities/`, 3): Small structural helpers: visually hidden text, text roles and other composition aids.
 
 ## Required but not implemented

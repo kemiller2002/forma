@@ -102,7 +102,12 @@ presentation vocabulary.
    `ef-` namespace and is brand-neutral: Echelon applications load
    `@echelon-foundry/echelon-theme` after Forma (`docs/CONSUMING-FORMA.md`).
 4. Do not add JavaScript, WebAssembly, custom-element registration, hidden
-   behavior, scoring, or domain transition authority to Forma.
+   behavior, scoring, or domain transition authority to Forma. The recorded
+   exceptions are narrow and never reach the package's components:
+   `dist/runtime.js` (`DF-FORMA-2026-0002`), the documentation site's demo
+   script (`DF-FORMA-2026-0003`), and the opt-in theme bootstrap published as
+   a release asset beside the package (`DF-FORMA-2026-0004`,
+   `docs/THEME-CHOICE.md`). Do not extend one without a new decision record.
 5. Browser-native state may live in markup. Behavior beyond native HTML belongs
    to the consuming application/Limen; legal domain transitions belong to
    Ordo/application state.

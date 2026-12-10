@@ -10,6 +10,12 @@
     color: var(--forma-color-text-primary, #161616);
   }
 
+  /* An explicit root theme also fixes the used color scheme, so native
+     controls, scrollbars and pickers match it instead of the operating-system
+     preference (docs/THEME-CHOICE.md). */
+  :where(html[data-forma-theme="light"]) { color-scheme: light; }
+  :where(html[data-forma-theme="dark"]) { color-scheme: dark; }
+
   :where(body) {
     margin: 0;
     background: var(--forma-color-surface-primary, #fafafa);

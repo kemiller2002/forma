@@ -834,6 +834,8 @@ No catalog entry authorizes JavaScript or WebAssembly inside the design-system p
 
 If an entry requires behavior beyond semantic HTML, its behavior belongs to Limen/application code while this repository owns only markup/CSS/accessibility/communication contracts.
 
+The one exception is the theme choice (`DF-FORMA-2026-0004`): its pre-paint behavior cannot run in Limen or after load, so Forma publishes an opt-in theme bootstrap as a release asset outside the package. The `theme-choice` catalog entry itself remains markup and CSS, and the package still contains no component JavaScript.
+
 ## 13. Explicit non-goals
 
 Do not automatically build:

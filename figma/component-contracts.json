@@ -1761,6 +1761,16 @@
       }
     },
     {
+      "id": "theme-choice",
+      "figmaName": "Forma / Theme Choice",
+      "source": "patterns/theme-choice.html",
+      "codeConnect": {
+        "id": "Forma/theme-choice",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
       "id": "timeline",
       "figmaName": "Forma / Timeline",
       "source": "patterns/timeline.html",

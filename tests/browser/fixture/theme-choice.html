@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theme choice fixture</title>
+  <!-- forma#223 (WI-0077, DF-FORMA-2026-0004). A static page wired as
+       docs/THEME-CHOICE.md describes: the opt-in theme bootstrap first in the
+       head, then Forma's marketing stylesheet, and the hidden theme-choice
+       control in the header's utility region. Used by
+       tests/browser/theme-bootstrap.spec.mjs for the no-script case. -->
+  <script src="/build/theme-bootstrap/forma-theme-bootstrap.js"></script>
+  <link rel="stylesheet" href="/dist/marketing/forma-marketing.css">
+</head>
+<body class="forma-site" data-forma-layout="marketing">
+  <header class="forma-site-header">
+    <div class="forma-site-header__inner">
+      <div class="forma-site-header__identity"><a class="forma-site-header__brand" href="#main-content"><span class="forma-site-header__name">Theme fixture</span></a></div>
+      <div class="forma-site-header__utility">
+        <div class="forma-theme-choice" data-forma-theme-choice hidden>
+          <label class="forma-theme-choice__label" for="theme-input">Theme</label>
+          <select class="forma-theme-choice__input" id="theme-input">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" class="forma-section"><h1>Theme fixture</h1></main>
+</body>
+</html>

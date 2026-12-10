@@ -7,6 +7,26 @@ published as GitHub release tarballs
 and to npm. Earlier releases are described in `docs/CONSUMING-FORMA.md` and
 `HANDOFF.md`.
 
+## 1.5.0
+
+Minor release (QD-004: new classes, attributes, an export and a release asset; nothing removed or renamed). WI-0077, forma#223. Opt-in: a page that loads neither the bootstrap nor the control renders as in 1.4.0, apart from the root `color-scheme` refinement below.
+
+### Added
+- **Theme choice** (`docs/THEME-CHOICE.md`, `DF-FORMA-2026-0004`): `.forma-theme-choice` with `__label` and `__input`, `patterns/theme-choice.html` and a catalog page. A labelled native `select` carrying `data-forma-theme-choice` and the `hidden` attribute, with fixed values `system`, `light` and `dark` and consumer-supplied labels. `.forma-theme-choice[hidden]` stays hidden. In `forma-marketing.css` and `all.css`; hidden in print.
+- **Opt-in theme bootstrap**, published only as release assets beside the package: `forma-theme-bootstrap.js` (a self-contained classic script, under 3 KiB), `forma-theme-bootstrap.sha256` and `forma-theme-bootstrap.json` (sha256, SRI `integrity`, and the CSP `script-src` hash for the inline form). It applies the stored choice to `data-forma-theme` on `<html>` before first paint, enables and keeps every `[data-forma-theme-choice]` control (select or radio group) in step, persists to `localStorage` (`forma-theme`, or the key named by `data-forma-theme-key` on `<html>`), is harmless when storage is absent or throws, and re-applies on `storage` events and back-forward-cache restores. No network, navigation, HTML injection, inline style or code evaluation.
+- `dist/theme-bootstrap.json` (export `./theme-bootstrap.json`): the same integrity manifest inside the package, so a site that pins the Forma tarball can verify the asset. The JavaScript itself never enters `dist/` or the tarball.
+- `docs/THEME-CHOICE.md` ships in the package.
+
+### Changed
+- An explicit root theme fixes the used color scheme: `html[data-forma-theme="light"]` sets `color-scheme: light` and `html[data-forma-theme="dark"]` sets `color-scheme: dark` (foundations). Without the attribute the root keeps `color-scheme: light dark`.
+- `docs/BRANDING.md` and `docs/MARKETING-SITES.md` point to the theme-choice contract instead of leaving selection to each application. `requirements/WHITE-LABEL-AND-SKINNING.md` adds `BRAND-SCOPE-006`.
+- `release-forma.yml` builds, verifies and attaches the three bootstrap assets.
+
+### Tests
+- `tests/theme-bootstrap.test.mjs` (in `npm run test:runtime`): pre-paint application, unknown values, the storage key attribute, absent/throwing storage, control enabling and synchronization, change handling, `storage`/`pageshow` re-sync, the script's boundary, size budget, and the build and packaged manifest matching the asset byte for byte.
+- `tests/browser/theme-bootstrap.spec.mjs` (Chromium, Firefox, WebKit): the stored theme is on `<html>` when `<body>` is inserted and in the first animation frame, and is what paints while the parser is stalled mid-body, on cold load, reload and navigation; persistence; throwing and refusing storage; keyboard operation of the select and a radio group; accessible name, announced selected option and axe (WCAG 2.2 AA) in both themes; inline use under a CSP allowing only the published hash; with JavaScript disabled, no control and the operating-system theme.
+- `tests/zero-runtime.test.mjs`: the bootstrap stays outside `dist/` and the package; only its manifest ships.
+
 ## 1.4.0
 
 Minor release (QD-004: new classes, attributes and custom properties; nothing removed or renamed). WI-0076, forma#224 (PR #227). Opt-in: a site header without the new attribute renders exactly as in 1.3.1.

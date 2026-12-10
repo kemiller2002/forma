@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "echelon-design-system",
-  "nextSeq": 77,
+  "nextSeq": 78,
   "items": [
     {
       "id": "WI-0001",
@@ -1882,6 +1882,29 @@
       "attachments": [],
       "createdAt": "2026-12-10T17:47:30.650Z",
       "updatedAt": "2026-12-10T19:14:39Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0077",
+      "title": "Theme choice contract (forma#223): light/dark/system control anatomy, opt-in pre-paint theme bootstrap release asset with published hashes, persistence, no-script fallback; release after 1.4.0",
+      "description": null,
+      "tags": [
+        "forma,theme,accessibility"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-12-10T20:23:50.855Z",
+      "updatedAt": "2026-12-10T22:43:07.000Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",

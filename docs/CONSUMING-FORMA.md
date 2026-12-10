@@ -419,6 +419,10 @@ It exits 1 on any error. The installed package is the source of truth: its token
 
 Application-owned properties such as `--causa-*` are never reported. Keep `forma-color` for color-role pairing rules; the two validators agree on the color namespace.
 
+## 1.5.0
+
+Minor release (WI-0077, forma#223): a sanctioned Light / Dark / System theme choice. Nothing is renamed or removed and pages that do not opt in render exactly as in 1.4.0, with one visible refinement: an explicit `data-forma-theme="light"` or `"dark"` on `<html>` now also sets the root `color-scheme`, so native controls and scrollbars match that theme instead of the operating system. To offer the choice, load the new opt-in theme bootstrap first in `<head>` (release asset `forma-theme-bootstrap.js`, or its exact bytes inline under the CSP hash published in `forma-theme-bootstrap.json` and in the package as `dist/theme-bootstrap.json`, export `./theme-bootstrap.json`) and place the new `.forma-theme-choice` control (`patterns/theme-choice.html`) with your own labels for the values `system`, `light` and `dark`. The bootstrap is not part of the npm package; a site that does not load it executes nothing from Forma. See `docs/THEME-CHOICE.md`.
+
 ## 1.4.0
 
 Minor release (WI-0076, forma#224): an opt-in editorial masthead for the marketing site header. Nothing is renamed or removed and a header without the new attribute renders exactly as in 1.3.1, so upgrading needs no migration. Opt in with `data-forma-variant="editorial"` on `header.forma-site-header`: identity band above a navigation band with a fine rule, never sticky. Optional additions are `data-forma-align="center"`, a `forma-site-header__utility` region for a few native links or buttons, and the masthead name custom properties `--forma-site-header-name-family`, `-size`, `-weight`, `-tracking`, `-transform` and `-color`, which a theme sets at `:root` (they are on the site CSS policy's identity allowlist). See "Opt-in editorial masthead" in `docs/MARKETING-SITES.md` and the site header page in the documentation site.
