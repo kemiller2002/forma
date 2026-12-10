@@ -149,8 +149,16 @@ See ADR-0003.
 - **MKT-LOCAL-2.** Identity allowlist:
   - `--forma-color-accent-primary`, `--forma-color-accent-hover`, `--forma-color-accent-secondary`
   - `--forma-site-backdrop`, `--forma-site-backdrop-size`, `--forma-site-backdrop-opacity`
+  - the editorial masthead name (forma#224): `--forma-site-header-name-color`,
+    `--forma-site-header-name-family`, `--forma-site-header-name-size`,
+    `--forma-site-header-name-weight`, `--forma-site-header-name-tracking`,
+    `--forma-site-header-name-transform`
 
-  Values must reference Forma tokens, so contrast stays validated. A rule that
+  Values must reference Forma tokens, so contrast stays validated. Two
+  properties that cannot affect contrast also accept a literal:
+  `--forma-site-header-name-tracking` takes `normal` or an `em` length, and
+  `--forma-site-header-name-transform` takes `none`, `uppercase`,
+  `lowercase` or `capitalize`. A rule that
   contains only allowlisted retargets may use any selector, such as `:root` or
   `[data-forma-layout="product"]`.
 - **MKT-LOCAL-3.** Allowed local CSS:
@@ -202,6 +210,7 @@ breakpoint that remains is listed here with its reason:
 | `min-width: 40rem and min-height: 36rem` (media) | Sticky header, scroll padding | A sticky header on short or narrow viewports, or at high zoom, consumes reading space and can obscure focus (WCAG 2.4.11) |
 | `min-width: 64rem and min-height: 36rem` (media) | Sticky documentation rails | Rails only stick where two columns exist and there is room |
 | Container `forma-site-header < 56rem` | Hides the supplementary tagline | Keeps navigation to at most two lines; the brand name itself never hides |
+| Container `forma-site-header < 40rem` | Editorial masthead (opt-in) stacks identity, utility region and navigation | Beside a wrapping name the utility controls would be squeezed; stacked, each band takes the full width in source order |
 | Container `forma-index < 56rem`, `< 28rem` | Entry index regrouping | Four disparate columns cannot degrade by a minimum item size |
 | Container `forma-main ≥ 48rem`, `≥ 72rem`; `forma-doc < 48rem` | Documentation layout | Three regions with different roles regroup by the main region's width; compact navigation below 48rem |
 

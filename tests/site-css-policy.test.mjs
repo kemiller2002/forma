@@ -48,6 +48,32 @@ test("identity tokens may be retargeted only to other Forma tokens", () => {
   assert.match(literal.output, /IDENTITY-VALUE/);
 });
 
+test("the editorial masthead name is set through allowlisted identity properties (forma#224)", () => {
+  const wordmark = `:root {
+  --forma-site-header-name-family: var(--forma-type-family-display);
+  --forma-site-header-name-size: var(--forma-type-size-h2);
+  --forma-site-header-name-weight: var(--forma-type-weight-body);
+  --forma-site-header-name-color: var(--forma-color-accent-primary);
+  --forma-site-header-name-tracking: 0.18em;
+  --forma-site-header-name-transform: uppercase;
+}`;
+  assert.equal(check(wordmark).status, 0, check(wordmark).output);
+  assert.equal(check(":root { --forma-site-header-name-tracking: var(--forma-type-tracking-label); }").status, 0);
+  for (const css of [
+    ":root { --forma-site-header-name-color: #6a2f7a; }",
+    ":root { --forma-site-header-name-size: 3rem; }",
+    ":root { --forma-site-header-name-tracking: 4px; }",
+    ":root { --forma-site-header-name-transform: full-width; }"
+  ]) {
+    const result = check(css);
+    assert.equal(result.status, 1, `${css} should be rejected`);
+    assert.match(result.output, /IDENTITY-VALUE/);
+  }
+  const restyle = check(".forma-site-header__name { letter-spacing: 0.2em; }");
+  assert.equal(restyle.status, 1);
+  assert.match(restyle.output, /FORMA-COMPONENT/);
+});
+
 test("copying Forma palette values instead of using tokens is a violation", () => {
   const result = check(".dk-panel { background: #FAFAFA; }");
   assert.equal(result.status, 1);

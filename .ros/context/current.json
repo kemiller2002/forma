@@ -4,7 +4,7 @@
   "repository": "echelon-design-system",
   "actor": "openai/codex",
   "startedAt": "2026-09-22T05:56:29.390Z",
-  "updatedAt": "2026-12-04T22:09:55Z",
+  "updatedAt": "2026-12-10T19:14:39Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -4323,6 +4323,47 @@
         }
       },
       "completedAt": "2026-12-04T22:09:55Z"
+    },
+    {
+      "id": "WI-0076",
+      "type": "implementation",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/marketing/components.css"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/editorial-masthead.spec.mjs"
+        }
+      ],
+      "updatedAt": "2026-12-10T19:14:39Z",
+      "telemetryExecutionIds": [
+        "EXE-20261210T174737625Z-6d51c6c0"
+      ],
+      "latestCheckpoint": {
+        "id": "cea7bb48906eeb86f3c9aa5b",
+        "recordedAt": "2026-12-10T18:23:36Z",
+        "executionId": "EXE-20261210T174737625Z-6d51c6c0",
+        "repository": "echelon-design-system",
+        "branch": "chatgpt/editorial-masthead-224",
+        "commit": "70b070dda227aabe1bd33a99e93caf53003b35ef",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma"
+        },
+        "remoteBranch": "chatgpt/editorial-masthead-224",
+        "remoteCommit": "70b070dda227aabe1bd33a99e93caf53003b35ef",
+        "summary": "Editorial masthead, utility region, alignment and name custom properties implemented with docs, catalog, policy allowlist, browser tests; version 1.4.0; local checks run",
+        "nextAction": "Mark PR #227 ready, observe CI, complete work item, merge and verify the v1.4.0 release",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-10T19:14:39Z"
     }
   ]
 }

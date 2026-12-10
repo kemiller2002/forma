@@ -419,6 +419,10 @@ It exits 1 on any error. The installed package is the source of truth: its token
 
 Application-owned properties such as `--causa-*` are never reported. Keep `forma-color` for color-role pairing rules; the two validators agree on the color namespace.
 
+## 1.4.0
+
+Minor release (WI-0076, forma#224): an opt-in editorial masthead for the marketing site header. Nothing is renamed or removed and a header without the new attribute renders exactly as in 1.3.1, so upgrading needs no migration. Opt in with `data-forma-variant="editorial"` on `header.forma-site-header`: identity band above a navigation band with a fine rule, never sticky. Optional additions are `data-forma-align="center"`, a `forma-site-header__utility` region for a few native links or buttons, and the masthead name custom properties `--forma-site-header-name-family`, `-size`, `-weight`, `-tracking`, `-transform` and `-color`, which a theme sets at `:root` (they are on the site CSS policy's identity allowlist). See "Opt-in editorial masthead" in `docs/MARKETING-SITES.md` and the site header page in the documentation site.
+
 ## 1.3.1
 
 Patch release (WI-0075): one defect. No class, attribute, token name or export changed and no markup changes. Below 44rem a best-worst row (`forma-best-worst__row`) is now a wrapping line instead of a three-column grid: the option keeps at least 9rem and the two 44px Best and Worst controls drop onto their own end-aligned line when they would not leave it that much, as at 320px with 200% text, where the option used to be set a letter or two per line. At 44rem and wider, and on phones at normal text size, the row looks as before.

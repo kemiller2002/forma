@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-forma-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editorial masthead fixture</title>
+  <!-- forma#224 (WI-0076). The opt-in editorial masthead on a whole marketing
+       shell. Tests switch the identity (data-forma-brand on html, with the
+       example brands loaded below), the alignment, the theme and the name
+       custom properties, and remove the utility region, on this one page. -->
+  <link rel="stylesheet" href="/dist/marketing/forma-marketing.css">
+  <link rel="stylesheet" href="/dist/brands/example-harbor.css">
+  <link rel="stylesheet" href="/dist/brands/example-orchard.css">
+</head>
+<body class="forma-site" data-forma-layout="marketing">
+  <a class="forma-skip-link" href="#main-content">Skip to main content</a>
+  <header class="forma-site-header" data-forma-variant="editorial">
+    <div class="forma-site-header__inner">
+      <div class="forma-site-header__identity">
+        <a class="forma-site-header__brand" href="#top"><span class="forma-site-header__name">The Meridian Review</span></a>
+        <p class="forma-site-header__tagline">Ideas, places and perspectives</p>
+      </div>
+      <div class="forma-site-header__utility">
+        <a class="forma-button" href="#search">Search</a>
+        <a class="forma-button" data-forma-variant="primary" href="#subscribe">Subscribe</a>
+      </div>
+      <nav class="forma-site-nav" aria-label="Primary">
+        <ul class="forma-site-nav__list">
+          <li><a class="forma-site-nav__link" href="#top" aria-current="page">Current issue</a></li>
+          <li><a class="forma-site-nav__link" href="#essays">Essays</a></li>
+          <li><a class="forma-site-nav__link" href="#places">Places</a></li>
+          <li><a class="forma-site-nav__link" href="#archive">Archive</a></li>
+          <li><a class="forma-site-nav__link" href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="forma-site__main" id="main-content" tabindex="-1">
+    <section class="forma-hero" id="top" aria-labelledby="hero-title">
+      <div class="forma-hero__content">
+        <p class="forma-eyebrow">Winter issue</p>
+        <h1 class="forma-hero__title" id="hero-title">Rivers that changed their course</h1>
+        <p class="forma-lead">Six essays on maps, memory and the places that refuse to stay put.</p>
+      </div>
+    </section>
+    <section class="forma-section" id="essays" aria-labelledby="essays-title">
+      <h2 id="essays-title">Essays</h2>
+      <p>Long-form writing from contributors across three continents.</p>
+    </section>
+    <section class="forma-section" id="places" aria-labelledby="places-title">
+      <h2 id="places-title">Places</h2>
+      <p>Field notes, photographs and the occasional hand-drawn map.</p>
+    </section>
+    <section class="forma-section" id="archive" aria-labelledby="archive-title">
+      <h2 id="archive-title">Archive</h2>
+      <p>Every issue since the first, in order.</p>
+    </section>
+    <section class="forma-section" id="search" aria-labelledby="search-title">
+      <h2 id="search-title">Search</h2>
+      <p>Search the archive by title, author or place.</p>
+    </section>
+    <section class="forma-section" id="subscribe" aria-labelledby="subscribe-title">
+      <h2 id="subscribe-title">Subscribe</h2>
+      <p>Four issues a year, in print and online.</p>
+    </section>
+    <section class="forma-section" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p>An independent quarterly.</p>
+    </section>
+  </main>
+  <footer class="forma-site-footer" data-forma-tone="inverse">
+    <div class="forma-site-footer__inner">
+      <p>An independent quarterly. Fictional publication for Forma tests.</p>
+    </div>
+  </footer>
+</body>
+</html>

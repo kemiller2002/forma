@@ -7,6 +7,25 @@ published as GitHub release tarballs
 and to npm. Earlier releases are described in `docs/CONSUMING-FORMA.md` and
 `HANDOFF.md`.
 
+## 1.4.0
+
+Minor release (QD-004: new classes, attributes and custom properties; nothing removed or renamed). WI-0076, forma#224 (PR #227). Opt-in: a site header without the new attribute renders exactly as in 1.3.1.
+
+### Added
+- **Editorial masthead** for the marketing site header: `data-forma-variant="editorial"` on `header.forma-site-header` recomposes the existing markup into an identity band above a navigation band, divided by a fine `--forma-tone-rule`. Navigation is start-aligned and still wraps (no hidden menu, no script). The masthead is never sticky, so `html` gets no scroll padding for it and `.forma-doc` rails under it keep only a small top offset.
+- `data-forma-align="center"` on an editorial header centers the identity on the page axis and the navigation below it (default start).
+- `.forma-site-header__utility`: an optional region for a few native links or buttons, after the identity in source order. On the editorial masthead it sits at the end of the identity band on one line (the name wraps first) from a 40rem header width, and below that identity, utility and navigation stack in source order. Absent, it reserves no space; it is hidden in print.
+- Masthead name custom properties, each defaulting to the name's existing value: `--forma-site-header-name-family`, `--forma-site-header-name-size`, `--forma-site-header-name-weight`, `--forma-site-header-name-tracking`, `--forma-site-header-name-transform`, `--forma-site-header-name-color`. A theme sets them at `:root` to make, for example, a large tracked uppercase display wordmark without restyling Forma classes.
+- The site CSS policy (`tools/SiteCssPolicy`, MKT-LOCAL-2) allowlists the six name properties: token references only, except that tracking also takes `normal` or an `em` length and transform takes `none|uppercase|lowercase|capitalize`.
+
+### Changed
+- `catalog/components/site-header.mjs`: two editorial examples (utility region with a phone view; centered display wordmark), the new hooks, states and guidance. `docs/MARKETING-SITES.md` documents the masthead, and `requirements/MARKETING-PRESENTATION.md` registers the 40rem header container query and the allowlist entries.
+
+### Tests
+- `tests/browser/editorial-masthead.spec.mjs` with `tests/browser/fixture/editorial-masthead.html`: two consumer identities (example-harbor, start-aligned, default name; example-orchard, centered, display wordmark in the accent color), light and dark, at 320, 390, 768, 1280 and 1920px: band order, utility placement and reflow, 44px targets, no page overflow, axe (WCAG 2.2 AA); no reserved space without a utility region; centering; the custom properties and their defaults; keyboard order and unobscured visible focus; anchors with the non-sticky masthead; forced colors; reduced motion; print; right-to-left.
+- `tests/browser/marketing.spec.mjs`: the editorial variant on the reference fixture's marketing and documentation pages at 320, 390, 768 and 1280px in both themes.
+- `tests/site-css-policy.test.mjs`: the allowlisted name properties and the values they reject.
+
 ## 1.3.1
 
 Patch release (QD-004: no class or attribute added, removed or renamed). WI-0075, recorded from Signal WI-0139 (signal#139 review).

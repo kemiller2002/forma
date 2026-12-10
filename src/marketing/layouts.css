@@ -23,6 +23,10 @@
     .forma-site-header { position: sticky; inset-block-start: 0; }
   }
 
+  /* The editorial masthead (opt-in) is taller than the compact header, so it
+     scrolls away at every width instead of reserving that height. */
+  .forma-site-header[data-forma-variant="editorial"] { position: relative; }
+
   .forma-site__main {
     flex: 1 0 auto;
     inline-size: min(100%, var(--forma-layout-width-max));
@@ -110,6 +114,11 @@
   .forma-doc__aside { min-inline-size: 0; }
 
   .forma-doc__content { --forma-type-size-h1: var(--forma-type-size-h2); }
+
+  /* Under a masthead that scrolls away, sticky rails need no header clearance. */
+  .forma-site:has(> .forma-site-header[data-forma-variant="editorial"]) .forma-doc {
+    --forma-layout-header-offset: var(--forma-space-4);
+  }
 
   @container forma-main (inline-size >= 48rem) {
     .forma-doc { grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr); }

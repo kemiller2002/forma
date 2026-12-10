@@ -191,6 +191,77 @@ this order:
    - `.forma-cta`.
 4. `footer.forma-site-footer[data-forma-tone="inverse"]` > `.forma-site-footer__inner`.
 
+### Opt-in editorial masthead
+
+The header above is the compact default. Publications, collections and other
+discovery-oriented sites can opt into an editorial masthead with the same
+children. A header without the attribute renders exactly as before.
+
+```html
+<header class="forma-site-header" data-forma-variant="editorial" data-forma-align="center">
+  <div class="forma-site-header__inner">
+    <div class="forma-site-header__identity">
+      <a class="forma-site-header__brand" href="/"><span class="forma-site-header__name">Northfield Atlas</span></a>
+      <p class="forma-site-header__tagline">Maps, collections and field notes</p>
+    </div>
+    <!-- Optional. Omit it entirely when there is nothing to put in it. -->
+    <div class="forma-site-header__utility">
+      <a class="forma-button" href="/search">Search</a>
+      <a class="forma-button" data-forma-variant="primary" href="/subscribe">Subscribe</a>
+    </div>
+    <nav class="forma-site-nav" aria-label="Primary">
+      <ul class="forma-site-nav__list">
+        <li><a class="forma-site-nav__link" href="/" aria-current="page">Home</a></li>
+        <li><a class="forma-site-nav__link" href="/collections">Collections</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+```
+
+- `data-forma-variant="editorial"` on the header: an identity band above a
+  navigation band, divided by a fine `--forma-tone-rule`, above the header's
+  own bottom rule. The masthead is never sticky (it scrolls away at every
+  width), so anchors and documentation rails get no header clearance.
+- `data-forma-align="center"` (optional; default start): the identity centers
+  on the page axis and the navigation centers below it.
+- `.forma-site-header__utility` (optional): a few native links or buttons,
+  after the identity in source order. From a 40rem header width it sits at the
+  end of the identity band on one line, and the name wraps before it is
+  squeezed; below that, identity, utility and navigation stack in source
+  order. Absent, it reserves no space. It is not a landmark and is hidden in
+  print.
+- Navigation still wraps; nothing hides behind a menu, and there is no script.
+
+A brand gives the masthead name its own treatment through custom properties,
+set by its theme at `:root` (or on one header), not by restyling Forma
+classes. Each defaults to the value the name already had:
+
+| Property | Takes | Default |
+| --- | --- | --- |
+| `--forma-site-header-name-family` | a family role, e.g. `var(--forma-type-family-display)` | `var(--forma-type-family-body)` |
+| `--forma-site-header-name-size` | a size role, e.g. `var(--forma-type-size-h2)` | `1em` |
+| `--forma-site-header-name-weight` | a weight role | `var(--forma-type-weight-strong)` |
+| `--forma-site-header-name-tracking` | a tracking role or an `em` length | `var(--forma-type-tracking-body)` |
+| `--forma-site-header-name-transform` | `none`, `uppercase`, `lowercase`, `capitalize` | `none` |
+| `--forma-site-header-name-color` | a color role validated against the page surface | `var(--forma-tone-text)` |
+
+```css
+/* theme or site.css: a large, tracked display wordmark */
+:root {
+  --forma-site-header-name-family: var(--forma-type-family-display);
+  --forma-site-header-name-size: var(--forma-type-size-h2);
+  --forma-site-header-name-weight: var(--forma-type-weight-body);
+  --forma-site-header-name-tracking: 0.16em;
+  --forma-site-header-name-transform: uppercase;
+}
+```
+
+These six properties are on the site CSS policy's identity allowlist
+(MKT-LOCAL-2), so a site may also set them in local CSS. Compact remains the
+default; do not switch product sites to the editorial masthead for
+decoration.
+
 Page layouts compose inside `main`:
 
 - **Marketing page**: hero → sections → CTA. Specimen: `index.html`.
