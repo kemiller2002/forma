@@ -103,5 +103,50 @@
     "title": "Allow site-only demonstration behavior in the documentation site",
     "type": "decision-record",
     "updated": "2026-11-30"
+  },
+  {
+    "created": "2026-12-10",
+    "id": "DF-FORMA-2026-0004",
+    "path": "research/decisions/DF-FORMA-2026-0004--opt-in-theme-bootstrap-release-asset.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261210T202354455Z-55eb9686": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-12-10T20:32:55.655Z",
+          "operations": [
+            "created"
+          ],
+          "reason": "Record the forma#223 theme-choice ownership decision (WI-0077)"
+        }
+      }
+    },
+    "related_documents": [
+      "docs/THEME-CHOICE.md",
+      "docs/decisions/ADR-0002-zero-runtime-html-css-components.md",
+      "research/decisions/DF-FORMA-2026-0002--allow-build-stamped-runtime-version-diagnostics.md",
+      "research/decisions/DF-FORMA-2026-0003--allow-site-only-documentation-demo-behavior.md",
+      "requirements/DESIGN-SYSTEM-REQUIREMENTS.md",
+      "requirements/WHITE-LABEL-AND-SKINNING.md",
+      "requirements/COMPONENT-CATALOG.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "theming",
+      "zero-runtime",
+      "accessibility",
+      "distribution"
+    ],
+    "title": "Own the theme-choice contract in Forma with an opt-in pre-paint bootstrap published beside the package",
+    "type": "decision-record",
+    "updated": "2026-12-10"
   }
 ]
