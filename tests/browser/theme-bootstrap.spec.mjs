@@ -294,9 +294,10 @@ test.describe("theme bootstrap", () => {
   test("without script the operating-system preference applies and no control is shown", async ({ browser }) => {
     const colors = await references(browser);
     for (const system of ["light", "dark"]) {
-      const context = await browser.newContext({ javaScriptEnabled: false, colorScheme: system, storageState: storageState(system === "light" ? "dark" : "light") });
-      // A static fixture: request interception with scripts disabled is not
-      // reliable in every engine.
+      // No stored state and no request interception: Playwright seeds storage
+      // and routes through page script, which Firefox cannot run with
+      // JavaScript disabled. Without script nothing reads storage anyway.
+      const context = await browser.newContext({ javaScriptEnabled: false, colorScheme: system });
       const page = await context.newPage();
       await page.goto("/tests/browser/fixture/theme-choice.html");
       await expect(page.locator(".forma-theme-choice")).toBeHidden();
