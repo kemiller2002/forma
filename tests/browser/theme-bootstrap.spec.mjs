@@ -73,26 +73,46 @@ async function serve(context, pages) {
 }
 
 // Records, in every document, the root theme at the moment <body> is inserted
-// (before any body content exists, so before anything can be painted) and in
-// the first animation frame (which runs before that frame's first paint),
-// with the body background the first frame would paint.
+// (before any body content exists, so before anything can be painted), and
+// the theme and body background in each animation frame from the very first
+// (a frame's callbacks run before that frame paints) until three frames have
+// rendered a styled body. A frame is "styled" once Forma's tokens apply; an
+// unstyled frame paints nothing themed. Engines differ in when the first frame
+// runs (Firefox may run one before <head> is parsed; WebKit may run none while
+// the parser is stalled), so assertions cover every styled frame recorded.
 const recordFirstPaint = () => {
-  window.__themeTrace = [];
-  const theme = () => document.documentElement.getAttribute("data-forma-theme");
+  window.__themeTrace = { bodyInserted: undefined, frames: [] };
+  const theme = () => document.documentElement?.getAttribute("data-forma-theme") ?? null;
   new MutationObserver((records, observer) => {
     if (!document.body) return;
-    window.__themeTrace.push({ at: "body-inserted", theme: theme() });
+    window.__themeTrace.bodyInserted = theme();
     observer.disconnect();
   }).observe(document, { childList: true, subtree: true });
-  requestAnimationFrame(() => window.__themeTrace.push({
-    at: "first-frame",
-    theme: theme(),
-    background: getComputedStyle(document.body ?? document.documentElement).backgroundColor
-  }));
+  const frame = () => {
+    const root = document.documentElement;
+    const styled = Boolean(root) && getComputedStyle(root).getPropertyValue("--forma-color-surface-primary").trim() !== "";
+    const body = Boolean(document.body);
+    window.__themeTrace.frames.push({ theme: theme(), styled, body, background: styled && body ? getComputedStyle(document.body).backgroundColor : null });
+    if (window.__themeTrace.frames.filter(entry => entry.styled && entry.body).length < 3) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
 };
 
+// Every themed frame, from the first, was in `theme` with `background`, and
+// <body> was inserted with the theme already applied.
+async function expectPaintedIn(page, theme, background) {
+  await page.waitForFunction(() => window.__themeTrace.frames.some(entry => entry.styled && entry.body));
+  const { bodyInserted, frames } = await page.evaluate(() => window.__themeTrace);
+  expect(bodyInserted).toBe(theme);
+  const styled = frames.filter(entry => entry.styled);
+  expect(styled.length).toBeGreaterThan(0);
+  for (const entry of styled) {
+    expect(entry.theme).toBe(theme);
+    if (entry.body) expect(entry.background).toBe(background);
+  }
+}
+
 const storageState = value => ({ cookies: [], origins: value === null ? [] : [{ origin: ORIGIN, localStorage: [{ name: "forma-theme", value }] }] });
-const trace = page => page.evaluate(() => window.__themeTrace);
 const rootTheme = page => page.evaluate(() => document.documentElement.getAttribute("data-forma-theme"));
 const bodyBackground = page => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 const stored = page => page.evaluate(() => localStorage.getItem("forma-theme"));
@@ -134,16 +154,17 @@ test.describe("theme bootstrap", () => {
       await page.goto("/theme-test/a.html", { waitUntil: "commit" });
       // The parser is stalled on slow.js at the end of the header: the page can
       // paint the header, never the rest. Whatever paints is in the stored theme.
-      await page.waitForFunction(() => window.__themeTrace?.some(entry => entry.at === "first-frame"));
+      await page.waitForFunction(() => document.querySelector(".forma-site-header") !== null);
       expect(await page.evaluate(() => document.querySelector("main"))).toBeNull();
-      expect(await trace(page)).toEqual([
-        { at: "body-inserted", theme: choice },
-        { at: "first-frame", theme: choice, background: colors[choice] }
-      ]);
+      expect(await rootTheme(page)).toBe(choice);
       expect(await bodyBackground(page)).toBe(colors[choice]);
+      const { bodyInserted, frames } = await page.evaluate(() => window.__themeTrace);
+      expect(bodyInserted).toBe(choice);
+      for (const entry of frames.filter(entry => entry.styled)) expect(entry).toMatchObject({ theme: choice });
 
       releaseSlow();
       await page.waitForLoadState("load");
+      await expectPaintedIn(page, choice, colors[choice]);
       await expect(page.getByRole("combobox", { name: "Theme" })).toHaveValue(choice);
       expect(errors).toEqual([]);
       await context.close();
@@ -168,15 +189,12 @@ test.describe("theme bootstrap", () => {
     expect(await bodyBackground(page)).toBe(colors.dark);
 
     await page.reload();
-    expect((await trace(page)).map(entry => entry.theme)).toEqual(["dark", "dark"]);
+    await expectPaintedIn(page, "dark", colors.dark);
     await expect(theme).toHaveValue("dark");
 
     await page.getByRole("link", { name: "Next page" }).click();
     await expect(page).toHaveTitle("Page B");
-    expect(await trace(page)).toEqual([
-      { at: "body-inserted", theme: "dark" },
-      { at: "first-frame", theme: "dark", background: colors.dark }
-    ]);
+    await expectPaintedIn(page, "dark", colors.dark);
     await expect(page.getByRole("combobox", { name: "Theme" })).toHaveValue("dark");
 
     // Returning to System removes the override and the stored key.
@@ -184,8 +202,7 @@ test.describe("theme bootstrap", () => {
     expect(await rootTheme(page)).toBeNull();
     expect(await stored(page)).toBeNull();
     await page.reload();
-    expect((await trace(page)).map(entry => entry.theme)).toEqual([null, null]);
-    expect(await bodyBackground(page)).toBe(colors.light);
+    await expectPaintedIn(page, null, colors.light);
     await context.close();
   });
 
@@ -278,9 +295,10 @@ test.describe("theme bootstrap", () => {
     const colors = await references(browser);
     for (const system of ["light", "dark"]) {
       const context = await browser.newContext({ javaScriptEnabled: false, colorScheme: system, storageState: storageState(system === "light" ? "dark" : "light") });
-      await serve(context, { "a.html": {} });
+      // A static fixture: request interception with scripts disabled is not
+      // reliable in every engine.
       const page = await context.newPage();
-      await page.goto("/theme-test/a.html");
+      await page.goto("/tests/browser/fixture/theme-choice.html");
       await expect(page.locator(".forma-theme-choice")).toBeHidden();
       await expect(page.getByRole("combobox")).toHaveCount(0);
       const painted = await page.locator("body").evaluate(body => [body.ownerDocument.documentElement.getAttribute("data-forma-theme"), getComputedStyle(body).backgroundColor]);
