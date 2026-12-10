@@ -17,6 +17,7 @@ export default {
       "Showing in-page section links for a long article: use the outline region of [[documentation-layout]]."
     ],
     characteristics: [
+      "The optional editorial variant separates identity and navigation into two bands; it is never sticky and does not change the default compact header.",
       "Navigation wraps onto more lines instead of collapsing into a hidden menu; there is no script.",
       "The brand name never hides; the decorative mark is `aria-hidden`, so the name is the link's accessible name.",
       "The tagline is supplementary and yields below a 56rem header width to keep navigation to two lines.",
@@ -25,6 +26,32 @@ export default {
   },
   basicInteraction: { kind: "static", reasons: ["placeholder-navigation"] },
   examples: [
+    {
+      id: "editorial-masthead",
+      title: "Editorial masthead",
+      description: "Opt-in two-tier masthead for publications or discovery-oriented sites. A fine rule separates the brand and navigation. Native links remain visible and the header scrolls away at every width.",
+      interaction: { kind: "static", reasons: ["placeholder-navigation"] },
+      html: `<forma-site-header class="forma-component-tag">
+  <div class="forma-site">
+    <header class="forma-site-header" data-forma-variant="editorial">
+      <div class="forma-site-header__inner">
+        <div class="forma-site-header__identity">
+          <a class="forma-site-header__brand" href="#masthead-home"><span class="forma-site-header__name">The Meridian Review</span></a>
+          <p class="forma-site-header__tagline">Ideas, places and perspectives</p>
+        </div>
+        <nav class="forma-site-nav" aria-label="Primary">
+          <ul class="forma-site-nav__list">
+            <li><a class="forma-site-nav__link" href="#masthead-home" aria-current="page">Current issue</a></li>
+            <li><a class="forma-site-nav__link" href="#masthead-home">Essays</a></li>
+            <li><a class="forma-site-nav__link" href="#masthead-home">Archive</a></li>
+            <li><a class="forma-site-nav__link" href="#masthead-home">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+  </div>
+</forma-site-header>`
+    },
     {
       id: "current-section",
       interaction: {
@@ -143,6 +170,7 @@ export default {
   ],
   api: {
     attributes: [
+      { name: "data-forma-variant", on: "header.forma-site-header", values: "editorial", default: "absent (compact)", description: "Two-tier masthead with identity and primary navigation bands. Never sticky; native links remain visible and wrap." },
       { name: "aria-label", on: "nav.forma-site-nav", values: "string", default: "—", description: "Names the navigation landmark. Use \"Primary\" and give any other nav on the page a different name." },
       { name: "aria-current", on: "a.forma-site-nav__link", values: "page | true", default: "absent", description: "`page` for the exact current page, `true` for the current section on a subpage. Mark only one link." },
       { name: "aria-hidden", on: "span.forma-site-header__mark", values: "true", default: "—", description: "Required. The mark is decorative; the visible name is the brand link's accessible name." },

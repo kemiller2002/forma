@@ -237,3 +237,37 @@ test("documentation layout regroups by available width without reordering", asyn
   expect(await page.locator(".forma-doc__nav ul").evaluate(el => getComputedStyle(el).display)).toBe("flex");
   expect(narrowNav.height, "compact documentation navigation stays short").toBeLessThan(200);
 });
+
+// Editorial masthead opt-in: real geometry, native links and contrast on
+// both the ordinary marketing fixture and the documentation fixture.
+for (const file of ["index.html", "docs.html"]) {
+  for (const width of [320, 390, 768, 1280]) {
+    for (const theme of ["light", "dark"]) {
+      test(`editorial masthead ${file} ${width}px ${theme}`, async ({ page }, testInfo) => {
+        await open(page, file, width);
+        await page.evaluate((theme) => {
+          document.documentElement.setAttribute("data-forma-theme", theme);
+          document.querySelector(".forma-site-header").setAttribute("data-forma-variant", "editorial");
+        }, theme);
+        const header = page.locator(".forma-site-header");
+        const identity = header.locator(".forma-site-header__identity");
+        const nav = header.locator(".forma-site-nav");
+        const a = await identity.boundingBox();
+        const b = await nav.boundingBox();
+        expect(a && b).toBeTruthy();
+        expect(b.y).toBeGreaterThanOrEqual(a.y + a.height - 1);
+        expect(Math.abs(a.x - b.x)).toBeLessThanOrEqual(1);
+        expect(await header.evaluate(el => getComputedStyle(el).position)).not.toBe("sticky");
+        expect(await overflow(page)).toBeLessThanOrEqual(1);
+        for (const link of await header.locator("a").all()) {
+          await expect(link).toBeVisible();
+          const box = await link.boundingBox();
+          expect(box.height).toBeGreaterThanOrEqual(43.5);
+        }
+        const results = await new AxeBuilder({ page }).withTags(wcag).analyze();
+        expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+        await page.screenshot({path: testInfo.outputPath("editorial.png"), fullPage: true});
+      });
+    }
+  }
+}

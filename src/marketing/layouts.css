@@ -20,7 +20,7 @@
 */
 @layer forma.marketing.layouts {
   @media (width >= 48rem) and (min-height: 36rem) {
-    .forma-site-header { position: sticky; inset-block-start: 0; }
+    .forma-site-header:not([data-forma-variant="editorial"]) { position: sticky; inset-block-start: 0; }
   }
 
   .forma-site__main {
@@ -110,6 +110,11 @@
   .forma-doc__aside { min-inline-size: 0; }
 
   .forma-doc__content { --forma-type-size-h1: var(--forma-type-size-h2); }
+
+  /* An editorial masthead scrolls away; the rail reserves no sticky masthead space. */
+  .forma-site:has(> .forma-site-header[data-forma-variant="editorial"]) .forma-doc {
+    --forma-layout-header-offset: var(--forma-space-4);
+  }
 
   @container forma-main (inline-size >= 48rem) {
     .forma-doc { grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr); }

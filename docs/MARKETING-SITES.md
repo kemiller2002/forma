@@ -191,6 +191,17 @@ this order:
    - `.forma-cta`.
 4. `footer.forma-site-footer[data-forma-tone="inverse"]` > `.forma-site-footer__inner`.
 
+### Opt-in editorial masthead
+
+Publishing, museum, cultural and discovery-oriented sites can opt into
+`<header class="forma-site-header" data-forma-variant="editorial">`
+with the same canonical identity and primary navigation children. The identity
+and navigation occupy separate bands divided by a semantic tone rule. Links
+wrap and remain available without script. This variant scrolls away at every
+width rather than reserving a taller sticky header. It does not add utilities,
+wordmarks or product-specific styles. Use only functional consumer controls.
+Compact remains the default; do not force this aesthetic onto all products.
+
 Page layouts compose inside `main`:
 
 - **Marketing page**: hero → sections → CTA. Specimen: `index.html`.

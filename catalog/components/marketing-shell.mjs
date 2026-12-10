@@ -19,6 +19,7 @@ export default {
     characteristics: [
       "Marketing foundations apply only inside `.forma-site`; `body.forma-site` additionally fills the viewport and lets the footer sit at the bottom of short pages.",
       "No CSS reordering: skip link, header, main and footer are read, tabbed and printed in source order at every width.",
+      "The optional editorial masthead uses data-forma-variant=\"editorial\" on the header; compact remains the default."
       "One focus treatment for the whole shell: a gap-colored outline inside a ring-colored halo, visible on page, surface, elevated and inverse tones.",
       "`data-forma-layout` declares the page type (marketing, product, documentation) for identity retargets; it does not change layout by itself."
     ]

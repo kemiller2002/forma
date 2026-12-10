@@ -155,6 +155,25 @@
     border-block-end-color: var(--forma-tone-action-text);
   }
 
+  /* Opt-in editorial masthead (forma#224). Identity and destinations form
+     separate bands without changing the compact default or native links. */
+  .forma-site-header[data-forma-variant="editorial"] .forma-site-header__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--forma-space-3);
+    padding-block: var(--forma-space-5) var(--forma-space-2);
+  }
+
+  .forma-site-header[data-forma-variant="editorial"] .forma-site-nav {
+    min-inline-size: 0;
+    border-block-start: var(--forma-shape-border-width) solid var(--forma-tone-rule);
+    padding-block-start: var(--forma-space-2);
+  }
+
+  .forma-site-header[data-forma-variant="editorial"] .forma-site-nav__list {
+    justify-content: flex-start;
+  }
+
   /* Text roles --------------------------------------------------------- */
   .forma-eyebrow {
     margin-block: 0 var(--forma-space-3);
