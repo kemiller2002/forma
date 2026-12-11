@@ -4428,7 +4428,27 @@
       "updatedAt": "2026-12-11T16:31:59.000Z",
       "telemetryExecutionIds": [
         "EXE-20261211T163200199Z-af79d7ac"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "54d49a855916a21edee61731",
+        "recordedAt": "2026-12-11T17:13:04.000Z",
+        "executionId": "EXE-20261211T163200199Z-af79d7ac",
+        "repository": "echelon-design-system",
+        "branch": "claude/nav-disclosure-gap-mkt-10",
+        "commit": "0e47353aa5b10a55e63fb475a8265c26f5dfe957",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma"
+        },
+        "remoteBranch": "claude/nav-disclosure-gap-mkt-10",
+        "remoteCommit": "0e47353aa5b10a55e63fb475a8265c26f5dfe957",
+        "summary": "Collapsible site navigation implemented (CSS, catalog, docs, tests, 1.6.0); Chromium checks run; draft PR #230 open",
+        "nextAction": "Observe Firefox/WebKit CI on PR #230, fix any engine issue, then owner review; release after merge",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      }
     }
   ]
 }
