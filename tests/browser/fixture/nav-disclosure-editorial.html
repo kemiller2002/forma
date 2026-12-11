@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-forma-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collapsible navigation on the editorial masthead fixture</title>
+  <!-- forma#229 (WI-0078). The opt-in collapsible site navigation on a
+       centered editorial masthead (1.4.0) whose utility region holds the theme
+       choice (1.5.0), shown here without its bootstrap so the layout can be
+       measured with the control present. No script. -->
+  <link rel="stylesheet" href="/dist/marketing/forma-marketing.css">
+  <link rel="stylesheet" href="/dist/brands/example-orchard.css">
+</head>
+<body class="forma-site" data-forma-layout="marketing">
+  <a class="forma-skip-link" href="#main-content">Skip to main content</a>
+  <header class="forma-site-header" data-forma-variant="editorial" data-forma-align="center" data-forma-nav="disclosure">
+    <div class="forma-site-header__inner">
+      <div class="forma-site-header__identity">
+        <a class="forma-site-header__brand" href="#top"><span class="forma-site-header__name">Orchard</span></a>
+        <p class="forma-site-header__tagline">Field notes from the old county</p>
+      </div>
+      <div class="forma-site-header__utility forma-theme-choice" data-forma-theme-choice>
+        <label class="forma-theme-choice__label" for="site-theme">Theme</label>
+        <select class="forma-theme-choice__input" id="site-theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      <nav class="forma-site-nav" aria-label="Primary">
+        <details class="forma-site-nav__disclosure">
+          <summary class="forma-site-nav__toggle">Menu</summary>
+          <ul class="forma-site-nav__list">
+            <li><a class="forma-site-nav__link" href="#top">Home</a></li>
+            <li><a class="forma-site-nav__link" href="#world" aria-current="page">The world</a></li>
+            <li><a class="forma-site-nav__link" href="#game">The game</a></li>
+            <li><a class="forma-site-nav__link" href="#people">People</a></li>
+            <li><a class="forma-site-nav__link" href="#about">About</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+  </header>
+  <main class="forma-site__main" id="main-content" tabindex="-1">
+    <section class="forma-hero" id="top" aria-labelledby="hero-title">
+      <div class="forma-hero__content">
+        <h1 class="forma-hero__title" id="hero-title">Beyond the orchard wall</h1>
+        <p class="forma-lead">A fictional publication for Forma tests.</p>
+      </div>
+    </section>
+    <section class="forma-section" id="world" aria-labelledby="world-title"><h2 id="world-title">The world</h2><p>Maps and places.</p></section>
+    <section class="forma-section" id="game" aria-labelledby="game-title"><h2 id="game-title">The game</h2><p>How to play.</p></section>
+    <section class="forma-section" id="people" aria-labelledby="people-title"><h2 id="people-title">People</h2><p>Who lives here.</p></section>
+    <section class="forma-section" id="about" aria-labelledby="about-title"><h2 id="about-title">About</h2><p>An independent quarterly.</p></section>
+  </main>
+  <footer class="forma-site-footer" data-forma-tone="inverse">
+    <div class="forma-site-footer__inner"><p>Fictional publication for Forma tests.</p></div>
+  </footer>
+</body>
+</html>

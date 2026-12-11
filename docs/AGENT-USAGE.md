@@ -119,6 +119,7 @@ Prefer the most semantic existing primitive.
 - Ordered agreement/frequency/confidence choices: `ordinal-scale`.
 - Ordinary on/off preference: `switch`.
 - Disclosure of optional content: native `details` via `disclosure`.
+- Marketing site navigation that must collapse on a phone: `data-forma-nav="disclosure"` on `site-header` with the list in `details.forma-site-nav__disclosure`, not `menu` (a popover of actions) and not a script-driven menu button.
 - Modal confirmation: native `dialog` via the `dialog` pattern.
 - Edge-attached modal navigation, filters, details, or bounded work: `flyout` with `data-forma-side="left|right"`.
 - Simple single/multi selection: `choice-group` / `multi-choice`.

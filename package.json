@@ -1,6 +1,6 @@
 {
   "name": "@echelon-foundry/design-system",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": false,
   "type": "module",
   "description": "Zero-component-runtime, brand-neutral HTML and CSS design system.",
@@ -107,7 +107,7 @@
     "test:brands": "node --test tests/brand-compiler.test.mjs tests/external-brand-compiler.test.mjs",
     "test:character-grid": "node --test tests/character-grid.test.mjs",
     "marketing:build": "dotnet run --project tools/PresentationBundler/PresentationBundler.fsproj -- bundles/forma-marketing.bundle.json package.json",
-    "test:marketing": "node --test tests/marketing-tokens.test.mjs tests/marketing-distribution.test.mjs tests/marketing-structure.test.mjs tests/site-css-policy.test.mjs",
+    "test:marketing": "node --test tests/marketing-tokens.test.mjs tests/marketing-distribution.test.mjs tests/marketing-structure.test.mjs tests/site-css-policy.test.mjs tests/nav-disclosure-css.test.mjs",
     "example:install": "mkdir -p build/example && cp examples/marketing-site/forma.lock build/example/forma.lock && bash actions/install-presentation/install.sh --lock build/example/forma.lock --source dist/marketing --update --output examples/marketing-site/assets/forma",
     "policy:check": "dotnet run --project tools/SiteCssPolicy/SiteCssPolicy.fsproj --",
     "release:check": "npm run build && npm run icons:check && npm run tokens:validate && npm run test:tokens && npm run test:brands && npm run test:runtime && npm run test:design && npm run test:motion && npm run test:marketing && npm run test:character-grid && npm run test:css && npm run test:namespace && npm run test:package && npm run test:machine && playwright test tests/browser/marketing.spec.mjs && npm run site:check",

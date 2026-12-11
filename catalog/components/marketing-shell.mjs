@@ -14,12 +14,12 @@ export default {
     avoidWhen: [
       "Building an authenticated application screen: use [[workspace-shell]] or [[navigation-shell]], which own application regions and compact navigation.",
       "Embedding one marketing component inside an application page. The marketing components need an `.forma-site` ancestor; put it on a bounded region, not around application UI.",
-      "A site needs more than about seven primary destinations: the navigation wraps to three or more lines (GAP-MKT-10). Reduce destinations or move them into the page."
+      "A site needs more than about seven primary destinations: the navigation wraps to three or more lines, and even the collapsible navigation of [[site-header]] makes a long panel. Reduce destinations or move them into the page."
     ],
     characteristics: [
       "Marketing foundations apply only inside `.forma-site`; `body.forma-site` additionally fills the viewport and lets the footer sit at the bottom of short pages.",
       "No CSS reordering: skip link, header, main and footer are read, tabbed and printed in source order at every width.",
-      "The header is compact by default; `data-forma-variant=\"editorial\"` on it opts into the two-band editorial masthead of [[site-header]], which is never sticky.",
+      "The header is compact by default; `data-forma-variant=\"editorial\"` on it opts into the two-band editorial masthead of [[site-header]], which is never sticky. `data-forma-nav=\"disclosure\"` collapses the primary navigation behind a native Menu disclosure on narrow headers.",
       "One focus treatment for the whole shell: a gap-colored outline inside a ring-colored halo, visible on page, surface, elevated and inverse tones.",
       "`data-forma-layout` declares the page type (marketing, product, documentation) for identity retargets; it does not change layout by itself."
     ]

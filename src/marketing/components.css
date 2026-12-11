@@ -263,6 +263,196 @@
     }
   }
 
+  /* Collapsible navigation (opt-in, forma#229) --------------------------
+     data-forma-nav="disclosure" on the header, with the list wrapped in a
+     native disclosure inside the nav landmark:
+
+       nav.forma-site-nav > details.forma-site-nav__disclosure
+         > summary.forma-site-nav__toggle + ul.forma-site-nav__list
+
+     Below a 48rem header width the toggle sits at the end of the identity
+     row and the list stays collapsed until the visitor opens it; open, it
+     pushes the page down (no overlay, so it cannot obscure focus). From
+     48rem the toggle is hidden and the list is always shown. There is no
+     script: the browser owns the open state, keyboard and expanded state.
+     Every rule is scoped to the attribute, so a header without it renders
+     exactly as before. */
+  .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--forma-space-2);
+    min-block-size: var(--forma-layout-target-min);
+    min-inline-size: var(--forma-layout-target-min);
+    padding-inline: var(--forma-space-3);
+    border: var(--forma-shape-border-width) solid var(--forma-tone-rule-strong);
+    border-radius: var(--forma-shape-radius);
+    color: var(--forma-tone-text);
+    font-size: var(--forma-type-size-small);
+    font-weight: var(--forma-type-weight-nav);
+    line-height: var(--forma-type-leading-snug);
+    white-space: nowrap;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__toggle::-webkit-details-marker { display: none; }
+
+  .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__toggle:hover { border-color: var(--forma-color-accent-primary); }
+
+  /* A decorative chevron drawn in currentColor (so it follows forced colors);
+     it points down when closed and up when open. An optional aria-hidden
+     icon inside the toggle is sized to the text. */
+  .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__toggle::after {
+    content: "";
+    flex: none;
+    inline-size: 0.45em;
+    block-size: 0.45em;
+    border-block-end: calc(var(--forma-shape-border-width) * 2) solid currentColor;
+    border-inline-end: calc(var(--forma-shape-border-width) * 2) solid currentColor;
+    translate: 0 -0.15em;
+    rotate: 45deg;
+  }
+
+  .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__disclosure[open] > .forma-site-nav__toggle::after {
+    translate: 0 0.15em;
+    rotate: -135deg;
+  }
+
+  .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__toggle svg {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  /* Browsers with ::details-content: the toggle row and the push-down panel. */
+  @supports selector(::details-content) {
+    @container forma-site-header (inline-size < 48rem) {
+      /* One row (identity, optional utility region, toggle) above the panel.
+         The nav landmark spans the whole grid as a subgrid so the open list
+         can take the full header width below the row; identity and utility
+         sit above it in the stacking order, in their own cells. Source order
+         is unchanged. Both selectors are needed to outrank the editorial
+         masthead's own grid. */
+      .forma-site-header[data-forma-nav="disclosure"] .forma-site-header__inner,
+      .forma-site-header[data-forma-nav="disclosure"][data-forma-variant="editorial"][data-forma-align="center"] .forma-site-header__inner {
+        display: grid;
+        grid-template-columns: minmax(var(--forma-layout-target-min), 1fr) auto auto;
+        grid-template-rows: auto auto;
+        grid-template-areas:
+          "identity utility toggle"
+          "panel panel panel";
+        align-items: center;
+        gap: 0;
+        padding-block: var(--forma-space-3);
+      }
+
+      .forma-site-header[data-forma-nav="disclosure"] .forma-site-header__identity,
+      .forma-site-header[data-forma-nav="disclosure"][data-forma-variant="editorial"][data-forma-align="center"] .forma-site-header__identity {
+        position: relative;
+        z-index: 1;
+        grid-area: identity;
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: start;
+      }
+
+      .forma-site-header[data-forma-nav="disclosure"] .forma-site-header__utility,
+      .forma-site-header[data-forma-nav="disclosure"][data-forma-variant="editorial"][data-forma-align="center"] .forma-site-header__utility {
+        position: relative;
+        z-index: 1;
+        grid-area: utility;
+        justify-self: end;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        min-inline-size: 0;
+        margin-inline-start: var(--forma-space-3);
+      }
+
+      /* On the row, utility text never breaks mid-word; a control that can
+         narrow (a select) does so before the row overflows. */
+      .forma-site-header[data-forma-nav="disclosure"] .forma-site-header__utility > :not(select, input) { flex-shrink: 0; }
+
+      .forma-site-header[data-forma-nav="disclosure"] .forma-site-header__utility > :is(select, input) { flex: 0 1 auto; min-inline-size: 0; }
+
+      .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav,
+      .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__disclosure {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-row: 1 / -1;
+        grid-template-columns: subgrid;
+        grid-template-rows: subgrid;
+        align-self: stretch;
+        min-inline-size: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+
+      .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__toggle {
+        grid-column: -2 / -1;
+        grid-row: 1;
+        align-self: center;
+        margin-inline-start: var(--forma-space-3);
+      }
+
+      .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__disclosure::details-content {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        min-inline-size: 0;
+      }
+
+      /* The open panel: one destination per row, full width, below a fine
+         rule. Links keep 44px targets and the aria-current under-rule. */
+      .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__list,
+      .forma-site-header[data-forma-nav="disclosure"][data-forma-variant="editorial"] .forma-site-nav__list,
+      .forma-site-header[data-forma-nav="disclosure"][data-forma-variant="editorial"][data-forma-align="center"] .forma-site-nav__list {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0;
+        margin-block-start: var(--forma-space-3);
+        padding-block-start: var(--forma-space-2);
+        border-block-start: var(--forma-shape-border-width) solid var(--forma-tone-rule);
+      }
+
+      .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__link { display: flex; }
+
+      .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__link[data-forma-variant="action"] {
+        justify-content: center;
+        margin-block-start: var(--forma-space-2);
+        margin-inline-start: 0;
+      }
+    }
+
+    /* From 48rem the list is always shown and the toggle is hidden, whatever
+       the disclosure's open state; the header lays out as without the
+       attribute (compact or editorial). */
+    @container forma-site-header (inline-size >= 48rem) {
+      .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__toggle { display: none; }
+
+      .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__disclosure::details-content {
+        display: block;
+        content-visibility: visible;
+      }
+    }
+  }
+
+  /* Without ::details-content a closed disclosure cannot be shown, so the
+     toggle stays at every width and the browser's native disclosure applies:
+     the list is one activation away, never unreachable. */
+  @supports not selector(::details-content) {
+    .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__disclosure { text-align: end; }
+
+    .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__disclosure[open] .forma-site-nav__list {
+      flex-direction: column;
+      align-items: stretch;
+      padding-block-start: var(--forma-space-2);
+      text-align: start;
+    }
+  }
+
   /* Text roles --------------------------------------------------------- */
   .forma-eyebrow {
     margin-block: 0 var(--forma-space-3);
@@ -862,6 +1052,7 @@
     .forma-badge,
     .forma-site-nav__link[data-forma-variant="action"] { border: 1px solid ButtonText; }
     .forma-site-nav__link[aria-current] { border-block-end-color: Highlight; }
+    .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__toggle { border-color: ButtonText; }
     .forma-statement { border-block-start-color: CanvasText; }
     .forma-callout { border-color: CanvasText; }
   }
@@ -873,6 +1064,7 @@
     .forma-site-header__utility,
     .forma-theme-choice,
     .forma-site-footer .forma-actions { display: none; }
+    .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav { display: none; }
     .forma-site-header { position: static; backdrop-filter: none; background: none; }
     .forma-site [data-forma-tone] { background: none; color: CanvasText; }
     .forma-site :where(h1, h2, h3, h4, p, li, dt, dd, a) { color: CanvasText; }
