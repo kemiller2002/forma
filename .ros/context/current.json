@@ -2,9 +2,9 @@
   "schemaVersion": "1.0.0",
   "protocolVersion": "1.0.0",
   "repository": "echelon-design-system",
-  "actor": "openai/codex",
+  "actor": "claude-code",
   "startedAt": "2026-09-22T05:56:29.390Z",
-  "updatedAt": "2026-12-11T16:31:59.000Z",
+  "updatedAt": "2026-12-11T19:56:37Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -4422,10 +4422,27 @@
     {
       "id": "WI-0078",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-11T16:31:59.000Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/marketing/components.css"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/MARKETING-SITES.md"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/nav-disclosure.spec.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/nav-disclosure-css.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-12-11T19:56:37Z",
       "telemetryExecutionIds": [
         "EXE-20261211T163200199Z-af79d7ac"
       ],
@@ -4448,7 +4465,8 @@
           "status": "verified",
           "mechanism": "git-remote-observation"
         }
-      }
+      },
+      "completedAt": "2026-12-11T19:56:37Z"
     }
   ]
 }
