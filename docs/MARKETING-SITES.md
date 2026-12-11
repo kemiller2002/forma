@@ -317,7 +317,9 @@ without the attribute renders exactly as before.
   native disclosure still works, and the list is one activation away.
 - It is native HTML only. The browser owns the open state, exposes the
   toggle's expanded state, and opens it with a tap, Enter or Space, with or
-  without scripting. Closed, the links leave the tab order. There is no
+  without scripting. Closed, the links leave the tab order (Forma also sets
+  `visibility: hidden` on a closed list, so no engine can tab into it; the
+  cost is that find-in-page does not open the menu). There is no
   Escape-to-close and the panel does not close when a link is followed on the
   same page; a site that wants that behavior adds it itself.
 - The toggle needs a short visible label. An optional icon inside it (for

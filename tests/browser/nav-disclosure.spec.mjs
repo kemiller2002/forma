@@ -27,6 +27,23 @@ const overflow = page => page.evaluate(() =>
 // The header's container width decides the mode, not the viewport.
 const headerWidth = page => page.locator(".forma-site-header").evaluate(el => el.clientWidth);
 
+// Whether a link is actually rendered: a box, visibility, and the link itself
+// under its own center. Playwright's toBeVisible() is not enough here: in
+// WebKit it does not consult rendering for <details> and reports everything
+// inside a closed one as hidden, even when ::details-content is forced visible
+// (it skips checkVisibility() on WebKit and applies a closed-details heuristic).
+// Runs through locator evaluation, so it also works with page scripts disabled.
+const rendered = locator => locator.evaluate(el => {
+  const rect = el.getBoundingClientRect();
+  if (rect.width === 0 || rect.height === 0 || getComputedStyle(el).visibility !== "visible") return false;
+  const hit = el.ownerDocument.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+  return el === hit || el.contains(hit);
+});
+
+async function expectShown(locator, shown = true) {
+  await expect.poll(() => rendered(locator), { message: `${await locator.textContent()} should${shown ? "" : " not"} be rendered` }).toBe(shown);
+}
+
 const linkNames = page => page.locator(".forma-site-nav__link").evaluateAll(links => links.map(link => link.textContent.trim()));
 
 async function expectTargets(page, selector, width) {
@@ -53,6 +70,7 @@ for (const fixture of Object.keys(fixtures)) {
 
         await expect(toggle).toBeVisible();
         await expect(page.locator(".forma-site-nav__link").first()).toBeHidden();
+        await expectShown(page.locator(".forma-site-nav__link").first(), false);
         const closed = await header.boundingBox();
         expect(closed.height, "the collapsed masthead is one row").toBeLessThanOrEqual(80);
         // The toggle shares the identity row, at its inline end.
@@ -82,6 +100,7 @@ for (const fixture of Object.keys(fixtures)) {
         expect(main.y).toBeGreaterThanOrEqual(opened.y + opened.height - 1);
         for (const link of await page.locator(".forma-site-nav__link").all()) {
           await expect(link).toBeVisible();
+          await expectShown(link);
           const box = await link.boundingBox();
           expect(box.width, "each destination takes the panel width").toBeGreaterThanOrEqual(list.width - 1);
         }
@@ -103,7 +122,7 @@ for (const fixture of Object.keys(fixtures)) {
         await expect(page.locator(".forma-site-nav__toggle")).toBeHidden();
         // Closed (no open attribute) and still shown.
         await expect(page.locator(".forma-site-nav__disclosure")).not.toHaveAttribute("open", /.*/);
-        for (const link of await page.locator(".forma-site-nav__link").all()) await expect(link).toBeVisible();
+        for (const link of await page.locator(".forma-site-nav__link").all()) await expectShown(link);
         await expectTargets(page, ".forma-site-header a", width);
         expect(await overflow(page)).toBeLessThanOrEqual(1);
         const results = await new AxeBuilder({ page }).withTags(wcag).analyze();
@@ -200,9 +219,14 @@ test("keyboard: focus order follows the source; Enter and Space toggle the summa
     await expect(page.locator(".forma-site-nav__toggle")).toBeFocused();
     await page.keyboard.press("Space");
     await expect(page.locator(".forma-site-nav__disclosure")).not.toHaveAttribute("open", /.*/);
+    await expectShown(page.locator(".forma-site-nav__link").first(), false);
     // Closed, the links are out of the tab order: the next stop is past the navigation.
     await page.keyboard.press("Tab");
-    expect(await page.evaluate(() => Boolean(document.activeElement.closest(".forma-site-nav")))).toBe(false);
+    const next = await page.evaluate(() => {
+      const el = document.activeElement;
+      return { inNav: Boolean(el.closest(".forma-site-nav")), what: `${el.tagName} ${el.className} ${el.textContent.trim().slice(0, 40)}` };
+    });
+    expect(next.inNav, `focus went to ${next.what}`).toBe(false);
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press(" ");
     await expect(page.locator(".forma-site-nav__disclosure")).toHaveAttribute("open", "");
@@ -301,21 +325,22 @@ test.describe("without JavaScript", () => {
       const first = page.locator(".forma-site-nav__link").first();
       await expect(toggle).toBeVisible();
       await expect(first).toBeHidden();
+      await expectShown(first, false);
       await toggle.click();
-      await expect(first).toBeVisible();
+      await expectShown(first);
       await toggle.click();
-      await expect(first).toBeHidden();
+      await expectShown(first, false);
       await toggle.focus();
       await page.keyboard.press("Enter");
-      await expect(first).toBeVisible();
+      await expectShown(first);
       await page.keyboard.press("Space");
-      await expect(first).toBeHidden();
+      await expectShown(first, false);
       // Locator evaluation runs in the automation's own world, which works with page scripts disabled.
       expect(await page.locator("html").evaluate(html => html.scrollWidth - html.clientWidth)).toBeLessThanOrEqual(1);
 
       await page.setViewportSize({ width: 1280, height: 800 });
       await expect(toggle).toBeHidden();
-      await expect(first).toBeVisible();
+      await expectShown(first);
     });
   }
 });
