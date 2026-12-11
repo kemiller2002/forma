@@ -220,13 +220,16 @@ test("keyboard: focus order follows the source; Enter and Space toggle the summa
     await page.keyboard.press("Space");
     await expect(page.locator(".forma-site-nav__disclosure")).not.toHaveAttribute("open", /.*/);
     await expectShown(page.locator(".forma-site-nav__link").first(), false);
-    // Closed, the links are out of the tab order: the next stop is past the navigation.
+    // Closed, the links are out of the tab order: the next stop is the first
+    // link in main. (Each fixture has one. With nothing focusable after the
+    // navigation, Tab leaves the page, and Firefox then keeps
+    // document.activeElement on the toggle while Chromium reports body.)
     await page.keyboard.press("Tab");
     const next = await page.evaluate(() => {
       const el = document.activeElement;
-      return { inNav: Boolean(el.closest(".forma-site-nav")), what: `${el.tagName} ${el.className} ${el.textContent.trim().slice(0, 40)}` };
+      return `${el.tagName} ${el.textContent.trim().slice(0, 40)}`;
     });
-    expect(next.inNav, `focus went to ${next.what}`).toBe(false);
+    expect(next, fixture).toBe(`A ${await page.locator("main a").first().textContent()}`);
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press(" ");
     await expect(page.locator(".forma-site-nav__disclosure")).toHaveAttribute("open", "");

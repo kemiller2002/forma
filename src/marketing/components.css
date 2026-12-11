@@ -417,11 +417,6 @@
         border-block-start: var(--forma-shape-border-width) solid var(--forma-tone-rule);
       }
 
-      /* Closed, the list is never focusable or hit-testable, whichever way
-         an engine's ::details-content hides it (display, content-visibility):
-         keyboard users must not tab into links they cannot see. */
-      .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__disclosure:not([open]) > .forma-site-nav__list { visibility: hidden; }
-
       .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__link { display: flex; }
 
       .forma-site-header[data-forma-nav="disclosure"] .forma-site-nav__link[data-forma-variant="action"] {

@@ -58,7 +58,6 @@ test("the collapsed and expanded layouts are a 48rem container query on the head
   const block = source.slice(source.indexOf("@container forma-site-header (inline-size >= 48rem)"));
   assert.match(block, /content-visibility:\s*visible/);
   assert.ok(wide.some(rule => rule.selectors.some(selector => selector.endsWith(".forma-site-nav__toggle"))), "from 48rem the toggle is hidden");
-  assert.ok(narrow.some(rule => rule.selectors.some(selector => selector.endsWith(".forma-site-nav__disclosure:not([open]) > .forma-site-nav__list"))), "below 48rem a closed list is visibility: hidden, so no engine lets Tab reach it");
 });
 
 test("browsers without ::details-content keep the toggle at every width", () => {
