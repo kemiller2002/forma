@@ -194,7 +194,7 @@ See ADR-0003.
 | Touch targets | Nav, brand, and buttons ≥ `--forma-layout-target-min` (2.75rem) | 44px target test at 390 and 320 |
 | Reduced motion | Hover lift only under `no-preference`; transitions removed | Reduced-motion test |
 | High zoom | No overflow at 320px (≈ 400% of 1280) or with 200% text | Containment and zoom tests |
-| Narrow screens | Navigation wraps, brand name never hidden, documentation navigation compacts | Navigation and documentation tests |
+| Narrow screens | Navigation wraps (or, opted in, collapses behind a native disclosure), brand name never hidden, documentation navigation compacts | Navigation, collapsible navigation and documentation tests |
 | Forced colors | Borders on buttons, badges, tones, current nav | Forced-colors test |
 | Text spacing (WCAG 1.4.12) | No fixed heights on text containers | Text-spacing test |
 | Print | Navigation and backdrop removed, tones flattened | Print test |
@@ -211,6 +211,7 @@ breakpoint that remains is listed here with its reason:
 | `min-width: 64rem and min-height: 36rem` (media) | Sticky documentation rails | Rails only stick where two columns exist and there is room |
 | Container `forma-site-header < 56rem` | Hides the supplementary tagline | Keeps navigation to at most two lines; the brand name itself never hides |
 | Container `forma-site-header < 40rem` | Editorial masthead (opt-in) stacks identity, utility region and navigation | Beside a wrapping name the utility controls would be squeezed; stacked, each band takes the full width in source order |
+| Container `forma-site-header < 48rem`, `>= 48rem` | Collapsible navigation (opt-in, `data-forma-nav="disclosure"`, forma#229): below, one row with a Menu toggle and the list in a native disclosure; from 48rem, the list always shown and the toggle hidden | A one-row phone masthead needs the destinations behind a toggle; where they fit on one or two lines they stay visible. 48rem keeps the collapsed toggle out of the sticky header, which applies only from a 48rem viewport |
 | Container `forma-index < 56rem`, `< 28rem` | Entry index regrouping | Four disparate columns cannot degrade by a minimum item size |
 | Container `forma-main ≥ 48rem`, `≥ 72rem`; `forma-doc < 48rem` | Documentation layout | Three regions with different roles regroup by the main region's width; compact navigation below 48rem |
 
@@ -267,7 +268,7 @@ Each maps to a token, component, layout rule, or test listed above.
 | GAP-MKT-07 | Provenance and citation labels for public pages (Dokimos, Ordo) | Adapt `provenance-trail` to marketing tones |
 | GAP-MKT-08 | Status tones with glyphs. `forma-badge[data-forma-status]` has a colored edge only | Add optional glyph slot |
 | GAP-MKT-09 | Syntax-highlight token colors for `.forma-code` (Limen) | Add validated code token roles |
-| GAP-MKT-10 | Navigation with more than about 7 destinations. Wrapping becomes three or more lines | Native `<details>` compact-navigation variant |
+| GAP-MKT-10 | Closed in 1.6.0 (forma#229). Wrapping navigation made a phone masthead two or more rows | `data-forma-nav="disclosure"`: native `details` collapsible navigation on the site header (`docs/MARKETING-SITES.md`) |
 | GAP-MKT-11 | Five research sites use the external `research-publisher` generator with its own CSS | Migrate `research-publisher` to emit Forma classes |
 | GAP-MKT-12 | `catalog/themes.json` lacks an acceptance-context field (marketing vs application), per VE theme protocol | Add `acceptedContexts` |
 | GAP-MKT-13 | Visual Engineering context is not installed in Forma (`.visual-engineering/` absent; `verify` not run in GH-49) | Run `npx @echelon-foundry/visual-engineering init` in a permitted environment |

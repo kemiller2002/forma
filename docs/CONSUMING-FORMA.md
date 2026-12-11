@@ -419,6 +419,10 @@ It exits 1 on any error. The installed package is the source of truth: its token
 
 Application-owned properties such as `--causa-*` are never reported. Keep `forma-color` for color-role pairing rules; the two validators agree on the color namespace.
 
+## 1.6.0
+
+Minor release (WI-0078, forma#229): an opt-in collapsible navigation for the marketing site header. Nothing is renamed or removed and a header without the new attribute renders exactly as in 1.5.0, so upgrading needs no migration. Opt in with `data-forma-nav="disclosure"` on `header.forma-site-header` and wrap the existing list in `<details class="forma-site-nav__disclosure"><summary class="forma-site-nav__toggle">Menu</summary> … </details>` inside the `nav`. Below a 48rem header width the masthead is one row with the toggle at its end and the list opens below it; from 48rem the list is always shown and the toggle hidden. No script. See "Opt-in collapsible navigation" in `docs/MARKETING-SITES.md` and the site header page in the documentation site.
+
 ## 1.5.0
 
 Minor release (WI-0077, forma#223): a sanctioned Light / Dark / System theme choice. Nothing is renamed or removed and pages that do not opt in render exactly as in 1.4.0, with one visible refinement: an explicit `data-forma-theme="light"` or `"dark"` on `<html>` now also sets the root `color-scheme`, so native controls and scrollbars match that theme instead of the operating system. To offer the choice, load the new opt-in theme bootstrap first in `<head>` (release asset `forma-theme-bootstrap.js`, or its exact bytes inline under the CSP hash published in `forma-theme-bootstrap.json` and in the package as `dist/theme-bootstrap.json`, export `./theme-bootstrap.json`) and place the new `.forma-theme-choice` control (`patterns/theme-choice.html`) with your own labels for the values `system`, `light` and `dark`. The bootstrap is not part of the npm package; a site that does not load it executes nothing from Forma. See `docs/THEME-CHOICE.md`.

@@ -994,7 +994,7 @@ Requirements:
 - marketing foundations apply only inside `.forma-site`;
 - surface tones (`data-forma-tone`) carry contrast-safe text, link, label, and rule colors;
 - one primary action per hero, section, or CTA;
-- the navigation wraps instead of hiding destinations;
+- the navigation wraps instead of hiding destinations, unless the site opts into the native-disclosure collapsible navigation (`data-forma-nav="disclosure"`, forma#229), which keeps every destination one activation away and needs no script;
 - 44 px targets; no CSS reordering;
 - verified at 320/390 px, 200 % text, text spacing, forced colors, reduced motion, print, and WCAG 2.2 A/AA.
 

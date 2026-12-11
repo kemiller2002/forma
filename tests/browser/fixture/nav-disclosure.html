@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-forma-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collapsible site navigation fixture</title>
+  <!-- forma#229 (WI-0078). The opt-in collapsible site navigation on the
+       compact header of a whole marketing shell, with no script. Tests switch
+       the theme, the brand and the opt-in attribute on this one page. -->
+  <link rel="stylesheet" href="/dist/marketing/forma-marketing.css">
+  <link rel="stylesheet" href="/dist/brands/example-harbor.css">
+</head>
+<body class="forma-site" data-forma-layout="marketing">
+  <a class="forma-skip-link" href="#main-content">Skip to main content</a>
+  <header class="forma-site-header" data-forma-nav="disclosure">
+    <div class="forma-site-header__inner">
+      <div class="forma-site-header__identity">
+        <a class="forma-site-header__brand" href="#top"><span class="forma-site-header__mark" aria-hidden="true">HB</span><span class="forma-site-header__name">Harbor Freight Labs</span></a>
+        <p class="forma-site-header__tagline">Shipping software for small ports</p>
+      </div>
+      <nav class="forma-site-nav" aria-label="Primary">
+        <details class="forma-site-nav__disclosure">
+          <summary class="forma-site-nav__toggle">Menu</summary>
+          <ul class="forma-site-nav__list">
+            <li><a class="forma-site-nav__link" href="#top" aria-current="page">Overview</a></li>
+            <li><a class="forma-site-nav__link" href="#product">Product</a></li>
+            <li><a class="forma-site-nav__link" href="#pricing">Pricing</a></li>
+            <li><a class="forma-site-nav__link" href="#docs">Documentation</a></li>
+            <li><a class="forma-site-nav__link" data-forma-variant="action" href="#contact">Get in touch</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+  </header>
+  <main class="forma-site__main" id="main-content" tabindex="-1">
+    <section class="forma-hero" id="top" aria-labelledby="hero-title">
+      <div class="forma-hero__content">
+        <p class="forma-eyebrow">Port operations</p>
+        <h1 class="forma-hero__title" id="hero-title">Every berth, every crane, one schedule</h1>
+        <p class="forma-lead">A fictional product for Forma tests.</p>
+        <p><a href="#product">See the product</a></p>
+      </div>
+    </section>
+    <section class="forma-section" id="product" aria-labelledby="product-title">
+      <h2 id="product-title">Product</h2>
+      <p>Berth planning, crane allocation and gate scheduling.</p>
+    </section>
+    <section class="forma-section" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">Pricing</h2>
+      <p>Per berth, per month.</p>
+    </section>
+    <section class="forma-section" id="docs" aria-labelledby="docs-title">
+      <h2 id="docs-title">Documentation</h2>
+      <p>Guides and reference.</p>
+    </section>
+    <section class="forma-section" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>Write to the harbor master.</p>
+    </section>
+  </main>
+  <footer class="forma-site-footer" data-forma-tone="inverse">
+    <div class="forma-site-footer__inner">
+      <p>Fictional company for Forma tests.</p>
+    </div>
+  </footer>
+</body>
+</html>

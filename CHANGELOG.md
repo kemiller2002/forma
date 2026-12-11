@@ -7,6 +7,21 @@ published as GitHub release tarballs
 and to npm. Earlier releases are described in `docs/CONSUMING-FORMA.md` and
 `HANDOFF.md`.
 
+## 1.6.0
+
+Minor release (QD-004: a new attribute and two new element classes; nothing removed or renamed). WI-0078, forma#229. Opt-in: a site header without the new attribute renders exactly as in 1.5.0. Closes GAP-MKT-10.
+
+### Added
+- **Collapsible site navigation**: `data-forma-nav="disclosure"` on `header.forma-site-header`, with the existing `ul.forma-site-nav__list` inside a native `details.forma-site-nav__disclosure` whose first child is `summary.forma-site-nav__toggle` (a visible label such as Menu), all inside the unchanged `nav.forma-site-nav` landmark. Below a 48rem header width (container query on the `forma-site-header` container) the header is one row (identity, optional utility region, toggle) and the list is collapsed until opened; open, it spans the full header width below the row, one 44px destination per row, and pushes the page down. From 48rem the toggle is hidden and the list is always shown (`details::details-content` forced visible), laid out exactly as without the attribute. No script: the browser owns the open state, the expanded state and Enter/Space. Browsers without `::details-content` keep the toggle at every width. Works on the compact header and the editorial masthead, with its utility region and the theme choice. The toggle has a 44px target, the shell focus ring, a decorative chevron in `currentColor`, a `ButtonText` border in forced colors, and is hidden in print with the rest of the navigation.
+
+### Changed
+- `catalog/components/site-header.mjs`: two examples (a phone with the panel open; an editorial masthead with a utility region), the new attribute, hooks, keyboard, states and guidance, including why site navigation uses a disclosure and not `forma-menu`. `catalog/components/marketing-shell.mjs` mentions the opt-in.
+- `docs/MARKETING-SITES.md` documents the contract; `requirements/MARKETING-PRESENTATION.md` registers the 48rem header container query and marks GAP-MKT-10 closed; `requirements/COMPONENT-CATALOG.md` and `docs/AGENT-USAGE.md` name the opt-in.
+
+### Tests
+- `tests/browser/nav-disclosure.spec.mjs` with `tests/browser/fixture/nav-disclosure.html` (compact header, action link) and `tests/browser/fixture/nav-disclosure-editorial.html` (centered editorial masthead with the theme choice in the utility region): collapsed one-row masthead at 320, 390 and 767px in light and dark, opening on click into an in-flow, full-width panel; the list shown and the toggle hidden at 768, 1024, 1280 and 1920px; from 48rem the same geometry as the header without the opt-in; a header without the attribute unchanged; keyboard order, Enter and Space on the toggle, visible and unobscured focus; links out of the tab order when closed and in it when wide; accessible names, expanded state (Chromium accessibility tree) and `aria-current`; 44px targets; no page overflow; axe (WCAG 2.2 AA); forced colors; print; right-to-left; and with JavaScript disabled.
+- `tests/nav-disclosure-css.test.mjs` (in `npm run test:marketing`): every rule is scoped to the opt-in, the layouts sit behind `@supports selector(::details-content)` in the 48rem container queries, the fallback keeps the toggle, and print and forced colors cover it.
+
 ## 1.5.0
 
 Minor release (QD-004: new classes, attributes, an export and a release asset; nothing removed or renamed). WI-0077, forma#223. Opt-in: a page that loads neither the bootstrap nor the control renders as in 1.4.0, apart from the root `color-scheme` refinement below.

@@ -238,7 +238,8 @@ children. A header without the attribute renders exactly as before.
   squeezed; below that, identity, utility and navigation stack in source
   order. Absent, it reserves no space. It is not a landmark and is hidden in
   print.
-- Navigation still wraps; nothing hides behind a menu, and there is no script.
+- Navigation still wraps and nothing hides behind a menu, unless the header
+  also opts into the collapsible navigation below. There is no script.
 
 A brand gives the masthead name its own treatment through custom properties,
 set by its theme at `:root` (or on one header), not by restyling Forma
@@ -268,6 +269,77 @@ These six properties are on the site CSS policy's identity allowlist
 (MKT-LOCAL-2), so a site may also set them in local CSS. Compact remains the
 default; do not switch product sites to the editorial masthead for
 decoration.
+
+### Opt-in collapsible navigation
+
+By default the primary navigation wraps, so on a phone the header is two or
+more rows. A site that needs a one-row masthead on a phone puts the list in a
+native disclosure and opts in on the header (forma#229, Forma 1.6.0). A header
+without the attribute renders exactly as before.
+
+```html
+<header class="forma-site-header" data-forma-nav="disclosure">
+  <div class="forma-site-header__inner">
+    <div class="forma-site-header__identity">
+      <a class="forma-site-header__brand" href="/"><span class="forma-site-header__mark" aria-hidden="true">EX</span><span class="forma-site-header__name">Example</span></a>
+    </div>
+    <nav class="forma-site-nav" aria-label="Primary">
+      <details class="forma-site-nav__disclosure">
+        <summary class="forma-site-nav__toggle">Menu</summary>
+        <ul class="forma-site-nav__list">
+          <li><a class="forma-site-nav__link" href="/" aria-current="page">Overview</a></li>
+          <li><a class="forma-site-nav__link" href="/docs/">Documentation</a></li>
+          <li><a class="forma-site-nav__link" data-forma-variant="action" href="/start/">Get started</a></li>
+        </ul>
+      </details>
+    </nav>
+  </div>
+</header>
+```
+
+- `data-forma-nav="disclosure"` on the header is the opt-in. The `nav`
+  landmark and its label stay outside the disclosure; `details` and its
+  `summary` sit inside it, the summary first, then the unchanged list. Do not
+  add the `open` attribute: the list should start collapsed on a phone.
+- Below a **48rem header width** (a container query on the header, the same
+  `forma-site-header` container as the tagline rule) the header is one row:
+  identity, the optional utility region, then the toggle at the inline end.
+  The list is collapsed until the visitor opens it; open, it spans the full
+  header width below the row, one destination per row, and pushes the page
+  down instead of covering it, so it cannot obscure focus. The current link
+  keeps its under-rule; the action link fills the panel width.
+- From 48rem the toggle is hidden and the list is always shown, whether or not
+  the disclosure is open, using `details::details-content`. The header then
+  lays out exactly as without the attribute, compact or editorial (and the
+  compact header's sticky rule is unchanged: it applies only from a 48rem
+  viewport, where the list is already shown).
+- Browsers without `::details-content` keep the toggle at every width: the
+  native disclosure still works, and the list is one activation away.
+- It is native HTML only. The browser owns the open state, exposes the
+  toggle's expanded state, and opens it with a tap, Enter or Space, with or
+  without scripting. Closed, the links leave the tab order. There is no
+  Escape-to-close and the panel does not close when a link is followed on the
+  same page; a site that wants that behavior adds it itself.
+- The toggle needs a short visible label. An optional icon inside it (for
+  example the `menu` icon's inline SVG) must be `aria-hidden="true"`; Forma
+  sizes it to the text. Forma draws a decorative chevron after the label.
+- It combines with the editorial masthead (`data-forma-variant="editorial"`),
+  its utility region and the theme choice (`THEME-CHOICE.md`). Below 48rem
+  the identity, utility controls and toggle share one start-aligned row
+  (centered alignment resumes from 48rem). Keep that row short enough for
+  320px: the identity column yields first, never below 44px, and a select in
+  the utility region narrows before the page would scroll sideways.
+- There are no new custom properties: the toggle uses the tone's text and
+  strong rule colors, and container-query thresholds cannot be set from a
+  custom property.
+
+Why a disclosure and not `.forma-menu`: `forma-menu` is a popover list of
+**actions** (commands), with ARIA menu semantics owned by Limen or the
+application. Site navigation is a list of links in a `nav` landmark. A native
+`details` keeps the links as links, needs no script, stays in the page flow and
+degrades to a working control. Unlike `forma-navigation-shell`, which repeats
+its links in a compact and a persistent list, the collapsible navigation keeps
+one list.
 
 Page layouts compose inside `main`:
 
