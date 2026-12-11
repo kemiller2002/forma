@@ -1924,10 +1924,10 @@
         "forma,marketing,navigation,accessibility"
       ],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-12-11T16:31:54.098Z",
-      "updatedAt": "2026-12-11T16:31:58.000Z",
+      "updatedAt": "2026-12-11T19:56:37Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",
