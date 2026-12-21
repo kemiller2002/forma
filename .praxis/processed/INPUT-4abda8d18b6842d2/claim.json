@@ -1,7 +1,7 @@
 {
   "schema": "praxis.inbox-claim/1",
   "claimId": "INPUT-4abda8d18b6842d2",
-  "state": "claimed",
+  "state": "completed",
   "source": {
     "path": ".praxis/inbox/documents/2026-12-20-forma-compiler-readiness-and-migration.md",
     "fileName": "2026-12-20-forma-compiler-readiness-and-migration.md",
@@ -68,7 +68,7 @@
     }
   ],
   "noDerivationReason": null,
-  "closedAt": null,
+  "closedAt": "2026-12-21T13:43:47.314Z",
   "releaseReason": null,
   "rejectionReason": null
 }

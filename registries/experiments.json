@@ -207,7 +207,10 @@
     "inputs": [
       "research/requirements/RQ-FORMA-2026-A005--compiler-readiness.md"
     ],
-    "outputs": [],
+    "outputs": [
+      "experiments/FCR-001/REPORT.md",
+      "experiments/FCR-001/studio-hero.forma-studio.json"
+    ],
     "path": "research/experiments/EX-FORMA-2026-0005--compiler-readiness.md",
     "provenance": {
       "contributions": {
@@ -220,8 +223,13 @@
             "runtime": "codex"
           },
           "at": "2026-12-21T13:41:07.380Z",
+          "evidence": [
+            "experiments/FCR-001/REPORT.md"
+          ],
+          "last": "2026-12-21T13:46:47.912Z",
           "operations": [
-            "created"
+            "created",
+            "modified"
           ],
           "reason": "Derive compiler readiness requirements and falsifiable experiment from full amended input"
         }

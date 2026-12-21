@@ -9,12 +9,15 @@ tests_hypotheses: [HY-FORMA-2026-0003]
 related_theories: []
 inputs:
   - research/requirements/RQ-FORMA-2026-A005--compiler-readiness.md
-outputs: []
+outputs:
+  - experiments/FCR-001/REPORT.md
+  - experiments/FCR-001/studio-hero.forma-studio.json
 provenance:
   contributions:
     EXE-20261221T133938981Z-55b27571:
-      operations: [created]
+      operations: [created, modified]
       at: 2026-12-21T13:41:07.380Z
+      last: 2026-12-21T13:46:47.912Z
       actor:
         kind: agent
         id: openai/codex
@@ -22,6 +25,7 @@ provenance:
         model: unknown
         runtime: codex
       reason: "Derive compiler readiness requirements and falsifiable experiment from full amended input"
+      evidence: [experiments/FCR-001/REPORT.md]
 derived_from: [INPUT-4abda8d18b6842d2]
 ---
 
@@ -48,3 +52,7 @@ Measure comparable maintenance/effort, not invented token or cost metrics.
 
 Decision remains go, simplify to B, stop, or inconclusive. No broader
 migration inventory or rollout before the gate; no release or deployment.
+
+## Initial result
+
+Inconclusive. See [FCR-001 evidence](../../experiments/FCR-001/REPORT.md).

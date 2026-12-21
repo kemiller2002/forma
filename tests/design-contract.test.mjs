@@ -87,3 +87,19 @@ test("published schema and capabilities pin the same supported version", () => {
   assert.ok(capabilities.standardActionBindings.includes("form.submit"));
   assert.ok(capabilities.standardActionBindings.includes("form.reset"));
 });
+
+test("textarea rows obey the published schema and cannot inject attributes", () => {
+  for (const rows of ['4" onfocus="alert(1)', 1, 21, 2.5, "4", null]) {
+    const document = structuredClone(valid);
+    const control = document.root.children[0].children[0].control;
+    control.kind = "textarea";
+    control.rows = rows;
+    assert.ok(validateDesignContract(document).some(item => item.code === "DBC_CONTROL_ROWS"));
+    assert.throws(() => renderDesignContract(document), /DBC_CONTROL_ROWS/);
+  }
+  const document = structuredClone(valid);
+  const control = document.root.children[0].children[0].control;
+  control.kind = "textarea";
+  control.rows = 4;
+  assert.match(renderDesignContract(document), /<textarea[^>]+rows="4"/);
+});

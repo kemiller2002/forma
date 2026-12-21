@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "projectId": "compiler-marketing",
+  "name": "Forma Studio marketing hero",
+  "formaVersion": "1.0.1",
+  "startPageId": "home",
+  "pages": [
+    {
+      "pageId": "home",
+      "name": "Forma Studio",
+      "route": "/",
+      "nodes": [
+        {
+          "nodeId": "hero",
+          "componentId": "stack",
+          "properties": {
+            "density": "standard"
+          },
+          "slots": {
+            "children": [
+              {
+                "nodeId": "eyebrow",
+                "componentId": "text",
+                "content": {
+                  "text": "Visual application specification"
+                }
+              },
+              {
+                "nodeId": "title",
+                "componentId": "heading",
+                "properties": {
+                  "level": 1
+                },
+                "content": {
+                  "text": "Design the application. Specify the implementation."
+                }
+              },
+              {
+                "nodeId": "intro",
+                "componentId": "text",
+                "content": {
+                  "text": "Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification."
+                }
+              },
+              {
+                "nodeId": "actions",
+                "componentId": "actions",
+                "slots": {
+                  "children": [
+                    {
+                      "nodeId": "workflow",
+                      "componentId": "link-button",
+                      "content": {
+                        "label": "See how it works",
+                        "href": "#workflow"
+                      }
+                    },
+                    {
+                      "nodeId": "source",
+                      "componentId": "link-button",
+                      "content": {
+                        "label": "View source ↗",
+                        "href": "https://github.com/kemiller2002/forma-studio"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "scenarios": []
+}

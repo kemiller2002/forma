@@ -111,6 +111,7 @@ export const validateDesignContract = document => {
         if (!text(field.name)) findings.push(diagnostic("DBC_FIELD_NAME", `${fieldPath}.name`, "field name is required for native submission"));
         if (!text(field.label)) findings.push(diagnostic("DBC_FIELD_LABEL", `${fieldPath}.label`, "field needs a visible programmatic label"));
         rejectUnknown(field.control, `${fieldPath}.control`, new Set(["kind", "value", "checked", "required", "readonly", "disabled", "autocomplete", "inputmode", "rows", "options"]));
+        if (field.control?.rows !== undefined && (!Number.isInteger(field.control.rows) || field.control.rows < 2 || field.control.rows > 20)) findings.push(diagnostic("DBC_CONTROL_ROWS", `${fieldPath}.control.rows`, "rows must be an integer from 2 through 20"));
         if (!CONTROL_KINDS.has(field.control?.kind)) findings.push(diagnostic("DBC_CONTROL_KIND", `${fieldPath}.control.kind`, "control kind is not supported by the 1.0 form renderer"));
         if (new Set(["select", "radio-group"]).has(field.control?.kind) && !array(field.control?.options).length) findings.push(diagnostic("DBC_CONTROL_OPTIONS", `${fieldPath}.control.options`, `${field.control.kind} needs at least one option`));
         for (const [optionIndex, option] of array(field.control?.options).entries()) rejectUnknown(option, `${fieldPath}.control.options[${optionIndex}]`, new Set(["value", "label", "selected", "disabled"]));
