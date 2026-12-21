@@ -2281,10 +2281,10 @@
       "description": null,
       "tags": [],
       "priority": "medium",
-      "status": "captured",
+      "status": "ready",
       "attachments": [],
       "createdAt": "2026-12-21T16:31:52.000Z",
-      "updatedAt": "2026-12-21T16:31:52.000Z",
+      "updatedAt": "2026-12-21T17:20:58.000Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",

@@ -22,6 +22,11 @@ Additive (QD-004: two new attributes; nothing removed or renamed). WI-0081 and W
 ### Added
 - **Full-bleed band**: `data-forma-bleed="full"` on a toned `section.forma-section` inside `.forma-site`. The tone background reaches both viewport edges while the content keeps the page column. Painted with a spread shadow clipped to the band's block extent, so there is no wrapper element and no scrollable overflow. In forced colors and print the band is inset as before.
 
+- **Stacked records for `forma-table`**: `data-forma-narrow="stack"` on the table, with `data-label` on each cell. When the table's region is narrower than 40rem each row becomes a record with its labels; header cells that hold a control stay reachable. Before, only `forma-data-grid` could reflow, and holdout authors who used `forma-table` let it scroll sideways. WI-0095, from holdouts H2, H15, H17, H20 and H23.
+- **Total row**: `data-forma-row="total"` on a `tr` of a `forma-table`. WI-0095, from holdouts H6 and H17.
+- **Frame size**: `data-forma-size="thumbnail"`, `"small"` or `"medium"` on `.forma-frame`. WI-0095, from holdouts H22 and H23.
+- **Aligned card rows**: `data-forma-rows="2"` to `"6"` on `.forma-card-grid`. Cards in one row of the grid share their inner rows (subgrid), so a price or an action stays level when a title wraps. WI-0095, from holdouts H6 and H17.
+
 - **Single-task page**: `data-forma-fill="viewport"` on `.forma-container`. The container is at least one viewport tall (`100dvh`) and centers its content in the block direction, for a page that is one task such as sign-in. Width still comes from `data-forma-width` or `--forma-container-width`. Content height in print. WI-0086, from FCR-002.
 
 ### Changed
@@ -30,6 +35,7 @@ Additive (QD-004: two new attributes; nothing removed or renamed). WI-0081 and W
 - `catalog/components/section.mjs`: a full-bleed example, the attribute, hook, state and guidance. `docs/MARKETING-SITES.md` names the opt-in.
 
 ### Tests
+- `tests/browser/breadth-capabilities.spec.mjs` with `tests/browser/fixture/breadth-capabilities.html`: stacked table at 320 and 1280 px, sort control reachable, total row, frame sizes, aligned card rows, axe and 200% text. WI-0095.
 - `tests/browser/round-3-defects.spec.mjs` with `tests/browser/fixture/round-3-defects.html`: hidden form, index, stack and grid; a layout list with and without `role="list"`; page width with visually hidden text in a wide table at 320 px; container gutter at 320 px; figures at 320 and 1280 px. All six fail against 1.6.0. WI-0094.
 - `tests/browser/container-fill.spec.mjs` with `tests/browser/fixture/container-fill.html`: content centered in the viewport at 320, 768 and 1280px; a container without the attribute unchanged; tall content scrolls with no clipping; no page overflow; axe.
 - `tests/browser/section-bleed.spec.mjs` with `tests/browser/fixture/section-bleed.html`: background at both viewport edges and content in the page column at 320, 768 and 1280px; no page overflow; a section without the attribute unchanged; forced colors.

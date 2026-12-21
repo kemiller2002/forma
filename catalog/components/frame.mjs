@@ -100,6 +100,7 @@ export default {
     hooks: {
       "forma-frame": "Figure wrapper with zero margin. Declares the ratio variable.",
       "forma-frame__media": "Box with `aspect-ratio: var(--forma-frame-ratio)` and hidden overflow.",
+      "data-forma-size": "Width of the frame: `thumbnail` (5rem), `small` (12rem) or `medium` (20rem), never wider than its column. Without it the frame fills its column. The ratio still comes from `--forma-frame-ratio`.",
       "--forma-frame-ratio": "Aspect ratio of the media box. Default 16 / 9."
     },
     keyboard: [],

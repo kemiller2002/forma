@@ -31,3 +31,36 @@
     </tbody>
   </table>
 </div>
+
+<!-- Stacked records and a total row (opt-in). When the region is narrower than
+     40rem each row becomes a record and each cell shows its data-label. -->
+<div class="forma-table-region" role="region" aria-labelledby="data-table-stack-caption" tabindex="0">
+  <table class="forma-table" data-forma-narrow="stack">
+    <caption id="data-table-stack-caption">Basket</caption>
+    <thead>
+      <tr>
+        <th scope="col">Item</th>
+        <th scope="col">Quantity</th>
+        <th scope="col" data-forma-align="end">Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" data-label="Item">Field notebook, ruled</th>
+        <td data-label="Quantity">2</td>
+        <td data-label="Price" data-forma-align="end">£18.00</td>
+      </tr>
+      <tr>
+        <th scope="row" data-label="Item">Pencil set</th>
+        <td data-label="Quantity">1</td>
+        <td data-label="Price" data-forma-align="end">£6.50</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr data-forma-row="total">
+        <th scope="row" colspan="2">Total</th>
+        <td data-label="Price" data-forma-align="end">£24.50</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

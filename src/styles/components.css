@@ -3335,6 +3335,10 @@
     --forma-frame-ratio: 16 / 9;
     margin: 0;
   }
+  /* Size (opt-in): without it the frame fills its column. */
+  .forma-frame[data-forma-size="thumbnail"] { inline-size: min(100%, 5rem); }
+  .forma-frame[data-forma-size="small"] { inline-size: min(100%, 12rem); }
+  .forma-frame[data-forma-size="medium"] { inline-size: min(100%, 20rem); }
   .forma-frame__media {
     aspect-ratio: var(--forma-frame-ratio);
     overflow: hidden;
@@ -6381,6 +6385,66 @@
   .forma-table > tbody > tr > th { font-weight: 600; }
 
   .forma-table > tbody > tr:last-child > :is(th, td) { border-block-end-width: 0; }
+
+  /* Total row (opt-in): the strongest line of the table, in tbody or tfoot. */
+  .forma-table tr[data-forma-row="total"] > :is(th, td) {
+    border-block-start: 2px solid var(--forma-color-border-functional);
+    border-block-end-width: 0;
+    color: var(--forma-color-text-heading);
+    font-size: 1.125em;
+    font-weight: 750;
+  }
+
+  /* Stacked records (opt-in): when the table's region is narrower than 40rem
+     each row becomes a record and each cell shows its data-label beside its
+     value. The region is measured, not the viewport, so a table in a narrow
+     pane stacks on a wide screen too. Header cells that hold a control (a
+     sort button) stay as a wrapping row above the records; the others are
+     hidden, because every cell then carries its own label. */
+  .forma-table-region:has(> .forma-table[data-forma-narrow="stack"]) { container-type: inline-size; }
+  @container (width < 40rem) {
+    .forma-table[data-forma-narrow="stack"],
+    .forma-table[data-forma-narrow="stack"] > :is(tbody, tfoot),
+    .forma-table[data-forma-narrow="stack"] > :is(tbody, tfoot) > tr { display: block; }
+    .forma-table[data-forma-narrow="stack"] > thead { display: block; }
+    .forma-table[data-forma-narrow="stack"] > thead > tr { display: flex; flex-wrap: wrap; }
+    .forma-table[data-forma-narrow="stack"] > thead > tr > th { border-block-end-width: 0; }
+    .forma-table[data-forma-narrow="stack"] > thead > tr > th:not(:has(button, a, input, select)) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .forma-table[data-forma-narrow="stack"] > thead:not(:has(button, a, input, select)) { border: 0; }
+    .forma-table[data-forma-narrow="stack"] > :is(tbody, tfoot) > tr {
+      container-type: inline-size;
+      padding-block: var(--forma-primitive-space-2, 0.5rem);
+      border-block-end: 2px solid var(--forma-color-border-functional);
+    }
+    .forma-table[data-forma-narrow="stack"] > :is(tbody, tfoot) > tr:last-child { border-block-end-width: 0; }
+    .forma-table[data-forma-narrow="stack"] > :is(tbody, tfoot) > tr > :is(th, td) {
+      display: grid;
+      grid-template-columns: minmax(6.5rem, 0.4fr) minmax(0, 1fr);
+      gap: 0.75rem;
+      block-size: auto;
+      border: 0;
+      text-align: start;
+    }
+    .forma-table[data-forma-narrow="stack"] > :is(tbody, tfoot) > tr > :is(th, td)[data-label]::before {
+      content: attr(data-label);
+      color: var(--forma-color-text-secondary);
+      font-size: 0.8125rem;
+      font-weight: 650;
+    }
+    .forma-table[data-forma-narrow="stack"] > :is(tbody, tfoot) > tr > :is(th, td):not([data-label]) { grid-template-columns: minmax(0, 1fr); }
+    /* Enlarged text: the label moves above the value (ULI-L05). */
+    @container (max-width: 16em) {
+      .forma-table[data-forma-narrow="stack"] > :is(tbody, tfoot) > tr > :is(th, td) { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+    }
+  }
 
   .forma-table [data-forma-align="end"] { text-align: end; }
 

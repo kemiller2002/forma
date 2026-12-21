@@ -150,4 +150,4 @@
 | WI-0092 | Select with data-each options shows the wrong data-bind-value under Limen 0.9.1 (holdouts H6, H9, H10) | complete |  | medium |
 | WI-0093 | Muted paragraph text in forma-card on the card-grid surface fails WCAG AA contrast (holdout H6) | complete |  | medium |
 | WI-0094 | Five Forma defects confirmed in holdout round 3: hidden attribute overridden, visually hidden text widens the page inside scrolling regions, list bullets on layout lists, container without gutter, figures breaking mid-number | complete |  | medium |
-| WI-0095 | Add the components holdout rounds 1 to 3 found missing (chart, stacked-record table, input affix, aligned card rows, timetable bands, drawn fork, toggle tile, frame size, step states, lozenge tones, row detail, total row, entry list, figures utility) and retest on fresh briefs | captured |  | medium |
+| WI-0095 | Add the components holdout rounds 1 to 3 found missing (chart, stacked-record table, input affix, aligned card rows, timetable bands, drawn fork, toggle tile, frame size, step states, lozenge tones, row detail, total row, entry list, figures utility) and retest on fresh briefs | ready |  | medium |

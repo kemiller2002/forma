@@ -637,6 +637,27 @@
     border-radius: 0;
   }
 
+  /* Aligned rows (opt-in): every card in a row of the grid shares the same
+     inner rows, so the second child of each card starts at one height, the
+     third at another, whatever wraps above them. The value is the number of
+     direct children each card has. */
+  .forma-card-grid[data-forma-rows="2"] { --forma-card-rows: 2; }
+  .forma-card-grid[data-forma-rows="3"] { --forma-card-rows: 3; }
+  .forma-card-grid[data-forma-rows="4"] { --forma-card-rows: 4; }
+  .forma-card-grid[data-forma-rows="5"] { --forma-card-rows: 5; }
+  .forma-card-grid[data-forma-rows="6"] { --forma-card-rows: 6; }
+  @supports (grid-template-rows: subgrid) {
+    .forma-card-grid[data-forma-rows] > :is(li, .forma-card),
+    .forma-card-grid[data-forma-rows] > li > .forma-card {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span var(--forma-card-rows);
+      align-content: start;
+    }
+    .forma-card-grid[data-forma-rows] > li > .forma-card { grid-row: 1 / -1; }
+    .forma-card-grid[data-forma-rows] .forma-card > * { min-inline-size: 0; }
+  }
+
   .forma-card[data-forma-tone="elevated"] { box-shadow: var(--forma-effect-shadow-raised); }
 
   /* A card sits on the secondary surface. Outside .forma-site, paragraphs take

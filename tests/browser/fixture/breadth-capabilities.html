@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capabilities added after the breadth holdouts</title>
+<link rel="stylesheet" href="/dist/marketing/forma-all.css">
+</head>
+<body>
+<main>
+  <div class="forma-container">
+    <h1>Capabilities added after the breadth holdouts</h1>
+
+    <div class="forma-table-region" id="stack-region" role="region" aria-label="Invoices" tabindex="0">
+      <table class="forma-table" id="stack-table" data-forma-narrow="stack">
+        <thead><tr>
+          <th scope="col" id="plain-header">Invoice</th>
+          <th scope="col" aria-sort="ascending" id="sort-header"><button type="button" id="sort-button">Supplier</button></th>
+          <th scope="col">Due</th>
+          <th scope="col" data-forma-align="end">Amount</th>
+          <th scope="col">Action</th>
+        </tr></thead>
+        <tbody>
+          <tr id="record-1">
+            <th scope="row" data-label="Invoice" id="cell-invoice">INV-2026-000184</th>
+            <td data-label="Supplier">Northgate Building Supplies and Timber Merchants</td>
+            <td data-label="Due">6 May 2026</td>
+            <td data-label="Amount" data-forma-align="end" id="cell-amount">£12,493.75</td>
+            <td><button type="button">Open <span class="forma-visually-hidden">invoice INV-2026-000184</span></button></td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="Invoice">INV-2026-000185</th>
+            <td data-label="Supplier">Harbour Electrical</td>
+            <td data-label="Due">9 May 2026</td>
+            <td data-label="Amount" data-forma-align="end">£310.00</td>
+            <td><button type="button">Open <span class="forma-visually-hidden">invoice INV-2026-000185</span></button></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr data-forma-row="total" id="total-row"><th scope="row" colspan="3">Total</th><td data-label="Amount" data-forma-align="end" id="total-amount">£12,803.75</td><td></td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <figure class="forma-frame" id="frame-default"><div class="forma-frame__media"><svg viewBox="0 0 16 9" role="img" aria-label="Placeholder"><rect width="16" height="9"/></svg></div></figure>
+    <figure class="forma-frame" id="frame-small" data-forma-size="small"><div class="forma-frame__media"><svg viewBox="0 0 16 9" role="img" aria-label="Placeholder"><rect width="16" height="9"/></svg></div></figure>
+    <figure class="forma-frame" id="frame-thumbnail" data-forma-size="thumbnail"><div class="forma-frame__media"><svg viewBox="0 0 16 9" role="img" aria-label="Placeholder"><rect width="16" height="9"/></svg></div></figure>
+
+    <ul class="forma-card-grid" id="aligned" data-forma-columns="3" data-forma-rows="3">
+      <li><article class="forma-card"><h2 class="forma-card__title" id="title-a">Hydrangea</h2><p id="price-a">£14.00</p><p><button type="button" id="action-a">Choose a pot size</button></p></article></li>
+      <li><article class="forma-card"><h2 class="forma-card__title" id="title-b">Climbing hydrangea for a shaded north-facing wall, three-year plant in a deep pot</h2><p id="price-b">£32.50</p><p><button type="button" id="action-b">Choose a pot size</button></p></article></li>
+      <li><article class="forma-card"><h2 class="forma-card__title">Fern</h2><p id="price-c">£8.00</p><p><button type="button" id="action-c">Choose a pot size</button></p></article></li>
+    </ul>
+    <ul class="forma-card-grid" id="unaligned" data-forma-columns="3">
+      <li><article class="forma-card"><h2 class="forma-card__title">Hydrangea</h2><p id="plain-price-a">£14.00</p></article></li>
+      <li><article class="forma-card"><h2 class="forma-card__title">Climbing hydrangea for a shaded north-facing wall, three-year plant in a deep pot</h2><p id="plain-price-b">£32.50</p></article></li>
+      <li><article class="forma-card"><h2 class="forma-card__title">Fern</h2><p>£8.00</p></article></li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>

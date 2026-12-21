@@ -143,7 +143,10 @@ export default {
       "forma-table": "The `table`: collapsed borders, tinted header, row separators, tabular numerals and logical text alignment.",
       "forma-table-region": "The scroll container: contains horizontal overflow and draws the outer border.",
       "data-forma-align": "`end` or `center` on a `th` or `td` aligns the cell's text; `end` suits numbers and flips in right-to-left writing.",
-      "data-forma-striped": "On the table: tints every second body row."
+      "data-forma-striped": "On the table: tints every second body row.",
+      "data-forma-narrow": "`stack` on the table: when its region is narrower than 40rem each row becomes a record and each cell shows its `data-label` beside its value (above it at very large text). Header cells that hold a control stay as a wrapping row; the others are hidden, so every cell needs a `data-label`. The region is measured, not the viewport.",
+      "data-label": "On a `td` or row `th` of a table with `data-forma-narrow=\"stack\"`: the column name shown with the value when the table is stacked.",
+      "data-forma-row": "`total` on a `tr` in `tbody` or `tfoot`: the strongest line of the table, with a heavier rule above it, larger and bolder text.",
     },
     keyboard: [
       { keys: "Tab", action: "Focuses the scroll region, then any links or buttons inside the cells." },
