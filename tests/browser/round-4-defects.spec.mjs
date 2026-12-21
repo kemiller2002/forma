@@ -110,12 +110,11 @@ test("an alert and a note take a tone in the status words", async ({ page }) => 
   expect(await style(page, "note-attention", "content", "::before")).toContain("!");
 });
 
-test("a progress bar marked done shows a tick and a taller bar; done=false does not", async ({ page }) => {
+test("a progress bar marked done shows a tick before its label; done=false does not", async ({ page }) => {
   await open(page, wide);
   expect(await style(page, "progress-done-label", "content", "::before")).toContain("✓");
   expect(await style(page, "progress-open-label", "content", "::before")).toBe("none");
-  const [done, open_] = [await box(page, "progress-done-bar"), await box(page, "progress-open-bar")];
-  expect(done.height).toBeGreaterThan(open_.height);
+  expect(await style(page, "progress-done-bar", "accentColor")).not.toBe(await style(page, "progress-open-bar", "accentColor"));
 });
 
 test("a link in a validation summary is at least 24px tall", async ({ page }) => {

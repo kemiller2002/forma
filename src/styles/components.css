@@ -1973,9 +1973,10 @@
 
   .forma-progress__label { font-weight: 700; }
 
-  /* Reached: a tick before the label and a bar in the success colour. */
+  /* Reached: a tick before the label and a bar in the success colour. The
+     bar keeps its height: a native progress bar's height is fixed in WebKit. */
   .forma-progress[data-forma-done]:not([data-forma-done="false"]) > .forma-progress__header > .forma-progress__label::before { content: "✓ "; }
-  .forma-progress[data-forma-done]:not([data-forma-done="false"]) > .forma-progress__bar { accent-color: var(--forma-color-status-success); block-size: 0.9rem; }
+  .forma-progress[data-forma-done]:not([data-forma-done="false"]) > .forma-progress__bar { accent-color: var(--forma-color-status-success); }
 
   .forma-progress__value {
     color: var(--forma-color-text-secondary, #555555);
