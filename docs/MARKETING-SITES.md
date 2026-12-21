@@ -353,7 +353,10 @@ Set `data-forma-layout="marketing|product|documentation"` on `.forma-site` to
 declare the page type.
 
 Surfaces use `data-forma-tone="surface|elevated|inverse"`. Text, link, label,
-and rule colors adapt to the tone automatically. Use one
+and rule colors adapt to the tone automatically. Add `data-forma-bleed="full"` to a
+toned `section.forma-section` that is a direct child of `.forma-site__main` to
+extend its background to both viewport edges; its content keeps the page
+column. Use one
 `data-forma-variant="primary"` action per hero, section, or CTA.
 
 ## 5. What belongs in local CSS?

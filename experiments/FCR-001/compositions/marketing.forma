@@ -73,14 +73,15 @@
 <div class="forma-facts__item"><dt>{term}</dt><dd><slot></slot></dd></div>
 </composition>
 
-<composition name="band" version="1.0.0" params="id title-id title eyebrow? tone? intro?">
-<section class="forma-section" id="{id}" data-forma-tone="{tone}" aria-labelledby="{title-id}">
+<composition name="band" version="1.1.0" params="id title-id title eyebrow? tone? bleed? intro? aside?">
+<section class="forma-section" id="{id}" data-forma-tone="{tone}" data-forma-bleed="{bleed}" aria-labelledby="{title-id}">
   <header class="forma-section-heading">
     <div class="forma-section-heading__text">
       <p class="forma-eyebrow" when="eyebrow">{eyebrow}</p>
       <h2 id="{title-id}">{title}</h2>
       <p when="intro">{intro}</p>
     </div>
+    <div class="forma-section-heading__aside" when="aside"><p>{aside}</p></div>
   </header>
   <slot></slot>
 </section>

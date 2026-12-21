@@ -4,11 +4,11 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "447406a11aedea14e55390bbf4fa93cfb9d945fda73dbc57833289514d7c41a7"
+      "sha256": "c62728f99cfd7eb9709cb1357abb723bb0d254106c29602dac379b47d10f1c4a"
     },
     {
       "path": "dist/marketing.css",
-      "sha256": "87886a8f89a45c6a3bb13b97e5264dc937ac43ede845ebfe70e39404278be2bc"
+      "sha256": "0ee51f6e7c046efcc82d4b6b118b8ac3c00780865248cfd51648f7ca3e6a7090"
     }
   ],
   "classes": {
@@ -6988,6 +6988,14 @@
         ],
         "forma-site-header": [
           "center"
+        ]
+      }
+    },
+    "data-forma-bleed": {
+      "source": "css",
+      "on": {
+        "forma-section": [
+          "full"
         ]
       }
     },

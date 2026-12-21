@@ -62,6 +62,27 @@
     padding-inline: min(calc(var(--forma-layout-block-space) * 2), 12.5vw);
   }
 
+  /* Full-bleed band (opt-in): the tone background reaches both viewport edges
+     while the content keeps the page column, so its text aligns with the
+     sections around it. The background is a spread shadow clipped to the
+     band's own block extent: paint only, so the page gains no scrollable
+     overflow and no wrapper element is needed. */
+  .forma-site .forma-section[data-forma-bleed="full"][data-forma-tone]:not([data-forma-tone="page"]) {
+    padding-inline: 0;
+    box-shadow: 0 0 0 100vmax var(--forma-tone-background);
+    clip-path: inset(0 -100vmax);
+  }
+
+  /* Forced colors and print remove the shadow, so the band is a bordered or
+     plain box again and needs its inline padding back. */
+  @media (forced-colors: active), print {
+    .forma-site .forma-section[data-forma-bleed="full"][data-forma-tone]:not([data-forma-tone="page"]) {
+      padding-inline: min(calc(var(--forma-layout-block-space) * 2), 12.5vw);
+      box-shadow: none;
+      clip-path: none;
+    }
+  }
+
   .forma-site .forma-section > * + * { margin-block-start: var(--forma-layout-stack-space); }
   .forma-site .forma-section > .forma-section-heading + * { margin-block-start: 0; }
 

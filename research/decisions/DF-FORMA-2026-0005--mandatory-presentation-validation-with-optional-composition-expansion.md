@@ -1,7 +1,7 @@
 ---
 id: DF-FORMA-2026-0005
 title: Make presentation validation the mandatory gate and keep composition expansion as an optional thin layer; do not start ecosystem migration
-status: draft
+status: accepted
 type: decision-record
 created: 2026-12-21
 updated: 2026-12-21
@@ -26,11 +26,21 @@ provenance:
         provider: anthropic
         model: unknown
         runtime: claude-code
+    EXE-20261221T083733795Z-89ff9d95:
+      operations: [modified]
+      at: 2026-12-21T08:37:34.760Z
+      actor:
+        kind: agent
+        id: anthropic/claude-code
+        provider: anthropic
+        model: unknown
+        runtime: claude-code
+      reason: "Owner accepted the decision in the working session on 2026-12-21; status draft to accepted"
 ---
 
 # DF-FORMA-2026-0005
 
-Status: **draft**, awaiting owner acceptance. Recorded by the agent that ran FCR-001.
+Status: **accepted** by the repository owner on 2026-12-21 (stated in the working session; pull request forma#233). Recorded by the agent that ran FCR-001.
 
 ## Decision
 

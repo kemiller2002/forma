@@ -1,6 +1,6 @@
 {
   "label": "f1",
-  "source": "fixtures/f1/out/index.html",
+  "source": "experiments/FCR-001/fixtures/f1/out/index.html",
   "projection": "none",
   "state": null,
   "browser": "chromium 158.0.8127.88",

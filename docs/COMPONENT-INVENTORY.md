@@ -8,8 +8,8 @@ checker (`npm run catalog:check`) fails when a canonical pattern or a public
 `.forma-*` block class is missing from this list.
 
 - Public components: **185** in **18** families
-- Rendered examples on the documentation site: **812** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **796** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **135** static specimens (rendered inert and labelled); **370** examples render no action control
+- Rendered examples on the documentation site: **813** (each component: canonical Basic + scenario examples + mobile examples)
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **796** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **136** static specimens (rendered inert and labelled); **370** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
 - Requirement-defined components not yet implemented: **17**
 
@@ -123,7 +123,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Priority stack | `<forma-priority-stack>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | focus-stage, responsive-grid, switcher, stack |
 | Rail | `<forma-rail>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | sidebar, focus-stage, switcher, workspace-shell |
 | Responsive grid | `<forma-responsive-grid>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | grid, mosaic, priority-stack, dashboard-grid |
-| Section | `<forma-section>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | component-defects.test.mjs | section-heading, container, hero, surface |
+| Section | `<forma-section>` | Layout primitives | implemented | complete | 5 | 1 | yes | yes | yes | component-defects.test.mjs | section-heading, container, hero, surface |
 | Separator | `<forma-separator>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | p0-components-css.test.mjs, p0-components.spec.mjs | stack, section, cluster |
 | Sidebar | `<forma-sidebar>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | composition.spec.mjs | rail, switcher, split-pane, workspace-shell |
 | Split | `<forma-split>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | switcher, hero, split-pane, container |
@@ -200,8 +200,8 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Documentation layout | `<forma-documentation-layout>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, marketing.spec.mjs | prose, marketing-shell, sidebar, rail |
 | Entry index | `<forma-entry-index>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | generic only | card-grid, steps, relationship-index |
 | Facts | `<forma-facts>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | generic only | card-grid, key-value-list, metric-card, hero |
-| Hero | `<forma-hero>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, marketing.spec.mjs | section-heading, facts, text-roles, split |
-| Marketing shell | `<forma-marketing-shell>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.test.mjs, application-ui.spec.mjs, marketing.spec.mjs, type-roles.spec.mjs | site-header, site-footer, skip-link, documentation-layout, workspace-shell |
+| Hero | `<forma-hero>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, presentation.test.mjs, marketing.spec.mjs | section-heading, facts, text-roles, split |
+| Marketing shell | `<forma-marketing-shell>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.test.mjs, application-ui.spec.mjs, marketing.spec.mjs, section-bleed.spec.mjs, type-roles.spec.mjs | site-header, site-footer, skip-link, documentation-layout, workspace-shell |
 | Prose | `<forma-prose>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | generic only | callout, code-sample, documentation-layout, measure |
 | Section heading | `<forma-section-heading>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | generic only | hero, section, text-roles |
 | Site footer | `<forma-site-footer>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, marketing.spec.mjs | site-header, marketing-shell, cta |

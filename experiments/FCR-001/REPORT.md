@@ -104,14 +104,51 @@ performance run was made for this slice.
 
 1. Hero `h1` breaks mid-word at 320 px ("implementatio/n.") and wraps to four lines at 1280.
 2. At 200% text and 320 px, card and section padding does not shrink, so body text breaks inside words.
-3. A toned section is inset, not full-bleed; there is no grid backdrop, copper accent or split heading.
-   The Studio page loses these. Owner approval or shared Forma capabilities are needed.
+3. A toned section was inset, not full-bleed. **Closed by WI-0081:** `data-forma-bleed="full"` (see the
+   addendum). Three other items first listed here were wrong; see correction C1.
 4. Nested `data-forma-theme` on a section gives an unreadable heading. Static validation passes it.
 5. No centred single-task layout: HelixNote needs a local `hn-auth`. No muted text class (92 uses in
    HelixNote). No danger button variant.
 6. Forma has no content model, so required child elements are unknown to the validator.
 7. The F2 validation message is visible before any input. Cause not investigated.
 8. The design-contract compatibility range is declared and not enforced.
+
+## Addendum, 2026-12-21: owner decisions and WI-0081
+
+The owner accepted DF-FORMA-2026-0005 and asked for the missing capabilities to be added to Forma.
+
+**Correction C1.** The first version of this report said the Forma rendition lost four things: the
+full-bleed band, the grid backdrop, the copper accent and the split heading. Checking each against Forma
+before adding anything showed only the first was a gap:
+
+- *Split heading*: already in Forma as `forma-section-heading__text` with `__aside`. The fixture had not
+  used it.
+- *Grid backdrop*: already supplied by the Echelon theme (`--forma-site-backdrop`) and present in every
+  capture. It is drawn at about 1% effective alpha by a recorded Visual Engineering rule
+  (REP-VE-COL-001), so it is nearly invisible next to the live site's 10% to 14% bronze grid.
+- *Copper primary action*: the marketing shell fills the primary action with a neutral tone on purpose
+  (catalog entry for button, "marketing action tone instead of the application accent"). A bronze primary
+  is a brand decision for the Echelon theme, not a missing Forma capability. Not changed.
+- *Full-bleed band*: a real gap. Added as `data-forma-bleed="full"` on a toned section.
+
+**What changed in Forma (WI-0081).** One opt-in attribute value in `src/marketing/layouts.css`, a catalog
+example and API entry, docs, an Unreleased changelog entry, and `tests/browser/section-bleed.spec.mjs`
+(9 tests, Chromium). A section without the attribute renders as before. No version bump or release.
+
+**Checks for WI-0081.** `npm run catalog:check`, `test:marketing` (43) and `test:css` (84) pass.
+`npm run site:check`: 711 of 714 passed on the first run. One failure was caused by this change (the new
+catalog example added a second `main` landmark to the documentation page) and is fixed. Two tooltip
+interaction tests timed out during the full parallel run and passed when rerun on their own; the change
+does not touch tooltip. The full 714-test run was not repeated after the fix; the three failed tests and
+the section tests were rerun and pass. Firefox and WebKit were not run.
+
+**Fixture F1 after the change.** Uses the full-bleed inverse band and the heading aside. Compiled output
+still equals canonical HTML; no overflow, contrast, clipping or small-target findings at 320/390/768/1280,
+at 200% text or in forced colours (`results/fixtures/f1-bleed-*.png`). The agent-trial pages in
+`results/trials/` predate this change.
+
+**FCR-R19 remains not passed.** The backdrop strength and the neutral primary action still differ from
+the live Studio site and are owner or theme decisions; no real route has been generated.
 
 ## Trust boundary
 
@@ -129,13 +166,15 @@ Node 24, this environment has 22; print was not evaluated).
 
 ## Next legal actions
 
-1. Owner decision on the visual gaps in item 3: add shared Forma capabilities, or approve the change.
+1. Owner decision on the two remaining differences from the live Studio site: backdrop strength and a
+   bronze primary action. Both belong to the Echelon theme, not to Forma.
 2. Wire `check` into Forma CI with external pins, then into Forma Studio's site build in audit mode.
 3. Rerun FCR-001 on the real Studio route; record FCR-R19 pass or fail.
 4. Only then FCR-002 on HelixNote, starting with a view contract and the two unlabelled inputs.
 
 ## Rollback
 
-Everything is additive: `tools/Presentation`, `tools/presentation-registry`, `experiments/FCR-001`,
-`tests/presentation.test.mjs`. No shipped Forma asset, pattern or consumer file changed. Removing those
-paths restores the starting state.
+The FCR-001 slice is additive: `tools/Presentation`, `tools/presentation-registry`,
+`experiments/FCR-001`, `tests/presentation.test.mjs`. WI-0081 adds one opt-in rule block to
+`src/marketing/layouts.css` with its catalog, docs and test files; reverting that commit restores Forma's
+shipped CSS exactly. No consumer file changed.

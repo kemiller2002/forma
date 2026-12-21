@@ -7,6 +7,19 @@ published as GitHub release tarballs
 and to npm. Earlier releases are described in `docs/CONSUMING-FORMA.md` and
 `HANDOFF.md`.
 
+## Unreleased
+
+Additive (QD-004: one new attribute value; nothing removed or renamed). WI-0081, from FCR-001. Opt-in: a section without the new attribute renders exactly as in 1.6.0. Not yet versioned or released.
+
+### Added
+- **Full-bleed band**: `data-forma-bleed="full"` on a toned `section.forma-section` inside `.forma-site`. The tone background reaches both viewport edges while the content keeps the page column. Painted with a spread shadow clipped to the band's block extent, so there is no wrapper element and no scrollable overflow. In forced colors and print the band is inset as before.
+
+### Changed
+- `catalog/components/section.mjs`: a full-bleed example, the attribute, hook, state and guidance. `docs/MARKETING-SITES.md` names the opt-in.
+
+### Tests
+- `tests/browser/section-bleed.spec.mjs` with `tests/browser/fixture/section-bleed.html`: background at both viewport edges and content in the page column at 320, 768 and 1280px; no page overflow; a section without the attribute unchanged; forced colors.
+
 ## 1.6.0
 
 Minor release (QD-004: a new attribute and two new element classes; nothing removed or renamed). WI-0078, forma#229. Opt-in: a site header without the new attribute renders exactly as in 1.5.0. Closes GAP-MKT-10.

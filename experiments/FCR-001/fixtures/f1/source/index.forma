@@ -15,7 +15,7 @@
       <fact term="Browser boundary">Limen</fact>
     </facts>
   </hero>
-  <band id="why" title-id="why-title" tone="inverse" eyebrow="Why this exists" title="Stop handing implementation teams a picture of an application." intro="A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit.">
+  <band id="why" title-id="why-title" tone="inverse" bleed="full" eyebrow="Why this exists" title="Stop handing implementation teams a picture of an application." aside="A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit.">
     <card-grid columns="3" label="What Forma Studio makes explicit">
       <card eyebrow="01" title="Real components"><p>The preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy.</p></card>
       <card eyebrow="02" title="Linked pages"><p>Pages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists.</p></card>

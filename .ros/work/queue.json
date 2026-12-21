@@ -1987,10 +1987,10 @@
       "description": null,
       "tags": [],
       "priority": "high",
-      "status": "captured",
+      "status": "ready",
       "attachments": [],
       "createdAt": "2026-12-21T08:31:40.000Z",
-      "updatedAt": "2026-12-21T08:31:40.000Z",
+      "updatedAt": "2026-12-21T08:37:32.000Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",
