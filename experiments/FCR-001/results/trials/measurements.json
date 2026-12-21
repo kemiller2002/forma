@@ -1,0 +1,14 @@
+{
+  "schema": "forma.fcr.agent-trials/1",
+  "fixture": "f1",
+  "source": "agent runtime usage reports; one total per run",
+  "unavailable": ["input tokens", "output tokens", "cached tokens", "cost"],
+  "runs": [
+    {"id": "a1", "arm": "A", "totalTokens": 122006, "toolUses": 12, "seconds": 108, "revisions": 0, "validatorErrors": 1, "validatorFindings": ["P023"]},
+    {"id": "a2", "arm": "A", "totalTokens": 110057, "toolUses": 16, "seconds": 93, "revisions": 0, "validatorErrors": 0, "validatorFindings": []},
+    {"id": "b1", "arm": "B", "totalTokens": 91648, "toolUses": 10, "seconds": 58, "revisions": 0, "validatorErrors": 0, "validatorFindings": []},
+    {"id": "b2", "arm": "B", "totalTokens": 91981, "toolUses": 10, "seconds": 64, "revisions": 0, "validatorErrors": 0, "validatorFindings": []},
+    {"id": "c1", "arm": "C", "totalTokens": 81356, "toolUses": 7, "seconds": 34, "revisions": 0, "validatorErrors": 0, "validatorFindings": []},
+    {"id": "c2", "arm": "C", "totalTokens": 79935, "toolUses": 6, "seconds": 31, "revisions": 0, "validatorErrors": 0, "validatorFindings": []}
+  ]
+}

@@ -1,0 +1,299 @@
+module Forma.Presentation.Program
+
+open System
+open System.Diagnostics
+open System.IO
+open System.Text.Json
+open System.Text.Json.Nodes
+open Forma.Presentation.Html
+open Forma.Presentation.Diagnostics
+open Forma.Presentation.Registry
+open Forma.Presentation.Policy
+open Forma.Presentation.Validate
+open Forma.Presentation.Expand
+
+let private version = "0.1.0"
+
+let private usage =
+    """forma-presentation 0.1.0: validate canonical Forma HTML, or compile restricted .forma source to it
+
+  registry  --hooks FILE --patterns DIR... --out FILE         build the presentation registry
+  check     PATH... --registry FILE --policy FILE           validate HTML files or deploy directories
+  compile   SOURCE... --lib FILE... --registry FILE --policy FILE --out DIR
+  verify    --manifest FILE [--lib FILE...] --registry FILE --policy FILE
+  describe  CLASS --registry FILE                           one component's classes, attributes and patterns
+  find      TERM --registry FILE                            component names containing TERM
+
+  --json                   machine-readable output (forma.diagnostics/1)
+  --audit                  report findings but exit 0 (check only)
+  --registry-sha256 HEX    pin supplied by the protected build
+  --policy-sha256 HEX      pin supplied by the protected build
+  --asset-root DIR         resolve policy assets here and verify their digests
+
+Exit codes: 0 clean, 2 invalid arguments, 3 findings."""
+
+type private Args = { Positional: string list; Options: Map<string, string list> }
+
+let private flags = set [ "--json"; "--audit" ]
+
+let rec private parseArgs (args: string list) (acc: Args) : Args =
+    match args with
+    | [] -> { acc with Positional = List.rev acc.Positional }
+    | flag :: rest when flags.Contains flag -> parseArgs rest { acc with Options = acc.Options.Add(flag, []) }
+    | name :: value :: rest when name.StartsWith "--" ->
+        let existing = Map.tryFind name acc.Options |> Option.defaultValue []
+        parseArgs rest { acc with Options = acc.Options.Add(name, existing @ [ value ]) }
+    | value :: rest -> parseArgs rest { acc with Positional = value :: acc.Positional }
+
+let private one (args: Args) name = Map.tryFind name args.Options |> Option.bind List.tryHead
+let private many (args: Args) name = Map.tryFind name args.Options |> Option.defaultValue []
+let private has (args: Args) name = args.Options.ContainsKey name
+
+let private jsonOptions = JsonSerializerOptions(WriteIndented = true)
+let private writeJson (node: JsonNode) = node.ToJsonString jsonOptions
+
+let private emit (args: Args) (diagnostics: Diagnostic list) : int =
+    if has args "--json" then printfn "%s" (writeJson (report ("forma-presentation " + version) diagnostics))
+    else
+        diagnostics |> List.iter (text >> eprintfn "%s")
+        let count severity = diagnostics |> List.filter (fun d -> d.Severity = severity) |> List.length
+        eprintfn "%d error(s), %d warning(s)" (count Error) (count Warning)
+    if hasErrors diagnostics && not (has args "--audit") then 3 else 0
+
+let private origin file = { File = file; Line = 1; Column = 1; Via = [] }
+
+/// Loads the registry and policy and checks the pins a protected build supplies.
+let private trust (args: Args) : (Context * Diagnostic list) option =
+    match one args "--registry", one args "--policy" with
+    | Some registryPath, Some policyPath ->
+        let registry = Registry.load registryPath
+        let policy = Policy.load policyPath
+        let pin name actual subject path =
+            match one args name with
+            | Some expected when expected <> actual ->
+                [ finding "FORMA-P040" Error (origin path) "" "presentation-policy/1#pins" (sprintf "%s digest %s does not match the pin %s supplied by the build." subject actual expected)
+                      "The registry and policy are changed only through a reviewed release; restore the pinned file." ]
+            | _ -> []
+        let declared =
+            if policy.RegistrySha256 <> "" && policy.RegistrySha256 <> registry.Digest then
+                [ finding "FORMA-P040" Error (origin policyPath) "" "presentation-policy/1#pins" (sprintf "The policy pins registry %s but the registry supplied is %s." policy.RegistrySha256 registry.Digest)
+                      "Upgrade the policy pin together with the Forma release, in a reviewed change." ]
+            else []
+        let ctx = { Registry = registry; Policy = policy; Today = DateTime.UtcNow.ToString "yyyy-MM-dd"; AssetRoot = one args "--asset-root" }
+        Some(ctx, declared @ pin "--registry-sha256" registry.Digest "Registry" registryPath @ pin "--policy-sha256" policy.Digest "Policy" policyPath)
+    | _ -> None
+
+let private checkFile (ctx: Context) (path: string) : Diagnostic list =
+    let ctx = { ctx with AssetRoot = ctx.AssetRoot |> Option.orElse (Path.GetDirectoryName(Path.GetFullPath path) |> Option.ofObj) }
+    validate ctx (parse path (File.ReadAllText path))
+
+/// A deploy directory: every HTML file is checked and every stylesheet must be named by the policy.
+let private checkDirectory (ctx: Context) (root: string) : Diagnostic list =
+    let files pattern = Directory.GetFiles(root, pattern, SearchOption.AllDirectories) |> Array.sort |> List.ofArray
+    let relative (path: string) = Path.GetRelativePath(root, path).Replace('\\', '/')
+    let allowed = ctx.Policy.Stylesheets |> List.map (fun s -> s.Href.TrimStart('.', '/')) |> Set.ofList
+    let stray =
+        files "*.css"
+        |> List.filter (fun path -> not (allowed.Contains(relative path)))
+        |> List.map (fun path ->
+            finding "FORMA-P044" Error (origin path) "" "presentation-policy/1#stylesheets" (sprintf "Stylesheet file '%s' is in the deploy directory but not named by the policy." (relative path))
+                "Remove it. Application CSS needs a reviewed policy entry.")
+    stray @ (files "*.html" |> List.collect (checkFile { ctx with AssetRoot = Some root }))
+
+let private runCheck (args: Args) : int =
+    match trust args with
+    | None -> eprintfn "%s" usage; 2
+    | Some(ctx, pins) ->
+        let findings = args.Positional |> List.collect (fun path -> if Directory.Exists path then checkDirectory ctx path else checkFile ctx path)
+        emit args (pins @ findings)
+
+let private assetElements (policy: Policy) (nodes: Node list) : Node list =
+    let synthetic tag attrs = Element { Tag = tag; Attrs = attrs; Children = []; Origin = origin policy.Path }
+    let rec map (nodes: Node list) =
+        nodes
+        |> List.collect (function
+            | Element e when e.Tag = "policy-stylesheets" -> policy.Stylesheets |> List.map (fun s -> synthetic "link" [ "rel", Some "stylesheet"; "href", Some s.Href ])
+            | Element e when e.Tag = "policy-scripts" -> policy.Scripts |> List.map (fun s -> synthetic "script" [ "type", Some "module"; "src", Some s.Href ])
+            | Element e -> [ Element { e with Children = map e.Children } ]
+            | other -> [ other ])
+    map nodes
+
+let private loadLibraries (paths: string list) : Library * Diagnostic list =
+    let loaded = paths |> List.map (fun path -> loadLibrary path (File.ReadAllText path))
+    let compositions = loaded |> List.collect fst
+    let duplicates =
+        compositions
+        |> List.groupBy (fun c -> c.Name)
+        |> List.filter (fun (_, group) -> group.Length > 1)
+        |> List.map (fun (name, group) -> finding "FORMA-C009" Error group.[1].Origin ("composition " + name) "forma-source/1" (sprintf "Composition '%s' is defined more than once." name) "Give each composition one definition.")
+    compositions |> List.map (fun c -> c.Name, c) |> Map.ofList, (loaded |> List.collect snd) @ duplicates
+
+/// Compiles one source to HTML text and findings. Findings on expanded nodes name the composition they came through.
+let private compileSource (ctx: Context) (library: Library) (path: string) : string * Diagnostic list =
+    let nodes, expansion = expand library [] false (parse path (File.ReadAllText path))
+    let nodes = assetElements ctx.Policy nodes |> List.filter (function Text t when t.Trim() = "" -> false | _ -> true)
+    let located (d: Diagnostic) = d
+    let isDocument = nodes |> List.exists (function Element e -> e.Tag = "html" | _ -> false)
+    let html = (if isDocument then "<!doctype html>\n" else "") + (write nodes).Trim() + "\n"
+    html, expansion @ (validate ctx nodes |> List.map located)
+
+let private manifestJson (ctx: Context) (libraries: string list) (root: string) (compiled: (string * string * string) list) : JsonNode =
+    let entry (path: string) (digest: string) =
+        let o = JsonObject()
+        o.["path"] <- JsonValue.Create(path.Replace('\\', '/'))
+        o.["sha256"] <- JsonValue.Create digest
+        o :> JsonNode
+    let entries (nodes: JsonNode list) = Json.array nodes
+    let o = JsonObject()
+    o.["schema"] <- JsonValue.Create "forma.build-manifest/1"
+    o.["compiler"] <- JsonValue.Create version
+    o.["forma"] <- JsonValue.Create ctx.Registry.Forma
+    o.["registrySha256"] <- JsonValue.Create ctx.Registry.Digest
+    o.["policySha256"] <- JsonValue.Create ctx.Policy.Digest
+    o.["libraries"] <- entries (libraries |> List.map (fun l -> entry (Path.GetRelativePath(root, l)) (sha256File l)))
+    o.["sources"] <- entries (compiled |> List.map (fun (source, _, _) -> entry (Path.GetRelativePath(root, source)) (sha256File source)))
+    o.["outputs"] <- entries (compiled |> List.map (fun (_, output, html) -> entry output (sha256 html)))
+    o
+
+let private outputName (source: string) = (Path.GetFileNameWithoutExtension(source: string) |> string) + ".html"
+
+let private runCompile (args: Args) : int =
+    match trust args, one args "--out" with
+    | Some(ctx, pins), Some outDir ->
+        let clock = Stopwatch.StartNew()
+        let libraries = many args "--lib"
+        let library, libraryFindings = loadLibraries libraries
+        let compiled = args.Positional |> List.map (fun source -> source, compileSource ctx library source)
+        let findings = pins @ libraryFindings @ (compiled |> List.collect (snd >> snd))
+        if hasErrors findings then
+            // Fail closed: nothing is written, and a previous output directory is left untouched.
+            emit args findings |> ignore
+            eprintfn "No output written."
+            3
+        else
+            let staging = outDir.TrimEnd('/', '\\') + ".staging"
+            if Directory.Exists staging then Directory.Delete(staging, true)
+            Directory.CreateDirectory staging |> ignore
+            let outputs = compiled |> List.map (fun (source, (html, _)) -> source, outputName source, html)
+            outputs |> List.iter (fun (_, name, html) -> File.WriteAllText(Path.Combine(staging, name), html))
+            File.WriteAllText(Path.Combine(staging, "forma.build.json"), writeJson (manifestJson ctx libraries (Directory.GetCurrentDirectory()) outputs) + "\n")
+            // Keep assets a previous build or install placed beside the pages.
+            if Directory.Exists outDir then
+                Directory.GetFileSystemEntries outDir
+                |> Array.filter (fun entry -> not (File.Exists(Path.Combine(staging, (Path.GetFileName(entry: string) |> string)))) && Path.GetExtension entry <> ".html")
+                |> Array.iter (fun entry -> Directory.Move(entry, Path.Combine(staging, (Path.GetFileName(entry: string) |> string))))
+                Directory.Delete(outDir, true)
+            Directory.Move(staging, outDir)
+            let code = emit args findings
+            eprintfn "Compiled %d source(s) to %s in %d ms." outputs.Length outDir clock.ElapsedMilliseconds
+            code
+    | _ -> eprintfn "%s" usage; 2
+
+let private runVerify (args: Args) : int =
+    match trust args, one args "--manifest" with
+    | Some(ctx, pins), Some manifestPath ->
+        let manifest = Json.parse (File.ReadAllText manifestPath)
+        let outDir = Path.GetDirectoryName(Path.GetFullPath manifestPath) |> Option.ofObj |> Option.defaultValue "."
+        let str = Json.str
+        let entries (name: string) = Json.items manifest.[name] |> List.map (fun e -> str e.["path"], str e.["sha256"])
+        let tamper file message fix = finding "FORMA-P042" Error (origin file) "" "forma.build-manifest/1" message fix
+        // The manifest names the libraries the build used. Verification rebuilds with those unless
+        // the caller supplies them, and refuses a library that changed after the build either way.
+        let recordedLibraries = entries "libraries"
+        let libraryPaths = match many args "--lib" with | [] -> recordedLibraries |> List.map fst | given -> given
+        let libraryTamper =
+            recordedLibraries
+            |> List.collect (fun (path, digest) ->
+                if not (File.Exists path) then [ tamper path "A composition library named by the manifest is missing." "Restore the library." ]
+                elif sha256File path <> digest then [ tamper path "A composition library changed after the build." "Rebuild in the protected pipeline." ]
+                else [])
+        let library, libraryFindings = loadLibraries libraryPaths
+        let pinsMatch =
+            [ (if str manifest.["registrySha256"] <> ctx.Registry.Digest then [ tamper manifestPath "The build used a different registry than the one supplied." "Rebuild from the pinned registry." ] else [])
+              (if str manifest.["policySha256"] <> ctx.Policy.Digest then [ tamper manifestPath "The build used a different policy than the one supplied." "Rebuild from the pinned policy." ] else []) ]
+            |> List.concat
+        let rebuilt =
+            entries "sources"
+            |> List.collect (fun (source, digest) ->
+                if not (File.Exists source) then [ tamper source "A source named by the manifest is missing." "Restore the source." ]
+                elif sha256File source <> digest then [ tamper source "The source changed after the build." "Rebuild in the protected pipeline." ]
+                else
+                    let html, findings = compileSource ctx library source
+                    let output = Path.Combine(outDir, outputName source)
+                    let recorded = entries "outputs" |> List.tryFind (fun (path, _) -> path = outputName source) |> Option.map snd
+                    findings
+                    @ (if not (File.Exists output) then [ tamper output "A generated page is missing." "Rebuild." ]
+                       elif File.ReadAllText output <> html || recorded <> Some(sha256 html) then
+                           [ tamper output "The generated page differs from a clean rebuild of its source." "Generated HTML is never edited by hand; change the source and rebuild." ]
+                       else []))
+        let expected = entries "outputs" |> List.map fst |> Set.ofList
+        let foreign =
+            Directory.GetFiles(outDir, "*.html", SearchOption.AllDirectories)
+            |> Array.sort
+            |> List.ofArray
+            |> List.filter (fun path -> not (expected.Contains(Path.GetRelativePath(outDir, path).Replace('\\', '/'))))
+            |> List.map (fun path -> finding "FORMA-P043" Error (origin path) "" "forma.build-manifest/1" "This page was not produced by the build." "Pages reach deployment only through the compiler. Remove it or add its source.")
+        emit args (pins @ libraryTamper @ libraryFindings @ pinsMatch @ rebuilt @ foreign)
+    | _ -> eprintfn "%s" usage; 2
+
+let private runRegistry (args: Args) : int =
+    match one args "--hooks", many args "--patterns", one args "--out" with
+    | Some hooks, (_ :: _ as patterns), Some out ->
+        let registry = Registry.build hooks patterns
+        File.WriteAllText(out, writeJson registry + "\n")
+        let loaded = Registry.load out
+        eprintfn "Registry for Forma %s: %d classes, %d attributes, sha256 %s" loaded.Forma loaded.Classes.Count loaded.Attributes.Count loaded.Digest
+        0
+    | _ -> eprintfn "%s" usage; 2
+
+let private strings = Json.strings
+
+let private runDescribe (args: Args) : int =
+    match args.Positional, one args "--registry" with
+    | [ name ], Some registryPath ->
+        let registry = Registry.load registryPath
+        let root = rootOf name
+        let members = registry.Classes |> Map.toList |> List.filter (fun (_, info) -> info.Root = root)
+        if members.IsEmpty then
+            eprintfn "No component '%s'. Nearest: %s" name (String.concat ", " (nearest registry name))
+            3
+        else
+            let o = JsonObject()
+            o.["component"] <- JsonValue.Create root
+            o.["forma"] <- JsonValue.Create registry.Forma
+            let classes = JsonObject()
+            members |> List.iter (fun (className, info) -> classes.[className] <- strings info.Tags)
+            o.["classes"] <- classes
+            let attributes = JsonObject()
+            registry.Attributes
+            |> Map.toList
+            |> List.choose (fun (attribute, info) -> Map.tryFind root info.Values |> Option.map (fun values -> attribute, values))
+            |> List.iter (fun (attribute, values) -> attributes.[attribute] <- strings values)
+            o.["attributes"] <- attributes
+            o.["patterns"] <- strings (members |> List.collect (fun (_, info) -> info.Patterns) |> List.distinct |> List.map ((+) "patterns/"))
+            printfn "%s" (writeJson o)
+            0
+    | _ -> eprintfn "%s" usage; 2
+
+let private runFind (args: Args) : int =
+    match args.Positional, one args "--registry" with
+    | [ term ], Some registryPath ->
+        let registry = Registry.load registryPath
+        registry.Classes |> Map.toList |> List.filter (fun (name, info) -> info.Kind = "root" && name.Contains term) |> List.iter (fst >> printfn "%s")
+        0
+    | _ -> eprintfn "%s" usage; 2
+
+[<EntryPoint>]
+let main argv =
+    match List.ofArray argv with
+    | command :: rest ->
+        let args = parseArgs rest { Positional = []; Options = Map.empty }
+        match command with
+        | "registry" -> runRegistry args
+        | "check" -> runCheck args
+        | "compile" -> runCompile args
+        | "verify" -> runVerify args
+        | "describe" -> runDescribe args
+        | "find" -> runFind args
+        | _ -> eprintfn "%s" usage; 2
+    | [] -> eprintfn "%s" usage; 2

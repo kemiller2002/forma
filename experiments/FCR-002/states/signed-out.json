@@ -1,0 +1,1 @@
+{"announcement": "", "checking": false, "signedOut": true, "signedIn": false, "loginGoogleUrl": "http://localhost:5002/auth/login-google", "loginMicrosoftUrl": "http://localhost:5002/auth/login-microsoft"}

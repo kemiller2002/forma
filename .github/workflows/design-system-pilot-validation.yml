@@ -62,6 +62,9 @@ jobs:
       - name: Validate CSS sources, built CSS and contrast pairs
         run: npm run test:css
 
+      - name: Validate presentation enforcement (registry, validator, composition expander)
+        run: npm run test:presentation
+
       - name: Validate the forma- namespace (codemod, guard, tree check)
         run: |
           npm run test:namespace

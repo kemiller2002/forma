@@ -1,0 +1,22 @@
+[
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/helix-base/index.html@experiments/FCR-002/states/checking.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/helix-base/index.html@experiments/FCR-002/states/checking.json",
+    "width": 1280,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/helix-base/index.html@experiments/FCR-002/states/signed-out.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/helix-base/index.html@experiments/FCR-002/states/signed-out.json",
+    "width": 1280,
+    "violations": []
+  }
+]

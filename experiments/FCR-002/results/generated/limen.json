@@ -1,0 +1,636 @@
+{
+  "engine": "stand-in transport returning a fixed projection; not HelixNote's F# engine",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "runs": [
+    {
+      "state": "boot-pre-runtime",
+      "boot": "pre-runtime",
+      "view": null,
+      "widths": [
+        {
+          "width": 320,
+          "rendered": {
+            "startup": {
+              "hidden": false,
+              "state": "starting",
+              "status": true,
+              "problem": false,
+              "noscript": false
+            },
+            "alerts": [],
+            "kernel": null,
+            "templatesLeft": 2,
+            "mains": 0,
+            "mainIds": [],
+            "text": "HelixNote Starting HelixNote",
+            "statuses": [
+              "Starting HelixNote"
+            ],
+            "links": [],
+            "viewport": {
+              "width": 320,
+              "height": 800
+            },
+            "overflowX": 0,
+            "content": {
+              "left": 103,
+              "top": 335,
+              "width": 115,
+              "height": 29
+            }
+          },
+          "axe": [],
+          "keyboard": [],
+          "engine": {
+            "messageKinds": null,
+            "lastMessage": null,
+            "diagnostics": null
+          },
+          "consoleErrors": []
+        },
+        {
+          "width": 1280,
+          "rendered": {
+            "startup": {
+              "hidden": false,
+              "state": "starting",
+              "status": true,
+              "problem": false,
+              "noscript": false
+            },
+            "alerts": [],
+            "kernel": null,
+            "templatesLeft": 2,
+            "mains": 0,
+            "mainIds": [],
+            "text": "HelixNote Starting HelixNote",
+            "statuses": [
+              "Starting HelixNote"
+            ],
+            "links": [],
+            "viewport": {
+              "width": 1280,
+              "height": 800
+            },
+            "overflowX": 0,
+            "content": {
+              "left": 583,
+              "top": 348,
+              "width": 115,
+              "height": 29
+            }
+          },
+          "axe": [],
+          "keyboard": [],
+          "engine": {
+            "messageKinds": null,
+            "lastMessage": null,
+            "diagnostics": null
+          },
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "boot-failed",
+      "boot": "failed",
+      "view": null,
+      "widths": [
+        {
+          "width": 320,
+          "rendered": {
+            "startup": {
+              "hidden": false,
+              "state": "failed",
+              "status": false,
+              "problem": true,
+              "noscript": false
+            },
+            "alerts": [
+              "HelixNote could not start. Nothing you entered has been lost. Reload the page to try again. Reload"
+            ],
+            "kernel": "faulted",
+            "templatesLeft": 2,
+            "mains": 0,
+            "mainIds": [],
+            "text": "HelixNote HelixNote could not start. Nothing you entered has been lost. Reload the page to try again. Reload",
+            "statuses": [],
+            "links": [
+              {
+                "text": "Reload",
+                "href": ""
+              }
+            ],
+            "viewport": {
+              "width": 320,
+              "height": 800
+            },
+            "overflowX": 0,
+            "content": {
+              "left": 103,
+              "top": 286,
+              "width": 115,
+              "height": 29
+            }
+          },
+          "axe": [],
+          "keyboard": [
+            "Reload"
+          ],
+          "engine": {
+            "messageKinds": [],
+            "lastMessage": null,
+            "diagnostics": [
+              {
+                "kind": "BridgeError",
+                "verdict": null,
+                "phase": "dispatch",
+                "detail": "Error: stand-in: the engine could not be loaded"
+              }
+            ]
+          },
+          "consoleErrors": []
+        },
+        {
+          "width": 1280,
+          "rendered": {
+            "startup": {
+              "hidden": false,
+              "state": "failed",
+              "status": false,
+              "problem": true,
+              "noscript": false
+            },
+            "alerts": [
+              "HelixNote could not start. Nothing you entered has been lost. Reload the page to try again. Reload"
+            ],
+            "kernel": "faulted",
+            "templatesLeft": 2,
+            "mains": 0,
+            "mainIds": [],
+            "text": "HelixNote HelixNote could not start. Nothing you entered has been lost. Reload the page to try again. Reload",
+            "statuses": [],
+            "links": [
+              {
+                "text": "Reload",
+                "href": ""
+              }
+            ],
+            "viewport": {
+              "width": 1280,
+              "height": 800
+            },
+            "overflowX": 0,
+            "content": {
+              "left": 583,
+              "top": 299,
+              "width": 115,
+              "height": 29
+            }
+          },
+          "axe": [],
+          "keyboard": [
+            "Reload"
+          ],
+          "engine": {
+            "messageKinds": [],
+            "lastMessage": null,
+            "diagnostics": [
+              {
+                "kind": "BridgeError",
+                "verdict": null,
+                "phase": "dispatch",
+                "detail": "Error: stand-in: the engine could not be loaded"
+              }
+            ]
+          },
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "boot-no-script",
+      "boot": "no-script",
+      "view": null,
+      "widths": [
+        {
+          "width": 320,
+          "rendered": {
+            "startup": {
+              "hidden": false,
+              "state": "starting",
+              "status": false,
+              "problem": false,
+              "noscript": true
+            },
+            "alerts": [],
+            "kernel": null,
+            "templatesLeft": 2,
+            "mains": 0,
+            "mainIds": [],
+            "text": "HelixNote HelixNote needs JavaScript and WebAssembly. Turn them on in your browser settings, then reload this page.",
+            "statuses": [],
+            "links": [],
+            "viewport": {
+              "width": 320,
+              "height": 800
+            },
+            "overflowX": 0,
+            "content": {
+              "left": 102,
+              "top": 309,
+              "width": 115,
+              "height": 29
+            }
+          },
+          "axe": "not run: axe needs page scripting, which this scenario turns off",
+          "keyboard": [],
+          "engine": {
+            "messageKinds": null,
+            "lastMessage": null,
+            "diagnostics": null
+          },
+          "consoleErrors": []
+        },
+        {
+          "width": 1280,
+          "rendered": {
+            "startup": {
+              "hidden": false,
+              "state": "starting",
+              "status": false,
+              "problem": false,
+              "noscript": true
+            },
+            "alerts": [],
+            "kernel": null,
+            "templatesLeft": 2,
+            "mains": 0,
+            "mainIds": [],
+            "text": "HelixNote HelixNote needs JavaScript and WebAssembly. Turn them on in your browser settings, then reload this page.",
+            "statuses": [],
+            "links": [],
+            "viewport": {
+              "width": 1280,
+              "height": 800
+            },
+            "overflowX": 0,
+            "content": {
+              "left": 582,
+              "top": 335,
+              "width": 115,
+              "height": 29
+            }
+          },
+          "axe": "not run: axe needs page scripting, which this scenario turns off",
+          "keyboard": [],
+          "engine": {
+            "messageKinds": null,
+            "lastMessage": null,
+            "diagnostics": null
+          },
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "checking",
+      "boot": "ok",
+      "view": {
+        "announcement": "",
+        "checking": true,
+        "signedOut": false,
+        "signedIn": false
+      },
+      "widths": [
+        {
+          "width": 320,
+          "rendered": {
+            "startup": {
+              "hidden": true,
+              "state": "starting",
+              "status": false,
+              "problem": false,
+              "noscript": false
+            },
+            "alerts": [],
+            "kernel": "running",
+            "templatesLeft": 0,
+            "mains": 1,
+            "mainIds": [
+              "main-content"
+            ],
+            "text": "HelixNote Checking your session",
+            "statuses": [
+              "Checking your session"
+            ],
+            "links": [],
+            "viewport": {
+              "width": 320,
+              "height": 800
+            },
+            "overflowX": 0,
+            "content": {
+              "left": 103,
+              "top": 365,
+              "width": 115,
+              "height": 29
+            }
+          },
+          "axe": [],
+          "keyboard": [],
+          "engine": {
+            "messageKinds": [
+              "Initialize",
+              "CapabilityFact"
+            ],
+            "lastMessage": {
+              "kind": "CapabilityFact",
+              "capability": "limen.events",
+              "version": 1,
+              "fact": {
+                "name": "key",
+                "type": "keydown",
+                "modifiers": {
+                  "alt": false,
+                  "ctrl": false,
+                  "meta": false,
+                  "shift": false
+                },
+                "keyboard": {
+                  "key": "?",
+                  "code": "Slash",
+                  "repeat": false,
+                  "composing": false
+                }
+              }
+            },
+            "diagnostics": [
+              {
+                "kind": "Handshake",
+                "verdict": "Compatible",
+                "phase": null,
+                "detail": null
+              }
+            ]
+          },
+          "consoleErrors": []
+        },
+        {
+          "width": 1280,
+          "rendered": {
+            "startup": {
+              "hidden": true,
+              "state": "starting",
+              "status": false,
+              "problem": false,
+              "noscript": false
+            },
+            "alerts": [],
+            "kernel": "running",
+            "templatesLeft": 0,
+            "mains": 1,
+            "mainIds": [
+              "main-content"
+            ],
+            "text": "HelixNote Checking your session",
+            "statuses": [
+              "Checking your session"
+            ],
+            "links": [],
+            "viewport": {
+              "width": 1280,
+              "height": 800
+            },
+            "overflowX": 0,
+            "content": {
+              "left": 583,
+              "top": 365,
+              "width": 115,
+              "height": 29
+            }
+          },
+          "axe": [],
+          "keyboard": [],
+          "engine": {
+            "messageKinds": [
+              "Initialize",
+              "CapabilityFact"
+            ],
+            "lastMessage": {
+              "kind": "CapabilityFact",
+              "capability": "limen.events",
+              "version": 1,
+              "fact": {
+                "name": "key",
+                "type": "keydown",
+                "modifiers": {
+                  "alt": false,
+                  "ctrl": false,
+                  "meta": false,
+                  "shift": false
+                },
+                "keyboard": {
+                  "key": "?",
+                  "code": "Slash",
+                  "repeat": false,
+                  "composing": false
+                }
+              }
+            },
+            "diagnostics": [
+              {
+                "kind": "Handshake",
+                "verdict": "Compatible",
+                "phase": null,
+                "detail": null
+              }
+            ]
+          },
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "signed-out",
+      "boot": "ok",
+      "view": {
+        "announcement": "",
+        "checking": false,
+        "signedOut": true,
+        "signedIn": false,
+        "loginGoogleUrl": "http://localhost:5002/auth/login-google",
+        "loginMicrosoftUrl": "http://localhost:5002/auth/login-microsoft"
+      },
+      "widths": [
+        {
+          "width": 320,
+          "rendered": {
+            "startup": {
+              "hidden": true,
+              "state": "starting",
+              "status": false,
+              "problem": false,
+              "noscript": false
+            },
+            "alerts": [],
+            "kernel": "running",
+            "templatesLeft": 0,
+            "mains": 1,
+            "mainIds": [
+              "main-content"
+            ],
+            "text": "HelixNote Sign in to access your health information Sign in with Google Sign in with Microsoft",
+            "statuses": [],
+            "links": [
+              {
+                "text": "Sign in with Google",
+                "href": "http://localhost:5002/auth/login-google"
+              },
+              {
+                "text": "Sign in with Microsoft",
+                "href": "http://localhost:5002/auth/login-microsoft"
+              }
+            ],
+            "viewport": {
+              "width": 320,
+              "height": 800
+            },
+            "overflowX": 0,
+            "content": {
+              "left": 16,
+              "top": 263,
+              "width": 288,
+              "height": 275
+            }
+          },
+          "axe": [],
+          "keyboard": [
+            "Sign in with Google",
+            "Sign in with Microsoft"
+          ],
+          "engine": {
+            "messageKinds": [
+              "Initialize",
+              "CapabilityFact"
+            ],
+            "lastMessage": {
+              "kind": "CapabilityFact",
+              "capability": "limen.events",
+              "version": 1,
+              "fact": {
+                "name": "key",
+                "type": "keydown",
+                "modifiers": {
+                  "alt": false,
+                  "ctrl": false,
+                  "meta": false,
+                  "shift": false
+                },
+                "keyboard": {
+                  "key": "?",
+                  "code": "Slash",
+                  "repeat": false,
+                  "composing": false
+                }
+              }
+            },
+            "diagnostics": [
+              {
+                "kind": "Handshake",
+                "verdict": "Compatible",
+                "phase": null,
+                "detail": null
+              }
+            ]
+          },
+          "consoleErrors": []
+        },
+        {
+          "width": 1280,
+          "rendered": {
+            "startup": {
+              "hidden": true,
+              "state": "starting",
+              "status": false,
+              "problem": false,
+              "noscript": false
+            },
+            "alerts": [],
+            "kernel": "running",
+            "templatesLeft": 0,
+            "mains": 1,
+            "mainIds": [
+              "main-content"
+            ],
+            "text": "HelixNote Sign in to access your health information Sign in with Google Sign in with Microsoft",
+            "statuses": [],
+            "links": [
+              {
+                "text": "Sign in with Google",
+                "href": "http://localhost:5002/auth/login-google"
+              },
+              {
+                "text": "Sign in with Microsoft",
+                "href": "http://localhost:5002/auth/login-microsoft"
+              }
+            ],
+            "viewport": {
+              "width": 1280,
+              "height": 800
+            },
+            "overflowX": 0,
+            "content": {
+              "left": 416,
+              "top": 306,
+              "width": 448,
+              "height": 189
+            }
+          },
+          "axe": [],
+          "keyboard": [
+            "Sign in with Google",
+            "Sign in with Microsoft"
+          ],
+          "engine": {
+            "messageKinds": [
+              "Initialize",
+              "CapabilityFact"
+            ],
+            "lastMessage": {
+              "kind": "CapabilityFact",
+              "capability": "limen.events",
+              "version": 1,
+              "fact": {
+                "name": "key",
+                "type": "keydown",
+                "modifiers": {
+                  "alt": false,
+                  "ctrl": false,
+                  "meta": false,
+                  "shift": false
+                },
+                "keyboard": {
+                  "key": "?",
+                  "code": "Slash",
+                  "repeat": false,
+                  "composing": false
+                }
+              }
+            },
+            "diagnostics": [
+              {
+                "kind": "Handshake",
+                "verdict": "Compatible",
+                "phase": null,
+                "detail": null
+              }
+            ]
+          },
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}

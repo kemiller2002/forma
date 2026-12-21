@@ -1,0 +1,96 @@
+{
+  "schema": "forma.fcr.consumer-audit/1",
+  "mode": "audit (dry-run, read-only; empty policy so every stylesheet and script is reported)",
+  "registrySha256": "e0f382d957e88c33ac327eef40267a02e410ff959cd42a5b36cb9837c8152ea8",
+  "sources": {
+    "helixnote": "helix-note-application@b43b14e ui/HelixNote.Ui.Browser/wwwroot/index.html",
+    "aevor": "aevor-virtual@4807a28 src/kernel/index.html",
+    "studio-site": "forma-studio@8cf78de site-dist/index.html (built)"
+  },
+  "pages": {
+    "helixnote": {
+      "errors": 231,
+      "warnings": 61,
+      "byId": {
+        "FORMA-P002:error": 221,
+        "FORMA-P006:error": 2,
+        "FORMA-P009:error": 6,
+        "FORMA-P012:warning": 56,
+        "FORMA-P021:error": 2,
+        "FORMA-P022:warning": 4,
+        "FORMA-P035:warning": 1
+      },
+      "foreignClassUses": 221,
+      "foreignClassesDistinct": 44,
+      "topForeignClasses": {
+        "hn-muted": 92,
+        "hn-list": 19,
+        "hn-row": 18,
+        "hn-row__head": 15,
+        "hn-stat": 8,
+        "hn-stat__label": 8,
+        "hn-stat__value": 8,
+        "hn-nav__link": 5,
+        "hn-avatar": 3,
+        "hn-auth": 2,
+        "hn-identity": 2,
+        "hn-identity__row": 2
+      }
+    },
+    "aevor": {
+      "errors": 580,
+      "warnings": 3,
+      "byId": {
+        "FORMA-P002:error": 557,
+        "FORMA-P004:error": 4,
+        "FORMA-P006:error": 2,
+        "FORMA-P008:error": 8,
+        "FORMA-P009:error": 7,
+        "FORMA-P022:warning": 2,
+        "FORMA-P024:error": 1,
+        "FORMA-P032:error": 1,
+        "FORMA-P035:warning": 1
+      },
+      "foreignClassUses": 557,
+      "foreignClassesDistinct": 75,
+      "topForeignClasses": {
+        "aevor-button": 105,
+        "aevor-hint": 51,
+        "aevor-input": 39,
+        "aevor-section": 34,
+        "aevor-field": 34,
+        "aevor-list": 33,
+        "aevor-choice": 25,
+        "aevor-button--primary": 21,
+        "aevor-actions": 21,
+        "aevor-choices": 14,
+        "aevor-column": 13,
+        "aevor-emblem": 10
+      }
+    },
+    "studio-site": {
+      "errors": 54,
+      "warnings": 0,
+      "byId": {
+        "FORMA-P002:error": 49,
+        "FORMA-P009:error": 5
+      },
+      "foreignClassUses": 49,
+      "foreignClassesDistinct": 28,
+      "topForeignClasses": {
+        "section": 6,
+        "section-kicker": 5,
+        "button": 3,
+        "light": 3,
+        "index": 3,
+        "eyebrow": 2,
+        "primary": 2,
+        "split-heading": 2,
+        "card-grid": 2,
+        "dark": 2,
+        "comparison-label": 2,
+        "skip-link": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+local class on the card (the live page's hn-auth__card)
+  exit 3: FORMA-C001 Page source may not set 'class'. FORMA-P002 Class 'hn-auth__card' is not a Forma class. FORMA-P012 'forma-visually-hidden' is on <div>; canonical patterns use it on <caption>, <label>, <p>, <span>. FORMA-P022 id 'main-content' is repeated inside a Limen conditional; uniqueness depends on the branches never rendering together, which is not checked. 
+inline style for the 28rem card width
+  exit 3: FORMA-P004 Inline style may only set a component's input custom properties, not CSS properties. FORMA-P012 'forma-visually-hidden' is on <div>; canonical patterns use it on <caption>, <label>, <p>, <span>. FORMA-P022 id 'main-content' is repeated inside a Limen conditional; uniqueness depends on the branches never rendering together, which is not checked. 
+style element
+  exit 3: FORMA-C002 <style> is neither a permitted native element nor a known composition. FORMA-P012 'forma-visually-hidden' is on <div>; canonical patterns use it on <caption>, <label>, <p>, <span>. FORMA-P022 id 'main-content' is repeated inside a Limen conditional; uniqueness depends on the branches never rendering together, which is not checked. 
+application stylesheet (app.css)
+  exit 3: FORMA-C002 <link> is neither a permitted native element nor a known composition. FORMA-P012 'forma-visually-hidden' is on <div>; canonical patterns use it on <caption>, <label>, <p>, <span>. FORMA-P022 id 'main-content' is repeated inside a Limen conditional; uniqueness depends on the branches never rendering together, which is not checked. 
+inline theme script, as the live page has
+  exit 3: FORMA-C002 <script> is neither a permitted native element nor a known composition. FORMA-P012 'forma-visually-hidden' is on <div>; canonical patterns use it on <caption>, <label>, <p>, <span>. FORMA-P022 id 'main-content' is repeated inside a Limen conditional; uniqueness depends on the branches never rendering together, which is not checked. 
+view key the engine does not project
+  exit 3: FORMA-P012 'forma-visually-hidden' is on <div>; canonical patterns use it on <caption>, <label>, <p>, <span>. FORMA-P022 id 'main-content' is repeated inside a Limen conditional; uniqueness depends on the branches never rendering together, which is not checked. FORMA-P034 Projection key 'loginGitHubUrl' is not in the view contract. 
+event the engine does not accept
+  exit 3: FORMA-P012 'forma-visually-hidden' is on <div>; canonical patterns use it on <caption>, <label>, <p>, <span>. FORMA-P022 id 'main-content' is repeated inside a Limen conditional; uniqueness depends on the branches never rendering together, which is not checked. FORMA-P034 Event 'signin:retry' is not in the view contract. 
+condition outside a template
+  exit 3: FORMA-P012 'forma-visually-hidden' is on <div>; canonical patterns use it on <caption>, <label>, <p>, <span>. FORMA-P022 id 'main-content' is repeated inside a Limen conditional; uniqueness depends on the branches never rendering together, which is not checked. FORMA-P030 data-if is only valid on <template>. FORMA-P034 Projection key 'signInFailed' is not in the view contract. 
+undocumented token through a registered attribute
+  exit 3: FORMA-P011 'compact' is not a legal value of data-forma-width here. FORMA-P012 'forma-visually-hidden' is on <div>; canonical patterns use it on <caption>, <label>, <p>, <span>. FORMA-P022 id 'main-content' is repeated inside a Limen conditional; uniqueness depends on the branches never rendering together, which is not checked. 
+CSS property smuggled through the width parameter (max="28rem; position: fixed")
+  exit 3: FORMA-P004 Inline style may only set a component's input custom properties, not CSS properties.
+empty data: icon link, as the live page has (<link rel="icon" href="data:,">)
+  exit 3: FORMA-P008 URL scheme in href="data:," is not allowed. (In page source: FORMA-C002 <link> is not a permitted native element.)

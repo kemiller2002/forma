@@ -47,6 +47,27 @@
   .forma-container[data-forma-width="wide"] { --forma-container-width: var(--forma-layout-width-wide); }
   .forma-container[data-forma-width="max"] { --forma-container-width: var(--forma-layout-width-max); }
 
+  /* Single-task page (opt-in): the container fills the viewport's block size
+     and centers its content in it, for a page that is one task (sign in,
+     confirm, a blocking notice). The block padding keeps content off the
+     viewport edges when it is taller than the viewport, where the page
+     scrolls normally. */
+  .forma-container[data-forma-fill="viewport"] {
+    display: grid;
+    align-content: center;
+    box-sizing: border-box;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    padding-block: var(--forma-layout-gutter);
+    /* Outside a page shell nothing supplies an inline gutter, so the fill
+       keeps one itself and the content never touches the viewport edge. */
+    inline-size: min(100% - 2 * var(--forma-layout-gutter), var(--forma-container-width, var(--forma-layout-width-standard)));
+  }
+
+  @media print {
+    .forma-container[data-forma-fill="viewport"] { min-block-size: 0; }
+  }
+
   /* Sections: consistent vertical rhythm between page regions. */
   .forma-site .forma-section {
     padding-block: calc(var(--forma-layout-section-space) / 2);
@@ -60,6 +81,27 @@
        and 200% text). Cap only the inline padding by viewport width; this
        changes nothing at the default text size (ULI-L05). */
     padding-inline: min(calc(var(--forma-layout-block-space) * 2), 12.5vw);
+  }
+
+  /* Full-bleed band (opt-in): the tone background reaches both viewport edges
+     while the content keeps the page column, so its text aligns with the
+     sections around it. The background is a spread shadow clipped to the
+     band's own block extent: paint only, so the page gains no scrollable
+     overflow and no wrapper element is needed. */
+  .forma-site .forma-section[data-forma-bleed="full"][data-forma-tone]:not([data-forma-tone="page"]) {
+    padding-inline: 0;
+    box-shadow: 0 0 0 100vmax var(--forma-tone-background);
+    clip-path: inset(0 -100vmax);
+  }
+
+  /* Forced colors and print remove the shadow, so the band is a bordered or
+     plain box again and needs its inline padding back. */
+  @media (forced-colors: active), print {
+    .forma-site .forma-section[data-forma-bleed="full"][data-forma-tone]:not([data-forma-tone="page"]) {
+      padding-inline: min(calc(var(--forma-layout-block-space) * 2), 12.5vw);
+      box-shadow: none;
+      clip-path: none;
+    }
   }
 
   .forma-site .forma-section > * + * { margin-block-start: var(--forma-layout-stack-space); }

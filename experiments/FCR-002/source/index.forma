@@ -1,0 +1,22 @@
+<app-page lang="en" brand="echelon" title="HelixNote">
+<host-setting slot="head" name="helixnote-api" content="http://localhost:5002"></host-setting>
+<div id="app" data-rich-event="key" data-rich-on="keydown" data-rich-facts="keyboard modifiers" data-rich-keys="? / Escape ArrowLeft ArrowRight 1 2 3 4 5 6 7">
+<announcer text="announcement"></announcer>
+<startup id="app-startup" name="HelixNote" status="Starting HelixNote" slow="Still starting. A slow connection can take up to a minute." problem-title="HelixNote could not start." problem="Nothing you entered has been lost. Reload the page to try again." reload-label="Reload" noscript="HelixNote needs JavaScript and WebAssembly. Turn them on in your browser settings, then reload this page."></startup>
+<template data-if="checking">
+  <pending-main id="main-content" name="HelixNote" status="Checking your session"></pending-main>
+</template>
+<template data-if="signedOut">
+  <task-main id="main-content" fill="viewport" max="28rem">
+    <surface labelledby="sign-in-title">
+      <h1 id="sign-in-title">HelixNote</h1>
+      <p>Sign in to access your health information</p>
+      <action-row>
+        <bound-link href-from="loginGoogleUrl">Sign in with Google</bound-link>
+        <bound-link href-from="loginMicrosoftUrl">Sign in with Microsoft</bound-link>
+      </action-row>
+    </surface>
+  </task-main>
+</template>
+</div>
+</app-page>

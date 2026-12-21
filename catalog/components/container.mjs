@@ -60,6 +60,21 @@ export default {
 </forma-container>`
     },
     {
+      id: "single-task-page",
+      interaction: { kind: "static", reasons: ["placeholder-navigation"] },
+      title: "Single-task page centered in the viewport",
+      description: "`data-forma-fill=\"viewport\"` makes the container at least as tall as the viewport and centers its content in it. Used for a page that is one task, such as sign-in. The width comes from `--forma-container-width`. When the content is taller than the viewport the page scrolls as usual.",
+      html: `<forma-container class="forma-component-tag">
+  <div class="forma-container" data-forma-fill="viewport" style="--forma-container-width: 28rem">
+    <section class="forma-surface forma-stack" aria-labelledby="container-single-task-page-title">
+      <h2 id="container-single-task-page-title">Sign in</h2>
+      <p>Use your work account to continue.</p>
+      <div class="forma-actions"><a class="forma-button" href="#container-single-task-page-sso">Continue with single sign-on</a></div>
+    </section>
+  </div>
+</forma-container>`
+    },
+    {
       id: "custom-width",
       interaction: {
         kind: "live",
@@ -113,6 +128,7 @@ export default {
   api: {
     attributes: [
       { name: "data-forma-width", on: ".forma-container", values: "narrow | wide | max", default: "absent (standard, 64rem)", description: "Selects a width preset from the layout role tokens." },
+      { name: "data-forma-fill", on: ".forma-container", values: "viewport", default: "absent (content height)", description: "Makes the container at least one viewport tall and centers its content in the block direction, for a single-task page." },
       { name: "style", on: ".forma-container / .forma-breakout", values: "--forma-container-width / --forma-breakout-max / --forma-frame-ratio", default: "—", description: "Per-instance width override, or the frame ratio in the figure example." },
       { name: "aria-labelledby", on: "form", values: "id of the heading", default: "—", description: "Names the sign-up form by its heading." },
       { name: "data-forma-columns", on: ".forma-card-grid", values: "3", default: "—", description: "Card grid column preference, used in the wide container example." },
@@ -122,6 +138,7 @@ export default {
       "forma-container": "Centered region capped at `--forma-container-width` (falls back to `--forma-layout-width-standard`).",
       "forma-breakout": "Region at `min(100%, --forma-breakout-max)` with `max-inline-size: none`. Not centered by itself; place it directly in the page's main region beside containers.",
       "data-forma-width": "`narrow` = `--forma-layout-width-narrow` (45rem), `wide` = `--forma-layout-width-wide` (75rem), `max` = `--forma-layout-width-max` (90rem).",
+      "data-forma-fill": "`viewport` makes the container at least `100dvh` tall, centers its content in the block direction and keeps a gutter on every side. Content height in print.",
       "--forma-container-width": "Maximum width of the container. Set by `data-forma-width`, or directly for a custom width.",
       "--forma-breakout-max": "Maximum width of a breakout region. Default 90rem.",
       "--forma-layout-width-standard": "Site role token for the default container width (64rem by default); themes may retarget it."
@@ -133,7 +150,8 @@ export default {
   states: [
     { name: "Standard", how: "no data-forma-width", description: "Capped at 64rem and centered." },
     { name: "Narrow / wide / max", how: "data-forma-width", description: "Capped at 45rem, 75rem or 90rem and centered." },
-    { name: "Fluid", how: "parent narrower than the cap", description: "100% of the parent." }
+    { name: "Fluid", how: "parent narrower than the cap", description: "100% of the parent." },
+    { name: "Viewport fill", how: "data-forma-fill=\"viewport\"", description: "At least 100dvh tall with content centered in the block direction and gutter block padding. Content height in print." }
   ],
   accessibility: {
     forma: [

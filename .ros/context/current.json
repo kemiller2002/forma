@@ -4,7 +4,7 @@
   "repository": "echelon-design-system",
   "actor": "claude-code",
   "startedAt": "2026-09-22T05:56:29.390Z",
-  "updatedAt": "2026-12-11T19:56:37Z",
+  "updatedAt": "2026-12-21T13:35:35.000Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -4467,6 +4467,150 @@
         }
       },
       "completedAt": "2026-12-11T19:56:37Z"
+    },
+    {
+      "id": "WI-0079",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tools/Presentation/Program.fs"
+        },
+        {
+          "type": "report",
+          "path": "experiments/FCR-001/REPORT.md"
+        },
+        {
+          "type": "tests",
+          "path": "tests/presentation.test.mjs"
+        },
+        {
+          "type": "decision",
+          "path": "research/decisions/DF-FORMA-2026-0005--mandatory-presentation-validation-with-optional-composition-expansion.md"
+        }
+      ],
+      "updatedAt": "2026-12-21T08:32:21.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261221T075931775Z-92b80d44"
+      ],
+      "latestCheckpoint": {
+        "id": "3d479631313cfd6902e7265d",
+        "recordedAt": "2026-12-21T08:31:55.000Z",
+        "executionId": "EXE-20261221T075931775Z-92b80d44",
+        "repository": "echelon-design-system",
+        "branch": "claude/relaxed-johnson-wkgogn",
+        "commit": "bfa5b7c26043f82c77372a87bf374a376052fcea",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma"
+        },
+        "remoteBranch": "claude/relaxed-johnson-wkgogn",
+        "remoteCommit": "bfa5b7c26043f82c77372a87bf374a376052fcea",
+        "summary": "FCR-001 complete: registry, validator, composition expander, 31 tests, F1 and F2 fixtures, six agent trials, three consumer audits, report and decision DF-FORMA-2026-0005 (Proceed narrowly; FCR-R19 not passed; no migration).",
+        "nextAction": "Complete inbox claim, validate, open draft PR; follow-ups WI-0080..WI-0084",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-21T08:32:21.000Z",
+      "conclusion": "FCR-001 complete. Approach: proceed narrowly (validation gate mandatory, composition expansion optional). Pilot exit gate FCR-R19 not passed; ecosystem migration not started. Follow-ups WI-0080..WI-0084."
+    },
+    {
+      "id": "WI-0081",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/marketing/layouts.css"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/section-bleed.spec.mjs"
+        },
+        {
+          "type": "report",
+          "path": "experiments/FCR-001/REPORT.md"
+        }
+      ],
+      "updatedAt": "2026-12-21T09:07:18.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261221T083733795Z-89ff9d95"
+      ],
+      "completedAt": "2026-12-21T09:07:18.000Z",
+      "conclusion": "Added opt-in full-bleed band. Split heading and grid backdrop already existed; neutral primary action is a recorded design decision and was not changed. Not versioned or released."
+    },
+    {
+      "id": "WI-0080",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "experiments/FCR-001/fixtures/route/source/index.forma"
+        },
+        {
+          "type": "tests",
+          "path": "tests/presentation.test.mjs"
+        },
+        {
+          "type": "report",
+          "path": "experiments/FCR-001/REPORT.md"
+        }
+      ],
+      "updatedAt": "2026-12-21T12:35:07.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261221T094555793Z-3e8d647d"
+      ],
+      "latestCheckpoint": {
+        "id": "49418510241796d23e077ed8",
+        "recordedAt": "2026-12-21T09:47:21.000Z",
+        "executionId": "EXE-20261221T094555793Z-3e8d647d",
+        "repository": "echelon-design-system",
+        "branch": "claude/relaxed-johnson-wkgogn",
+        "commit": "45af4632ed18a14b0b98dd3677d708f2aa573b5f",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma"
+        },
+        "remoteBranch": "claude/relaxed-johnson-wkgogn",
+        "remoteCommit": "45af4632ed18a14b0b98dd3677d708f2aa573b5f",
+        "summary": "FCR-001 rerun on the real Studio route: route fully generated with zero local presentation, deterministic, axe clean; FCR-R19 not passed pending owner approval of eight visual differences (REPORT.md addendum 2). CI wiring with external pins not started.",
+        "nextAction": "Owner approval of visual differences; then wire check into Forma CI, release Forma and the tool, cut Studio over",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-21T12:35:07.000Z",
+      "conclusion": "FCR-001 rerun on the real Studio route; FCR-R19 passed for the generated route after owner approval (not deployed; route captures Chromium only). Presentation tests run in CI. External pins and Studio audit-mode build remain; captured separately."
+    },
+    {
+      "id": "WI-0086",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "experiments/FCR-002/REPORT.md"
+        },
+        {
+          "type": "tests",
+          "path": "tests/presentation.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-12-21T13:35:35.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261221T133506156Z-dd18a6b8"
+      ],
+      "completedAt": "2026-12-21T13:35:35.000Z",
+      "conclusion": "Bounded scope passes: sign-in, loading and failed-start states compile from Forma source with no local CSS and render under the Limen 0.9.1 kernel with a stand-in engine; 10 of 10 bypass attempts refused. HelixNote unchanged; real engine, Firefox and WebKit not run."
     }
   ]
 }

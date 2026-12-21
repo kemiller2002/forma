@@ -1,0 +1,215 @@
+/// Minimal HTML reader and writer with source positions. Adapted from the
+/// RLP-002 tokenizer (experiments/RLP-002/compiler/Html.fs). It reads the
+/// explicit-end-tag HTML that Forma patterns use; it is not a browser parser.
+module Forma.Presentation.Html
+
+open System
+
+type Origin =
+    { File: string
+      Line: int
+      Column: int
+      /// Composition invocations this node came through, innermost first.
+      Via: string list }
+
+type Node =
+    | Element of Element
+    | Text of string
+    | Comment of string
+    | Doctype of string
+
+and Element =
+    { Tag: string
+      Attrs: (string * string option) list
+      Children: Node list
+      Origin: Origin }
+
+let voids =
+    set [ "area"; "base"; "br"; "col"; "embed"; "hr"; "img"; "input"; "link"; "meta"; "source"; "track"; "wbr" ]
+
+let private rawText = set [ "script"; "style"; "textarea"; "title" ]
+
+/// An open element of the same group closes when one of these opens.
+let private impliedEnd =
+    Map [ "li", set [ "li" ]
+          "dt", set [ "dt"; "dd" ]
+          "dd", set [ "dt"; "dd" ]
+          "option", set [ "option" ]
+          "tr", set [ "tr"; "td"; "th" ]
+          "td", set [ "td"; "th" ]
+          "th", set [ "td"; "th" ] ]
+
+type private Token =
+    | Start of name: string * attrs: (string * string option) list * selfClosing: bool * offset: int
+    | End of name: string
+    | Chars of string
+    | Note of string
+    | Decl of string
+
+let private isSpace (c: char) = Char.IsWhiteSpace c
+
+let private indexFrom (s: string) (needle: string) (start: int) =
+    let i = s.IndexOf(needle, start, StringComparison.OrdinalIgnoreCase)
+    if i < 0 then s.Length else i
+
+let private scan (s: string) (i: int) (stop: int) (pred: char -> bool) =
+    Seq.initInfinite ((+) i) |> Seq.find (fun k -> k >= stop || pred s.[k])
+
+let rec private attrs (s: string) (i: int) (stop: int) (acc: (string * string option) list) =
+    let i = scan s i stop (isSpace >> not)
+    if i >= stop then List.rev acc, false
+    elif s.[i] = '/' && i + 1 = stop then List.rev acc, true
+    elif s.[i] = '/' then attrs s (i + 1) stop acc
+    else
+        let nameEnd = scan s i stop (fun c -> isSpace c || c = '=' || c = '/')
+        let nameEnd = if nameEnd = i then i + 1 else nameEnd
+        let name = s.Substring(i, nameEnd - i).ToLowerInvariant()
+        let afterName = scan s nameEnd stop (isSpace >> not)
+        if afterName < stop && s.[afterName] = '=' then
+            let v0 = scan s (afterName + 1) stop (isSpace >> not)
+            if v0 < stop && (s.[v0] = '"' || s.[v0] = '\'') then
+                let close = s.IndexOf(s.[v0], v0 + 1)
+                let close = if close < 0 || close > stop then stop else close
+                attrs s (min stop (close + 1)) stop ((name, Some(s.Substring(v0 + 1, close - v0 - 1))) :: acc)
+            else
+                let e = scan s v0 stop isSpace
+                attrs s e stop ((name, Some(s.Substring(v0, e - v0))) :: acc)
+        else
+            attrs s afterName stop ((name, None) :: acc)
+
+/// The end of a start tag: the first `>` outside a quoted attribute value.
+let private tagEnd (s: string) (i: int) =
+    let rec go k quote =
+        if k >= s.Length then s.Length
+        else
+            match quote, s.[k] with
+            | None, '>' -> k
+            | None, ('"' | '\'' as q) -> go (k + 1) (Some q)
+            | Some q, c when c = q -> go (k + 1) None
+            | _ -> go (k + 1) quote
+    go i None
+
+let private tokenize (s: string) : Token list =
+    let rec go (i: int) (acc: Token list) =
+        if i >= s.Length then List.rev acc
+        elif s.[i] <> '<' then
+            let j = s.IndexOf('<', i)
+            let j = if j < 0 then s.Length else j
+            go j (Chars(s.Substring(i, j - i)) :: acc)
+        elif String.CompareOrdinal(s, i, "<!--", 0, 4) = 0 then
+            let j = indexFrom s "-->" (i + 4)
+            go (min s.Length (j + 3)) (Note(s.Substring(i + 4, j - i - 4)) :: acc)
+        elif i + 1 < s.Length && (s.[i + 1] = '!' || s.[i + 1] = '?') then
+            let e = indexFrom s ">" i
+            go (min s.Length (e + 1)) (Decl(s.Substring(i, min s.Length (e + 1) - i)) :: acc)
+        elif i + 1 < s.Length && s.[i + 1] = '/' then
+            let e = indexFrom s ">" i
+            go (min s.Length (e + 1)) (End(s.Substring(i + 2, e - i - 2).Trim().ToLowerInvariant()) :: acc)
+        elif i + 1 < s.Length && Char.IsLetter s.[i + 1] then
+            let gt = tagEnd s i
+            let nameEnd = scan s (i + 1) gt (fun c -> isSpace c || c = '/')
+            let name = s.Substring(i + 1, nameEnd - i - 1).ToLowerInvariant()
+            let parsed, selfClosing = attrs s nameEnd gt []
+            let e = min s.Length (gt + 1)
+            let tag = Start(name, parsed, selfClosing, i)
+            if rawText.Contains name && not selfClosing then
+                let close = indexFrom s ("</" + name) e
+                go close (Chars(s.Substring(e, close - e)) :: tag :: acc)
+            else
+                go e (tag :: acc)
+        else
+            go (i + 1) (Chars "<" :: acc)
+    go 0 []
+
+let private lineStarts (s: string) =
+    s |> Seq.indexed |> Seq.filter (fun (_, c) -> c = '\n') |> Seq.map (fun (i, _) -> i + 1) |> Seq.append [ 0 ] |> Array.ofSeq
+
+let private position (starts: int array) (offset: int) =
+    let index = Array.BinarySearch(starts, offset)
+    let line = if index >= 0 then index else ~~~index - 1
+    line + 1, offset - starts.[line] + 1
+
+/// An element still open while its children are read.
+type private Frame = { Open: Element; Kids: Node list }
+
+let private close (frames: Frame list) : Frame list =
+    match frames with
+    | top :: parent :: rest ->
+        { parent with Kids = Element { top.Open with Children = List.rev top.Kids } :: parent.Kids } :: rest
+    | _ -> frames
+
+let rec private closeUntil (tag: string) (frames: Frame list) : Frame list =
+    match frames with
+    | top :: _ :: _ when top.Open.Tag = tag -> close frames
+    | _ :: _ :: _ -> closeUntil tag (close frames)
+    | _ -> frames
+
+let private rootElement = { Tag = "#root"; Attrs = []; Children = []; Origin = { File = ""; Line = 0; Column = 0; Via = [] } }
+
+/// Parses a document or fragment into its top-level nodes.
+let parse (file: string) (source: string) : Node list =
+    let starts = lineStarts source
+    let add node frames =
+        match frames with
+        | top :: rest -> { top with Kids = node :: top.Kids } :: rest
+        | [] -> frames
+    let step (frames: Frame list) (token: Token) =
+        match token with
+        | Chars text -> add (Text text) frames
+        | Note text -> add (Comment text) frames
+        | Decl text -> add (Doctype text) frames
+        | Start(name, attrs, selfClosing, offset) ->
+            let line, column = position starts offset
+            let element = { Tag = name; Attrs = attrs; Children = []; Origin = { File = file; Line = line; Column = column; Via = [] } }
+            let frames =
+                match frames, Map.tryFind name impliedEnd with
+                | top :: _ :: _, Some group when group.Contains top.Open.Tag -> close frames
+                | _ -> frames
+            if selfClosing || voids.Contains name then add (Element element) frames
+            else { Open = element; Kids = [] } :: frames
+        | End name ->
+            if frames |> List.take (max 0 (frames.Length - 1)) |> List.exists (fun f -> f.Open.Tag = name)
+            then closeUntil name frames
+            else frames
+    let frames = tokenize source |> List.fold step [ { Open = rootElement; Kids = [] } ]
+    let rec unwind frames = match frames with | [ root ] -> List.rev root.Kids | _ -> unwind (close frames)
+    unwind frames
+
+let attr (name: string) (el: Element) : string option =
+    el.Attrs |> List.tryFind (fun (n, _) -> n = name) |> Option.map (snd >> Option.defaultValue "")
+
+let has (name: string) (el: Element) = el.Attrs |> List.exists (fun (n, _) -> n = name)
+
+let classes (el: Element) : string list =
+    attr "class" el
+    |> Option.map (fun v -> v.Split([| ' '; '\t'; '\n'; '\r' |], StringSplitOptions.RemoveEmptyEntries) |> List.ofArray)
+    |> Option.defaultValue []
+
+let childElements (el: Element) = el.Children |> List.choose (function Element e -> Some e | _ -> None)
+
+let rec descendants (el: Element) : Element list = childElements el |> List.collect (fun c -> c :: descendants c)
+
+let rec textOf (node: Node) : string =
+    match node with
+    | Text t -> t
+    | Element e -> e.Children |> List.map textOf |> String.concat ""
+    | _ -> ""
+
+let escapeText (s: string) = s.Replace("<", "&lt;").Replace(">", "&gt;")
+let escapeAttr (s: string) = s.Replace("\"", "&quot;").Replace("<", "&lt;")
+
+/// Serializes nodes. Text is written as read, so parse then write is stable.
+let rec write (nodes: Node list) : string =
+    let one node =
+        match node with
+        | Text t -> t
+        | Comment c -> "<!--" + c + "-->"
+        | Doctype d -> d
+        | Element e ->
+            let attrs =
+                e.Attrs
+                |> List.map (fun (n, v) -> match v with | Some v -> sprintf " %s=\"%s\"" n (v.Replace("\"", "&quot;")) | None -> " " + n)
+                |> String.concat ""
+            if voids.Contains e.Tag then sprintf "<%s%s>" e.Tag attrs
+            else sprintf "<%s%s>%s</%s>" e.Tag attrs (write e.Children) e.Tag
+    nodes |> List.map one |> String.concat ""

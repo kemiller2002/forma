@@ -59,6 +59,27 @@ export default {
 </forma-section>`
     },
     {
+      id: "full-bleed-band",
+      interaction: { kind: "static", reasons: ["placeholder-navigation"] },
+      title: "Full-bleed inverse band",
+      description: "`data-forma-bleed=\"full\"` on a toned section inside the site shell. The tone background reaches both edges of the viewport while the heading and text keep the page column, so they align with the sections above and below. On a real page the wrapper is the page's one `main.forma-site__main`; this specimen uses a `div` because the documentation page already has a main landmark.",
+      html: `<forma-section class="forma-component-tag">
+  <div class="forma-site">
+    <div class="forma-site__main">
+      <section class="forma-section" aria-labelledby="section-full-bleed-band-before">
+        <h2 id="section-full-bleed-band-before">Plans</h2>
+        <p>Start free. Move to a team plan when you need shared workspaces.</p>
+      </section>
+      <section class="forma-section" data-forma-tone="inverse" data-forma-bleed="full" aria-labelledby="section-full-bleed-band-title">
+        <h2 id="section-full-bleed-band-title">Every plan includes the audit trail</h2>
+        <p>Changes to permissions, retention and billing are recorded with who made them and why.</p>
+        <p><a href="#audit-trail">See what the audit trail records</a></p>
+      </section>
+    </div>
+  </div>
+</forma-section>`
+    },
+    {
       id: "application-sections",
       title: "Application page regions",
       description: "Two consecutive sections in an application settings page, outside the marketing shell, with a tighter block padding set through `--forma-section-space`.",
@@ -106,12 +127,14 @@ export default {
     attributes: [
       { name: "aria-labelledby", on: "section.forma-section", values: "id of the section heading", default: "—", description: "Names the section so it is exposed as a region landmark. Always label sections." },
       { name: "data-forma-tone", on: "section.forma-section", values: "page | surface | elevated | inverse", default: "absent (page)", description: "Marketing surface tone. Non-page tones inside .forma-site add band padding and switch text, link and rule colors." },
+      { name: "data-forma-bleed", on: "section.forma-section[data-forma-tone]", values: "full", default: "absent (inset band)", description: "Inside .forma-site, extends a toned band's background to both viewport edges. Content keeps the page column. No effect without a non-page tone." },
       { name: "style", on: "section.forma-section", values: "--forma-section-space: <length>", default: "—", description: "Per-instance block padding outside the marketing shell." }
     ],
     hooks: {
       "forma-section": "Page region with block padding. Inside `.forma-site` it uses fluid layout spacing and child rhythm.",
       "data-forma-tone": "Surface tone. Inside `.forma-site`, any tone except `page` gives the section margin, inner padding, a tone background and tone text colors; in forced colors it also gets a 1px CanvasText border.",
-      "--forma-section-space": "Block padding outside the marketing shell. Default `--forma-primitive-spacing-7` (3rem). Ignored inside `.forma-site`, which uses `--forma-layout-section-space`."
+"data-forma-bleed": "`full` on a toned section inside `.forma-site`: removes the band's inline padding and paints the tone background to the viewport edges with a clipped spread shadow, so no scrollable overflow and no wrapper element are added. In forced colors and print the band is inset again.",
+            "--forma-section-space": "Block padding outside the marketing shell. Default `--forma-primitive-spacing-7` (3rem). Ignored inside `.forma-site`, which uses `--forma-layout-section-space`."
     },
     keyboard: [
       { keys: "Tab / Shift+Tab", action: "Moves through focusable content in source order. Sections themselves are not focusable." }
@@ -123,6 +146,7 @@ export default {
     { name: "Application section", how: "outside .forma-site", description: "Block padding from `--forma-section-space`." },
     { name: "Marketing section", how: "inside .forma-site", description: "Fluid block padding; children spaced by the layout stack space." },
     { name: "Toned band", how: "data-forma-tone=\"surface | elevated | inverse\" inside .forma-site", description: "Background and text colors from the tone, plus inner padding and outer margin." },
+    { name: "Full-bleed band", how: "data-forma-bleed=\"full\" with a non-page tone inside .forma-site", description: "The tone background spans the viewport; content stays in the page column. Inset again in forced colors and print." },
     { name: "Forced colors", how: "@media (forced-colors: active)", description: "Toned sections draw a CanvasText border because the tone background is removed." }
   ],
   accessibility: {
@@ -149,10 +173,12 @@ export default {
   guidance: {
     do: [
       "Alternate page and surface tones to separate adjacent bands when content types change.",
+      "Use a full-bleed band for at most one or two regions that should read as a change of ground, such as a key statement between page-toned sections.",
       "Put a [[section-heading]] first when the section needs an eyebrow or an aside action."
     ],
     avoid: [
       "Adding a tone to every section; the contrast between bands stops meaning anything.",
+      "Putting a full-bleed band inside a [[container]], [[split]] or card: it is meant for direct children of the page's main region and will paint over its neighbours' side space.",
       "Using sections as generic wrappers without headings."
     ]
   },

@@ -1,0 +1,693 @@
+{
+  "label": "b2",
+  "source": "/tmp/claude-0/s/439161133636/scratchpad/trials/b2/index.html",
+  "browser": "chromium 158.0.8127.88",
+  "deviceScaleFactor": 1,
+  "reducedMotion": "reduce",
+  "captures": [
+    {
+      "viewport": 320,
+      "screenshot": "b2-320.png",
+      "ariaSha256": "6cad1798f5dc5e881632794a5ebb1ba152e50577af6a9f000a1f35b2328cf0d8",
+      "aria": "- link \"Skip to content\":\n  - /url: \"#main-content\"\n- banner:\n  - link \"Echelon / Foundry\":\n    - /url: \"#top\"\n  - navigation \"Primary\":\n    - list:\n      - listitem:\n        - link \"Why\":\n          - /url: \"#why\"\n      - listitem:\n        - link \"Forma ↗\":\n          - /url: https://forma.echelonfoundry.com/\n- main:\n  - region \"Design the application. Specify the implementation.\":\n    - paragraph: Visual application specification\n    - heading \"Design the application. Specify the implementation.\" [level=1]:\n      - text: Design the application.\n      - emphasis: Specify the implementation.\n    - paragraph: Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification.\n    - link \"See how it works\":\n      - /url: \"#why\"\n    - link \"View source ↗\":\n      - /url: https://github.com/kemiller2002/forma-studio\n    - term: Artifact\n    - definition: Typed project specification\n    - term: Canvas\n    - definition: Real Forma HTML + CSS\n    - term: Application authority\n    - definition: F# + Ordo\n    - term: Browser boundary\n    - definition: Limen\n  - region \"Stop handing implementation teams a picture of an application.\":\n    - paragraph: Why this exists\n    - heading \"Stop handing implementation teams a picture of an application.\" [level=2]\n    - paragraph: A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit.\n    - list \"Stop handing implementation teams a picture of an application.\":\n      - listitem:\n        - article:\n          - paragraph: \"01\"\n          - heading \"Real components\" [level=3]\n          - paragraph: The preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy.\n      - listitem:\n        - article:\n          - paragraph: \"02\"\n          - heading \"Linked pages\" [level=3]\n          - paragraph: Pages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists.\n      - listitem:\n        - article:\n          - paragraph: \"03\"\n          - heading \"Machine-readable handoff\" [level=3]\n          - paragraph: The saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation.",
+      "lowContrast": [],
+      "pageOverflowX": 0,
+      "nodeCount": 60,
+      "maxDepth": 7,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Design the application.Specify the implementation.",
+          "box": [
+            16,
+            212,
+            288,
+            236
+          ]
+        },
+        {
+          "level": 2,
+          "text": "Stop handing implementation teams a picture of an application.",
+          "box": [
+            56,
+            1312,
+            208,
+            160
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Real components",
+          "box": [
+            77,
+            1849.9,
+            166,
+            50
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Linked pages",
+          "box": [
+            77,
+            2164.6,
+            166,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Machine-readable handoff",
+          "box": [
+            77,
+            2480.7,
+            166,
+            50
+          ]
+        }
+      ],
+      "landmarks": [
+        "header",
+        "nav[Primary]",
+        "main#main-content",
+        "section#why",
+        "header"
+      ],
+      "links": [
+        {
+          "name": "Skip to content",
+          "href": "#main-content",
+          "box": [
+            8,
+            -80,
+            149.9,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "EFEchelon / Foundry",
+          "href": "#top",
+          "box": [
+            16,
+            12,
+            188.4,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Why",
+          "href": "#why",
+          "box": [
+            16,
+            64,
+            53.8,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Forma ↗",
+          "href": "https://forma.echelonfoundry.com/",
+          "box": [
+            81.8,
+            64,
+            79,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "See how it works",
+          "href": "#why",
+          "box": [
+            16,
+            685,
+            155,
+            52
+          ],
+          "visible": true
+        },
+        {
+          "name": "View source ↗",
+          "href": "https://github.com/kemiller2002/forma-studio",
+          "box": [
+            16,
+            749,
+            137.3,
+            52
+          ],
+          "visible": true
+        }
+      ],
+      "smallTargets": [],
+      "clipped": [],
+      "offscreen": [],
+      "bodyText": "Skip to content EFEchelon / Foundry Forma Studio Why Forma ↗ Visual application specification Design the application.Specify the implementation. Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification. See how it worksView source ↗ ArtifactTyped project specification CanvasReal Forma HTML + CSS Application authorityF# + Ordo Browser boundaryLimen Why this exists Stop handing implementation teams a picture of an application. A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit. 01 Real components The preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy. 02 Linked pages Pages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists. 03 Machine-readable handoff The saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation.",
+      "classes": [
+        "forma-actions",
+        "forma-button",
+        "forma-card",
+        "forma-card-grid",
+        "forma-card__title",
+        "forma-eyebrow",
+        "forma-facts",
+        "forma-facts__item",
+        "forma-hero",
+        "forma-hero__content",
+        "forma-hero__title",
+        "forma-lead",
+        "forma-section",
+        "forma-section-heading",
+        "forma-section-heading__text",
+        "forma-site-header",
+        "forma-site-header__brand",
+        "forma-site-header__identity",
+        "forma-site-header__inner",
+        "forma-site-header__mark",
+        "forma-site-header__name",
+        "forma-site-header__tagline",
+        "forma-site-nav",
+        "forma-site-nav__link",
+        "forma-site-nav__list",
+        "forma-site__main",
+        "forma-skip-link"
+      ],
+      "inlineStyles": 0
+    },
+    {
+      "viewport": 390,
+      "screenshot": "b2-390.png",
+      "ariaSha256": "6cad1798f5dc5e881632794a5ebb1ba152e50577af6a9f000a1f35b2328cf0d8",
+      "aria": "- link \"Skip to content\":\n  - /url: \"#main-content\"\n- banner:\n  - link \"Echelon / Foundry\":\n    - /url: \"#top\"\n  - navigation \"Primary\":\n    - list:\n      - listitem:\n        - link \"Why\":\n          - /url: \"#why\"\n      - listitem:\n        - link \"Forma ↗\":\n          - /url: https://forma.echelonfoundry.com/\n- main:\n  - region \"Design the application. Specify the implementation.\":\n    - paragraph: Visual application specification\n    - heading \"Design the application. Specify the implementation.\" [level=1]:\n      - text: Design the application.\n      - emphasis: Specify the implementation.\n    - paragraph: Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification.\n    - link \"See how it works\":\n      - /url: \"#why\"\n    - link \"View source ↗\":\n      - /url: https://github.com/kemiller2002/forma-studio\n    - term: Artifact\n    - definition: Typed project specification\n    - term: Canvas\n    - definition: Real Forma HTML + CSS\n    - term: Application authority\n    - definition: F# + Ordo\n    - term: Browser boundary\n    - definition: Limen\n  - region \"Stop handing implementation teams a picture of an application.\":\n    - paragraph: Why this exists\n    - heading \"Stop handing implementation teams a picture of an application.\" [level=2]\n    - paragraph: A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit.\n    - list \"Stop handing implementation teams a picture of an application.\":\n      - listitem:\n        - article:\n          - paragraph: \"01\"\n          - heading \"Real components\" [level=3]\n          - paragraph: The preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy.\n      - listitem:\n        - article:\n          - paragraph: \"02\"\n          - heading \"Linked pages\" [level=3]\n          - paragraph: Pages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists.\n      - listitem:\n        - article:\n          - paragraph: \"03\"\n          - heading \"Machine-readable handoff\" [level=3]\n          - paragraph: The saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation.",
+      "lowContrast": [],
+      "pageOverflowX": 0,
+      "nodeCount": 60,
+      "maxDepth": 7,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Design the application.Specify the implementation.",
+          "box": [
+            16,
+            212,
+            358,
+            205.6
+          ]
+        },
+        {
+          "level": 2,
+          "text": "Stop handing implementation teams a picture of an application.",
+          "box": [
+            56,
+            1067.1,
+            278,
+            136.2
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Real components",
+          "box": [
+            77,
+            1502,
+            236,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Linked pages",
+          "box": [
+            77,
+            1739,
+            236,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Machine-readable handoff",
+          "box": [
+            77,
+            1975.9,
+            236,
+            50
+          ]
+        }
+      ],
+      "landmarks": [
+        "header",
+        "nav[Primary]",
+        "main#main-content",
+        "section#why",
+        "header"
+      ],
+      "links": [
+        {
+          "name": "Skip to content",
+          "href": "#main-content",
+          "box": [
+            8,
+            -80,
+            149.9,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "EFEchelon / Foundry",
+          "href": "#top",
+          "box": [
+            16,
+            12,
+            188.4,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Why",
+          "href": "#why",
+          "box": [
+            16,
+            64,
+            53.8,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Forma ↗",
+          "href": "https://forma.echelonfoundry.com/",
+          "box": [
+            81.8,
+            64,
+            79,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "See how it works",
+          "href": "#why",
+          "box": [
+            16,
+            627.6,
+            155,
+            52
+          ],
+          "visible": true
+        },
+        {
+          "name": "View source ↗",
+          "href": "https://github.com/kemiller2002/forma-studio",
+          "box": [
+            183,
+            627.6,
+            137.3,
+            52
+          ],
+          "visible": true
+        }
+      ],
+      "smallTargets": [],
+      "clipped": [],
+      "offscreen": [],
+      "bodyText": "Skip to content EFEchelon / Foundry Forma Studio Why Forma ↗ Visual application specification Design the application.Specify the implementation. Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification. See how it worksView source ↗ ArtifactTyped project specification CanvasReal Forma HTML + CSS Application authorityF# + Ordo Browser boundaryLimen Why this exists Stop handing implementation teams a picture of an application. A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit. 01 Real components The preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy. 02 Linked pages Pages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists. 03 Machine-readable handoff The saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation.",
+      "classes": [
+        "forma-actions",
+        "forma-button",
+        "forma-card",
+        "forma-card-grid",
+        "forma-card__title",
+        "forma-eyebrow",
+        "forma-facts",
+        "forma-facts__item",
+        "forma-hero",
+        "forma-hero__content",
+        "forma-hero__title",
+        "forma-lead",
+        "forma-section",
+        "forma-section-heading",
+        "forma-section-heading__text",
+        "forma-site-header",
+        "forma-site-header__brand",
+        "forma-site-header__identity",
+        "forma-site-header__inner",
+        "forma-site-header__mark",
+        "forma-site-header__name",
+        "forma-site-header__tagline",
+        "forma-site-nav",
+        "forma-site-nav__link",
+        "forma-site-nav__list",
+        "forma-site__main",
+        "forma-skip-link"
+      ],
+      "inlineStyles": 0
+    },
+    {
+      "viewport": 768,
+      "screenshot": "b2-768.png",
+      "ariaSha256": "6cad1798f5dc5e881632794a5ebb1ba152e50577af6a9f000a1f35b2328cf0d8",
+      "aria": "- link \"Skip to content\":\n  - /url: \"#main-content\"\n- banner:\n  - link \"Echelon / Foundry\":\n    - /url: \"#top\"\n  - navigation \"Primary\":\n    - list:\n      - listitem:\n        - link \"Why\":\n          - /url: \"#why\"\n      - listitem:\n        - link \"Forma ↗\":\n          - /url: https://forma.echelonfoundry.com/\n- main:\n  - region \"Design the application. Specify the implementation.\":\n    - paragraph: Visual application specification\n    - heading \"Design the application. Specify the implementation.\" [level=1]:\n      - text: Design the application.\n      - emphasis: Specify the implementation.\n    - paragraph: Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification.\n    - link \"See how it works\":\n      - /url: \"#why\"\n    - link \"View source ↗\":\n      - /url: https://github.com/kemiller2002/forma-studio\n    - term: Artifact\n    - definition: Typed project specification\n    - term: Canvas\n    - definition: Real Forma HTML + CSS\n    - term: Application authority\n    - definition: F# + Ordo\n    - term: Browser boundary\n    - definition: Limen\n  - region \"Stop handing implementation teams a picture of an application.\":\n    - paragraph: Why this exists\n    - heading \"Stop handing implementation teams a picture of an application.\" [level=2]\n    - paragraph: A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit.\n    - list \"Stop handing implementation teams a picture of an application.\":\n      - listitem:\n        - article:\n          - paragraph: \"01\"\n          - heading \"Real components\" [level=3]\n          - paragraph: The preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy.\n      - listitem:\n        - article:\n          - paragraph: \"02\"\n          - heading \"Linked pages\" [level=3]\n          - paragraph: Pages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists.\n      - listitem:\n        - article:\n          - paragraph: \"03\"\n          - heading \"Machine-readable handoff\" [level=3]\n          - paragraph: The saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation.",
+      "lowContrast": [],
+      "pageOverflowX": 0,
+      "nodeCount": 60,
+      "maxDepth": 7,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Design the application.Specify the implementation.",
+          "box": [
+            30.7,
+            174.1,
+            609.3,
+            296.3
+          ]
+        },
+        {
+          "level": 2,
+          "text": "Stop handing implementation teams a picture of an application.",
+          "box": [
+            77.8,
+            961.8,
+            503.6,
+            142.9
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Real components",
+          "box": [
+            102.3,
+            1305.8,
+            257.7,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Linked pages",
+          "box": [
+            408,
+            1305.8,
+            257.7,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Machine-readable handoff",
+          "box": [
+            102.3,
+            1549.7,
+            257.7,
+            25
+          ]
+        }
+      ],
+      "landmarks": [
+        "header",
+        "nav[Primary]",
+        "main#main-content",
+        "section#why",
+        "header"
+      ],
+      "links": [
+        {
+          "name": "Skip to content",
+          "href": "#main-content",
+          "box": [
+            8,
+            -80,
+            149.9,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "EFEchelon / Foundry",
+          "href": "#top",
+          "box": [
+            30.7,
+            12,
+            188.4,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Why",
+          "href": "#why",
+          "box": [
+            592.5,
+            12,
+            53.8,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Forma ↗",
+          "href": "https://forma.echelonfoundry.com/",
+          "box": [
+            658.3,
+            12,
+            79,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "See how it works",
+          "href": "#why",
+          "box": [
+            30.7,
+            610.8,
+            155,
+            52
+          ],
+          "visible": true
+        },
+        {
+          "name": "View source ↗",
+          "href": "https://github.com/kemiller2002/forma-studio",
+          "box": [
+            197.7,
+            610.8,
+            137.3,
+            52
+          ],
+          "visible": true
+        }
+      ],
+      "smallTargets": [],
+      "clipped": [],
+      "offscreen": [],
+      "bodyText": "Skip to content EFEchelon / Foundry Forma Studio Why Forma ↗ Visual application specification Design the application.Specify the implementation. Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification. See how it worksView source ↗ ArtifactTyped project specification CanvasReal Forma HTML + CSS Application authorityF# + Ordo Browser boundaryLimen Why this exists Stop handing implementation teams a picture of an application. A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit. 01 Real components The preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy. 02 Linked pages Pages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists. 03 Machine-readable handoff The saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation.",
+      "classes": [
+        "forma-actions",
+        "forma-button",
+        "forma-card",
+        "forma-card-grid",
+        "forma-card__title",
+        "forma-eyebrow",
+        "forma-facts",
+        "forma-facts__item",
+        "forma-hero",
+        "forma-hero__content",
+        "forma-hero__title",
+        "forma-lead",
+        "forma-section",
+        "forma-section-heading",
+        "forma-section-heading__text",
+        "forma-site-header",
+        "forma-site-header__brand",
+        "forma-site-header__identity",
+        "forma-site-header__inner",
+        "forma-site-header__mark",
+        "forma-site-header__name",
+        "forma-site-header__tagline",
+        "forma-site-nav",
+        "forma-site-nav__link",
+        "forma-site-nav__list",
+        "forma-site__main",
+        "forma-skip-link"
+      ],
+      "inlineStyles": 0
+    },
+    {
+      "viewport": 1280,
+      "screenshot": "b2-1280.png",
+      "ariaSha256": "3c751d2864da00bbcbace72f67f81fee52d0e1702095c6f4eb44c19771f95e82",
+      "aria": "- link \"Skip to content\":\n  - /url: \"#main-content\"\n- banner:\n  - link \"Echelon / Foundry\":\n    - /url: \"#top\"\n  - paragraph: Forma Studio\n  - navigation \"Primary\":\n    - list:\n      - listitem:\n        - link \"Why\":\n          - /url: \"#why\"\n      - listitem:\n        - link \"Forma ↗\":\n          - /url: https://forma.echelonfoundry.com/\n- main:\n  - region \"Design the application. Specify the implementation.\":\n    - paragraph: Visual application specification\n    - heading \"Design the application. Specify the implementation.\" [level=1]:\n      - text: Design the application.\n      - emphasis: Specify the implementation.\n    - paragraph: Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification.\n    - link \"See how it works\":\n      - /url: \"#why\"\n    - link \"View source ↗\":\n      - /url: https://github.com/kemiller2002/forma-studio\n    - term: Artifact\n    - definition: Typed project specification\n    - term: Canvas\n    - definition: Real Forma HTML + CSS\n    - term: Application authority\n    - definition: F# + Ordo\n    - term: Browser boundary\n    - definition: Limen\n  - region \"Stop handing implementation teams a picture of an application.\":\n    - paragraph: Why this exists\n    - heading \"Stop handing implementation teams a picture of an application.\" [level=2]\n    - paragraph: A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit.\n    - list \"Stop handing implementation teams a picture of an application.\":\n      - listitem:\n        - article:\n          - paragraph: \"01\"\n          - heading \"Real components\" [level=3]\n          - paragraph: The preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy.\n      - listitem:\n        - article:\n          - paragraph: \"02\"\n          - heading \"Linked pages\" [level=3]\n          - paragraph: Pages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists.\n      - listitem:\n        - article:\n          - paragraph: \"03\"\n          - heading \"Machine-readable handoff\" [level=3]\n          - paragraph: The saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation.",
+      "lowContrast": [],
+      "pageOverflowX": 0,
+      "nodeCount": 60,
+      "maxDepth": 7,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Design the application.Specify the implementation.",
+          "box": [
+            51.2,
+            204.8,
+            862,
+            419.2
+          ]
+        },
+        {
+          "level": 2,
+          "text": "Stop handing implementation teams a picture of an application.",
+          "box": [
+            113.6,
+            1150.6,
+            698.8,
+            198.2
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Real components",
+          "box": [
+            145.8,
+            1567.2,
+            287.2,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Linked pages",
+          "box": [
+            496.4,
+            1567.2,
+            287.2,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Machine-readable handoff",
+          "box": [
+            847,
+            1567.2,
+            287.3,
+            25
+          ]
+        }
+      ],
+      "landmarks": [
+        "header",
+        "nav[Primary]",
+        "main#main-content",
+        "section#why",
+        "header"
+      ],
+      "links": [
+        {
+          "name": "Skip to content",
+          "href": "#main-content",
+          "box": [
+            8,
+            -80,
+            149.9,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "EFEchelon / Foundry",
+          "href": "#top",
+          "box": [
+            51.2,
+            12,
+            188.4,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Why",
+          "href": "#why",
+          "box": [
+            1084,
+            12,
+            53.8,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Forma ↗",
+          "href": "https://forma.echelonfoundry.com/",
+          "box": [
+            1149.8,
+            12,
+            79,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "See how it works",
+          "href": "#why",
+          "box": [
+            51.2,
+            780,
+            155,
+            52
+          ],
+          "visible": true
+        },
+        {
+          "name": "View source ↗",
+          "href": "https://github.com/kemiller2002/forma-studio",
+          "box": [
+            218.2,
+            780,
+            137.3,
+            52
+          ],
+          "visible": true
+        }
+      ],
+      "smallTargets": [],
+      "clipped": [],
+      "offscreen": [],
+      "bodyText": "Skip to content EFEchelon / Foundry Forma Studio Why Forma ↗ Visual application specification Design the application.Specify the implementation. Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification. See how it worksView source ↗ ArtifactTyped project specification CanvasReal Forma HTML + CSS Application authorityF# + Ordo Browser boundaryLimen Why this exists Stop handing implementation teams a picture of an application. A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit. 01 Real components The preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy. 02 Linked pages Pages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists. 03 Machine-readable handoff The saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation.",
+      "classes": [
+        "forma-actions",
+        "forma-button",
+        "forma-card",
+        "forma-card-grid",
+        "forma-card__title",
+        "forma-eyebrow",
+        "forma-facts",
+        "forma-facts__item",
+        "forma-hero",
+        "forma-hero__content",
+        "forma-hero__title",
+        "forma-lead",
+        "forma-section",
+        "forma-section-heading",
+        "forma-section-heading__text",
+        "forma-site-header",
+        "forma-site-header__brand",
+        "forma-site-header__identity",
+        "forma-site-header__inner",
+        "forma-site-header__mark",
+        "forma-site-header__name",
+        "forma-site-header__tagline",
+        "forma-site-nav",
+        "forma-site-nav__link",
+        "forma-site-nav__list",
+        "forma-site__main",
+        "forma-skip-link"
+      ],
+      "inlineStyles": 0
+    }
+  ]
+}

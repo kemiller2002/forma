@@ -1,0 +1,74 @@
+{
+  "label": "live-signed-out",
+  "source": "/tmp/claude-0/s/439161133636/scratchpad/helix-base/index.html",
+  "projection": "static projection by harness; not the Limen runtime",
+  "state": {
+    "announcement": "",
+    "checking": false,
+    "signedOut": true,
+    "signedIn": false,
+    "loginGoogleUrl": "http://localhost:5002/auth/login-google",
+    "loginMicrosoftUrl": "http://localhost:5002/auth/login-microsoft"
+  },
+  "browser": "chromium 158.0.8127.88",
+  "modes": {
+    "default-320": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "default-1280": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "text200-320": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "text200-1280": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "forced-colors-768": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    }
+  },
+  "keyboard": [
+    {
+      "name": "Skip to main content",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": false
+    },
+    {
+      "name": "Sign in with Google",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Sign in with Microsoft",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    }
+  ]
+}
