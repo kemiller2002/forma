@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "2f0959606fe17ce11ca662c9",
-        "recordedAt": "2026-12-21T22:06:30.000Z",
+        "id": "7b0c84b5cd4f830000d17645",
+        "recordedAt": "2026-12-21T23:35:48.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "7299bcadbf6199ebbfe7f6b6b20c2413ba361e93",
+        "commit": "4b493932aed5f086774ebf1c9c3d430bb7e91401",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "7299bcadbf6199ebbfe7f6b6b20c2413ba361e93",
-        "summary": "Round-4 pages re-rendered unchanged on the fixed Forma (FCR-R64 evidence); three further causes fixed; working map of FCR-R51 to R84 written from draft PR 235, nothing ingested.",
-        "nextAction": "Confirm CI on the pushed head; register round 5 with token, model-replication and stop-condition measures; run it on fresh briefs.",
+        "remoteCommit": "4b493932aed5f086774ebf1c9c3d430bb7e91401",
+        "summary": "Holdout round 5 run and recorded on Forma frozen at d817d2e: 2 of 10 main trials pass with gaps, 8 fail; 5 of 10 round-4 defects seen again, 19 new defects, 13 missing components; registered rule gives not converging. Checker passes page-level keys used inside a repeated item (3 pages broken at run time).",
+        "nextAction": "Owner decision on the approach (continue fixing, narrow to supported page kinds, or move to compiled source). Independent of that: add key-scope checking to the checker, fix the five recurring defects, and report the Limen nested-list and negation limits to its owner.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
