@@ -290,3 +290,22 @@ test("check reports a missing input as FORMA-P045 instead of crashing", () => {
   assert.deepEqual(result.ids, ["FORMA-P045"]);
   assert.equal(result.code, 3);
 });
+
+test("the primary variant is legal on a native button, as Forma's stylesheet defines it", () => {
+  const directory = workspace();
+  const file = path.join(directory, "index.html");
+  writeFileSync(file, canonical.replace("</main>", '<button type="button" data-forma-variant="primary">Go</button><button type="button" data-forma-variant="loud">No</button><p data-forma-variant="primary">No</p></main>'));
+  const result = run(["check", file, ...trust(f1Policy)]);
+  const refused = result.errors.filter(d => d.id === "FORMA-P011");
+  assert.equal(refused.length, 2);
+  assert.match(refused[0].message, /loud/);
+  assert.match(refused[1].message, /not defined for/);
+});
+
+test("a select with list-driven options and a bound value is warned about unless each option binds selected", () => {
+  const directory = workspace();
+  const page = options => canonical.replace("</main>", `<label>Room <select data-bind-value="room"><template data-each="rooms" data-key="id"><option ${options}></option></template></select></label></main>`);
+  const check = (name, options) => { const file = path.join(directory, name); writeFileSync(file, page(options)); return run(["check", file, ...trust(f1Policy)]).ids.filter(id => id === "FORMA-P025").length; };
+  assert.equal(check("value.html", 'data-bind-value="id" data-text="label"'), 1);
+  assert.equal(check("selected.html", 'data-bind-value="id" data-bind-selected="chosen" data-text="label"'), 0);
+});

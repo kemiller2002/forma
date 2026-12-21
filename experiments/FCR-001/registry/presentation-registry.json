@@ -4,11 +4,11 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "e5914746df10e1e5815d2fad78d9f726efc8a31f2a1b9e5219bfc03ef3207f5f"
+      "sha256": "36b3905a8f8aa2d3e32d17b617810d0b416db04990052b1cf1df8dfced5a5a18"
     },
     {
       "path": "dist/marketing.css",
-      "sha256": "fe587e302e6f47f32f70f501df2857c29bc1009de64b8bd38a01afd0f335ecbc"
+      "sha256": "9619fb96a72048f653a18af4940a3afa30ed42ceab5269f47c121536384faa61"
     }
   ],
   "classes": {
@@ -7684,6 +7684,7 @@
           "98",
           "99"
         ],
+        "\u003Cth\u003E": [],
         "forma-character-grid": [
           "1",
           "10",
@@ -8161,6 +8162,9 @@
           "error",
           "warning"
         ],
+        "\u003Cli\u003E": [
+          "critical"
+        ],
         "forma-alert": [
           "critical"
         ],
@@ -8384,6 +8388,10 @@
           "paper-ink",
           "split-complementary",
           "warm-earth"
+        ],
+        "\u003Chtml\u003E": [
+          "dark",
+          "light"
         ]
       }
     },
@@ -8426,6 +8434,11 @@
           "accessible",
           "application",
           "dense"
+        ],
+        "\u003Chtml\u003E": [
+          "accessible",
+          "application",
+          "dense"
         ]
       }
     },
@@ -8452,6 +8465,10 @@
     "data-forma-variant": {
       "source": "css",
       "on": {
+        "\u003Cbutton\u003E": [
+          "destructive",
+          "primary"
+        ],
         "forma-button": [
           "destructive",
           "primary"

@@ -121,7 +121,8 @@ let private attributeFindings (ctx: Context) (scope: Scope) (el: Element) (roots
                       "Use a registered attribute."
                   |> withAlternatives (registry.Attributes |> Map.toList |> List.map fst |> List.filter (fun a -> a.Contains(name.Substring 11) || name.Contains(a.Substring 11)) |> List.truncate 6) ]
             | Some info ->
-                let applicable = ownRoots @ [ "*" ] |> List.choose (fun r -> Map.tryFind r info.Values)
+                // "<tag>" holds uses the stylesheet defines on a native element type with no Forma class.
+                let applicable = ownRoots @ [ sprintf "<%s>" el.Tag; "*" ] |> List.choose (fun r -> Map.tryFind r info.Values)
                 // Legal values are the component's own plus the element-independent ones. The
                 // attribute is open (any value) only when no applicable definition enumerates values.
                 let legal = applicable |> List.fold Set.union Set.empty
@@ -219,6 +220,13 @@ let private semanticFindings (doc: Document) (scope: Scope) (el: Element) : Diag
         if el.Tag = "img" && not (has "alt" el) && not (has "data-bind-alt" el) then
             [ finding "FORMA-P020" Error el.Origin scope.Path a11y "Image has no alt attribute." "Give a text alternative, or alt=\"\" for decoration." ]
         else []
+    // Limen 0.9.1 sets a select's value before it renders list-driven options, so the value does not apply.
+    let listSelect =
+        let listOptions = childElements el |> List.exists (fun c -> c.Tag = "template" && has "data-each" c)
+        let optionSelected = descendants el |> List.exists (fun d -> d.Tag = "option" && has "data-bind-selected" d)
+        if el.Tag = "select" && has "data-bind-value" el && listOptions && not optionSelected then
+            [ finding "FORMA-P025" Warning el.Origin scope.Path "limen/bindings#select" "data-bind-value on a select whose options come from data-each does not show the current value under Limen 0.9.1." "Bind data-bind-selected on each option to a boolean field of the list item." ]
+        else []
     let name =
         match el.Tag with
         | "a" | "button" | "summary" when not (named el) ->
@@ -260,7 +268,7 @@ let private semanticFindings (doc: Document) (scope: Scope) (el: Element) : Diag
             if scope.InForm && (kind = "submit" || kind = "reset") then []
             else [ finding "FORMA-P024" Error el.Origin scope.Path "forma/action-outcomes" "Button has no effect: it is not a form submit or reset and has no declared action." "Bind it with data-event, use a native form action, or remove it. Every enabled action needs an observable outcome." ]
         | _ -> []
-    image @ name @ duplicate @ dangling @ dead
+    image @ listSelect @ name @ duplicate @ dangling @ dead
 
 let rec private walk (ctx: Context) (doc: Document) (scope: Scope) (el: Element) : Diagnostic list =
     // Only a block or modifier class opens a component; an element class does not place itself.

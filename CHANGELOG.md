@@ -11,6 +11,9 @@ and to npm. Earlier releases are described in `docs/CONSUMING-FORMA.md` and
 
 Additive (QD-004: two new attributes; nothing removed or renamed). WI-0081 and WI-0086, from FCR-001 and FCR-002. Opt-in: markup without the new attributes renders exactly as in 1.6.0. Not yet versioned or released.
 
+### Fixed
+- **Card text contrast outside a site wrapper**: paragraphs inside `.forma-card` now take the card's own tone. Outside `.forma-site` they took the application foundation's secondary text colour, which fails WCAG AA on the card's secondary surface (3.9:1 with the Echelon theme). No markup change. WI-0093, from holdout H6.
+
 ### Added
 - **Full-bleed band**: `data-forma-bleed="full"` on a toned `section.forma-section` inside `.forma-site`. The tone background reaches both viewport edges while the content keeps the page column. Painted with a spread shadow clipped to the band's block extent, so there is no wrapper element and no scrollable overflow. In forced colors and print the band is inset as before.
 

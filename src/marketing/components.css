@@ -639,6 +639,11 @@
 
   .forma-card[data-forma-tone="elevated"] { box-shadow: var(--forma-effect-shadow-raised); }
 
+  /* A card sits on the secondary surface. Outside .forma-site, paragraphs take
+     the application foundation's secondary text colour, which is not validated
+     against that surface, so the card re-pairs them with its own tone. */
+  .forma-card :where(p) { color: var(--forma-tone-muted); }
+
   /* Card titles size by role, not heading level, so the document outline can
      use whatever level the page needs (VE LAW-COMP-004 hierarchy alignment). */
   .forma-card__title {
