@@ -20,7 +20,7 @@ let private usage =
   registry  --hooks FILE --patterns DIR... --out FILE         build the presentation registry
   check     PATH... --registry FILE --policy FILE           validate HTML files or deploy directories
   compile   SOURCE... --lib FILE... --registry FILE --policy FILE --out DIR
-  verify    --manifest FILE --lib FILE... --registry FILE --policy FILE
+  verify    --manifest FILE [--lib FILE...] --registry FILE --policy FILE
   describe  CLASS --registry FILE                           one component's classes, attributes and patterns
   find      TERM --registry FILE                            component names containing TERM
 
@@ -197,7 +197,17 @@ let private runVerify (args: Args) : int =
         let str = Json.str
         let entries (name: string) = Json.items manifest.[name] |> List.map (fun e -> str e.["path"], str e.["sha256"])
         let tamper file message fix = finding "FORMA-P042" Error (origin file) "" "forma.build-manifest/1" message fix
-        let library, libraryFindings = loadLibraries (many args "--lib")
+        // The manifest names the libraries the build used. Verification rebuilds with those unless
+        // the caller supplies them, and refuses a library that changed after the build either way.
+        let recordedLibraries = entries "libraries"
+        let libraryPaths = match many args "--lib" with | [] -> recordedLibraries |> List.map fst | given -> given
+        let libraryTamper =
+            recordedLibraries
+            |> List.collect (fun (path, digest) ->
+                if not (File.Exists path) then [ tamper path "A composition library named by the manifest is missing." "Restore the library." ]
+                elif sha256File path <> digest then [ tamper path "A composition library changed after the build." "Rebuild in the protected pipeline." ]
+                else [])
+        let library, libraryFindings = loadLibraries libraryPaths
         let pinsMatch =
             [ (if str manifest.["registrySha256"] <> ctx.Registry.Digest then [ tamper manifestPath "The build used a different registry than the one supplied." "Rebuild from the pinned registry." ] else [])
               (if str manifest.["policySha256"] <> ctx.Policy.Digest then [ tamper manifestPath "The build used a different policy than the one supplied." "Rebuild from the pinned policy." ] else []) ]
@@ -223,7 +233,7 @@ let private runVerify (args: Args) : int =
             |> List.ofArray
             |> List.filter (fun path -> not (expected.Contains(Path.GetRelativePath(outDir, path).Replace('\\', '/'))))
             |> List.map (fun path -> finding "FORMA-P043" Error (origin path) "" "forma.build-manifest/1" "This page was not produced by the build." "Pages reach deployment only through the compiler. Remove it or add its source.")
-        emit args (pins @ libraryFindings @ pinsMatch @ rebuilt @ foreign)
+        emit args (pins @ libraryTamper @ libraryFindings @ pinsMatch @ rebuilt @ foreign)
     | _ -> eprintfn "%s" usage; 2
 
 let private runRegistry (args: Args) : int =

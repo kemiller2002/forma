@@ -1966,10 +1966,10 @@
       "description": "Source: experiments/FCR-001/REPORT.md, next legal actions 2-3. FCR-R19 is not passed until a real route is generated and verified.",
       "tags": [],
       "priority": "high",
-      "status": "captured",
+      "status": "ready",
       "attachments": [],
       "createdAt": "2026-12-21T08:31:23.983Z",
-      "updatedAt": "2026-12-21T08:31:39.000Z",
+      "updatedAt": "2026-12-21T09:45:52.000Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",

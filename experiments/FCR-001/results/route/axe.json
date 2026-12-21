@@ -1,0 +1,22 @@
+[
+  {
+    "file": "experiments/FCR-001/fixtures/route/out/index.html",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "experiments/FCR-001/fixtures/route/out/index.html",
+    "width": 1280,
+    "violations": []
+  },
+  {
+    "file": "/home/user/forma-studio/site-dist/index.html",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/home/user/forma-studio/site-dist/index.html",
+    "width": 1280,
+    "violations": []
+  }
+]

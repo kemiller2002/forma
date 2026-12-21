@@ -1,0 +1,147 @@
+{
+  "label": "route",
+  "source": "experiments/FCR-001/fixtures/route/out/index.html",
+  "projection": "none",
+  "state": null,
+  "browser": "chromium 158.0.8127.88",
+  "modes": {
+    "default-320": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "default-1280": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "text200-320": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [
+        "code:Rectangle + text + color + click prototy",
+        "code:Page: Detail Forma / Record Header Forma"
+      ],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "text200-1280": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "forced-colors-768": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    }
+  },
+  "keyboard": [
+    {
+      "name": "Skip to content",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Forma Studio home",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Why",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Workflow",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Architecture",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Status",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Forma ↗",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "See how it works",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "View source ↗",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Rectangle + text + color + click prototy",
+      "tag": "pre",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Page: Detail Forma / Record Header Forma",
+      "tag": "pre",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Follow development ↗",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "echelonfoundry.com ↗",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Forma ↗",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    }
+  ]
+}

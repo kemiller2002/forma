@@ -1,0 +1,1793 @@
+{
+  "label": "route",
+  "source": "experiments/FCR-001/fixtures/route/out/index.html",
+  "browser": "chromium 158.0.8127.88",
+  "deviceScaleFactor": 1,
+  "reducedMotion": "reduce",
+  "captures": [
+    {
+      "viewport": 320,
+      "screenshot": "route-320.png",
+      "ariaSha256": "d40c4295237ee9ae34d993b966c5aa1097b3293c2a4a2c2b0b3763115033cb75",
+      "aria": "- link \"Skip to content\":\n  - /url: \"#main\"\n- banner:\n  - link \"Forma Studio home\":\n    - /url: \"#top\"\n    - text: Echelon / Foundry\n  - navigation \"Primary\":\n    - list:\n      - listitem:\n        - link \"Why\":\n          - /url: \"#why\"\n      - listitem:\n        - link \"Workflow\":\n          - /url: \"#workflow\"\n      - listitem:\n        - link \"Architecture\":\n          - /url: \"#architecture\"\n      - listitem:\n        - link \"Status\":\n          - /url: \"#status\"\n      - listitem:\n        - link \"Forma ↗\":\n          - /url: https://forma.echelonfoundry.com/\n- main:\n  - region \"Design the application. Specify the implementation.\":\n    - paragraph: Visual application specification\n    - heading \"Design the application. Specify the implementation.\" [level=1]:\n      - text: Design the application.\n      - emphasis: Specify the implementation.\n    - paragraph: Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification.\n    - link \"See how it works\":\n      - /url: \"#workflow\"\n    - link \"View source ↗\":\n      - /url: https://github.com/kemiller2002/forma-studio\n    - term: Artifact\n    - definition: Typed project specification\n    - term: Canvas\n    - definition: Real Forma HTML + CSS\n    - term: Application authority\n    - definition: F# + Ordo\n    - term: Browser boundary\n    - definition: Limen\n  - region \"Stop handing implementation teams a picture of an application.\":\n    - paragraph: Why this exists\n    - heading \"Stop handing implementation teams a picture of an application.\" [level=2]\n    - paragraph: A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit.\n    - list \"What Forma Studio makes explicit\":\n      - listitem:\n        - article:\n          - paragraph: \"01\"\n          - heading \"Real components\" [level=3]\n          - paragraph: The preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy.\n      - listitem:\n        - article:\n          - paragraph: \"02\"\n          - heading \"Linked pages\" [level=3]\n          - paragraph: Pages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists.\n      - listitem:\n        - article:\n          - paragraph: \"03\"\n          - heading \"Machine-readable handoff\" [level=3]\n          - paragraph: The saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation.\n  - region \"From composition to specification\":\n    - paragraph: Workflow\n    - heading \"From composition to specification\" [level=2]\n    - list \"Workflow steps\":\n      - listitem:\n        - paragraph: \"01\"\n        - heading \"Create pages\" [level=3]\n        - paragraph: Give each page a stable ID and, when appropriate, an application route.\n      - listitem:\n        - paragraph: \"02\"\n        - heading \"Compose with Forma\" [level=3]\n        - paragraph: Add canonical components, configure legal properties, bind tokens, and use named slots instead of arbitrary canvas pixels.\n      - listitem:\n        - paragraph: \"03\"\n        - heading \"Connect the flow\" [level=3]\n        - paragraph: Link component actions to target pages or external destinations. Studio validates broken and unreachable paths.\n      - listitem:\n        - paragraph: \"04\"\n        - heading \"Stress the design\" [level=3]\n        - paragraph: Preview at 320px through desktop widths, switch themes, and apply loading, empty, error, and long-content scenarios.\n      - listitem:\n        - paragraph: \"05\"\n        - heading \"Hand off structure, not pixels\" [level=3]\n        - paragraph: Export the typed project for developers, agents, CI, and future tooling.\n  - region \"A different canvas\":\n    - heading \"A different canvas\" [level=2]\n    - list \"A general design canvas compared with Forma Studio\":\n      - listitem:\n        - figure \"General design canvas\":\n          - text: General design canvas\n          - region \"General design canvas\":\n            - code: Rectangle + text + color + click prototype ↓ developer interprets intent\n      - listitem:\n        - figure \"Forma Studio\":\n          - text: Forma Studio\n          - region \"Forma Studio\":\n            - code: \"Page: Detail Forma / Record Header Forma / Data Grid navigation → /edit ↓ typed implementation contract\"\n  - region \"Each layer owns one kind of truth.\":\n    - paragraph: Architecture\n    - heading \"Each layer owns one kind of truth.\" [level=2]\n    - paragraph: The browser renders and performs browser capabilities. It does not own the document. Presentation comes from Forma. Studio state and legal editing transitions live in F#. Limen is the threshold between them.\n    - list \"Layers, from presentation down to the project specification\":\n      - listitem:\n        - paragraph: Layer 1\n        - heading \"Forma\" [level=3]\n        - paragraph: HTML · CSS · tokens · accessibility presentation\n      - listitem:\n        - paragraph: Layer 2\n        - heading \"Limen\" [level=3]\n        - paragraph: DOM · storage · clipboard · navigation · HTTP\n      - listitem:\n        - paragraph: Layer 3\n        - heading \"F# Studio Engine\" [level=3]\n        - paragraph: state · legal transitions · undo · validation · projections\n      - listitem:\n        - paragraph: Layer 4\n        - heading \"Project Specification\" [level=3]\n        - paragraph: pages · components · links · scenarios · obligations\n  - region \"What it is not\":\n    - heading \"What it is not\" [level=2]\n    - list \"What Forma Studio is not\":\n      - listitem:\n        - article:\n          - heading \"Not Illustrator\" [level=3]\n          - paragraph: No goal of becoming a freehand vector or photo editor.\n      - listitem:\n        - article:\n          - heading \"Not a second Forma\" [level=3]\n          - paragraph: Canonical component internals stay in Forma rather than being forked inside Studio.\n      - listitem:\n        - article:\n          - heading \"Not hidden business logic\" [level=3]\n          - paragraph: A convincing prototype never licenses Studio to invent application rules.\n      - listitem:\n        - article:\n          - heading \"Not screenshot handoff\" [level=3]\n          - paragraph: Images may communicate a design, but the typed specification remains authoritative.\n  - region \"The contract is being built first.\":\n    - paragraph: Current status\n    - heading \"The contract is being built first.\" [level=2]\n    - paragraph: Forma Studio is in greenfield development. The repository begins with explicit requirements, a versioned project schema, a linked-page fixture, and the Echelon engineering capability stack before editor implementation starts.\n    - link \"Follow development ↗\":\n      - /url: https://github.com/kemiller2002/forma-studio\n- contentinfo:\n  - paragraph: Echelon / Foundry\n  - paragraph: Systems architecture & applied research\n  - navigation \"Footer\":\n    - list:\n      - listitem:\n        - link \"echelonfoundry.com ↗\":\n          - /url: https://echelonfoundry.com/\n      - listitem:\n        - link \"Forma ↗\":\n          - /url: https://forma.echelonfoundry.com/",
+      "lowContrast": [],
+      "pageOverflowX": 0,
+      "nodeCount": 182,
+      "maxDepth": 8,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Design the application.Specify the implementation.",
+          "box": [
+            16,
+            260,
+            288,
+            236
+          ]
+        },
+        {
+          "level": 2,
+          "text": "Stop handing implementation teams a picture of an application.",
+          "box": [
+            16,
+            1360,
+            288,
+            128
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Real components",
+          "box": [
+            37,
+            1810.7,
+            246,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Linked pages",
+          "box": [
+            37,
+            2047.6,
+            246,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Machine-readable handoff",
+          "box": [
+            37,
+            2284.6,
+            246,
+            50
+          ]
+        },
+        {
+          "level": 2,
+          "text": "From composition to specification",
+          "box": [
+            16,
+            2656.9,
+            288,
+            64
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Create pages",
+          "box": [
+            16,
+            2851.7,
+            288,
+            30
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Compose with Forma",
+          "box": [
+            16,
+            3039.3,
+            288,
+            30
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Connect the flow",
+          "box": [
+            16,
+            3279.7,
+            288,
+            30
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Stress the design",
+          "box": [
+            16,
+            3520,
+            288,
+            30
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Hand off structure, not pixels",
+          "box": [
+            16,
+            3760.4,
+            288,
+            60
+          ]
+        },
+        {
+          "level": 2,
+          "text": "A different canvas",
+          "box": [
+            16,
+            4044.6,
+            288,
+            32
+          ]
+        },
+        {
+          "level": 2,
+          "text": "Each layer owns one kind of truth.",
+          "box": [
+            16,
+            4662.2,
+            288,
+            64
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Forma",
+          "box": [
+            16,
+            5039.3,
+            288,
+            30
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Limen",
+          "box": [
+            16,
+            5226.9,
+            288,
+            30
+          ]
+        },
+        {
+          "level": 3,
+          "text": "F# Studio Engine",
+          "box": [
+            16,
+            5414.5,
+            288,
+            30
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Project Specification",
+          "box": [
+            16,
+            5602,
+            288,
+            30
+          ]
+        },
+        {
+          "level": 2,
+          "text": "What it is not",
+          "box": [
+            16,
+            5829.8,
+            288,
+            32
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Not Illustrator",
+          "box": [
+            37,
+            5948.8,
+            246,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Not a second Forma",
+          "box": [
+            37,
+            6079.6,
+            246,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Not hidden business logic",
+          "box": [
+            37,
+            6236.8,
+            246,
+            50
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Not screenshot handoff",
+          "box": [
+            37,
+            6418.9,
+            246,
+            25
+          ]
+        },
+        {
+          "level": 2,
+          "text": "The contract is being built first.",
+          "box": [
+            56,
+            6753.5,
+            208,
+            64
+          ]
+        }
+      ],
+      "landmarks": [
+        "header",
+        "nav[Primary]",
+        "main#main",
+        "section#top",
+        "section#why",
+        "header",
+        "section#workflow",
+        "header",
+        "section#canvas",
+        "header",
+        "pre",
+        "pre",
+        "section#architecture",
+        "header",
+        "section#not",
+        "header",
+        "section#status",
+        "footer",
+        "nav[Footer]"
+      ],
+      "links": [
+        {
+          "name": "Skip to content",
+          "href": "#main",
+          "box": [
+            8,
+            -80,
+            149.9,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Forma Studio home",
+          "href": "#top",
+          "box": [
+            16,
+            12,
+            188.4,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Why",
+          "href": "#why",
+          "box": [
+            46.8,
+            64,
+            53.8,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Workflow",
+          "href": "#workflow",
+          "box": [
+            104.6,
+            64,
+            86.6,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Architecture",
+          "href": "#architecture",
+          "box": [
+            195.2,
+            64,
+            108.8,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Status",
+          "href": "#status",
+          "box": [
+            144,
+            112,
+            68.9,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Forma ↗",
+          "href": "https://forma.echelonfoundry.com/",
+          "box": [
+            225,
+            112,
+            79,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "See how it works",
+          "href": "#workflow",
+          "box": [
+            16,
+            733,
+            155,
+            52
+          ],
+          "visible": true
+        },
+        {
+          "name": "View source ↗",
+          "href": "https://github.com/kemiller2002/forma-studio",
+          "box": [
+            16,
+            797,
+            137.3,
+            52
+          ],
+          "visible": true
+        },
+        {
+          "name": "Follow development ↗",
+          "href": "https://github.com/kemiller2002/forma-studio",
+          "box": [
+            56,
+            7121.4,
+            191.2,
+            52
+          ],
+          "visible": true
+        },
+        {
+          "name": "echelonfoundry.com ↗",
+          "href": "https://echelonfoundry.com/",
+          "box": [
+            16,
+            7429.2,
+            167.2,
+            26.4
+          ],
+          "visible": true
+        },
+        {
+          "name": "Forma ↗",
+          "href": "https://forma.echelonfoundry.com/",
+          "box": [
+            203.2,
+            7429.2,
+            61.1,
+            26.4
+          ],
+          "visible": true
+        }
+      ],
+      "smallTargets": [],
+      "clipped": [],
+      "offscreen": [],
+      "bodyText": "Skip to content EFEchelon / Foundry Forma Studio Why Workflow Architecture Status Forma ↗ Visual application specification Design the application.Specify the implementation. Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification. See how it works View source ↗ ArtifactTyped project specification CanvasReal Forma HTML + CSS Application authorityF# + Ordo Browser boundaryLimen Why this exists Stop handing implementation teams a picture of an application. A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit. 01Real componentsThe preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy. 02Linked pagesPages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists. 03Machine-readable handoffThe saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation. Workflow From composition to specification 01 Create pages Give each page a stable ID and, when appropriate, an application route. 02 Compose with Forma Add canonical components, configure legal properties, bind tokens, and use named slots instead of arbitrary canvas pixels. 03 Connect the flow Link component actions to target pages or external destinations. Studio validates broken and unreachable paths. 04 Stress the design Preview at 320px through desktop widths, switch themes, and apply loading, empty, error, and long-content scenarios. 05 Hand off structure, not pixels Export the typed project for developers, agents, CI, and future tooling. A different canvas General design canvas Rectangle + text + color + click prototype ↓ developer interprets intent Forma Studio Page: Detail Forma / Record Header Forma / Data Grid navigation → /edit ↓ typed implementation contract Architecture Each layer owns one kind of truth. The browser renders and performs browser capabilities. It does not own the document. Presentation comes from Forma. Studio state and legal editing transitions live in F#. Limen is the threshold between them. Layer 1 Forma HTML · CSS · tokens · accessibility presentation Layer 2 Limen DOM · storage · clipboard · navigation · HTTP Layer 3 F# Studio Engine state · legal transitions · undo · validation · projections Layer 4 Project Specification pages · components · links · scenarios · obligations What it is not Not IllustratorNo goal of becoming a freehand vector or photo editor. Not a second FormaCanonical component internals stay in Forma rather than being forked inside Studio. Not hidden business logicA convincing prototype never licenses Studio to invent application rules. Not screenshot handoffImages may communicate a design, but the typed specification remains authoritative. Current status The contract is being built first. Forma Studio is in greenfield development. The repository begins with explicit requirements, a versioned project schema, a linked-page fixture, and the Echelon engineering capability stack before editor implementation starts. Follow development ↗ Echelon / FoundrySystems architecture & applied research echelonfoundry.com ↗ Forma ↗",
+      "classes": [
+        "forma-actions",
+        "forma-button",
+        "forma-card",
+        "forma-card-grid",
+        "forma-card__title",
+        "forma-code",
+        "forma-code-figure",
+        "forma-cta",
+        "forma-cta__text",
+        "forma-eyebrow",
+        "forma-facts",
+        "forma-facts__item",
+        "forma-hero",
+        "forma-hero__content",
+        "forma-hero__title",
+        "forma-index",
+        "forma-index__heading",
+        "forma-index__item",
+        "forma-index__marker",
+        "forma-index__summary",
+        "forma-index__title",
+        "forma-lead",
+        "forma-section",
+        "forma-section-heading",
+        "forma-section-heading__aside",
+        "forma-section-heading__text",
+        "forma-site-footer",
+        "forma-site-footer__inner",
+        "forma-site-footer__main",
+        "forma-site-footer__nav",
+        "forma-site-header",
+        "forma-site-header__brand",
+        "forma-site-header__identity",
+        "forma-site-header__inner",
+        "forma-site-header__mark",
+        "forma-site-header__name",
+        "forma-site-header__tagline",
+        "forma-site-nav",
+        "forma-site-nav__link",
+        "forma-site-nav__list",
+        "forma-site__main",
+        "forma-skip-link"
+      ],
+      "inlineStyles": 0
+    },
+    {
+      "viewport": 390,
+      "screenshot": "route-390.png",
+      "ariaSha256": "d40c4295237ee9ae34d993b966c5aa1097b3293c2a4a2c2b0b3763115033cb75",
+      "aria": "- link \"Skip to content\":\n  - /url: \"#main\"\n- banner:\n  - link \"Forma Studio home\":\n    - /url: \"#top\"\n    - text: Echelon / Foundry\n  - navigation \"Primary\":\n    - list:\n      - listitem:\n        - link \"Why\":\n          - /url: \"#why\"\n      - listitem:\n        - link \"Workflow\":\n          - /url: \"#workflow\"\n      - listitem:\n        - link \"Architecture\":\n          - /url: \"#architecture\"\n      - listitem:\n        - link \"Status\":\n          - /url: \"#status\"\n      - listitem:\n        - link \"Forma ↗\":\n          - /url: https://forma.echelonfoundry.com/\n- main:\n  - region \"Design the application. Specify the implementation.\":\n    - paragraph: Visual application specification\n    - heading \"Design the application. Specify the implementation.\" [level=1]:\n      - text: Design the application.\n      - emphasis: Specify the implementation.\n    - paragraph: Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification.\n    - link \"See how it works\":\n      - /url: \"#workflow\"\n    - link \"View source ↗\":\n      - /url: https://github.com/kemiller2002/forma-studio\n    - term: Artifact\n    - definition: Typed project specification\n    - term: Canvas\n    - definition: Real Forma HTML + CSS\n    - term: Application authority\n    - definition: F# + Ordo\n    - term: Browser boundary\n    - definition: Limen\n  - region \"Stop handing implementation teams a picture of an application.\":\n    - paragraph: Why this exists\n    - heading \"Stop handing implementation teams a picture of an application.\" [level=2]\n    - paragraph: A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit.\n    - list \"What Forma Studio makes explicit\":\n      - listitem:\n        - article:\n          - paragraph: \"01\"\n          - heading \"Real components\" [level=3]\n          - paragraph: The preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy.\n      - listitem:\n        - article:\n          - paragraph: \"02\"\n          - heading \"Linked pages\" [level=3]\n          - paragraph: Pages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists.\n      - listitem:\n        - article:\n          - paragraph: \"03\"\n          - heading \"Machine-readable handoff\" [level=3]\n          - paragraph: The saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation.\n  - region \"From composition to specification\":\n    - paragraph: Workflow\n    - heading \"From composition to specification\" [level=2]\n    - list \"Workflow steps\":\n      - listitem:\n        - paragraph: \"01\"\n        - heading \"Create pages\" [level=3]\n        - paragraph: Give each page a stable ID and, when appropriate, an application route.\n      - listitem:\n        - paragraph: \"02\"\n        - heading \"Compose with Forma\" [level=3]\n        - paragraph: Add canonical components, configure legal properties, bind tokens, and use named slots instead of arbitrary canvas pixels.\n      - listitem:\n        - paragraph: \"03\"\n        - heading \"Connect the flow\" [level=3]\n        - paragraph: Link component actions to target pages or external destinations. Studio validates broken and unreachable paths.\n      - listitem:\n        - paragraph: \"04\"\n        - heading \"Stress the design\" [level=3]\n        - paragraph: Preview at 320px through desktop widths, switch themes, and apply loading, empty, error, and long-content scenarios.\n      - listitem:\n        - paragraph: \"05\"\n        - heading \"Hand off structure, not pixels\" [level=3]\n        - paragraph: Export the typed project for developers, agents, CI, and future tooling.\n  - region \"A different canvas\":\n    - heading \"A different canvas\" [level=2]\n    - list \"A general design canvas compared with Forma Studio\":\n      - listitem:\n        - figure \"General design canvas\":\n          - text: General design canvas\n          - region \"General design canvas\":\n            - code: Rectangle + text + color + click prototype ↓ developer interprets intent\n      - listitem:\n        - figure \"Forma Studio\":\n          - text: Forma Studio\n          - region \"Forma Studio\":\n            - code: \"Page: Detail Forma / Record Header Forma / Data Grid navigation → /edit ↓ typed implementation contract\"\n  - region \"Each layer owns one kind of truth.\":\n    - paragraph: Architecture\n    - heading \"Each layer owns one kind of truth.\" [level=2]\n    - paragraph: The browser renders and performs browser capabilities. It does not own the document. Presentation comes from Forma. Studio state and legal editing transitions live in F#. Limen is the threshold between them.\n    - list \"Layers, from presentation down to the project specification\":\n      - listitem:\n        - paragraph: Layer 1\n        - heading \"Forma\" [level=3]\n        - paragraph: HTML · CSS · tokens · accessibility presentation\n      - listitem:\n        - paragraph: Layer 2\n        - heading \"Limen\" [level=3]\n        - paragraph: DOM · storage · clipboard · navigation · HTTP\n      - listitem:\n        - paragraph: Layer 3\n        - heading \"F# Studio Engine\" [level=3]\n        - paragraph: state · legal transitions · undo · validation · projections\n      - listitem:\n        - paragraph: Layer 4\n        - heading \"Project Specification\" [level=3]\n        - paragraph: pages · components · links · scenarios · obligations\n  - region \"What it is not\":\n    - heading \"What it is not\" [level=2]\n    - list \"What Forma Studio is not\":\n      - listitem:\n        - article:\n          - heading \"Not Illustrator\" [level=3]\n          - paragraph: No goal of becoming a freehand vector or photo editor.\n      - listitem:\n        - article:\n          - heading \"Not a second Forma\" [level=3]\n          - paragraph: Canonical component internals stay in Forma rather than being forked inside Studio.\n      - listitem:\n        - article:\n          - heading \"Not hidden business logic\" [level=3]\n          - paragraph: A convincing prototype never licenses Studio to invent application rules.\n      - listitem:\n        - article:\n          - heading \"Not screenshot handoff\" [level=3]\n          - paragraph: Images may communicate a design, but the typed specification remains authoritative.\n  - region \"The contract is being built first.\":\n    - paragraph: Current status\n    - heading \"The contract is being built first.\" [level=2]\n    - paragraph: Forma Studio is in greenfield development. The repository begins with explicit requirements, a versioned project schema, a linked-page fixture, and the Echelon engineering capability stack before editor implementation starts.\n    - link \"Follow development ↗\":\n      - /url: https://github.com/kemiller2002/forma-studio\n- contentinfo:\n  - paragraph: Echelon / Foundry\n  - paragraph: Systems architecture & applied research\n  - navigation \"Footer\":\n    - list:\n      - listitem:\n        - link \"echelonfoundry.com ↗\":\n          - /url: https://echelonfoundry.com/\n      - listitem:\n        - link \"Forma ↗\":\n          - /url: https://forma.echelonfoundry.com/",
+      "lowContrast": [],
+      "pageOverflowX": 0,
+      "nodeCount": 182,
+      "maxDepth": 8,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Design the application.Specify the implementation.",
+          "box": [
+            16,
+            260,
+            358,
+            205.6
+          ]
+        },
+        {
+          "level": 2,
+          "text": "Stop handing implementation teams a picture of an application.",
+          "box": [
+            16,
+            1115.1,
+            358,
+            102.1
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Real components",
+          "box": [
+            37,
+            1513.6,
+            315.8,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Linked pages",
+          "box": [
+            37,
+            1724.1,
+            315.8,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Machine-readable handoff",
+          "box": [
+            37,
+            1934.7,
+            315.8,
+            25
+          ]
+        },
+        {
+          "level": 2,
+          "text": "From composition to specification",
+          "box": [
+            16,
+            2255.6,
+            358,
+            68.1
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Create pages",
+          "box": [
+            16,
+            2454.5,
+            358,
+            30
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Compose with Forma",
+          "box": [
+            16,
+            2642.1,
+            358,
+            30
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Connect the flow",
+          "box": [
+            16,
+            2856.1,
+            358,
+            30
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Stress the design",
+          "box": [
+            16,
+            3070,
+            358,
+            30
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Hand off structure, not pixels",
+          "box": [
+            16,
+            3284,
+            358,
+            30
+          ]
+        },
+        {
+          "level": 2,
+          "text": "A different canvas",
+          "box": [
+            16,
+            3511.8,
+            358,
+            34
+          ]
+        },
+        {
+          "level": 2,
+          "text": "Each layer owns one kind of truth.",
+          "box": [
+            16,
+            4131.4,
+            358,
+            68.1
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Forma",
+          "box": [
+            16,
+            4486.3,
+            358,
+            30
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Limen",
+          "box": [
+            16,
+            4647.5,
+            358,
+            30
+          ]
+        },
+        {
+          "level": 3,
+          "text": "F# Studio Engine",
+          "box": [
+            16,
+            4808.7,
+            358,
+            30
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Project Specification",
+          "box": [
+            16,
+            4996.2,
+            358,
+            30
+          ]
+        },
+        {
+          "level": 2,
+          "text": "What it is not",
+          "box": [
+            16,
+            5224,
+            358,
+            34
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Not Illustrator",
+          "box": [
+            37,
+            5345.1,
+            315.8,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Not a second Forma",
+          "box": [
+            37,
+            5475.8,
+            315.8,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Not hidden business logic",
+          "box": [
+            37,
+            5633,
+            315.8,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Not screenshot handoff",
+          "box": [
+            37,
+            5763.8,
+            315.8,
+            25
+          ]
+        },
+        {
+          "level": 2,
+          "text": "The contract is being built first.",
+          "box": [
+            56,
+            6072,
+            278,
+            68.1
+          ]
+        }
+      ],
+      "landmarks": [
+        "header",
+        "nav[Primary]",
+        "main#main",
+        "section#top",
+        "section#why",
+        "header",
+        "section#workflow",
+        "header",
+        "section#canvas",
+        "header",
+        "pre",
+        "pre",
+        "section#architecture",
+        "header",
+        "section#not",
+        "header",
+        "section#status",
+        "footer",
+        "nav[Footer]"
+      ],
+      "links": [
+        {
+          "name": "Skip to content",
+          "href": "#main",
+          "box": [
+            8,
+            -80,
+            149.9,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Forma Studio home",
+          "href": "#top",
+          "box": [
+            16,
+            12,
+            188.4,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Why",
+          "href": "#why",
+          "box": [
+            43.9,
+            64,
+            53.8,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Workflow",
+          "href": "#workflow",
+          "box": [
+            101.7,
+            64,
+            86.6,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Architecture",
+          "href": "#architecture",
+          "box": [
+            192.3,
+            64,
+            108.8,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Status",
+          "href": "#status",
+          "box": [
+            305.1,
+            64,
+            68.9,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Forma ↗",
+          "href": "https://forma.echelonfoundry.com/",
+          "box": [
+            295,
+            112,
+            79,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "See how it works",
+          "href": "#workflow",
+          "box": [
+            16,
+            675.6,
+            155,
+            52
+          ],
+          "visible": true
+        },
+        {
+          "name": "View source ↗",
+          "href": "https://github.com/kemiller2002/forma-studio",
+          "box": [
+            183,
+            675.6,
+            137.3,
+            52
+          ],
+          "visible": true
+        },
+        {
+          "name": "Follow development ↗",
+          "href": "https://github.com/kemiller2002/forma-studio",
+          "box": [
+            56,
+            6364.8,
+            191.2,
+            52
+          ],
+          "visible": true
+        },
+        {
+          "name": "echelonfoundry.com ↗",
+          "href": "https://echelonfoundry.com/",
+          "box": [
+            16,
+            6646.2,
+            167.2,
+            26.4
+          ],
+          "visible": true
+        },
+        {
+          "name": "Forma ↗",
+          "href": "https://forma.echelonfoundry.com/",
+          "box": [
+            203.2,
+            6646.2,
+            61.1,
+            26.4
+          ],
+          "visible": true
+        }
+      ],
+      "smallTargets": [],
+      "clipped": [],
+      "offscreen": [],
+      "bodyText": "Skip to content EFEchelon / Foundry Forma Studio Why Workflow Architecture Status Forma ↗ Visual application specification Design the application.Specify the implementation. Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification. See how it works View source ↗ ArtifactTyped project specification CanvasReal Forma HTML + CSS Application authorityF# + Ordo Browser boundaryLimen Why this exists Stop handing implementation teams a picture of an application. A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit. 01Real componentsThe preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy. 02Linked pagesPages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists. 03Machine-readable handoffThe saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation. Workflow From composition to specification 01 Create pages Give each page a stable ID and, when appropriate, an application route. 02 Compose with Forma Add canonical components, configure legal properties, bind tokens, and use named slots instead of arbitrary canvas pixels. 03 Connect the flow Link component actions to target pages or external destinations. Studio validates broken and unreachable paths. 04 Stress the design Preview at 320px through desktop widths, switch themes, and apply loading, empty, error, and long-content scenarios. 05 Hand off structure, not pixels Export the typed project for developers, agents, CI, and future tooling. A different canvas General design canvas Rectangle + text + color + click prototype ↓ developer interprets intent Forma Studio Page: Detail Forma / Record Header Forma / Data Grid navigation → /edit ↓ typed implementation contract Architecture Each layer owns one kind of truth. The browser renders and performs browser capabilities. It does not own the document. Presentation comes from Forma. Studio state and legal editing transitions live in F#. Limen is the threshold between them. Layer 1 Forma HTML · CSS · tokens · accessibility presentation Layer 2 Limen DOM · storage · clipboard · navigation · HTTP Layer 3 F# Studio Engine state · legal transitions · undo · validation · projections Layer 4 Project Specification pages · components · links · scenarios · obligations What it is not Not IllustratorNo goal of becoming a freehand vector or photo editor. Not a second FormaCanonical component internals stay in Forma rather than being forked inside Studio. Not hidden business logicA convincing prototype never licenses Studio to invent application rules. Not screenshot handoffImages may communicate a design, but the typed specification remains authoritative. Current status The contract is being built first. Forma Studio is in greenfield development. The repository begins with explicit requirements, a versioned project schema, a linked-page fixture, and the Echelon engineering capability stack before editor implementation starts. Follow development ↗ Echelon / FoundrySystems architecture & applied research echelonfoundry.com ↗ Forma ↗",
+      "classes": [
+        "forma-actions",
+        "forma-button",
+        "forma-card",
+        "forma-card-grid",
+        "forma-card__title",
+        "forma-code",
+        "forma-code-figure",
+        "forma-cta",
+        "forma-cta__text",
+        "forma-eyebrow",
+        "forma-facts",
+        "forma-facts__item",
+        "forma-hero",
+        "forma-hero__content",
+        "forma-hero__title",
+        "forma-index",
+        "forma-index__heading",
+        "forma-index__item",
+        "forma-index__marker",
+        "forma-index__summary",
+        "forma-index__title",
+        "forma-lead",
+        "forma-section",
+        "forma-section-heading",
+        "forma-section-heading__aside",
+        "forma-section-heading__text",
+        "forma-site-footer",
+        "forma-site-footer__inner",
+        "forma-site-footer__main",
+        "forma-site-footer__nav",
+        "forma-site-header",
+        "forma-site-header__brand",
+        "forma-site-header__identity",
+        "forma-site-header__inner",
+        "forma-site-header__mark",
+        "forma-site-header__name",
+        "forma-site-header__tagline",
+        "forma-site-nav",
+        "forma-site-nav__link",
+        "forma-site-nav__list",
+        "forma-site__main",
+        "forma-skip-link"
+      ],
+      "inlineStyles": 0
+    },
+    {
+      "viewport": 768,
+      "screenshot": "route-768.png",
+      "ariaSha256": "d40c4295237ee9ae34d993b966c5aa1097b3293c2a4a2c2b0b3763115033cb75",
+      "aria": "- link \"Skip to content\":\n  - /url: \"#main\"\n- banner:\n  - link \"Forma Studio home\":\n    - /url: \"#top\"\n    - text: Echelon / Foundry\n  - navigation \"Primary\":\n    - list:\n      - listitem:\n        - link \"Why\":\n          - /url: \"#why\"\n      - listitem:\n        - link \"Workflow\":\n          - /url: \"#workflow\"\n      - listitem:\n        - link \"Architecture\":\n          - /url: \"#architecture\"\n      - listitem:\n        - link \"Status\":\n          - /url: \"#status\"\n      - listitem:\n        - link \"Forma ↗\":\n          - /url: https://forma.echelonfoundry.com/\n- main:\n  - region \"Design the application. Specify the implementation.\":\n    - paragraph: Visual application specification\n    - heading \"Design the application. Specify the implementation.\" [level=1]:\n      - text: Design the application.\n      - emphasis: Specify the implementation.\n    - paragraph: Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification.\n    - link \"See how it works\":\n      - /url: \"#workflow\"\n    - link \"View source ↗\":\n      - /url: https://github.com/kemiller2002/forma-studio\n    - term: Artifact\n    - definition: Typed project specification\n    - term: Canvas\n    - definition: Real Forma HTML + CSS\n    - term: Application authority\n    - definition: F# + Ordo\n    - term: Browser boundary\n    - definition: Limen\n  - region \"Stop handing implementation teams a picture of an application.\":\n    - paragraph: Why this exists\n    - heading \"Stop handing implementation teams a picture of an application.\" [level=2]\n    - paragraph: A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit.\n    - list \"What Forma Studio makes explicit\":\n      - listitem:\n        - article:\n          - paragraph: \"01\"\n          - heading \"Real components\" [level=3]\n          - paragraph: The preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy.\n      - listitem:\n        - article:\n          - paragraph: \"02\"\n          - heading \"Linked pages\" [level=3]\n          - paragraph: Pages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists.\n      - listitem:\n        - article:\n          - paragraph: \"03\"\n          - heading \"Machine-readable handoff\" [level=3]\n          - paragraph: The saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation.\n  - region \"From composition to specification\":\n    - paragraph: Workflow\n    - heading \"From composition to specification\" [level=2]\n    - list \"Workflow steps\":\n      - listitem:\n        - paragraph: \"01\"\n        - heading \"Create pages\" [level=3]\n        - paragraph: Give each page a stable ID and, when appropriate, an application route.\n      - listitem:\n        - paragraph: \"02\"\n        - heading \"Compose with Forma\" [level=3]\n        - paragraph: Add canonical components, configure legal properties, bind tokens, and use named slots instead of arbitrary canvas pixels.\n      - listitem:\n        - paragraph: \"03\"\n        - heading \"Connect the flow\" [level=3]\n        - paragraph: Link component actions to target pages or external destinations. Studio validates broken and unreachable paths.\n      - listitem:\n        - paragraph: \"04\"\n        - heading \"Stress the design\" [level=3]\n        - paragraph: Preview at 320px through desktop widths, switch themes, and apply loading, empty, error, and long-content scenarios.\n      - listitem:\n        - paragraph: \"05\"\n        - heading \"Hand off structure, not pixels\" [level=3]\n        - paragraph: Export the typed project for developers, agents, CI, and future tooling.\n  - region \"A different canvas\":\n    - heading \"A different canvas\" [level=2]\n    - list \"A general design canvas compared with Forma Studio\":\n      - listitem:\n        - figure \"General design canvas\":\n          - text: General design canvas\n          - region \"General design canvas\":\n            - code: Rectangle + text + color + click prototype ↓ developer interprets intent\n      - listitem:\n        - figure \"Forma Studio\":\n          - text: Forma Studio\n          - region \"Forma Studio\":\n            - code: \"Page: Detail Forma / Record Header Forma / Data Grid navigation → /edit ↓ typed implementation contract\"\n  - region \"Each layer owns one kind of truth.\":\n    - paragraph: Architecture\n    - heading \"Each layer owns one kind of truth.\" [level=2]\n    - paragraph: The browser renders and performs browser capabilities. It does not own the document. Presentation comes from Forma. Studio state and legal editing transitions live in F#. Limen is the threshold between them.\n    - list \"Layers, from presentation down to the project specification\":\n      - listitem:\n        - paragraph: Layer 1\n        - heading \"Forma\" [level=3]\n        - paragraph: HTML · CSS · tokens · accessibility presentation\n      - listitem:\n        - paragraph: Layer 2\n        - heading \"Limen\" [level=3]\n        - paragraph: DOM · storage · clipboard · navigation · HTTP\n      - listitem:\n        - paragraph: Layer 3\n        - heading \"F# Studio Engine\" [level=3]\n        - paragraph: state · legal transitions · undo · validation · projections\n      - listitem:\n        - paragraph: Layer 4\n        - heading \"Project Specification\" [level=3]\n        - paragraph: pages · components · links · scenarios · obligations\n  - region \"What it is not\":\n    - heading \"What it is not\" [level=2]\n    - list \"What Forma Studio is not\":\n      - listitem:\n        - article:\n          - heading \"Not Illustrator\" [level=3]\n          - paragraph: No goal of becoming a freehand vector or photo editor.\n      - listitem:\n        - article:\n          - heading \"Not a second Forma\" [level=3]\n          - paragraph: Canonical component internals stay in Forma rather than being forked inside Studio.\n      - listitem:\n        - article:\n          - heading \"Not hidden business logic\" [level=3]\n          - paragraph: A convincing prototype never licenses Studio to invent application rules.\n      - listitem:\n        - article:\n          - heading \"Not screenshot handoff\" [level=3]\n          - paragraph: Images may communicate a design, but the typed specification remains authoritative.\n  - region \"The contract is being built first.\":\n    - paragraph: Current status\n    - heading \"The contract is being built first.\" [level=2]\n    - paragraph: Forma Studio is in greenfield development. The repository begins with explicit requirements, a versioned project schema, a linked-page fixture, and the Echelon engineering capability stack before editor implementation starts.\n    - link \"Follow development ↗\":\n      - /url: https://github.com/kemiller2002/forma-studio\n- contentinfo:\n  - paragraph: Echelon / Foundry\n  - paragraph: Systems architecture & applied research\n  - navigation \"Footer\":\n    - list:\n      - listitem:\n        - link \"echelonfoundry.com ↗\":\n          - /url: https://echelonfoundry.com/\n      - listitem:\n        - link \"Forma ↗\":\n          - /url: https://forma.echelonfoundry.com/",
+      "lowContrast": [],
+      "pageOverflowX": 0,
+      "nodeCount": 182,
+      "maxDepth": 8,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Design the application.Specify the implementation.",
+          "box": [
+            30.7,
+            174.1,
+            609.3,
+            296.3
+          ]
+        },
+        {
+          "level": 2,
+          "text": "Stop handing implementation teams a picture of an application.",
+          "box": [
+            30.7,
+            961.8,
+            503.6,
+            142.9
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Real components",
+          "box": [
+            55.2,
+            1356.1,
+            304.8,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Linked pages",
+          "box": [
+            408,
+            1356.1,
+            304.8,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Machine-readable handoff",
+          "box": [
+            55.2,
+            1573.7,
+            304.8,
+            25
+          ]
+        },
+        {
+          "level": 2,
+          "text": "From composition to specification",
+          "box": [
+            30.7,
+            1919.3,
+            503.6,
+            95.3
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Create pages",
+          "box": [
+            102.7,
+            2122,
+            634.6,
+            35.3
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Compose with Forma",
+          "box": [
+            102.7,
+            2260.7,
+            634.6,
+            35.3
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Connect the flow",
+          "box": [
+            102.7,
+            2425.8,
+            634.6,
+            35.3
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Stress the design",
+          "box": [
+            102.7,
+            2591,
+            634.6,
+            35.3
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Hand off structure, not pixels",
+          "box": [
+            102.7,
+            2756.1,
+            634.6,
+            35.3
+          ]
+        },
+        {
+          "level": 2,
+          "text": "A different canvas",
+          "box": [
+            30.7,
+            2983.9,
+            503.6,
+            47.6
+          ]
+        },
+        {
+          "level": 2,
+          "text": "Each layer owns one kind of truth.",
+          "box": [
+            30.7,
+            3455.9,
+            503.6,
+            95.3
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Forma",
+          "box": [
+            102.7,
+            3788.1,
+            634.6,
+            35.3
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Limen",
+          "box": [
+            102.7,
+            3926.8,
+            634.6,
+            35.3
+          ]
+        },
+        {
+          "level": 3,
+          "text": "F# Studio Engine",
+          "box": [
+            102.7,
+            4065.6,
+            634.6,
+            35.3
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Project Specification",
+          "box": [
+            102.7,
+            4204.3,
+            634.6,
+            35.3
+          ]
+        },
+        {
+          "level": 2,
+          "text": "What it is not",
+          "box": [
+            30.7,
+            4432.1,
+            503.6,
+            47.6
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Not Illustrator",
+          "box": [
+            55.2,
+            4574.7,
+            304.8,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Not a second Forma",
+          "box": [
+            408,
+            4574.7,
+            304.8,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Not hidden business logic",
+          "box": [
+            55.2,
+            4738.9,
+            304.8,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Not screenshot handoff",
+          "box": [
+            408,
+            4738.9,
+            304.8,
+            25
+          ]
+        },
+        {
+          "level": 2,
+          "text": "The contract is being built first.",
+          "box": [
+            77.8,
+            5078.7,
+            503.6,
+            95.3
+          ]
+        }
+      ],
+      "landmarks": [
+        "header",
+        "nav[Primary]",
+        "main#main",
+        "section#top",
+        "section#why",
+        "header",
+        "section#workflow",
+        "header",
+        "section#canvas",
+        "header",
+        "pre",
+        "pre",
+        "section#architecture",
+        "header",
+        "section#not",
+        "header",
+        "section#status",
+        "footer",
+        "nav[Footer]"
+      ],
+      "links": [
+        {
+          "name": "Skip to content",
+          "href": "#main",
+          "box": [
+            8,
+            -80,
+            149.9,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Forma Studio home",
+          "href": "#top",
+          "box": [
+            30.7,
+            12,
+            188.4,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Why",
+          "href": "#why",
+          "box": [
+            316.2,
+            12,
+            53.8,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Workflow",
+          "href": "#workflow",
+          "box": [
+            373.9,
+            12,
+            86.6,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Architecture",
+          "href": "#architecture",
+          "box": [
+            464.5,
+            12,
+            108.8,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Status",
+          "href": "#status",
+          "box": [
+            577.3,
+            12,
+            68.9,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Forma ↗",
+          "href": "https://forma.echelonfoundry.com/",
+          "box": [
+            658.3,
+            12,
+            79,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "See how it works",
+          "href": "#workflow",
+          "box": [
+            30.7,
+            610.8,
+            155,
+            52
+          ],
+          "visible": true
+        },
+        {
+          "name": "View source ↗",
+          "href": "https://github.com/kemiller2002/forma-studio",
+          "box": [
+            197.7,
+            610.8,
+            137.3,
+            52
+          ],
+          "visible": true
+        },
+        {
+          "name": "Follow development ↗",
+          "href": "https://github.com/kemiller2002/forma-studio",
+          "box": [
+            77.8,
+            5293.1,
+            191.2,
+            52
+          ],
+          "visible": true
+        },
+        {
+          "name": "echelonfoundry.com ↗",
+          "href": "https://echelonfoundry.com/",
+          "box": [
+            30.7,
+            5609.7,
+            167.2,
+            26.4
+          ],
+          "visible": true
+        },
+        {
+          "name": "Forma ↗",
+          "href": "https://forma.echelonfoundry.com/",
+          "box": [
+            217.9,
+            5609.7,
+            61.1,
+            26.4
+          ],
+          "visible": true
+        }
+      ],
+      "smallTargets": [],
+      "clipped": [],
+      "offscreen": [],
+      "bodyText": "Skip to content EFEchelon / Foundry Forma Studio Why Workflow Architecture Status Forma ↗ Visual application specification Design the application.Specify the implementation. Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification. See how it works View source ↗ ArtifactTyped project specification CanvasReal Forma HTML + CSS Application authorityF# + Ordo Browser boundaryLimen Why this exists Stop handing implementation teams a picture of an application. A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit. 01Real componentsThe preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy. 02Linked pagesPages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists. 03Machine-readable handoffThe saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation. Workflow From composition to specification 01 Create pages Give each page a stable ID and, when appropriate, an application route. 02 Compose with Forma Add canonical components, configure legal properties, bind tokens, and use named slots instead of arbitrary canvas pixels. 03 Connect the flow Link component actions to target pages or external destinations. Studio validates broken and unreachable paths. 04 Stress the design Preview at 320px through desktop widths, switch themes, and apply loading, empty, error, and long-content scenarios. 05 Hand off structure, not pixels Export the typed project for developers, agents, CI, and future tooling. A different canvas General design canvas Rectangle + text + color + click prototype ↓ developer interprets intent Forma Studio Page: Detail Forma / Record Header Forma / Data Grid navigation → /edit ↓ typed implementation contract Architecture Each layer owns one kind of truth. The browser renders and performs browser capabilities. It does not own the document. Presentation comes from Forma. Studio state and legal editing transitions live in F#. Limen is the threshold between them. Layer 1 Forma HTML · CSS · tokens · accessibility presentation Layer 2 Limen DOM · storage · clipboard · navigation · HTTP Layer 3 F# Studio Engine state · legal transitions · undo · validation · projections Layer 4 Project Specification pages · components · links · scenarios · obligations What it is not Not IllustratorNo goal of becoming a freehand vector or photo editor. Not a second FormaCanonical component internals stay in Forma rather than being forked inside Studio. Not hidden business logicA convincing prototype never licenses Studio to invent application rules. Not screenshot handoffImages may communicate a design, but the typed specification remains authoritative. Current status The contract is being built first. Forma Studio is in greenfield development. The repository begins with explicit requirements, a versioned project schema, a linked-page fixture, and the Echelon engineering capability stack before editor implementation starts. Follow development ↗ Echelon / FoundrySystems architecture & applied research echelonfoundry.com ↗ Forma ↗",
+      "classes": [
+        "forma-actions",
+        "forma-button",
+        "forma-card",
+        "forma-card-grid",
+        "forma-card__title",
+        "forma-code",
+        "forma-code-figure",
+        "forma-cta",
+        "forma-cta__text",
+        "forma-eyebrow",
+        "forma-facts",
+        "forma-facts__item",
+        "forma-hero",
+        "forma-hero__content",
+        "forma-hero__title",
+        "forma-index",
+        "forma-index__heading",
+        "forma-index__item",
+        "forma-index__marker",
+        "forma-index__summary",
+        "forma-index__title",
+        "forma-lead",
+        "forma-section",
+        "forma-section-heading",
+        "forma-section-heading__aside",
+        "forma-section-heading__text",
+        "forma-site-footer",
+        "forma-site-footer__inner",
+        "forma-site-footer__main",
+        "forma-site-footer__nav",
+        "forma-site-header",
+        "forma-site-header__brand",
+        "forma-site-header__identity",
+        "forma-site-header__inner",
+        "forma-site-header__mark",
+        "forma-site-header__name",
+        "forma-site-header__tagline",
+        "forma-site-nav",
+        "forma-site-nav__link",
+        "forma-site-nav__list",
+        "forma-site__main",
+        "forma-skip-link"
+      ],
+      "inlineStyles": 0
+    },
+    {
+      "viewport": 1280,
+      "screenshot": "route-1280.png",
+      "ariaSha256": "b4ff1aec468195c9335ad3a8ee1b68588ea08bcfbab4f8b4ac9b67d47a20d6d6",
+      "aria": "- link \"Skip to content\":\n  - /url: \"#main\"\n- banner:\n  - link \"Forma Studio home\":\n    - /url: \"#top\"\n    - text: Echelon / Foundry\n  - paragraph: Forma Studio\n  - navigation \"Primary\":\n    - list:\n      - listitem:\n        - link \"Why\":\n          - /url: \"#why\"\n      - listitem:\n        - link \"Workflow\":\n          - /url: \"#workflow\"\n      - listitem:\n        - link \"Architecture\":\n          - /url: \"#architecture\"\n      - listitem:\n        - link \"Status\":\n          - /url: \"#status\"\n      - listitem:\n        - link \"Forma ↗\":\n          - /url: https://forma.echelonfoundry.com/\n- main:\n  - region \"Design the application. Specify the implementation.\":\n    - paragraph: Visual application specification\n    - heading \"Design the application. Specify the implementation.\" [level=1]:\n      - text: Design the application.\n      - emphasis: Specify the implementation.\n    - paragraph: Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification.\n    - link \"See how it works\":\n      - /url: \"#workflow\"\n    - link \"View source ↗\":\n      - /url: https://github.com/kemiller2002/forma-studio\n    - term: Artifact\n    - definition: Typed project specification\n    - term: Canvas\n    - definition: Real Forma HTML + CSS\n    - term: Application authority\n    - definition: F# + Ordo\n    - term: Browser boundary\n    - definition: Limen\n  - region \"Stop handing implementation teams a picture of an application.\":\n    - paragraph: Why this exists\n    - heading \"Stop handing implementation teams a picture of an application.\" [level=2]\n    - paragraph: A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit.\n    - list \"What Forma Studio makes explicit\":\n      - listitem:\n        - article:\n          - paragraph: \"01\"\n          - heading \"Real components\" [level=3]\n          - paragraph: The preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy.\n      - listitem:\n        - article:\n          - paragraph: \"02\"\n          - heading \"Linked pages\" [level=3]\n          - paragraph: Pages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists.\n      - listitem:\n        - article:\n          - paragraph: \"03\"\n          - heading \"Machine-readable handoff\" [level=3]\n          - paragraph: The saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation.\n  - region \"From composition to specification\":\n    - paragraph: Workflow\n    - heading \"From composition to specification\" [level=2]\n    - list \"Workflow steps\":\n      - listitem:\n        - paragraph: \"01\"\n        - heading \"Create pages\" [level=3]\n        - paragraph: Give each page a stable ID and, when appropriate, an application route.\n      - listitem:\n        - paragraph: \"02\"\n        - heading \"Compose with Forma\" [level=3]\n        - paragraph: Add canonical components, configure legal properties, bind tokens, and use named slots instead of arbitrary canvas pixels.\n      - listitem:\n        - paragraph: \"03\"\n        - heading \"Connect the flow\" [level=3]\n        - paragraph: Link component actions to target pages or external destinations. Studio validates broken and unreachable paths.\n      - listitem:\n        - paragraph: \"04\"\n        - heading \"Stress the design\" [level=3]\n        - paragraph: Preview at 320px through desktop widths, switch themes, and apply loading, empty, error, and long-content scenarios.\n      - listitem:\n        - paragraph: \"05\"\n        - heading \"Hand off structure, not pixels\" [level=3]\n        - paragraph: Export the typed project for developers, agents, CI, and future tooling.\n  - region \"A different canvas\":\n    - heading \"A different canvas\" [level=2]\n    - list \"A general design canvas compared with Forma Studio\":\n      - listitem:\n        - figure \"General design canvas\":\n          - text: General design canvas\n          - region \"General design canvas\":\n            - code: Rectangle + text + color + click prototype ↓ developer interprets intent\n      - listitem:\n        - figure \"Forma Studio\":\n          - text: Forma Studio\n          - region \"Forma Studio\":\n            - code: \"Page: Detail Forma / Record Header Forma / Data Grid navigation → /edit ↓ typed implementation contract\"\n  - region \"Each layer owns one kind of truth.\":\n    - paragraph: Architecture\n    - heading \"Each layer owns one kind of truth.\" [level=2]\n    - paragraph: The browser renders and performs browser capabilities. It does not own the document. Presentation comes from Forma. Studio state and legal editing transitions live in F#. Limen is the threshold between them.\n    - list \"Layers, from presentation down to the project specification\":\n      - listitem:\n        - paragraph: Layer 1\n        - heading \"Forma\" [level=3]\n        - paragraph: HTML · CSS · tokens · accessibility presentation\n      - listitem:\n        - paragraph: Layer 2\n        - heading \"Limen\" [level=3]\n        - paragraph: DOM · storage · clipboard · navigation · HTTP\n      - listitem:\n        - paragraph: Layer 3\n        - heading \"F# Studio Engine\" [level=3]\n        - paragraph: state · legal transitions · undo · validation · projections\n      - listitem:\n        - paragraph: Layer 4\n        - heading \"Project Specification\" [level=3]\n        - paragraph: pages · components · links · scenarios · obligations\n  - region \"What it is not\":\n    - heading \"What it is not\" [level=2]\n    - list \"What Forma Studio is not\":\n      - listitem:\n        - article:\n          - heading \"Not Illustrator\" [level=3]\n          - paragraph: No goal of becoming a freehand vector or photo editor.\n      - listitem:\n        - article:\n          - heading \"Not a second Forma\" [level=3]\n          - paragraph: Canonical component internals stay in Forma rather than being forked inside Studio.\n      - listitem:\n        - article:\n          - heading \"Not hidden business logic\" [level=3]\n          - paragraph: A convincing prototype never licenses Studio to invent application rules.\n      - listitem:\n        - article:\n          - heading \"Not screenshot handoff\" [level=3]\n          - paragraph: Images may communicate a design, but the typed specification remains authoritative.\n  - region \"The contract is being built first.\":\n    - paragraph: Current status\n    - heading \"The contract is being built first.\" [level=2]\n    - paragraph: Forma Studio is in greenfield development. The repository begins with explicit requirements, a versioned project schema, a linked-page fixture, and the Echelon engineering capability stack before editor implementation starts.\n    - link \"Follow development ↗\":\n      - /url: https://github.com/kemiller2002/forma-studio\n- contentinfo:\n  - paragraph: Echelon / Foundry\n  - paragraph: Systems architecture & applied research\n  - navigation \"Footer\":\n    - list:\n      - listitem:\n        - link \"echelonfoundry.com ↗\":\n          - /url: https://echelonfoundry.com/\n      - listitem:\n        - link \"Forma ↗\":\n          - /url: https://forma.echelonfoundry.com/",
+      "lowContrast": [],
+      "pageOverflowX": 0,
+      "nodeCount": 182,
+      "maxDepth": 8,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Design the application.Specify the implementation.",
+          "box": [
+            51.2,
+            204.8,
+            862,
+            419.2
+          ]
+        },
+        {
+          "level": 2,
+          "text": "Stop handing implementation teams a picture of an application.",
+          "box": [
+            51.2,
+            1150.6,
+            698.8,
+            198.2
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Real components",
+          "box": [
+            83.4,
+            1488.1,
+            315.8,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Linked pages",
+          "box": [
+            475.6,
+            1488.1,
+            315.8,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Machine-readable handoff",
+          "box": [
+            867.8,
+            1488.1,
+            315.8,
+            25
+          ]
+        },
+        {
+          "level": 2,
+          "text": "From composition to specification",
+          "box": [
+            51.2,
+            1887.4,
+            698.8,
+            132.2
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Create pages",
+          "box": [
+            162.4,
+            2136.5,
+            395.5,
+            45.6
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Compose with Forma",
+          "box": [
+            162.4,
+            2251.1,
+            395.5,
+            45.6
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Connect the flow",
+          "box": [
+            162.4,
+            2368.9,
+            395.5,
+            45.6
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Stress the design",
+          "box": [
+            162.4,
+            2486.7,
+            395.5,
+            45.6
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Hand off structure, not pixels",
+          "box": [
+            162.4,
+            2604.5,
+            395.5,
+            91.2
+          ]
+        },
+        {
+          "level": 2,
+          "text": "A different canvas",
+          "box": [
+            51.2,
+            2899.8,
+            698.8,
+            66.1
+          ]
+        },
+        {
+          "level": 2,
+          "text": "Each layer owns one kind of truth.",
+          "box": [
+            51.2,
+            3497.2,
+            698.8,
+            132.2
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Forma",
+          "box": [
+            162.4,
+            3746.4,
+            395.5,
+            45.6
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Limen",
+          "box": [
+            162.4,
+            3861,
+            395.5,
+            45.6
+          ]
+        },
+        {
+          "level": 3,
+          "text": "F# Studio Engine",
+          "box": [
+            162.4,
+            3975.6,
+            395.5,
+            45.6
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Project Specification",
+          "box": [
+            162.4,
+            4090.2,
+            395.5,
+            45.6
+          ]
+        },
+        {
+          "level": 2,
+          "text": "What it is not",
+          "box": [
+            51.2,
+            4339.9,
+            698.8,
+            66.1
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Not Illustrator",
+          "box": [
+            83.4,
+            4518.2,
+            230.8,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Not a second Forma",
+          "box": [
+            377.5,
+            4518.2,
+            230.8,
+            25
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Not hidden business logic",
+          "box": [
+            671.7,
+            4518.2,
+            230.8,
+            50
+          ]
+        },
+        {
+          "level": 3,
+          "text": "Not screenshot handoff",
+          "box": [
+            965.8,
+            4518.2,
+            230.8,
+            25
+          ]
+        },
+        {
+          "level": 2,
+          "text": "The contract is being built first.",
+          "box": [
+            113.6,
+            4953.5,
+            698.8,
+            132.2
+          ]
+        }
+      ],
+      "landmarks": [
+        "header",
+        "nav[Primary]",
+        "main#main",
+        "section#top",
+        "section#why",
+        "header",
+        "section#workflow",
+        "header",
+        "section#canvas",
+        "header",
+        "pre",
+        "pre",
+        "section#architecture",
+        "header",
+        "section#not",
+        "header",
+        "section#status",
+        "footer",
+        "nav[Footer]"
+      ],
+      "links": [
+        {
+          "name": "Skip to content",
+          "href": "#main",
+          "box": [
+            8,
+            -80,
+            149.9,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Forma Studio home",
+          "href": "#top",
+          "box": [
+            51.2,
+            12,
+            188.4,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Why",
+          "href": "#why",
+          "box": [
+            807.7,
+            12,
+            53.8,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Workflow",
+          "href": "#workflow",
+          "box": [
+            865.5,
+            12,
+            86.6,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Architecture",
+          "href": "#architecture",
+          "box": [
+            956.1,
+            12,
+            108.8,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Status",
+          "href": "#status",
+          "box": [
+            1068.9,
+            12,
+            68.9,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "Forma ↗",
+          "href": "https://forma.echelonfoundry.com/",
+          "box": [
+            1149.8,
+            12,
+            79,
+            44
+          ],
+          "visible": true
+        },
+        {
+          "name": "See how it works",
+          "href": "#workflow",
+          "box": [
+            51.2,
+            780,
+            155,
+            52
+          ],
+          "visible": true
+        },
+        {
+          "name": "View source ↗",
+          "href": "https://github.com/kemiller2002/forma-studio",
+          "box": [
+            218.2,
+            780,
+            137.3,
+            52
+          ],
+          "visible": true
+        },
+        {
+          "name": "Follow development ↗",
+          "href": "https://github.com/kemiller2002/forma-studio",
+          "box": [
+            974.9,
+            5128.8,
+            191.2,
+            52
+          ],
+          "visible": true
+        },
+        {
+          "name": "echelonfoundry.com ↗",
+          "href": "https://echelonfoundry.com/",
+          "box": [
+            51.2,
+            5522.2,
+            167.2,
+            26.4
+          ],
+          "visible": true
+        },
+        {
+          "name": "Forma ↗",
+          "href": "https://forma.echelonfoundry.com/",
+          "box": [
+            238.3,
+            5522.2,
+            61.1,
+            26.4
+          ],
+          "visible": true
+        }
+      ],
+      "smallTargets": [],
+      "clipped": [],
+      "offscreen": [],
+      "bodyText": "Skip to content EFEchelon / Foundry Forma Studio Why Workflow Architecture Status Forma ↗ Visual application specification Design the application.Specify the implementation. Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification. See how it works View source ↗ ArtifactTyped project specification CanvasReal Forma HTML + CSS Application authorityF# + Ordo Browser boundaryLimen Why this exists Stop handing implementation teams a picture of an application. A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit. 01Real componentsThe preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy. 02Linked pagesPages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists. 03Machine-readable handoffThe saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation. Workflow From composition to specification 01 Create pages Give each page a stable ID and, when appropriate, an application route. 02 Compose with Forma Add canonical components, configure legal properties, bind tokens, and use named slots instead of arbitrary canvas pixels. 03 Connect the flow Link component actions to target pages or external destinations. Studio validates broken and unreachable paths. 04 Stress the design Preview at 320px through desktop widths, switch themes, and apply loading, empty, error, and long-content scenarios. 05 Hand off structure, not pixels Export the typed project for developers, agents, CI, and future tooling. A different canvas General design canvas Rectangle + text + color + click prototype ↓ developer interprets intent Forma Studio Page: Detail Forma / Record Header Forma / Data Grid navigation → /edit ↓ typed implementation contract Architecture Each layer owns one kind of truth. The browser renders and performs browser capabilities. It does not own the document. Presentation comes from Forma. Studio state and legal editing transitions live in F#. Limen is the threshold between them. Layer 1 Forma HTML · CSS · tokens · accessibility presentation Layer 2 Limen DOM · storage · clipboard · navigation · HTTP Layer 3 F# Studio Engine state · legal transitions · undo · validation · projections Layer 4 Project Specification pages · components · links · scenarios · obligations What it is not Not IllustratorNo goal of becoming a freehand vector or photo editor. Not a second FormaCanonical component internals stay in Forma rather than being forked inside Studio. Not hidden business logicA convincing prototype never licenses Studio to invent application rules. Not screenshot handoffImages may communicate a design, but the typed specification remains authoritative. Current status The contract is being built first. Forma Studio is in greenfield development. The repository begins with explicit requirements, a versioned project schema, a linked-page fixture, and the Echelon engineering capability stack before editor implementation starts. Follow development ↗ Echelon / FoundrySystems architecture & applied research echelonfoundry.com ↗ Forma ↗",
+      "classes": [
+        "forma-actions",
+        "forma-button",
+        "forma-card",
+        "forma-card-grid",
+        "forma-card__title",
+        "forma-code",
+        "forma-code-figure",
+        "forma-cta",
+        "forma-cta__text",
+        "forma-eyebrow",
+        "forma-facts",
+        "forma-facts__item",
+        "forma-hero",
+        "forma-hero__content",
+        "forma-hero__title",
+        "forma-index",
+        "forma-index__heading",
+        "forma-index__item",
+        "forma-index__marker",
+        "forma-index__summary",
+        "forma-index__title",
+        "forma-lead",
+        "forma-section",
+        "forma-section-heading",
+        "forma-section-heading__aside",
+        "forma-section-heading__text",
+        "forma-site-footer",
+        "forma-site-footer__inner",
+        "forma-site-footer__main",
+        "forma-site-footer__nav",
+        "forma-site-header",
+        "forma-site-header__brand",
+        "forma-site-header__identity",
+        "forma-site-header__inner",
+        "forma-site-header__mark",
+        "forma-site-header__name",
+        "forma-site-header__tagline",
+        "forma-site-nav",
+        "forma-site-nav__link",
+        "forma-site-nav__list",
+        "forma-site__main",
+        "forma-skip-link"
+      ],
+      "inlineStyles": 0
+    }
+  ]
+}

@@ -150,6 +150,51 @@ at 200% text or in forced colours (`results/fixtures/f1-bleed-*.png`). The agent
 **FCR-R19 remains not passed.** The backdrop strength and the neutral primary action still differ from
 the live Studio site and are owner or theme decisions; no real route has been generated.
 
+## Addendum 2, 2026-12-21: FCR-001 rerun on the real Forma Studio route (WI-0080)
+
+**Scope.** The whole live page, `forma-studio@8cf78de site/index.html` (header, hero, seven sections,
+footer), rewritten as restricted source in `fixtures/route/source/index.forma` and compiled against
+Forma built from this branch (1.6.0 plus the unreleased full-bleed band) and Echelon theme 1.1.0.
+Forma Studio itself is unchanged: it pins Forma 1.0.1, and neither the tool nor the full-bleed attribute
+is released, so the live route was not cut over.
+
+**Result against the pilot exit gate (FCR-R19).**
+
+| Criterion | Result | Evidence |
+|-----------|--------|----------|
+| Route fully generated, zero unauthorized presentation | Met | 0 errors, 0 warnings; 0 local classes (live: 28), 0 inline styles, no local stylesheet (live: 9,530 bytes of `styles.css`) |
+| Deterministic clean rebuild | Met | Two builds give the same SHA-256; `verify` passes from the manifest; pinned `check` of the output directory passes |
+| Unit, browser and negative tests | Met in Chromium only | 32 presentation tests; captures at 320/390/768/1280, 200% text, forced colours, keyboard. Firefox and WebKit not run |
+| No new critical accessibility, functional or security regression | Met | axe (WCAG 2.2 AA) reports 0 violations on both pages at 320 and 1280; every link target and every word of the live page is present; 14 keyboard stops, all with a focus indicator; the live page's 3 low-contrast arrows (4.35:1) and up to 5 small targets are gone |
+| No unapproved visual degradation | **Not met** | The differences below need owner approval |
+| Gaps, exceptions and rollback documented | Met | No policy exceptions were needed |
+| Net benefit against maintenance | Weak evidence | Source is 6,725 bytes against 17,477 bytes of hand-written HTML and CSS; DOM grows from 143 to 182 nodes |
+
+**Gate: not passed.** One criterion is open and it is the owner's to close.
+
+**Visual differences from the live page** (`results/route/route-*.png` against
+`results/baseline/studio-live-*.png`):
+
+1. Primary actions are neutral, not bronze (Forma's marketing action tone).
+2. The grid backdrop is the theme's faint one, not the hero's bronze grid.
+3. The "different canvas" comparison loses its arrow between the two code blocks; they sit in a
+   two-column grid with captions.
+4. The architecture diagram (four boxes joined by arrows, exposed as one image) is an ordered list of
+   four layers with "Layer 1" to "Layer 4" markers. Order is kept; the boxes and arrows are not.
+5. Workflow steps use the Forma index list: larger serif titles, description in a second column.
+6. Two sections that had only a small kicker now have a real `h2` ("A different canvas", "What it is
+   not"), and the four layers are `h3` headings. Headings rise from 17 to 23.
+7. The status call-out is an inset panel with the action on the right, not a full-width band.
+8. At 320 px the hero title breaks inside "implementation". The size comes from the Echelon theme
+   (`--forma-type-size-h1: clamp(2.5rem, 1.75rem + 6vw, 7.25rem)`), which is outside this repository.
+
+**Tool defect found and fixed.** `verify` needed `--lib` repeated by the caller and did not check that
+the libraries were the ones the build used. It now rebuilds with the libraries named in the manifest and
+refuses a library whose digest changed. Regression test added.
+
+**Also unverified.** The three-arm agent comparison was not repeated on the full route. At 200% text and
+320 px the two code blocks scroll inside their own focusable regions, by design.
+
 ## Trust boundary
 
 `check` and `compile` refuse a registry or policy whose SHA-256 differs from a pin supplied on the
@@ -169,7 +214,8 @@ Node 24, this environment has 22; print was not evaluated).
 1. Owner decision on the two remaining differences from the live Studio site: backdrop strength and a
    bronze primary action. Both belong to the Echelon theme, not to Forma.
 2. Wire `check` into Forma CI with external pins, then into Forma Studio's site build in audit mode.
-3. Rerun FCR-001 on the real Studio route; record FCR-R19 pass or fail.
+3. Done (addendum 2): FCR-R19 not passed; owner approval of the visual differences is the open item.
+   After that, release Forma and the tool so Forma Studio can consume them, then cut the route over.
 4. Only then FCR-002 on HelixNote, starting with a view contract and the two unlabelled inputs.
 
 ## Rollback

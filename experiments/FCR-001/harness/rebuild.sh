@@ -25,5 +25,7 @@ node "$exp/harness/repin.mjs" "$exp/registry/presentation-registry.json" "$exp/f
 
 $tool compile "$exp/fixtures/f1/source/index.forma" --lib "$exp/compositions/marketing.forma" --registry "$exp/registry/presentation-registry.json" --policy "$exp/fixtures/f1/policy.json" --out "$exp/fixtures/f1/out"
 $tool compile "$exp/fixtures/f2/source/index.forma" --lib "$exp/compositions/application.forma" --registry "$exp/registry/presentation-registry.json" --policy "$exp/fixtures/f2/policy.json" --out "$exp/fixtures/f2/out"
+cp "$exp/fixtures/f1/policy.json" "$exp/fixtures/route/policy.json"
+$tool compile "$exp/fixtures/route/source/index.forma" --lib "$exp/compositions/marketing.forma" --registry "$exp/registry/presentation-registry.json" --policy "$exp/fixtures/route/policy.json" --out "$exp/fixtures/route/out"
 $tool check "$exp/fixtures/f1/canonical/index.html" --registry "$exp/registry/presentation-registry.json" --policy "$exp/fixtures/f1/policy.json"
 $tool check "$exp/fixtures/f2/canonical/index.html" --registry "$exp/registry/presentation-registry.json" --policy "$exp/fixtures/f2/policy.json"

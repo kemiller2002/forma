@@ -245,3 +245,18 @@ test("F2 sign-in: the application library compiles to the canonical Limen page",
   const squash = text => text.replace(/\s+/g, "");
   assert.equal(squash(read(path.join(dir, "out/index.html"))), squash(read(path.join(fixture("f2"), "canonical/index.html"))));
 });
+
+test("real route: the full Forma Studio page compiles, verifies from its manifest alone, and a changed library is refused", () => {
+  const dir = workspace();
+  cpSync(path.join(fixture("route"), "source/index.forma"), path.join(dir, "index.forma"));
+  cpSync(library, path.join(dir, "marketing.forma"));
+  const built = run(["compile", "index.forma", "--lib", "marketing.forma", ...trust(f1Policy), "--out", "out"], dir);
+  assert.equal(built.code, 0, JSON.stringify(built.errors));
+  assert.equal(built.report.diagnostics.length, 0);
+  const html = read(path.join(dir, "out/index.html"));
+  assert.ok(!/ style=/.test(html) && !/<style/.test(html));
+  const verify = () => run(["verify", "--manifest", "out/forma.build.json", ...trust(f1Policy)], dir);
+  assert.equal(verify().code, 0);
+  writeFileSync(path.join(dir, "marketing.forma"), read(library).replace("forma-skip-link", "forma-skip-link forma-visually-hidden"));
+  assert.ok(verify().ids.includes("FORMA-P042"));
+});
