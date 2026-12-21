@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "echelon-design-system",
-  "nextSeq": 79,
+  "nextSeq": 80,
   "items": [
     {
       "id": "WI-0001",
@@ -1928,6 +1928,27 @@
       "attachments": [],
       "createdAt": "2026-12-11T16:31:54.098Z",
       "updatedAt": "2026-12-11T19:56:37Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0079",
+      "title": "FCR: process Forma compiler readiness input (FCR-R01..R46), baseline, three-arm comparison, smallest vertical slice and readiness decision",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "ready",
+      "attachments": [],
+      "createdAt": "2026-12-21T07:59:20.214Z",
+      "updatedAt": "2026-12-21T07:59:30.000Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",

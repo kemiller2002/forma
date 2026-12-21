@@ -1,0 +1,25 @@
+{
+  "schema": "praxis.inbox-claim/1",
+  "claimId": "INPUT-624986c6b298719e",
+  "state": "claimed",
+  "source": {
+    "path": ".praxis/inbox/documents/2026-12-20-forma-compiler-readiness-and-migration.md",
+    "fileName": "2026-12-20-forma-compiler-readiness-and-migration.md",
+    "sha256": "b9a71f7ba78eb69d86d5d956b13015aceba8623f86135eb2ee344ca4d24de1d5",
+    "size": 36142
+  },
+  "claimedAt": "2026-12-21T07:59:23.897Z",
+  "claimant": {
+    "kind": "agent",
+    "id": "anthropic/claude-code",
+    "provider": "anthropic",
+    "model": "unknown",
+    "runtime": "claude-code"
+  },
+  "executionId": null,
+  "derivations": [],
+  "noDerivationReason": null,
+  "closedAt": null,
+  "releaseReason": null,
+  "rejectionReason": null
+}
