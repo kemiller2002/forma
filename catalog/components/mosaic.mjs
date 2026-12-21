@@ -102,6 +102,7 @@ export default {
     ],
     hooks: {
       "forma-mosaic": "Four-column grid (two at 48rem and below, one below 30rem); children get `min-inline-size: 0`.",
+      "role": "`role=\"list\"` on a `ul` or `ol` that carries this class: the list is a layout, so it shows no markers, margin or indent, and the role keeps its list semantics. Without the role a list keeps its markers.",
       "data-span": "On a direct child: `2` spans two columns, `full` spans all columns. Reset to auto at one column.",
       "--forma-mosaic-space": "Gap between items. Default `--forma-primitive-spacing-4` (1rem)."
     },

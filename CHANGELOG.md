@@ -26,6 +26,7 @@ Additive (QD-004: two new attributes; nothing removed or renamed). WI-0081 and W
 
 ### Changed
 - **`.forma-container` keeps an inline gutter when it is a direct child of `body` or of a `main` that is not `.forma-site__main` or `.forma-app-shell__main`**. Under such a `main`, the first and last container also keep the same distance from the top and bottom of the page. Before, its content touched the viewport edge on a phone. A consumer that already pads such a `main` gets both paddings and should remove its own. Inside the site shell and the application shell nothing changes. WI-0094, from holdout H16.
+- `catalog/components/` for stack, cluster, grid, responsive-grid, priority-stack, mosaic and switcher: the `role` hook is documented. `site/demo.js`: a rule clause is the item its Remove button removes. Before, removing the only clause beside a nested group set `hidden` on the whole example, which had no visible effect until `hidden` was fixed. WI-0094.
 - `catalog/components/section.mjs`: a full-bleed example, the attribute, hook, state and guidance. `docs/MARKETING-SITES.md` names the opt-in.
 
 ### Tests

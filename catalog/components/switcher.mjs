@@ -108,6 +108,7 @@ export default {
     ],
     hooks: {
       "forma-switcher": "Wrapping flex container with start-aligned regions.",
+      "role": "`role=\"list\"` on a `ul` or `ol` that carries this class: the list is a layout, so it shows no markers, margin or indent, and the role keeps its list semantics. Without the role a list keeps its markers.",
       "forma-switcher__primary": "Primary region: flex basis 28rem, grows strongly, minimum `min(100%, 20rem)`.",
       "forma-switcher__secondary": "Secondary region: flex basis 16rem, minimum `min(100%, 16rem)`.",
       "--forma-switcher-space": "Gap between the regions in both directions. Default `--forma-primitive-spacing-5` (1.5rem).",
