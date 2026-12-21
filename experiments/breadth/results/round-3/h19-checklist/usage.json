@@ -1,0 +1,47 @@
+{
+  "bytes": 7399,
+  "elements": 105,
+  "blocks": {
+    "forma-actions": 2,
+    "forma-badge": 2,
+    "forma-badge-list": 1,
+    "forma-checkbox": 5,
+    "forma-choice": 2,
+    "forma-choice-group": 2,
+    "forma-command-group": 3,
+    "forma-container": 1,
+    "forma-empty-state": 1,
+    "forma-field": 5,
+    "forma-form": 1,
+    "forma-numeric-stepper": 2,
+    "forma-select": 6,
+    "forma-select-field": 2,
+    "forma-skip-link": 1,
+    "forma-timeline": 4,
+    "forma-validation-message": 6,
+    "forma-visually-hidden": 1,
+    "forma-workspace-shell": 4
+  },
+  "unregisteredClasses": {},
+  "formaAttributes": {
+    "data-forma-brand": 1,
+    "data-forma-variant": 3
+  },
+  "inlineStyles": [],
+  "styleElements": 0,
+  "scriptElements": 0,
+  "limen": {
+    "data-bind-aria-current": 1,
+    "data-bind-aria-invalid": 1,
+    "data-bind-checked": 2,
+    "data-bind-disabled": 8,
+    "data-bind-hidden": 2,
+    "data-bind-selected": 2,
+    "data-bind-value": 5,
+    "data-each": 3,
+    "data-event": 11,
+    "data-if": 8,
+    "data-key": 3,
+    "data-text": 17
+  }
+}

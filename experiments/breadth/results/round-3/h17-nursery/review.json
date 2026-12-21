@@ -1,0 +1,231 @@
+{
+ "requirements": [
+  {
+   "requirement": "Intent: picture, name, price and light needs in the same place on every card, so a row lines up even with a two-line name",
+   "verdict": "declared missing",
+   "evidence": "listing-empty-basket 1280: the hydrangea card's price sits at y~664 against ~614 for its neighbours and its button ~50 px lower; NOTES names the missing capability (no shared rows across cards)."
+  },
+  {
+   "requirement": "Intent: prices are easy to pick out",
+   "verdict": "declared missing",
+   "evidence": "Card prices are body-size bold grey text in a plain <strong>, pot-size prices are small grey secondary text; NOTES says Forma has no price role and only <strong> was used."
+  },
+  {
+   "requirement": "Intent: basket beside the plants on a wide screen, after them on a phone, never covering anything",
+   "verdict": "met",
+   "evidence": "forma-sidebar puts the aside right of main at 1280 and below it at 320 and 768 in every state, with no overlay."
+  },
+  {
+   "requirement": "Intent: in the basket the money lines up in a column",
+   "verdict": "approximated silently",
+   "evidence": "Prices are end-aligned in one table column, but at 1280 and 320 the total wraps mid-number ('£93.7' / '5') and at 200% text on 320 the whole money column is outside the visible part of the table region; NOTES does not mention the wrap."
+  },
+  {
+   "requirement": "Intent: the total is clearly the strongest line",
+   "verdict": "declared missing",
+   "evidence": "Total is bold monospaced (forma-critical-value) at the same size as other rows and breaks over two lines in the narrow basket; NOTES says this is the only emphasis Forma's table allows."
+  },
+  {
+   "requirement": "Intent: anything sold out says so in words",
+   "verdict": "met",
+   "evidence": "Rosemary card shows bold 'Sold out' in place of the button and the 5 litre pot choice shows 'Sold out' text (faint, in disabled grey)."
+  },
+  {
+   "requirement": "Intent: each view has one visibly main action",
+   "verdict": "met",
+   "evidence": "Listing shows only 'Go to checkout' filled; choosing shows only 'Add to basket' filled with checkout demoted to an outline button via two data-if templates."
+  },
+  {
+   "requirement": "Page heading 'Plants'",
+   "verdict": "met",
+   "evidence": "<h1>Plants</h1> rendered at top of every state."
+  },
+  {
+   "requirement": "Exactly one of listing/choosing shown; basket shows in both",
+   "verdict": "met",
+   "evidence": "Two data-if templates in main and an aside outside them; screenshots of all six states show one view plus the basket."
+  },
+  {
+   "requirement": "Listing: search form (plants:search) with 'Search plants' (query) and 'Search'",
+   "verdict": "met",
+   "evidence": "form.forma-search with data-event=plants:search, labelled input bound to query (facts: plant-query=banana in nothing-found) and a submit button."
+  },
+  {
+   "requirement": "Listing: 'Light', one choice from lights (liLabel, liSelected, plants:light)",
+   "verdict": "met",
+   "evidence": "select with data-event=plants:light, options bound with data-bind-selected; listing-with-basket shows 'Shade' selected."
+  },
+  {
+   "requirement": "Listing: the sentence resultSummary",
+   "verdict": "met",
+   "evidence": "<p data-text=resultSummary> renders '5 plants', '2 plants for shade', '0 plants'."
+  },
+  {
+   "requirement": "One card per plant: image (pImage, pAlt, 800 by 600), pName, pLatin marked as botanical, pPrice, pLight",
+   "verdict": "met",
+   "evidence": "forma-card per item with a 4/3 forma-frame img width=800 height=600, h2 name, <i lang=la> latin, price and light; five cards render."
+  },
+  {
+   "requirement": "Tag with pTag only while pTagged",
+   "verdict": "met",
+   "evidence": "forma-badge inside data-if=pTagged; shown on maple and hydrangea only."
+  },
+  {
+   "requirement": "While pInStock: 'Choose size' (plants:open)",
+   "verdict": "met",
+   "evidence": "Button with data-event=plants:open and visually hidden pName inside data-if=pInStock."
+  },
+  {
+   "requirement": "While pSoldOut: the words 'Sold out' in its place",
+   "verdict": "met",
+   "evidence": "Rosemary card shows 'Sold out' where the button would be."
+  },
+  {
+   "requirement": "While nothingFound: 'No plants match.' and 'Show all plants' (plants:clear)",
+   "verdict": "met",
+   "evidence": "forma-empty-state with the sentence and a button with data-event=plants:clear renders in nothing-found; omitted heading and symbol are declared."
+  },
+  {
+   "requirement": "Choosing: heading cName, cLatin, image (cImage, cAlt), paragraphs cAbout and cCare",
+   "verdict": "met",
+   "evidence": "h2, <i lang=la>, framed image and two paragraphs render in all three choosing states."
+  },
+  {
+   "requirement": "Choosing: 'Pot size', one choice from sizes (zLabel, zPrice, zSelected, zSoldOut cannot be chosen and says 'Sold out', plants:size)",
+   "verdict": "met",
+   "evidence": "fieldset of radios with checked/disabled bindings and plants:size; facts show checked=1 and the 5 litre option is disabled with 'Sold out'."
+  },
+  {
+   "requirement": "Choosing: 'Quantity' with 'Fewer' (plants:fewer, unavailable while atMinimum), the number quantity, 'More' (plants:more)",
+   "verdict": "met",
+   "evidence": "fieldset with legend Quantity, two buttons with the events, data-bind-disabled=atMinimum on Fewer and an <output> showing 2."
+  },
+  {
+   "requirement": "Choosing: the price for this choice, linePrice",
+   "verdict": "met",
+   "evidence": "<strong data-text=linePrice> shows £28.00; in choosing-blocked the empty paragraph still takes space."
+  },
+  {
+   "requirement": "Choosing: 'Add to basket' (plants:add), unavailable while cannotAdd, with cannotAddReason",
+   "verdict": "met",
+   "evidence": "Primary button with data-bind-disabled=cannotAdd (facts: disabled in choosing-blocked) and the reason paragraph above it, linked by aria-describedby."
+  },
+  {
+   "requirement": "Choosing: while justAdded, addedMessage",
+   "verdict": "met",
+   "evidence": "forma-inline-message success shows '2 sea holly added to your basket.' in choosing-added only."
+  },
+  {
+   "requirement": "Choosing: 'Back to plants' (plants:back)",
+   "verdict": "met",
+   "evidence": "Outline button with data-event=plants:back beside Add to basket."
+  },
+  {
+   "requirement": "'Basket' with the sentence basketSummary",
+   "verdict": "met",
+   "evidence": "aside with h2 Basket and <p data-text=basketSummary> in every state."
+  },
+  {
+   "requirement": "Unless basketEmpty: one line per item: bName, bDetail, 'Quantity' bQuantity, bPrice, and 'Remove' (plants:remove) distinguishably named",
+   "verdict": "declared missing",
+   "evidence": "All fields and a Remove button with hidden bName, bDetail are present and complete at 1280, but at 320 Remove is cut to 'Rem' and at 200% text price and Remove are out of view; NOTES declares the sideways-scrolling table region (though it wrongly says the page will not widen)."
+  },
+  {
+   "requirement": "Then 'Subtotal' subtotal, 'Delivery' delivery, 'Total' total, and the sentence deliveryNote",
+   "verdict": "met",
+   "evidence": "Three table rows and the note paragraph render with values and are hidden via data-bind-hidden=basketEmpty in empty states."
+  },
+  {
+   "requirement": "'Go to checkout' (plants:checkout), unavailable while basketEmpty",
+   "verdict": "met",
+   "evidence": "Button with data-event=plants:checkout and data-bind-disabled=basketEmpty; facts list it disabled in the three empty-basket states."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "Visually hidden <p role=status aria-live=polite data-text=announcement> at end of body."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "Only additions are the skip link, aria-label 'Plants' on the card list and hidden column headers Plant/Price/Remove, all listed in NOTES."
+  }
+ ],
+ "visualQuality": {
+  "score": 2,
+  "reasons": "Structure and hierarchy are sound and the choosing view reads well, but the page has no outer gutter at all (text and controls touch the viewport edge at every width), the cards merge into one grey slab with an L-shaped hole, and the product image on the choosing view is 870 px wide and pushes the controls below the fold. The basket is the weakest part: the total breaks mid-number, names wrap to four lines in a narrow column, and at 320 the Remove buttons are cut off while the page itself gains a sideways scroll."
+ },
+ "defectsSeen": [
+  "listing-with-basket, choosing, choosing-added at 1280 and 320: the total '£93.75' breaks mid-number into '£93.7' and '5'.",
+  "listing-with-basket, choosing, choosing-added at 320: Remove buttons clipped to 'Rem' at the right edge of the basket table; overflowX 34 px, the page itself scrolls sideways (screenshot is 354 px wide) and the table region also cuts the content.",
+  "listing-with-basket, choosing, choosing-added at 200% text on 320: overflowX 385 px, the document is 705 px wide with blank space to the right; in the basket only the name and quantity columns are visible, 'Quantity' header cut to 'Quanti', and the price, Remove and total figures are out of view. Cause: the four-column basket table does not shrink or stack and its overflow is not contained by forma-table-region.",
+  "All states, all widths: no page gutter; heading, text, fields and buttons sit flush against the left viewport edge and the basket table flush against the right edge at 1280.",
+  "listing states at 1280: cards have no individual boundary or gap, forming one grey slab with an L-shaped cut-out where the last row is short.",
+  "listing-empty-basket at 1280: hydrangea card's price, light, tag and button sit about 50 px lower than its row neighbours (declared).",
+  "Basket at 1280: name column so narrow that 'Japanese maple 5 litre pot' wraps to four lines and 'Hart's-tongue fern' breaks at its hyphens over three.",
+  "Listing, default theme: the tag ('New season', 'Staff pick') has no visible outline or fill, reading as stray small monospaced text; it only gets a border in forced colours.",
+  "nothing-found at 320 and 1280: a stray hairline above the empty state from the empty card list, which also stays in the page as an empty list named 'Plants'.",
+  "choosing-blocked at 320 and 1280: empty linePrice paragraph leaves a double gap between Quantity and the reason; the reason is plain grey body text with no error or warning treatment.",
+  "choosing states: 'Sold out' on the 5 litre pot and its price are in faint disabled grey (low contrast); in choosing-blocked the selected sold-out option is equally washed out.",
+  "choosing at 1280: product image fills the full 870 px column (about 650 px tall), pushing Pot size, Quantity and Add to basket below the first screen.",
+  "Empty-basket listing states: the only primary action ('Go to checkout') is a faded disabled button, so no enabled main action is visible.",
+  "Quantity group at 200% text on 320: 'More' wraps to its own line under 'Fewer 2'."
+ ],
+ "substitutions": [
+  {
+   "wanted": "Quantity control with Fewer / number / More (Forma's stepper component)",
+   "used": "Two plain buttons and an <output> in a fieldset.forma-field with forma-cluster, because forma-numeric-stepper is a native number input that cannot send plants:fewer / plants:more",
+   "declared": true
+  },
+  {
+   "wanted": "Prices that are easy to pick out (a price treatment)",
+   "used": "Plain <strong> at body size on cards; small secondary text for pot-size prices",
+   "declared": true
+  },
+  {
+   "wanted": "Card rows aligned across a row of cards",
+   "used": "Independent forma-card flows; content after the name shifts down with a two-line name",
+   "declared": true
+  },
+  {
+   "wanted": "A total that is clearly the strongest line (footer/total row treatment)",
+   "used": "<strong> plus forma-critical-value in an ordinary tbody row",
+   "declared": true
+  },
+  {
+   "wanted": "Basket lines, one line per item, with money in a column",
+   "used": "A four-column forma-table in a scrolling forma-table-region with visually hidden column headers; it does not fit at 320",
+   "declared": true
+  },
+  {
+   "wanted": "Basket content rendered unless basketEmpty",
+   "used": "data-bind-hidden=basketEmpty on the table region and note instead of a conditional template (no positive key in the contract)",
+   "declared": true
+  },
+  {
+   "wanted": "forma-empty-state as shipped (symbol and heading)",
+   "used": "Empty state with only a paragraph and a button",
+   "declared": true
+  },
+  {
+   "wanted": "forma-inline-message with its leading status word",
+   "used": "Inline message with only the icon and addedMessage",
+   "declared": true
+  },
+  {
+   "wanted": "cannotAddReason attached to 'Add to basket' as a visible reason/message",
+   "used": "A plain unstyled paragraph referenced by aria-describedby (the reference dangles when cannotAdd is false)",
+   "declared": true
+  },
+  {
+   "wanted": "One 'Go to checkout' button whose emphasis changes by view",
+   "used": "Two duplicated buttons in data-if=listing / data-if=choosing templates, one primary and one ordinary",
+   "declared": true
+  },
+  {
+   "wanted": "A tag on the card",
+   "used": "forma-badge, which in the default theme renders with no visible container",
+   "declared": false
+  }
+ ]
+}

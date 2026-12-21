@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="example-orchard" data-forma-theme="dark" data-forma-type="dense">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Public lecture series</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/brand/example-orchard.css">
+</head>
+<body>
+  <div class="forma-app-shell">
+    <a class="forma-skip-link" href="#main">Skip to main content</a>
+    <section class="forma-app-shell__alerts" aria-label="Notifications" aria-live="polite">
+      <p data-text="announcement"></p>
+    </section>
+    <main class="forma-app-shell__main" id="main" tabindex="-1">
+      <h1 data-text="seriesTitle"></h1>
+      <p data-text="intro"></p>
+
+      <section class="forma-surface" data-forma-surface="raised" aria-labelledby="featured-title">
+        <div class="forma-split-pane">
+          <div class="forma-split-pane__primary">
+            <h2 id="featured-title" data-text="fTitle"></h2>
+            <p><strong data-text="fSpeaker"></strong></p>
+            <p data-text="fRole"></p>
+            <p><span class="forma-identifier" data-text="fWhen"></span></p>
+            <p data-text="fPlace"></p>
+            <p data-text="fSummary"></p>
+            <div class="forma-actions">
+              <button type="button" data-forma-variant="primary" data-event="talks:reserve-featured">Reserve a seat</button>
+            </div>
+          </div>
+          <aside class="forma-split-pane__secondary">
+            <figure class="forma-frame">
+              <div class="forma-frame__media"><img data-bind-src="fImage" data-bind-alt="fAlt" src="assets/media/featured.svg" alt="" width="1200" height="800"></div>
+            </figure>
+          </aside>
+        </div>
+      </section>
+
+      <section aria-labelledby="talks-title">
+        <h2 id="talks-title">All talks</h2>
+        <div data-bind-hidden="noTalks">
+          <div class="forma-table-region" role="region" aria-labelledby="talks-title" tabindex="0" data-forma-density="compact">
+            <table class="forma-table" data-forma-striped>
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Title</th>
+                  <th scope="col">Summary</th>
+                  <th scope="col">Speaker</th>
+                  <th scope="col">Place</th>
+                  <th scope="col">Theme</th>
+                  <th scope="col">Seats</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <template data-each="talks" data-key="tkId">
+                  <tr>
+                    <td data-text="tkDate"></td>
+                    <td data-text="tkTime"></td>
+                    <th scope="row" data-text="tkTitle"></th>
+                    <td data-text="tkSummary"></td>
+                    <td data-text="tkSpeaker"></td>
+                    <td data-text="tkPlace"></td>
+                    <td data-text="tkTheme"></td>
+                    <td data-text="tkSeats"></td>
+                    <td>
+                      <template data-if="tkOpen">
+                        <button type="button" data-event="talks:reserve">Reserve a seat <span class="forma-visually-hidden" data-text="tkTitle"></span></button>
+                      </template>
+                      <template data-if="tkFull">
+                        <button type="button" data-event="talks:wait">Join the waiting list <span class="forma-visually-hidden" data-text="tkTitle"></span></button>
+                      </template>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <template data-if="noTalks">
+          <section class="forma-empty-state" aria-labelledby="empty-title">
+            <h3 id="empty-title">No talks on this theme.</h3>
+            <button type="button" data-event="talks:all">Show all talks</button>
+          </section>
+        </template>
+      </section>
+    </main>
+    <aside class="forma-app-shell__rail" aria-label="Filter and subscription">
+      <section aria-label="Theme filter">
+        <label class="forma-select-field">
+          <span class="forma-field__label">Theme</span>
+          <span class="forma-select" data-forma-motion-weight="standard">
+            <select class="forma-select__input" name="theme" data-event="talks:theme">
+              <template data-each="themes" data-key="thId">
+                <option data-bind-value="thId" data-bind-selected="thSelected" data-text="thLabel"></option>
+              </template>
+            </select>
+            <span class="forma-select__indicator" aria-hidden="true"></span>
+          </span>
+        </label>
+        <p role="status" data-text="listSummary"></p>
+      </section>
+      <hr class="forma-separator">
+      <section aria-labelledby="subscribe-title">
+        <h2 id="subscribe-title">Get the programme by email</h2>
+        <div data-bind-hidden="subscribed">
+          <form class="forma-form" aria-labelledby="subscribe-title" novalidate data-event="talks:subscribe">
+            <div class="forma-field">
+              <label class="forma-field__label" for="sub-email">Email address</label>
+              <input id="sub-email" name="email" type="email" autocomplete="email" data-bind-value="subEmail" data-bind-aria-invalid="subInvalid" aria-describedby="sub-email-error">
+              <template data-if="subInvalid">
+                <p class="forma-validation-message" id="sub-email-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="subError"></span></p>
+              </template>
+            </div>
+            <div class="forma-actions"><button type="submit">Subscribe</button></div>
+          </form>
+        </div>
+        <template data-if="subscribed">
+          <p data-text="subscribedMessage"></p>
+        </template>
+      </section>
+    </aside>
+  </div>
+</body>
+</html>

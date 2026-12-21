@@ -1,0 +1,908 @@
+{
+  "engine": "stand-in transport returning the state file as the projection",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "textScale": "200% is the root font size doubled",
+  "runs": [
+    {
+      "state": "broken",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "step-title=",
+              "kind=Task",
+              "owner=it",
+              "due=3"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =true",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [
+              "step-title"
+            ],
+            "disabled": [
+              "Publish checklist",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "step-title=",
+              "kind=Task",
+              "owner=it",
+              "due=3"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =true",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [
+              "step-title"
+            ],
+            "disabled": [
+              "Publish checklist",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "step-title=",
+              "kind=Task",
+              "owner=it",
+              "due=3"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =true",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [
+              "step-title"
+            ],
+            "disabled": [
+              "Publish checklist",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "step-title=",
+              "kind=Task",
+              "owner=it",
+              "due=3"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =true",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [
+              "step-title"
+            ],
+            "disabled": [
+              "Publish checklist",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "step-title=",
+              "kind=Task",
+              "owner=it",
+              "due=3"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =true",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [
+              "step-title"
+            ],
+            "disabled": [
+              "Publish checklist",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "chosen-changed",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "step-title=Ship a laptop and two monitors to the home address on file",
+              "kind=Task",
+              "owner=it",
+              "due=5"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =true",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish checklist",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "step-title=Ship a laptop and two monitors to the home address on file",
+              "kind=Task",
+              "owner=it",
+              "due=5"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =true",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish checklist",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "step-title=Ship a laptop and two monitors to the home address on file",
+              "kind=Task",
+              "owner=it",
+              "due=5"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =true",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish checklist",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "step-title=Ship a laptop and two monitors to the home address on file",
+              "kind=Task",
+              "owner=it",
+              "due=5"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =true",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish checklist",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "step-title=Ship a laptop and two monitors to the home address on file",
+              "kind=Task",
+              "owner=it",
+              "due=5"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =true",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish checklist",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "chosen",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "step-title=Ship a laptop and two monitors to the home address on file",
+              "kind=Task",
+              "owner=it",
+              "due=3"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =true",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Undo",
+              "Redo",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "step-title=Ship a laptop and two monitors to the home address on file",
+              "kind=Task",
+              "owner=it",
+              "due=3"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =true",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Undo",
+              "Redo",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "step-title=Ship a laptop and two monitors to the home address on file",
+              "kind=Task",
+              "owner=it",
+              "due=3"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =true",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Undo",
+              "Redo",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "step-title=Ship a laptop and two monitors to the home address on file",
+              "kind=Task",
+              "owner=it",
+              "due=3"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =true",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Undo",
+              "Redo",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "step-title=Ship a laptop and two monitors to the home address on file",
+              "kind=Task",
+              "owner=it",
+              "due=3"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =true",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Undo",
+              "Redo",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "idle",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =false",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Move up",
+              "Move down",
+              "Remove step",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =false",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Move up",
+              "Move down",
+              "Remove step",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =false",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Move up",
+              "Move down",
+              "Remove step",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =false",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Move up",
+              "Move down",
+              "Remove step",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                    Start\n  =false",
+              "2\n                    Task\n   =false",
+              "3\n                    Decision=false",
+              "4\n                    Task\n   =false",
+              "5\n                    Task\n   =false",
+              "6\n                    Finish\n =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Move up",
+              "Move down",
+              "Remove step",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "no-steps",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Publish checklist",
+              "Move up",
+              "Move down",
+              "Remove step",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Publish checklist",
+              "Move up",
+              "Move down",
+              "Remove step",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Publish checklist",
+              "Move up",
+              "Move down",
+              "Remove step",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Publish checklist",
+              "Move up",
+              "Move down",
+              "Remove step",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Publish checklist",
+              "Move up",
+              "Move down",
+              "Remove step",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}

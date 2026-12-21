@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appointments</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body data-forma-type="application">
+  <div class="forma-app-shell" style="--forma-app-shell-rail-size: 26rem">
+  <a class="forma-skip-link" href="#main">Skip to main content</a>
+  <main class="forma-app-shell__main" id="main" tabindex="-1">
+    <div class="forma-stack">
+    <h1>Appointments</h1>
+    <p role="status" aria-live="polite" data-text="announcement"></p>
+
+    <nav aria-label="Day">
+      <div class="forma-actions">
+        <button type="button" data-event="clinic:previous">Previous day</button>
+        <button type="button" data-event="clinic:today" data-bind-disabled="isToday">Today</button>
+        <button type="button" data-event="clinic:next">Next day</button>
+      </div>
+    </nav>
+
+    <section aria-labelledby="day-title">
+      <div class="forma-stack">
+        <h2 id="day-title" data-text="dayLabel"></h2>
+        <p data-text="daySummary"></p>
+
+        <label class="forma-select-field">
+          <span class="forma-field__label">Clinician</span>
+          <span class="forma-select" data-forma-motion-weight="standard">
+            <select class="forma-select__input" name="clinician" data-event="clinic:clinician">
+              <template data-each="clinicians" data-key="clId">
+                <option data-bind-value="clId" data-bind-selected="clSelected" data-text="clLabel"></option>
+              </template>
+            </select>
+            <span class="forma-select__indicator" aria-hidden="true"></span>
+          </span>
+        </label>
+
+        <template data-if="loading">
+          <p class="forma-spinner" role="status">
+            <span class="forma-spinner__indicator" aria-hidden="true"></span>
+            <span class="forma-spinner__label">Loading appointments</span>
+          </p>
+        </template>
+
+        <template data-if="ready">
+          <div class="forma-stack">
+            <template data-if="dayEmpty">
+              <p>No appointments on this day.</p>
+            </template>
+            <div class="forma-table-region" role="region" aria-labelledby="day-title" tabindex="0">
+              <table class="forma-table">
+                <template data-each="appointments" data-key="apId">
+                  <tbody>
+                    <template data-if="apNewGroup">
+                      <tr>
+                        <td colspan="2"><h3 data-text="apGroup"></h3></td>
+                      </tr>
+                    </template>
+                    <tr>
+                      <td><span class="forma-critical-value"><time data-text="apStart"></time></span> to <time data-text="apEnd"></time></td>
+                      <th scope="row">
+                        <button type="button" data-event="clinic:open" data-text="apPatient"></button>
+                        <p data-text="apKind"></p>
+                        <p data-text="apRoom"></p>
+                        <p><span class="forma-status-lozenge" data-text="apState"></span></p>
+                        <template data-if="apHasNote">
+                          <p class="forma-inline-message" data-forma-status="warning" data-text="apNote"></p>
+                        </template>
+                      </th>
+                    </tr>
+                  </tbody>
+                </template>
+              </table>
+            </div>
+          </div>
+        </template>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <aside class="forma-app-shell__rail" aria-labelledby="find-title">
+      <div class="forma-stack">
+        <form class="forma-form" data-event="clinic:find" aria-labelledby="find-title">
+          <h2 id="find-title">Find a slot</h2>
+          <div class="forma-field">
+            <label class="forma-field__label" for="find-patient">Patient (required)</label>
+            <input type="text" id="find-patient" name="patient" required autocomplete="off" data-bind-value="patient">
+          </div>
+          <label class="forma-select-field">
+            <span class="forma-field__label">Appointment type (required)</span>
+            <span class="forma-select" data-forma-motion-weight="standard">
+              <select class="forma-select__input" name="kind" required>
+                <template data-each="kinds" data-key="kdId">
+                  <option data-bind-value="kdId" data-bind-selected="kdSelected" data-text="kdLabel"></option>
+                </template>
+              </select>
+              <span class="forma-select__indicator" aria-hidden="true"></span>
+            </span>
+          </label>
+          <fieldset class="forma-date-range" aria-describedby="window-error">
+            <legend>Between</legend>
+            <div class="forma-date-range__fields">
+              <label>Earliest date (required) <input type="date" name="earliest" required data-bind-value="earliest" data-bind-aria-invalid="windowInvalid" aria-describedby="window-error"></label>
+              <span class="forma-date-range__separator" aria-hidden="true">→</span>
+              <label>Latest date (required) <input type="date" name="latest" required data-bind-value="latest" data-bind-aria-invalid="windowInvalid" aria-describedby="window-error"></label>
+            </div>
+            <template data-if="windowInvalid">
+              <p class="forma-validation-message" id="window-error">
+                <span class="forma-validation-message__mark" aria-hidden="true">!</span>
+                <span data-text="windowError"></span>
+              </p>
+            </template>
+          </fieldset>
+          <div class="forma-actions"><button type="submit">Find slots</button></div>
+        </form>
+
+        <template data-if="searched">
+          <div class="forma-stack">
+            <template data-if="slotsFound">
+              <p data-text="slotsSummary"></p>
+            </template>
+            <template data-if="noSlots">
+              <p class="forma-inline-message" data-forma-status="danger" data-text="slotsSummary"></p>
+            </template>
+          </div>
+        </template>
+
+        <template data-if="slotsFound">
+          <fieldset class="forma-choice-group">
+            <legend class="forma-choice-group__legend">Choose a slot</legend>
+            <template data-each="slots" data-key="slId">
+              <label class="forma-choice">
+                <input type="radio" name="slot" data-bind-value="slId" data-bind-checked="slSelected" data-bind-disabled="slTaken" data-event="clinic:slot">
+                <span class="forma-choice__content">
+                  <strong data-text="slLabel"></strong>
+                  <template data-if="slTaken">
+                    <span>Just taken</span>
+                  </template>
+                </span>
+              </label>
+            </template>
+          </fieldset>
+        </template>
+
+        <div class="forma-actions">
+          <button type="button" data-forma-variant="primary" data-event="clinic:book" data-bind-disabled="cannotBook">Book appointment</button>
+        </div>
+      </div>
+  </aside>
+  </div>
+</body>
+</html>

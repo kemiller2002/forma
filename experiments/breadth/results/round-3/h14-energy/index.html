@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Energy use</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+  <div class="forma-app-shell">
+    <a class="forma-skip-link" href="#energy-main">Skip to main content</a>
+    <main class="forma-app-shell__main" id="energy-main" tabindex="-1">
+      <div class="forma-stack">
+      <header>
+        <h1>Energy use</h1>
+        <p data-text="building"></p>
+        <p data-text="periodLabel"></p>
+      </header>
+
+      <div class="forma-cluster" role="group" aria-label="Readings controls">
+        <label class="forma-select-field">
+          <span class="forma-field__label">Period</span>
+          <span class="forma-select" data-forma-motion-weight="standard">
+            <select class="forma-select__input" name="period" data-event="energy:period">
+              <template data-each="periods" data-key="peId">
+                <option data-bind-value="peId" data-bind-selected="peSelected" data-text="peLabel"></option>
+              </template>
+            </select>
+            <span class="forma-select__indicator" aria-hidden="true"></span>
+          </span>
+        </label>
+        <button type="button" data-event="energy:refresh" data-bind-disabled="refreshing">Refresh readings</button>
+        <p data-text="updated"></p>
+      </div>
+
+      <template data-if="loading">
+        <p class="forma-spinner" role="status">
+          <span class="forma-spinner__indicator" aria-hidden="true"></span>
+          <span class="forma-spinner__label">Readings are loading.</span>
+        </p>
+      </template>
+
+      <template data-if="failed">
+        <div class="forma-alert" role="alert" data-tone="attention">
+          <div class="forma-alert__icon" aria-hidden="true">!</div>
+          <div>
+            <p data-text="failureMessage"></p>
+          </div>
+          <button type="button" data-event="energy:retry">Try again</button>
+        </div>
+      </template>
+
+      <template data-if="ready">
+        <div class="forma-stack">
+          <template data-if="partial">
+            <div class="forma-alert" role="status" data-tone="attention">
+              <div class="forma-alert__icon" aria-hidden="true">!</div>
+              <div>
+                <p data-text="partialMessage"></p>
+              </div>
+            </div>
+          </template>
+
+          <ul class="forma-grid" role="list" aria-label="Totals">
+            <template data-each="kpis" data-key="kId">
+              <li>
+                <article class="forma-metric-card">
+                  <div class="forma-metric-card__label" data-text="kLabel"></div>
+                  <template data-if="kAvailable">
+                    <div class="forma-metric-card__value"><span data-text="kValue"></span> <span data-text="kUnit"></span></div>
+                  </template>
+                  <template data-if="kAvailable">
+                    <div class="forma-metric-card__context">
+                      <p data-text="kChange"></p>
+                      <p data-text="kDirection"></p>
+                      <p data-text="kStatus"></p>
+                    </div>
+                  </template>
+                  <template data-if="kUnavailable">
+                    <p data-text="kReason"></p>
+                  </template>
+                </article>
+              </li>
+            </template>
+          </ul>
+
+          <section class="forma-stack" aria-labelledby="daily-title">
+            <h2 id="daily-title">Daily electricity</h2>
+            <div class="forma-table-region" role="region" aria-labelledby="daily-title" tabindex="0">
+              <table class="forma-table" aria-labelledby="daily-title">
+                <thead>
+                  <tr>
+                    <th scope="col">Day</th>
+                    <th scope="col" data-forma-align="end">Use (kWh)</th>
+                    <th scope="col" data-forma-align="end">Share of highest day (%)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template data-each="days" data-key="dId">
+                    <tr>
+                      <th scope="row" data-text="dDay"></th>
+                      <td data-forma-align="end" data-text="dUse"></td>
+                      <td data-forma-align="end" data-text="dShare"></td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="forma-stack" aria-labelledby="meters-title">
+            <h2 id="meters-title">Meters</h2>
+            <div class="forma-table-region" role="region" aria-labelledby="meters-title" tabindex="0">
+              <table class="forma-table" aria-labelledby="meters-title">
+                <thead>
+                  <tr>
+                    <th scope="col">Meter</th>
+                    <th scope="col" data-forma-align="end">Use (kWh)</th>
+                    <th scope="col" data-forma-align="end">Share of total (%)</th>
+                    <th scope="col">State</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template data-each="meters" data-key="mId">
+                    <tr>
+                      <th scope="row" data-text="mName"></th>
+                      <td data-forma-align="end" data-text="mUse"></td>
+                      <td data-forma-align="end" data-text="mShare"></td>
+                      <td data-text="mState"></td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </template>
+
+      <p class="forma-visually-hidden" aria-live="polite" data-text="announcement"></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

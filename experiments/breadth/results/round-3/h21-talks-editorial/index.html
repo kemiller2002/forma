@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-forma-brand="echelon" data-forma-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Public lecture series</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body class="forma-site" data-forma-layout="marketing">
+  <a class="forma-skip-link" href="#main-content">Skip to main content</a>
+  <main class="forma-site__main" id="main-content" tabindex="-1">
+    <section class="forma-hero" aria-labelledby="series-title">
+      <div class="forma-hero__content">
+        <h1 class="forma-hero__title" id="series-title" data-text="seriesTitle"></h1>
+        <p class="forma-lead" data-text="intro"></p>
+      </div>
+    </section>
+
+    <section class="forma-section" aria-labelledby="featured-title">
+      <figure class="forma-frame" style="--forma-frame-ratio: 3 / 2">
+        <div class="forma-frame__media"><img data-bind-src="fImage" data-bind-alt="fAlt" src="assets/media/featured.svg" alt="" width="1200" height="800"></div>
+      </figure>
+      <article class="forma-measure">
+        <h2 id="featured-title" data-text="fTitle"></h2>
+        <p><strong data-text="fSpeaker"></strong><br><span data-text="fRole"></span></p>
+        <p class="forma-lead" data-text="fSummary"></p>
+        <p><span data-text="fWhen"></span><br><span data-text="fPlace"></span></p>
+        <div class="forma-actions"><button type="button" data-forma-variant="primary" data-event="talks:reserve-featured">Reserve a seat</button></div>
+      </article>
+    </section>
+
+    <section class="forma-section" aria-labelledby="talks-title">
+      <div class="forma-container" data-forma-width="narrow">
+        <h2 id="talks-title">All talks</h2>
+        <label class="forma-select-field">
+          <span class="forma-field__label">Theme</span>
+          <span class="forma-select" data-forma-motion-weight="standard">
+            <select class="forma-select__input" name="theme" data-event="talks:theme">
+              <template data-each="themes" data-key="thId"><option data-bind-value="thId" data-bind-selected="thSelected" data-text="thLabel"></option></template>
+            </select>
+            <span class="forma-select__indicator" aria-hidden="true"></span>
+          </span>
+        </label>
+        <p data-text="listSummary"></p>
+        <ol class="forma-index" aria-labelledby="talks-title" data-bind-hidden="noTalks">
+          <template data-each="talks" data-key="tkId">
+            <li class="forma-index__item">
+              <p class="forma-index__marker" data-text="tkTime"></p>
+              <div class="forma-index__heading"><p class="forma-eyebrow" data-text="tkTheme"></p><h3 class="forma-index__title" data-text="tkTitle"></h3></div>
+              <p><strong data-text="tkSpeaker"></strong></p>
+              <p class="forma-index__summary" data-text="tkSummary"></p>
+              <p><span data-text="tkDate"></span><br><span data-text="tkPlace"></span><br><span data-text="tkSeats"></span></p>
+              <div class="forma-actions">
+                <template data-if="tkOpen"><button type="button" data-event="talks:reserve">Reserve a seat<span class="forma-visually-hidden">: <span data-text="tkTitle"></span></span></button></template>
+                <template data-if="tkFull"><button type="button" data-event="talks:wait">Join the waiting list<span class="forma-visually-hidden">: <span data-text="tkTitle"></span></span></button></template>
+              </div>
+            </li>
+          </template>
+        </ol>
+        <template data-if="noTalks">
+          <div class="forma-stack">
+            <p>No talks on this theme.</p>
+            <div class="forma-actions"><button type="button" data-event="talks:all">Show all talks</button></div>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <section class="forma-section" aria-labelledby="subscribe-title">
+      <div class="forma-container" data-forma-width="narrow">
+        <h2 id="subscribe-title">Get the programme by email</h2>
+        <form class="forma-form" aria-labelledby="subscribe-title" data-event="talks:subscribe" data-bind-hidden="subscribed" novalidate>
+          <div class="forma-field">
+            <label class="forma-field__label" for="subscribe-email">Email address</label>
+            <input id="subscribe-email" name="email" type="email" autocomplete="email" data-bind-value="subEmail" data-bind-aria-invalid="subInvalid" aria-describedby="subscribe-email-error">
+            <template data-if="subInvalid"><p class="forma-validation-message" id="subscribe-email-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span> <span data-text="subError"></span></p></template>
+          </div>
+          <div class="forma-actions"><button type="submit">Subscribe</button></div>
+        </form>
+        <template data-if="subscribed"><p data-text="subscribedMessage"></p></template>
+      </div>
+    </section>
+
+    <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+  </main>
+</body>
+</html>

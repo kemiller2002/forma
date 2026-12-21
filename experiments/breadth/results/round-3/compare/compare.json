@@ -1,0 +1,143 @@
+{
+ "pairs": [
+  {
+   "pair": "H21-H22",
+   "dimensions": {
+    "visual hierarchy": {
+     "rating": "somewhat different",
+     "evidence": "H21 leads with a dominant display title and an image-first lead story while H22 keeps every heading near body size, but in both the 3:2 featured image is the largest object and the reading order of blocks is the same."
+    },
+    "typography": {
+     "rating": "substantially different",
+     "evidence": "H21 runs a steep scale (title roughly 64px, 40px section heads, 12px metadata at 1280) against H22's nearly flat one (title roughly 28px, 22px heads, 16px body), visible at 320 too where H21's title takes four lines and H22's two."
+    },
+    "composition": {
+     "rating": "somewhat different",
+     "evidence": "Both are a single stacked column in the same block order; H21 only adds a wide hero band above a narrower list column and puts the image above the featured text instead of below it."
+    },
+    "density": {
+     "rating": "somewhat different",
+     "evidence": "H21 prints each talk's summary and three fact lines (programme page 5061px tall at 1280) where H22 shows two lines and a closed disclosure (3176px), but spacing rhythm and control sizes are similar."
+    },
+    "imagery": {
+     "rating": "somewhat different",
+     "evidence": "Same single 3:2 image in a plain frame; H21's spans the 1180px container and H22's the 720px column, and at 320 they are the same size."
+    },
+    "information organisation": {
+     "rating": "substantially different",
+     "evidence": "H21 lays every fact open as an index entry with a time marker and theme eyebrow, whereas H22 shows only title, speaker and date and puts summary, time, place, theme and seats behind a per-talk Details disclosure."
+    },
+    "responsive reflow": {
+     "rating": "same apart from colour and typeface",
+     "evidence": "At 320 both are the same full-width single column with image, select, entries and form stacked identically; H21's time marker simply moves above the title."
+    }
+   },
+   "substantiallyDifferentCount": 2
+  },
+  {
+   "pair": "H21-H23",
+   "dimensions": {
+    "visual hierarchy": {
+     "rating": "substantially different",
+     "evidence": "H21 is led by a huge title and full-width image with the list subordinate, while H23 has a small title and makes the bordered table and boxed banner the dominant objects."
+    },
+    "typography": {
+     "rating": "substantially different",
+     "evidence": "H21 uses a large display scale with wide measure and generous leading; H23 sets everything at about 14-24px with bold table headers, a monospaced date line and very short cell measures."
+    },
+    "composition": {
+     "rating": "substantially different",
+     "evidence": "H21 is one centred column; H23 is a main region plus right-hand rail, with a two-pane banner and a nine-column grid."
+    },
+    "density": {
+     "rating": "substantially different",
+     "evidence": "The same programme state takes 5061px of height in H21 and 1032px in H23 at 1280."
+    },
+    "imagery": {
+     "rating": "substantially different",
+     "evidence": "H21's image is an 1180px-wide lead picture above the story; H23's is a roughly 300px thumbnail in the banner's secondary pane."
+    },
+    "information organisation": {
+     "rating": "substantially different",
+     "evidence": "H21 presents talks as prose entries with the filter above the list and the form at the page end; H23 presents them as table rows by attribute with filter and subscription pulled into a side panel."
+    },
+    "responsive reflow": {
+     "rating": "substantially different",
+     "evidence": "H21 simply narrows its column, whereas H23 drops the rail under the main region, stacks the banner panes and leaves a horizontally clipped table that widens the 320 render to 682px."
+    }
+   },
+   "substantiallyDifferentCount": 7
+  },
+  {
+   "pair": "H22-H23",
+   "dimensions": {
+    "visual hierarchy": {
+     "rating": "somewhat different",
+     "evidence": "Both use a low-contrast heading scale with no dominant title, but H23 adds a boxed banner with a filled primary button and a bordered table that pull the eye where H22 has only the image."
+    },
+    "typography": {
+     "rating": "somewhat different",
+     "evidence": "Both keep headings close to body size; H23 is a step smaller overall with bold column headers, a monospaced date and much narrower measures than H22's single 720px column."
+    },
+    "composition": {
+     "rating": "substantially different",
+     "evidence": "H22 is one narrow centred column; H23 is a full-width main region with a side rail, split banner and table grid."
+    },
+    "density": {
+     "rating": "substantially different",
+     "evidence": "The programme state is 3176px tall in H22 and 1032px in H23 at 1280, with H23 showing all facts for all six talks in that space."
+    },
+    "imagery": {
+     "rating": "substantially different",
+     "evidence": "H22's image fills its column at about 720px and is the largest object on the page; H23's is a small thumbnail beside the banner text."
+    },
+    "information organisation": {
+     "rating": "substantially different",
+     "evidence": "H22 lists short entries with details hidden behind disclosures and controls in the flow; H23 exposes every field as an aligned column and moves filter and form to a separate panel."
+    },
+    "responsive reflow": {
+     "rating": "substantially different",
+     "evidence": "H22 is the same column at every width, while H23 collapses a two-column shell, reorders the filter below the table and overflows horizontally at 320."
+    }
+   },
+   "substantiallyDifferentCount": 5
+  }
+ ],
+ "directionMatch": [
+  {
+   "page": "H21",
+   "score": 4,
+   "reasons": "The renders show a printed-programme page: a large serif title stepping down to talk titles, an image-led featured story with a larger standfirst, and an unboxed single-column reading list with full summaries separated by faint rules. It loses a point because the scale is not clean below the title (the featured title, 'All talks' and the subscribe heading are all the same size) and the list's summaries and facts are set as very small grey text that reads as metadata rather than as reading matter.",
+   "missing": [
+    "A clear step in heading scale between the featured talk title and the ordinary section headings (they render at the same size)",
+    "Featured text block under the image uses under half the container at 1280, leaving a lopsided empty right half rather than a composed lead story",
+    "Talk summaries are present in full but rendered as small low-contrast secondary text (about 12px at 1280)",
+    "In the subscribed state the form remains visible above the thank-you message instead of being replaced"
+   ]
+  },
+  {
+   "page": "H22",
+   "score": 3,
+   "reasons": "The single narrow column, flat type scale, absence of fills and the short title/speaker/date entries with a Details disclosure do express the minimal direction. But the featured image fills the column and dominates the page, each talk carries two full-width rules plus an outlined button, and the entries are spaced so that one talk's button sits tight against the next talk's title, so the list reads as busy rather than spare.",
+   "missing": [
+    "A small featured image (it is column-width, about 720x480 at 1280, and the largest thing on the page)",
+    "A featured talk only slightly more prominent than the rest (the image makes it far more prominent)",
+    "Almost no borders (two rules per talk from the disclosure, plus outlined buttons and select)",
+    "Even, generous space between talk entries (action button of one entry nearly touches the next title)"
+   ]
+  },
+  {
+   "page": "H23",
+   "score": 4,
+   "reasons": "At 1280 this is convincingly a dark, compact booking board: a table with aligned columns for all six talks, a compact banner with a small image, and filter plus subscription in a side rail, all within about one screen. It falls short on the phone, where the table is not stacked records but a clipped, horizontally overflowing table (the 320 render is 682px wide with the summary column cut off), and table times and numbers are not monospaced.",
+   "missing": [
+    "Stacked records on a phone (table stays a table and overflows/clips at 320)",
+    "Monospaced face for times and numbers in the table (only the featured date line is monospaced)",
+    "Small featured image on narrow screens (it becomes column-width at 320)",
+    "Fully compact rows: an added Summary column and wrapping action buttons and seat counts make rows three to four lines tall, pushing the last row just past a 900px-high viewport",
+    "Light serif headings are a mild flourish against a 'technical, exact' brief"
+   ]
+  }
+ ],
+ "overall": "These do not read as one design in three colour schemes: H23 is a structurally different page (two-column shell, table, thumbnail banner, different reflow) from both others on nearly every dimension. H21 and H22 are closer relatives, sharing the same single-column stack, block order, large 3:2 image and an identical 320 layout, and differ mainly in type scale and in whether talk details are open or behind a disclosure. So the set is roughly two and a half designs: one clearly distinct board, and an editorial and a minimal page that in grey-scale wireframe would look like a loud and a quiet version of the same layout."
+}

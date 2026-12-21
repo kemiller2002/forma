@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supplier invoices</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body data-forma-type="dense">
+  <div class="forma-app-shell">
+    <a class="forma-skip-link" href="#main">Skip to main content</a>
+    <section class="forma-app-shell__alerts" aria-label="Notifications" aria-live="polite" data-text="announcement"></section>
+    <main class="forma-app-shell__main" id="main" tabindex="-1">
+      <div class="forma-stack">
+      <header>
+        <h1>Supplier invoices</h1>
+        <p data-text="summary"></p>
+      </header>
+
+      <section class="forma-collection-toolbar" aria-label="Find invoices">
+        <form class="forma-search forma-collection-toolbar__search" role="search" data-event="inv:search">
+          <label class="forma-search__label" for="invoice-query">Search invoices</label>
+          <div class="forma-search__control">
+            <input id="invoice-query" name="query" type="search" autocomplete="off" data-bind-value="query">
+            <button type="submit">Search</button>
+          </div>
+        </form>
+        <div class="forma-collection-toolbar__controls">
+          <label class="forma-select-field">
+            <span class="forma-field__label">Status</span>
+            <span class="forma-select">
+              <select class="forma-select__input" name="status" data-event="inv:status">
+                <template data-each="states" data-key="stId">
+                  <option data-bind-value="stId" data-bind-selected="stSelected" data-text="stLabel"></option>
+                </template>
+              </select>
+              <span class="forma-select__indicator" aria-hidden="true"></span>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <div class="forma-cluster" role="group" aria-label="Selection">
+        <label class="forma-checkbox">
+          <input class="forma-checkbox__input" type="checkbox" name="select-all" data-bind-checked="allSelected" data-event="inv:select-all">
+          <span class="forma-checkbox__box" aria-hidden="true"></span>
+          <span class="forma-checkbox__text">
+            <span class="forma-checkbox__label">Select all on this page</span>
+          </span>
+        </label>
+        <p id="selection-summary" data-text="selectionSummary"></p>
+        <button type="button" aria-describedby="selection-summary" data-bind-disabled="noneSelected" data-event="inv:approve">Approve selected</button>
+        <button type="button" aria-describedby="selection-summary" data-bind-disabled="noneSelected" data-event="inv:reject">Reject selected</button>
+      </div>
+
+      <template data-if="loading">
+        <p class="forma-spinner" role="status">
+          <span class="forma-spinner__indicator" aria-hidden="true"></span>
+          <span class="forma-spinner__label">Invoices are loading</span>
+        </p>
+      </template>
+
+      <template data-if="failed">
+        <div class="forma-alert" role="alert">
+          <div class="forma-alert__icon" aria-hidden="true">!</div>
+          <div>
+            <p data-text="failureMessage"></p>
+          </div>
+          <button type="button" data-event="inv:retry">Try again</button>
+        </div>
+      </template>
+
+      <template data-if="empty">
+        <section class="forma-empty-state" aria-labelledby="empty-title">
+          <h2 id="empty-title">No invoices match.</h2>
+          <button type="button" data-event="inv:clear">Clear search</button>
+        </section>
+      </template>
+
+      <template data-if="ready">
+        <div class="forma-table-region" role="region" aria-labelledby="invoices-caption" tabindex="0" data-forma-density="compact">
+          <table class="forma-table">
+            <caption id="invoices-caption" class="forma-visually-hidden">Invoices</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="forma-visually-hidden">Select</span></th>
+                <th scope="col" data-bind-aria-sort="sortSupplier"><button type="button" data-event="inv:sort-supplier">Supplier</button></th>
+                <th scope="col">Invoice</th>
+                <th scope="col">Date</th>
+                <th scope="col" data-bind-aria-sort="sortDue"><button type="button" data-event="inv:sort-due">Due</button></th>
+                <th scope="col" data-forma-align="end" data-bind-aria-sort="sortAmount"><button type="button" data-event="inv:sort-amount">Amount</button></th>
+                <th scope="col">Status</th>
+                <th scope="col"><span class="forma-visually-hidden">Details</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <template data-each="rows" data-key="rId">
+                <tr data-bind-aria-selected="rSelected">
+                  <td>
+                    <label class="forma-checkbox">
+                      <input class="forma-checkbox__input" type="checkbox" name="select-invoice" data-bind-value="rId" data-bind-checked="rSelected" data-event="inv:select">
+                      <span class="forma-checkbox__box" aria-hidden="true"></span>
+                      <span class="forma-checkbox__text forma-visually-hidden">
+                        <span class="forma-checkbox__label">Select <span data-text="rSupplier"></span> <span data-text="rNumber"></span></span>
+                      </span>
+                    </label>
+                  </td>
+                  <th scope="row" data-text="rSupplier"></th>
+                  <td data-text="rNumber"></td>
+                  <td data-text="rDate"></td>
+                  <td data-text="rDue"></td>
+                  <td data-forma-align="end"><strong data-text="rAmount"></strong></td>
+                  <td data-text="rState"></td>
+                  <td>
+                    <button type="button" data-bind-aria-expanded="rOpen" data-event="inv:open">Details<span class="forma-visually-hidden">: <span data-text="rNumber"></span></span></button>
+                    <template data-if="rOpen">
+                      <dl class="forma-key-value-list">
+                        <div><dt>Purchase order</dt><dd data-text="rPurchaseOrder"></dd></div>
+                        <div><dt>Approver</dt><dd data-text="rApprover"></dd></div>
+                        <div><dt>Note</dt><dd data-text="rNote"></dd></div>
+                      </dl>
+                    </template>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </template>
+
+      <nav class="forma-pagination" aria-label="Pagination">
+        <button type="button" data-bind-disabled="atFirstPage" data-event="inv:previous">Previous</button>
+        <button type="button" data-bind-disabled="atLastPage" data-event="inv:next">Next</button>
+        <span class="forma-pagination__summary" data-text="pageSummary"></span>
+      </nav>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

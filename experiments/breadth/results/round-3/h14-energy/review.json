@@ -1,0 +1,54 @@
+{
+  "requirements": [
+    {"requirement": "Design intent: the four totals are read first, then the daily pattern, then the meters", "verdict": "met", "evidence": "Source and every ready-type screenshot run totals list, then 'Daily electricity', then 'Meters' (with the partial notice above the totals when present)."},
+    {"requirement": "Design intent: each total is a large number with its unit and how it compares with the previous period", "verdict": "met", "evidence": "forma-metric-card__value shows kValue + kUnit as the largest text in each card with kChange beneath (ready 320 and 1280)."},
+    {"requirement": "Design intent: up/down and on/over target are said in words, never by colour or an arrow alone", "verdict": "met", "evidence": "kDirection and kStatus render as plain words ('down', 'up', 'on target', 'over target') with no colour or icon, also legible in forced-colors-768."},
+    {"requirement": "Design intent: a long number never breaks across lines", "verdict": "declared missing", "evidence": "ready/year-refreshing 1280 show '1,204,88' / '0 kWh' and text200-320 shows '48,21' / '0' and '1,204' / ',880'; NOTES item 2 says no Forma no-wrap exists and it is not guaranteed."},
+    {"requirement": "Design intent: the daily pattern is a chart readable at a glance", "verdict": "declared missing", "evidence": "No graphic exists anywhere in the page, only a table; NOTES item 1 says Forma ships no chart/bar/meter and none was faked."},
+    {"requirement": "Design intent: the chart has an equivalent that gives each day's exact figure", "verdict": "met", "evidence": "The 'Daily electricity' table lists all seven days with exact dUse in kWh (ready 1280)."},
+    {"requirement": "Design intent: on a wide screen the totals sit in one row", "verdict": "met", "evidence": "At 1280 the four cards are in a single row in ready, partial and year-refreshing (2x2 at 768; NOTES warns the 4-up threshold is not controllable)."},
+    {"requirement": "Page heading 'Energy use', the building and the period label", "verdict": "met", "evidence": "h1 'Energy use' followed by 'Harbour House, 14 Quay Street' and 'May 2026' / '2026 so far' in all states."},
+    {"requirement": "'Period': one choice from periods (peLabel, current has peSelected, choosing sends energy:period)", "verdict": "met", "evidence": "Labelled select with data-event=energy:period and options bound via data-bind-selected; facts show period=month, and period=year in year-refreshing."},
+    {"requirement": "'Refresh readings' (energy:refresh), unavailable while refreshing", "verdict": "met", "evidence": "Button has data-event=energy:refresh and data-bind-disabled=refreshing; facts list it disabled only in year-refreshing, where it renders dashed and dimmed."},
+    {"requirement": "The sentence `updated`", "verdict": "met", "evidence": "'Readings up to today, 06:00' appears beside/below the controls in ready, partial and year-refreshing; empty in loading and failed as the data gives."},
+    {"requirement": "Exactly one of loading/failed/ready shown; loading says readings are loading", "verdict": "met", "evidence": "Three separate data-if templates; loading screenshots show only a spinner with 'Readings are loading.' in a role=status element."},
+    {"requirement": "Failed: failureMessage and 'Try again' (energy:retry)", "verdict": "met", "evidence": "Failed screenshots show the alert with the message and a 'Try again' button carrying data-event=energy:retry."},
+    {"requirement": "While partial: a notice with partialMessage, above the totals", "verdict": "met", "evidence": "partial 320/1280 show an alert 'The gas meter has not reported since Thursday.' directly above the totals list."},
+    {"requirement": "Totals, one per kpi: kLabel; when available kValue with kUnit, kChange, kDirection, kStatus", "verdict": "met", "evidence": "Four cards each show label, value + unit, change sentence, direction word and target word."},
+    {"requirement": "Totals: when unavailable, kReason in place of the figures", "verdict": "met", "evidence": "In partial the Gas card shows only 'Gas' and 'No reading since Thursday 7 May.'."},
+    {"requirement": "'Daily electricity': a chart of days (dDay, dUse in kWh, dShare as percentage of highest day)", "verdict": "declared missing", "evidence": "No chart is rendered; dShare is shown only as a numeric table column, which NOTES item 1 and 'Unsure' both state."},
+    {"requirement": "'Daily electricity': an equivalent with every day's exact figure", "verdict": "met", "evidence": "Table under the h2 'Daily electricity' with Day / Use (kWh) rows for Mon 4 to Sun 10."},
+    {"requirement": "'Meters': a table of meters with mName, mUse (kWh), mShare (percent of total), mState", "verdict": "met", "evidence": "forma-table with four columns and five rows, row headers for meter names (ready 1280)."},
+    {"requirement": "Meters: numbers align", "verdict": "met", "evidence": "Use and Share columns are end-aligned with data-forma-align=end and digits line up in 320, 768 and 1280 renders."},
+    {"requirement": "Meters: long meter names must not widen the page", "verdict": "met", "evidence": "overflowX is 0 in every state and variant and the long name wraps in its cell; the cost is that the table region itself scrolls sideways at 320 and hides part of the State column."},
+    {"requirement": "A polite live region with `announcement`", "verdict": "met", "evidence": "<p class=forma-visually-hidden aria-live=polite data-text=announcement> is present outside the conditional templates."},
+    {"requirement": "Copy check: only the copy given is used", "verdict": "declared missing", "evidence": "Visible table column headers ('Day', 'Use (kWh)', 'Share of highest day (%)', 'Meter', 'Share of total (%)', 'State') and the loading sentence are author-written visible text, all listed in NOTES; the visible '!' alert glyph is not listed."}
+  ],
+  "visualQuality": {
+    "score": 3,
+    "reasons": "The page is orderly and legible with a clear hierarchy, and the tables and failed/loading states look clean at 320 and 1280. It is let down by stray bullet markers beside every total card, large figures that break mid-number at 1280 and at 200% text, uneven card heights, and table columns hidden behind inner horizontal scrolling at 320. With no chart the middle of the page is just a second plain table, so nothing reads at a glance."
+  },
+  "defectsSeen": [
+    "Stray list bullets beside every total card, with the cards indented by the list padding: ready, partial and year-refreshing at 320, 768 (forced colours) and 1280; at 768 and 1280 the bullets of the later cards sit in the gap touching the previous card's edge.",
+    "Mid-number break in the Gas total: '1,204,88' / '0 kWh' at 1280 in ready and year-refreshing.",
+    "Mid-number breaks at 200% text, 320: '48,21' / '0 kWh' and '1,204' / ',880 kWh' in ready.",
+    "Unit wraps to its own line under the number in three of four cards at 1280 ('48,210' / 'kWh', '7,430' / 'kWh') while '912 m³' stays on one line, so the row of totals looks inconsistent.",
+    "Total cards are not equal height at 1280: the Water card is shorter than its neighbours in ready/year-refreshing, and in partial the Gas card is about a third the height of the others, leaving ragged bottoms.",
+    "Meters table at 320 (ready, partial, year-refreshing): the State column is cut off at the region's right edge ('Stat', 'Hig', 'No read') and is reachable only by scrolling the table region sideways; the page itself does not scroll.",
+    "At 200% text, 320 (ready): the Daily electricity table shows only Day and Use, with the 'Share of highest day' column entirely out of view, and the Meters table shows only the name plus a clipped sliver of Use ('31,2', '9,8'); both rely on inner horizontal scroll with no visible cue.",
+    "Controls row at 1280 and 768: the 'Refresh readings' button and the updated sentence are vertically centred against the label+select block, so the button sits about 12 px higher than the select box instead of sharing its baseline.",
+    "Day cells wrap to two lines at 320 ('Mon' / '4', 'Wed' / '6', 'Sun' / '10') giving uneven row heights in the Daily electricity table.",
+    "Low-emphasis grey is used for building, period, updated sentence and all card context text (direction and target words), making the up/down and on/over target words the faintest text in each card (all ready-type states, default rendering)."
+  ],
+  "substitutions": [
+    {"wanted": "A chart of the daily pattern readable at a glance, plus an equivalent with exact figures", "used": "Only a data table (forma-table) with Day, Use (kWh) and dShare as a numeric column; no graphic", "declared": true},
+    {"wanted": "dShare used to size the chart marks (day as a percentage of the highest day)", "used": "dShare printed as a third table column headed 'Share of highest day (%)'", "declared": true},
+    {"wanted": "Four totals in one row on a wide screen", "used": "forma-grid auto-fit (16rem minimum) which gives four-up only above roughly 67rem content width, otherwise 3, 2 or 1 per row; forma-dashboard-grid rejected as fixed at three columns", "declared": true},
+    {"wanted": "A long number that never breaks across lines", "used": "forma-metric-card__value with its default overflow-wrap:anywhere, so numbers break mid-digit", "declared": true},
+    {"wanted": "Direction and target stated in words (optionally with supporting visual treatment)", "used": "Three plain paragraphs inside forma-metric-card__context; forma-status-lozenge not used", "declared": true},
+    {"wanted": "Totals as a set of total cards", "used": "A <ul class=forma-grid role=list> of <li> wrapping article.forma-metric-card, which leaves visible list bullets and indent", "declared": false},
+    {"wanted": "Tables named for their content", "used": "aria-labelledby pointing at the section h2 instead of a <caption>", "declared": true},
+    {"wanted": "'Refresh readings' and 'Try again' controls", "used": "Native <button> elements with no Forma button class", "declared": true},
+    {"wanted": "Page heading with building and period", "used": "Bare <header> with h1 and two plain paragraphs, no Forma page-header component", "declared": false}
+  ]
+}

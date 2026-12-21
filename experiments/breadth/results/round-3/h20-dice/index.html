@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dice turn</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+  <a class="forma-skip-link" href="#main">Skip to main content</a>
+  <main id="main" tabindex="-1">
+  <div class="forma-container">
+  <div class="forma-stack">
+    <header>
+      <h1 data-text="gameTitle"></h1>
+      <p class="forma-lead" data-text="turnLabel"></p>
+      <p data-text="rollLabel"></p>
+    </header>
+
+    <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+
+    <section class="forma-section forma-stack" aria-labelledby="players-title">
+      <h2 id="players-title">Players</h2>
+      <ul class="forma-grid" role="list">
+        <template data-each="rivals" data-key="rvId">
+          <li data-bind-aria-current="rvTurn">
+            <article class="forma-metric-card">
+              <div class="forma-metric-card__label" data-text="rvName"></div>
+              <div class="forma-metric-card__value" data-text="rvScore"></div>
+              <template data-if="rvTurn">
+                <div class="forma-metric-card__context"><span class="forma-status-lozenge" data-state="ok">Playing now</span></div>
+              </template>
+            </article>
+          </li>
+        </template>
+      </ul>
+    </section>
+
+    <template data-if="inPlay">
+      <div class="forma-stack">
+        <section class="forma-surface forma-stack" aria-label="Roll">
+          <template data-if="notRolledYet">
+            <p>Roll to start your turn.</p>
+          </template>
+          <template data-if="hasDice">
+            <div class="forma-stack">
+              <div class="forma-cluster" role="group" aria-label="Dice">
+                <template data-each="dice" data-key="dieId">
+                  <div class="forma-stack">
+                    <button type="button" class="forma-icon-button" data-event="game:hold" data-bind-aria-pressed="dieHeld"><span class="forma-visually-hidden" data-text="dieName"></span> <strong data-text="dieValue"></strong></button>
+                    <template data-if="dieHeld">
+                      <small>Held</small>
+                    </template>
+                  </div>
+                </template>
+              </div>
+              <p data-text="heldSummary"></p>
+            </div>
+          </template>
+          <template data-if="tumbling">
+            <p class="forma-spinner">
+              <span class="forma-spinner__indicator" aria-hidden="true"></span>
+              <span class="forma-spinner__label">Rolling</span>
+            </p>
+          </template>
+          <div class="forma-actions">
+            <button type="button" data-forma-variant="primary" data-event="game:roll" data-bind-disabled="rollBlocked" aria-describedby="roll-reason">Roll dice</button>
+          </div>
+          <p id="roll-reason" data-text="rollReason"></p>
+          <template data-if="mustScore">
+            <p class="forma-inline-message">Choose a row to score.</p>
+          </template>
+        </section>
+
+        <section class="forma-section forma-stack" aria-labelledby="sheet-title">
+          <h2 id="sheet-title">Score sheet</h2>
+          <div class="forma-table-region" role="region" aria-labelledby="sheet-title" tabindex="0">
+            <table class="forma-table">
+              <thead>
+                <tr>
+                  <th scope="col">Row</th>
+                  <th scope="col">How it scores</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" data-forma-align="end">Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                <template data-each="sheet" data-key="scId">
+                  <tr>
+                    <th scope="row" data-text="scName"></th>
+                    <td data-text="scHow"></td>
+                    <td>
+                      <template data-if="scTaken">
+                        <span class="forma-status-lozenge" data-state="ok">Scored</span>
+                      </template>
+                      <template data-if="scOpen">
+                        <div class="forma-cluster">
+                          <span data-text="scOffer"></span>
+                          <button type="button" data-event="game:score">Score here <span class="forma-visually-hidden" data-text="scName"></span></button>
+                        </div>
+                      </template>
+                    </td>
+                    <td data-forma-align="end">
+                      <template data-if="scTaken">
+                        <strong data-text="scValue"></strong>
+                      </template>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" colspan="3">Total</th>
+                  <td data-forma-align="end"><strong data-text="total"></strong></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+      </div>
+    </template>
+
+    <template data-if="over">
+      <section class="forma-surface forma-stack" aria-labelledby="over-title">
+        <h2 id="over-title" data-text="overMessage"></h2>
+        <template data-if="youWon">
+          <p><span class="forma-status-lozenge" data-state="ok">You won</span></p>
+        </template>
+        <template data-if="youLost">
+          <p><span class="forma-status-lozenge" data-state="attention">You lost</span></p>
+        </template>
+        <div class="forma-actions">
+          <button type="button" data-forma-variant="primary" data-event="game:again">Play again</button>
+        </div>
+      </section>
+    </template>
+
+    <section class="forma-section forma-stack" aria-labelledby="story-title">
+      <h2 id="story-title">This turn</h2>
+      <ul aria-labelledby="story-title">
+        <template data-each="story" data-key="evId">
+          <li data-text="evText"></li>
+        </template>
+      </ul>
+    </section>
+  </div>
+  </div>
+  </main>
+</body>
+</html>

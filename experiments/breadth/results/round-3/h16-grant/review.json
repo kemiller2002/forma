@@ -1,0 +1,256 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: one step at a time",
+   "verdict": "met",
+   "evidence": "Each step is its own template data-if (stepAbout/stepProject/stepCheck/sent) and every screenshot shows exactly one step body."
+  },
+  {
+   "requirement": "Design intent: the person always knows which step they are on, which are done and which are left",
+   "verdict": "declared missing",
+   "evidence": "All three steps are listed with number, label and state word and aria-current is true on the current one (facts.json), but current/done/not-started rows look identical; NOTES.md declares the missing visual distinction."
+  },
+  {
+   "requirement": "Design intent: each step's state is given in words (sStateWord)",
+   "verdict": "met",
+   "evidence": "Third span in each progress item binds sStateWord; screenshots show Current / Done / Not started."
+  },
+  {
+   "requirement": "Design intent: labels sit above their fields and say (required) or (optional) in words",
+   "verdict": "met",
+   "evidence": "Every forma-field label renders above its control with the words in the label text at 320 and 1280."
+  },
+  {
+   "requirement": "Design intent: related answers are grouped",
+   "verdict": "met",
+   "evidence": "Yes/No sits in a fieldset with legend, amount and start date share a form-row, and check answers are in two headed sections with key-value lists."
+  },
+  {
+   "requirement": "Design intent: a question that depends on an earlier answer appears directly under it",
+   "verdict": "met",
+   "evidence": "Charity number template follows the org-type field and match-detail follows the binary choice in source and in the about-charity and project-match renders."
+  },
+  {
+   "requirement": "Design intent: when answers are wrong, a summary at the top of the step lists each problem as a link to its field",
+   "verdict": "met",
+   "evidence": "about-errors shows the validation-summary above the 'About you' heading with two links bound to erHref (#charity-number, #email)."
+  },
+  {
+   "requirement": "Design intent: each field shows its own message",
+   "verdict": "met",
+   "evidence": "about-errors shows 'Charity number must be 7 digits.' and the email message under their fields with a red inline-start bar."
+  },
+  {
+   "requirement": "Design intent: the main action of each step is visibly the main action",
+   "verdict": "met",
+   "evidence": "Continue / Send application / Start another application are filled primary buttons while Back and Change are outlined."
+  },
+  {
+   "requirement": "Design intent: comfortable on a phone",
+   "verdict": "approximated silently",
+   "evidence": "At 320 there is no overflow and no small targets, but content runs flush to both viewport edges with no gutter and the h1 is clipped at the top; NOTES.md mentions neither."
+  },
+  {
+   "requirement": "Page heading 'Apply for a community grant'",
+   "verdict": "met",
+   "evidence": "h1 with the exact copy is present (its top edge is clipped in every render)."
+  },
+  {
+   "requirement": "Progress from steps: sNumber, sLabel, sStateWord, with the sCurrent step exposed as current",
+   "verdict": "met",
+   "evidence": "data-each=steps renders three items with all three keys and data-bind-aria-current=sCurrent; facts.json shows true on exactly the current step."
+  },
+  {
+   "requirement": "The sentence stepLabel",
+   "verdict": "met",
+   "evidence": "p data-text=stepLabel in the progress header shows 'Step 1 of 3' etc.; in sent it is empty and leaves a blank strip (noted in NOTES.md)."
+  },
+  {
+   "requirement": "Exactly one of stepAbout, stepProject, stepCheck, sent is shown",
+   "verdict": "met",
+   "evidence": "Four sibling data-if templates; templatesLeft is 0 and each render shows one."
+  },
+  {
+   "requirement": "Error summary while hasErrors: heading 'There is a problem', errorSummaryIntro, one link per error (erMessage to erHref), at the top of the showing step",
+   "verdict": "met",
+   "evidence": "Single data-if=hasErrors block placed before all step templates with h2, intro and data-each=errors links; rendered in about-errors."
+  },
+  {
+   "requirement": "About you form sends grant:about",
+   "verdict": "met",
+   "evidence": "form data-event=grant:about with h2 'About you'."
+  },
+  {
+   "requirement": "Organisation name (required), orgName, id org-name",
+   "verdict": "met",
+   "evidence": "input#org-name with data-bind-value=orgName; value shown in about-charity."
+  },
+  {
+   "requirement": "Type of organisation (required): choice from orgTypes, otSelected current, change sends grant:type, id org-type",
+   "verdict": "met",
+   "evidence": "select#org-type data-event=grant:type with options bound to otId/otLabel/otSelected; facts show org-type=charity."
+  },
+  {
+   "requirement": "Only while isCharity: Charity number (required), charityNumber, id charity-number, with the given help text",
+   "verdict": "met",
+   "evidence": "Field inside data-if=isCharity with the exact help text; present in about-charity, absent in about-empty."
+  },
+  {
+   "requirement": "Contact email (required), email, id email",
+   "verdict": "met",
+   "evidence": "input#email type=email bound to email."
+  },
+  {
+   "requirement": "About you: 'Continue'",
+   "verdict": "met",
+   "evidence": "Primary submit button 'Continue'."
+  },
+  {
+   "requirement": "Your project form sends grant:project",
+   "verdict": "met",
+   "evidence": "form data-event=grant:project with h2 'Your project'."
+  },
+  {
+   "requirement": "Project title (required), title, id title",
+   "verdict": "met",
+   "evidence": "input#title bound to title."
+  },
+  {
+   "requirement": "Amount requested (required), amount, id amount, in pounds, with help text 'Between £500 and £10,000.'",
+   "verdict": "declared missing",
+   "evidence": "Field, id, binding and help text are present but there is no pound marker on the input; NOTES.md declares Forma has no currency affix."
+  },
+  {
+   "requirement": "Start date (optional), startDate",
+   "verdict": "met",
+   "evidence": "input type=date bound to startDate; shows 09/01/2026 in project-match."
+  },
+  {
+   "requirement": "Do you have match funding? (required): Yes (hasMatch) or No (noMatch), change sends grant:match",
+   "verdict": "met",
+   "evidence": "Fieldset with two radios bound to hasMatch/noMatch, each with data-event=grant:match; Yes is filled in project-match."
+  },
+  {
+   "requirement": "Only while hasMatch: Tell us about the match funding (required), matchDetail",
+   "verdict": "met",
+   "evidence": "textarea inside data-if=hasMatch directly after the fieldset, value shown."
+  },
+  {
+   "requirement": "Project summary (required), summaryText, multi-line, with the count sentence summaryCount",
+   "verdict": "met",
+   "evidence": "textarea rows=6 bound to summaryText with '119 of 600 characters' below it."
+  },
+  {
+   "requirement": "Your project: 'Back' (grant:back) and 'Continue'",
+   "verdict": "met",
+   "evidence": "Outlined button data-event=grant:back and primary submit 'Continue'."
+  },
+  {
+   "requirement": "Each field with an ...Invalid key is exposed as invalid while true and shows its ...Error message",
+   "verdict": "met",
+   "evidence": "aria-invalid bound on org-name, org-type, charity-number, email, title, amount and declared, each with a data-if message; facts list charity-number and email invalid in about-errors only."
+  },
+  {
+   "requirement": "Check and send form sends grant:send",
+   "verdict": "met",
+   "evidence": "form data-event=grant:send with h2 'Check and send'."
+  },
+  {
+   "requirement": "'About you' answers from aboutAnswers (anLabel, anValue) with 'Change about you' (grant:edit-about)",
+   "verdict": "met",
+   "evidence": "h3, dl data-each=aboutAnswers and button data-event=grant:edit-about; four rows rendered."
+  },
+  {
+   "requirement": "'Your project' answers from projectAnswers with 'Change your project' (grant:edit-project)",
+   "verdict": "met",
+   "evidence": "h3, dl data-each=projectAnswers and button data-event=grant:edit-project; four rows rendered."
+  },
+  {
+   "requirement": "Required checkbox 'I confirm these details are correct.' (declared, id declared; invalid while declaredInvalid, message declaredError)",
+   "verdict": "met",
+   "evidence": "input#declared required with data-bind-checked=declared, aria-invalid bound and a data-if message; checked=1 in check-sending."
+  },
+  {
+   "requirement": "Check: 'Back' (grant:back) and 'Send application', unavailable while sending",
+   "verdict": "met",
+   "evidence": "Back button with grant:back; submit has data-bind-disabled=sending and facts list it disabled in check-sending."
+  },
+  {
+   "requirement": "'Send application' also says 'Sending' in words while sending",
+   "verdict": "met",
+   "evidence": "A spinner with the word 'Sending' appears next to the disabled button in check-sending (the button text itself is unchanged)."
+  },
+  {
+   "requirement": "While sent: heading 'Application sent', 'Reference' reference, sentMessage, 'Start another application' (grant:restart)",
+   "verdict": "met",
+   "evidence": "sent render shows the h2, Reference CG-2026-0318, the sentence and a primary button with data-event=grant:restart."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "p role=status aria-live=polite data-text=announcement sits outside the conditional templates; it is visible and shows 'Sending your application' in check-sending."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "Only additions are 'Skip to main content', aria-label 'Progress' and aria-hidden '!' marks, all listed in NOTES.md."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "Form fields, error states, the Yes/No choice and the check-answers lists are tidy, consistent and hold up at 200% text and in forced colours with no horizontal overflow anywhere. The page has no outer breathing room: the h1 is cut off at the top of the viewport and at 320 everything touches both screen edges. The progress block reads as a plain bordered table with an oversized header strip and no emphasis on the current step, so the weakest part of the page is the one the brief cares most about."
+ },
+ "defectsSeen": [
+  "All states, all widths: the top of the h1 'Apply for a community grant' is clipped by the viewport top; there is no top padding on the page.",
+  "All states at 320 (default and text200): no side gutter; headings, labels, inputs, the progress box and buttons touch the left and right viewport edges.",
+  "All states, 320 and 1280: the current step row in the progress list has no visual emphasis; Current, Done and Not started rows look identical apart from the word.",
+  "sent, 320 and 1280: empty bordered header strip at the top of the progress box because stepLabel is empty.",
+  "All states: the progress header strip around 'Step n of 3' is about 90px tall for one line of muted text, out of proportion with the 48px rows below.",
+  "about-errors text200-320: mid-word breaks in the summary link ('name@exa/mple.org.') and the field message ('name@example.or/g.'); check-sending text200-320: 'grants@saltmarshsai/ling.example'.",
+  "about-errors text200-320: select value truncated to 'Registered ...' and input values cut ('Saltmarsh Youth S', 'grants@saltmarsl'); project-match text200-320: title cut ('Two accessible dir') and the summary textarea's last line is sliced at its bottom edge.",
+  "about-errors default-1280 and forced-colors-768: the two error-summary links are 22px tall (facts.json smallTargets), under 44px.",
+  "about-errors 320 and 1280: the summary heading 'There is a problem' is regular weight and lighter than its own bold links, so it does not read as a heading.",
+  "check-sending 320 and 1280: two spinners at once, one inside the disabled 'Send application' button and one beside or below it with 'Sending'; at 320 the 'Sending' line wraps under the buttons flush left.",
+  "check-sending 320 and 1280: the visible live-region text 'Sending your application' in muted grey sits between the progress box and the step heading with tighter spacing than other blocks; in other states the empty paragraph still takes a stack gap.",
+  "project-match 320 and 1280: the legend 'Do you have match funding? (required)' is indented about 2px relative to the other labels and has a larger gap above it than other fields.",
+  "check-sending forced-colors-768: the ticked checkbox is a solid black square with no visible tick mark.",
+  "project-match 1280: 'Start date' label sits level with 'Amount requested' but its input is pushed down by the neighbour's help text, leaving a gap between that label and its field."
+ ],
+ "substitutions": [
+  {
+   "wanted": "A step progress indicator showing which steps are done, current and left (Forma's wizard step list)",
+   "used": "readiness-checklist items list with number, label and state word, no visual state styling",
+   "declared": true
+  },
+  {
+   "wanted": "Ordered sequence of steps",
+   "used": "Unordered list (ul) with the number as plain text",
+   "declared": true
+  },
+  {
+   "wanted": "Amount field marked as pounds",
+   "used": "Plain text input with no currency affix; pounds only implied by the help text",
+   "declared": true
+  },
+  {
+   "wanted": "Polite live region for announcement (normally not a visible layout element)",
+   "used": "Visible plain paragraph with role=status between progress and the step",
+   "declared": true
+  },
+  {
+   "wanted": "'Send application' itself says 'Sending' while sending",
+   "used": "Separate spinner with the word 'Sending' beside the unchanged, disabled button (plus aria-busy spinner inside the button)",
+   "declared": true
+  },
+  {
+   "wanted": "Error summary at the top of the step",
+   "used": "Summary placed above the step's heading, outside the form",
+   "declared": true
+  },
+  {
+   "wanted": "Page frame comfortable on a phone (gutters and top spacing)",
+   "used": "Narrow container and stack only, giving zero inline padding at 320 and no top padding",
+   "declared": false
+  }
+ ]
+}

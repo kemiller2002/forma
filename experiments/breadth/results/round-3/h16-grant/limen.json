@@ -1,0 +1,1049 @@
+{
+  "engine": "stand-in transport returning the state file as the projection",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "textScale": "200% is the root font size doubled",
+  "runs": [
+    {
+      "state": "about-charity",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "org-name=Saltmarsh Youth Sailing",
+              "org-type=charity",
+              "charity-number=1184220",
+              "email=grants@saltmarshsailing.example"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =true",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "org-name=Saltmarsh Youth Sailing",
+              "org-type=charity",
+              "charity-number=1184220",
+              "email=grants@saltmarshsailing.example"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =true",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "org-name=Saltmarsh Youth Sailing",
+              "org-type=charity",
+              "charity-number=1184220",
+              "email=grants@saltmarshsailing.example"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =true",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "org-name=Saltmarsh Youth Sailing",
+              "org-type=charity",
+              "charity-number=1184220",
+              "email=grants@saltmarshsailing.example"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =true",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "org-name=Saltmarsh Youth Sailing",
+              "org-type=charity",
+              "charity-number=1184220",
+              "email=grants@saltmarshsailing.example"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =true",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "about-empty",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "org-name=",
+              "org-type=",
+              "email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =true",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "org-name=",
+              "org-type=",
+              "email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =true",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "org-name=",
+              "org-type=",
+              "email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =true",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "org-name=",
+              "org-type=",
+              "email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =true",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "org-name=",
+              "org-type=",
+              "email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =true",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "about-errors",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "org-name=Saltmarsh Youth Sailing",
+              "org-type=charity",
+              "charity-number=11842",
+              "email=grants@saltmarsh"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =true",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [
+              "charity-number",
+              "email"
+            ],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "org-name=Saltmarsh Youth Sailing",
+              "org-type=charity",
+              "charity-number=11842",
+              "email=grants@saltmarsh"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =true",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [
+              "charity-number",
+              "email"
+            ],
+            "disabled": [],
+            "smallTargets": [
+              "a \"Charity number must be 7 digit\" 251x22",
+              "a \"Enter an email address like na\" 367x22"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "org-name=Saltmarsh Youth Sailing",
+              "org-type=charity",
+              "charity-number=11842",
+              "email=grants@saltmarsh"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =true",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [
+              "charity-number",
+              "email"
+            ],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "org-name=Saltmarsh Youth Sailing",
+              "org-type=charity",
+              "charity-number=11842",
+              "email=grants@saltmarsh"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =true",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [
+              "charity-number",
+              "email"
+            ],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "org-name=Saltmarsh Youth Sailing",
+              "org-type=charity",
+              "charity-number=11842",
+              "email=grants@saltmarsh"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =true",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [
+              "charity-number",
+              "email"
+            ],
+            "disabled": [],
+            "smallTargets": [
+              "a \"Charity number must be 7 digit\" 251x22",
+              "a \"Enter an email address like na\" 367x22"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "check-sending",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=false",
+              "3\n                Check and se=true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Send application"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=false",
+              "3\n                Check and se=true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Send application"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=false",
+              "3\n                Check and se=true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Send application"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=false",
+              "3\n                Check and se=true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Send application"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=false",
+              "3\n                Check and se=true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Send application"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "check",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=false",
+              "3\n                Check and se=true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=false",
+              "3\n                Check and se=true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=false",
+              "3\n                Check and se=true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=false",
+              "3\n                Check and se=true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=false",
+              "3\n                Check and se=true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "project-match",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 1,
+            "values": [
+              "title=Two accessible dinghies",
+              "amount=8500",
+              "start-date=2026-09-01",
+              "match-detail=£2,000 from members",
+              "summary-text=We will buy two stable dinghies with adapted seating so that young people with limited mobility can sail every week."
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=true",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 1,
+            "values": [
+              "title=Two accessible dinghies",
+              "amount=8500",
+              "start-date=2026-09-01",
+              "match-detail=£2,000 from members",
+              "summary-text=We will buy two stable dinghies with adapted seating so that young people with limited mobility can sail every week."
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=true",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 1,
+            "values": [
+              "title=Two accessible dinghies",
+              "amount=8500",
+              "start-date=2026-09-01",
+              "match-detail=£2,000 from members",
+              "summary-text=We will buy two stable dinghies with adapted seating so that young people with limited mobility can sail every week."
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=true",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 1,
+            "values": [
+              "title=Two accessible dinghies",
+              "amount=8500",
+              "start-date=2026-09-01",
+              "match-detail=£2,000 from members",
+              "summary-text=We will buy two stable dinghies with adapted seating so that young people with limited mobility can sail every week."
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=true",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 1,
+            "values": [
+              "title=Two accessible dinghies",
+              "amount=8500",
+              "start-date=2026-09-01",
+              "match-detail=£2,000 from members",
+              "summary-text=We will buy two stable dinghies with adapted seating so that young people with limited mobility can sail every week."
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=true",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "sent",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                About you\n  =false",
+              "2\n                Your project=false",
+              "3\n                Check and se=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}
