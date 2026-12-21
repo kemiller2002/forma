@@ -9,8 +9,8 @@ interactive fixture (F2, HelixNote-style sign-in with Limen bindings).
 **Approach: Proceed, narrowly.** Adopt one registry, one policy and one validator as the mandatory gate
 (arm B), and keep composition expansion (arm C) as a thin optional layer over that same validator.
 
-**Pilot exit gate FCR-R19: not passed.** No consumer route has been cut over, and the Forma rendition of
-the Studio page loses design intent that nobody has approved. **No ecosystem migration was started.**
+**Pilot exit gate FCR-R19: passed on 2026-12-21 for the generated Forma Studio route (addendum 3), after
+first failing.** The route is not deployed. **No ecosystem migration was started.**
 
 The pre-registered rule gives Proceed: H1, H2, H6, H7 and H8 hold and H4 holds. The margin over
 validation alone is small and is stated below.
@@ -195,6 +195,29 @@ refuses a library whose digest changed. Regression test added.
 **Also unverified.** The three-arm agent comparison was not repeated on the full route. At 200% text and
 320 px the two code blocks scroll inside their own focusable regions, by design.
 
+## Addendum 3, 2026-12-21: owner approval and gate result
+
+The owner approved the visual differences listed in addendum 2 (stated in the working session). Item 8,
+the hero title breaking inside a word at 320 px, stays filed as a defect for the Echelon theme (WI-0083)
+even though it is accepted for this gate.
+
+**Pilot exit gate FCR-R19: passed, with this scope.**
+
+- The route is the full Forma Studio page generated from restricted source in this repository. It is
+  **not deployed**: Forma Studio still serves its hand-written page and pins Forma 1.0.1.
+- Rendered evidence for the route itself is Chromium only. The one Forma change it depends on, the
+  full-bleed band, passed in Chromium, Firefox and WebKit in CI (`validate-design-system`, 4,623 passed,
+  72 skipped, 0 failed on commit `8c4e5b3`).
+- Net-benefit evidence is still weak: two agent runs per arm on a bounded fixture, none on the full route.
+
+**What passing unlocks.** FCR-002 (HelixNote) may start as the next bounded pilot. It does not authorise a
+production cutover or any bulk migration: each consumer still needs its own baseline, generated route,
+checks and owner approval.
+
+**CI.** `npm run test:presentation` now runs in `design-system-pilot-validation.yml`. Pins supplied from
+outside the repository are still not configured, so the gate is tested in CI but not yet enforced on
+consumer builds.
+
 ## Trust boundary
 
 `check` and `compile` refuse a registry or policy whose SHA-256 differs from a pin supplied on the
@@ -214,8 +237,8 @@ Node 24, this environment has 22; print was not evaluated).
 1. Owner decision on the two remaining differences from the live Studio site: backdrop strength and a
    bronze primary action. Both belong to the Echelon theme, not to Forma.
 2. Wire `check` into Forma CI with external pins, then into Forma Studio's site build in audit mode.
-3. Done (addendum 2): FCR-R19 not passed; owner approval of the visual differences is the open item.
-   After that, release Forma and the tool so Forma Studio can consume them, then cut the route over.
+3. Done (addenda 2 and 3): FCR-R19 passed for the generated route. To deploy it: release Forma and the
+   tool, move Forma Studio to that release, then cut the route over. Each is an owner decision.
 4. Only then FCR-002 on HelixNote, starting with a view contract and the two unlabelled inputs.
 
 ## Rollback

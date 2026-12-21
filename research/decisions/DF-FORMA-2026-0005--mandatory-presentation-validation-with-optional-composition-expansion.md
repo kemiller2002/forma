@@ -36,6 +36,16 @@ provenance:
         model: unknown
         runtime: claude-code
       reason: "Owner accepted the decision in the working session on 2026-12-21; status draft to accepted"
+    EXE-20261221T094555793Z-3e8d647d:
+      operations: [modified]
+      at: 2026-12-21T12:34:10.371Z
+      actor:
+        kind: agent
+        id: anthropic/claude-code
+        provider: anthropic
+        model: unknown
+        runtime: claude-code
+      reason: "FCR-R19 passed for the generated Studio route after owner approval of visual differences on 2026-12-21"
 ---
 
 # DF-FORMA-2026-0005
@@ -47,10 +57,11 @@ Status: **accepted** by the repository owner on 2026-12-21 (stated in the workin
 1. **Approach: Proceed, narrowly** (FCR-R45). One generated registry, one policy and one validator are the
    enforcement gate for every consumer (arm B). Composition expansion (arm C, 192 F# lines over the same
    validator) is kept as an optional authoring layer.
-2. **Pilot exit gate FCR-R19: not passed.** No consumer route was cut over and the Forma rendition of the
-   Studio page loses unapproved design intent.
-3. **Ecosystem migration: not started.** It stays conditional on FCR-R19 passing on a real route and on
-   per-consumer verification.
+2. **Pilot exit gate FCR-R19: passed on 2026-12-21** for the generated Forma Studio route, after first
+   failing. The owner approved the visual differences. Scope: generated in the Forma repository, not
+   deployed; route captures in Chromium only (`experiments/FCR-001/REPORT.md`, addenda 2 and 3).
+3. **Ecosystem migration: not started.** The next bounded pilot (FCR-002) may begin; every consumer still
+   needs its own baseline, generated route, checks and owner approval before cutover.
 
 ## Why
 
