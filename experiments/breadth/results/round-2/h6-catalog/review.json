@@ -1,0 +1,182 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: products easy to compare - image, name, price, rating in the same place on every card, prices aligned",
+   "verdict": "declared missing",
+   "evidence": "Image, price and rating sit at the same height on every card at 1280, but name, badge, Out of stock and Choose options stagger with wrapped names; NOTES declares the reordering and the lack of aligned rows."
+  },
+  {
+   "requirement": "Design intent: basket always in view on a wide screen and after the products on a phone",
+   "verdict": "met",
+   "evidence": "At 1280 the basket is a right-hand aside (landmark-region) beside the products and at 320 it follows them in every state; stickiness itself cannot be seen in static renders and the author says it was not scrolled."
+  },
+  {
+   "requirement": "Design intent: in the basket, money lines up in a column and the total is the strongest line",
+   "verdict": "approximated silently",
+   "evidence": "Amounts are end-aligned in one column, but Total differs from Subtotal/Delivery only by a bold amount (row labels are all equally bold, same size), so it is barely the strongest line and NOTES does not mention this."
+  },
+  {
+   "requirement": "Design intent: unavailable things say so in words",
+   "verdict": "met",
+   "evidence": "Out-of-stock card shows an 'Out of stock' lozenge, the unavailable size shows 'Out of stock', and the cannotAddReason sentence shows in configure-unavailable."
+  },
+  {
+   "requirement": "Design intent: the main action on each view is visibly the main action",
+   "verdict": "declared missing",
+   "evidence": "Add to basket is the filled primary while configuring, but while browsing the only filled button is Checkout (even when disabled, as in no-results) and Search/Choose options are plain; NOTES declares the primary-variant limitation and the workaround."
+  },
+  {
+   "requirement": "Page heading 'Notebooks'",
+   "verdict": "met",
+   "evidence": "h1 'Notebooks' is rendered at the top in all states."
+  },
+  {
+   "requirement": "Exactly one of browsing/configuring shown; basket shows in both",
+   "verdict": "met",
+   "evidence": "Two templates data-if=browsing / data-if=configuring and an aside outside both; screenshots show one view plus basket in every state."
+  },
+  {
+   "requirement": "Search form (shop:search) with field labelled 'Search notebooks' (query) and 'Search' button",
+   "verdict": "met",
+   "evidence": "form data-event=shop:search with label for=shop-query, input data-bind-value=query and submit 'Search'; no-results shows value 'leather folio'."
+  },
+  {
+   "requirement": "'Category' choice from categories (catId, catLabel; current value category; shop:category)",
+   "verdict": "approximated silently",
+   "evidence": "Select with data-each options and data-event=shop:category is present, but in browse-with-basket the state says category 'field' while facts report category=all and the render shows 'All notebooks'; the current value is not shown and NOTES is silent."
+  },
+  {
+   "requirement": "'Sort by' choice with the three options and values (sortOrder; shop:sort)",
+   "verdict": "met",
+   "evidence": "Static options popular/price-asc/newest with data-bind-value=sortOrder and data-event=shop:sort; facts show sort=price-asc in browse-with-basket."
+  },
+  {
+   "requirement": "The sentence from resultCount",
+   "verdict": "met",
+   "evidence": "p data-text=resultCount renders '6 products' / '0 products' in the toolbar."
+  },
+  {
+   "requirement": "One card per product: image (pImage, pAlt, 800 by 800), pName, pPrice, pRating",
+   "verdict": "met",
+   "evidence": "Six cards each with img width/height 800 bound to pImage/pAlt, price, rating and h2 name."
+  },
+  {
+   "requirement": "Badge with pBadge only while pHasBadge",
+   "verdict": "met",
+   "evidence": "template data-if=pHasBadge wraps a forma-badge; only cards 1 and 3 show 'New' / 'Best seller'."
+  },
+  {
+   "requirement": "'Choose options' (shop:open) on each card",
+   "verdict": "met",
+   "evidence": "button data-event=shop:open on every card, with hidden product-name suffix."
+  },
+  {
+   "requirement": "While pOut the card says 'Out of stock' and 'Choose options' is unavailable",
+   "verdict": "met",
+   "evidence": "Pocket sketchbook shows the Out of stock lozenge and a dashed disabled button; facts list it as disabled."
+  },
+  {
+   "requirement": "While noResults: 'No notebooks match your search.' and 'Clear search' (shop:clear)",
+   "verdict": "met",
+   "evidence": "Empty-state with that heading and a button data-event=shop:clear renders in no-results."
+  },
+  {
+   "requirement": "Configuring: heading from cName",
+   "verdict": "met",
+   "evidence": "h2 data-text=cName renders the product name above the detail."
+  },
+  {
+   "requirement": "Configuring: image (cImage, cAlt), cPrice, cDescription",
+   "verdict": "met",
+   "evidence": "Frame image bound to cImage/cAlt, bold price and description paragraph are rendered."
+  },
+  {
+   "requirement": "'Size': one choice from sizes (szLabel, szSelected, szUnavailable; shop:size)",
+   "verdict": "met",
+   "evidence": "Radio group with legend Size, data-bind-checked/disabled and data-event=shop:size; A5 shown selected, A4 disabled; facts checked=2."
+  },
+  {
+   "requirement": "'Colour': one choice from colours (coLabel, coSelected; shop:colour)",
+   "verdict": "met",
+   "evidence": "Radio group with legend Colour, data-bind-checked=coSelected and data-event=shop:colour; Slate shown selected."
+  },
+  {
+   "requirement": "'Quantity' with 'Decrease quantity' (shop:less, unavailable while quantityAtMinimum), the number, 'Increase quantity' (shop:more)",
+   "verdict": "met",
+   "evidence": "Fieldset 'Quantity' with two text buttons carrying the events and data-bind-disabled=quantityAtMinimum around the number 2."
+  },
+  {
+   "requirement": "'Add to basket' (shop:add), unavailable while cannotAdd, with the reason from cannotAddReason",
+   "verdict": "met",
+   "evidence": "Primary button data-event=shop:add data-bind-disabled=cannotAdd; configure-unavailable shows it disabled with the warning sentence above it."
+  },
+  {
+   "requirement": "While added, the confirmation from addedMessage",
+   "verdict": "met",
+   "evidence": "Success inline message 'Added 2 to your basket.' renders in configure-added."
+  },
+  {
+   "requirement": "'Back to results' (shop:back)",
+   "verdict": "met",
+   "evidence": "Secondary button data-event=shop:back in the product action bar."
+  },
+  {
+   "requirement": "'Basket' with the sentence basketCount",
+   "verdict": "approximated silently",
+   "evidence": "Heading and count are in the source and visible at 1280 and in configure at 320, but in both browse states at 320 the Checkout action bar is rendered where the 'Basket' heading and count should be and neither is visible."
+  },
+  {
+   "requirement": "While basketEmpty: 'Your basket is empty.'",
+   "verdict": "met",
+   "evidence": "Rendered via template data-if=basketEmpty; lines/totals wrapper hidden with data-bind-hidden."
+  },
+  {
+   "requirement": "One line per item: lnName, lnOptions, lnQuantity, lnPrice",
+   "verdict": "met",
+   "evidence": "Table rows show name, options, quantity and end-aligned price for both lines."
+  },
+  {
+   "requirement": "'Remove' (shop:remove) named so each is distinguishable",
+   "verdict": "met",
+   "evidence": "Each Remove button has a visually hidden suffix of line name and options."
+  },
+  {
+   "requirement": "'Subtotal', 'Delivery', 'Total' rows",
+   "verdict": "met",
+   "evidence": "tfoot rows render £59.00, £3.95, £62.95."
+  },
+  {
+   "requirement": "'Checkout' (shop:checkout) unavailable while basketEmpty",
+   "verdict": "met",
+   "evidence": "Both Checkout variants carry data-event=shop:checkout and data-bind-disabled=basketEmpty; facts list Checkout disabled in empty-basket states."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "Visually hidden p role=status aria-live=polite data-text=announcement."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "declared missing",
+   "evidence": "All assistive-only texts are listed in NOTES; the one visible addition, 'Out of stock' under an unavailable size, is declared and flagged for confirmation."
+  }
+ ],
+ "visualQuality": {
+  "score": 2,
+  "reasons": "At 1280 the page is orderly and readable: a tidy toolbar, consistent cards and a clear basket column. On a phone the sticky action bars land on top of content in the renders (hiding the A4 size and Colour legend, the Basket heading and count, the empty-basket sentence), a large blank gap precedes the basket, and at 200% text the basket table overflows by 99 px. Card price and rating are low-contrast grey and the cards' lower halves stagger."
+ },
+ "defectsSeen": [
+  "configure, configure-added, configure-unavailable at 320: the Back to results / Add to basket bar is drawn over the Size group, hiding the A4 option and the 'Colour' legend",
+  "browse-with-basket and browse-empty-basket at 320: the Checkout bar sits where the 'Basket' heading and item count should be; neither is visible and Checkout appears before the basket lines",
+  "no-results at 320: Checkout bar overlaps and clips 'Your basket is empty.'",
+  "configure at text200-320: action bar covers the price and description and clips the 'Size' legend",
+  "browse-with-basket, configure and configure-added at text200-320: horizontal overflow of 99 px, basket table pushed past the viewport edge",
+  "configure states at 320: large empty gap (about 180 px) between the product options and the Basket",
+  "browse states at 320 and 1280: card price and rating text fail colour contrast (axe color-contrast, 12 nodes)",
+  "browse-with-basket at all widths: Category select shows 'All notebooks' although the state's category is 'field'",
+  "browse states at 1280: badge, Out of stock and Choose options sit at different heights across cards in a row",
+  "browse-with-basket at forced-colors-768: select values truncated ('All notebo…', 'Price, low …') and toolbar controls misaligned; primary Checkout no longer distinguishable from other buttons",
+  "no-results at 320 and 1280: empty product list leaves a stray thin rule above the empty state",
+  "basket at 1280: table and action bar are content-width, not the pane width, leaving a ragged right edge; Quantity fieldset has a default browser groove border unlike the other groups"
+ ]
+}

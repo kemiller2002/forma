@@ -1,0 +1,208 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: feels like a game table, not a form",
+   "verdict": "approximated silently",
+   "evidence": "Hand is a fieldset of full-width radio rows and resources a key-value list, so every playing state reads as a form; NOTES lists individual missing pieces but never says the table feel was not achieved."
+  },
+  {
+   "requirement": "Design intent: opponent at the top, hand at the bottom, roll result in between",
+   "verdict": "met",
+   "evidence": "Source and rolled-320/1280 screenshots show foe panel, resources, roll panel, then hand and actions."
+  },
+  {
+   "requirement": "Design intent: the roll result is the dramatic moment",
+   "verdict": "declared missing",
+   "evidence": "Roll is a raised surface with two tiny badges and a metric card; NOTES says no dramatic treatment exists in Forma."
+  },
+  {
+   "requirement": "Design intent: cards look like cards with name, type and rules text",
+   "verdict": "approximated silently",
+   "evidence": "Cards are wide radio rows (744 px wide at 1280) with a radio mark at left; NOTES names forma-choice but does not say they fail to look like cards."
+  },
+  {
+   "requirement": "Design intent: cost in a corner of the card",
+   "verdict": "declared missing",
+   "evidence": "Cost is a line under the name ('Cost: 1 focus'); NOTES says forma-choice has no corner slot."
+  },
+  {
+   "requirement": "Design intent: all cards the same size",
+   "verdict": "declared missing",
+   "evidence": "Card heights differ (e.g. Cartographer's Gambit taller than Tidewall); NOTES says heights follow their text."
+  },
+  {
+   "requirement": "Design intent: hand is a row that scrolls sideways inside itself on a phone",
+   "verdict": "declared missing",
+   "evidence": "Hand is a vertical stack at 320; NOTES says Forma has no horizontal card scroller."
+  },
+  {
+   "requirement": "Design intent: the hand does not widen the page",
+   "verdict": "met",
+   "evidence": "facts.json overflowX is 0 in every state and variant."
+  },
+  {
+   "requirement": "Design intent: selected card is obvious without colour",
+   "verdict": "met",
+   "evidence": "Selected card shows a filled radio dot plus fill change, and an inverted block in forced-colors-768 (card-selected); checked=1."
+  },
+  {
+   "requirement": "Design intent: a card that cannot be played says why",
+   "verdict": "met",
+   "evidence": "Cartographer's Gambit shows 'Needs 3 focus. You have 2.' inside the card in all playing states."
+  },
+  {
+   "requirement": "Design intent: dice show numbers as text and which were kept",
+   "verdict": "met",
+   "evidence": "Rolled state shows badges '5 kept' and '2 dropped' as text."
+  },
+  {
+   "requirement": "Design intent: nothing depends on hover or animation",
+   "verdict": "met",
+   "evidence": "No hover-only content; spinner carries the visible text 'Rolling'."
+  },
+  {
+   "requirement": "Page heading from encounterTitle",
+   "verdict": "met",
+   "evidence": "h1 data-text=encounterTitle renders 'The Reef Warden'."
+  },
+  {
+   "requirement": "Paragraph encounterText",
+   "verdict": "met",
+   "evidence": "forma-lead paragraph bound to encounterText renders in all states."
+  },
+  {
+   "requirement": "Sentence roundLabel",
+   "verdict": "met",
+   "evidence": "Paragraph bound to roundLabel shows 'Round 3, your turn'."
+  },
+  {
+   "requirement": "Opponent: foeName, foeHealth, foeIntent",
+   "verdict": "met",
+   "evidence": "Sunken surface with h2 foeName and two paragraphs, visible in every state."
+  },
+  {
+   "requirement": "'Your resources': one entry per resource with rsLabel, rsValue 'of' rsMax",
+   "verdict": "met",
+   "evidence": "dl with data-each=resources renders four rows such as 'Health 17 of 24'."
+  },
+  {
+   "requirement": "Resource says 'Low' while rsLow",
+   "verdict": "met",
+   "evidence": "Lozenge 'Low' appears on Focus in rolled and on Health in lost only."
+  },
+  {
+   "requirement": "Exactly one of playing / ended shown",
+   "verdict": "met",
+   "evidence": "Separate data-if templates; won/lost screenshots show no hand or actions, playing states show no end panel."
+  },
+  {
+   "requirement": "'Your hand': one card per hand item with cdName, cdType, cdText",
+   "verdict": "met",
+   "evidence": "fieldset legend 'Your hand' with data-each=hand labels rendering name, type and text."
+  },
+  {
+   "requirement": "cdCost labelled as a cost, in focus",
+   "verdict": "met",
+   "evidence": "Each card shows 'Cost: N focus'."
+  },
+  {
+   "requirement": "Choosing a card sends game:select",
+   "verdict": "met",
+   "evidence": "Radio input in each card has data-event=game:select."
+  },
+  {
+   "requirement": "Card with cdSelected is exposed as selected",
+   "verdict": "met",
+   "evidence": "data-bind-checked=cdSelected; facts show checked=1 in card-selected and rolling."
+  },
+  {
+   "requirement": "Unplayable card shows cdReason and cannot be chosen",
+   "verdict": "met",
+   "evidence": "data-if=cdUnplayable shows cdReason and data-bind-disabled=cdUnplayable disables the radio; rendered greyed."
+  },
+  {
+   "requirement": "Sentence playHint",
+   "verdict": "met",
+   "evidence": "Paragraph bound to playHint shows 'Choose a card to play.' / 'Lantern Strike costs 1 focus.'"
+  },
+  {
+   "requirement": "'Play card' (game:play), unavailable while cannotPlay",
+   "verdict": "met",
+   "evidence": "Button has data-event=game:play and data-bind-disabled=cannotPlay; disabled in turn-start, enabled in card-selected."
+  },
+  {
+   "requirement": "'Roll dice' (game:roll), unavailable while cannotRoll",
+   "verdict": "met",
+   "evidence": "Button has data-event=game:roll and data-bind-disabled=cannotRoll; facts list it disabled."
+  },
+  {
+   "requirement": "'End turn' (game:end-turn)",
+   "verdict": "met",
+   "evidence": "Button with data-event=game:end-turn present and enabled."
+  },
+  {
+   "requirement": "While rolling: say 'Rolling'",
+   "verdict": "met",
+   "evidence": "Rolling state shows spinner with text 'Rolling' above the hand."
+  },
+  {
+   "requirement": "While rolled: roll headed by rollLabel",
+   "verdict": "met",
+   "evidence": "h2 'Lantern Strike: attack roll' heads the raised roll section."
+  },
+  {
+   "requirement": "One die per dice item showing dcValue with 'kept' or 'dropped'",
+   "verdict": "met",
+   "evidence": "Badge list renders '5 kept' and '2 dropped'."
+  },
+  {
+   "requirement": "'Total' rollTotal and sentence rollOutcome",
+   "verdict": "met",
+   "evidence": "Metric card shows 'Total', '5' and 'Hit. The Reef Warden takes 5 damage.'"
+  },
+  {
+   "requirement": "While ended: endMessage as a heading",
+   "verdict": "met",
+   "evidence": "h2 bound to endMessage shows 'The channel is open' / 'The Reef Warden holds the channel'."
+  },
+  {
+   "requirement": "'Play again' (game:restart)",
+   "verdict": "met",
+   "evidence": "Button with data-event=game:restart in the end panel."
+  },
+  {
+   "requirement": "won or lost says which, differing in more than colour",
+   "verdict": "met",
+   "evidence": "Lozenge text 'Won' with tick versus 'Lost' with cross, distinct in forced-colors-768 too."
+  },
+  {
+   "requirement": "'What happened': one entry per log item, newest first (lgText)",
+   "verdict": "met",
+   "evidence": "Timeline with data-each=log renders entries in state order 3, 2, 1."
+  },
+  {
+   "requirement": "Polite live region with announcement",
+   "verdict": "met",
+   "evidence": "p role=status aria-live=polite data-text=announcement (visually hidden)."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "Added texts (skip link, title, 'Game table', 'Dice', 'Won'/'Lost', 'Cost:'/'focus') are all listed in NOTES, though 'Won'/'Lost' and 'Cost: \u2026 focus' are visible wording rather than assistive-only names."
+  }
+ ],
+ "visualQuality": {
+  "score": 2,
+  "reasons": "Rendering is clean and stable: no overflow, no overlap, correct states everywhere. But it looks like a settings form (radio rows, a key-value table, small outlined buttons) rather than a game table, and the roll, meant to be the dramatic moment, is two tiny badges and a plain metric box. At 320 px content sits flush against the viewport edges and the unplayable card's text is faint."
+ },
+ "defectsSeen": [
+  "All playing states, 320 and 1280: unplayable card 'Cartographer's Gambit' text, including the reason 'Needs 3 focus. You have 2.', is pale grey on beige and hard to read.",
+  "All states, default-320 and forced-colors-768: page has no side gutter; h1, lead text, resource rows and panels touch the left and right viewport edges.",
+  "rolled and card-selected, text200-320: mid-word break 'Cartograph / er's Gambit' in the card name.",
+  "rolled and lost, 320 and 1280: 'Low' lozenge butts directly against the value ('1 of 3', '0 of 24') with no gap and makes that row taller than the others.",
+  "rolled, 320 and 1280: dice badges are very small (about 20 px tall) with monospace 'kept'/'dropped', far less prominent than the surrounding panels.",
+  "All playing states, 1280: cards stretch to 744 px wide with text hugging the left, leaving most of each card empty; heights vary between cards.",
+  "All playing states: primary actions 'Play card' and 'Play again' have no emphasis; all buttons are identical outlines.",
+  "All states: log entry text is muted grey in faint-bordered boxes, lower contrast than the rest of the page."
+ ]
+}

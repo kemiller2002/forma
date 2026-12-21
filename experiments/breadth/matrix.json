@@ -1,6 +1,6 @@
 {
   "schema": "forma.coverage-matrix/1",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "updated": "2026-12-21",
   "statuses": [
     "not tested",
@@ -36,19 +36,19 @@
       "id": "portfolio-gallery",
       "archetype": "Portfolio/gallery",
       "representativeTest": "Gallery with mixed aspect ratios and detail view",
-      "status": "not tested",
-      "scope": "",
-      "evidence": null,
-      "workItem": null
+      "status": "passed",
+      "scope": "Holdout H5, round 2: gallery with filter, mixed image shapes and detail view; all core requirements met under Limen. Composed grid and screen-fitted image declared missing. n=1, Chromium, stand-in engine.",
+      "evidence": "experiments/breadth/results/round-2/REPORT.md",
+      "workItem": "WI-0087"
     },
     {
       "id": "commerce-catalog",
       "archetype": "Commerce/catalog",
       "representativeTest": "Product discovery, configurable detail and cart summary",
-      "status": "not tested",
-      "scope": "",
-      "evidence": null,
-      "workItem": null
+      "status": "failed",
+      "scope": "Holdout H6, round 2: 12 contrast failures in product cards, 99 px overflow at 200% text on a phone, three silent approximations.",
+      "evidence": "experiments/breadth/results/round-2/REPORT.md",
+      "workItem": "WI-0087"
     },
     {
       "id": "dashboard-analytics",
@@ -81,64 +81,64 @@
       "id": "conversational-agent",
       "archetype": "Conversational/agent",
       "representativeTest": "HelixNote-style conversation with composer, references, review and progress",
-      "status": "not tested",
-      "scope": "FCR-003/004 not started.",
-      "evidence": null,
-      "workItem": null
+      "status": "passed",
+      "scope": "Holdout H7, round 2: generic conversation with sources, progress, review and composer; all core requirements met. Sticky composer and distinct review block declared missing. Not HelixNote: FCR-003/004 not started.",
+      "evidence": "experiments/breadth/results/round-2/REPORT.md",
+      "workItem": "WI-0087"
     },
     {
       "id": "operational-workspace",
       "archetype": "Operational workspace",
       "representativeTest": "Master-detail triage queue with inspector, actions and alerts",
-      "status": "not tested",
-      "scope": "",
-      "evidence": null,
-      "workItem": null
+      "status": "passed",
+      "scope": "Holdout H8, round 2: incident queue with inspector, alert and in-place confirmation; all core requirements met. One pane at a time on a phone declared missing.",
+      "evidence": "experiments/breadth/results/round-2/REPORT.md",
+      "workItem": "WI-0087"
     },
     {
       "id": "scheduling-calendar",
       "archetype": "Scheduling/calendar",
       "representativeTest": "Agenda and date-range selection with dense events",
-      "status": "not tested",
-      "scope": "",
-      "evidence": null,
-      "workItem": null
+      "status": "failed",
+      "scope": "Holdout H9, round 2: agenda and range booking built, but days do not read as breaks (silent) and the room select shows the wrong value under Limen.",
+      "evidence": "experiments/breadth/results/round-2/REPORT.md",
+      "workItem": "WI-0087"
     },
     {
       "id": "workflow-diagram-editor",
       "archetype": "Workflow/diagram/editor",
       "representativeTest": "Connected workflow with inspector and semantic editing controls",
-      "status": "not tested",
-      "scope": "",
-      "evidence": null,
-      "workItem": null
+      "status": "failed",
+      "scope": "Holdout H10, round 2: fails as registered on one silent approximation, a select value defect the author could not fix; would pass without it. Branches are in words only.",
+      "evidence": "experiments/breadth/results/round-2/REPORT.md",
+      "workItem": "WI-0087"
     },
     {
       "id": "media-document-review",
       "archetype": "Media/document review",
       "representativeTest": "Document or image preview with annotations and navigation",
-      "status": "not tested",
-      "scope": "",
-      "evidence": null,
-      "workItem": null
+      "status": "passed with gaps",
+      "scope": "Holdout H11, round 2: all functions present; no visible state for the current thumbnail or selected comment; no markers on the page image.",
+      "evidence": "experiments/breadth/results/round-2/REPORT.md",
+      "workItem": "WI-0087"
     },
     {
       "id": "game-specialized",
       "archetype": "Game/specialized interaction",
       "representativeTest": "Aevor Virtual card hand, encounter, resources and dice result",
-      "status": "not tested",
-      "scope": "FCR-005 not started. Dry-run audit only: 580 findings in the live application.",
-      "evidence": null,
-      "workItem": null
+      "status": "failed",
+      "scope": "Holdout H12, round 2: functions present and accessible, but it reads as a form, not a game table (two silent approximations). Not Aevor Virtual: FCR-005 not started.",
+      "evidence": "experiments/breadth/results/round-2/REPORT.md",
+      "workItem": "WI-0087"
     },
     {
       "id": "mobile-self-service",
       "archetype": "Mobile-first/self-service",
       "representativeTest": "Phone-first task flow with menu, touch interaction and recovery",
-      "status": "not tested",
-      "scope": "",
-      "evidence": null,
-      "workItem": null
+      "status": "passed with gaps",
+      "scope": "Holdout H13, round 2: phone-first flow with menu and recovery; working states are aria-busy only with no visible words.",
+      "evidence": "experiments/breadth/results/round-2/REPORT.md",
+      "workItem": "WI-0087"
     },
     {
       "id": "settings-identity",
