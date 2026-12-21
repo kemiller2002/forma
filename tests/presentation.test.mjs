@@ -224,3 +224,24 @@ test("escaping: parameter text cannot inject markup", () => {
   const html = read(path.join(injected.dir, "out/index.html"));
   assert.ok(html.includes("&lt;img src=x onerror=alert(1)&gt;") && !html.includes("<img src=x"));
 });
+
+// Found by the consumer audits (results/audit): both were false positives against real applications.
+test("references: hash routes are not fragment references; ids repeated across Limen conditionals warn", () => {
+  const routed = checkHtml(replace('href="#why"', 'href="#/why"')(canonical));
+  assert.equal(routed.errors.length, 0);
+  const branches = '<template data-if="a"><p id="dup">a</p></template><template data-if="b"><p id="dup">b</p></template>';
+  const conditional = checkHtml(replace("</main>", `${branches}</main>`)(canonical));
+  assert.ok(conditional.report.diagnostics.some(d => d.id === "FORMA-P022" && d.severity === "warning"));
+  assert.ok(!conditional.errors.some(d => d.id === "FORMA-P022"));
+  const unconditional = checkHtml(replace("</main>", '<p id="dup">a</p><p id="dup">b</p></main>')(canonical));
+  assert.ok(unconditional.errors.some(d => d.id === "FORMA-P022"));
+});
+
+test("F2 sign-in: the application library compiles to the canonical Limen page", () => {
+  const dir = workspace();
+  writeFileSync(path.join(dir, "index.forma"), read(path.join(fixture("f2"), "source/index.forma")));
+  const result = run(["compile", "index.forma", "--lib", path.join(experiment, "compositions/application.forma"), ...trust(unpinned(path.join(fixture("f2"), "policy.json"))), "--out", "out"], dir);
+  assert.equal(result.code, 0, JSON.stringify(result.errors));
+  const squash = text => text.replace(/\s+/g, "");
+  assert.equal(squash(read(path.join(dir, "out/index.html"))), squash(read(path.join(fixture("f2"), "canonical/index.html"))));
+});

@@ -1,0 +1,67 @@
+{
+  "label": "f2-checking",
+  "source": "fixtures/f2/out/index.html",
+  "projection": "static projection by harness; not the Limen runtime",
+  "state": {
+    "announcement": "Checking your session",
+    "checking": true,
+    "signedOut": false
+  },
+  "browser": "chromium 158.0.8127.88",
+  "modes": {
+    "default-320": {
+      "overflowX": 0,
+      "clipped": [
+        "Checking your session"
+      ],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "default-1280": {
+      "overflowX": 0,
+      "clipped": [
+        "Checking your session"
+      ],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "text200-320": {
+      "overflowX": 0,
+      "clipped": [
+        "Checking your session"
+      ],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "text200-1280": {
+      "overflowX": 0,
+      "clipped": [
+        "Checking your session"
+      ],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "forced-colors-768": {
+      "overflowX": 0,
+      "clipped": [
+        "Checking your session"
+      ],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    }
+  },
+  "keyboard": [
+    {
+      "name": "Skip to main content",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": false
+    }
+  ]
+}

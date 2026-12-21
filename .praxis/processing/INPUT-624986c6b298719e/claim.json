@@ -17,7 +17,72 @@
     "runtime": "claude-code"
   },
   "executionId": null,
-  "derivations": [],
+  "derivations": [
+    {
+      "kind": "requirement",
+      "targetKind": "artifact",
+      "target": "RQ-FORMA-2026-A005",
+      "summary": "FCR-R01..R46 preserved verbatim and reconciled with RQ-FORMA-2026-A001 and ADR-0002",
+      "locator": "FCR-R01..FCR-R46",
+      "recordedAt": "2026-12-21T08:31:22.012Z",
+      "actor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "executionId": "EXE-20261221T075931775Z-92b80d44"
+    },
+    {
+      "kind": "evidence",
+      "targetKind": "artifact",
+      "target": "EX-FORMA-2026-0005",
+      "summary": "FCR-001 three-arm experiment: results, limits and what was not run",
+      "locator": "FCR-R40..FCR-R46; experiment FCR-001",
+      "recordedAt": "2026-12-21T08:31:22.620Z",
+      "actor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "executionId": "EXE-20261221T075931775Z-92b80d44"
+    },
+    {
+      "kind": "evidence",
+      "targetKind": "artifact",
+      "target": "HY-FORMA-2026-0003",
+      "summary": "Hypothesis that compilation beats mandatory validation; weakly supported",
+      "locator": "Objective and hypothesis",
+      "recordedAt": "2026-12-21T08:31:23.168Z",
+      "actor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "executionId": "EXE-20261221T075931775Z-92b80d44"
+    },
+    {
+      "kind": "decision",
+      "targetKind": "artifact",
+      "target": "DF-FORMA-2026-0005",
+      "summary": "Proceed narrowly: validation gate mandatory, expansion optional; FCR-R19 not passed; no migration",
+      "locator": "FCR-R19; FCR-R45",
+      "recordedAt": "2026-12-21T08:31:23.771Z",
+      "actor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "executionId": "EXE-20261221T075931775Z-92b80d44"
+    }
+  ],
   "noDerivationReason": null,
   "closedAt": null,
   "releaseReason": null,

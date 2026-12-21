@@ -1,0 +1,1 @@
+{"announcement": "", "checking": false, "signedOut": true, "signInFailed": true, "signInMessage": "The sign-in link has expired. Request a new link to continue.", "signInPending": false, "providers": [{"id": "google", "label": "Continue with Google", "url": "/auth/google"}, {"id": "microsoft", "label": "Continue with Microsoft", "url": "/auth/microsoft"}]}

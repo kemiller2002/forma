@@ -7,7 +7,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const require = createRequire(import.meta.url);
-const resolvePlaywright = () =>
+export const resolvePlaywright = () =>
   ["playwright", "/opt/node-tools/node_modules/playwright"].reduce(
     (found, id) => found ?? (() => { try { return require(id); } catch { return null; } })(), null);
 
@@ -15,7 +15,7 @@ export const viewports = [320, 390, 768, 1280].map((width) => ({ width, height: 
 const sha256 = (text) => createHash("sha256").update(text).digest("hex");
 
 // Runs in the page: a semantic/geometry probe that does not depend on class names.
-const probe = () => {
+export const probe = () => {
   const text = (el) => (el.textContent ?? "").replace(/\s+/g, " ").trim();
   const box = (el) => { const r = el.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map((n) => Math.round(n * 10) / 10); };
   const all = (sel) => [...document.querySelectorAll(sel)];

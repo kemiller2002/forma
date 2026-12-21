@@ -1,0 +1,67 @@
+<composition name="app-page" version="1.0.0" params="title lang? brand? theme?">
+<html lang="{lang}" data-forma-brand="{brand}" data-forma-theme="{theme}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<policy-stylesheets></policy-stylesheets>
+</head>
+<body>
+<slot></slot>
+<policy-scripts></policy-scripts>
+</body>
+</html>
+</composition>
+
+<composition name="skip-link" version="1.0.0" params="href">
+<a class="forma-skip-link" href="{href}"><slot></slot></a>
+</composition>
+
+<composition name="announcer" version="1.0.0" params="text">
+<div class="forma-visually-hidden" aria-live="polite" aria-atomic="true" data-text="{text}"></div>
+</composition>
+
+<composition name="task-main" version="1.0.0" params="id width?">
+<main id="{id}" tabindex="-1"><div class="forma-container" data-forma-width="{width}"><slot></slot></div></main>
+</composition>
+
+<composition name="spinner" version="1.0.0" params="">
+<p class="forma-spinner" role="status"><span class="forma-spinner__indicator" aria-hidden="true"></span><span class="forma-spinner__label"><slot></slot></span></p>
+</composition>
+
+<composition name="surface" version="1.0.0" params="labelledby">
+<section class="forma-surface" aria-labelledby="{labelledby}"><div class="forma-stack"><slot></slot></div></section>
+</composition>
+
+<composition name="alert" version="1.0.0" params="title text-from retry-event? retry-label?">
+<div class="forma-alert" role="alert">
+  <div class="forma-alert__icon" aria-hidden="true">!</div>
+  <div><h2 class="forma-alert__title">{title}</h2><p data-text="{text-from}"></p></div>
+  <button type="button" data-event="{retry-event}" when="retry-event">{retry-label}</button>
+</div>
+</composition>
+
+<composition name="event-form" version="1.0.0" params="event labelledby">
+<form class="forma-form" data-event="{event}" aria-labelledby="{labelledby}"><slot></slot></form>
+</composition>
+
+<composition name="email-field" version="1.0.0" params="id name label description error">
+<div class="forma-field">
+  <label class="forma-field__label" for="{id}">{label}</label>
+  <span class="forma-field__description" id="{id}-description">{description}</span>
+  <input type="email" id="{id}" name="{name}" required autocomplete="email" inputmode="email" aria-describedby="{id}-description {id}-error">
+  <p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p>
+</div>
+</composition>
+
+<composition name="submit" version="1.0.0" params="pending-from?">
+<div class="forma-actions"><button type="submit" data-bind-disabled="{pending-from}"><slot></slot></button></div>
+</composition>
+
+<composition name="link-list" version="1.0.0" params="label each key href-from text-from">
+<div class="forma-cluster" role="group" aria-label="{label}">
+  <template data-each="{each}" data-key="{key}">
+    <a class="forma-button" data-bind-href="{href-from}" data-text="{text-from}"></a>
+  </template>
+</div>
+</composition>

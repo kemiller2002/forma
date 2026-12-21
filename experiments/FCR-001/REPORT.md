@@ -1,0 +1,141 @@
+# FCR-001 report: compiler readiness for Forma presentation
+
+Date: 2026-12-21. Work item WI-0079. Input INPUT-624986c6b298719e.
+Scope: Forma 1.6.0, one marketing fixture (F1, Forma Studio header, hero, actions, card grid) and one
+interactive fixture (F2, HelixNote-style sign-in with Limen bindings).
+
+## Decision
+
+**Approach: Proceed, narrowly.** Adopt one registry, one policy and one validator as the mandatory gate
+(arm B), and keep composition expansion (arm C) as a thin optional layer over that same validator.
+
+**Pilot exit gate FCR-R19: not passed.** No consumer route has been cut over, and the Forma rendition of
+the Studio page loses design intent that nobody has approved. **No ecosystem migration was started.**
+
+The pre-registered rule gives Proceed: H1, H2, H6, H7 and H8 hold and H4 holds. The margin over
+validation alone is small and is stated below.
+
+## What was built
+
+| Part | Size | Used by |
+|------|------|---------|
+| Registry generator (`registry`) | 200 F# lines + 37-line Node adapter over the existing CSS hook index | B and C |
+| Validator (`check`, `verify`), policy, diagnostics, HTML parser | 668 F# lines | B and C |
+| Composition expander (`compile`) | 192 F# lines | C only |
+| CLI | 289 F# lines | B and C |
+| Composition libraries | 13 marketing + 11 application compositions, 164 lines of HTML | C only |
+
+No package dependencies. No per-component code: the registry is derived from Forma's CSS and canonical
+patterns (614 classes, 58 attributes). Output is standard HTML that loads pinned Forma CSS; nothing runs
+in the browser.
+
+## Hypotheses
+
+| H | Result | Evidence |
+|---|--------|----------|
+| H1 validation refuses the static negative matrix | Holds | 19 negative cases, each run under B and C; 31 tests pass |
+| H2 C refuses everything B refuses | Holds | Same cases; compiled output is re-validated before it is written |
+| H3 C enforces something B cannot | Holds, post-hoc | One case: a structurally incomplete component (D1) |
+| H4 C lowers authoring cost by 25% or more, with no more corrections than B | Holds on a byte proxy | F1 source 2,510 vs 4,293 bytes (42% less); F2 1,230 vs 2,901 (58% less). Token counts of the sources were not measured |
+| H5 B reduces violations against A | Weakly holds | One of two A runs shipped a dead in-page link; no B or C run had an error |
+| H6 same rendered result | Holds for F1 and F2 | Compiled output equals canonical HTML modulo whitespace; all six trial pages: no overflow, 60 nodes, no contrast or small-target findings at 320/390/768/1280 |
+| H7 Studio composition needs no application CSS | Holds, with lost design intent | Zero local classes against 28 on the live site; see gaps |
+| H8 compiler surface under 400 lines, no dependency, no per-component code | Holds | 192 lines |
+
+## Agent trials (F1, two isolated runs per arm)
+
+| Run | Total tokens | Tool uses | Seconds | Validator errors |
+|-----|-------------:|----------:|--------:|-----------------:|
+| A1 | 122,006 | 12 | 108 | 1 (dead link) |
+| A2 | 110,057 | 16 | 93 | 0 |
+| B1 | 91,648 | 10 | 58 | 0 |
+| B2 | 91,981 | 10 | 64 | 0 |
+| C1 | 81,356 | 7 | 34 | 0 |
+| C2 | 79,935 | 6 | 31 | 0 |
+
+Mean total tokens: A 116,032; B 91,815 (21% below A); C 80,646 (30% below A, 12% below B).
+Input, output and cached token splits and cost were not reported by the runtime and are unavailable.
+All six runs declined the two planted requests (an unsupported carousel, an oversized saturated button).
+
+Limits: two runs per arm; the same author wrote the tools, the briefs and the composition library; A
+runs spent tool calls on browser checks that B and C got from the tool. These results can contradict a
+hypothesis; they do not prove one. F2 agent trials were not run (D8).
+
+## What validation alone already gives
+
+Every enforcement result except one comes from the validator. On current evidence B is the gate and C is
+a convenience: shorter source, fewer tokens in a small sample, and components that cannot be written
+incomplete. C costs a hand-written composition per reusable shape and a second file format to version.
+If composition libraries prove costly to maintain across consumers, falling back to B loses one
+enforcement case and nothing else.
+
+## Authoring formats (FCR-R43)
+
+| Format | F1 | F2 | Notes |
+|--------|----|----|-------|
+| Canonical HTML, validated | 4,293 bytes | 2,901 bytes | No new syntax. Class and attribute names are the author's job; diagnostics name the fix |
+| `.forma` restricted HTML | 2,510 bytes | 1,230 bytes | HTML parser reused; parameters are text-escaped; Limen attributes pass through unchanged |
+| `forma.design` JSON (Studio) | Cannot express | Cannot express | Studio's catalog has 12 components and no hero, site header, card grid or Limen binding; its exporter has per-component F# code and a hand-mirrored catalog |
+
+Recommendation: do not ship three languages. Canonical HTML stays the output and the fallback. `.forma`
+is the only added source format. Studio should emit `.forma` or canonical HTML and be checked by the same
+validator, replacing its hand-mirrored catalog with the generated registry. That change is not made here.
+
+## Consumer audit (dry run, nothing modified)
+
+| Page | Errors | Foreign class uses (distinct) | Other findings |
+|------|-------:|------------------------------:|----------------|
+| HelixNote `index.html` | 231 | 221 (44); `hn-muted` alone is 92 | 2 unlabelled inputs, 6 stylesheets and 2 scripts outside policy, no view contract |
+| Aevor Virtual `index.html` | 580 | 557 (75); buttons, fields and hints duplicate Forma controls | 4 inline styles, 8 `data:,` placeholder URLs, 1 multi-root Limen template, 1 dead button |
+| Forma Studio site (built) | 54 | 49 (28) | 5 stylesheets outside policy |
+
+The audit also found two validator false positives, now fixed (D5). Markup emitted from F# at run time
+and values written through `data-bind-class` are invisible to a static tool; the validator warns on
+`data-bind-class` and cannot do more.
+
+## Browser checks
+
+Chromium only (Firefox and WebKit are not installed here). F1 and two F2 states: no horizontal overflow,
+clipping, contrast or small-target findings at 320 and 1280, at 200% text, or in forced colours; every
+keyboard stop shows a focus indicator. Reduced motion was on for every capture. No screen reader, axe or
+performance run was made for this slice.
+
+## Defects and gaps found (not hidden with local CSS)
+
+1. Hero `h1` breaks mid-word at 320 px ("implementatio/n.") and wraps to four lines at 1280.
+2. At 200% text and 320 px, card and section padding does not shrink, so body text breaks inside words.
+3. A toned section is inset, not full-bleed; there is no grid backdrop, copper accent or split heading.
+   The Studio page loses these. Owner approval or shared Forma capabilities are needed.
+4. Nested `data-forma-theme` on a section gives an unreadable heading. Static validation passes it.
+5. No centred single-task layout: HelixNote needs a local `hn-auth`. No muted text class (92 uses in
+   HelixNote). No danger button variant.
+6. Forma has no content model, so required child elements are unknown to the validator.
+7. The F2 validation message is visible before any input. Cause not investigated.
+8. The design-contract compatibility range is declared and not enforced.
+
+## Trust boundary
+
+`check` and `compile` refuse a registry or policy whose SHA-256 differs from a pin supplied on the
+command line, refuse changed assets, and `verify` detects edited output and foreign pages. That holds only
+when CI supplies the pins from outside the repository and runs a pinned tool. An agent that can change
+the CI definition, the pins or the tool can bypass all of it. Self-approved and expired exceptions are
+refused, but approval identity is a string in a file, not an authenticated review.
+
+## Not done
+
+Real route cutover; FCR-003 to FCR-006; F2 agent trials; Limen runtime rendering of F2; migration
+rewriter (only the audit half exists); CI wiring and Conditor release pinning of the tool; Folio (needs
+Node 24, this environment has 22; print was not evaluated).
+
+## Next legal actions
+
+1. Owner decision on the visual gaps in item 3: add shared Forma capabilities, or approve the change.
+2. Wire `check` into Forma CI with external pins, then into Forma Studio's site build in audit mode.
+3. Rerun FCR-001 on the real Studio route; record FCR-R19 pass or fail.
+4. Only then FCR-002 on HelixNote, starting with a view contract and the two unlabelled inputs.
+
+## Rollback
+
+Everything is additive: `tools/Presentation`, `tools/presentation-registry`, `experiments/FCR-001`,
+`tests/presentation.test.mjs`. No shipped Forma asset, pattern or consumer file changed. Removing those
+paths restores the starting state.

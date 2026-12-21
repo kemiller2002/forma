@@ -12,7 +12,7 @@
 <body>
 <a class="forma-skip-link" href="#main-content">Skip to main content</a>
 <div class="forma-visually-hidden" aria-live="polite" aria-atomic="true" data-text="announcement"></div>
-<main class="forma-focus-stage" id="main-content" tabindex="-1">
+<main id="main-content" tabindex="-1"><div class="forma-container" data-forma-width="narrow">
   <template data-if="checking">
     <p class="forma-spinner" role="status"><span class="forma-spinner__indicator" aria-hidden="true"></span><span class="forma-spinner__label">Checking your session</span></p>
   </template>
@@ -37,15 +37,15 @@
           </div>
           <div class="forma-actions"><button type="submit" data-bind-disabled="signInPending">Send sign-in link</button></div>
         </form>
-        <ul class="forma-cluster" aria-label="Other ways to sign in">
+        <div class="forma-cluster" role="group" aria-label="Other ways to sign in">
           <template data-each="providers" data-key="id">
-            <li><a class="forma-button" data-bind-href="url" data-text="label"></a></li>
+            <a class="forma-button" data-bind-href="url" data-text="label"></a>
           </template>
-        </ul>
+        </div>
       </div>
     </section>
   </template>
-</main>
+</div></main>
 <script type="module" src="assets/limen/kernel.js"></script>
 </body>
 </html>

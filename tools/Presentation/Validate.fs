@@ -24,6 +24,7 @@ type private Scope =
       Roots: Set<string>
       InForm: bool
       InLabel: bool
+      Conditional: bool
       /// Field names of the enclosing data-each list.
       Fields: Set<string> }
 
@@ -234,12 +235,15 @@ let private semanticFindings (doc: Document) (scope: Scope) (el: Element) : Diag
     let duplicate =
         match attr "id" el with
         | Some id when Map.tryFind id doc.Ids |> Option.exists (fun n -> n > 1) ->
-            [ finding "FORMA-P022" Error el.Origin scope.Path a11y (sprintf "id '%s' is used more than once." id) "Make ids unique so label and aria references resolve." ]
+            if scope.Conditional then
+                [ finding "FORMA-P022" Warning el.Origin scope.Path a11y (sprintf "id '%s' is repeated inside a Limen conditional; uniqueness depends on the branches never rendering together, which is not checked." id) "Prefer unique ids, or keep the repeated id in mutually exclusive data-if branches." ]
+            else
+                [ finding "FORMA-P022" Error el.Origin scope.Path a11y (sprintf "id '%s' is used more than once." id) "Make ids unique so label and aria references resolve." ]
         | _ -> []
     let dangling =
         let targets =
             (referenceAttributes |> List.collect (fun n -> attr n el |> Option.map (fun v -> v.Split(' ', StringSplitOptions.RemoveEmptyEntries) |> List.ofArray |> List.map (fun id -> n, id)) |> Option.defaultValue []))
-            @ (match attr "href" el with | Some h when h.StartsWith "#" && h.Length > 1 -> [ "href", h.Substring 1 ] | _ -> [])
+            @ (match attr "href" el with | Some h when h.StartsWith "#" && h.Length > 1 && not (h.StartsWith "#/") && not (h.StartsWith "#!") -> [ "href", h.Substring 1 ] | _ -> [])
         targets
         |> List.filter (fun (_, id) -> not (doc.Ids.ContainsKey id))
         |> List.map (fun (n, id) -> finding "FORMA-P023" Error el.Origin scope.Path a11y (sprintf "%s refers to '%s', which does not exist in this document." n id) "Point at an existing id.")
@@ -265,7 +269,7 @@ let rec private walk (ctx: Context) (doc: Document) (scope: Scope) (el: Element)
         match attr "data-each" el, ctx.Policy.View with
         | Some list, Some view -> Map.tryFind list view.Lists |> Option.defaultValue Set.empty
         | _ -> here.Fields
-    let inner = { here with Roots = roots; InForm = here.InForm || el.Tag = "form"; InLabel = here.InLabel || el.Tag = "label"; Fields = fields }
+    let inner = { here with Roots = roots; InForm = here.InForm || el.Tag = "form"; InLabel = here.InLabel || el.Tag = "label"; Conditional = here.Conditional || (el.Tag = "template" && has "data-if" el); Fields = fields }
     own @ (childElements el |> List.collect (walk ctx doc inner))
 
 let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
@@ -274,7 +278,7 @@ let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
     let doc =
         { Ids = all |> List.choose (attr "id") |> List.countBy id |> Map.ofList
           LabelTargets = all |> List.filter (fun e -> e.Tag = "label") |> List.choose (attr "for") |> Set.ofList }
-    let scope = { Path = ""; Roots = Set.empty; InForm = false; InLabel = false; Fields = Set.empty }
+    let scope = { Path = ""; Roots = Set.empty; InForm = false; InLabel = false; Conditional = false; Fields = Set.empty }
     let unverified =
         match ctx.Policy.View, all |> List.tryFind (fun e -> e.Attrs |> List.exists (fun (n, _) -> n = "data-event" || n = "data-text" || n = "data-if" || n = "data-each" || n.StartsWith "data-bind-")) with
         | None, Some first ->
