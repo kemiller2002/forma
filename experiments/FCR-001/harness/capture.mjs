@@ -25,7 +25,17 @@ const probe = () => {
   const interactive = all("a[href],button,input,select,textarea,summary,[tabindex]").filter(visible);
   const clipped = elements.filter((el) => visible(el) && el.children.length === 0 && text(el) && (el.scrollWidth > el.clientWidth + 1) && getComputedStyle(el).overflowX !== "visible").map((el) => text(el).slice(0, 60));
   const offscreen = elements.filter((el) => visible(el) && (el.getBoundingClientRect().right > document.documentElement.clientWidth + 1)).map((el) => `${el.tagName.toLowerCase()}:${text(el).slice(0, 40)}`);
+  // Contrast of text against the nearest painted background (solid colours only).
+  const rgba = (value) => { const m = value.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0, 0]; return value.startsWith("rgb") ? [m[0], m[1], m[2], m[3] ?? 1] : null; };
+  const luminance = ([r, g, b]) => [r, g, b].map((c) => c / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const background = (el) => { for (let n = el; n; n = n.parentElement) { const c = rgba(getComputedStyle(n).backgroundColor); if (c && c[3] > 0.99) return c; } return [255, 255, 255, 1]; };
+  const ratio = (a, b) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+  const lowContrast = elements
+    .filter((el) => visible(el) && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
+    .map((el) => { const style = getComputedStyle(el); const fg = rgba(style.color); const size = parseFloat(style.fontSize); const large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700); return fg && fg[3] > 0.99 ? { text: text(el).slice(0, 50), ratio: Math.round(ratio(fg, background(el)) * 100) / 100, need: large ? 3 : 4.5 } : null; })
+    .filter((item) => item && item.ratio < item.need);
   return {
+    lowContrast,
     pageOverflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     nodeCount: elements.length,
     maxDepth: elements.reduce((m, el) => Math.max(m, depth(el)), 0),
@@ -64,7 +74,7 @@ const main = async ([htmlFile, outDir, label = "page"]) => {
   const report = { label, source: htmlFile, browser: `chromium ${browser.version()}`, deviceScaleFactor: 1, reducedMotion: "reduce", captures };
   await browser.close();
   await writeFile(path.join(outDir, `${label}.json`), JSON.stringify(report, null, 2) + "\n");
-  console.log(captures.map((c) => `${label}@${c.viewport}: overflowX=${c.pageOverflowX} nodes=${c.nodeCount} depth=${c.maxDepth} small=${c.smallTargets.length} clipped=${c.clipped.length} aria=${c.ariaSha256.slice(0, 8)}`).join("\n"));
+  console.log(captures.map((c) => `${label}@${c.viewport}: overflowX=${c.pageOverflowX} nodes=${c.nodeCount} depth=${c.maxDepth} small=${c.smallTargets.length} contrast=${c.lowContrast.length} clipped=${c.clipped.length} aria=${c.ariaSha256.slice(0, 8)}`).join("\n"));
 };
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) await main(process.argv.slice(2));

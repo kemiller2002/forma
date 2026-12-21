@@ -1,0 +1,4348 @@
+{
+ "generated": "2026-12-21",
+ "generator": "agent-b; scripts scan.mjs, tree.mjs, bind.mjs, build.mjs in this directory (node v22, regex/lexical)",
+ "caveats": [
+  "All counts are lexical observations on source text.",
+  "Class classification is best-effort manual judgement from class name + first CSS rule; formaEquivalent availability was checked mechanically against Forma 1.0.1 dist/all.css+marketing.css (from forma-studio/node_modules) and Forma HEAD 1.6.0 src/styles+src/marketing.",
+  "No tests were run. dotnet is not installed; node_modules exists only in forma-studio.",
+  "Raw-colour counts include fallback values inside var(--x, #hex) and custom-property definitions."
+ ],
+ "formaClassUniverse": {
+  "v1_0_1": {
+   "source": "/home/user/forma-studio/node_modules/@echelon-foundry/design-system/dist/{all,marketing}.css",
+   "distinctFormaClasses": 536
+  },
+  "head_1_6_0": {
+   "source": "/home/user/forma/src/styles/*.css + src/marketing/*.css",
+   "distinctFormaClasses": 601,
+   "addedSince_1_0_1": 65
+  }
+ },
+ "formaGapsObserved": [
+  "No muted/secondary text role class in 1.0.1 or HEAD (hn-muted x92, aevor-hint x51, aevor-reason).",
+  "No danger button variant: only .forma-button[data-forma-variant=\"primary\"] exists (aevor-button--danger x3).",
+  "forma-avatar exists at HEAD 1.6.0 only, not in pinned 1.0.1 (hn-avatar x3).",
+  "Forma variants are data-forma-* attributes, not modifier classes; a class-only validator misses them."
+ ],
+ "surfaces": {
+  "formaStudioSite": {
+   "repo": "/home/user/forma-studio",
+   "files": {
+    "html": "/home/user/forma-studio/site/index.html",
+    "css": "/home/user/forma-studio/site/styles.css",
+    "other": [
+     "/home/user/forma-studio/site/CNAME"
+    ],
+    "build": "/home/user/forma-studio/scripts/build-site.mjs",
+    "serve": "/home/user/forma-studio/scripts/serve-app.mjs",
+    "deploy": "/home/user/forma-studio/.github/workflows/pages.yml",
+    "tests": [
+     "/home/user/forma-studio/tests/browser/accessibility.spec.mjs"
+    ],
+    "playwrightConfig": "/home/user/forma-studio/playwright.config.mjs"
+   },
+   "pins": {
+    "@echelon-foundry/design-system": "1.0.1 (release tarball URL in package.json; installed in node_modules = 1.0.1)",
+    "@echelon-foundry/echelon-theme": "1.1.0",
+    "@echelon-foundry/limen": "0.9.1 (not used by site/)",
+    "vendor/forma": "1.0.1 @ commit 0ddbfc9 (used by Studio app, not by site/)",
+    "dotnetSdk": "10.0.100 (global.json; app/engine only)"
+   },
+   "buildServeTest": {
+    "build": "npm run site:build -> copies site/{index.html,styles.css,CNAME} to site-dist/, copies node_modules/@echelon-foundry/design-system/dist/all.css to site-dist/assets/forma.css, copies digest-verified echelon-theme files; asserts html includes './assets/forma.css' and viewport meta. No transformation of HTML/CSS.",
+    "serve": "node scripts/serve-app.mjs site-dist 4382 (playwright webServer builds first)",
+    "tests": "Only site test found: axe gate in tests/browser/accessibility.spec.mjs (light+dark). No visual-regression or ui-conformance spec targets the site (ui-conformance.spec targets the editor).",
+    "needsDotnet": false,
+    "runnableHere": "build is node-only and node_modules is present (not run by this agent); axe test needs Playwright chromium (/opt/pw-browsers present; PLAYWRIGHT_CHROMIUM_EXECUTABLE supported)."
+   },
+   "counts": {
+    "basis": "lexical (regex) observations over the listed source files; not a rendered-DOM or computed-style measurement",
+    "html": {
+     "bytes": 7947,
+     "lines": 138,
+     "classAttributes": 38,
+     "classTokens": 49,
+     "distinctClasses": {
+      "forma": 0,
+      "local": 0,
+      "other": 28,
+      "total": 28
+     },
+     "inlineStyleAttributes": 0,
+     "inlineStyleLines": [],
+     "styleBlocks": 0,
+     "inlineScriptBlocks": 0,
+     "externalScriptRefs": [],
+     "externalStylesheetRefs": [
+      "./assets/forma.css",
+      "./assets/echelon-theme/echelon.css",
+      "./assets/echelon-theme/echelon-fonts.css",
+      "./assets/echelon-theme/echelon-app.css",
+      "./styles.css"
+     ],
+     "templateElements": 0,
+     "idAttributes": 6,
+     "customElements": {}
+    },
+    "localCss": {
+     "bytes": 9530,
+     "lines": 172,
+     "ruleCountLeafBlocks": 85,
+     "ruleCountNote": "leaf {…} blocks incl. keyframe steps and @page margin boxes; at-rule wrappers listed separately",
+     "atRules": {
+      "layer": 1,
+      "media": 3
+     },
+     "declarations": 236,
+     "declarationsUsingVar": 76,
+     "customPropertyDefinitions": 14,
+     "rawColorLiterals": {
+      "hex": 18,
+      "hexBreakdown": {
+       "inCustomPropertyDefinition": 10,
+       "inVarFallback": 7,
+       "bare": 1
+      },
+      "colorFunctions": 0,
+      "namedOrKeyword": 1,
+      "total": 18,
+      "colorMixCalls": 5
+     },
+     "pxLiterals": 32,
+     "pxDistinct": [
+      "1000px",
+      "1240px",
+      "12px",
+      "1px",
+      "2px",
+      "3px",
+      "44px",
+      "50px",
+      "760px",
+      "800px",
+      "84px",
+      "90px"
+     ],
+     "absolutePrintUnitLiterals": 0,
+     "emRemLiterals": 86,
+     "tokenVarUsages": 80,
+     "tokenVarUsagesByPrefix": {
+      "--forma": 22,
+      "--studio": 58
+     },
+     "importantCount": 0,
+     "distinctClassSelectors": 29,
+     "attributeSelectors": []
+    }
+   },
+   "regions": [
+    {
+     "depth": 2,
+     "tag": "header",
+     "lines": [
+      16,
+      28
+     ],
+     "class": "site-header"
+    },
+    {
+     "depth": 2,
+     "tag": "main",
+     "lines": [
+      30,
+      130
+     ],
+     "id": "main"
+    },
+    {
+     "depth": 3,
+     "tag": "section",
+     "lines": [
+      31,
+      45
+     ],
+     "id": "top",
+     "class": "hero"
+    },
+    {
+     "depth": 3,
+     "tag": "section",
+     "lines": [
+      47,
+      58
+     ],
+     "id": "why",
+     "class": "section light"
+    },
+    {
+     "depth": 3,
+     "tag": "section",
+     "lines": [
+      60,
+      70
+     ],
+     "id": "workflow",
+     "class": "section dark"
+    },
+    {
+     "depth": 3,
+     "tag": "section",
+     "lines": [
+      72,
+      95
+     ],
+     "class": "section light"
+    },
+    {
+     "depth": 3,
+     "tag": "section",
+     "lines": [
+      97,
+      112
+     ],
+     "id": "architecture",
+     "class": "section dark"
+    },
+    {
+     "depth": 3,
+     "tag": "section",
+     "lines": [
+      114,
+      122
+     ],
+     "class": "section light"
+    },
+    {
+     "depth": 3,
+     "tag": "section",
+     "lines": [
+      124,
+      129
+     ],
+     "id": "status",
+     "class": "section callout"
+    },
+    {
+     "depth": 2,
+     "tag": "footer",
+     "lines": [
+      132,
+      135
+     ]
+    }
+   ],
+   "cssClassesNotUsedInHtml": [
+    "site"
+   ],
+   "classClassificationSummary": {
+    "domain-specific": 1,
+    "duplicates-forma": 26,
+    "brand/art": 1,
+    "unknown": 1
+   },
+   "classClassification": [
+    {
+     "class": "architecture",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 7,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "layer-stack illustration; forma-diagram is a possible fit (unverified)"
+    },
+    {
+     "class": "brand",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 6,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-site-header__brand / forma-app-identity",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-site-header__brand",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-app-identity",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "brand-mark",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-app-identity__mark",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-app-identity__mark",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "also brand/art"
+    },
+    {
+     "class": "button",
+     "htmlUses": 3,
+     "cssSelectorOccurrences": 3,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-button",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-button",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "callout",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 2,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-callout / forma-cta",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-callout",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-cta",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "card-grid",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 8,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-card-grid + forma-card",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-card-grid",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-card",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "comparison",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 4,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-comparison-pairs / forma-comparison-grid",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-comparison-pairs",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-comparison-grid",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "comparison-arrow",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 3,
+     "category": "brand/art",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "decorative glyph"
+    },
+    {
+     "class": "comparison-label",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-eyebrow",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-eyebrow",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "dark",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 2,
+     "category": "duplicates-forma",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "theme/tone scope; data-forma-theme / data-forma-tone"
+    },
+    {
+     "class": "eyebrow",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 2,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-eyebrow",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-eyebrow",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "flow",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 6,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-steps",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-steps",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "four",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 3,
+     "category": "duplicates-forma",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "column modifier; data-forma-columns"
+    },
+    {
+     "class": "hero",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 3,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-hero",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-hero",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "grid-line background is brand art"
+    },
+    {
+     "class": "hero-actions",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-actions",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-actions",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hero-facts",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 6,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-facts",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-facts",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "index",
+     "htmlUses": 3,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-index",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-index",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "semantic match unverified"
+    },
+    {
+     "class": "lede",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-lead",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-lead",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "light",
+     "htmlUses": 3,
+     "cssSelectorOccurrences": 2,
+     "category": "duplicates-forma",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "theme scope; element already carries data-forma-theme=light"
+    },
+    {
+     "class": "nav-cta",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 3,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-site-nav__link [data-forma-variant=action]",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-site-nav__link",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "primary",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-button [data-forma-variant=primary]",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-button",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "secondary",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-button",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-button",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "default variant"
+    },
+    {
+     "class": "section",
+     "htmlUses": 6,
+     "cssSelectorOccurrences": 4,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-section",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-section",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "section-kicker",
+     "htmlUses": 5,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-eyebrow / forma-component-kicker",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-eyebrow",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-component-kicker",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "site",
+     "htmlUses": 0,
+     "cssSelectorOccurrences": 1,
+     "category": "unknown",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "FALSE POSITIVE: '.site' is the tail of '@layer forma-studio.site', not a class"
+    },
+    {
+     "class": "site-header",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 2,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-site-header",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-site-header",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "skip-link",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 2,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-skip-link",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-skip-link",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "split-heading",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 5,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-section-heading / forma-split",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-section-heading",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-split",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "three",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 2,
+     "category": "duplicates-forma",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "column modifier; data-forma-columns"
+    }
+   ],
+   "limenBindings": null,
+   "contractLocations": null,
+   "risks": [
+    "Loads forma.css but uses 0 forma-* classes: all 28 local classes are unprefixed generic names (button, hero, section, callout, index, brand) - collision-prone and invisible to a forma-* validator.",
+    "Heavy element-selector styling (h1,h2,h3,p,nav,footer,body,a,*) inside @layer forma-studio.site; migration must account for cascade-layer order versus Forma layers.",
+    "Hex literals are mostly var() fallbacks duplicating Echelon primitives (--forma-primitive-color-*); one bare literal (#ebe7dd).",
+    "Only an axe gate protects the page; no visual baseline exists to detect regression from a conversion.",
+    "Comment in styles.css refers to 'Forma 0.4.1' while pin is 1.0.1 (stale)."
+   ]
+  },
+  "helixNote": {
+   "repo": "/home/user/helix-note-application",
+   "files": {
+    "html": "/home/user/helix-note-application/ui/HelixNote.Ui.Browser/wwwroot/index.html",
+    "css": "/home/user/helix-note-application/ui/HelixNote.Ui.Browser/wwwroot/app.css",
+    "kernelJs": [
+     "/home/user/helix-note-application/ui/HelixNote.Ui.Browser/wwwroot/main.js",
+     "/home/user/helix-note-application/ui/HelixNote.Ui.Browser/wwwroot/kernel.js",
+     "/home/user/helix-note-application/ui/HelixNote.Ui.Browser/wwwroot/appearance.js",
+     "/home/user/helix-note-application/ui/HelixNote.Ui.Browser/wwwroot/dialog.js",
+     "/home/user/helix-note-application/ui/HelixNote.Ui.Browser/wwwroot/print.js",
+     "/home/user/helix-note-application/ui/HelixNote.Ui.Browser/wwwroot/speech.js"
+    ],
+    "otherHtml": [
+     "/home/user/helix-note-application/domain/HelixNote.Semantic.Host.Wasm.Browser/index.html (separate WASM review page)",
+     "/home/user/helix-note-application/HelixNote-Local-Dev-README.html (doc)"
+    ],
+    "fsharpEngine": "/home/user/helix-note-application/ui/HelixNote.Ui/*.fs (16 files, 5397 lines)",
+    "limenConfig": "/home/user/helix-note-application/limen.config.json",
+    "buildScript": "/home/user/helix-note-application/scripts/build-ui.sh"
+   },
+   "markupGeneration": {
+    "fsharpEmitsMarkupOrClassNames": false,
+    "evidence": "grep of ui/HelixNote.Ui/*.fs and Interop.cs for forma-|hn-|innerHTML|class= finds only doc comments; wwwroot/*.js has no innerHTML/className/classList/createElement (appearance.js sets <html data-forma-theme>). index.html is the single template; all dynamic text arrives via Limen bindings.",
+    "dynamicPresentationViaBindings": [
+     "data-bind-data-state (2)",
+     "data-bind-data-role (1: hn-bubble)",
+     "data-bind-data-nav-open (1)",
+     "no data-bind-class found"
+    ]
+   },
+   "pins": {
+    "@echelon-foundry/design-system": "1.0.1",
+    "@echelon-foundry/echelon-theme": "1.1.0",
+    "@echelon-foundry/limen": "0.9.1",
+    "@echelon-foundry/print-components": "0.4.1",
+    "note": "index.html, app.css and kernel comments say 'Forma 0.4.1' / 'Limen 0.7.1' - stale relative to package.json. node_modules NOT installed here."
+   },
+   "tests": {
+    "limen": "npm run check:limen (limen verify --strict) - node, needs npm ci",
+    "uiEngine": "npm run test:ui-engine -> dotnet test ui/HelixNote.Ui.Tests (Expecto; BindingTests.fs parses index.html and checks every bound key is projected) - NEEDS DOTNET",
+    "browser": "npm run test:browser -> build:wasm + build:ui (dotnet publish) + playwright - NEEDS DOTNET",
+    "uiConformance": "npm run ui:conformance (tests/browser/conformance*.spec.js) - needs built WASM UI, so NEEDS DOTNET",
+    "contrast": "tests/browser/contrast.spec.js",
+    "runnableHere": "none of the UI tests (no dotnet, no node_modules)"
+   },
+   "counts": {
+    "basis": "lexical (regex) observations over the listed source files; not a rendered-DOM or computed-style measurement",
+    "html": {
+     "bytes": 114753,
+     "lines": 1362,
+     "classAttributes": 703,
+     "classTokens": 750,
+     "distinctClasses": {
+      "forma": 55,
+      "local": 44,
+      "other": 0,
+      "total": 99
+     },
+     "inlineStyleAttributes": 0,
+     "inlineStyleLines": [],
+     "styleBlocks": 0,
+     "inlineScriptBlocks": 1,
+     "externalScriptRefs": [
+      "./main.js"
+     ],
+     "externalStylesheetRefs": [
+      "./node_modules/@echelon-foundry/design-system/dist/all.css",
+      "./node_modules/@echelon-foundry/echelon-theme/dist/echelon.css",
+      "./node_modules/@echelon-foundry/echelon-theme/dist/echelon-fonts.css",
+      "./node_modules/@echelon-foundry/echelon-theme/dist/echelon-app.css",
+      "./node_modules/@echelon-foundry/print-components/src/styles/print.css [media=print]",
+      "./app.css"
+     ],
+     "templateElements": 278,
+     "idAttributes": 140,
+     "customElements": {
+      "ef-print-document": 1,
+      "ef-print-header": 1,
+      "ef-print-section": 1,
+      "ef-print-footer": 1,
+      "ef-print-page-number": 1
+     }
+    },
+    "localCss": {
+     "bytes": 5461,
+     "lines": 94,
+     "ruleCountLeafBlocks": 52,
+     "ruleCountNote": "leaf {…} blocks incl. keyframe steps and @page margin boxes; at-rule wrappers listed separately",
+     "atRules": {
+      "media": 2
+     },
+     "declarations": 150,
+     "declarationsUsingVar": 7,
+     "customPropertyDefinitions": 0,
+     "rawColorLiterals": {
+      "hex": 0,
+      "hexBreakdown": {
+       "inCustomPropertyDefinition": 0,
+       "inVarFallback": 0,
+       "bare": 0
+      },
+      "colorFunctions": 0,
+      "namedOrKeyword": 0,
+      "total": 0,
+      "colorMixCalls": 0
+     },
+     "pxLiterals": 3,
+     "pxDistinct": [
+      "1px"
+     ],
+     "absolutePrintUnitLiterals": 0,
+     "emRemLiterals": 42,
+     "tokenVarUsages": 7,
+     "tokenVarUsagesByPrefix": {
+      "--forma": 7
+     },
+     "importantCount": 1,
+     "distinctClassSelectors": 42,
+     "attributeSelectors": [
+      "[aria-current=\"page\"]",
+      "[aria-selected=\"true\"]",
+      "[data-role=\"user\"]",
+      "[data-nav-open=\"false\"]"
+     ]
+    }
+   },
+   "regions": {
+    "bootTheme": {
+     "lines": [
+      8,
+      16
+     ],
+     "what": "inline pre-paint theme script (only inline script)"
+    },
+    "appRoot": {
+     "lines": [
+      41,
+      1359
+     ],
+     "selector": "#app.hn-app"
+    },
+    "bootLoading": {
+     "lines": [
+      47,
+      49
+     ],
+     "dataIf": "checking",
+     "what": "<div class=hn-auth><p>Loading…</p></div>; no Forma startup component"
+    },
+    "authentication": {
+     "lines": [
+      51,
+      62
+     ],
+     "dataIf": "signedOut",
+     "what": "hn-auth > forma-surface.hn-auth__card with two forma-button links"
+    },
+    "bootFailure": {
+     "lines": null,
+     "what": "NO dedicated view. If WASM/kernel start fails nothing in <body> renders except skip link; kernel.js only console.error's and sets <html data-kernel>. No <noscript>.",
+     "evidence": "/home/user/helix-note-application/ui/HelixNote.Ui.Browser/wwwroot/kernel.js L51-78"
+    },
+    "engineFault": {
+     "lines": [
+      179,
+      189
+     ],
+     "dataIf": "hasFault",
+     "what": "forma-fault forma-fault--inline (Aegis fault view), inside signedIn shell only"
+    },
+    "loadFailure": {
+     "lines": [
+      195,
+      202
+     ],
+     "dataIf": "loadFailed"
+    },
+    "signedInShell": {
+     "lines": [
+      64,
+      1302
+     ],
+     "dataIf": "signedIn"
+    },
+    "sidebarNav": {
+     "lines": [
+      66,
+      152
+     ]
+    },
+    "topbar": {
+     "lines": [
+      155,
+      173
+     ]
+    },
+    "main": {
+     "lines": [
+      191,
+      1297
+     ]
+    },
+    "dashboard": {
+     "lines": [
+      205,
+      291
+     ],
+     "dataIf": "screenHome",
+     "sub": {
+      "failed": [
+       207,
+       213
+      ],
+      "welcome": [
+       214,
+       224
+      ],
+      "dashboard": [
+       225,
+       289
+      ]
+     }
+    },
+    "caseDetail": {
+     "lines": [
+      372,
+      532
+     ],
+     "dataIf": "screenCase"
+    },
+    "conversation": {
+     "lines": [
+      492,
+      528
+     ],
+     "dataIf": "detail.on.chat",
+     "what": "ol.hn-chat > li.hn-bubble[data-bind-data-role] + voice panel L502-518"
+    },
+    "printDocument": {
+     "lines": [
+      1308,
+      1332
+     ],
+     "dataIf": "report.printable",
+     "what": "ef-print-document.hn-print (Folio)"
+    },
+    "toasts": {
+     "lines": [
+      1335,
+      1338
+     ]
+    },
+    "dialogs": {
+     "lines": [
+      1341,
+      1358
+     ],
+     "plus": [
+      768,
+      1274
+     ]
+    },
+    "screens": [
+     {
+      "dataIf": "screenCase",
+      "lines": [
+       140,
+       149
+      ]
+     },
+     {
+      "dataIf": "screenHome",
+      "lines": [
+       205,
+       291
+      ]
+     },
+     {
+      "dataIf": "screenCases",
+      "lines": [
+       294,
+       344
+      ]
+     },
+     {
+      "dataIf": "screenNewCase",
+      "lines": [
+       347,
+       369
+      ]
+     },
+     {
+      "dataIf": "screenCase",
+      "lines": [
+       372,
+       532
+      ]
+     },
+     {
+      "dataIf": "screenAddSymptom",
+      "lines": [
+       535,
+       568
+      ]
+     },
+     {
+      "dataIf": "screenAddMedication",
+      "lines": [
+       571,
+       596
+      ]
+     },
+     {
+      "dataIf": "screenAddLaboratory",
+      "lines": [
+       602,
+       678
+      ]
+     },
+     {
+      "dataIf": "screenAddAllergy",
+      "lines": [
+       681,
+       714
+      ]
+     },
+     {
+      "dataIf": "screenReport",
+      "lines": [
+       717,
+       754
+      ]
+     },
+     {
+      "dataIf": "screenPeople",
+      "lines": [
+       757,
+       773
+      ]
+     },
+     {
+      "dataIf": "screenNewPerson",
+      "lines": [
+       776,
+       821
+      ]
+     },
+     {
+      "dataIf": "screenTimeline",
+      "lines": [
+       824,
+       832
+      ]
+     },
+     {
+      "dataIf": "screenSymptoms",
+      "lines": [
+       835,
+       856
+      ]
+     },
+     {
+      "dataIf": "screenMedications",
+      "lines": [
+       858,
+       879
+      ]
+     },
+     {
+      "dataIf": "screenAllergies",
+      "lines": [
+       881,
+       902
+      ]
+     },
+     {
+      "dataIf": "correctionHistory.open",
+      "lines": [
+       904,
+       912
+      ]
+     },
+     {
+      "dataIf": "correction.open",
+      "lines": [
+       914,
+       953
+      ]
+     },
+     {
+      "dataIf": "screenDocuments",
+      "lines": [
+       956,
+       964
+      ]
+     },
+     {
+      "dataIf": "screenLabResults",
+      "lines": [
+       970,
+       1002
+      ]
+     },
+     {
+      "dataIf": "screenRecords",
+      "lines": [
+       1005,
+       1025
+      ]
+     },
+     {
+      "dataIf": "screenReview",
+      "lines": [
+       1030,
+       1128
+      ]
+     },
+     {
+      "dataIf": "screenHandsFree",
+      "lines": [
+       1131,
+       1174
+      ]
+     },
+     {
+      "dataIf": "screenStructuredParsing",
+      "lines": [
+       1177,
+       1223
+      ]
+     },
+     {
+      "dataIf": "screenVocabulary",
+      "lines": [
+       1226,
+       1279
+      ]
+     },
+     {
+      "dataIf": "screenComingSoon",
+      "lines": [
+       1282,
+       1289
+      ]
+     },
+     {
+      "dataIf": "screenNotFound",
+      "lines": [
+       1290,
+       1296
+      ]
+     }
+    ]
+   },
+   "htmlNonFormaClassesWithoutLocalCssRule": [
+    "hn-stat__label",
+    "hn-theme",
+    "hn-load-failure"
+   ],
+   "classClassificationSummary": {
+    "unknown": 4,
+    "layout-composition": 17,
+    "duplicates-forma": 24
+   },
+   "classClassification": [
+    {
+     "class": "forma-eyebrow",
+     "htmlUses": 9,
+     "cssSelectorOccurrences": 1,
+     "category": "unknown",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "not a local class: app.css rule '.hn-nav ul + .forma-eyebrow' adjusts margin of a Forma class (local override of Forma component spacing)"
+    },
+    {
+     "class": "hn-account",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "hn-account__menu",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-menu / forma-popover",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-menu",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-popover",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-app",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 2,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "hn-auth",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-startup",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-startup",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "checking state is a bare 'Loading…' paragraph; sign-in card is layout"
+    },
+    {
+     "class": "hn-auth__card",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": "forma-surface",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-surface",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "width constraint on a forma-surface"
+    },
+    {
+     "class": "hn-avatar",
+     "htmlUses": 3,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-avatar",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-avatar",
+       "in_1_0_1": false,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "HEAD-only; absent from pinned 1.0.1"
+    },
+    {
+     "class": "hn-block",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "hn-brand",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-app-identity__name",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-app-identity__name",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-bubble",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 2,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-turn [data-forma-speaker]",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-turn",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "uses data-role binding today"
+    },
+    {
+     "class": "hn-chat",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-conversation__turns",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-conversation__turns",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-content",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 2,
+     "category": "layout-composition",
+     "formaEquivalent": "forma-container",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-container",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-context",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "font-size only"
+    },
+    {
+     "class": "hn-controls",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-cluster",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-cluster",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-counts",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-facts / forma-responsive-grid",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-facts",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-responsive-grid",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-footer",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "hn-footnote",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "font-size only"
+    },
+    {
+     "class": "hn-grow",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "hn-identity",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-app-identity",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-app-identity",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "semantic match unverified (person identity, not app)"
+    },
+    {
+     "class": "hn-identity__name",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "hn-identity__row",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": "forma-cluster",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-cluster",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-list",
+     "htmlUses": 19,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-stack",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-stack",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-load-failure",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 0,
+     "category": "unknown",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "HTML-only hook, no CSS rule"
+    },
+    {
+     "class": "hn-main",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-navigation-shell__content",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-navigation-shell__content",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-muted",
+     "htmlUses": 92,
+     "cssSelectorOccurrences": 1,
+     "category": "unknown",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "text-muted colour role; no Forma class equivalent found (gap); 92 uses"
+    },
+    {
+     "class": "hn-nav",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 3,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-navigation-shell (nav)",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-navigation-shell",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-nav--primary",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "responsive hide hook"
+    },
+    {
+     "class": "hn-nav-toggle",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 2,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-navigation-shell__compact / forma-disclosure",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-navigation-shell__compact",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-disclosure",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-nav__link",
+     "htmlUses": 5,
+     "cssSelectorOccurrences": 4,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-tabs / forma-site-nav__link",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-tabs",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-site-nav__link",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "applied to buttons"
+    },
+    {
+     "class": "hn-planned",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "hn-print",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 4,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "Folio print document visibility switch"
+    },
+    {
+     "class": "hn-report",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "pre-wrap text"
+    },
+    {
+     "class": "hn-row",
+     "htmlUses": 18,
+     "cssSelectorOccurrences": 2,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-cluster",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-cluster",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-row__head",
+     "htmlUses": 15,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-cluster",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-cluster",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-shell",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 2,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-navigation-shell / forma-workspace-shell",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-navigation-shell",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-workspace-shell",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-sidebar",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 3,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-sidebar / forma-navigation-shell__persistent",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-sidebar",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-navigation-shell__persistent",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-stat",
+     "htmlUses": 8,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-metric-card",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-metric-card",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-stat__label",
+     "htmlUses": 8,
+     "cssSelectorOccurrences": 0,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-metric-card__label",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-metric-card__label",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "HTML-only hook, no CSS rule"
+    },
+    {
+     "class": "hn-stat__value",
+     "htmlUses": 8,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-metric-card__value",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-metric-card__value",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-stats",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-dashboard-grid",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-dashboard-grid",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-tabs",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 3,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-tabs",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-tabs",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "hn-theme",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 0,
+     "category": "unknown",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "HTML-only hook, no CSS rule"
+    },
+    {
+     "class": "hn-toast",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": "forma-toast",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-toast",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "fixed positioning of a forma-toast"
+    },
+    {
+     "class": "hn-topbar",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "hn-two",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-responsive-grid / forma-grid",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-responsive-grid",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-grid",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    }
+   ],
+   "formaClassesUsed": {
+    "forma-actions": 27,
+    "forma-alert": 10,
+    "forma-alert__icon": 10,
+    "forma-badge": 16,
+    "forma-button": 3,
+    "forma-card": 2,
+    "forma-card__title": 2,
+    "forma-choice": 5,
+    "forma-choice-group": 3,
+    "forma-choice-group__legend": 3,
+    "forma-choice__content": 5,
+    "forma-cluster": 15,
+    "forma-data-grid": 3,
+    "forma-dialog": 4,
+    "forma-dialog__actions": 4,
+    "forma-dialog__body": 4,
+    "forma-empty-state": 14,
+    "forma-eyebrow": 9,
+    "forma-fault": 1,
+    "forma-fault--inline": 1,
+    "forma-fault-reference": 1,
+    "forma-fault__body": 1,
+    "forma-fault__marker": 1,
+    "forma-fault__message": 1,
+    "forma-fault__severity": 1,
+    "forma-fault__title": 1,
+    "forma-field": 39,
+    "forma-field__description": 11,
+    "forma-field__label": 50,
+    "forma-grid": 1,
+    "forma-key-value-list": 5,
+    "forma-record-header": 1,
+    "forma-record-header__main": 1,
+    "forma-record-header__title": 1,
+    "forma-record-header__type": 1,
+    "forma-section-heading": 2,
+    "forma-section-heading__aside": 1,
+    "forma-section-heading__text": 2,
+    "forma-select": 13,
+    "forma-select-field": 13,
+    "forma-select__indicator": 13,
+    "forma-select__input": 13,
+    "forma-skip-link": 1,
+    "forma-stack": 74,
+    "forma-status-lozenge": 16,
+    "forma-surface": 44,
+    "forma-toast": 2,
+    "forma-toast__header": 2,
+    "forma-validation-message": 17,
+    "forma-validation-message__mark": 17,
+    "forma-validation-summary": 10,
+    "forma-validation-summary__icon": 10,
+    "forma-validation-summary__list": 10,
+    "forma-validation-summary__title": 8,
+    "forma-visually-hidden": 4
+   },
+   "formaClassesUsedNotIn_1_0_1": [],
+   "limenBindings": {
+    "attributeCounts": {
+     "data-text": 234,
+     "data-if": 228,
+     "data-event": 194,
+     "data-bind-value": 55,
+     "data-each": 50,
+     "data-key": 50,
+     "data-on": 41,
+     "data-bind-aria-label": 31,
+     "data-bind-disabled": 18,
+     "data-state": 14,
+     "data-bind-aria-expanded": 13,
+     "data-label": 13,
+     "data-bind-aria-invalid": 13,
+     "data-dialog": 6,
+     "data-bind-checked": 5,
+     "data-bind-selected": 4,
+     "data-bind-aria-current": 4,
+     "data-bind-href": 3,
+     "data-bind-aria-pressed": 3,
+     "data-bind-placeholder": 2,
+     "data-bind-data-state": 2,
+     "data-forma-brand": 1,
+     "data-rich-event": 1,
+     "data-rich-on": 1,
+     "data-rich-facts": 1,
+     "data-rich-keys": 1,
+     "data-bind-data-nav-open": 1,
+     "data-bind-aria-selected": 1,
+     "data-bind-aria-controls": 1,
+     "data-bind-title": 1,
+     "data-forma-intent": 1,
+     "data-forma-severity": 1,
+     "data-bind-data-role": 1
+    },
+    "grouped": {
+     "data-if": 228,
+     "data-each": 50,
+     "data-key": 50,
+     "data-text": 234,
+     "data-event": 194,
+     "data-on": 41,
+     "data-bind-*": 158,
+     "data-rich-*": 4,
+     "data-dialog": 6,
+     "data-forma-*": 3,
+     "other": 27
+    },
+    "groupedNote": "other = data-state (14) + data-label (13), static attributes; event counts below include the 1 data-rich-event; HTML comments excluded there",
+    "distinctEventNames": 153,
+    "eventUses": 195,
+    "distinctProjectionKeyRefs": 516,
+    "projectionKeyUses": 720,
+    "lexicalCrossCheck": {
+     "method": "each distinct binding value looked up as an exact F# string literal in ui/HelixNote.Ui/*.fs",
+     "events": {
+      "exactLiteral": 7,
+      "noExactLiteralButPrefixLiteral": 146,
+      "unexplained": [],
+      "why": "Update.onUi splits e.Name on ':' and pattern-matches the parts (Update.fs L1379-1384), so most names are not whole literals"
+     },
+     "projectionKeys": {
+      "exactLiteral": 418,
+      "noExactLiteralButPrefixLiteral": 98,
+      "unexplained": [],
+      "literalFiles": {
+       "Project.fs": 414,
+       "Update.fs": 17,
+       "Limen.fs": 12,
+       "LabResults.fs": 9,
+       "Engine.fs": 8,
+       "Api.fs": 6,
+       "ReviewQueue.fs": 6,
+       "Voice.fs": 4
+      },
+      "why": "form keys are composed as <form>.<field> (Project.fs L240)"
+     }
+    },
+    "eventNames": [
+     "account:menu",
+     "cancel:allergy",
+     "cancel:correction",
+     "cancel:laboratory",
+     "cancel:medication",
+     "cancel:newCase",
+     "cancel:newPerson",
+     "cancel:report",
+     "cancel:symptom",
+     "case-action:add-allergy",
+     "case-action:add-laboratory",
+     "case-action:add-medication",
+     "case-action:add-symptom",
+     "case-action:back",
+     "case-action:generate-report",
+     "case-action:hands-free",
+     "case-action:structured-parsing",
+     "cases:filter:active",
+     "cases:filter:all",
+     "cases:filter:closed",
+     "cases:filter:draft",
+     "cases:retry",
+     "cases:search",
+     "cases:sort:status",
+     "cases:sort:title",
+     "cases:status",
+     "correct:allergy",
+     "correct:medication",
+     "correct:symptom",
+     "correction-history:allergy",
+     "correction-history:medication",
+     "correction-history:symptom",
+     "correction:field",
+     "correction:mode:fix",
+     "correction:mode:mark",
+     "discard:confirm",
+     "discard:keep",
+     "go:/",
+     "go:/cases",
+     "go:/cases/new",
+     "go:/lab-results",
+     "go:/lab-results/new",
+     "go:/people",
+     "go:/people/new",
+     "help:toggle",
+     "history-filter",
+     "key",
+     "labs:search",
+     "labs:status",
+     "load:retry",
+     "nav",
+     "nav:toggle",
+     "notice:dismiss",
+     "open-case",
+     "open-case-of",
+     "open-doc",
+     "parse:revert",
+     "parse:save",
+     "parse:section",
+     "parse:structure",
+     "parse:text",
+     "people:added-done",
+     "people:confirm-remove",
+     "people:keep",
+     "people:remove",
+     "person:switch",
+     "report:again",
+     "report:print",
+     "review:accept",
+     "review:amend",
+     "review:amend-field:amount",
+     "review:amend-field:descriptor",
+     "review:amend-field:dosage",
+     "review:amend-field:frequency",
+     "review:amend-field:reaction",
+     "review:amend-field:route",
+     "review:amend-field:severity",
+     "review:amend-field:unit",
+     "review:cancel",
+     "review:reason",
+     "review:reject",
+     "review:submit",
+     "set:allergy:allergen",
+     "set:allergy:reaction",
+     "set:allergy:severity",
+     "set:allergy:source",
+     "set:chat:draft",
+     "set:correction:newValue",
+     "set:correction:reason",
+     "set:laboratory:date",
+     "set:laboratory:flag",
+     "set:laboratory:panel",
+     "set:laboratory:range",
+     "set:laboratory:status",
+     "set:laboratory:testName",
+     "set:laboratory:type",
+     "set:laboratory:unit",
+     "set:laboratory:value",
+     "set:medication:name",
+     "set:medication:status",
+     "set:newCase:title",
+     "set:newPerson:dob",
+     "set:newPerson:name",
+     "set:newPerson:relationship",
+     "set:newPerson:sex",
+     "set:parse:raw",
+     "set:quickAdd:value",
+     "set:report:audience",
+     "set:report:audienceType",
+     "set:report:notes",
+     "set:symptom:description",
+     "set:symptom:onset",
+     "set:symptom:severity",
+     "set:vocabulary:aliases",
+     "set:vocabulary:scope",
+     "set:vocabulary:term",
+     "set:vocabulary:type",
+     "source:medication",
+     "source:symptom",
+     "submit:allergy",
+     "submit:chat",
+     "submit:correction",
+     "submit:laboratory",
+     "submit:medication",
+     "submit:newCase",
+     "submit:newPerson",
+     "submit:quickAdd",
+     "submit:report",
+     "submit:symptom",
+     "tab",
+     "tab:chat",
+     "tab:evidence",
+     "tab:labs",
+     "tab:medications",
+     "tab:symptoms",
+     "theme:toggle",
+     "vocab:add",
+     "vocab:confirm-delete",
+     "vocab:delete",
+     "vocab:keep",
+     "vocab:scope",
+     "vocab:search",
+     "voice:clear",
+     "voice:keep",
+     "voice:panel",
+     "voice:pause",
+     "voice:resume",
+     "voice:save",
+     "voice:section",
+     "voice:start",
+     "voice:stop",
+     "voice:undo",
+     "voice:use"
+    ]
+   },
+   "contractLocations": {
+    "viewStateType": {
+     "file": "/home/user/helix-note-application/ui/HelixNote.Ui/View.fs",
+     "types": [
+      "View.Primitive",
+      "View.Value",
+      "View.Fields = (string * Value) list",
+      "View.keys"
+     ],
+     "note": "projection keys are STRINGS, not a closed type"
+    },
+    "projection": {
+     "file": "/home/user/helix-note-application/ui/HelixNote.Ui/Project.fs",
+     "module": "Project (1111 lines)",
+     "note": "414 of 516 distinct bound keys appear as literals here"
+    },
+    "eventType": {
+     "file": "/home/user/helix-note-application/ui/HelixNote.Ui/Limen.fs",
+     "types": [
+      "Limen.SemanticEvent {Name:string; Key; Value; Checked}",
+      "Limen.Inbound",
+      "Limen.Effect"
+     ]
+    },
+    "eventDispatch": {
+     "file": "/home/user/helix-note-application/ui/HelixNote.Ui/Update.fs",
+     "types": [
+      "Update.Msg",
+      "Update.Ctx",
+      "Update.Step"
+     ],
+     "functions": [
+      "onUi (L1379)",
+      "step (L1631)"
+     ],
+     "note": "event names are strings split on ':'; no closed union of event names"
+    },
+    "model": {
+     "file": "/home/user/helix-note-application/ui/HelixNote.Ui/Model.fs",
+     "types": [
+      "Model.Model",
+      "Model.FormId",
+      "Model.DetailTab",
+      "Model.Session"
+     ]
+    },
+    "routes": {
+     "file": "/home/user/helix-note-application/ui/HelixNote.Ui/Routes.fs",
+     "types": [
+      "Routes.Route",
+      "Routes.RecordKind",
+      "Routes.CaseForm"
+     ]
+    },
+    "dialogs": {
+     "file": "/home/user/helix-note-application/ui/HelixNote.Ui/Dialogs.fs",
+     "types": [
+      "Dialogs.Dialog"
+     ],
+     "note": "data-dialog values"
+    },
+    "faults": {
+     "file": "/home/user/helix-note-application/ui/HelixNote.Ui/Engine.fs",
+     "types": [
+      "Engine.FaultView"
+     ]
+    },
+    "existingBindingValidator": {
+     "file": "/home/user/helix-note-application/ui/HelixNote.Ui.Tests/BindingTests.fs",
+     "what": "regex-parses index.html; asserts every page-level key is projected in every view, each data-each row field exists, one root per template, data-key present. Does NOT check data-event names (lexical: no 'data-event' in file).",
+     "alsoSee": "/home/user/helix-note-application/ui/HelixNote.Ui.Tests/ConformanceTests.fs"
+    },
+    "aegis": "/home/user/helix-note-application/aegis-boundaries.json"
+   },
+   "risks": [
+    "No closed F# type for projection keys or event names: a compiler/validator needs either the runtime key set (BindingTests approach, needs dotnet) or a new exported manifest.",
+    "Event names are not covered by the existing binding test; 146/153 distinct names only resolve by prefix lexically.",
+    "No boot-failure or noscript view; boot-loading is unstyled text. forma-startup (in 1.0.1) is unused.",
+    "114 KB single template with 278 <template> elements, 228 data-if; conversion must keep BindingTests' one-root-per-template rule.",
+    "hn-muted (92 uses) has no Forma class to migrate to; hn-avatar's equivalent is HEAD-only.",
+    "UI tests cannot run in this environment (dotnet absent, node_modules absent).",
+    "Stale version comments (0.4.1/0.7.1) may mislead agents.",
+    "Repo AGENTS.md mentions bd (beads) for issue tracking alongside Praxis work items."
+   ]
+  },
+  "aevorVirtual": {
+   "repo": "/home/user/kemiller2002/aevor-virtual",
+   "files": {
+    "html": "/home/user/kemiller2002/aevor-virtual/src/kernel/index.html",
+    "css": "/home/user/kemiller2002/aevor-virtual/src/kernel/aevor.css",
+    "generatedBrandCss": [
+     {
+      "path": "/home/user/kemiller2002/aevor-virtual/src/kernel/brand/aevor.css",
+      "bytes": 5137,
+      "rules": 4,
+      "hex": 100,
+      "generated": true
+     },
+     {
+      "path": "/home/user/kemiller2002/aevor-virtual/src/kernel/brand/lanternlit.css",
+      "bytes": 5177,
+      "rules": 4,
+      "hex": 100,
+      "generated": true
+     },
+     {
+      "path": "/home/user/kemiller2002/aevor-virtual/src/kernel/brand/slate-hall.css",
+      "bytes": 5177,
+      "rules": 4,
+      "hex": 100,
+      "generated": true
+     },
+     {
+      "path": "/home/user/kemiller2002/aevor-virtual/src/kernel/brand/aevor-theme.css",
+      "bytes": 6629,
+      "rules": 6,
+      "hex": 150,
+      "generated": true
+     }
+    ],
+    "brandSources": [
+     "/home/user/kemiller2002/aevor-virtual/brand/aevor.brand.json",
+     "/home/user/kemiller2002/aevor-virtual/brand/lanternlit.brand.json",
+     "/home/user/kemiller2002/aevor-virtual/brand/slate-hall.brand.json",
+     "/home/user/kemiller2002/aevor-virtual/brand/compile.sh"
+    ],
+    "kernel": [
+     "/home/user/kemiller2002/aevor-virtual/src/kernel/host.js",
+     "/home/user/kemiller2002/aevor-virtual/src/kernel/bootstrap.ts",
+     "/home/user/kemiller2002/aevor-virtual/src/kernel/wasm/Program.cs"
+    ],
+    "themePackAssets": "/home/user/kemiller2002/aevor-virtual/src/kernel/brand/lanternlit/{art,frame,logo}.svg",
+    "fsharpEngine": "/home/user/kemiller2002/aevor-virtual/src/engine/*.fs (40 files)",
+    "limenConfig": "/home/user/kemiller2002/aevor-virtual/limen.config.json",
+    "serverInlineHtml": "/home/user/kemiller2002/aevor-virtual/src/Aevor.Server/MockEndpoints.fs L137 (small inline HTML body for mock redirect)"
+   },
+   "markupGeneration": {
+    "fsharpEmitsMarkupOrClassNames": false,
+    "evidence": "grep of src/engine/*.fs and src/Aevor.Server/*.fs for aevor-[a-z]|forma-|innerHTML|class= finds no class emission (one inline <body><p> in MockEndpoints.fs). host.js only toggles [hidden] on #loading/#load-failed. index.html is the only HTML file.",
+    "dynamicPresentationViaBindings": [
+     "data-bind-hidden (32)",
+     "data-bind-src (7)",
+     "data-bind-data-audience (4)",
+     "data-bind-data-forma-brand (2)",
+     "data-bind-data-state (2)",
+     "data-bind-data-focus-key (2)",
+     "data-bind-data-aevor-density (1)",
+     "data-bind-data-aevor-theme (1)",
+     "data-bind-data-aevor-motion (1)",
+     "data-bind-data-superseded (1)",
+     "data-bind-data-revealed (1)",
+     "data-bind-data-category (1)"
+    ]
+   },
+   "pins": {
+    "@echelon-foundry/design-system": "1.0.1",
+    "@echelon-foundry/echelon-theme": "1.1.0 (declared; not linked by index.html)",
+    "@echelon-foundry/limen": "0.9.1",
+    "@echelon-foundry/print-components": "0.4.1",
+    "dotnetSdk": "10.0.100",
+    "note": "node_modules NOT installed here"
+   },
+   "tests": {
+    "typecheck": "npm run check (tsc --noEmit) - node only, needs npm ci",
+    "brand": "npm run check:brand (brand/compile.sh --check) - NEEDS DOTNET (runs Forma BrandCompiler.fsproj) and python3",
+    "engine": "tests/App.Engine.Tests (F#) - NEEDS DOTNET",
+    "browser": "npm run test:browser (playwright, ~40 specs in tests/browser incl. accessibility.spec.js, parity.spec.js, pilot-interface.spec.js) - needs build:wasm => NEEDS DOTNET; server-*.spec need Aevor.Server/Postgres",
+    "runnableHere": "none (no dotnet, no node_modules)"
+   },
+   "counts": {
+    "basis": "lexical (regex) observations over the listed source files; not a rendered-DOM or computed-style measurement",
+    "html": {
+     "bytes": 86998,
+     "lines": 1118,
+     "classAttributes": 513,
+     "classTokens": 557,
+     "distinctClasses": {
+      "forma": 0,
+      "local": 75,
+      "other": 0,
+      "total": 75
+     },
+     "inlineStyleAttributes": 4,
+     "inlineStyleLines": [
+      30,
+      48,
+      55,
+      1055
+     ],
+     "styleBlocks": 0,
+     "inlineScriptBlocks": 1,
+     "externalScriptRefs": [
+      "../../node_modules/@echelon-foundry/print-components/src/components/register.js"
+     ],
+     "externalStylesheetRefs": [
+      "../../node_modules/@echelon-foundry/design-system/dist/all.css",
+      "./brand/aevor.css",
+      "./brand/lanternlit.css",
+      "./brand/slate-hall.css",
+      "./brand/aevor-theme.css",
+      "../../node_modules/@echelon-foundry/print-components/src/styles/print.css",
+      "./aevor.css"
+     ],
+     "templateElements": 200,
+     "idAttributes": 262,
+     "customElements": {
+      "ef-print-section": 3,
+      "ef-print-keep": 2,
+      "ef-print-document": 1,
+      "ef-print-title-page": 1,
+      "ef-print-table": 1,
+      "ef-print-columns": 1
+     }
+    },
+    "localCss": {
+     "bytes": 24105,
+     "lines": 301,
+     "ruleCountLeafBlocks": 144,
+     "ruleCountNote": "leaf {…} blocks incl. keyframe steps and @page margin boxes; at-rule wrappers listed separately",
+     "atRules": {
+      "media": 6,
+      "keyframes": 1,
+      "page": 1,
+      "bottom-center": 1
+     },
+     "declarations": 549,
+     "declarationsUsingVar": 212,
+     "customPropertyDefinitions": 89,
+     "rawColorLiterals": {
+      "hex": 47,
+      "hexBreakdown": {
+       "inCustomPropertyDefinition": 45,
+       "inVarFallback": 2,
+       "bare": 0
+      },
+      "colorFunctions": 0,
+      "namedOrKeyword": 0,
+      "total": 47,
+      "colorMixCalls": 0
+     },
+     "pxLiterals": 25,
+     "pxDistinct": [
+      "1px",
+      "2px",
+      "3px",
+      "44px",
+      "4px",
+      "5px",
+      "6px",
+      "7px"
+     ],
+     "absolutePrintUnitLiterals": 2,
+     "emRemLiterals": 43,
+     "tokenVarUsages": 246,
+     "tokenVarUsagesByPrefix": {
+      "--forma": 110,
+      "--aevor": 136
+     },
+     "importantCount": 8,
+     "distinctClassSelectors": 76,
+     "attributeSelectors": [
+      "[data-aevor-theme=\"high\"]",
+      "[data-forma-brand]",
+      "[data-aevor-theme=\"system\"]",
+      "[hidden]",
+      "[aria-pressed=\"true\"]",
+      "[aria-current=\"true\"]",
+      "[aria-disabled=\"true\"]",
+      "[data-audience=\"public\"]",
+      "[data-audience=\"personal\"]",
+      "[data-audience=\"gm\"]",
+      "[data-superseded=\"true\"]",
+      "[data-state=\"pending\"]",
+      "[data-state=\"confirmed\"]",
+      "[data-state=\"rejected\"]",
+      "[data-state=\"unknown\"]",
+      "[data-aevor-motion=\"reduce\"]",
+      "[data-revealed=\"false\"]",
+      "[data-aevor-density=\"compact\"]",
+      "[data-category=\"personal\"]",
+      "[data-category=\"encounter\"]",
+      "[data-category=\"universal\"]"
+     ]
+    }
+   },
+   "regions": {
+    "svgSprite": {
+     "lines": [
+      30,
+      37
+     ]
+    },
+    "appRoot": {
+     "lines": [
+      39,
+      1110
+     ],
+     "selector": ".aevor-app[data-forma-brand]"
+    },
+    "mockBanner": {
+     "lines": [
+      41,
+      41
+     ]
+    },
+    "bootLoading": {
+     "lines": [
+      47,
+      52
+     ],
+     "id": "loading",
+     "what": "plain HTML shown before WASM; aevor-loading + aevor-loading__bar"
+    },
+    "bootFailure": {
+     "lines": [
+      54,
+      60
+     ],
+     "id": "load-failed",
+     "what": "static panel un-hidden by host.js L73-76; retry button #load-retry"
+    },
+    "operationalFault": {
+     "lines": [
+      62,
+      68
+     ],
+     "dataIf": "hasOperationalFault",
+     "what": "aevor-error (Aegis fault projection)"
+    },
+    "landing": {
+     "lines": [
+      71,
+      97
+     ],
+     "dataIf": "screenLanding"
+    },
+    "createRoom": {
+     "lines": [
+      100,
+      128
+     ],
+     "dataIf": "screenCreate"
+    },
+    "join": {
+     "lines": [
+      131,
+      150
+     ],
+     "dataIf": "screenJoin"
+    },
+    "table": {
+     "lines": [
+      160,
+      937
+     ],
+     "dataIf": "screenTable",
+     "sections": [
+      {
+       "id": "section-encounter",
+       "lines": [
+        176,
+        240
+       ],
+       "class": "aevor-section aevor-section--encounter"
+      },
+      {
+       "id": "section-creatures",
+       "lines": [
+        244,
+        307
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-possessions",
+       "lines": [
+        312,
+        331
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-handoff",
+       "lines": [
+        335,
+        350
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-advancement",
+       "lines": [
+        353,
+        381
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-drop",
+       "lines": [
+        386,
+        396
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-give",
+       "lines": [
+        399,
+        408
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-scene-items",
+       "lines": [
+        411,
+        415
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-scenario",
+       "lines": [
+        420,
+        431
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-scene",
+       "lines": [
+        436,
+        453
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-offer",
+       "lines": [
+        457,
+        475
+       ],
+       "class": "aevor-section aevor-section--offer"
+      },
+      {
+       "id": "section-hand",
+       "lines": [
+        480,
+        534
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-roll",
+       "lines": [
+        538,
+        559
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-reactions",
+       "lines": [
+        563,
+        589
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-resources",
+       "lines": [
+        596,
+        603
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-rolls",
+       "lines": [
+        606,
+        630
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-compare",
+       "lines": [
+        633,
+        642
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-correct",
+       "lines": [
+        645,
+        654
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-target",
+       "lines": [
+        657,
+        669
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-handouts",
+       "lines": [
+        674,
+        697
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-history",
+       "lines": [
+        701,
+        711
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-research",
+       "lines": [
+        715,
+        775
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-research-gm",
+       "lines": [
+        778,
+        827
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-summary",
+       "lines": [
+        832,
+        837
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "section-summary-body",
+       "lines": [
+        840,
+        867
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "group-preview",
+       "lines": [
+        873,
+        886
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "group-seats",
+       "lines": [
+        888,
+        903
+       ],
+       "class": "aevor-section aevor-section--seats"
+      },
+      {
+       "id": "group-link",
+       "lines": [
+        905,
+        912
+       ],
+       "class": "aevor-section"
+      },
+      {
+       "id": "group-session",
+       "lines": [
+        914,
+        933
+       ],
+       "class": "aevor-section aevor-section--end"
+      }
+     ]
+    },
+    "privacy": {
+     "lines": [
+      941,
+      984
+     ]
+    },
+    "print": {
+     "lines": [
+      991,
+      1052
+     ],
+     "dataIf": "screenPrint",
+     "what": "ef-print-document (Folio) inside .aevor-printview"
+    },
+    "preferences": {
+     "lines": [
+      1056,
+      1081
+     ],
+     "id": "prefs"
+    },
+    "practice": {
+     "lines": [
+      1084,
+      1108
+     ],
+     "dataIf": "practice"
+    },
+    "authentication": {
+     "lines": null,
+     "what": "no sign-in view; access is room/seat based (join L131-150, seat claim in table)"
+    }
+   },
+   "cssClassesNotUsedInHtml": [
+    "aevor-display",
+    "aevor-label"
+   ],
+   "htmlClassesWithoutLocalCssRule": [
+    "aevor-lead"
+   ],
+   "classClassificationSummary": {
+    "duplicates-forma": 24,
+    "layout-composition": 8,
+    "brand/art": 9,
+    "domain-specific": 33,
+    "unknown": 3
+   },
+   "classClassificationUsesSummary": {
+    "duplicates-forma": 370,
+    "layout-composition": 16,
+    "brand/art": 25,
+    "domain-specific": 92,
+    "unknown": 54
+   },
+   "classClassification": [
+    {
+     "class": "aevor-actions",
+     "htmlUses": 21,
+     "cssSelectorOccurrences": 2,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-actions",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-actions",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "aevor-app",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 4,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "root; sets surface/text colour"
+    },
+    {
+     "class": "aevor-art",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "brand/art",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "theme-pack illustration img"
+    },
+    {
+     "class": "aevor-audience",
+     "htmlUses": 4,
+     "cssSelectorOccurrences": 4,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "visibility audience tag (public/personal/gm); nearest Forma: forma-badge"
+    },
+    {
+     "class": "aevor-banner",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-alert",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-alert",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "mock-mode banner"
+    },
+    {
+     "class": "aevor-banner--mock",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-alert",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-alert",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "aevor-button",
+     "htmlUses": 105,
+     "cssSelectorOccurrences": 9,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-button",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-button",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "105 uses; 44px target rule"
+    },
+    {
+     "class": "aevor-button--danger",
+     "htmlUses": 3,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-button",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-button",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "no danger variant in Forma (gap)"
+    },
+    {
+     "class": "aevor-button--primary",
+     "htmlUses": 21,
+     "cssSelectorOccurrences": 3,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-button [data-forma-variant=primary]",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-button",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "aevor-card",
+     "htmlUses": 4,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "playing card"
+    },
+    {
+     "class": "aevor-card--encounter",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "card category"
+    },
+    {
+     "class": "aevor-card--personal",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "card category"
+    },
+    {
+     "class": "aevor-card-button",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 2,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "card as button"
+    },
+    {
+     "class": "aevor-card__cost",
+     "htmlUses": 5,
+     "cssSelectorOccurrences": 2,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-card__effect",
+     "htmlUses": 7,
+     "cssSelectorOccurrences": 2,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-card__eligibility",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-card__flavor",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 2,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-card__name",
+     "htmlUses": 6,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-card__selected",
+     "htmlUses": 8,
+     "cssSelectorOccurrences": 2,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-card__timing",
+     "htmlUses": 5,
+     "cssSelectorOccurrences": 2,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-card__type",
+     "htmlUses": 8,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-choice",
+     "htmlUses": 25,
+     "cssSelectorOccurrences": 3,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-choice",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-choice",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "aevor-choices",
+     "htmlUses": 14,
+     "cssSelectorOccurrences": 2,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-choice-group",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-choice-group",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "aevor-column",
+     "htmlUses": 13,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-container / forma-measure + forma-stack",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-container",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-measure",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-stack",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "aevor-connection",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-alert / forma-diagnostic-status",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-alert",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-diagnostic-status",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "disconnected notice"
+    },
+    {
+     "class": "aevor-display",
+     "htmlUses": 0,
+     "cssSelectorOccurrences": 1,
+     "category": "brand/art",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "display type role; unused in HTML"
+    },
+    {
+     "class": "aevor-emblem",
+     "htmlUses": 10,
+     "cssSelectorOccurrences": 2,
+     "category": "brand/art",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-emblem--pack",
+     "htmlUses": 4,
+     "cssSelectorOccurrences": 1,
+     "category": "brand/art",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-empty",
+     "htmlUses": 8,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-empty-state",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-empty-state",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "aevor-error",
+     "htmlUses": 5,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-fault--inline / forma-validation-message",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-fault--inline",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-validation-message",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "operational fault view (Aegis)"
+    },
+    {
+     "class": "aevor-facts",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 3,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-facts / forma-key-value-list",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-facts",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-key-value-list",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "aevor-field",
+     "htmlUses": 34,
+     "cssSelectorOccurrences": 2,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-field",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-field",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "aevor-frame",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 1,
+     "category": "brand/art",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "theme-pack frame img"
+    },
+    {
+     "class": "aevor-groups",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": "forma-stack",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-stack",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "aevor-hand",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 2,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "hand of cards grid"
+    },
+    {
+     "class": "aevor-handout",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 2,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "GM handout"
+    },
+    {
+     "class": "aevor-header",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 2,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-site-header / forma-app-identity",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-site-header",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-app-identity",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "aevor-header__title",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 2,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-hint",
+     "htmlUses": 51,
+     "cssSelectorOccurrences": 1,
+     "category": "unknown",
+     "formaEquivalent": "forma-field__description",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-field__description",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "secondary/small text; only field-description usage has a Forma equivalent (gap otherwise); 51 uses"
+    },
+    {
+     "class": "aevor-history",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 2,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "scroll region"
+    },
+    {
+     "class": "aevor-input",
+     "htmlUses": 39,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-field (native input styled by Forma)",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-field",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "39 uses"
+    },
+    {
+     "class": "aevor-label",
+     "htmlUses": 0,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-field__label",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-field__label",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "unused in HTML"
+    },
+    {
+     "class": "aevor-lead",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 0,
+     "category": "unknown",
+     "formaEquivalent": "forma-lead",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-lead",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "HTML-only, no CSS rule in aevor.css"
+    },
+    {
+     "class": "aevor-list",
+     "htmlUses": 33,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-stack",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-stack",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "aevor-loading",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-startup",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-startup",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "boot + boot-failure panels"
+    },
+    {
+     "class": "aevor-loading__bar",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 2,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-spinner / forma-startup__status",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-spinner",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-startup__status",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "no forma-progress-bar class in 1.0.1 CSS universe (pattern uses forma-progress)"
+    },
+    {
+     "class": "aevor-noprint",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "print utility, !important"
+    },
+    {
+     "class": "aevor-points",
+     "htmlUses": 4,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": "forma-stack",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-stack",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "aevor-prefs",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 3,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-disclosure",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-disclosure",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "<details> preferences"
+    },
+    {
+     "class": "aevor-printcard",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 4,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "printed card (Folio)"
+    },
+    {
+     "class": "aevor-printview",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 3,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "maps Forma tokens onto --ef-print-* for Folio"
+    },
+    {
+     "class": "aevor-privacy__part",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": "forma-stack",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-stack",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "aevor-reason",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 2,
+     "category": "unknown",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "secondary text explaining disabled action (AV-052)"
+    },
+    {
+     "class": "aevor-rehearsal",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 4,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "practice/rehearsal panel"
+    },
+    {
+     "class": "aevor-resource",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "resource counter"
+    },
+    {
+     "class": "aevor-resource__value",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-roll",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 3,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "dice roll result"
+    },
+    {
+     "class": "aevor-roll__faces",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-roll__line",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-roll__note",
+     "htmlUses": 4,
+     "cssSelectorOccurrences": 2,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-roll__total",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 2,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-rule",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 2,
+     "category": "brand/art",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "ornamental rule"
+    },
+    {
+     "class": "aevor-seat",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "seat row"
+    },
+    {
+     "class": "aevor-section",
+     "htmlUses": 34,
+     "cssSelectorOccurrences": 3,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-surface / forma-section",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-surface",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-section",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "34 uses"
+    },
+    {
+     "class": "aevor-section--encounter",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "domain modifier of section"
+    },
+    {
+     "class": "aevor-section--end",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-section--offer",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-section--seats",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-slot",
+     "htmlUses": 4,
+     "cssSelectorOccurrences": 1,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "display:contents"
+    },
+    {
+     "class": "aevor-status",
+     "htmlUses": 3,
+     "cssSelectorOccurrences": 9,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-operation-status / forma-status-lozenge",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-operation-status",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      },
+      {
+       "class": "forma-status-lozenge",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ],
+     "note": "data-state pending/confirmed/rejected/unknown"
+    },
+    {
+     "class": "aevor-textcard",
+     "htmlUses": 7,
+     "cssSelectorOccurrences": 2,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "text-mode card"
+    },
+    {
+     "class": "aevor-textcards",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-visually-hidden",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "duplicates-forma",
+     "formaEquivalent": "forma-visually-hidden",
+     "formaEquivalentAvailability": [
+      {
+       "class": "forma-visually-hidden",
+       "in_1_0_1": true,
+       "in_head_1_6_0": true
+      }
+     ]
+    },
+    {
+     "class": "aevor-window",
+     "htmlUses": 7,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "reaction window panel"
+    },
+    {
+     "class": "aevor-wordmark",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 2,
+     "category": "brand/art",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-wordmark__name",
+     "htmlUses": 3,
+     "cssSelectorOccurrences": 1,
+     "category": "brand/art",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "aevor-wordmark__sub",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "brand/art",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    }
+   ],
+   "limenBindings": {
+    "attributeCounts": {
+     "data-text": 222,
+     "data-event": 171,
+     "data-if": 139,
+     "data-each": 61,
+     "data-key": 61,
+     "data-bind-aria-disabled": 56,
+     "data-bind-value": 46,
+     "data-bind-hidden": 32,
+     "data-on": 29,
+     "data-bind-checked": 25,
+     "data-bind-selected": 9,
+     "data-bind-aria-pressed": 9,
+     "data-bind-src": 7,
+     "data-bind-data-audience": 4,
+     "data-focus-target": 3,
+     "data-bind-data-forma-brand": 2,
+     "data-aevor-theme": 2,
+     "data-bind-href": 2,
+     "data-bind-data-state": 2,
+     "data-bind-data-focus-key": 2,
+     "data-forma-brand": 1,
+     "data-aevor-density": 1,
+     "data-bind-data-aevor-density": 1,
+     "data-bind-data-aevor-theme": 1,
+     "data-aevor-motion": 1,
+     "data-bind-data-aevor-motion": 1,
+     "data-bind-data-superseded": 1,
+     "data-bind-data-revealed": 1,
+     "data-bind-aria-expanded": 1,
+     "data-document-kind": 1,
+     "data-bind-data-category": 1
+    },
+    "grouped": {
+     "data-if": 139,
+     "data-each": 61,
+     "data-key": 61,
+     "data-text": 222,
+     "data-event": 171,
+     "data-on": 29,
+     "data-bind-*": 203,
+     "data-rich-*": 0,
+     "data-dialog": 0,
+     "data-forma-*": 1,
+     "other": 8
+    },
+    "distinctEventNames": 158,
+    "eventUses": 171,
+    "distinctProjectionKeyRefs": 403,
+    "projectionKeyUses": 686,
+    "lexicalCrossCheck": {
+     "method": "each distinct binding value looked up as an exact F# string literal in src/engine/*.fs",
+     "events": {
+      "exactLiteral": 158,
+      "unexplained": [],
+      "literalFiles": {
+       "Update.fs": 60,
+       "Research.fs": 24,
+       "Rehearse.fs": 19,
+       "Possessions.fs": 16,
+       "Comparisons.fs": 13,
+       "Creatures.fs": 10,
+       "Turns.fs": 4,
+       "Handing.fs": 4
+      }
+     },
+     "projectionKeys": {
+      "exactLiteral": 379,
+      "noExactLiteral": 24,
+      "unexplained": [
+       "capability1",
+       "skip1",
+       "capability2",
+       "skip2",
+       "capability3",
+       "skip3",
+       "capability4",
+       "skip4",
+       "capability5",
+       "skip5",
+       "capability6",
+       "skip6",
+       "capability7",
+       "skip7",
+       "capability8",
+       "skip8",
+       "point1",
+       "point2",
+       "point3",
+       "point4",
+       "point5",
+       "point6",
+       "point7",
+       "point8"
+      ],
+      "why": "capabilityN/skipN/pointN keys are presumably generated with an index (not verified)",
+      "literalFiles": {
+       "Project.fs": 159,
+       "Extras.fs": 50,
+       "Research.fs": 49,
+       "Possessions.fs": 29,
+       "Creatures.fs": 27,
+       "Printing.fs": 26,
+       "Summary.fs": 23,
+       "Turns.fs": 22
+      }
+     }
+    },
+    "eventNames": [
+     "addCreature",
+     "advanceCharacter",
+     "advanceExchange",
+     "approveAdvancement",
+     "askEndSession",
+     "assignSlot",
+     "assistance",
+     "cancelCompare",
+     "cancelCorrect",
+     "cancelEnd",
+     "cancelTarget",
+     "claimSeat",
+     "closeAdmission",
+     "closeInspect",
+     "closeRuling",
+     "closeSummary",
+     "closeWindow",
+     "commitHandoff",
+     "compareWith",
+     "confirmCompare",
+     "confirmCorrect",
+     "confirmEndSession",
+     "confirmOffer",
+     "confirmTarget",
+     "consentExperience",
+     "consentScope",
+     "copyLink",
+     "correctReason",
+     "createRoom",
+     "creatureName",
+     "dealOpening",
+     "debrief",
+     "decisionSeconds",
+     "decisionSubject",
+     "declareBlind",
+     "densityChoice",
+     "disbandGroup",
+     "discardCard",
+     "drawCard",
+     "dropPossession",
+     "dropQuantity",
+     "endEncounter",
+     "endTurn",
+     "explainFlag",
+     "flagKind",
+     "flagNote",
+     "flagUncertainty",
+     "formGroup",
+     "givePossession",
+     "gmName",
+     "groupName",
+     "handViewChoice",
+     "handoutAudience",
+     "inspectCard",
+     "interpretation",
+     "joinCode",
+     "joinName",
+     "launchScenario",
+     "leaveGroup",
+     "motionChoice",
+     "muteChoice",
+     "nextSessionName",
+     "observeDecision",
+     "observeUnseen",
+     "offerCards",
+     "openJoin",
+     "openReaction",
+     "openSummary",
+     "overrideAdvancement",
+     "packChoice",
+     "packet",
+     "passageKind",
+     "passageRef",
+     "passageText",
+     "pauseSession",
+     "pickAdvanceDeck",
+     "pickAdvanceOwner",
+     "pickAdvanceReason",
+     "pickAdvanceRequest",
+     "pickAdvancement",
+     "pickCapability",
+     "pickDropItem",
+     "pickHandoff",
+     "pickMember",
+     "pickOverrideReason",
+     "pickPooled",
+     "pickPossessionCard",
+     "pickPossessionOwner",
+     "pickRevision",
+     "pickTransferTarget",
+     "pickTurn",
+     "playCard",
+     "possessionCondition",
+     "possessionQuantity",
+     "reactPass",
+     "reactPlay",
+     "reactSpend",
+     "recordAssistance",
+     "recordConsent",
+     "recordRuling",
+     "rehearseAdaEndsTurn",
+     "rehearseAdaReacts",
+     "rehearseDrop",
+     "rehearseGmClosesWindow",
+     "rehearseGmKnocksGroupProne",
+     "rehearseGmOffersCards",
+     "rehearseGmOpensWindow",
+     "rehearseGmRevealsPortion",
+     "rehearseGmRolls",
+     "rehearseGmSetsTurns",
+     "rehearseGmSpendsPool",
+     "rehearseGmUpdatesScene",
+     "rehearseHold",
+     "rehearseJoin",
+     "rehearseOtherDraws",
+     "rehearseOtherRolls",
+     "rehearseReconnect",
+     "rehearseRefuseNext",
+     "rehearseRelease",
+     "rejectAdvancement",
+     "removeSeat",
+     "reopenAdmission",
+     "rerollLast",
+     "resolveWindow",
+     "resumeSession",
+     "revealCapability",
+     "revealEncounterCard",
+     "revealPortion",
+     "revision",
+     "rollDice",
+     "rulingText",
+     "sceneLocation",
+     "scenePeople",
+     "scenePressure",
+     "selectAudience",
+     "selectPreset",
+     "sessionName",
+     "setTurnOrder",
+     "sharePortion",
+     "startCompare",
+     "startCorrect",
+     "startEncounter",
+     "startNextSession",
+     "startSession",
+     "startTarget",
+     "submitDebrief",
+     "submitRevision",
+     "takeFromScene",
+     "takePossession",
+     "targetAudience",
+     "targetValue",
+     "themeChoice",
+     "toggleOfferCard",
+     "togglePreview",
+     "transferPossession",
+     "turnNarration",
+     "updateScene",
+     "withdrawConsent"
+    ]
+   },
+   "contractLocations": {
+    "viewStateType": {
+     "file": "/home/user/kemiller2002/aevor-virtual/src/engine/View.fs",
+     "types": [
+      "Scalar",
+      "ViewValue",
+      "ViewState = (string * ViewValue) list"
+     ],
+     "note": "string-keyed"
+    },
+    "projection": {
+     "file": "/home/user/kemiller2002/aevor-virtual/src/engine/Project.fs",
+     "module": "Project",
+     "alsoLiteralKeysIn": [
+      "Extras.fs",
+      "Research.fs",
+      "Possessions.fs",
+      "Creatures.fs",
+      "Printing.fs",
+      "Summary.fs",
+      "Turns.fs"
+     ]
+    },
+    "protocol": {
+     "file": "/home/user/kemiller2002/aevor-virtual/src/engine/Protocol.fs",
+     "types": [
+      "Contract",
+      "Inbound",
+      "Request",
+      "CapabilityOffer",
+      "Handshake",
+      "PageAddress"
+     ]
+    },
+    "eventDispatch": {
+     "file": "/home/user/kemiller2002/aevor-virtual/src/engine/Update.fs",
+     "types": [
+      "Update.Step"
+     ],
+     "alsoLiteralEventsIn": [
+      "Research.fs",
+      "Rehearse.fs",
+      "Possessions.fs",
+      "Comparisons.fs",
+      "Creatures.fs",
+      "Turns.fs",
+      "Handing.fs"
+     ],
+     "note": "all 158 distinct data-event names occur as exact string literals; names are strings, no closed union found (not exhaustively verified)"
+    },
+    "theming": {
+     "file": "/home/user/kemiller2002/aevor-virtual/src/engine/Theming.fs",
+     "types": [
+      "PackAsset",
+      "Pack",
+      "Problem"
+     ]
+    },
+    "printing": {
+     "file": "/home/user/kemiller2002/aevor-virtual/src/engine/Printing.fs",
+     "types": [
+      "Printing.PrintCard"
+     ]
+    },
+    "routes": {
+     "file": "/home/user/kemiller2002/aevor-virtual/src/engine/Routes.fs",
+     "types": [
+      "Place",
+      "Routing"
+     ]
+    },
+    "domainContracts": "/home/user/kemiller2002/aevor-virtual/src/Aevor.Contracts/*.fs (Commands.fs, Events.fs, Cards.fs, Dice.fs, ...)",
+    "aegis": "/home/user/kemiller2002/aevor-virtual/aegis-boundaries.json",
+    "requirements": "/home/user/kemiller2002/aevor-virtual/requirements/av-catalog.json (AV-083..AV-102 presentation)"
+   },
+   "risks": [
+    "0 forma-* classes in index.html: Aevor consumes Forma tokens (110 var(--forma-*) uses) and a Forma-compiled brand, but re-implements components (button x105, input x39, field x34, section x34, choice x25).",
+    "Local token layer --aevor-* (space/size/border/motion; 89 custom-property definitions incl. high-contrast overrides of --forma-color-*) duplicates Forma primitives; AV-102 names them as required design tokens.",
+    "All 47 hex literals need review: high-contrast theme block re-defines --forma-color-* with raw #fff/#000 (AV-097/098).",
+    "aevor-button enforces 44px targets and aria-disabled explanations (AV-052, AV-095, AV-099); a swap to forma-button must preserve these.",
+    "4 inline style attributes (L30, 48, 55, 1055).",
+    "Theme switching uses data-aevor-theme (not data-forma-theme) because a Limen binding cannot remove an attribute (brand/compile.sh comment) - a compliance rule requiring data-forma-theme would fail here by design.",
+    "Brand CSS is generated by Forma BrandCompiler (needs dotnet); must not be hand-edited.",
+    "No tests runnable here."
+   ]
+  },
+  "folioSignalResults": {
+   "repo": "/home/user/folio",
+   "files": {
+    "html": "/home/user/folio/tests/fixtures/reports/signal-results.html",
+    "css": "/home/user/folio/tests/fixtures/reports/signal-results.css",
+    "sharedPrintCss": {
+     "path": "/home/user/folio/src/styles/print.css",
+     "bytes": 34667,
+     "rules": 202
+    },
+    "componentRegistration": "/home/user/folio/src/components/register.js",
+    "runtime": "/home/user/folio/src/runtime.js",
+    "recipe": "/home/user/folio/docs/recipes/SIGNAL-RESULTS-REPORT.md",
+    "test": "/home/user/folio/tests/run-report-fixture-tests.mjs",
+    "siblingFixture": "/home/user/folio/tests/fixtures/reports/tutela-security-record.html"
+   },
+   "printProfilesAndRendererTiers": {
+    "architecture": "/home/user/folio/docs/architecture/PRINT-ARCHITECTURE.md (§2 capability profiles P0-P3 L94-155; §6 page profiles L289; §14 deterministic export L452)",
+    "requirements": "/home/user/folio/docs/requirements/PRINT-COMPONENTS-REQUIREMENTS.md",
+    "profileFixtures": "/home/user/folio/tests/fixtures/profiles/",
+    "profileTests": "/home/user/folio/tests/run-profile-fixture-tests.mjs",
+    "printExperiments": "/home/user/folio/tests/run-print-experiments.mjs",
+    "conformance": "/home/user/folio/tests/conformance/, /home/user/folio/tests/fixtures/conformance/",
+    "machineCatalog": "/home/user/folio/contracts/machine-operability-catalog.json",
+    "agentUsage": "/home/user/folio/docs/AGENT-USAGE.md",
+    "namedPageProfilesInFixture": [
+     "@page signal-cover",
+     "@page signal-body",
+     "@page signal-wide"
+    ]
+   },
+   "pins": {
+    "package": "@echelon-foundry/print-components 0.4.3 (this repo HEAD); consumers pin 0.4.1",
+    "formaDependency": "none in this fixture (0 forma-* classes, 0 --forma-* tokens); Forma icons enter Folio only via tools/forma-icons.mjs fixtures",
+    "engines": "node >=24 <25 (environment has node 22)",
+    "devDependencies": "ajv 8.20.0, playwright 1.63.0"
+   },
+   "tests": {
+    "fixture": "npm run test:report (node tests/run-report-fixture-tests.mjs; Playwright chromium PDF/geometry) - no dotnet; needs npm ci; engines field wants node 24",
+    "all": "npm test",
+    "runnableHere": "not attempted (no node_modules; node 22 vs required 24)"
+   },
+   "counts": {
+    "basis": "lexical (regex) observations over the listed source files; not a rendered-DOM or computed-style measurement",
+    "html": {
+     "bytes": 19549,
+     "lines": 284,
+     "classAttributes": 47,
+     "classTokens": 47,
+     "distinctClasses": {
+      "forma": 0,
+      "local": 16,
+      "other": 4,
+      "total": 20
+     },
+     "inlineStyleAttributes": 1,
+     "inlineStyleLines": [
+      14
+     ],
+     "styleBlocks": 0,
+     "inlineScriptBlocks": 0,
+     "externalScriptRefs": [
+      "../../../src/components/register.js"
+     ],
+     "externalStylesheetRefs": [
+      "../../../src/styles/print.css",
+      "./signal-results.css"
+     ],
+     "templateElements": 0,
+     "idAttributes": 12,
+     "customElements": {
+      "ef-print-section": 8,
+      "ef-print-metric": 8,
+      "ef-print-note": 3,
+      "ef-print-table": 3,
+      "ef-print-integrity": 2,
+      "ef-print-callout": 2,
+      "ef-print-finding": 2,
+      "ef-print-document": 1,
+      "ef-print-title-page": 1,
+      "ef-print-layer": 1,
+      "ef-print-toc": 1,
+      "ef-print-figure": 1,
+      "ef-print-footer": 1,
+      "ef-print-page-number": 1
+     }
+    },
+    "localCss": {
+     "bytes": 5714,
+     "lines": 309,
+     "ruleCountLeafBlocks": 51,
+     "ruleCountNote": "leaf {…} blocks incl. keyframe steps and @page margin boxes; at-rule wrappers listed separately",
+     "atRules": {
+      "page": 3,
+      "top-left": 3,
+      "bottom-left": 3,
+      "bottom-right": 3,
+      "top-right": 2,
+      "media": 2
+     },
+     "declarations": 145,
+     "declarationsUsingVar": 14,
+     "customPropertyDefinitions": 20,
+     "rawColorLiterals": {
+      "hex": 26,
+      "hexBreakdown": {
+       "inCustomPropertyDefinition": 15,
+       "inVarFallback": 0,
+       "bare": 11
+      },
+      "colorFunctions": 0,
+      "namedOrKeyword": 0,
+      "total": 26,
+      "colorMixCalls": 1
+     },
+     "pxLiterals": 5,
+     "pxDistinct": [
+      "11px",
+      "1px",
+      "2px",
+      "3px"
+     ],
+     "absolutePrintUnitLiterals": 49,
+     "emRemLiterals": 6,
+     "tokenVarUsages": 14,
+     "tokenVarUsagesByPrefix": {
+      "--ef": 9,
+      "--signal": 5
+     },
+     "importantCount": 0,
+     "distinctClassSelectors": 20,
+     "attributeSelectors": [
+      "[page-profile=\"wide\"]",
+      "[data-print-mode=\"grayscale\"]"
+     ]
+    }
+   },
+   "regions": [
+    {
+     "tag": "ef-print-document",
+     "lines": [
+      12,
+      110
+     ]
+    },
+    {
+     "tag": "ef-print-table",
+     "lines": [
+      130,
+      143
+     ]
+    },
+    {
+     "tag": "ef-print-section",
+     "id": "dimensions",
+     "class": "signal-report-section",
+     "lines": [
+      147,
+      174
+     ]
+    },
+    {
+     "tag": "ef-print-section",
+     "id": "findings",
+     "class": "signal-report-section",
+     "lines": [
+      176,
+      209
+     ]
+    },
+    {
+     "tag": "ef-print-finding",
+     "lines": [
+      180,
+      188
+     ]
+    },
+    {
+     "tag": "ef-print-finding",
+     "lines": [
+      190,
+      198
+     ]
+    },
+    {
+     "tag": "ef-print-integrity",
+     "lines": [
+      200,
+      208
+     ]
+    },
+    {
+     "tag": "ef-print-section",
+     "id": "distributions",
+     "class": "signal-report-section",
+     "lines": [
+      211,
+      231
+     ]
+    },
+    {
+     "tag": "ef-print-table",
+     "lines": [
+      214,
+      229
+     ]
+    },
+    {
+     "tag": "ef-print-section",
+     "id": "comparison",
+     "class": "signal-report-section",
+     "lines": [
+      233,
+      250
+     ]
+    },
+    {
+     "tag": "ef-print-table",
+     "lines": [
+      236,
+      249
+     ]
+    },
+    {
+     "tag": "ef-print-section",
+     "id": "methodology",
+     "class": "signal-report-section",
+     "lines": [
+      252,
+      280
+     ]
+    },
+    {
+     "tag": "ef-print-callout",
+     "lines": [
+      268,
+      271
+     ]
+    },
+    {
+     "tag": "ef-print-footer",
+     "lines": [
+      275,
+      279
+     ]
+    }
+   ],
+   "dataAttributes": {
+    "data-align": 68,
+    "data-report-block": 9,
+    "data-label": 8,
+    "data-value": 8,
+    "data-detail": 8,
+    "data-limitations": 2,
+    "data-print-mode": 1,
+    "data-document-kind": 1
+   },
+   "classClassificationSummary": {
+    "domain-specific": 13,
+    "brand/art": 2,
+    "layout-composition": 5
+   },
+   "classClassification": [
+    {
+     "class": "axis",
+     "htmlUses": 6,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "SVG chart part"
+    },
+    {
+     "class": "ring",
+     "htmlUses": 3,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "SVG chart part"
+    },
+    {
+     "class": "series-claimed",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "SVG chart series"
+    },
+    {
+     "class": "series-observed",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "SVG chart series"
+    },
+    {
+     "class": "signal-cover",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 6,
+     "category": "brand/art",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "title-page composition"
+    },
+    {
+     "class": "signal-cover-meta",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 3,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "signal-cover-rule",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "brand/art",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "signal-dimension",
+     "htmlUses": 4,
+     "cssSelectorOccurrences": 3,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "signal-dimension-grid",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 3,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "signal-kicker",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "report typography role"
+    },
+    {
+     "class": "signal-legend",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 3,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "chart legend"
+    },
+    {
+     "class": "signal-metric-grid",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 3,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "signal-overline",
+     "htmlUses": 8,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "report typography role"
+    },
+    {
+     "class": "signal-provenance",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 3,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "signal-radar",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 6,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "SVG radar chart"
+    },
+    {
+     "class": "signal-radar-layout",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 3,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "signal-report-section",
+     "htmlUses": 8,
+     "cssSelectorOccurrences": 3,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "assigns named @page profile"
+    },
+    {
+     "class": "signal-section-intro",
+     "htmlUses": 2,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    },
+    {
+     "class": "signal-small",
+     "htmlUses": 3,
+     "cssSelectorOccurrences": 1,
+     "category": "domain-specific",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null,
+     "note": "report typography role"
+    },
+    {
+     "class": "signal-wide-table",
+     "htmlUses": 1,
+     "cssSelectorOccurrences": 3,
+     "category": "layout-composition",
+     "formaEquivalent": null,
+     "formaEquivalentAvailability": null
+    }
+   ],
+   "limenBindings": null,
+   "contractLocations": {
+    "elementContract": "/home/user/folio/contracts/machine-operability-catalog.json",
+    "recipeContract": "/home/user/folio/docs/recipes/SIGNAL-RESULTS-REPORT.md"
+   },
+   "risks": [
+    "Independent print architecture: uses ef-print-* custom elements and --ef-print-* tokens, not Forma classes/tokens; a forma-* compliance rule must exempt or separately profile Folio documents.",
+    "26 hex literals and pt/in units are intrinsic to print profiles (page margin boxes cannot read all custom properties reliably); not a Forma-token violation per se.",
+    "1 inline style attribute (L14) passes art variables to ef-print-layer by design.",
+    "Folio AGENTS.md: preserve P0-P3 capability boundaries; no JS repagination; do not promote provisional renderer behaviour without evidence.",
+    "Namespace is still ef-print-* (Forma moved ef- -> forma- at 1.0)."
+   ]
+  }
+ },
+ "agentsMdConstraints": {
+  "common": "All four repos carry the same Praxis agent contract: begin a Praxis work item (./praxis work begin --id …) before meaningful mutation; never claim a test passed unless it ran; decisions as DF- records; ./praxis is an F# CLI (needs dotnet).",
+  "formaStudio": [
+   "Visual Engineering managed block (AGENTS.md L306-325): run `npx @echelon-foundry/visual-engineering verify` and read .visual-engineering/* before UI work; apply research as decision criteria.",
+   "Praxis work item + execution required before mutation (L89)."
+  ],
+  "helixNote": [
+   "Praxis work item required (L89); repo guidance section also references bd (beads) issue tracking (L306+).",
+   "No Visual Engineering block found in AGENTS.md (lexical)."
+  ],
+  "aevorVirtual": [
+   "Visual Engineering managed block (L310-329).",
+   "Praxis work item required (L93); presentation requirements AV-083..AV-102 live in requirements/av-catalog.json (not in AGENTS.md)."
+  ],
+  "folio": [
+   "Folio component usage rules (L84-96): semantic HTML first; ef-print-* only for reusable print intent; CSS/renderer own pagination, no JS repagination engine; preserve P0/P1/P2/P3 capability boundaries; do not promote provisional renderer behaviour without evidence; new public element needs site metadata + 3 examples.",
+   "Visual Engineering managed block (L321+)."
+  ],
+  "forma": [
+   "Forma component usage (L93-130): Forma is the default presentation vocabulary; preserve documented forma-* class structure; do not add JS/WASM/custom elements/domain authority to Forma; adding/changing a public .forma-* block requires catalog/pattern updates."
+  ]
+ }
+}

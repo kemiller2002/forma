@@ -1,0 +1,97 @@
+<composition name="page" version="1.0.0" params="title description lang? theme? brand?">
+<html lang="{lang}" data-forma-theme="{theme}" data-forma-brand="{brand}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{description}">
+<title>{title}</title>
+<policy-stylesheets></policy-stylesheets>
+</head>
+<body class="forma-site" data-forma-layout="marketing">
+<slot></slot>
+<policy-scripts></policy-scripts>
+</body>
+</html>
+</composition>
+
+<composition name="skip-link" version="1.0.0" params="href">
+<a class="forma-skip-link" href="{href}"><slot></slot></a>
+</composition>
+
+<composition name="site-header" version="1.0.0" params="mark name href label? tagline?">
+<header class="forma-site-header">
+  <div class="forma-site-header__inner">
+    <div class="forma-site-header__identity">
+      <a class="forma-site-header__brand" href="{href}" aria-label="{label}"><span class="forma-site-header__mark" aria-hidden="true">{mark}</span><span class="forma-site-header__name">{name}</span></a>
+      <p class="forma-site-header__tagline" when="tagline">{tagline}</p>
+    </div>
+    <nav class="forma-site-nav" aria-label="Primary">
+      <ul class="forma-site-nav__list">
+        <slot></slot>
+      </ul>
+    </nav>
+  </div>
+</header>
+</composition>
+
+<composition name="nav-link" version="1.0.0" params="href variant? current?">
+<li><a class="forma-site-nav__link" data-forma-variant="{variant}" aria-current="{current}" href="{href}"><slot></slot></a></li>
+</composition>
+
+<composition name="site-main" version="1.0.0" params="id">
+<main class="forma-site__main" id="{id}" tabindex="-1">
+  <slot></slot>
+</main>
+</composition>
+
+<composition name="hero" version="1.0.0" params="id title-id eyebrow? lead?">
+<section class="forma-hero" id="{id}" aria-labelledby="{title-id}">
+  <div class="forma-hero__content">
+    <p class="forma-eyebrow" when="eyebrow">{eyebrow}</p>
+    <h1 class="forma-hero__title" id="{title-id}"><slot name="title"></slot></h1>
+    <p class="forma-lead" when="lead">{lead}</p>
+    <slot></slot>
+  </div>
+</section>
+</composition>
+
+<composition name="actions" version="1.0.0" params="">
+<div class="forma-actions"><slot></slot></div>
+</composition>
+
+<composition name="link-button" version="1.0.0" params="href variant?">
+<a class="forma-button" data-forma-variant="{variant}" href="{href}"><slot></slot></a>
+</composition>
+
+<composition name="facts" version="1.0.0" params="">
+<dl class="forma-facts">
+  <slot></slot>
+</dl>
+</composition>
+
+<composition name="fact" version="1.0.0" params="term">
+<div class="forma-facts__item"><dt>{term}</dt><dd><slot></slot></dd></div>
+</composition>
+
+<composition name="band" version="1.0.0" params="id title-id title eyebrow? tone? intro?">
+<section class="forma-section" id="{id}" data-forma-tone="{tone}" aria-labelledby="{title-id}">
+  <header class="forma-section-heading">
+    <div class="forma-section-heading__text">
+      <p class="forma-eyebrow" when="eyebrow">{eyebrow}</p>
+      <h2 id="{title-id}">{title}</h2>
+      <p when="intro">{intro}</p>
+    </div>
+  </header>
+  <slot></slot>
+</section>
+</composition>
+
+<composition name="card-grid" version="1.0.0" params="label columns?">
+<ul class="forma-card-grid" data-forma-columns="{columns}" aria-label="{label}">
+  <slot></slot>
+</ul>
+</composition>
+
+<composition name="card" version="1.0.0" params="title eyebrow? tone?">
+<li><article class="forma-card" data-forma-tone="{tone}"><p class="forma-eyebrow" when="eyebrow">{eyebrow}</p><h3 class="forma-card__title">{title}</h3><slot></slot></article></li>
+</composition>

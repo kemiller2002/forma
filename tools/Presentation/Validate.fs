@@ -1,0 +1,281 @@
+/// Static validation of canonical Forma HTML against the registry and policy.
+/// Pure: a document tree in, findings out. Rendered behaviour (reflow,
+/// alignment, contrast, focus, action outcomes) is outside this module and
+/// needs a browser.
+module Forma.Presentation.Validate
+
+open System
+open System.IO
+open Forma.Presentation.Html
+open Forma.Presentation.Diagnostics
+open Forma.Presentation.Registry
+open Forma.Presentation.Policy
+
+type Context =
+    { Registry: Registry
+      Policy: Policy
+      Today: string
+      /// Directory that relative asset references resolve against; None skips digest checks.
+      AssetRoot: string option }
+
+/// What an element inherits from its ancestors.
+type private Scope =
+    { Path: string
+      Roots: Set<string>
+      InForm: bool
+      InLabel: bool
+      /// Field names of the enclosing data-each list.
+      Fields: Set<string> }
+
+type private Document =
+    { Ids: Map<string, int>
+      LabelTargets: Set<string> }
+
+let private urlAttributes = set [ "href"; "src"; "action"; "formaction"; "poster"; "cite"; "data" ]
+let private safeSchemes = set [ "http"; "https"; "mailto"; "tel" ]
+let private forbiddenBindings = set [ "style"; "srcdoc"; "srcset"; "imagesrcset"; "ping"; "is"; "http-equiv"; "attributename" ]
+let private referenceAttributes = [ "for"; "aria-labelledby"; "aria-describedby"; "aria-controls"; "popovertarget"; "commandfor"; "list" ]
+
+let private scheme (url: string) =
+    let trimmed = url.Trim().ToLowerInvariant() |> String.filter (fun c -> c > ' ')
+    match trimmed.IndexOf ':' with
+    | -1 -> None
+    | i when trimmed.Substring(0, i) |> Seq.forall (fun c -> Char.IsLetterOrDigit c || c = '+' || c = '-' || c = '.') -> Some(trimmed.Substring(0, i))
+    | _ -> None
+
+let private segment (el: Element) =
+    match classes el with
+    | c :: _ -> el.Tag + "." + c
+    | [] -> match attr "id" el with | Some id when id <> "" -> el.Tag + "#" + id | _ -> el.Tag
+
+let private hasText (el: Element) = (textOf (Element el)).Trim() <> ""
+
+let private named (el: Element) =
+    hasText el
+    || [ "aria-label"; "aria-labelledby"; "title"; "data-text"; "data-bind-aria-label" ] |> List.exists (fun n -> attr n el |> Option.exists (fun v -> v.Trim() <> ""))
+    || descendants el |> List.exists (fun d -> (d.Tag = "img" && attr "alt" d |> Option.exists (fun v -> v.Trim() <> "")) || has "data-text" d)
+
+let private classFindings (ctx: Context) (scope: Scope) (el: Element) (roots: Set<string>) : Diagnostic list =
+    let registry = ctx.Registry
+    classes el
+    |> List.collect (fun name ->
+        if name.StartsWith "forma-" then
+            match Map.tryFind name registry.Classes with
+            | None ->
+                [ finding "FORMA-P001" Error el.Origin scope.Path (contract registry "classes")
+                      (sprintf "Class '%s' is not a Forma %s class." name registry.Forma)
+                      "Use a registered class, or record the missing capability as a Forma gap. Do not invent Forma classes."
+                  |> withAlternatives (nearest registry name) ]
+            | Some info when info.Kind <> "root" && not info.Detached && not (roots.Contains info.Root) ->
+                [ finding "FORMA-P003" Error el.Origin scope.Path (contract registry info.Root)
+                      (sprintf "'%s' is used outside its component '%s'." name info.Root)
+                      (sprintf "Place it on or inside an element with class '%s'." info.Root)
+                  |> withExamples (info.Patterns |> List.map ((+) "patterns/")) ]
+            | Some info when not info.Tags.IsEmpty && not (info.Tags.Contains el.Tag) ->
+                [ finding "FORMA-P012" Warning el.Origin scope.Path (contract registry name)
+                      (sprintf "'%s' is on <%s>; canonical patterns use it on %s." name el.Tag (info.Tags |> Seq.map (sprintf "<%s>") |> String.concat ", "))
+                      "Check that the native semantics still match the pattern."
+                  |> withExamples (info.Patterns |> List.map ((+) "patterns/")) ]
+            | Some _ -> []
+        else
+            match ctx.Policy.Exceptions |> List.tryFind (fun e -> e.Class = name && e.Rule = "FORMA-P002") with
+            | Some e when e.ApprovedBy.Trim() = "" || e.ApprovedBy = e.Owner ->
+                [ finding "FORMA-P091" Error el.Origin scope.Path "presentation-policy/1#exceptions"
+                      (sprintf "The exception for class '%s' has no approver other than its owner." name)
+                      "An exception needs rule, rationale, owner, expiry and an approver who is not the author." ]
+            | Some e when e.Expires <> "" && String.CompareOrdinal(e.Expires, ctx.Today) < 0 ->
+                [ finding "FORMA-P092" Error el.Origin scope.Path "presentation-policy/1#exceptions"
+                      (sprintf "The exception for class '%s' expired on %s." name e.Expires)
+                      "Remove the class or have the exception reviewed again." ]
+            | Some e ->
+                [ finding "FORMA-P090" Info el.Origin scope.Path "presentation-policy/1#exceptions"
+                      (sprintf "Class '%s' is allowed by an exception owned by %s until %s." name e.Owner e.Expires) "" ]
+            | None ->
+                [ finding "FORMA-P002" Error el.Origin scope.Path (contract registry "classes")
+                      (sprintf "Class '%s' is not a Forma class." name)
+                      "Use a Forma component or composition. If Forma cannot express this, record the gap; an application class needs a reviewed policy exception." ])
+
+let private attributeFindings (ctx: Context) (scope: Scope) (el: Element) (roots: Set<string>) : Diagnostic list =
+    let registry = ctx.Registry
+    let ownRoots = classes el |> List.map rootOf |> List.distinct
+    el.Attrs
+    |> List.collect (fun (name, value) ->
+        let value = defaultArg value ""
+        if name = "style" then
+            let properties, other = styleProperties value
+            let unregistered = properties |> List.filter (fun p -> Map.tryFind p registry.Properties |> Option.forall (fun readers -> not (readers.Contains "*") && Set.isEmpty (Set.intersect readers roots)))
+            if not other && unregistered.IsEmpty then [] else
+            [ finding "FORMA-P004" Error el.Origin scope.Path "presentation-policy/1#styles" (if other then "Inline style may only set a component's input custom properties, not CSS properties." else sprintf "Inline style sets %s, which no component in scope reads." (String.concat ", " unregistered))
+                  "Express the intent with a Forma component, attribute or token. Appearance lives in pinned stylesheets." ]
+        elif name.StartsWith "on" && name.Length > 2 && name |> Seq.forall Char.IsLetter then
+            [ finding "FORMA-P007" Error el.Origin scope.Path "presentation-policy/1#scripts" (sprintf "Inline event handler '%s' is not allowed." name)
+                  "Declare the action with Limen: data-event on the element, handled by the application engine." ]
+        elif urlAttributes.Contains name && (scheme value |> Option.exists (safeSchemes.Contains >> not)) && not (el.Tag = "img" && name = "src" && value.StartsWith "data:image/") then
+            [ finding "FORMA-P008" Error el.Origin scope.Path "presentation-policy/1#urls" (sprintf "URL scheme in %s=\"%s\" is not allowed." name value)
+                  "Use http, https, mailto, tel, a relative URL or a fragment." ]
+        elif isFormaAttribute name then
+            match Map.tryFind name registry.Attributes with
+            | None ->
+                [ finding "FORMA-P010" Error el.Origin scope.Path (contract registry "attributes") (sprintf "Attribute '%s' is not a Forma %s attribute." name registry.Forma)
+                      "Use a registered attribute."
+                  |> withAlternatives (registry.Attributes |> Map.toList |> List.map fst |> List.filter (fun a -> a.Contains(name.Substring 11) || name.Contains(a.Substring 11)) |> List.truncate 6) ]
+            | Some info ->
+                let applicable = ownRoots @ [ "*" ] |> List.choose (fun r -> Map.tryFind r info.Values)
+                if applicable.IsEmpty then
+                    [ finding "FORMA-P011" Error el.Origin scope.Path (contract registry name)
+                          (sprintf "'%s' is not defined for %s." name (if ownRoots.IsEmpty then "an element with no Forma class" else String.concat ", " ownRoots))
+                          "Put the attribute on a component that defines it."
+                      |> withAlternatives (info.Values |> Map.toList |> List.map fst |> List.filter ((<>) "*") |> List.truncate 8) ]
+                elif applicable |> List.exists (fun values -> values.IsEmpty || values.Contains value) then []
+                else
+                    [ finding "FORMA-P011" Error el.Origin scope.Path (contract registry name)
+                          (sprintf "'%s' is not a legal value of %s here." value name) "Use one of the listed values."
+                      |> withAlternatives (applicable |> List.collect Set.toList |> List.distinct) ]
+        elif name.StartsWith "data-bind-" then
+            let target = name.Substring 10
+            if forbiddenBindings.Contains target || target.StartsWith "on" then
+                [ finding "FORMA-P033" Error el.Origin scope.Path "limen/binding-policy" (sprintf "Limen refuses to bind '%s'." target)
+                      "Bind a data-* attribute or a boolean state and style it in Forma CSS." ]
+            elif target = "class" then
+                [ finding "FORMA-P036" Warning el.Origin scope.Path "limen/binding-policy"
+                      "data-bind-class projects class names at run time; this check cannot see their values."
+                      "Prefer a registered data-forma-* attribute. Otherwise the engine must only project registered classes, verified by an engine test." ]
+            else []
+        else [])
+
+let private limenFindings (ctx: Context) (scope: Scope) (el: Element) : Diagnostic list =
+    let limen = "limen/view-contract"
+    let placement =
+        [ "data-if"; "data-each" ]
+        |> List.filter (fun n -> has n el && el.Tag <> "template")
+        |> List.map (fun n -> finding "FORMA-P030" Error el.Origin scope.Path "limen/templates" (sprintf "%s is only valid on <template>." n) (sprintf "Wrap the element in <template %s=\"…\">." n))
+    let keyed =
+        if has "data-each" el && not (has "data-key" el) then
+            [ finding "FORMA-P031" Error el.Origin scope.Path "limen/templates" "data-each needs data-key." "Add data-key naming the field that identifies each row." ]
+        else []
+    let singleRoot =
+        if el.Tag = "template" && (has "data-if" el || has "data-each" el)
+           && ((childElements el).Length <> 1 || el.Children |> List.exists (function Text t -> t.Trim() <> "" | _ -> false)) then
+            [ finding "FORMA-P032" Error el.Origin scope.Path "limen/templates" "A Limen template must contain exactly one root element." "Wrap the content in one element." ]
+        else []
+    let references =
+        match ctx.Policy.View with
+        | None -> []
+        | Some view ->
+            let unknown (kind: string) (name: string) (known: Set<string>) =
+                finding "FORMA-P034" Error el.Origin scope.Path limen (sprintf "%s '%s' is not in the view contract." kind name) "Use a declared name, or add it to the application's view contract with the engine change that provides it."
+                |> withAlternatives (known |> Set.toList |> List.filter (fun (k: string) -> k.Contains(name: string) || name.Contains k) |> List.truncate 6)
+            let keys = Set.union view.Scalars scope.Fields
+            el.Attrs
+            |> List.collect (fun (name, value) ->
+                let value = defaultArg value ""
+                match name with
+                | "data-event" | "data-rich-event" when not (view.Events.Contains value) -> [ unknown "Event" value view.Events ]
+                | "data-each" when not (view.Lists.ContainsKey value) -> [ unknown "List" value (view.Lists |> Map.toList |> List.map fst |> Set.ofList) ]
+                | "data-key" ->
+                    match attr "data-each" el |> Option.bind (fun list -> Map.tryFind list view.Lists) with
+                    | Some fields when not (fields.Contains value) -> [ unknown "Field" value fields ]
+                    | _ -> []
+                | "data-text" | "data-if" when not (keys.Contains value) -> [ unknown "Projection key" value keys ]
+                | n when n.StartsWith "data-bind-" && not (keys.Contains value) -> [ unknown "Projection key" value keys ]
+                | _ -> [])
+    placement @ keyed @ singleRoot @ references
+
+let private assetFindings (ctx: Context) (scope: Scope) (el: Element) : Diagnostic list =
+    let digest (asset: Asset) (reference: string) =
+        match ctx.AssetRoot with
+        | Some root when asset.Sha256 <> "" ->
+            let path = Path.Combine(root, reference)
+            if not (File.Exists path) then
+                [ finding "FORMA-P041" Error el.Origin scope.Path "presentation-policy/1#assets" (sprintf "Pinned asset '%s' is missing." reference) "Install the pinned asset." ]
+            elif sha256File path <> asset.Sha256 then
+                [ finding "FORMA-P041" Error el.Origin scope.Path "presentation-policy/1#assets" (sprintf "Asset '%s' does not match its pinned digest." reference) "Reinstall the pinned release; do not edit installed assets." ]
+            else []
+        | _ -> []
+    match el.Tag with
+    | "style" ->
+        [ finding "FORMA-P005" Error el.Origin scope.Path "presentation-policy/1#styles" "Style elements are not allowed." "Appearance lives in the pinned stylesheets named by the policy." ]
+    | "script" ->
+        match attr "src" el |> Option.bind (fun src -> ctx.Policy.Scripts |> List.tryFind (fun s -> s.Href = src)) with
+        | Some asset -> digest asset asset.Href
+        | None ->
+            [ finding "FORMA-P006" Error el.Origin scope.Path "presentation-policy/1#scripts" "This script is not named by the policy." "Only the pinned Limen kernel and scripts listed in the policy may load. Behaviour belongs to the application engine." ]
+    | "link" when attr "rel" el |> Option.exists (fun rel -> rel.ToLowerInvariant().Split(' ') |> Array.contains "stylesheet") ->
+        let href = attr "href" el |> Option.defaultValue ""
+        match ctx.Policy.Stylesheets |> List.tryFind (fun s -> s.Href = href) with
+        | Some asset -> digest asset href
+        | None ->
+            [ finding "FORMA-P009" Error el.Origin scope.Path "presentation-policy/1#stylesheets" (sprintf "Stylesheet '%s' is not named by the policy." href) "Pages load only the pinned Forma and brand stylesheets."
+              |> withAlternatives (ctx.Policy.Stylesheets |> List.map (fun s -> s.Href)) ]
+    | _ -> []
+
+let private semanticFindings (doc: Document) (scope: Scope) (el: Element) : Diagnostic list =
+    let a11y = "forma/accessibility-obligations"
+    let image =
+        if el.Tag = "img" && not (has "alt" el) && not (has "data-bind-alt" el) then
+            [ finding "FORMA-P020" Error el.Origin scope.Path a11y "Image has no alt attribute." "Give a text alternative, or alt=\"\" for decoration." ]
+        else []
+    let name =
+        match el.Tag with
+        | "a" | "button" | "summary" when not (named el) ->
+            [ finding "FORMA-P021" Error el.Origin scope.Path a11y (sprintf "<%s> has no accessible name." el.Tag) "Add visible text or aria-label." ]
+        | "input" | "select" | "textarea" ->
+            let kind = attr "type" el |> Option.defaultValue "text"
+            let labelled =
+                scope.InLabel
+                || (attr "id" el |> Option.exists doc.LabelTargets.Contains)
+                || [ "aria-label"; "aria-labelledby" ] |> List.exists (fun n -> attr n el |> Option.exists (fun v -> v.Trim() <> ""))
+            if labelled || List.contains kind [ "hidden"; "submit"; "reset"; "button" ] then []
+            else [ finding "FORMA-P021" Error el.Origin scope.Path a11y (sprintf "<%s> has no label." el.Tag) "Associate a <label for> with the control's id, as the Forma field pattern does." |> withExamples [ "patterns/field.html" ] ]
+        | _ -> []
+    let duplicate =
+        match attr "id" el with
+        | Some id when Map.tryFind id doc.Ids |> Option.exists (fun n -> n > 1) ->
+            [ finding "FORMA-P022" Error el.Origin scope.Path a11y (sprintf "id '%s' is used more than once." id) "Make ids unique so label and aria references resolve." ]
+        | _ -> []
+    let dangling =
+        let targets =
+            (referenceAttributes |> List.collect (fun n -> attr n el |> Option.map (fun v -> v.Split(' ', StringSplitOptions.RemoveEmptyEntries) |> List.ofArray |> List.map (fun id -> n, id)) |> Option.defaultValue []))
+            @ (match attr "href" el with | Some h when h.StartsWith "#" && h.Length > 1 -> [ "href", h.Substring 1 ] | _ -> [])
+        targets
+        |> List.filter (fun (_, id) -> not (doc.Ids.ContainsKey id))
+        |> List.map (fun (n, id) -> finding "FORMA-P023" Error el.Origin scope.Path a11y (sprintf "%s refers to '%s', which does not exist in this document." n id) "Point at an existing id.")
+    let dead =
+        let bound = [ "data-event"; "data-rich-event"; "popovertarget"; "commandfor"; "disabled"; "data-bind-href"; "data-dialog" ] |> List.exists (fun n -> has n el)
+        match el.Tag with
+        | "a" when not bound && (attr "href" el |> Option.forall (fun h -> h.Trim() = "" || h.Trim() = "#")) ->
+            [ finding "FORMA-P024" Error el.Origin scope.Path "forma/action-outcomes" "Link has no destination." "Give it an href, or use a button bound with data-event." ]
+        | "button" when not bound ->
+            let kind = attr "type" el |> Option.defaultValue "submit"
+            if scope.InForm && (kind = "submit" || kind = "reset") then []
+            else [ finding "FORMA-P024" Error el.Origin scope.Path "forma/action-outcomes" "Button has no effect: it is not a form submit or reset and has no declared action." "Bind it with data-event, use a native form action, or remove it. Every enabled action needs an observable outcome." ]
+        | _ -> []
+    image @ name @ duplicate @ dangling @ dead
+
+let rec private walk (ctx: Context) (doc: Document) (scope: Scope) (el: Element) : Diagnostic list =
+    let roots = classes el |> List.filter (fun c -> c.StartsWith "forma-") |> List.map rootOf |> Set.ofList |> Set.union scope.Roots
+    let here = { scope with Path = (if scope.Path = "" then segment el else scope.Path + " > " + segment el) }
+    let own =
+        classFindings ctx here el roots @ attributeFindings ctx here el roots @ limenFindings ctx here el @ assetFindings ctx here el @ semanticFindings doc here el
+    let fields =
+        match attr "data-each" el, ctx.Policy.View with
+        | Some list, Some view -> Map.tryFind list view.Lists |> Option.defaultValue Set.empty
+        | _ -> here.Fields
+    let inner = { here with Roots = roots; InForm = here.InForm || el.Tag = "form"; InLabel = here.InLabel || el.Tag = "label"; Fields = fields }
+    own @ (childElements el |> List.collect (walk ctx doc inner))
+
+let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
+    let tops = nodes |> List.choose (function Element e -> Some e | _ -> None)
+    let all = tops |> List.collect (fun e -> e :: descendants e)
+    let doc =
+        { Ids = all |> List.choose (attr "id") |> List.countBy id |> Map.ofList
+          LabelTargets = all |> List.filter (fun e -> e.Tag = "label") |> List.choose (attr "for") |> Set.ofList }
+    let scope = { Path = ""; Roots = Set.empty; InForm = false; InLabel = false; Fields = Set.empty }
+    let unverified =
+        match ctx.Policy.View, all |> List.tryFind (fun e -> e.Attrs |> List.exists (fun (n, _) -> n = "data-event" || n = "data-text" || n = "data-if" || n = "data-each" || n.StartsWith "data-bind-")) with
+        | None, Some first ->
+            [ finding "FORMA-P035" Warning first.Origin (segment first) "limen/view-contract"
+                  "Limen bindings are present but the policy names no view contract, so binding names are not verified."
+                  "Add a <page>.view.json (Limen docs/28) and name it in the policy." ]
+        | _ -> []
+    unverified @ (tops |> List.collect (walk ctx doc scope))
