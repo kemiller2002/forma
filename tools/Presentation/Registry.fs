@@ -66,7 +66,7 @@ let styleProperties (style: string) : string list * bool =
 
 let rec private uses (pattern: string) (ancestors: Set<string>) (el: Element) : Use list =
     let own = classes el |> List.filter (fun c -> c.StartsWith "forma-")
-    let scope = own |> List.map rootOf |> Set.ofList |> Set.union ancestors
+    let scope = own |> List.filter (fun c -> not (c.Contains "__")) |> List.map rootOf |> Set.ofList |> Set.union ancestors
     let classUses = own |> List.map (fun c -> ClassUse(c, el.Tag, pattern, scope.Contains(rootOf c)))
     let roots = match own |> List.map rootOf |> List.distinct with | [] -> [ "*" ] | rs -> rs
     let attributeUses =

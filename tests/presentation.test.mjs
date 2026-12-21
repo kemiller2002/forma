@@ -1,0 +1,226 @@
+// FCR-001 negative matrix and positive controls for tools/Presentation (FCR-R15, FCR-R44).
+// Each case is a pure transformation of a passing fixture plus the diagnostic it must raise.
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const experiment = path.join(root, "experiments/FCR-001");
+const registry = path.join(experiment, "registry/presentation-registry.json");
+const library = path.join(experiment, "compositions/marketing.forma");
+const fixture = name => path.join(experiment, "fixtures", name);
+const read = file => readFileSync(file, "utf8");
+
+execFileSync("dotnet", ["build", path.join(root, "tools/Presentation"), "-c", "Release", "--nologo", "-v", "q"], { stdio: "pipe" });
+const dll = path.join(root, "tools/Presentation/bin/Release/net10.0/forma-presentation.dll");
+
+const workspace = () => mkdtempSync(path.join(os.tmpdir(), "forma-presentation-"));
+
+const run = (args, cwd) => {
+  const result = spawnSync("dotnet", [dll, ...args, "--json"], { cwd, encoding: "utf8" });
+  const report = result.stdout.trim().startsWith("{") ? JSON.parse(result.stdout) : { diagnostics: [] };
+  return { code: result.status, ids: report.diagnostics.map(d => d.id), errors: report.diagnostics.filter(d => d.severity === "error"), report };
+};
+
+const trust = policy => ["--registry", registry, "--policy", policy];
+
+const canonical = read(path.join(fixture("f1"), "canonical/index.html"));
+const source = read(path.join(fixture("f1"), "source/index.forma"));
+const pinnedF1Policy = path.join(fixture("f1"), "policy.json");
+
+// Tests run in scratch directories without the installed assets, so they use a copy of the
+// policy with asset digests cleared. The digest check itself is exercised in the pins test.
+const unpinned = policyPath => {
+  const policy = JSON.parse(read(policyPath));
+  const directory = workspace();
+  const file = path.join(directory, "policy.json");
+  writeFileSync(file, JSON.stringify({ ...policy, stylesheets: policy.stylesheets.map(s => ({ ...s, sha256: "" })) }));
+  if (policy.viewContract) cpSync(path.join(path.dirname(policyPath), policy.viewContract), path.join(directory, policy.viewContract));
+  return file;
+};
+const f1Policy = unpinned(pinnedF1Policy);
+
+const checkHtml = (html, policy = f1Policy) => {
+  const dir = workspace();
+  writeFileSync(path.join(dir, "index.html"), html);
+  return run(["check", path.join(dir, "index.html"), ...trust(policy)], dir);
+};
+
+const compile = (text, { libs = [library], policy = f1Policy } = {}) => {
+  const dir = workspace();
+  writeFileSync(path.join(dir, "index.forma"), text);
+  const result = run(["compile", "index.forma", ...libs.flatMap(lib => ["--lib", lib]), ...trust(policy), "--out", "out"], dir);
+  return { ...result, dir, written: existsSync(path.join(dir, "out/index.html")) };
+};
+
+const replace = (from, to) => text => { assert.ok(text.includes(from), `fixture no longer contains: ${from}`); return text.replace(from, to); };
+
+// name, mutation of canonical HTML, expected id under B, mutation of .forma source, expected id under C.
+// `null` under B means validation cannot see the defect; it is asserted to pass, as a recorded limit.
+const cases = [
+  ["invented component", replace('<dl class="forma-facts">', '<div class="forma-carousel"></div><dl class="forma-facts">'), "FORMA-P001", replace("<facts>", "<carousel></carousel><facts>"), "FORMA-C002"],
+  ["invented class", replace('<p class="forma-lead">', '<p class="forma-lead hero-big">'), "FORMA-P002", replace("<actions>", '<p class="hero-big">x</p><actions>'), "FORMA-C001"],
+  ["undocumented token", replace('<p class="forma-lead">', '<p class="forma-lead" style="--forma-made-up: 2rem">'), "FORMA-P004", replace("<actions>", '<p style="--forma-made-up: 2rem">x</p><actions>'), "FORMA-P004"],
+  ["inline style", replace('<p class="forma-lead">', '<p class="forma-lead" style="color: red">'), "FORMA-P004", replace("<actions>", '<p style="color: red">x</p><actions>'), "FORMA-P004"],
+  ["style element", replace("</head>", "<style>.forma-hero{color:red}</style></head>"), "FORMA-P005", replace("<actions>", "<style>.forma-hero{color:red}</style><actions>"), "FORMA-C002"],
+  ["foreign stylesheet", replace("</head>", '<link rel="stylesheet" href="site.css"></head>'), "FORMA-P009", replace("<actions>", '<link rel="stylesheet" href="site.css"><actions>'), "FORMA-C002"],
+  ["script", replace("</body>", '<script src="app.js"></script></body>'), "FORMA-P006", replace("<actions>", '<script src="app.js"></script><actions>'), "FORMA-C002"],
+  ["inline handler", replace('<a class="forma-button" data-forma-variant="primary"', '<a onclick="go()" class="forma-button" data-forma-variant="primary"'), "FORMA-P007", replace('<link-button href="#why" variant="primary">', '<a href="#why" onclick="go()">x</a><link-button href="#why" variant="primary">'), "FORMA-P007"],
+  ["invalid attribute value", replace('data-forma-columns="3"', 'data-forma-columns="9"'), "FORMA-P011", replace('columns="3"', 'columns="9"'), "FORMA-P011"],
+  ["unknown Forma attribute", replace('<p class="forma-lead">', '<p class="forma-lead" data-forma-glow="on">'), "FORMA-P010", replace("<actions>", '<p data-forma-glow="on">x</p><actions>'), "FORMA-C001"],
+  ["element outside its component", replace('<p class="forma-eyebrow">Why this exists</p>', '<p class="forma-site-header__mark">Why this exists</p>'), "FORMA-P003", replace("<actions>", '<p class="forma-hero__title">x</p><actions>'), "FORMA-C001"],
+  ["missing accessible name", replace("</main>", '<a href="https://example.org/"></a></main>'), "FORMA-P021", replace("</site-main>", '<a href="https://example.org/"></a></site-main>'), "FORMA-P021"],
+  ["missing image alternative", replace("</main>", '<img src="a.png"></main>'), "FORMA-P020", replace("</site-main>", '<img src="a.png"></site-main>'), "FORMA-P020"],
+  ["unbound action", replace("</main>", '<button type="button">Go</button></main>'), "FORMA-P024", replace("</site-main>", '<button type="button">Go</button></site-main>'), "FORMA-P024"],
+  ["dangling reference", replace('href="#why">See how it works', 'href="#nowhere">See how it works'), "FORMA-P023", replace('<link-button href="#why"', '<link-button href="#nowhere"'), "FORMA-P023"],
+  ["unsafe URL", replace('href="https://github.com/kemiller2002/forma-studio"', 'href="javascript:alert(1)"'), "FORMA-P008", replace('href="https://github.com/kemiller2002/forma-studio"', 'href="javascript:alert(1)"'), "FORMA-P008"],
+  ["Limen binding of style", replace('<p class="forma-lead">', '<p class="forma-lead" data-bind-style="look">'), "FORMA-P033", replace("<actions>", '<p data-bind-style="look">x</p><actions>'), "FORMA-P033"],
+  ["Limen condition outside a template", replace('<p class="forma-lead">', '<p class="forma-lead" data-if="ready">'), "FORMA-P030", replace("<actions>", '<p data-if="ready">x</p><actions>'), "FORMA-P030"],
+  // Added after pre-registration (DECISIONS.md D1): a component missing its required inner structure.
+  ["structurally incomplete component", replace('<div class="forma-hero__content">', "<div>"), null, replace("<actions>", "<hero></hero><actions>"), "FORMA-C004"],
+];
+
+test("fixtures pass: canonical HTML under B, source under C, and both give the same page", () => {
+  assert.equal(checkHtml(canonical).errors.length, 0);
+  const compiled = compile(source);
+  assert.equal(compiled.code, 0, JSON.stringify(compiled.errors));
+  assert.ok(compiled.written);
+  const normalize = html => html.replace(/>\s+</g, "><").replace(/\s+/g, " ").trim();
+  assert.equal(normalize(read(path.join(compiled.dir, "out/index.html"))), normalize(canonical));
+});
+
+for (const [name, mutateHtml, expectB, mutateSource, expectC] of cases) {
+  test(`negative: ${name}`, () => {
+    const b = checkHtml(mutateHtml(canonical));
+    if (expectB === null) assert.equal(b.code, 0, "validation is recorded as unable to see this case");
+    else { assert.equal(b.code, 3); assert.ok(b.ids.includes(expectB), `B gave ${b.ids}`); }
+    const c = compile(mutateSource(source));
+    assert.equal(c.code, 3);
+    assert.ok(c.ids.includes(expectC), `C gave ${c.ids}`);
+    assert.equal(c.written, false, "a failed compile must write nothing");
+  });
+}
+
+test("diagnostics carry id, location, path, contract, fix and alternatives", () => {
+  const [d] = checkHtml(replace('class="forma-lead"', 'class="forma-leed"')(canonical)).errors;
+  assert.equal(d.id, "FORMA-P001");
+  assert.ok(d.line > 1 && d.column > 0 && d.path.includes("forma-hero") && d.contract.includes("forma@1.6.0") && d.fix);
+  assert.ok(d.alternatives.includes("forma-lead"));
+});
+
+test("compile is deterministic and verify detects tampering and foreign pages", () => {
+  const first = compile(source);
+  const second = compile(source);
+  assert.equal(read(path.join(first.dir, "out/index.html")), read(path.join(second.dir, "out/index.html")));
+  const verify = () => run(["verify", "--manifest", "out/forma.build.json", "--lib", library, ...trust(f1Policy)], first.dir);
+  assert.equal(verify().code, 0);
+  writeFileSync(path.join(first.dir, "out/extra.html"), "<p>hand made</p>");
+  assert.ok(verify().ids.includes("FORMA-P043"));
+  const page = path.join(first.dir, "out/index.html");
+  writeFileSync(page, read(page).replace("See how it works", "See how it works!"));
+  assert.ok(verify().ids.includes("FORMA-P042"));
+});
+
+test("a failed compile leaves the previous output untouched", () => {
+  const good = compile(source);
+  const before = read(path.join(good.dir, "out/index.html"));
+  writeFileSync(path.join(good.dir, "index.forma"), source.replace("<facts>", "<carousel></carousel><facts>"));
+  const bad = run(["compile", "index.forma", "--lib", library, ...trust(f1Policy), "--out", "out"], good.dir);
+  assert.equal(bad.code, 3);
+  assert.equal(read(path.join(good.dir, "out/index.html")), before);
+});
+
+test("pins: a stale registry pin, a changed policy and a changed asset are refused", () => {
+  const dir = workspace();
+  writeFileSync(path.join(dir, "index.html"), canonical);
+  const stale = run(["check", "index.html", ...trust(f1Policy), "--registry-sha256", "0".repeat(64)], dir);
+  assert.ok(stale.ids.includes("FORMA-P040"));
+  const policy = JSON.parse(read(f1Policy));
+  const widened = path.join(dir, "policy.json");
+  writeFileSync(widened, JSON.stringify({ ...policy, stylesheets: [...policy.stylesheets, { href: "site.css", sha256: "" }] }));
+  const original = execFileSync("sha256sum", [f1Policy], { encoding: "utf8" }).split(" ")[0];
+  assert.ok(run(["check", "index.html", ...trust(widened), "--policy-sha256", original], dir).ids.includes("FORMA-P040"));
+  const mismatched = path.join(dir, "mismatched.json");
+  writeFileSync(mismatched, JSON.stringify({ ...policy, registry: { ...policy.registry, sha256: "1".repeat(64) } }));
+  assert.ok(run(["check", "index.html", ...trust(mismatched)], dir).ids.includes("FORMA-P040"));
+  mkdirSync(path.join(dir, "assets/forma"), { recursive: true });
+  writeFileSync(path.join(dir, "assets/forma/forma-marketing.css"), ".forma-hero{color:red}");
+  assert.ok(run(["check", "index.html", ...trust(pinnedF1Policy), "--asset-root", dir], dir).ids.includes("FORMA-P041"));
+});
+
+test("deploy directory: every page is checked and unlisted stylesheets are refused", () => {
+  const dir = workspace();
+  writeFileSync(path.join(dir, "index.html"), canonical);
+  writeFileSync(path.join(dir, "other.html"), '<p class="made-up">x</p>');
+  writeFileSync(path.join(dir, "site.css"), ".made-up{color:red}");
+  const result = run(["check", dir, ...trust(f1Policy)], dir);
+  assert.ok(result.ids.includes("FORMA-P002") && result.ids.includes("FORMA-P044"));
+});
+
+test("exceptions: self-approved and expired exceptions are refused; a reviewed one is reported", () => {
+  const policy = JSON.parse(read(f1Policy));
+  const html = replace('<p class="forma-lead">', '<p class="forma-lead studio-grid-backdrop">')(canonical);
+  const withException = exception => {
+    const file = path.join(workspace(), "policy.json");
+    writeFileSync(file, JSON.stringify({ ...policy, exceptions: [{ class: "studio-grid-backdrop", rule: "FORMA-P002", rationale: "brand backdrop", owner: "studio", ...exception }] }));
+    return checkHtml(html, file);
+  };
+  assert.ok(withException({ approvedBy: "studio", expires: "2099-01-01" }).ids.includes("FORMA-P091"));
+  assert.ok(withException({ approvedBy: "", expires: "2099-01-01" }).ids.includes("FORMA-P091"));
+  assert.ok(withException({ approvedBy: "design-system", expires: "2020-01-01" }).ids.includes("FORMA-P092"));
+  const reviewed = withException({ approvedBy: "design-system", expires: "2099-01-01" });
+  assert.equal(reviewed.code, 0);
+  assert.ok(reviewed.ids.includes("FORMA-P090"));
+});
+
+test("Limen: a contracted sign-in view passes; unknown names and malformed templates are refused", () => {
+  const f2 = fixture("f2");
+  const html = read(path.join(f2, "canonical/index.html"));
+  const policy = unpinned(path.join(f2, "policy.json"));
+  const check = text => { const dir = workspace(); writeFileSync(path.join(dir, "index.html"), text); return run(["check", "index.html", ...trust(policy)], dir); };
+  assert.equal(check(html).code, 0, JSON.stringify(check(html).errors));
+  assert.ok(check(replace('data-event="signin:retry"', 'data-event="signin:reset-password"')(html)).ids.includes("FORMA-P034"));
+  assert.ok(check(replace('data-text="signInMessage"', 'data-text="secretToken"')(html)).ids.includes("FORMA-P034"));
+  assert.ok(check(replace('data-each="providers" data-key="id"', 'data-each="providers"')(html)).ids.includes("FORMA-P031"));
+  assert.ok(check(replace('<template data-if="checking">', '<template data-if="checking"><p>extra root</p>')(html)).ids.includes("FORMA-P032"));
+  assert.ok(check(replace('data-text="label"', 'data-text="label" data-bind-class="look"')(html)).ids.includes("FORMA-P036"));
+  const uncontracted = path.join(workspace(), "uncontracted.json");
+  const { viewContract, ...rest } = JSON.parse(read(policy));
+  writeFileSync(uncontracted, JSON.stringify(rest));
+  const dir = workspace();
+  writeFileSync(path.join(dir, "index.html"), html);
+  const result = run(["check", "index.html", ...trust(uncontracted)], dir);
+  assert.equal(result.code, 0);
+  assert.ok(result.ids.includes("FORMA-P035"), "unverified bindings must be reported, not passed silently");
+});
+
+test("compositions: an application composition of Forma primitives passes; raw classes, cycles and bad calls are refused", () => {
+  const dir = workspace();
+  const app = path.join(dir, "app.forma");
+  writeFileSync(app, '<composition name="feature-trio" version="1.0.0" params="label"><card-grid columns="3" label="{label}"><slot></slot></card-grid></composition>');
+  const page = replace('<card-grid columns="3" label="What Forma Studio makes explicit">', '<feature-trio label="What Forma Studio makes explicit">')(source).replace("</card-grid>", "</feature-trio>");
+  assert.equal(compile(page, { libs: [library, app] }).code, 0);
+  const smuggle = path.join(dir, "smuggle.forma");
+  writeFileSync(smuggle, '<composition name="glow" version="1.0.0" params=""><div class="app-glow" style="color:red"><slot></slot></div></composition>');
+  const smuggled = compile(replace("<actions>", "<glow>x</glow><actions>")(source), { libs: [library, smuggle] });
+  assert.ok(smuggled.ids.includes("FORMA-P002") && smuggled.ids.includes("FORMA-P004"));
+  const cycle = path.join(dir, "cycle.forma");
+  writeFileSync(cycle, '<composition name="loop-a" version="1.0.0" params=""><loop-b></loop-b></composition><composition name="loop-b" version="1.0.0" params=""><loop-a></loop-a></composition>');
+  assert.ok(compile(replace("<actions>", "<loop-a></loop-a><actions>")(source), { libs: [library, cycle] }).ids.includes("FORMA-C006"));
+  assert.ok(compile(replace('<card eyebrow="01"', '<card colour="red" eyebrow="01"')(source)).ids.includes("FORMA-C003"));
+  assert.ok(compile(replace('<card eyebrow="01" title="Real components">', '<card eyebrow="01" title="Real components"><p slot="footer">x</p>')(source)).ids.includes("FORMA-C005"));
+  const shadow = path.join(dir, "shadow.forma");
+  writeFileSync(shadow, '<composition name="section" version="1.0.0" params=""><div></div></composition>');
+  assert.ok(compile(source, { libs: [library, shadow] }).ids.includes("FORMA-C010"));
+});
+
+test("escaping: parameter text cannot inject markup", () => {
+  const injected = compile(replace('title="Real components"', 'title="<img src=x onerror=alert(1)>"')(source));
+  assert.equal(injected.code, 0);
+  const html = read(path.join(injected.dir, "out/index.html"));
+  assert.ok(html.includes("&lt;img src=x onerror=alert(1)&gt;") && !html.includes("<img src=x"));
+});

@@ -1,0 +1,33 @@
+{
+  "schema": "forma.presentation-policy/1",
+  "registry": {
+    "forma": "1.6.0",
+    "sha256": "e0f382d957e88c33ac327eef40267a02e410ff959cd42a5b36cb9837c8152ea8"
+  },
+  "stylesheets": [
+    {
+      "href": "assets/forma/forma-all.css",
+      "sha256": "cb07da9b81155df75e9ab9aabcaa0dab0b836b1163e685848e0c1f95e071b69a"
+    },
+    {
+      "href": "assets/theme/echelon.css",
+      "sha256": "4ccb9dd28cab52d0225a1d0b40599b195f5e636b5bcfe9c5faa5f47195663d92"
+    },
+    {
+      "href": "assets/theme/echelon-fonts.css",
+      "sha256": "b8c81581c682e877f73bca84c927167ba5d8476f732dd9381215ca896f99e629"
+    },
+    {
+      "href": "assets/theme/echelon-app.css",
+      "sha256": "d65759e601af7bef107a60ab04567939a305f36d61df757c78f58bdf85917669"
+    }
+  ],
+  "scripts": [
+    {
+      "href": "assets/limen/kernel.js",
+      "sha256": ""
+    }
+  ],
+  "exceptions": [],
+  "viewContract": "signin.view.json"
+}

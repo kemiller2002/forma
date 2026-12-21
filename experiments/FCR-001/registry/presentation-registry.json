@@ -1842,7 +1842,8 @@
       ],
       "patterns": [
         "diagram.html"
-      ]
+      ],
+      "detached": true
     },
     "forma-diagram-group": {
       "kind": "root",
@@ -2627,7 +2628,8 @@
         "fault-banner.html",
         "fault-blocking.html",
         "fault-inline.html"
-      ]
+      ],
+      "detached": true
     },
     "forma-fault__title": {
       "kind": "element",
@@ -2734,7 +2736,8 @@
         "allocation.html",
         "best-worst.html",
         "binary-choice.html"
-      ]
+      ],
+      "detached": true
     },
     "forma-field__label": {
       "kind": "element",
@@ -2749,7 +2752,8 @@
         "date-time-field.html",
         "form-row.html",
         "form.html"
-      ]
+      ],
+      "detached": true
     },
     "forma-file-upload": {
       "kind": "root",
@@ -4631,7 +4635,8 @@
       "patterns": [
         "preview-surface.html",
         "record-header.html"
-      ]
+      ],
+      "detached": true
     },
     "forma-recovery-actions": {
       "kind": "root",
@@ -6995,11 +7000,6 @@
     "data-forma-callout": {
       "source": "css",
       "on": {
-        "*": [
-          "caution",
-          "decision",
-          "evidence"
-        ],
         "forma-callout": [
           "caution",
           "decision",
@@ -7191,147 +7191,12 @@
     "data-forma-collapsed": {
       "source": "css",
       "on": {
-        "*": [],
         "forma-split-pane": []
       }
     },
     "data-forma-columns": {
       "source": "css",
       "on": {
-        "*": [
-          "1",
-          "10",
-          "100",
-          "101",
-          "102",
-          "103",
-          "104",
-          "105",
-          "106",
-          "107",
-          "108",
-          "109",
-          "11",
-          "110",
-          "111",
-          "112",
-          "113",
-          "114",
-          "115",
-          "116",
-          "117",
-          "118",
-          "119",
-          "12",
-          "120",
-          "121",
-          "122",
-          "123",
-          "124",
-          "125",
-          "126",
-          "127",
-          "128",
-          "129",
-          "13",
-          "130",
-          "131",
-          "132",
-          "14",
-          "15",
-          "16",
-          "17",
-          "18",
-          "19",
-          "2",
-          "20",
-          "21",
-          "22",
-          "23",
-          "24",
-          "25",
-          "26",
-          "27",
-          "28",
-          "29",
-          "3",
-          "30",
-          "31",
-          "32",
-          "33",
-          "34",
-          "35",
-          "36",
-          "37",
-          "38",
-          "39",
-          "4",
-          "40",
-          "41",
-          "42",
-          "43",
-          "44",
-          "45",
-          "46",
-          "47",
-          "48",
-          "49",
-          "5",
-          "50",
-          "51",
-          "52",
-          "53",
-          "54",
-          "55",
-          "56",
-          "57",
-          "58",
-          "59",
-          "6",
-          "60",
-          "61",
-          "62",
-          "63",
-          "64",
-          "65",
-          "66",
-          "67",
-          "68",
-          "69",
-          "7",
-          "70",
-          "71",
-          "72",
-          "73",
-          "74",
-          "75",
-          "76",
-          "77",
-          "78",
-          "79",
-          "8",
-          "80",
-          "81",
-          "82",
-          "83",
-          "84",
-          "85",
-          "86",
-          "87",
-          "88",
-          "89",
-          "9",
-          "90",
-          "91",
-          "92",
-          "93",
-          "94",
-          "95",
-          "96",
-          "97",
-          "98",
-          "99"
-        ],
         "forma-card-grid": [
           "2",
           "3",
@@ -7487,10 +7352,6 @@
     "data-forma-direction": {
       "source": "css",
       "on": {
-        "*": [
-          "in",
-          "inout"
-        ],
         "forma-diagram-port": [
           "in",
           "inout"
@@ -7514,9 +7375,6 @@
     "data-forma-elevation": {
       "source": "css",
       "on": {
-        "*": [
-          "2"
-        ],
         "forma-surface": [
           "2"
         ]
@@ -7525,10 +7383,6 @@
     "data-forma-emphasis": {
       "source": "css",
       "on": {
-        "*": [
-          "intensified",
-          "muted"
-        ],
         "forma-character-grid": [
           "intensified",
           "muted"
@@ -7538,9 +7392,6 @@
     "data-forma-extent": {
       "source": "css",
       "on": {
-        "*": [
-          "region"
-        ],
         "forma-startup": [
           "region"
         ]
@@ -7557,9 +7408,6 @@
     "data-forma-group": {
       "source": "css",
       "on": {
-        "*": [
-          "lane"
-        ],
         "forma-diagram-group": [
           "lane"
         ]
@@ -7861,10 +7709,6 @@
     "data-forma-line": {
       "source": "css",
       "on": {
-        "*": [
-          "dashed",
-          "dotted"
-        ],
         "forma-diagram-connector": [
           "dashed",
           "dotted"
@@ -7895,7 +7739,6 @@
     "data-forma-motion-entry": {
       "source": "css",
       "on": {
-        "*": [],
         "forma-alert": [
           ""
         ],
@@ -7914,11 +7757,7 @@
     "data-forma-motion-weight": {
       "source": "css",
       "on": {
-        "*": [
-          "heavy",
-          "light",
-          "standard"
-        ],
+        "*": [],
         "forma-alert": [
           "heavy",
           "light",
@@ -8029,9 +7868,6 @@
     "data-forma-narrow": {
       "source": "css",
       "on": {
-        "*": [
-          "reflow"
-        ],
         "forma-character-grid": [
           "contained",
           "reflow"
@@ -8041,9 +7877,6 @@
     "data-forma-nav": {
       "source": "css",
       "on": {
-        "*": [
-          "disclosure"
-        ],
         "forma-site-header": [
           "disclosure"
         ]
@@ -8060,9 +7893,6 @@
     "data-forma-profile": {
       "source": "css",
       "on": {
-        "*": [
-          "ibm-3270"
-        ],
         "forma-character-grid": [
           "ibm-3270"
         ]
@@ -8081,7 +7911,6 @@
     "data-forma-resizable": {
       "source": "css",
       "on": {
-        "*": [],
         "forma-split-pane": [
           ""
         ]
@@ -8090,9 +7919,6 @@
     "data-forma-reveal": {
       "source": "css",
       "on": {
-        "*": [
-          "sequential"
-        ],
         "forma-character-grid": [
           "sequential"
         ]
@@ -8101,58 +7927,6 @@
     "data-forma-reveal-rows": {
       "source": "css",
       "on": {
-        "*": [
-          "1",
-          "10",
-          "11",
-          "12",
-          "13",
-          "14",
-          "15",
-          "16",
-          "17",
-          "18",
-          "19",
-          "2",
-          "20",
-          "21",
-          "22",
-          "23",
-          "24",
-          "25",
-          "26",
-          "27",
-          "28",
-          "29",
-          "3",
-          "30",
-          "31",
-          "32",
-          "33",
-          "34",
-          "35",
-          "36",
-          "37",
-          "38",
-          "39",
-          "4",
-          "40",
-          "41",
-          "42",
-          "43",
-          "44",
-          "45",
-          "46",
-          "47",
-          "48",
-          "49",
-          "5",
-          "50",
-          "6",
-          "7",
-          "8",
-          "9"
-        ],
         "forma-character-grid": [
           "1",
           "10",
@@ -8210,7 +7984,6 @@
     "data-forma-reveal-run": {
       "source": "css",
       "on": {
-        "*": [],
         "forma-character-grid": [
           ""
         ]
@@ -8302,58 +8075,6 @@
     "data-forma-rows": {
       "source": "css",
       "on": {
-        "*": [
-          "1",
-          "10",
-          "11",
-          "12",
-          "13",
-          "14",
-          "15",
-          "16",
-          "17",
-          "18",
-          "19",
-          "2",
-          "20",
-          "21",
-          "22",
-          "23",
-          "24",
-          "25",
-          "26",
-          "27",
-          "28",
-          "29",
-          "3",
-          "30",
-          "31",
-          "32",
-          "33",
-          "34",
-          "35",
-          "36",
-          "37",
-          "38",
-          "39",
-          "4",
-          "40",
-          "41",
-          "42",
-          "43",
-          "44",
-          "45",
-          "46",
-          "47",
-          "48",
-          "49",
-          "5",
-          "50",
-          "6",
-          "7",
-          "8",
-          "9"
-        ],
         "forma-character-grid": [
           "1",
           "10",
@@ -8411,10 +8132,6 @@
     "data-forma-scheme": {
       "source": "css",
       "on": {
-        "*": [
-          "dark",
-          "light"
-        ],
         "forma-app-identity": [
           "dark",
           "light"
@@ -8425,13 +8142,7 @@
       "source": "css",
       "on": {
         "*": [
-          "blocking",
-          "critical",
-          "diagnostic",
           "error",
-          "information",
-          "success",
-          "validation",
           "warning"
         ],
         "forma-alert": [
@@ -8475,13 +8186,6 @@
     "data-forma-shape": {
       "source": "css",
       "on": {
-        "*": [
-          "diamond",
-          "ellipse",
-          "pill",
-          "rounded",
-          "square"
-        ],
         "forma-avatar": [
           "square"
         ],
@@ -8496,12 +8200,6 @@
     "data-forma-side": {
       "source": "css",
       "on": {
-        "*": [
-          "bottom",
-          "left",
-          "right",
-          "top"
-        ],
         "forma-diagram-port": [
           "bottom",
           "left",
@@ -8517,14 +8215,6 @@
     "data-forma-size": {
       "source": "css",
       "on": {
-        "*": [
-          "16",
-          "24",
-          "32",
-          "64",
-          "large",
-          "small"
-        ],
         "forma-app-identity": [
           "16",
           "24",
@@ -8549,9 +8239,6 @@
     "data-forma-speaker": {
       "source": "css",
       "on": {
-        "*": [
-          "assistant"
-        ],
         "forma-turn": [
           "assistant",
           "user"
@@ -8562,20 +8249,9 @@
       "source": "css",
       "on": {
         "*": [
-          "accepted",
-          "certified",
-          "closing",
-          "conflict",
           "failed",
           "idle",
-          "inhibited",
-          "invalid",
-          "last-synchronization-failed",
-          "missing",
-          "slow",
-          "timed-out",
-          "unavailable",
-          "unknown"
+          "timed-out"
         ],
         "forma-allocation": [
           "invalid",
@@ -8623,19 +8299,6 @@
     "data-forma-status": {
       "source": "css",
       "on": {
-        "*": [
-          "active",
-          "blocked",
-          "cancelled",
-          "danger",
-          "failed",
-          "info",
-          "pending",
-          "skipped",
-          "success",
-          "waiting",
-          "warning"
-        ],
         "forma-badge": [
           "danger",
           "info",
@@ -8661,10 +8324,6 @@
     "data-forma-status-rows": {
       "source": "css",
       "on": {
-        "*": [
-          "1",
-          "2"
-        ],
         "forma-character-grid": [
           "1",
           "2"
@@ -8674,18 +8333,12 @@
     "data-forma-striped": {
       "source": "css",
       "on": {
-        "*": [],
         "forma-table": []
       }
     },
     "data-forma-surface": {
       "source": "css",
       "on": {
-        "*": [
-          "chrome",
-          "raised",
-          "sunken"
-        ],
         "forma-surface": [
           "chrome",
           "raised",
@@ -8772,12 +8425,6 @@
     "data-forma-value-state": {
       "source": "css",
       "on": {
-        "*": [
-          "invalid",
-          "source-bound",
-          "unavailable",
-          "unknown"
-        ],
         "forma-diagram-value-state": [
           "invalid",
           "source-bound",
@@ -8789,13 +8436,6 @@
     "data-forma-variant": {
       "source": "css",
       "on": {
-        "*": [
-          "action",
-          "destructive",
-          "editorial",
-          "primary",
-          "sentence"
-        ],
         "forma-button": [
           "destructive",
           "primary"
@@ -8817,28 +8457,14 @@
     "data-forma-verify": {
       "source": "css",
       "on": {
-        "*": [
-          "true"
-        ],
         "forma-critical-value": [
           "true"
         ]
       }
     },
-    "data-forma-view-transitions": {
-      "source": "css",
-      "on": {
-        "*": []
-      }
-    },
     "data-forma-width": {
       "source": "css",
       "on": {
-        "*": [
-          "max",
-          "narrow",
-          "wide"
-        ],
         "forma-container": [
           "max",
           "narrow",
@@ -8943,12 +8569,10 @@
     ],
     "--forma-diagram-x": [
       "forma-diagram",
-      "forma-diagram-connector",
       "forma-diagram-node"
     ],
     "--forma-diagram-y": [
       "forma-diagram",
-      "forma-diagram-connector",
       "forma-diagram-node"
     ],
     "--forma-drag-y": [

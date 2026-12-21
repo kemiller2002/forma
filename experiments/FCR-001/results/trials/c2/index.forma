@@ -1,0 +1,29 @@
+<page title="Forma Studio | Echelon Foundry" description="Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification." lang="en" theme="dark" brand="echelon">
+<skip-link href="#main-content">Skip to content</skip-link>
+<site-header mark="EF" name="Echelon / Foundry" href="#top" tagline="Forma Studio">
+  <nav-link href="#why">Why</nav-link>
+  <nav-link href="https://forma.echelonfoundry.com/" variant="action">Forma ↗</nav-link>
+</site-header>
+<site-main id="main-content">
+  <hero id="top" title-id="top-title" eyebrow="Visual application specification" lead="Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification.">
+    <fragment slot="title">Design the application.<br><em>Specify the implementation.</em></fragment>
+    <actions>
+      <link-button href="#why" variant="primary">See how it works</link-button>
+      <link-button href="https://github.com/kemiller2002/forma-studio">View source ↗</link-button>
+    </actions>
+    <facts>
+      <fact term="Artifact">Typed project specification</fact>
+      <fact term="Canvas">Real Forma HTML + CSS</fact>
+      <fact term="Application authority">F# + Ordo</fact>
+      <fact term="Browser boundary">Limen</fact>
+    </facts>
+  </hero>
+  <band id="why" title-id="why-title" tone="inverse" eyebrow="Why this exists" title="Stop handing implementation teams a picture of an application." intro="A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit.">
+    <card-grid label="Why Forma Studio exists" columns="3">
+      <card eyebrow="01" title="Real components"><p>The preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy.</p></card>
+      <card eyebrow="02" title="Linked pages"><p>Pages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists.</p></card>
+      <card eyebrow="03" title="Machine-readable handoff"><p>The saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation.</p></card>
+    </card-grid>
+  </band>
+</site-main>
+</page>

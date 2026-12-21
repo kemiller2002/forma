@@ -16,10 +16,10 @@ const index = buildHookIndex(sources.map(read).join("\n"));
 const attributes = [...index.byRoot.values()].flatMap(entry =>
   entry.attributes.map(attribute => ({ root: entry.root, name: attribute.name, values: attribute.values })));
 
-// Attribute selectors that stand apart from a component class (document theme,
+// Attribute selectors that do not follow a class, attribute or pseudo-class in their compound (document theme,
 // brand, tone and similar) are legal on any element: root "*".
 const css = sources.map(read).join("\n");
-const globalAttributes = [...css.matchAll(/\[(data-forma-[a-z0-9-]+)(?:[~|^$*]?=["']?([^"'\]]+)["']?)?\]/g)]
+const globalAttributes = [...css.matchAll(/(?<![\w\])-])\[(data-forma-[a-z0-9-]+)(?:[~|^$*]?=["']?([^"'\]]+)["']?)?\]/g)]
   .map(match => ({ root: "*", name: match[1], values: match[2] ? [match[2]] : [] }));
 
 const properties = [...index.byRoot.values()].flatMap(entry =>

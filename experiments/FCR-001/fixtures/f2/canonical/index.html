@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | HelixNote</title>
+<link rel="stylesheet" href="assets/forma/forma-all.css">
+<link rel="stylesheet" href="assets/theme/echelon.css">
+<link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+<link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+<a class="forma-skip-link" href="#main-content">Skip to main content</a>
+<div class="forma-visually-hidden" aria-live="polite" aria-atomic="true" data-text="announcement"></div>
+<main class="forma-focus-stage" id="main-content" tabindex="-1">
+  <template data-if="checking">
+    <p class="forma-spinner" role="status"><span class="forma-spinner__indicator" aria-hidden="true"></span><span class="forma-spinner__label">Checking your session</span></p>
+  </template>
+  <template data-if="signedOut">
+    <section class="forma-surface" aria-labelledby="sign-in-title">
+      <div class="forma-stack">
+        <h1 id="sign-in-title">HelixNote</h1>
+        <p>Sign in to access your health information</p>
+        <template data-if="signInFailed">
+          <div class="forma-alert" role="alert">
+            <div class="forma-alert__icon" aria-hidden="true">!</div>
+            <div><h2 class="forma-alert__title">Sign-in did not complete</h2><p data-text="signInMessage"></p></div>
+            <button type="button" data-event="signin:retry">Try again</button>
+          </div>
+        </template>
+        <form class="forma-form" data-event="signin:submit" aria-labelledby="sign-in-title">
+          <div class="forma-field">
+            <label class="forma-field__label" for="sign-in-email">Email address (required)</label>
+            <span class="forma-field__description" id="sign-in-email-description">We send a one-time sign-in link to this address.</span>
+            <input type="email" id="sign-in-email" name="email" required autocomplete="email" inputmode="email" aria-describedby="sign-in-email-description sign-in-email-error">
+            <p class="forma-validation-message forma-validation-message--when-invalid" id="sign-in-email-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>Enter an email address such as name@example.org.</p>
+          </div>
+          <div class="forma-actions"><button type="submit" data-bind-disabled="signInPending">Send sign-in link</button></div>
+        </form>
+        <ul class="forma-cluster" aria-label="Other ways to sign in">
+          <template data-each="providers" data-key="id">
+            <li><a class="forma-button" data-bind-href="url" data-text="label"></a></li>
+          </template>
+        </ul>
+      </div>
+    </section>
+  </template>
+</main>
+<script type="module" src="assets/limen/kernel.js"></script>
+</body>
+</html>

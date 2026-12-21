@@ -2,7 +2,7 @@
   "schema": "forma.presentation-policy/1",
   "registry": {
     "forma": "1.6.0",
-    "sha256": "a2186d7551da27ca148fd9b14c72a60e8887122e1b5fae9663fe80cbf4212bf3"
+    "sha256": "e0f382d957e88c33ac327eef40267a02e410ff959cd42a5b36cb9837c8152ea8"
   },
   "stylesheets": [
     {

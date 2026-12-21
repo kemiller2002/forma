@@ -1,0 +1,22 @@
+{
+  "schema": "forma.diagnostics/1",
+  "tool": "forma-presentation 0.1.0",
+  "errors": 1,
+  "warnings": 0,
+  "diagnostics": [
+    {
+      "id": "FORMA-P023",
+      "severity": "error",
+      "file": "/tmp/claude-0/s/439161133636/scratchpad/trials/a1/index.html",
+      "line": 16,
+      "column": 9,
+      "path": "html \u003E body.forma-site \u003E header.forma-site-header \u003E div.forma-site-header__inner \u003E div.forma-site-header__identity \u003E a.forma-site-header__brand",
+      "contract": "forma/accessibility-obligations",
+      "message": "href refers to \u0027top\u0027, which does not exist in this document.",
+      "fix": "Point at an existing id.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    }
+  ]
+}

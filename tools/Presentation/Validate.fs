@@ -121,16 +121,19 @@ let private attributeFindings (ctx: Context) (scope: Scope) (el: Element) (roots
                   |> withAlternatives (registry.Attributes |> Map.toList |> List.map fst |> List.filter (fun a -> a.Contains(name.Substring 11) || name.Contains(a.Substring 11)) |> List.truncate 6) ]
             | Some info ->
                 let applicable = ownRoots @ [ "*" ] |> List.choose (fun r -> Map.tryFind r info.Values)
+                // Legal values are the component's own plus the element-independent ones. The
+                // attribute is open (any value) only when no applicable definition enumerates values.
+                let legal = applicable |> List.fold Set.union Set.empty
                 if applicable.IsEmpty then
                     [ finding "FORMA-P011" Error el.Origin scope.Path (contract registry name)
                           (sprintf "'%s' is not defined for %s." name (if ownRoots.IsEmpty then "an element with no Forma class" else String.concat ", " ownRoots))
                           "Put the attribute on a component that defines it."
                       |> withAlternatives (info.Values |> Map.toList |> List.map fst |> List.filter ((<>) "*") |> List.truncate 8) ]
-                elif applicable |> List.exists (fun values -> values.IsEmpty || values.Contains value) then []
+                elif legal.IsEmpty || legal.Contains value then []
                 else
                     [ finding "FORMA-P011" Error el.Origin scope.Path (contract registry name)
                           (sprintf "'%s' is not a legal value of %s here." value name) "Use one of the listed values."
-                      |> withAlternatives (applicable |> List.collect Set.toList |> List.distinct) ]
+                      |> withAlternatives (Set.toList legal) ]
         elif name.StartsWith "data-bind-" then
             let target = name.Substring 10
             if forbiddenBindings.Contains target || target.StartsWith "on" then
@@ -253,7 +256,8 @@ let private semanticFindings (doc: Document) (scope: Scope) (el: Element) : Diag
     image @ name @ duplicate @ dangling @ dead
 
 let rec private walk (ctx: Context) (doc: Document) (scope: Scope) (el: Element) : Diagnostic list =
-    let roots = classes el |> List.filter (fun c -> c.StartsWith "forma-") |> List.map rootOf |> Set.ofList |> Set.union scope.Roots
+    // Only a block or modifier class opens a component; an element class does not place itself.
+    let roots = classes el |> List.filter (fun c -> c.StartsWith "forma-" && not (c.Contains "__")) |> List.map rootOf |> Set.ofList |> Set.union scope.Roots
     let here = { scope with Path = (if scope.Path = "" then segment el else scope.Path + " > " + segment el) }
     let own =
         classFindings ctx here el roots @ attributeFindings ctx here el roots @ limenFindings ctx here el @ assetFindings ctx here el @ semanticFindings doc here el
