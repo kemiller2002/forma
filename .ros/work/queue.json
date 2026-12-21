@@ -2092,10 +2092,10 @@
       "description": null,
       "tags": [],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-12-21T12:38:21.000Z",
-      "updatedAt": "2026-12-21T13:34:54.000Z",
+      "updatedAt": "2026-12-21T13:35:35.000Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",

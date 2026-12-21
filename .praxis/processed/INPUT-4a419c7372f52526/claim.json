@@ -1,7 +1,7 @@
 {
   "schema": "praxis.inbox-claim/1",
   "claimId": "INPUT-4a419c7372f52526",
-  "state": "claimed",
+  "state": "completed",
   "source": {
     "path": ".praxis/inbox/documents/2026-12-21-forma-compiler-readiness-breadth-amendment.md",
     "fileName": "2026-12-21-forma-compiler-readiness-breadth-amendment.md",
@@ -36,7 +36,7 @@
     }
   ],
   "noDerivationReason": null,
-  "closedAt": null,
+  "closedAt": "2026-12-21T13:35:35.693Z",
   "releaseReason": null,
   "rejectionReason": null
 }
