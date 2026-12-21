@@ -170,6 +170,20 @@
           "operations": [
             "created"
           ]
+        },
+        "EXE-20261221T083733795Z-89ff9d95": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-12-21T08:37:34.760Z",
+          "operations": [
+            "modified"
+          ],
+          "reason": "Owner accepted the decision in the working session on 2026-12-21; status draft to accepted"
         }
       }
     },
@@ -180,7 +194,7 @@
       "research/requirements/RQ-FORMA-2026-A005--compiler-readiness-and-presentation-enforcement.md",
       "docs/decisions/ADR-0002-zero-runtime-html-css-components.md"
     ],
-    "status": "draft",
+    "status": "accepted",
     "superseded_by": [],
     "supersedes": [],
     "tags": [

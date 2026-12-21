@@ -4,7 +4,7 @@
   "repository": "echelon-design-system",
   "actor": "claude-code",
   "startedAt": "2026-09-22T05:56:29.390Z",
-  "updatedAt": "2026-12-21T08:37:32.000Z",
+  "updatedAt": "2026-12-21T09:07:18.000Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -4521,13 +4521,28 @@
     {
       "id": "WI-0081",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-21T08:37:32.000Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/marketing/layouts.css"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/section-bleed.spec.mjs"
+        },
+        {
+          "type": "report",
+          "path": "experiments/FCR-001/REPORT.md"
+        }
+      ],
+      "updatedAt": "2026-12-21T09:07:18.000Z",
       "telemetryExecutionIds": [
         "EXE-20261221T083733795Z-89ff9d95"
-      ]
+      ],
+      "completedAt": "2026-12-21T09:07:18.000Z",
+      "conclusion": "Added opt-in full-bleed band. Split heading and grid backdrop already existed; neutral primary action is a recorded design decision and was not changed. Not versioned or released."
     }
   ]
 }
