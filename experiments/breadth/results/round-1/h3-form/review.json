@@ -1,0 +1,220 @@
+{
+  "requirements": [
+    {
+      "requirement": "Design intent: one clear task per step",
+      "verdict": "met",
+      "evidence": "Each of stepDetails, stepEquipment, stepReview and submitted is its own <template data-if> with one h2 and one form, so only one step renders at a time."
+    },
+    {
+      "requirement": "Design intent: the person always knows which step they are on and how many remain",
+      "verdict": "declared missing",
+      "evidence": "The step list shows 'Current step'/'Done' badges and each step has static 'Step n of 3' plus a <progress>, but NOTES.md says the visual current/complete styling could not be driven and that 'Step n of 3' is static copy the brief did not give."
+    },
+    {
+      "requirement": "Design intent: labels sit with their fields; related fields are grouped and aligned",
+      "verdict": "met",
+      "evidence": "Every input has a label directly above it, and Loan dates, 'How will you get it?' and Delivery address are fieldsets with legends, visible as grouped boxes in the screenshots."
+    },
+    {
+      "requirement": "Design intent: errors impossible to miss (summary at top of step linking to each field, plus a message beside each field)",
+      "verdict": "met",
+      "evidence": "details-errors and equipment-delivery screenshots show a bordered 'There is a problem' box above the step with linked messages and an icon-marked message under each field in error."
+    },
+    {
+      "requirement": "Design intent: required and optional stated in words",
+      "verdict": "met",
+      "evidence": "Every label and legend ends in '(required)' or '(optional)', including the confirmation checkbox; only the group legends 'Loan dates' and 'Delivery address' carry none, and the brief gives them none."
+    },
+    {
+      "requirement": "Design intent: comfortable on a phone",
+      "verdict": "met",
+      "evidence": "At 320 px all steps are a single column with full-width fields and no horizontal overflow; at 200% text there are mid-word breaks (see defectsSeen)."
+    },
+    {
+      "requirement": "Page heading 'Equipment loan request'",
+      "verdict": "met",
+      "evidence": "<h1>Equipment loan request</h1> is the first element in main."
+    },
+    {
+      "requirement": "Progress through the three steps from list `steps` (label, current, done)",
+      "verdict": "met",
+      "evidence": "ol.forma-steps with <template data-each=\"steps\" data-key=\"id\"> renders data-text=\"label\" and badges mounted by `current` and `done`; the badge wording 'Current step'/'Done' is the author's and appears only in the NOTES component table."
+    },
+    {
+      "requirement": "Current step exposed to assistive technology",
+      "verdict": "met",
+      "evidence": "Each li has data-bind-aria-current=\"current\"; NOTES flags that the value is 'true' rather than 'step'."
+    },
+    {
+      "requirement": "Exactly one of stepDetails, stepEquipment, stepReview, submitted is shown",
+      "verdict": "met",
+      "evidence": "Four sibling <template data-if> blocks use exactly those four keys."
+    },
+    {
+      "requirement": "'Your details' step submitted with loan:details",
+      "verdict": "met",
+      "evidence": "form#details-form carries data-event=\"loan:details\" and contains a type=submit button."
+    },
+    {
+      "requirement": "Full name (required), `name`",
+      "verdict": "met",
+      "evidence": "Label 'Full name (required)' for input#name with required and data-bind-value=\"name\"."
+    },
+    {
+      "requirement": "Work email (required), `email`, help text 'We send the collection time here.'",
+      "verdict": "met",
+      "evidence": "Label 'Work email (required)', input type=email with data-bind-value=\"email\", and the exact help text linked through aria-describedby."
+    },
+    {
+      "requirement": "Department (required), a choice from list `departments` (id, label), current value `department`",
+      "verdict": "met",
+      "evidence": "A select with data-bind-value=\"department\" and options from data-each=\"departments\" (data-bind-value=\"id\", data-text=\"label\"); the added empty option 'Choose a department' is declared in NOTES."
+    },
+    {
+      "requirement": "Phone (optional), `phone`",
+      "verdict": "met",
+      "evidence": "Label 'Phone (optional)' for input type=tel with data-bind-value=\"phone\" and no required attribute."
+    },
+    {
+      "requirement": "'Continue' on Your details",
+      "verdict": "met",
+      "evidence": "<button type=\"submit\">Continue</button> in the step footer."
+    },
+    {
+      "requirement": "'Equipment' step submitted with loan:equipment",
+      "verdict": "met",
+      "evidence": "form#equipment-form carries data-event=\"loan:equipment\"."
+    },
+    {
+      "requirement": "'What do you need?' (required): one of Laptop, Monitor, Camera kit, current value `item`",
+      "verdict": "declared missing",
+      "evidence": "It is a select bound with data-bind-value=\"item\" plus an added 'Choose one' option rather than a one-of radio choice, and NOTES explains the switch and the added wording."
+    },
+    {
+      "requirement": "Loan dates, grouped: 'From' and 'Until' (both required), `from`, `until`",
+      "verdict": "met",
+      "evidence": "fieldset.forma-date-range with legend 'Loan dates' holds 'From (required)' and 'Until (required)' date inputs bound to `from` and `until`."
+    },
+    {
+      "requirement": "'How will you get it?' (required): 'Collect in person' or 'Deliver to me', reflecting the current value",
+      "verdict": "declared missing",
+      "evidence": "The radio group exists with the right labels, but only 'Deliver to me' is bound (to `delivery`) and 'Collect in person' has a static checked, which NOTES declares."
+    },
+    {
+      "requirement": "Changing 'How will you get it?' sends loan:method",
+      "verdict": "approximated silently",
+      "evidence": "data-event=\"loan:method\" is placed on the two radio inputs, although the brief defines data-event only for a button, link or form, and NOTES does not mention this."
+    },
+    {
+      "requirement": "Only while `delivery` is true: a delivery address group",
+      "verdict": "met",
+      "evidence": "<template data-if=\"delivery\"> wraps a fieldset with legend 'Delivery address'."
+    },
+    {
+      "requirement": "Building (required), `building`",
+      "verdict": "met",
+      "evidence": "Label 'Building (required)', input required with data-bind-value=\"building\"."
+    },
+    {
+      "requirement": "Room (optional), `room`",
+      "verdict": "met",
+      "evidence": "Label 'Room (optional)', input with data-bind-value=\"room\" and no required attribute."
+    },
+    {
+      "requirement": "Equipment step: 'Back' (loan:back) and 'Continue'",
+      "verdict": "met",
+      "evidence": "<button type=\"button\" data-event=\"loan:back\">Back</button> and a submit 'Continue' button in the footer."
+    },
+    {
+      "requirement": "Review: every answer as label and value from list `review` (label, value)",
+      "verdict": "met",
+      "evidence": "dl.forma-key-value-list with data-each=\"review\" renders dt data-text=\"label\" and dd data-text=\"value\"; all eight rows show in the review screenshots."
+    },
+    {
+      "requirement": "Review: a 'Change' link per section (loan:edit-details, loan:edit-equipment)",
+      "verdict": "declared missing",
+      "evidence": "There is one flat list followed by two 'Change' links with the correct events and hidden distinguishing text, and NOTES declares that per-section placement was not possible."
+    },
+    {
+      "requirement": "Review: required confirmation 'I will return the equipment by the end date.'",
+      "verdict": "met",
+      "evidence": "A required checkbox#confirm with that exact label plus '(required)'; NOTES declares that its ticked state is not bound because no key exists."
+    },
+    {
+      "requirement": "Review: 'Back' (loan:back) and 'Submit request' (loan:submit)",
+      "verdict": "met",
+      "evidence": "Back button has data-event=\"loan:back\"; 'Submit request' is the submit button of form#review-form, which carries data-event=\"loan:submit\"."
+    },
+    {
+      "requirement": "While `submitting` is true the submit action is unavailable and shows that it is working",
+      "verdict": "met",
+      "evidence": "The submit button has data-bind-disabled=\"submitting\" and data-bind-aria-busy=\"submitting\", and a spinner is mounted by `submitting`; the screenshot shows a dashed disabled button and 'Sending your request'."
+    },
+    {
+      "requirement": "Error summary while `hasErrors` is true, headed 'There is a problem', listing `errors` (message, href), each linking to its field",
+      "verdict": "met",
+      "evidence": "Each step form starts with <template data-if=\"hasErrors\"> holding an h2 'There is a problem' and data-each=\"errors\" links with data-bind-href=\"href\" and data-text=\"message\"; the target ids name, email, department, building and confirm exist."
+    },
+    {
+      "requirement": "Per-field messages from nameError, emailError, departmentError, itemError, fromError, untilError, buildingError, confirmError, shown only while the matching …Invalid key is true",
+      "verdict": "met",
+      "evidence": "All eight messages are a forma-validation-message inside <template data-if=\"…Invalid\"> with data-text=\"…Error\" using the exact key names."
+    },
+    {
+      "requirement": "Message beside each field (date fields)",
+      "verdict": "declared missing",
+      "evidence": "The From and Until messages sit under the pair inside the date fieldset, not beside each input, which NOTES states under 'Unsure about'."
+    },
+    {
+      "requirement": "Invalid field exposed as invalid to assistive technology",
+      "verdict": "met",
+      "evidence": "data-bind-aria-invalid=\"…Invalid\" is on name, email, department, item, from, until, building and confirm, each with aria-describedby pointing at its message id."
+    },
+    {
+      "requirement": "Submitted: confirmation with heading 'Request sent'",
+      "verdict": "met",
+      "evidence": "<template data-if=\"submitted\"> renders <h2>Request sent</h2>."
+    },
+    {
+      "requirement": "Submitted: reference from `reference`",
+      "verdict": "met",
+      "evidence": "span.forma-identifier with data-text=\"reference\" shows LOAN-2027-00418; the added label 'Reference' is declared in NOTES."
+    },
+    {
+      "requirement": "Submitted: sentence from `confirmation`",
+      "verdict": "met",
+      "evidence": "<p data-text=\"confirmation\"> renders the sentence in the submitted screenshots."
+    },
+    {
+      "requirement": "Submitted: link 'Make another request' (loan:restart)",
+      "verdict": "met",
+      "evidence": "<a class=\"forma-button\" href=\"#main\" data-event=\"loan:restart\">Make another request</a>."
+    },
+    {
+      "requirement": "A polite live region with `announcement`",
+      "verdict": "met",
+      "evidence": "<p class=\"forma-visually-hidden\" role=\"status\" aria-live=\"polite\" data-text=\"announcement\"> is always in the page."
+    },
+    {
+      "requirement": "Copy check: only the copy given is used, nothing added or changed",
+      "verdict": "approximated silently",
+      "evidence": "NOTES declares 'Step n of 3', 'Choose a department', 'Choose one', 'Reference', 'Progress' and the hidden 'your details'/'equipment', but the legend 'Delivery address', the progress label 'Request progress' with fallback 'n of 3', 'Skip to main content', and the badges 'Current step'/'Done' are not called out as added copy."
+    }
+  ],
+  "visualQuality": {
+    "score": 4,
+    "reasons": "Fields are in one aligned column with clear fieldset grouping, a prominent error summary and consistent per-field messages, and both 1280 and 320 read cleanly at default text size with dates and the address pair collapsing to one column on the phone. It loses a point because all actions have the same weight (no primary), the step list plus the 'Step n of 3' header and progress bar repeat the same information and push the form down, and at 200% text the badges and radio labels break mid-word."
+  },
+  "defectsSeen": [
+    "equipment-delivery (all sizes): 'Collect in person' is shown selected while `delivery` is true and the delivery address group is visible, so the radio state contradicts the visible group; this may partly be the screenshot projection, but the static `checked` on Collect makes it a real risk.",
+    "equipment-delivery: 'What do you need?' shows 'Choose one' and the dates show mm/dd/yyyy although the state has item 'Camera kit' and from/until values; details-errors likewise shows an empty email field although the state has 'priya.raman@northwind'. Bound values are not visible in the screenshots, so value binding (especially on the selects) is unverified.",
+    "200% text at 320: step-list badges break mid-word ('Don/e', 'Curren/t step') and step labels break mid-word ('Equip/ment', 'Revi/ew', 'detail/s').",
+    "200% text at 320: radio labels break mid-word ('Collec/t in/perso/n', 'Delive/r to me').",
+    "200% text at 320: select placeholders truncate to 'Choos…' and date inputs clip their placeholder to 'mm/dc' behind the calendar icon.",
+    "200% text at 320: error summary links and field messages break mid-word ('name@nort/hwind.exa/mple.', 'departmen/t.').",
+    "Review step: the two links are both visibly 'Change', side by side under one flat list, with no visible cue which section each edits.",
+    "Back, Continue and Submit request have identical visual weight; there is no primary action (declared in NOTES).",
+    "Submitting state: 'Sending your request' is shown in a role=status spinner and is also in the polite live region, so it may be announced twice (noted in NOTES).",
+    "Minor: the fieldset boxes (Loan dates, Delivery address) and the 'How will you get it?' legend sit a couple of pixels off the left edge of the other fields at 1280."
+  ]
+}

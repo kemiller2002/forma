@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service health</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+  <a class="forma-skip-link" href="#main">Skip to main content</a>
+  <main id="main" tabindex="-1">
+    <div class="forma-container" data-forma-width="wide">
+      <div class="forma-stack">
+        <header>
+          <h1>Service health</h1>
+          <p data-text="period"></p>
+        </header>
+
+        <section class="forma-stack" aria-label="Time range and refresh">
+          <fieldset class="forma-field">
+            <legend class="forma-field__label">Time range</legend>
+            <div class="forma-segmented">
+              <label class="forma-segment">
+                <input type="radio" name="range" value="24h" data-bind-checked="range24h" data-event="health:range-24h">
+                <span>24 hours</span>
+              </label>
+              <label class="forma-segment">
+                <input type="radio" name="range" value="7d" data-bind-checked="range7d" data-event="health:range-7d">
+                <span>7 days</span>
+              </label>
+              <label class="forma-segment">
+                <input type="radio" name="range" value="30d" data-bind-checked="range30d" data-event="health:range-30d">
+                <span>30 days</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="forma-actions">
+            <button type="button" data-event="health:refresh" data-bind-disabled="loading">Refresh</button>
+          </div>
+          <p class="forma-freshness" data-text="updated"></p>
+        </section>
+
+        <p class="forma-visually-hidden" aria-live="polite" data-text="announcement"></p>
+
+        <template data-if="loading">
+          <p class="forma-spinner">
+            <span class="forma-spinner__indicator" aria-hidden="true"></span>
+            <span class="forma-spinner__label">Loading service health</span>
+          </p>
+        </template>
+
+        <template data-if="failed">
+          <div class="forma-alert" role="alert">
+            <div class="forma-alert__icon" aria-hidden="true">!</div>
+            <div>
+              <p data-text="failureMessage"></p>
+            </div>
+            <button type="button" data-event="health:retry">Try again</button>
+          </div>
+        </template>
+
+        <template data-if="ready">
+          <div class="forma-stack">
+            <template data-if="partial">
+              <p class="forma-inline-message" data-forma-status="warning" data-text="partialMessage"></p>
+            </template>
+
+            <section class="forma-section" aria-label="Headline numbers">
+              <ul class="forma-grid" role="list">
+                <template data-each="metrics" data-key="id">
+                  <li>
+                    <article class="forma-metric-card">
+                      <div class="forma-metric-card__label" data-text="label"></div>
+                      <div class="forma-metric-card__value" data-bind-hidden="unavailable"><span data-text="value"></span> <span data-text="unit"></span></div>
+                      <div class="forma-metric-card__context" data-bind-hidden="unavailable">
+                        <p>Direction: <strong data-text="direction"></strong></p>
+                        <p data-text="change"></p>
+                      </div>
+                      <template data-if="unavailable">
+                        <p class="forma-inline-message" data-text="reason"></p>
+                      </template>
+                      <div class="forma-metric-card__context"><span class="forma-status-lozenge">Status: <span data-text="status"></span></span></div>
+                    </article>
+                  </li>
+                </template>
+              </ul>
+            </section>
+
+            <section class="forma-section" aria-labelledby="requests-title">
+              <h2 id="requests-title">Requests per day</h2>
+              <div class="forma-table-region" role="region" aria-labelledby="requests-caption" tabindex="0">
+                <table class="forma-table">
+                  <caption id="requests-caption">Requests for each day</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Day</th>
+                      <th scope="col" data-forma-align="end">Requests</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <template data-each="series" data-key="id">
+                      <tr>
+                        <th scope="row" data-text="day"></th>
+                        <td data-forma-align="end" data-text="requests"></td>
+                      </tr>
+                    </template>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="forma-section" aria-labelledby="endpoints-title">
+              <h2 id="endpoints-title">Slowest endpoints</h2>
+              <div class="forma-table-region" role="region" aria-labelledby="endpoints-caption" tabindex="0">
+                <table class="forma-table">
+                  <caption id="endpoints-caption">Slowest endpoints by 95th percentile latency</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Path</th>
+                      <th scope="col" data-forma-align="end">Requests</th>
+                      <th scope="col" data-forma-align="end">p95 (ms)</th>
+                      <th scope="col" data-forma-align="end">Error rate (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <template data-each="endpoints" data-key="id">
+                      <tr>
+                        <th scope="row" data-text="path"></th>
+                        <td data-forma-align="end" data-text="requests"></td>
+                        <td data-forma-align="end" data-text="p95"></td>
+                        <td data-forma-align="end" data-text="errorRate"></td>
+                      </tr>
+                    </template>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </template>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

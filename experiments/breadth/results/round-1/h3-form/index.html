@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equipment loan request</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+  <a class="forma-skip-link" href="#main">Skip to main content</a>
+  <main id="main" tabindex="-1">
+    <div class="forma-container" data-forma-width="narrow">
+      <div class="forma-stack">
+        <h1>Equipment loan request</h1>
+
+        <nav aria-label="Progress">
+          <ol class="forma-steps" role="list">
+            <template data-each="steps" data-key="id">
+              <li data-bind-aria-current="current">
+                <span data-text="label"></span>
+                <template data-if="current"><span class="forma-badge">Current step</span></template>
+                <template data-if="done"><span class="forma-badge" data-forma-status="success">Done</span></template>
+              </li>
+            </template>
+          </ol>
+        </nav>
+
+        <template data-if="stepDetails">
+          <form class="forma-form" id="details-form" method="post" action="#main" novalidate aria-labelledby="details-title" data-event="loan:details">
+          <template data-if="hasErrors">
+            <div class="forma-validation-summary" role="alert" tabindex="-1" aria-labelledby="details-errors-title">
+              <div class="forma-validation-summary__icon" aria-hidden="true">!</div>
+              <div>
+                <h2 class="forma-validation-summary__title" id="details-errors-title">There is a problem</h2>
+                <ul class="forma-validation-summary__list">
+                  <template data-each="errors" data-key="id">
+                    <li><a data-bind-href="href" data-text="message"></a></li>
+                  </template>
+                </ul>
+              </div>
+            </div>
+          </template>
+            <section class="forma-wizard" aria-labelledby="details-title">
+              <header class="forma-wizard__header">
+                <div><span class="forma-wizard__position">Step 1 of 3</span><h2 id="details-title">Your details</h2></div>
+                <progress value="1" max="3" aria-label="Request progress">1 of 3</progress>
+              </header>
+              <div class="forma-wizard__body">
+                <div class="forma-stack">
+                  <div class="forma-field">
+                    <label class="forma-field__label" for="name">Full name (required)</label>
+                    <input type="text" id="name" name="name" required autocomplete="name" data-bind-value="name" data-bind-aria-invalid="nameInvalid" aria-describedby="name-error">
+                    <template data-if="nameInvalid">
+                      <p class="forma-validation-message" id="name-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="nameError"></span></p>
+                    </template>
+                  </div>
+
+                  <div class="forma-field">
+                    <label class="forma-field__label" for="email">Work email (required)</label>
+                    <span class="forma-field__description" id="email-description">We send the collection time here.</span>
+                    <input type="email" id="email" name="email" required autocomplete="email" inputmode="email" data-bind-value="email" data-bind-aria-invalid="emailInvalid" aria-describedby="email-description email-error">
+                    <template data-if="emailInvalid">
+                      <p class="forma-validation-message" id="email-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="emailError"></span></p>
+                    </template>
+                  </div>
+
+                  <div class="forma-field">
+                    <label class="forma-select-field">
+                      <span class="forma-field__label">Department (required)</span>
+                      <span class="forma-select" data-forma-motion-weight="standard">
+                        <select class="forma-select__input" id="department" name="department" required autocomplete="organization" data-bind-value="department" data-bind-aria-invalid="departmentInvalid" aria-describedby="department-error">
+                          <option value="">Choose a department</option>
+                          <template data-each="departments" data-key="id">
+                            <option data-bind-value="id" data-text="label"></option>
+                          </template>
+                        </select>
+                        <span class="forma-select__indicator" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <template data-if="departmentInvalid">
+                      <p class="forma-validation-message" id="department-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="departmentError"></span></p>
+                    </template>
+                  </div>
+
+                  <div class="forma-field">
+                    <label class="forma-field__label" for="phone">Phone (optional)</label>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" data-bind-value="phone">
+                  </div>
+                </div>
+              </div>
+              <footer class="forma-wizard__actions">
+                <button type="submit">Continue</button>
+              </footer>
+            </section>
+          </form>
+        </template>
+
+        <template data-if="stepEquipment">
+          <form class="forma-form" id="equipment-form" method="post" action="#main" novalidate aria-labelledby="equipment-title" data-event="loan:equipment">
+          <template data-if="hasErrors">
+            <div class="forma-validation-summary" role="alert" tabindex="-1" aria-labelledby="equipment-errors-title">
+              <div class="forma-validation-summary__icon" aria-hidden="true">!</div>
+              <div>
+                <h2 class="forma-validation-summary__title" id="equipment-errors-title">There is a problem</h2>
+                <ul class="forma-validation-summary__list">
+                  <template data-each="errors" data-key="id">
+                    <li><a data-bind-href="href" data-text="message"></a></li>
+                  </template>
+                </ul>
+              </div>
+            </div>
+          </template>
+            <section class="forma-wizard" aria-labelledby="equipment-title">
+              <header class="forma-wizard__header">
+                <div><span class="forma-wizard__position">Step 2 of 3</span><h2 id="equipment-title">Equipment</h2></div>
+                <progress value="2" max="3" aria-label="Request progress">2 of 3</progress>
+              </header>
+              <div class="forma-wizard__body">
+                <div class="forma-stack">
+                  <div class="forma-field">
+                    <label class="forma-select-field">
+                      <span class="forma-field__label">What do you need? (required)</span>
+                      <span class="forma-select" data-forma-motion-weight="standard">
+                        <select class="forma-select__input" id="item" name="item" required data-bind-value="item" data-bind-aria-invalid="itemInvalid" aria-describedby="item-error">
+                          <option value="">Choose one</option>
+                          <option value="Laptop">Laptop</option>
+                          <option value="Monitor">Monitor</option>
+                          <option value="Camera kit">Camera kit</option>
+                        </select>
+                        <span class="forma-select__indicator" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <template data-if="itemInvalid">
+                      <p class="forma-validation-message" id="item-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="itemError"></span></p>
+                    </template>
+                  </div>
+
+                  <fieldset class="forma-date-range">
+                    <legend>Loan dates</legend>
+                    <div class="forma-date-range__fields">
+                      <label>From (required) <input type="date" id="from" name="from" required data-bind-value="from" data-bind-aria-invalid="fromInvalid" aria-describedby="from-error"></label>
+                      <span class="forma-date-range__separator" aria-hidden="true">→</span>
+                      <label>Until (required) <input type="date" id="until" name="until" required data-bind-value="until" data-bind-aria-invalid="untilInvalid" aria-describedby="until-error"></label>
+                    </div>
+                    <template data-if="fromInvalid">
+                      <p class="forma-validation-message" id="from-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="fromError"></span></p>
+                    </template>
+                    <template data-if="untilInvalid">
+                      <p class="forma-validation-message" id="until-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="untilError"></span></p>
+                    </template>
+                  </fieldset>
+
+                  <fieldset class="forma-choice-group">
+                    <legend class="forma-choice-group__legend">How will you get it? (required)</legend>
+                    <label class="forma-choice">
+                      <input type="radio" id="method-collect" name="method" value="collect" required checked data-event="loan:method">
+                      <span class="forma-choice__content"><strong>Collect in person</strong></span>
+                    </label>
+                    <label class="forma-choice">
+                      <input type="radio" id="method-deliver" name="method" value="deliver" data-bind-checked="delivery" data-event="loan:method">
+                      <span class="forma-choice__content"><strong>Deliver to me</strong></span>
+                    </label>
+                  </fieldset>
+
+                  <template data-if="delivery">
+                    <fieldset class="forma-field">
+                      <legend class="forma-field__label">Delivery address</legend>
+                      <div class="forma-form-row">
+                        <div class="forma-field">
+                          <label class="forma-field__label" for="building">Building (required)</label>
+                          <input type="text" id="building" name="building" required data-bind-value="building" data-bind-aria-invalid="buildingInvalid" aria-describedby="building-error">
+                          <template data-if="buildingInvalid">
+                            <p class="forma-validation-message" id="building-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="buildingError"></span></p>
+                          </template>
+                        </div>
+                        <div class="forma-field">
+                          <label class="forma-field__label" for="room">Room (optional)</label>
+                          <input type="text" id="room" name="room" data-bind-value="room">
+                        </div>
+                      </div>
+                    </fieldset>
+                  </template>
+                </div>
+              </div>
+              <footer class="forma-wizard__actions">
+                <button type="button" data-event="loan:back">Back</button>
+                <button type="submit">Continue</button>
+              </footer>
+            </section>
+          </form>
+        </template>
+
+        <template data-if="stepReview">
+          <form class="forma-form" id="review-form" method="post" action="#main" novalidate aria-labelledby="review-title" data-event="loan:submit">
+          <template data-if="hasErrors">
+            <div class="forma-validation-summary" role="alert" tabindex="-1" aria-labelledby="review-errors-title">
+              <div class="forma-validation-summary__icon" aria-hidden="true">!</div>
+              <div>
+                <h2 class="forma-validation-summary__title" id="review-errors-title">There is a problem</h2>
+                <ul class="forma-validation-summary__list">
+                  <template data-each="errors" data-key="id">
+                    <li><a data-bind-href="href" data-text="message"></a></li>
+                  </template>
+                </ul>
+              </div>
+            </div>
+          </template>
+            <section class="forma-wizard" aria-labelledby="review-title">
+              <header class="forma-wizard__header">
+                <div><span class="forma-wizard__position">Step 3 of 3</span><h2 id="review-title">Review</h2></div>
+                <progress value="3" max="3" aria-label="Request progress">3 of 3</progress>
+              </header>
+              <div class="forma-wizard__body">
+                <div class="forma-stack">
+                  <dl class="forma-key-value-list">
+                    <template data-each="review" data-key="id">
+                      <div><dt data-text="label"></dt><dd data-text="value"></dd></div>
+                    </template>
+                  </dl>
+
+                  <div class="forma-actions">
+                    <a class="forma-button" href="#main" data-event="loan:edit-details">Change<span class="forma-visually-hidden"> your details</span></a>
+                    <a class="forma-button" href="#main" data-event="loan:edit-equipment">Change<span class="forma-visually-hidden"> equipment</span></a>
+                  </div>
+
+                  <div class="forma-field">
+                    <label class="forma-checkbox" data-forma-motion-weight="standard">
+                      <input class="forma-checkbox__input" type="checkbox" id="confirm" name="confirm" value="yes" required data-bind-aria-invalid="confirmInvalid" aria-describedby="confirm-error">
+                      <span class="forma-checkbox__box" aria-hidden="true"></span>
+                      <span class="forma-checkbox__text">
+                        <span class="forma-checkbox__label">I will return the equipment by the end date. (required)</span>
+                      </span>
+                    </label>
+                    <template data-if="confirmInvalid">
+                      <p class="forma-validation-message" id="confirm-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="confirmError"></span></p>
+                    </template>
+                  </div>
+
+                  <template data-if="submitting">
+                    <p class="forma-spinner" role="status">
+                      <span class="forma-spinner__indicator" aria-hidden="true"></span>
+                      <span class="forma-spinner__label" data-text="announcement"></span>
+                    </p>
+                  </template>
+                </div>
+              </div>
+              <footer class="forma-wizard__actions">
+                <button type="button" data-event="loan:back">Back</button>
+                <button type="submit" data-bind-disabled="submitting" data-bind-aria-busy="submitting">Submit request</button>
+              </footer>
+            </section>
+          </form>
+        </template>
+
+        <template data-if="submitted">
+          <section class="forma-stack" aria-labelledby="submitted-title">
+            <h2 id="submitted-title">Request sent</h2>
+            <dl class="forma-key-value-list">
+              <div><dt>Reference</dt><dd><span class="forma-identifier" data-text="reference"></span></dd></div>
+            </dl>
+            <p data-text="confirmation"></p>
+            <div class="forma-actions">
+              <a class="forma-button" href="#main" data-event="loan:restart">Make another request</a>
+            </div>
+          </section>
+        </template>
+
+        <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

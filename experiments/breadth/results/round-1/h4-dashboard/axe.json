@@ -1,0 +1,42 @@
+[
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//states/failed.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//states/failed.json",
+    "width": 1280,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//states/loading.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//states/loading.json",
+    "width": 1280,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//states/partial.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//states/partial.json",
+    "width": 1280,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//states/ready.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//states/ready.json",
+    "width": 1280,
+    "violations": []
+  }
+]

@@ -1,0 +1,617 @@
+{
+  "engine": "stand-in transport returning the state file as the projection",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "textScale": "200% is the root font size doubled",
+  "runs": [
+    {
+      "state": "empty",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "members-search=zzyzx",
+              "status=All"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Suspend selected",
+              "Remove selected",
+              "Previous",
+              "Next"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "members-search=zzyzx",
+              "status=All"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Suspend selected",
+              "Remove selected",
+              "Previous",
+              "Next"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "members-search=zzyzx",
+              "status=All"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Suspend selected",
+              "Remove selected",
+              "Previous",
+              "Next"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "members-search=zzyzx",
+              "status=All"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Suspend selected",
+              "Remove selected",
+              "Previous",
+              "Next"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "failed",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "members-search=",
+              "status=All"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Suspend selected",
+              "Remove selected",
+              "Previous",
+              "Next"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "members-search=",
+              "status=All"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Suspend selected",
+              "Remove selected",
+              "Previous",
+              "Next"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "members-search=",
+              "status=All"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Suspend selected",
+              "Remove selected",
+              "Previous",
+              "Next"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "members-search=",
+              "status=All"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Suspend selected",
+              "Remove selected",
+              "Previous",
+              "Next"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "loading",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "members-search=",
+              "status=All"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Suspend selected",
+              "Remove selected",
+              "Previous",
+              "Next"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "members-search=",
+              "status=All"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Suspend selected",
+              "Remove selected",
+              "Previous",
+              "Next"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "members-search=",
+              "status=All"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Suspend selected",
+              "Remove selected",
+              "Previous",
+              "Next"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "members-search=",
+              "status=All"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Suspend selected",
+              "Remove selected",
+              "Previous",
+              "Next"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "ready",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "members-search=",
+              "status=All"
+            ],
+            "ariaSort": [
+              "Name=ascending",
+              "Role=none",
+              "Status=none",
+              "Last active=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Suspend selected",
+              "Remove selected",
+              "Previous"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "members-search=",
+              "status=All"
+            ],
+            "ariaSort": [
+              "Name=ascending",
+              "Role=none",
+              "Status=none",
+              "Last active=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Suspend selected",
+              "Remove selected",
+              "Previous"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "members-search=",
+              "status=All"
+            ],
+            "ariaSort": [
+              "Name=ascending",
+              "Role=none",
+              "Status=none",
+              "Last active=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Suspend selected",
+              "Remove selected",
+              "Previous"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 24,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "members-search=",
+              "status=All"
+            ],
+            "ariaSort": [
+              "Name=ascending",
+              "Role=none",
+              "Status=none",
+              "Last active=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Suspend selected",
+              "Remove selected",
+              "Previous"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "selected-expanded",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "members-search=",
+              "status=All"
+            ],
+            "ariaSort": [
+              "Name=none",
+              "Role=none",
+              "Status=none",
+              "Last active=descending"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Previous"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "members-search=",
+              "status=All"
+            ],
+            "ariaSort": [
+              "Name=none",
+              "Role=none",
+              "Status=none",
+              "Last active=descending"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Previous"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "members-search=",
+              "status=All"
+            ],
+            "ariaSort": [
+              "Name=none",
+              "Role=none",
+              "Status=none",
+              "Last active=descending"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Previous"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 24,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "members-search=",
+              "status=All"
+            ],
+            "ariaSort": [
+              "Name=none",
+              "Role=none",
+              "Status=none",
+              "Last active=descending"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Previous"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}

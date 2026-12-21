@@ -1,0 +1,418 @@
+{
+  "label": "ready",
+  "source": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//index.html",
+  "projection": "static projection by harness; not the Limen runtime",
+  "state": {
+    "summary": "132 members in Northwind Operations",
+    "query": "",
+    "status": "All",
+    "noSelection": true,
+    "selectionSummary": "No members selected",
+    "allSelected": false,
+    "sortName": "ascending",
+    "sortRole": "none",
+    "sortStatus": "none",
+    "sortActive": "none",
+    "pageSummary": "Showing 1 to 8 of 132",
+    "firstPage": true,
+    "lastPage": false,
+    "loading": false,
+    "failed": false,
+    "failureMessage": "",
+    "empty": false,
+    "ready": true,
+    "announcement": "",
+    "members": [
+      {
+        "id": "m1",
+        "name": "Adaeze Okonkwo",
+        "email": "adaeze.okonkwo@northwind.example",
+        "role": "Owner",
+        "status": "Active",
+        "lastActive": "Today, 09:14",
+        "selected": false,
+        "expanded": false,
+        "joined": "Joined 4 February 2025",
+        "teams": "Platform, Incident response, Procurement review board",
+        "note": "Second approver for production access requests."
+      },
+      {
+        "id": "m2",
+        "name": "Bartholomew Fitzgerald-Montgomery",
+        "email": "bartholomew.fitzgerald-montgomery@northwind.example",
+        "role": "Administrator",
+        "status": "Active",
+        "lastActive": "Yesterday, 17:40",
+        "selected": false,
+        "expanded": false,
+        "joined": "Joined 4 February 2025",
+        "teams": "Platform, Incident response, Procurement review board",
+        "note": "Second approver for production access requests."
+      },
+      {
+        "id": "m3",
+        "name": "Chen Wei",
+        "email": "chen.wei@northwind.example",
+        "role": "Member",
+        "status": "Invited",
+        "lastActive": "Never",
+        "selected": false,
+        "expanded": false,
+        "joined": "Joined 4 February 2025",
+        "teams": "Platform, Incident response, Procurement review board",
+        "note": "Second approver for production access requests."
+      },
+      {
+        "id": "m4",
+        "name": "Dolores Abernathy",
+        "email": "dolores.abernathy@northwind.example",
+        "role": "Member",
+        "status": "Suspended",
+        "lastActive": "3 Nov 2026",
+        "selected": false,
+        "expanded": false,
+        "joined": "Joined 4 February 2025",
+        "teams": "Platform, Incident response, Procurement review board",
+        "note": "Second approver for production access requests."
+      },
+      {
+        "id": "m5",
+        "name": "Emeka Nwosu",
+        "email": "emeka.nwosu@northwind.example",
+        "role": "Billing",
+        "status": "Active",
+        "lastActive": "Today, 08:02",
+        "selected": false,
+        "expanded": false,
+        "joined": "Joined 4 February 2025",
+        "teams": "Platform, Incident response, Procurement review board",
+        "note": "Second approver for production access requests."
+      },
+      {
+        "id": "m6",
+        "name": "Fatima al-Sayed",
+        "email": "fatima.al-sayed@northwind.example",
+        "role": "Member",
+        "status": "Active",
+        "lastActive": "12 Dec 2026",
+        "selected": false,
+        "expanded": false,
+        "joined": "Joined 4 February 2025",
+        "teams": "Platform, Incident response, Procurement review board",
+        "note": "Second approver for production access requests."
+      },
+      {
+        "id": "m7",
+        "name": "Gwendolyn Papadopoulos",
+        "email": "gwendolyn.papadopoulos@northwind.example",
+        "role": "Auditor (read only)",
+        "status": "Active",
+        "lastActive": "19 Dec 2026",
+        "selected": false,
+        "expanded": false,
+        "joined": "Joined 4 February 2025",
+        "teams": "Platform, Incident response, Procurement review board",
+        "note": "Second approver for production access requests."
+      },
+      {
+        "id": "m8",
+        "name": "Hiroshi Tanaka",
+        "email": "hiroshi.tanaka@northwind.example",
+        "role": "Member",
+        "status": "Invited",
+        "lastActive": "Never",
+        "selected": false,
+        "expanded": false,
+        "joined": "Joined 4 February 2025",
+        "teams": "Platform, Incident response, Procurement review board",
+        "note": "Second approver for production access requests."
+      }
+    ]
+  },
+  "browser": "chromium 158.0.8127.88",
+  "modes": {
+    "default-320": {
+      "overflowX": 0,
+      "clipped": [
+        "Members"
+      ],
+      "offscreen": [
+        "span:Adaeze Okonkwo",
+        "span:Bartholomew Fitzgerald-Montgomery",
+        "span:Dolores Abernathy",
+        "span:Emeka Nwosu",
+        "span:Fatima al-Sayed",
+        "span:Gwendolyn Papadopoulos",
+        "span:Hiroshi Tanaka"
+      ],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "default-1280": {
+      "overflowX": 0,
+      "clipped": [
+        "Members",
+        "Select",
+        "Actions"
+      ],
+      "offscreen": [
+        "span:Adaeze Okonkwo",
+        "span:Bartholomew Fitzgerald-Montgomery",
+        "span:Chen Wei",
+        "span:Dolores Abernathy",
+        "span:Emeka Nwosu",
+        "span:Fatima al-Sayed",
+        "span:Gwendolyn Papadopoulos",
+        "span:Hiroshi Tanaka"
+      ],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "text200-320": {
+      "overflowX": 0,
+      "clipped": [
+        "Members"
+      ],
+      "offscreen": [
+        "span:Adaeze Okonkwo",
+        "span:Bartholomew Fitzgerald-Montgomery",
+        "span:Dolores Abernathy",
+        "span:Emeka Nwosu",
+        "span:Fatima al-Sayed",
+        "span:Gwendolyn Papadopoulos",
+        "span:Hiroshi Tanaka"
+      ],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "text200-1280": {
+      "overflowX": 24,
+      "clipped": [
+        "Members",
+        "Select",
+        "Actions"
+      ],
+      "offscreen": [
+        "table:Members Select Name Email Role Status La",
+        "thead:Select Name Email Role Status Last activ",
+        "tr:Select Name Email Role Status Last activ",
+        "th:Actions",
+        "tbody:Adaeze Okonkwo Adaeze Okonkwo adaeze.oko",
+        "tr:Adaeze Okonkwo Adaeze Okonkwo adaeze.oko",
+        "td:Details, Adaeze Okonkwo",
+        "button:Details, Adaeze Okonkwo",
+        "span:, Adaeze Okonkwo",
+        "span:Adaeze Okonkwo",
+        "tbody:Bartholomew Fitzgerald-Montgomery Bartho",
+        "tr:Bartholomew Fitzgerald-Montgomery Bartho",
+        "td:Details, Bartholomew Fitzgerald-Montgome",
+        "button:Details, Bartholomew Fitzgerald-Montgome",
+        "span:, Bartholomew Fitzgerald-Montgomery",
+        "span:Bartholomew Fitzgerald-Montgomery",
+        "tbody:Chen Wei Chen Wei chen.wei@northwind.exa",
+        "tr:Chen Wei Chen Wei chen.wei@northwind.exa",
+        "td:Details, Chen Wei",
+        "button:Details, Chen Wei"
+      ],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "forced-colors-768": {
+      "overflowX": 0,
+      "clipped": [
+        "Members",
+        "Select",
+        "Actions"
+      ],
+      "offscreen": [
+        "span:Adaeze Okonkwo",
+        "span:Bartholomew Fitzgerald-Montgomery",
+        "span:Chen Wei",
+        "span:Dolores Abernathy",
+        "span:Emeka Nwosu",
+        "span:Fatima al-Sayed",
+        "span:Gwendolyn Papadopoulos",
+        "span:Hiroshi Tanaka"
+      ],
+      "lowContrast": [],
+      "smallTargets": []
+    }
+  },
+  "keyboard": [
+    {
+      "name": "input",
+      "tag": "input",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "All Active Invited Suspended",
+      "tag": "select",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "input",
+      "tag": "input",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Members",
+      "tag": "div",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Name",
+      "tag": "button",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Role",
+      "tag": "button",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Status",
+      "tag": "button",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Last active",
+      "tag": "button",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "input",
+      "tag": "input",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Details, Adaeze Okonkwo",
+      "tag": "button",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "input",
+      "tag": "input",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Details, Bartholomew Fitzgerald-Montgome",
+      "tag": "button",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "input",
+      "tag": "input",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Details, Chen Wei",
+      "tag": "button",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "input",
+      "tag": "input",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Details, Dolores Abernathy",
+      "tag": "button",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "input",
+      "tag": "input",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Details, Emeka Nwosu",
+      "tag": "button",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "input",
+      "tag": "input",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Details, Fatima al-Sayed",
+      "tag": "button",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "input",
+      "tag": "input",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Details, Gwendolyn Papadopoulos",
+      "tag": "button",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "input",
+      "tag": "input",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Details, Hiroshi Tanaka",
+      "tag": "button",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Next",
+      "tag": "button",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    }
+  ]
+}

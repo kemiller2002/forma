@@ -1,0 +1,183 @@
+{
+  "label": "page",
+  "source": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h1-editorial//index.html",
+  "projection": "none",
+  "state": null,
+  "browser": "chromium 158.0.8127.88",
+  "modes": {
+    "default-320": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [
+        "code:const overflow = document.documentElemen"
+      ],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "default-1280": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "text200-320": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [
+        "table:Checks and the width they fail at first ",
+        "caption:Checks and the width they fail at first",
+        "thead:Check What it catches Fails first at",
+        "tr:Check What it catches Fails first at",
+        "th:What it catches",
+        "th:Fails first at",
+        "tbody:Page overflow Content wider than the vie",
+        "tr:Page overflow Content wider than the vie",
+        "td:Content wider than the viewport",
+        "td:320 px",
+        "tr:Clipped text Words cut by a fixed height",
+        "td:Words cut by a fixed height",
+        "td:200% text",
+        "tr:Hidden focus A focused control with no v",
+        "td:A focused control with no visible ring",
+        "td:Any width",
+        "tr:Small targets Controls under 24 px 390 p",
+        "td:Controls under 24 px",
+        "td:390 px",
+        "code:const overflow = document.documentElemen"
+      ],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "text200-1280": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [
+        "code:const overflow = document.documentElemen"
+      ],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "forced-colors-768": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    }
+  },
+  "keyboard": [
+    {
+      "name": "Skip to article",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "The Measure",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Essays",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Notes",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "About",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "The comfortable lie",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "What to measure",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "A worked example",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "What it costs",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Checks and the width they fail at first ",
+      "tag": "div",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "const overflow = document.documentElemen",
+      "tag": "pre",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Focus you can see",
+      "tag": "a",
+      "indicator": false,
+      "outline": "3px none",
+      "inViewport": true
+    },
+    {
+      "name": "Two hundred percent",
+      "tag": "a",
+      "indicator": false,
+      "outline": "3px none",
+      "inViewport": true
+    },
+    {
+      "name": "The empty state is a state",
+      "tag": "a",
+      "indicator": false,
+      "outline": "3px none",
+      "inViewport": true
+    },
+    {
+      "name": "RSS",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Colophon",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    }
+  ]
+}

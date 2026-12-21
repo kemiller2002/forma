@@ -1,6 +1,6 @@
 {
   "schema": "forma.coverage-matrix/1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "updated": "2026-12-21",
   "statuses": [
     "not tested",
@@ -27,9 +27,9 @@
       "id": "editorial-content",
       "archetype": "Editorial/content",
       "representativeTest": "Long-form article with images, code, contents and cross-links",
-      "status": "not tested",
-      "scope": "Holdout H1 registered.",
-      "evidence": "experiments/breadth/HOLDOUT-PROTOCOL.md",
+      "status": "passed",
+      "scope": "Holdout H1, round 1: one unseen article composed under the validation gate; all core requirements met, 0 axe violations, no overflow. Static page, n=1, Chromium. Prose breakout and sticky contents below 64rem declared missing.",
+      "evidence": "experiments/breadth/results/round-1/REPORT.md",
       "workItem": "WI-0087"
     },
     {
@@ -54,27 +54,27 @@
       "id": "dashboard-analytics",
       "archetype": "Dashboard/analytics",
       "representativeTest": "KPI overview, chart, table, time and filter context",
-      "status": "not tested",
-      "scope": "Holdout H4 registered.",
-      "evidence": "experiments/breadth/HOLDOUT-PROTOCOL.md",
+      "status": "failed",
+      "scope": "Holdout H4, round 1: gate and axe clean, but no chart primitive exists and two requirements were approximated without being declared.",
+      "evidence": "experiments/breadth/results/round-1/REPORT.md",
       "workItem": "WI-0087"
     },
     {
       "id": "administrative-data",
       "archetype": "Administrative/data-heavy",
       "representativeTest": "Searchable, sortable collection with inline detail and bulk selection",
-      "status": "not tested",
-      "scope": "Holdout H2 registered.",
-      "evidence": "experiments/breadth/HOLDOUT-PROTOCOL.md",
+      "status": "failed",
+      "scope": "Holdout H2, round 1: gate and axe clean, all core requirements met under Limen, but the page overflows by 24 px at 200% text at 1280 px.",
+      "evidence": "experiments/breadth/results/round-1/REPORT.md",
       "workItem": "WI-0087"
     },
     {
       "id": "forms-assessment",
       "archetype": "Forms/assessment",
       "representativeTest": "Multi-step form with conditional fields and validation",
-      "status": "not tested",
-      "scope": "Holdout H3 registered. The FCR-001 sign-in fixture has one field and is not counted as coverage.",
-      "evidence": "experiments/breadth/HOLDOUT-PROTOCOL.md",
+      "status": "failed",
+      "scope": "Holdout H3, round 1: gate and axe clean, but two requirements were approximated without being declared (reviewer judgement), and per-section change links are missing.",
+      "evidence": "experiments/breadth/results/round-1/REPORT.md",
       "workItem": "WI-0087"
     },
     {

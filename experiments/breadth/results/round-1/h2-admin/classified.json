@@ -1,0 +1,907 @@
+[
+  {
+    "state": "empty",
+    "rows": [
+      {
+        "mode": "default-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "No members match zzyzx",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "default-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "No members match zzyzx",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "No members match zzyzx",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "No members match zzyzx",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "forced-colors-768",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "No members match zzyzx",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "state": "failed",
+    "rows": []
+  },
+  {
+    "state": "loading",
+    "rows": []
+  },
+  {
+    "state": "ready",
+    "rows": [
+      {
+        "mode": "default-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "Members",
+            "element": "caption.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Adaeze Okonkwo",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Bartholomew Fitzgerald-Montgomery",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Dolores Abernathy",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Emeka Nwosu",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Fatima al-Sayed",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Gwendolyn Papadopoulos",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Hiroshi Tanaka",
+            "element": "span",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "default-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "Members",
+            "element": "caption.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Select",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Actions",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Adaeze Okonkwo",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Bartholomew Fitzgerald-Montgomery",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Chen Wei",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Dolores Abernathy",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Emeka Nwosu",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Fatima al-Sayed",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Gwendolyn Papadopoulos",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Hiroshi Tanaka",
+            "element": "span",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "Members",
+            "element": "caption.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Adaeze Okonkwo",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Bartholomew Fitzgerald-Montgomery",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Dolores Abernathy",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Emeka Nwosu",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Fatima al-Sayed",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Gwendolyn Papadopoulos",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Hiroshi Tanaka",
+            "element": "span",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-1280",
+        "overflowX": 24,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "Members",
+            "element": "caption.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Select",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Actions",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Members Select Name Email Role Status La",
+            "element": "table",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Select Name Email Role Status Last activ",
+            "element": "tr",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Select Name Email Role Status Last activ",
+            "element": "tr",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Actions",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Adaeze Okonkwo Adaeze Okonkwo adaeze.oko",
+            "element": "tr",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Adaeze Okonkwo Adaeze Okonkwo adaeze.oko",
+            "element": "tr",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Details, Adaeze Okonkwo",
+            "element": "button",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Details, Adaeze Okonkwo",
+            "element": "button",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": ", Adaeze Okonkwo",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Adaeze Okonkwo",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Bartholomew Fitzgerald-Montgomery Bartho",
+            "element": "tr",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Bartholomew Fitzgerald-Montgomery Bartho",
+            "element": "tr",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Details, Bartholomew Fitzgerald-Montgome",
+            "element": "button",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Details, Bartholomew Fitzgerald-Montgome",
+            "element": "button",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": ", Bartholomew Fitzgerald-Montgomery",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Bartholomew Fitzgerald-Montgomery",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Chen Wei Chen Wei chen.wei@northwind.exa",
+            "element": "tr",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Chen Wei Chen Wei chen.wei@northwind.exa",
+            "element": "tr",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Details, Chen Wei",
+            "element": "button",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Details, Chen Wei",
+            "element": "button",
+            "verdict": "inside scroll region forma-data-grid"
+          }
+        ]
+      },
+      {
+        "mode": "forced-colors-768",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "Members",
+            "element": "caption.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Select",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Actions",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Adaeze Okonkwo",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Bartholomew Fitzgerald-Montgomery",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Chen Wei",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Dolores Abernathy",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Emeka Nwosu",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Fatima al-Sayed",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Gwendolyn Papadopoulos",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Hiroshi Tanaka",
+            "element": "span",
+            "verdict": "hidden by design"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "state": "selected-expanded",
+    "rows": [
+      {
+        "mode": "default-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "2 members selected",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Members",
+            "element": "caption.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Adaeze Okonkwo",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Bartholomew Fitzgerald-Montgomery",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Dolores Abernathy",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Emeka Nwosu",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Fatima al-Sayed",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Gwendolyn Papadopoulos",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Hiroshi Tanaka",
+            "element": "span",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "default-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "2 members selected",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Members",
+            "element": "caption.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Select",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Actions",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Adaeze Okonkwo",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Bartholomew Fitzgerald-Montgomery",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Chen Wei",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Dolores Abernathy",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Emeka Nwosu",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Fatima al-Sayed",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Gwendolyn Papadopoulos",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Hiroshi Tanaka",
+            "element": "span",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "2 members selected",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Members",
+            "element": "caption.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Adaeze Okonkwo",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Bartholomew Fitzgerald-Montgomery",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Dolores Abernathy",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Emeka Nwosu",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Fatima al-Sayed",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Gwendolyn Papadopoulos",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Hiroshi Tanaka",
+            "element": "span",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-1280",
+        "overflowX": 24,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "2 members selected",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Members",
+            "element": "caption.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Select",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Actions",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Members Select Name Email Role Status La",
+            "element": "table",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Select Name Email Role Status Last activ",
+            "element": "tr",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Select Name Email Role Status Last activ",
+            "element": "tr",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Actions",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Adaeze Okonkwo Adaeze Okonkwo adaeze.oko",
+            "element": "tr",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Adaeze Okonkwo Adaeze Okonkwo adaeze.oko",
+            "element": "tr",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Details, Adaeze Okonkwo",
+            "element": "button",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Details, Adaeze Okonkwo",
+            "element": "button",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": ", Adaeze Okonkwo",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Adaeze Okonkwo",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Bartholomew Fitzgerald-Montgomery Bartho",
+            "element": "tr",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Bartholomew Fitzgerald-Montgomery Bartho",
+            "element": "tr",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Details, Bartholomew Fitzgerald-Montgome",
+            "element": "button",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Details, Bartholomew Fitzgerald-Montgome",
+            "element": "button",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": ", Bartholomew Fitzgerald-Montgomery",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Bartholomew Fitzgerald-Montgomery",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Joined 4 February 2025 TeamsPlatform, In",
+            "element": "div.forma-stack",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Joined 4 February 2025 TeamsPlatform, In",
+            "element": "div.forma-stack",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Joined 4 February 2025 TeamsPlatform, In",
+            "element": "div.forma-stack",
+            "verdict": "inside scroll region forma-data-grid"
+          },
+          {
+            "kind": "offscreen",
+            "text": "TeamsPlatform, Incident response, Procur",
+            "element": "div",
+            "verdict": "inside scroll region forma-data-grid"
+          }
+        ]
+      },
+      {
+        "mode": "forced-colors-768",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "2 members selected",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Members",
+            "element": "caption.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Select",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Actions",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Adaeze Okonkwo",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Bartholomew Fitzgerald-Montgomery",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Chen Wei",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Dolores Abernathy",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Emeka Nwosu",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Fatima al-Sayed",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Gwendolyn Papadopoulos",
+            "element": "span",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Hiroshi Tanaka",
+            "element": "span",
+            "verdict": "hidden by design"
+          }
+        ]
+      }
+    ]
+  }
+]

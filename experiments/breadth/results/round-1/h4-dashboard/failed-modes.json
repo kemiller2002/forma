@@ -1,0 +1,230 @@
+{
+  "label": "failed",
+  "source": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//index.html",
+  "projection": "static projection by harness; not the Limen runtime",
+  "state": {
+    "period": "14 to 20 December 2026",
+    "range24h": false,
+    "range7d": true,
+    "range30d": false,
+    "loading": false,
+    "updated": "",
+    "failed": true,
+    "failureMessage": "Service health could not be loaded. The metrics store did not answer.",
+    "ready": false,
+    "partial": false,
+    "partialMessage": "",
+    "announcement": "",
+    "metrics": [],
+    "series": [],
+    "endpoints": []
+  },
+  "browser": "chromium 158.0.8127.88",
+  "modes": {
+    "default-320": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            24,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            24,
+            209.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            24,
+            255.4,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "default-1280": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            64,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            158.5,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            235.3,
+            163.4,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "text200-320": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            36,
+            291.1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            36,
+            381.1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            36,
+            471.1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "text200-1280": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            64,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            187.4,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            292.9,
+            163.4,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "forced-colors-768": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            24,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            118.5,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            195.3,
+            163.4,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "keyboard": [
+    {
+      "name": "Skip to main content",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": false
+    },
+    {
+      "name": "input",
+      "tag": "input",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Refresh",
+      "tag": "button",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Try again",
+      "tag": "button",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    }
+  ]
+}

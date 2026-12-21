@@ -1,0 +1,157 @@
+[
+  {
+    "state": "page",
+    "rows": [
+      {
+        "mode": "default-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "offscreen",
+            "text": "const overflow = document.documentElemen",
+            "element": "code",
+            "verdict": "inside scroll region forma-code"
+          }
+        ]
+      },
+      {
+        "mode": "text200-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "offscreen",
+            "text": "Checks and the width they fail at first ",
+            "element": "table.forma-table",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Checks and the width they fail at first",
+            "element": "caption",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Check What it catches Fails first at",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Check What it catches Fails first at",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "What it catches",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Fails first at",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Page overflow Content wider than the vie",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Page overflow Content wider than the vie",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Content wider than the viewport",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "320 px",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Clipped text Words cut by a fixed height",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Words cut by a fixed height",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "200% text",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Hidden focus A focused control with no v",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "A focused control with no visible ring",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Any width",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Small targets Controls under 24 px 390 p",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Controls under 24 px",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "390 px",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "const overflow = document.documentElemen",
+            "element": "code",
+            "verdict": "inside scroll region forma-code"
+          }
+        ]
+      },
+      {
+        "mode": "text200-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "offscreen",
+            "text": "const overflow = document.documentElemen",
+            "element": "code",
+            "verdict": "inside scroll region forma-code"
+          }
+        ]
+      }
+    ]
+  }
+]

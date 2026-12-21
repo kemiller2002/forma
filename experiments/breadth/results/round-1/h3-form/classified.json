@@ -1,0 +1,651 @@
+[
+  {
+    "state": "details-clean",
+    "rows": []
+  },
+  {
+    "state": "details-errors",
+    "rows": [
+      {
+        "mode": "default-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "There are 3 problems with your details",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "Enter your full name.",
+            "box": [
+              74,
+              290,
+              159.1,
+              22
+            ],
+            "element": "a",
+            "verdict": "visible defect"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "Choose your department.",
+            "box": [
+              74,
+              392.4,
+              198.1,
+              22
+            ],
+            "element": "a",
+            "verdict": "visible defect"
+          }
+        ]
+      },
+      {
+        "mode": "default-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "There are 3 problems with your details",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "Enter your full name.",
+            "box": [
+              354,
+              290,
+              159.1,
+              22
+            ],
+            "element": "a",
+            "verdict": "visible defect"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "Enter a work email address such as name@",
+            "box": [
+              354,
+              315.6,
+              483.5,
+              22
+            ],
+            "element": "a",
+            "verdict": "visible defect"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "Choose your department.",
+            "box": [
+              354,
+              341.2,
+              198.1,
+              22
+            ],
+            "element": "a",
+            "verdict": "visible defect"
+          }
+        ]
+      },
+      {
+        "mode": "text200-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "There are 3 problems with your details",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "There are 3 problems with your details",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "forced-colors-768",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "There are 3 problems with your details",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "Enter your full name.",
+            "box": [
+              98,
+              290,
+              159.1,
+              22
+            ],
+            "element": "a",
+            "verdict": "visible defect"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "Enter a work email address such as name@",
+            "box": [
+              98,
+              315.6,
+              483.5,
+              22
+            ],
+            "element": "a",
+            "verdict": "visible defect"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "Choose your department.",
+            "box": [
+              98,
+              341.2,
+              198.1,
+              22
+            ],
+            "element": "a",
+            "verdict": "visible defect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "state": "equipment-delivery",
+    "rows": [
+      {
+        "mode": "default-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "There is 1 problem with the equipment de",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              27,
+              941.6,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              27,
+              1002.8,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "default-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "There is 1 problem with the equipment de",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "Enter the building to deliver to.",
+            "box": [
+              354,
+              290,
+              237.8,
+              22
+            ],
+            "element": "a",
+            "verdict": "visible defect"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              307,
+              790.8,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              307,
+              852,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "There is 1 problem with the equipment de",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              47,
+              2329,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              47,
+              2543.7,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "There is 1 problem with the equipment de",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              47,
+              1423.6,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              47,
+              1536,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "forced-colors-768",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "There is 1 problem with the equipment de",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "Enter the building to deliver to.",
+            "box": [
+              98,
+              290,
+              237.8,
+              22
+            ],
+            "element": "a",
+            "verdict": "visible defect"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              51,
+              790.8,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              51,
+              852,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "state": "review",
+    "rows": [
+      {
+        "mode": "default-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "your details",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "equipment",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "default-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "your details",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "equipment",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "your details",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "equipment",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "your details",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "equipment",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "forced-colors-768",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "your details",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "equipment",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "state": "review-submitting",
+    "rows": [
+      {
+        "mode": "default-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "your details",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "equipment",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Sending your request",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "default-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "your details",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "equipment",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Sending your request",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "your details",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "equipment",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Sending your request",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "your details",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "equipment",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Sending your request",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "forced-colors-768",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "your details",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "equipment",
+            "element": "span.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "clipped",
+            "text": "Sending your request",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "state": "submitted",
+    "rows": [
+      {
+        "mode": "default-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "Request sent",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "default-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "Request sent",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "Request sent",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "Request sent",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "forced-colors-768",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "Request sent",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          }
+        ]
+      }
+    ]
+  }
+]

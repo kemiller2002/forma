@@ -1,0 +1,285 @@
+{
+  "label": "equipment-delivery",
+  "source": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//index.html",
+  "projection": "static projection by harness; not the Limen runtime",
+  "state": {
+    "stepDetails": false,
+    "stepEquipment": true,
+    "stepReview": false,
+    "submitted": false,
+    "name": "Priya Raman",
+    "email": "priya.raman@northwind.example",
+    "department": "fin",
+    "phone": "",
+    "item": "Camera kit",
+    "from": "2027-01-11",
+    "until": "2027-01-15",
+    "delivery": true,
+    "building": "",
+    "room": "",
+    "submitting": false,
+    "hasErrors": true,
+    "reference": "",
+    "confirmation": "",
+    "announcement": "There is 1 problem with the equipment details",
+    "steps": [
+      {
+        "id": "s1",
+        "label": "Your details",
+        "current": false,
+        "done": true
+      },
+      {
+        "id": "s2",
+        "label": "Equipment",
+        "current": true,
+        "done": false
+      },
+      {
+        "id": "s3",
+        "label": "Review",
+        "current": false,
+        "done": false
+      }
+    ],
+    "departments": [
+      {
+        "id": "eng",
+        "label": "Engineering"
+      },
+      {
+        "id": "ops",
+        "label": "Operations"
+      },
+      {
+        "id": "fin",
+        "label": "Finance and procurement"
+      },
+      {
+        "id": "ppl",
+        "label": "People"
+      }
+    ],
+    "review": [],
+    "errors": [
+      {
+        "id": "e1",
+        "message": "Enter the building to deliver to.",
+        "href": "#building"
+      }
+    ],
+    "nameError": "",
+    "nameInvalid": false,
+    "emailError": "",
+    "emailInvalid": false,
+    "departmentError": "",
+    "departmentInvalid": false,
+    "itemError": "",
+    "itemInvalid": false,
+    "fromError": "",
+    "fromInvalid": false,
+    "untilError": "",
+    "untilInvalid": false,
+    "buildingError": "Enter the building to deliver to.",
+    "buildingInvalid": true,
+    "confirmError": "",
+    "confirmInvalid": false
+  },
+  "browser": "chromium 158.0.8127.88",
+  "modes": {
+    "default-320": {
+      "overflowX": 0,
+      "clipped": [
+        "There is 1 problem with the equipment details"
+      ],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            27,
+            941.6,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            27,
+            1002.8,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "default-1280": {
+      "overflowX": 0,
+      "clipped": [
+        "There is 1 problem with the equipment details"
+      ],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "Enter the building to deliver to.",
+          "box": [
+            354,
+            290,
+            237.8,
+            22
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            307,
+            790.8,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            307,
+            852,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "text200-320": {
+      "overflowX": 0,
+      "clipped": [
+        "There is 1 problem with the equipment details"
+      ],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            47,
+            2329,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            47,
+            2543.7,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "text200-1280": {
+      "overflowX": 0,
+      "clipped": [
+        "There is 1 problem with the equipment details"
+      ],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            47,
+            1423.6,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            47,
+            1536,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "forced-colors-768": {
+      "overflowX": 0,
+      "clipped": [
+        "There is 1 problem with the equipment details"
+      ],
+      "offscreen": [],
+      "lowContrast": [
+        {
+          "text": "Collect in person",
+          "ratio": 1,
+          "need": 4.5
+        }
+      ],
+      "smallTargets": [
+        {
+          "name": "Enter the building to deliver to.",
+          "box": [
+            98,
+            290,
+            237.8,
+            22
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            51,
+            790.8,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            51,
+            852,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "keyboard": [
+    {
+      "name": "Skip to main content",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": false
+    },
+    {
+      "name": "Enter the building to deliver to.",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Choose one Laptop Monitor Camera kit",
+      "tag": "select",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "input",
+      "tag": "input",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "label": "loading",
+  "source": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//index.html",
+  "projection": "static projection by harness; not the Limen runtime",
+  "state": {
+    "summary": "",
+    "query": "",
+    "status": "All",
+    "noSelection": true,
+    "selectionSummary": "No members selected",
+    "allSelected": false,
+    "sortName": "ascending",
+    "sortRole": "none",
+    "sortStatus": "none",
+    "sortActive": "none",
+    "pageSummary": "",
+    "firstPage": true,
+    "lastPage": true,
+    "loading": true,
+    "failed": false,
+    "failureMessage": "",
+    "empty": false,
+    "ready": false,
+    "announcement": "",
+    "members": []
+  },
+  "browser": "chromium 158.0.8127.88",
+  "modes": {
+    "default-320": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "default-1280": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "text200-320": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "text200-1280": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    },
+    "forced-colors-768": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": []
+    }
+  },
+  "keyboard": [
+    {
+      "name": "input",
+      "tag": "input",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "All Active Invited Suspended",
+      "tag": "select",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "input",
+      "tag": "input",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//states/empty.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//states/empty.json",
+    "width": 1280,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//states/failed.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//states/failed.json",
+    "width": 1280,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//states/loading.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//states/loading.json",
+    "width": 1280,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//states/ready.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//states/ready.json",
+    "width": 1280,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//states/selected-expanded.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h2-admin//states/selected-expanded.json",
+    "width": 1280,
+    "violations": []
+  }
+]
