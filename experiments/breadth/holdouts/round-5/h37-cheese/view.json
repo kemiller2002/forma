@@ -1,0 +1,96 @@
+{
+  "view": {
+    "listing": "boolean",
+    "choosing": "boolean",
+    "query": "text",
+    "milks": {
+      "list": {
+        "mkId": "text",
+        "mkLabel": "text",
+        "mkSelected": "boolean"
+      }
+    },
+    "resultSummary": "text",
+    "nothingFound": "boolean",
+    "cheeses": {
+      "list": {
+        "cId": "text",
+        "cName": "text",
+        "cMaker": "text",
+        "cMilk": "text",
+        "cPrice": "text",
+        "cImage": "text",
+        "cAlt": "text",
+        "cTag": "text",
+        "cStock": "text",
+        "cStockTone": "text",
+        "cChooseLabel": "text",
+        "cTagged": "boolean",
+        "cCanChoose": "boolean",
+        "cSoldOut": "boolean"
+      }
+    },
+    "dName": "text",
+    "dMaker": "text",
+    "dImage": "text",
+    "dAlt": "text",
+    "dAbout": "text",
+    "dKeep": "text",
+    "cuts": {
+      "list": {
+        "cuId": "text",
+        "cuLabel": "text",
+        "cuWeight": "text",
+        "cuPrice": "text",
+        "cuNote": "text",
+        "cuSelected": "boolean",
+        "cuSoldOut": "boolean"
+      }
+    },
+    "quantity": "text",
+    "atMinimum": "boolean",
+    "atMaximum": "boolean",
+    "quantityNote": "text",
+    "linePrice": "text",
+    "cannotAdd": "boolean",
+    "cannotAddReason": "text",
+    "justAdded": "boolean",
+    "addedMessage": "text",
+    "basketSummary": "text",
+    "basketEmpty": "boolean",
+    "lines": {
+      "list": {
+        "bId": "text",
+        "bName": "text",
+        "bDetail": "text",
+        "bQuantity": "text",
+        "bEach": "text",
+        "bPrice": "text",
+        "bRemoveLabel": "text"
+      }
+    },
+    "subtotal": "text",
+    "delivery": "text",
+    "total": "text",
+    "minimumNote": "text",
+    "minimumTone": "text",
+    "minimumShare": "text",
+    "minimumMet": "boolean",
+    "checkoutBlocked": "boolean",
+    "checkoutReason": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "cheese:search": {},
+    "cheese:milk": {},
+    "cheese:open": {},
+    "cheese:clear": {},
+    "cheese:cut": {},
+    "cheese:fewer": {},
+    "cheese:more": {},
+    "cheese:add": {},
+    "cheese:back": {},
+    "cheese:remove": {},
+    "cheese:checkout": {}
+  }
+}

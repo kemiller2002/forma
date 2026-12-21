@@ -1,0 +1,197 @@
+{
+  "marketLine": "Castle Square Saturday Market, season from 6 March 2027",
+  "steps": [
+    {
+      "sId": "s1",
+      "sNumber": "1",
+      "sLabel": "About you",
+      "sDone": true,
+      "sCurrent": false,
+      "sTodo": false,
+      "sStateWord": "Done",
+      "sTone": "ok"
+    },
+    {
+      "sId": "s2",
+      "sNumber": "2",
+      "sLabel": "What you sell",
+      "sDone": true,
+      "sCurrent": false,
+      "sTodo": false,
+      "sStateWord": "Done",
+      "sTone": "ok"
+    },
+    {
+      "sId": "s3",
+      "sNumber": "3",
+      "sLabel": "Your pitch",
+      "sDone": true,
+      "sCurrent": false,
+      "sTodo": false,
+      "sStateWord": "Done",
+      "sTone": "ok"
+    },
+    {
+      "sId": "s4",
+      "sNumber": "4",
+      "sLabel": "Check and send",
+      "sDone": false,
+      "sCurrent": true,
+      "sTodo": false,
+      "sStateWord": "Current step",
+      "sTone": "attention"
+    }
+  ],
+  "stepLabel": "Step 4 of 4",
+  "stepYou": false,
+  "stepGoods": false,
+  "stepPitch": false,
+  "stepCheck": true,
+  "sent": false,
+  "hasErrors": false,
+  "errorSummaryIntro": "",
+  "errors": [],
+  "fullName": "Oluwaseun Adebayo-Fitzwilliam",
+  "fullNameInvalid": false,
+  "fullNameError": "",
+  "email": "seun@threepotskitchen.example",
+  "emailInvalid": false,
+  "emailError": "",
+  "phone": "07700 900 418",
+  "goods": [
+    {
+      "gdId": "produce",
+      "gdLabel": "Fruit, vegetables or plants",
+      "gdHint": "Grown by you or bought in.",
+      "gdSelected": false
+    },
+    {
+      "gdId": "food",
+      "gdLabel": "Hot or cold food to eat now",
+      "gdHint": "You must be registered as a food business with your council.",
+      "gdSelected": true
+    },
+    {
+      "gdId": "packed",
+      "gdLabel": "Packed food and drink",
+      "gdHint": "Bread, cheese, preserves, bottled drinks and the like.",
+      "gdSelected": false
+    },
+    {
+      "gdId": "craft",
+      "gdLabel": "Crafts and handmade goods",
+      "gdHint": "Things you make yourself.",
+      "gdSelected": false
+    },
+    {
+      "gdId": "other",
+      "gdLabel": "Something else",
+      "gdHint": "Second-hand goods, books, clothing, household goods.",
+      "gdSelected": false
+    }
+  ],
+  "goodsInvalid": false,
+  "goodsError": "",
+  "sellsFood": true,
+  "hygiene": "WRN/FB/2024/00317",
+  "hygieneInvalid": false,
+  "hygieneError": "",
+  "power": true,
+  "noPower": false,
+  "powerInvalid": false,
+  "powerError": "",
+  "load": "5400",
+  "loadInvalid": false,
+  "loadError": "",
+  "sizes": [
+    {
+      "szId": "",
+      "szLabel": "Choose a size",
+      "szSelected": false
+    },
+    {
+      "szId": "3",
+      "szLabel": "3 metres wide, £70 a week",
+      "szSelected": false
+    },
+    {
+      "szId": "6",
+      "szLabel": "6 metres wide, £125 a week",
+      "szSelected": false
+    },
+    {
+      "szId": "9",
+      "szLabel": "9 metres wide, £210 a week",
+      "szSelected": true
+    }
+  ],
+  "sizeInvalid": false,
+  "sizeError": "",
+  "vehicle": true,
+  "noVehicle": false,
+  "vehicleInvalid": false,
+  "vehicleError": "",
+  "vehicleDetail": "White long-wheelbase van with a serving hatch, registration WN19 KXT. It stays on the pitch all day and tows a small generator trailer for backup.",
+  "vehicleDetailInvalid": false,
+  "vehicleDetailError": "",
+  "youAnswers": [
+    {
+      "anId": "y1",
+      "anLabel": "Full name",
+      "anValue": "Oluwaseun Adebayo-Fitzwilliam"
+    },
+    {
+      "anId": "y2",
+      "anLabel": "Email",
+      "anValue": "seun@threepotskitchen.example"
+    },
+    {
+      "anId": "y3",
+      "anLabel": "Phone",
+      "anValue": "07700 900 418"
+    }
+  ],
+  "goodsAnswers": [
+    {
+      "anId": "g1",
+      "anLabel": "What you sell",
+      "anValue": "Hot or cold food to eat now: jollof rice, suya skewers, fried plantain, puff-puff and chilled hibiscus drink in returnable glass bottles"
+    },
+    {
+      "anId": "g2",
+      "anLabel": "Food business registration number",
+      "anValue": "WRN/FB/2024/00317"
+    },
+    {
+      "anId": "g3",
+      "anLabel": "Electricity",
+      "anValue": "Yes, 5,400 watts"
+    }
+  ],
+  "pitchAnswers": [
+    {
+      "anId": "p1",
+      "anLabel": "Pitch size",
+      "anValue": "9 metres wide"
+    },
+    {
+      "anId": "p2",
+      "anLabel": "Vehicle on the square",
+      "anValue": "Yes: white long-wheelbase van with a serving hatch, registration WN19 KXT"
+    }
+  ],
+  "checkWord": "Waiting list likely",
+  "checkTone": "attention",
+  "checkNote": "All four 9 metre pitches with power are taken on most Saturdays. We may offer you a 6 metre pitch instead.",
+  "fee": "£10,920.00",
+  "declared": true,
+  "declaredInvalid": false,
+  "declaredError": "",
+  "sending": true,
+  "sendLabel": "Sending",
+  "sendFailed": false,
+  "sendFailedMessage": "",
+  "reference": "",
+  "sentMessage": "",
+  "announcement": "Sending your application."
+}

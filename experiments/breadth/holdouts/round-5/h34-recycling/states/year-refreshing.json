@@ -1,0 +1,270 @@
+{
+  "district": "Wrenfield District Council",
+  "periodLabel": "January to December 2026",
+  "periods": [
+    {
+      "peId": "4w",
+      "peLabel": "Last 4 weeks",
+      "peSelected": false
+    },
+    {
+      "peId": "13w",
+      "peLabel": "Last 13 weeks",
+      "peSelected": false
+    },
+    {
+      "peId": "12m",
+      "peLabel": "Last 12 months",
+      "peSelected": true
+    }
+  ],
+  "refreshLabel": "Refreshing",
+  "refreshing": true,
+  "updated": "Figures up to Sunday 13 December 2026, 18:05",
+  "loading": false,
+  "failed": false,
+  "failureMessage": "",
+  "empty": false,
+  "ready": true,
+  "stale": false,
+  "staleMessage": "",
+  "staleTone": "unknown",
+  "kpis": [
+    {
+      "kId": "k1",
+      "kLabel": "Recycling rate",
+      "kValue": "53.7",
+      "kUnit": "%",
+      "kChange": "0.9 points lower than 2025",
+      "kDirection": "down",
+      "kStatus": "Just below target",
+      "kTone": "attention",
+      "kReason": "",
+      "kAvailable": true,
+      "kUnavailable": false
+    },
+    {
+      "kId": "k2",
+      "kLabel": "Waste collected",
+      "kValue": "38,206.4",
+      "kUnit": "tonnes",
+      "kChange": "no change from 2025",
+      "kDirection": "no change",
+      "kStatus": "On plan",
+      "kTone": "ok",
+      "kReason": "",
+      "kAvailable": true,
+      "kUnavailable": false
+    },
+    {
+      "kId": "k3",
+      "kLabel": "Missed collections",
+      "kValue": "4,902",
+      "kUnit": "of 5,138,600 bin collections",
+      "kChange": "1,117 fewer than 2025",
+      "kDirection": "down",
+      "kStatus": "On target",
+      "kTone": "ok",
+      "kReason": "",
+      "kAvailable": true,
+      "kUnavailable": false
+    },
+    {
+      "kId": "k4",
+      "kLabel": "Loads turned away",
+      "kValue": "212",
+      "kUnit": "of 9,840 loads",
+      "kChange": "64 more than 2025",
+      "kDirection": "up",
+      "kStatus": "Well over target",
+      "kTone": "blocked",
+      "kReason": "",
+      "kAvailable": true,
+      "kUnavailable": false
+    }
+  ],
+  "seriesHeading": "Recycling rate by month",
+  "targetLabel": "Target: 55% of household waste recycled",
+  "targetShare": "55",
+  "points": [
+    {
+      "ptId": "p0",
+      "ptLabel": "Jan",
+      "ptValue": "48.9%",
+      "ptShare": "49",
+      "ptWeight": "2,986.3 tonnes",
+      "ptStatus": "Well below target",
+      "ptTone": "blocked"
+    },
+    {
+      "ptId": "p1",
+      "ptLabel": "Feb",
+      "ptValue": "50.4%",
+      "ptShare": "50",
+      "ptWeight": "2,790.0 tonnes",
+      "ptStatus": "Well below target",
+      "ptTone": "blocked"
+    },
+    {
+      "ptId": "p2",
+      "ptLabel": "Mar",
+      "ptValue": "52.8%",
+      "ptShare": "53",
+      "ptWeight": "3,104.7 tonnes",
+      "ptStatus": "Just below target",
+      "ptTone": "attention"
+    },
+    {
+      "ptId": "p3",
+      "ptLabel": "Apr",
+      "ptValue": "55.6%",
+      "ptShare": "56",
+      "ptWeight": "3,288.1 tonnes",
+      "ptStatus": "On target",
+      "ptTone": "ok"
+    },
+    {
+      "ptId": "p4",
+      "ptLabel": "May",
+      "ptValue": "57.3%",
+      "ptShare": "57",
+      "ptWeight": "3,402.5 tonnes",
+      "ptStatus": "On target",
+      "ptTone": "ok"
+    },
+    {
+      "ptId": "p5",
+      "ptLabel": "Jun",
+      "ptValue": "58.0%",
+      "ptShare": "58",
+      "ptWeight": "3,377.9 tonnes",
+      "ptStatus": "On target",
+      "ptTone": "ok"
+    },
+    {
+      "ptId": "p6",
+      "ptLabel": "Jul",
+      "ptValue": "57.1%",
+      "ptShare": "57",
+      "ptWeight": "3,350.2 tonnes",
+      "ptStatus": "On target",
+      "ptTone": "ok"
+    },
+    {
+      "ptId": "p7",
+      "ptLabel": "Aug",
+      "ptValue": "55.2%",
+      "ptShare": "55",
+      "ptWeight": "3,296.6 tonnes",
+      "ptStatus": "On target",
+      "ptTone": "ok"
+    },
+    {
+      "ptId": "p8",
+      "ptLabel": "Sep",
+      "ptValue": "54.4%",
+      "ptShare": "54",
+      "ptWeight": "3,180.4 tonnes",
+      "ptStatus": "Just below target",
+      "ptTone": "attention"
+    },
+    {
+      "ptId": "p9",
+      "ptLabel": "Oct",
+      "ptValue": "53.0%",
+      "ptShare": "53",
+      "ptWeight": "3,122.8 tonnes",
+      "ptStatus": "Just below target",
+      "ptTone": "attention"
+    },
+    {
+      "ptId": "p10",
+      "ptLabel": "Nov",
+      "ptValue": "51.6%",
+      "ptShare": "52",
+      "ptWeight": "3,094.0 tonnes",
+      "ptStatus": "Well below target",
+      "ptTone": "blocked"
+    },
+    {
+      "ptId": "p11",
+      "ptLabel": "Dec",
+      "ptValue": "49.7%",
+      "ptShare": "50",
+      "ptWeight": "3,212.9 tonnes",
+      "ptStatus": "Well below target",
+      "ptTone": "blocked"
+    }
+  ],
+  "materials": [
+    {
+      "mId": "m1",
+      "mName": "Mixed dry recycling (paper, card, tins, foil, plastic bottles, pots, tubs and trays)",
+      "mWeight": "9,933.7 tonnes",
+      "mShareText": "26.0%",
+      "mShare": "26",
+      "mChange": "210.4 tonnes less",
+      "mDirection": "down",
+      "mStatus": "Just below plan",
+      "mTone": "attention"
+    },
+    {
+      "mId": "m2",
+      "mName": "Glass bottles and jars",
+      "mWeight": "2,674.4 tonnes",
+      "mShareText": "7.0%",
+      "mShare": "7",
+      "mChange": "no change",
+      "mDirection": "no change",
+      "mStatus": "On plan",
+      "mTone": "ok"
+    },
+    {
+      "mId": "m3",
+      "mName": "Food waste",
+      "mWeight": "3,438.6 tonnes",
+      "mShareText": "9.0%",
+      "mShare": "9",
+      "mChange": "655.0 tonnes less",
+      "mDirection": "down",
+      "mStatus": "Well below plan",
+      "mTone": "blocked"
+    },
+    {
+      "mId": "m4",
+      "mName": "Garden waste",
+      "mWeight": "4,202.7 tonnes",
+      "mShareText": "11.0%",
+      "mShare": "11",
+      "mChange": "301.8 tonnes more",
+      "mDirection": "up",
+      "mStatus": "On plan",
+      "mTone": "ok"
+    },
+    {
+      "mId": "m5",
+      "mName": "Textiles and small electrical items",
+      "mWeight": "267.4 tonnes",
+      "mShareText": "0.7%",
+      "mShare": "1",
+      "mChange": "18.9 tonnes more",
+      "mDirection": "up",
+      "mStatus": "No plan set",
+      "mTone": "unknown"
+    },
+    {
+      "mId": "m6",
+      "mName": "Rubbish that was not recycled",
+      "mWeight": "17,689.6 tonnes",
+      "mShareText": "46.3%",
+      "mShare": "46",
+      "mChange": "544.7 tonnes more",
+      "mDirection": "up",
+      "mStatus": "Well over plan",
+      "mTone": "blocked"
+    }
+  ],
+  "totalWeight": "38,206.4 tonnes",
+  "totalShareText": "100.0%",
+  "announcement": "Refreshing figures."
+}

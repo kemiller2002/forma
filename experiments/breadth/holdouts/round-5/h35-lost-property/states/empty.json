@@ -1,0 +1,89 @@
+{
+  "summary": "214 items in store, 19 past their keep-until date",
+  "query": "trombone",
+  "categories": [
+    {
+      "caId": "all",
+      "caLabel": "All categories",
+      "caSelected": false
+    },
+    {
+      "caId": "bags",
+      "caLabel": "Bags and luggage",
+      "caSelected": false
+    },
+    {
+      "caId": "clothes",
+      "caLabel": "Clothing",
+      "caSelected": false
+    },
+    {
+      "caId": "phones",
+      "caLabel": "Phones and electronics",
+      "caSelected": true
+    },
+    {
+      "caId": "keys",
+      "caLabel": "Keys and wallets",
+      "caSelected": false
+    },
+    {
+      "caId": "other",
+      "caLabel": "Everything else",
+      "caSelected": false
+    }
+  ],
+  "dueOnly": true,
+  "allSelected": false,
+  "someSelected": false,
+  "noneSelected": true,
+  "selectionSummary": "No items selected",
+  "stores": [
+    {
+      "soId": "",
+      "soLabel": "Choose a store",
+      "soSelected": true
+    },
+    {
+      "soId": "a",
+      "soLabel": "Shelf store A",
+      "soSelected": false
+    },
+    {
+      "soId": "b",
+      "soLabel": "Shelf store B",
+      "soSelected": false
+    },
+    {
+      "soId": "safe",
+      "soLabel": "Safe",
+      "soSelected": false
+    },
+    {
+      "soId": "bulky",
+      "soLabel": "Bulky items cage",
+      "soSelected": false
+    }
+  ],
+  "moveBlocked": true,
+  "disposeBlocked": true,
+  "disposeReason": "",
+  "working": false,
+  "workingMessage": "",
+  "hasResult": false,
+  "resultMessage": "",
+  "resultTone": "unknown",
+  "sortItem": "none",
+  "sortFound": "none",
+  "sortKeep": "none",
+  "loading": false,
+  "failed": false,
+  "failureMessage": "",
+  "empty": true,
+  "ready": false,
+  "rows": [],
+  "pageSummary": "",
+  "atFirstPage": true,
+  "atLastPage": true,
+  "announcement": "No items match."
+}

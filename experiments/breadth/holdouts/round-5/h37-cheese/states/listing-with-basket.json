@@ -1,0 +1,132 @@
+{
+  "listing": true,
+  "choosing": false,
+  "query": "",
+  "milks": [
+    {
+      "mkId": "all",
+      "mkLabel": "All milks",
+      "mkSelected": false
+    },
+    {
+      "mkId": "cow",
+      "mkLabel": "Cow",
+      "mkSelected": true
+    },
+    {
+      "mkId": "goat",
+      "mkLabel": "Goat",
+      "mkSelected": false
+    },
+    {
+      "mkId": "sheep",
+      "mkLabel": "Sheep",
+      "mkSelected": false
+    },
+    {
+      "mkId": "buffalo",
+      "mkLabel": "Buffalo",
+      "mkSelected": false
+    }
+  ],
+  "resultSummary": "3 cow's milk cheeses",
+  "nothingFound": false,
+  "cheeses": [
+    {
+      "cId": "c1",
+      "cName": "Old Winstan Extra Mature Clothbound Farmhouse Cheddar, aged 24 months",
+      "cMaker": "Hartsop Farm, Cumbria",
+      "cMilk": "Cow",
+      "cPrice": "£3.20 per 100 g",
+      "cImage": "assets/media/cheese-1.svg",
+      "cAlt": "A cut wheel of pale yellow cheddar wrapped in cloth",
+      "cTag": "Staff pick",
+      "cStock": "In stock",
+      "cStockTone": "ok",
+      "cChooseLabel": "Choose a cut of Old Winstan Extra Mature Clothbound Farmhouse Cheddar, aged 24 months",
+      "cTagged": true,
+      "cCanChoose": true,
+      "cSoldOut": false
+    },
+    {
+      "cId": "c3",
+      "cName": "Pennerton Blue",
+      "cMaker": "Pennerton Dairy, Derbyshire",
+      "cMilk": "Cow",
+      "cPrice": "£3.65 per 100 g",
+      "cImage": "assets/media/cheese-3.svg",
+      "cAlt": "A wedge of cream cheese with blue veins",
+      "cTag": "",
+      "cStock": "In stock",
+      "cStockTone": "ok",
+      "cChooseLabel": "Choose a cut of Pennerton Blue",
+      "cTagged": false,
+      "cCanChoose": true,
+      "cSoldOut": false
+    },
+    {
+      "cId": "c6",
+      "cName": "Smoked Thornby",
+      "cMaker": "Thornby Creamery, Lancashire",
+      "cMilk": "Cow",
+      "cPrice": "£2.95 per 100 g",
+      "cImage": "assets/media/cheese-6.svg",
+      "cAlt": "A brown-rinded smoked cheese cut in half",
+      "cTag": "",
+      "cStock": "In stock",
+      "cStockTone": "ok",
+      "cChooseLabel": "Choose a cut of Smoked Thornby",
+      "cTagged": false,
+      "cCanChoose": true,
+      "cSoldOut": false
+    }
+  ],
+  "dName": "",
+  "dMaker": "",
+  "dImage": "",
+  "dAlt": "",
+  "dAbout": "",
+  "dKeep": "",
+  "cuts": [],
+  "quantity": "1",
+  "atMinimum": false,
+  "atMaximum": false,
+  "quantityNote": "",
+  "linePrice": "",
+  "cannotAdd": false,
+  "cannotAddReason": "",
+  "justAdded": false,
+  "addedMessage": "",
+  "basketSummary": "2 items in your basket",
+  "basketEmpty": false,
+  "lines": [
+    {
+      "bId": "b1",
+      "bName": "Pennerton Blue",
+      "bDetail": "Wedge, 300 g",
+      "bQuantity": "1",
+      "bEach": "£10.95 each",
+      "bPrice": "£10.95",
+      "bRemoveLabel": "Remove Pennerton Blue, Wedge, 300 g"
+    },
+    {
+      "bId": "b2",
+      "bName": "Ashby Log",
+      "bDetail": "Taster, 150 g",
+      "bQuantity": "1",
+      "bEach": "£6.15 each",
+      "bPrice": "£6.15",
+      "bRemoveLabel": "Remove Ashby Log, Taster, 150 g"
+    }
+  ],
+  "subtotal": "£17.10",
+  "delivery": "£4.50",
+  "total": "£21.60",
+  "minimumNote": "The van carries orders of £30.00 or more. Add £12.90 to reach it.",
+  "minimumTone": "attention",
+  "minimumShare": "57",
+  "minimumMet": false,
+  "checkoutBlocked": true,
+  "checkoutReason": "Your cheese comes to £17.10. Add £12.90 more before you check out.",
+  "announcement": ""
+}

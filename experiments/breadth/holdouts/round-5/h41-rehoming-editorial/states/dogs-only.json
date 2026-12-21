@@ -1,0 +1,104 @@
+{
+  "centreTitle": "Fernhollow Animal Rehoming Centre",
+  "intro": "Every animal here is waiting for a home of its own. Read about them, then book a visit to meet one. We are open for visits Wednesday to Sunday, 11 am to 4 pm.",
+  "fName": "Hobnob",
+  "fSummary": "Our longest stay. Hobnob came to us in July as a stray and has watched forty other dogs leave before him. He is gentle, slow on the lead and fond of a sofa, and he would suit a home without stairs.",
+  "fBreed": "Greyhound",
+  "fAge": "8 years",
+  "fSince": "12 July",
+  "fSite": "Quarry Road kennels",
+  "fFigure": "112",
+  "fFigureLabel": "days waiting for a home",
+  "fStatus": "Ready for a home",
+  "fTone": "ok",
+  "fImage": "assets/media/featured.svg",
+  "fAlt": "A brindle greyhound lying on a blanket in a kennel, looking towards the door",
+  "kinds": [
+    {
+      "kindId": "all",
+      "kindLabel": "All animals",
+      "kindSelected": false
+    },
+    {
+      "kindId": "dogs",
+      "kindLabel": "Dogs",
+      "kindSelected": true
+    },
+    {
+      "kindId": "cats",
+      "kindLabel": "Cats",
+      "kindSelected": false
+    },
+    {
+      "kindId": "rabbits",
+      "kindLabel": "Rabbits",
+      "kindSelected": false
+    },
+    {
+      "kindId": "small",
+      "kindLabel": "Small animals",
+      "kindSelected": false
+    },
+    {
+      "kindId": "birds",
+      "kindLabel": "Birds",
+      "kindSelected": false
+    }
+  ],
+  "listSummary": "3 dogs",
+  "noAnimals": false,
+  "animals": [
+    {
+      "anId": "an2",
+      "anName": "Pepper",
+      "anBreed": "Collie cross",
+      "anAge": "3 years",
+      "anSex": "Male",
+      "anSize": "Medium",
+      "anSuits": "An active home, children over ten",
+      "anSite": "Quarry Road kennels",
+      "anStatus": "Reserved",
+      "anTone": "attention",
+      "anVisitsFrom": "Waiting list only",
+      "anCanVisit": false,
+      "anCanWait": true
+    },
+    {
+      "anId": "an3",
+      "anName": "Mabel",
+      "anBreed": "Staffordshire cross",
+      "anAge": "9 years",
+      "anSex": "Female",
+      "anSize": "Medium",
+      "anSuits": "A calm home as the only pet",
+      "anSite": "Quarry Road kennels",
+      "anStatus": "Ready for a home",
+      "anTone": "ok",
+      "anVisitsFrom": "Today",
+      "anCanVisit": true,
+      "anCanWait": false
+    },
+    {
+      "anId": "an4",
+      "anName": "Ossie",
+      "anBreed": "Lurcher",
+      "anAge": "About 2 years",
+      "anSex": "Male",
+      "anSize": "Large",
+      "anSuits": "Not yet known",
+      "anSite": "Quarry Road kennels",
+      "anStatus": "Being assessed",
+      "anTone": "unknown",
+      "anVisitsFrom": "Not yet known",
+      "anCanVisit": false,
+      "anCanWait": false
+    }
+  ],
+  "alertKind": "",
+  "alertEmail": "",
+  "alertInvalid": false,
+  "alertError": "",
+  "alertSent": false,
+  "alertSentMessage": "",
+  "announcement": "Showing 3 dogs"
+}

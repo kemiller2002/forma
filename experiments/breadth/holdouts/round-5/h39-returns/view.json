@@ -1,0 +1,186 @@
+{
+  "view": {
+    "caseTitle": "text",
+    "caseSummary": "text",
+    "progressLabel": "text",
+    "progressShare": "text",
+    "savedState": "text",
+    "savedTone": "text",
+    "lead": {
+      "list": {
+        "stId": "text",
+        "stNumber": "text",
+        "stKind": "text",
+        "stKindKey": "text",
+        "stTitle": "text",
+        "stDetail": "text",
+        "stWho": "text",
+        "stThen": "text",
+        "stStateWord": "text",
+        "stTone": "text",
+        "stChooseLabel": "text",
+        "stBranches": "boolean",
+        "stDone": "boolean",
+        "stCurrent": "boolean",
+        "stTodo": "boolean",
+        "stSkipped": "boolean",
+        "stSelected": "boolean"
+      }
+    },
+    "deciding": "boolean",
+    "paths": {
+      "list": {
+        "paId": "text",
+        "paLabel": "text",
+        "paStateWord": "text",
+        "paTone": "text",
+        "paTaken": "boolean",
+        "paNotTaken": "boolean",
+        "paChooseLabel": "text"
+      }
+    },
+    "pathALabel": "text",
+    "pathAStateWord": "text",
+    "pathATone": "text",
+    "pathATaken": "boolean",
+    "pathANotTaken": "boolean",
+    "pathASteps": {
+      "list": {
+        "stId": "text",
+        "stNumber": "text",
+        "stKind": "text",
+        "stKindKey": "text",
+        "stTitle": "text",
+        "stDetail": "text",
+        "stWho": "text",
+        "stThen": "text",
+        "stStateWord": "text",
+        "stTone": "text",
+        "stChooseLabel": "text",
+        "stBranches": "boolean",
+        "stDone": "boolean",
+        "stCurrent": "boolean",
+        "stTodo": "boolean",
+        "stSkipped": "boolean",
+        "stSelected": "boolean"
+      }
+    },
+    "pathBLabel": "text",
+    "pathBStateWord": "text",
+    "pathBTone": "text",
+    "pathBTaken": "boolean",
+    "pathBNotTaken": "boolean",
+    "pathBSteps": {
+      "list": {
+        "stId": "text",
+        "stNumber": "text",
+        "stKind": "text",
+        "stKindKey": "text",
+        "stTitle": "text",
+        "stDetail": "text",
+        "stWho": "text",
+        "stThen": "text",
+        "stStateWord": "text",
+        "stTone": "text",
+        "stChooseLabel": "text",
+        "stBranches": "boolean",
+        "stDone": "boolean",
+        "stCurrent": "boolean",
+        "stTodo": "boolean",
+        "stSkipped": "boolean",
+        "stSelected": "boolean"
+      }
+    },
+    "pathCLabel": "text",
+    "pathCStateWord": "text",
+    "pathCTone": "text",
+    "pathCTaken": "boolean",
+    "pathCNotTaken": "boolean",
+    "pathCSteps": {
+      "list": {
+        "stId": "text",
+        "stNumber": "text",
+        "stKind": "text",
+        "stKindKey": "text",
+        "stTitle": "text",
+        "stDetail": "text",
+        "stWho": "text",
+        "stThen": "text",
+        "stStateWord": "text",
+        "stTone": "text",
+        "stChooseLabel": "text",
+        "stBranches": "boolean",
+        "stDone": "boolean",
+        "stCurrent": "boolean",
+        "stTodo": "boolean",
+        "stSkipped": "boolean",
+        "stSelected": "boolean"
+      }
+    },
+    "joinLabel": "text",
+    "tail": {
+      "list": {
+        "stId": "text",
+        "stNumber": "text",
+        "stKind": "text",
+        "stKindKey": "text",
+        "stTitle": "text",
+        "stDetail": "text",
+        "stWho": "text",
+        "stThen": "text",
+        "stStateWord": "text",
+        "stTone": "text",
+        "stChooseLabel": "text",
+        "stBranches": "boolean",
+        "stDone": "boolean",
+        "stCurrent": "boolean",
+        "stTodo": "boolean",
+        "stSkipped": "boolean",
+        "stSelected": "boolean"
+      }
+    },
+    "doneBlocked": "boolean",
+    "doneReason": "text",
+    "nothingChosen": "boolean",
+    "stepChosen": "boolean",
+    "eHeading": "text",
+    "eLocked": "boolean",
+    "eLockedReason": "text",
+    "eTitle": "text",
+    "eTitleInvalid": "boolean",
+    "eTitleError": "text",
+    "eKinds": {
+      "list": {
+        "ekId": "text",
+        "ekLabel": "text",
+        "ekSelected": "boolean"
+      }
+    },
+    "eInstructions": "text",
+    "eRoles": {
+      "list": {
+        "erId": "text",
+        "erLabel": "text",
+        "erSelected": "boolean"
+      }
+    },
+    "eIsWait": "boolean",
+    "eWait": "text",
+    "eWaitInvalid": "boolean",
+    "eWaitError": "text",
+    "ePhoto": "boolean",
+    "saveLabel": "text",
+    "saveBlocked": "boolean",
+    "unchanged": "boolean",
+    "saveFailed": "boolean",
+    "saveFailedMessage": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "ret:path": {},
+    "ret:choose": {},
+    "ret:done": {},
+    "ret:save": {},
+    "ret:discard": {}
+  }
+}

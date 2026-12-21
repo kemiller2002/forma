@@ -1,0 +1,263 @@
+{
+  "dayLabel": "Thursday 14 January 2027",
+  "daySummary": "8 bookings in 3 rooms",
+  "isToday": true,
+  "rooms": [
+    {
+      "rmId": "all",
+      "rmLabel": "All rooms",
+      "rmSelected": true
+    },
+    {
+      "rmId": "1",
+      "rmLabel": "Room 1",
+      "rmSelected": false
+    },
+    {
+      "rmId": "2",
+      "rmLabel": "Room 2",
+      "rmSelected": false
+    },
+    {
+      "rmId": "3",
+      "rmLabel": "Room 3, the big room",
+      "rmSelected": false
+    },
+    {
+      "rmId": "4",
+      "rmLabel": "Room 4, drum room",
+      "rmSelected": false
+    }
+  ],
+  "notices": [
+    {
+      "ntId": "n1",
+      "ntWord": "Warning",
+      "ntText": "Room 3 is closed all day while the ceiling is repaired.",
+      "ntTone": "attention",
+      "ntWarning": true
+    },
+    {
+      "ntId": "n2",
+      "ntWord": "Note",
+      "ntText": "The piano tuner is in Room 1 from 08:00 to 08:45.",
+      "ntTone": "unknown",
+      "ntWarning": false
+    }
+  ],
+  "noNotices": false,
+  "loading": false,
+  "ready": true,
+  "morningLabel": "Morning",
+  "morningSummary": "2 bookings, 5 room hours",
+  "morningEmpty": false,
+  "morningEntries": [
+    {
+      "enId": "e1",
+      "enStart": "09:00",
+      "enEnd": "11:00",
+      "enBand": "Ines Okafor",
+      "enRoom": "Room 1",
+      "enKind": "Piano practice",
+      "enState": "Confirmed",
+      "enTone": "ok",
+      "enNoteWord": "",
+      "enNote": "",
+      "enNoteTone": "unknown",
+      "enOpenLabel": "Open Ines Okafor, 09:00",
+      "enHasNote": false,
+      "enWarning": false
+    },
+    {
+      "enId": "e2",
+      "enStart": "10:00",
+      "enEnd": "13:00",
+      "enBand": "The Upper Calderdale Massed Ukulele and Kazoo Philharmonic Society (juniors)",
+      "enRoom": "Room 2",
+      "enKind": "Rehearsal",
+      "enState": "In the room now",
+      "enTone": "ok",
+      "enNoteWord": "Note",
+      "enNote": "32 players. Extra chairs are in the corridor cupboard.",
+      "enNoteTone": "unknown",
+      "enOpenLabel": "Open The Upper Calderdale Massed Ukulele and Kazoo Philharmonic Society (juniors), 10:00",
+      "enHasNote": true,
+      "enWarning": false
+    }
+  ],
+  "afternoonLabel": "Afternoon",
+  "afternoonSummary": "3 bookings, 1 cancelled",
+  "afternoonEmpty": false,
+  "afternoonEntries": [
+    {
+      "enId": "e3",
+      "enStart": "13:30",
+      "enEnd": "15:30",
+      "enBand": "Slow Tide",
+      "enRoom": "Room 4, drum room",
+      "enKind": "Rehearsal",
+      "enState": "Deposit not paid",
+      "enTone": "attention",
+      "enNoteWord": "Warning",
+      "enNote": "£40.00 deposit is owed. Do not hand over the key until it is paid.",
+      "enNoteTone": "attention",
+      "enOpenLabel": "Open Slow Tide, 13:30",
+      "enHasNote": true,
+      "enWarning": true
+    },
+    {
+      "enId": "e4",
+      "enStart": "14:00",
+      "enEnd": "16:00",
+      "enBand": "Marlow Street Singers",
+      "enRoom": "Room 1",
+      "enKind": "Rehearsal",
+      "enState": "Cancelled",
+      "enTone": "blocked",
+      "enNoteWord": "Note",
+      "enNote": "Cancelled by phone at 08:50. No charge.",
+      "enNoteTone": "unknown",
+      "enOpenLabel": "Open Marlow Street Singers, 14:00",
+      "enHasNote": true,
+      "enWarning": false
+    },
+    {
+      "enId": "e5",
+      "enStart": "16:00",
+      "enEnd": "17:00",
+      "enBand": "Dev Anand",
+      "enRoom": "Room 2",
+      "enKind": "Drum lesson",
+      "enState": "Pencilled in",
+      "enTone": "unknown",
+      "enNoteWord": "",
+      "enNote": "",
+      "enNoteTone": "unknown",
+      "enOpenLabel": "Open Dev Anand, 16:00",
+      "enHasNote": false,
+      "enWarning": false
+    }
+  ],
+  "eveningLabel": "Evening",
+  "eveningSummary": "3 bookings, 8 room hours",
+  "eveningEmpty": false,
+  "eveningEntries": [
+    {
+      "enId": "e6",
+      "enStart": "18:00",
+      "enEnd": "21:00",
+      "enBand": "Brass Monkeys",
+      "enRoom": "Room 2",
+      "enKind": "Recording",
+      "enState": "Confirmed",
+      "enTone": "ok",
+      "enNoteWord": "Warning",
+      "enNote": "Recording light on. Do not knock.",
+      "enNoteTone": "attention",
+      "enOpenLabel": "Open Brass Monkeys, 18:00",
+      "enHasNote": true,
+      "enWarning": true
+    },
+    {
+      "enId": "e7",
+      "enStart": "19:00",
+      "enEnd": "22:00",
+      "enBand": "Quiet Riot Grandads",
+      "enRoom": "Room 4, drum room",
+      "enKind": "Rehearsal",
+      "enState": "Confirmed",
+      "enTone": "ok",
+      "enNoteWord": "",
+      "enNote": "",
+      "enNoteTone": "unknown",
+      "enOpenLabel": "Open Quiet Riot Grandads, 19:00",
+      "enHasNote": false,
+      "enWarning": false
+    },
+    {
+      "enId": "e8",
+      "enStart": "20:00",
+      "enEnd": "22:00",
+      "enBand": "Halewick Folk Club",
+      "enRoom": "Room 1",
+      "enKind": "Open session",
+      "enState": "Pencilled in",
+      "enTone": "unknown",
+      "enNoteWord": "Warning",
+      "enNote": "Hire fee for the year is £1,284,650.00 on the old invoice. This is a typing mistake: check with accounts.",
+      "enNoteTone": "attention",
+      "enOpenLabel": "Open Halewick Folk Club, 20:00",
+      "enHasNote": true,
+      "enWarning": true
+    }
+  ],
+  "booker": "Slow Tide",
+  "bookerInvalid": false,
+  "bookerError": "",
+  "bookRooms": [
+    {
+      "brId": "",
+      "brLabel": "Choose a room",
+      "brSelected": false,
+      "brClosed": false
+    },
+    {
+      "brId": "1",
+      "brLabel": "Room 1",
+      "brSelected": false,
+      "brClosed": false
+    },
+    {
+      "brId": "2",
+      "brLabel": "Room 2",
+      "brSelected": false,
+      "brClosed": false
+    },
+    {
+      "brId": "3",
+      "brLabel": "Room 3, the big room",
+      "brSelected": false,
+      "brClosed": true
+    },
+    {
+      "brId": "4",
+      "brLabel": "Room 4, drum room",
+      "brSelected": true,
+      "brClosed": false
+    }
+  ],
+  "roomInvalid": false,
+  "roomError": "",
+  "lengths": [
+    {
+      "lnId": "1",
+      "lnLabel": "1 hour",
+      "lnSelected": false
+    },
+    {
+      "lnId": "2",
+      "lnLabel": "2 hours",
+      "lnSelected": false
+    },
+    {
+      "lnId": "3",
+      "lnLabel": "3 hours",
+      "lnSelected": true
+    }
+  ],
+  "kit": "Bass amp and two vocal microphones",
+  "searched": true,
+  "slotsSummary": "No times free in Room 4 for 3 hours on this day. Try a shorter length or another room.",
+  "slotsTone": "blocked",
+  "slotsFound": false,
+  "noSlots": true,
+  "slots": [],
+  "bookLabel": "Book room",
+  "cannotBook": true,
+  "cannotBookReason": "There is no time to book.",
+  "booking": false,
+  "booked": false,
+  "bookedMessage": "",
+  "bookedTone": "unknown",
+  "announcement": "No times free."
+}

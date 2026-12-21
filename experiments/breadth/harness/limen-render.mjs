@@ -65,12 +65,29 @@ const facts = () => ({
     .filter(({ w, h }) => w > 1 && h > 1 && Math.min(w, h) < 44)
     .slice(0, 40)
     .map(({ el, w, h }) => `${el.tagName.toLowerCase()} "${(el.getAttribute("aria-label") ?? el.textContent ?? "").trim().slice(0, 30)}" ${w}x${h}`),
+  // Words whose own text occupies more than one line (round 5 on): a run of letters, digits and figure marks broken inside itself.
+  splitWords: (() => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) texts.push(node);
+    const lines = (range) => new Set(Array.from(range.getClientRects(), (rect) => Math.round(rect.top))).size;
+    return texts
+      .filter((text) => text.parentElement?.checkVisibility())
+      .flatMap((text) => Array.from(text.data.matchAll(/[\p{L}\p{N}.,%£:]{2,}/gu), (match) => {
+        const range = document.createRange();
+        range.setStart(text, match.index);
+        range.setEnd(text, match.index + match[0].length);
+        return lines(range) > 1 ? `${match[0]} in ${text.parentElement.tagName.toLowerCase()}` : null;
+      }))
+      .filter(Boolean)
+      .slice(0, 40);
+  })(),
   diagnostics: window.__fcr?.diagnostics ?? null,
   messages: window.__fcr?.messages ?? null,
 });
 
 const variants = [
-  { name: "default-320", width: 320, scale: 1 }, { name: "default-1280", width: 1280, scale: 1 },
+  { name: "default-320", width: 320, scale: 1 }, { name: "default-768", width: 768, scale: 1 }, { name: "default-1280", width: 1280, scale: 1 },
   { name: "text200-320", width: 320, scale: 2 }, { name: "text200-1280", width: 1280, scale: 2 },
   { name: "forced-colors-768", width: 768, scale: 1, forced: true },
 ];

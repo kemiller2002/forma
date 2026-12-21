@@ -1,0 +1,59 @@
+{
+  "view": {
+    "centreTitle": "text",
+    "intro": "text",
+    "fName": "text",
+    "fSummary": "text",
+    "fBreed": "text",
+    "fAge": "text",
+    "fSince": "text",
+    "fSite": "text",
+    "fFigure": "text",
+    "fFigureLabel": "text",
+    "fStatus": "text",
+    "fTone": "text",
+    "fImage": "text",
+    "fAlt": "text",
+    "kinds": {
+      "list": {
+        "kindId": "text",
+        "kindLabel": "text",
+        "kindSelected": "boolean"
+      }
+    },
+    "listSummary": "text",
+    "noAnimals": "boolean",
+    "animals": {
+      "list": {
+        "anId": "text",
+        "anName": "text",
+        "anBreed": "text",
+        "anAge": "text",
+        "anSex": "text",
+        "anSize": "text",
+        "anSuits": "text",
+        "anSite": "text",
+        "anStatus": "text",
+        "anTone": "text",
+        "anVisitsFrom": "text",
+        "anCanVisit": "boolean",
+        "anCanWait": "boolean"
+      }
+    },
+    "alertKind": "text",
+    "alertEmail": "text",
+    "alertInvalid": "boolean",
+    "alertError": "text",
+    "alertSent": "boolean",
+    "alertSentMessage": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "animals:meet-featured": {},
+    "animals:kind": {},
+    "animals:visit": {},
+    "animals:wait": {},
+    "animals:all": {},
+    "animals:alert": {}
+  }
+}

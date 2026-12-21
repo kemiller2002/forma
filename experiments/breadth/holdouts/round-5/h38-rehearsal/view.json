@@ -1,0 +1,142 @@
+{
+  "view": {
+    "dayLabel": "text",
+    "daySummary": "text",
+    "isToday": "boolean",
+    "rooms": {
+      "list": {
+        "rmId": "text",
+        "rmLabel": "text",
+        "rmSelected": "boolean"
+      }
+    },
+    "notices": {
+      "list": {
+        "ntId": "text",
+        "ntWord": "text",
+        "ntText": "text",
+        "ntTone": "text",
+        "ntWarning": "boolean"
+      }
+    },
+    "noNotices": "boolean",
+    "loading": "boolean",
+    "ready": "boolean",
+    "morningLabel": "text",
+    "morningSummary": "text",
+    "morningEmpty": "boolean",
+    "morningEntries": {
+      "list": {
+        "enId": "text",
+        "enStart": "text",
+        "enEnd": "text",
+        "enBand": "text",
+        "enRoom": "text",
+        "enKind": "text",
+        "enState": "text",
+        "enTone": "text",
+        "enNoteWord": "text",
+        "enNote": "text",
+        "enNoteTone": "text",
+        "enOpenLabel": "text",
+        "enHasNote": "boolean",
+        "enWarning": "boolean"
+      }
+    },
+    "afternoonLabel": "text",
+    "afternoonSummary": "text",
+    "afternoonEmpty": "boolean",
+    "afternoonEntries": {
+      "list": {
+        "enId": "text",
+        "enStart": "text",
+        "enEnd": "text",
+        "enBand": "text",
+        "enRoom": "text",
+        "enKind": "text",
+        "enState": "text",
+        "enTone": "text",
+        "enNoteWord": "text",
+        "enNote": "text",
+        "enNoteTone": "text",
+        "enOpenLabel": "text",
+        "enHasNote": "boolean",
+        "enWarning": "boolean"
+      }
+    },
+    "eveningLabel": "text",
+    "eveningSummary": "text",
+    "eveningEmpty": "boolean",
+    "eveningEntries": {
+      "list": {
+        "enId": "text",
+        "enStart": "text",
+        "enEnd": "text",
+        "enBand": "text",
+        "enRoom": "text",
+        "enKind": "text",
+        "enState": "text",
+        "enTone": "text",
+        "enNoteWord": "text",
+        "enNote": "text",
+        "enNoteTone": "text",
+        "enOpenLabel": "text",
+        "enHasNote": "boolean",
+        "enWarning": "boolean"
+      }
+    },
+    "booker": "text",
+    "bookerInvalid": "boolean",
+    "bookerError": "text",
+    "bookRooms": {
+      "list": {
+        "brId": "text",
+        "brLabel": "text",
+        "brSelected": "boolean",
+        "brClosed": "boolean"
+      }
+    },
+    "roomInvalid": "boolean",
+    "roomError": "text",
+    "lengths": {
+      "list": {
+        "lnId": "text",
+        "lnLabel": "text",
+        "lnSelected": "boolean"
+      }
+    },
+    "kit": "text",
+    "searched": "boolean",
+    "slotsSummary": "text",
+    "slotsTone": "text",
+    "slotsFound": "boolean",
+    "noSlots": "boolean",
+    "slots": {
+      "list": {
+        "slId": "text",
+        "slLabel": "text",
+        "slNote": "text",
+        "slSelected": "boolean",
+        "slTaken": "boolean"
+      }
+    },
+    "bookLabel": "text",
+    "cannotBook": "boolean",
+    "cannotBookReason": "text",
+    "booking": "boolean",
+    "booked": "boolean",
+    "bookedMessage": "text",
+    "bookedTone": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "room:previous": {},
+    "room:today": {},
+    "room:next": {},
+    "room:room": {},
+    "room:open": {},
+    "room:find": {},
+    "room:slot": {},
+    "room:book": {}
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "listing": false,
+  "choosing": true,
+  "query": "",
+  "milks": [
+    {
+      "mkId": "all",
+      "mkLabel": "All milks",
+      "mkSelected": true
+    },
+    {
+      "mkId": "cow",
+      "mkLabel": "Cow",
+      "mkSelected": false
+    },
+    {
+      "mkId": "goat",
+      "mkLabel": "Goat",
+      "mkSelected": false
+    },
+    {
+      "mkId": "sheep",
+      "mkLabel": "Sheep",
+      "mkSelected": false
+    },
+    {
+      "mkId": "buffalo",
+      "mkLabel": "Buffalo",
+      "mkSelected": false
+    }
+  ],
+  "resultSummary": "",
+  "nothingFound": false,
+  "cheeses": [],
+  "dName": "Old Winstan Extra Mature Clothbound Farmhouse Cheddar, aged 24 months",
+  "dMaker": "Hartsop Farm, Cumbria",
+  "dImage": "assets/media/cheese-1.svg",
+  "dAlt": "A cut wheel of pale yellow cheddar wrapped in cloth",
+  "dAbout": "Made by hand from the milk of one herd and wrapped in cloth rubbed with lard. Two years in the cellar give it a crumbly bite and a long, savoury finish with a little sweetness.",
+  "dKeep": "Wrap in waxed paper, not cling film. Keeps for three weeks in the fridge. Take it out an hour before eating.",
+  "cuts": [
+    {
+      "cuId": "u1",
+      "cuLabel": "Taster",
+      "cuWeight": "150 g",
+      "cuPrice": "£4.80",
+      "cuNote": "Enough for two on a cheeseboard",
+      "cuSelected": false,
+      "cuSoldOut": false
+    },
+    {
+      "cuId": "u2",
+      "cuLabel": "Wedge",
+      "cuWeight": "300 g",
+      "cuPrice": "£9.60",
+      "cuNote": "A week of sandwiches",
+      "cuSelected": true,
+      "cuSoldOut": false
+    },
+    {
+      "cuId": "u3",
+      "cuLabel": "Half kilo",
+      "cuWeight": "500 g",
+      "cuPrice": "£15.50",
+      "cuNote": "Cooking and sharing",
+      "cuSelected": false,
+      "cuSoldOut": false
+    },
+    {
+      "cuId": "u4",
+      "cuLabel": "Quarter wheel",
+      "cuWeight": "1.5 kg",
+      "cuPrice": "£44.00",
+      "cuNote": "A party of twenty",
+      "cuSelected": false,
+      "cuSoldOut": false
+    }
+  ],
+  "quantity": "6",
+  "atMinimum": false,
+  "atMaximum": true,
+  "quantityNote": "6 is the most wedges in one order.",
+  "linePrice": "£57.60",
+  "cannotAdd": false,
+  "cannotAddReason": "",
+  "justAdded": true,
+  "addedMessage": "2 wedges of Old Winstan added to your basket.",
+  "basketSummary": "3 items in your basket",
+  "basketEmpty": false,
+  "lines": [
+    {
+      "bId": "b1",
+      "bName": "Pennerton Blue",
+      "bDetail": "Wedge, 300 g",
+      "bQuantity": "1",
+      "bEach": "£10.95 each",
+      "bPrice": "£10.95",
+      "bRemoveLabel": "Remove Pennerton Blue, Wedge, 300 g"
+    },
+    {
+      "bId": "b2",
+      "bName": "Ashby Log",
+      "bDetail": "Taster, 150 g",
+      "bQuantity": "1",
+      "bEach": "£6.15 each",
+      "bPrice": "£6.15",
+      "bRemoveLabel": "Remove Ashby Log, Taster, 150 g"
+    },
+    {
+      "bId": "b3",
+      "bName": "Old Winstan Extra Mature Clothbound Farmhouse Cheddar, aged 24 months",
+      "bDetail": "Wedge, 300 g",
+      "bQuantity": "2",
+      "bEach": "£9.60 each",
+      "bPrice": "£19.20",
+      "bRemoveLabel": "Remove Old Winstan Extra Mature Clothbound Farmhouse Cheddar, aged 24 months, Wedge, 300 g"
+    }
+  ],
+  "subtotal": "£36.30",
+  "delivery": "£4.50",
+  "total": "£40.80",
+  "minimumNote": "You have reached the £30.00 smallest order.",
+  "minimumTone": "ok",
+  "minimumShare": "100",
+  "minimumMet": true,
+  "checkoutBlocked": false,
+  "checkoutReason": "",
+  "announcement": "2 wedges added. You have reached the £30.00 smallest order."
+}

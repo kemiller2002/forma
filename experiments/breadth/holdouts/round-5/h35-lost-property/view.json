@@ -1,0 +1,88 @@
+{
+  "view": {
+    "summary": "text",
+    "query": "text",
+    "categories": {
+      "list": {
+        "caId": "text",
+        "caLabel": "text",
+        "caSelected": "boolean"
+      }
+    },
+    "dueOnly": "boolean",
+    "allSelected": "boolean",
+    "someSelected": "boolean",
+    "noneSelected": "boolean",
+    "selectionSummary": "text",
+    "stores": {
+      "list": {
+        "soId": "text",
+        "soLabel": "text",
+        "soSelected": "boolean"
+      }
+    },
+    "moveBlocked": "boolean",
+    "disposeBlocked": "boolean",
+    "disposeReason": "text",
+    "working": "boolean",
+    "workingMessage": "text",
+    "hasResult": "boolean",
+    "resultMessage": "text",
+    "resultTone": "text",
+    "sortItem": "text",
+    "sortFound": "text",
+    "sortKeep": "text",
+    "loading": "boolean",
+    "failed": "boolean",
+    "failureMessage": "text",
+    "empty": "boolean",
+    "ready": "boolean",
+    "rows": {
+      "list": {
+        "rId": "text",
+        "rRef": "text",
+        "rItem": "text",
+        "rCategory": "text",
+        "rWhere": "text",
+        "rFoundOn": "text",
+        "rKeepUntil": "text",
+        "rDueText": "text",
+        "rState": "text",
+        "rTone": "text",
+        "rSelectLabel": "text",
+        "rDetailsLabel": "text",
+        "rDescription": "text",
+        "rHandedBy": "text",
+        "rStore": "text",
+        "rValue": "text",
+        "rContact": "text",
+        "rDue": "boolean",
+        "rSelected": "boolean",
+        "rOpen": "boolean"
+      }
+    },
+    "pageSummary": "text",
+    "atFirstPage": "boolean",
+    "atLastPage": "boolean",
+    "announcement": "text"
+  },
+  "events": {
+    "lost:search": {},
+    "lost:category": {},
+    "lost:due": {},
+    "lost:select-all": {},
+    "lost:store": {},
+    "lost:move": {},
+    "lost:dispose": {},
+    "lost:dismiss": {},
+    "lost:retry": {},
+    "lost:clear": {},
+    "lost:select": {},
+    "lost:open": {},
+    "lost:sort-item": {},
+    "lost:sort-found": {},
+    "lost:sort-keep": {},
+    "lost:previous": {},
+    "lost:next": {}
+  }
+}

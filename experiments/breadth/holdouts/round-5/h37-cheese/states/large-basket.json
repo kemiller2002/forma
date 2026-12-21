@@ -1,0 +1,207 @@
+{
+  "listing": true,
+  "choosing": false,
+  "query": "",
+  "milks": [
+    {
+      "mkId": "all",
+      "mkLabel": "All milks",
+      "mkSelected": true
+    },
+    {
+      "mkId": "cow",
+      "mkLabel": "Cow",
+      "mkSelected": false
+    },
+    {
+      "mkId": "goat",
+      "mkLabel": "Goat",
+      "mkSelected": false
+    },
+    {
+      "mkId": "sheep",
+      "mkLabel": "Sheep",
+      "mkSelected": false
+    },
+    {
+      "mkId": "buffalo",
+      "mkLabel": "Buffalo",
+      "mkSelected": false
+    }
+  ],
+  "resultSummary": "6 cheeses",
+  "nothingFound": false,
+  "cheeses": [
+    {
+      "cId": "c1",
+      "cName": "Old Winstan Extra Mature Clothbound Farmhouse Cheddar, aged 24 months",
+      "cMaker": "Hartsop Farm, Cumbria",
+      "cMilk": "Cow",
+      "cPrice": "£3.20 per 100 g",
+      "cImage": "assets/media/cheese-1.svg",
+      "cAlt": "A cut wheel of pale yellow cheddar wrapped in cloth",
+      "cTag": "Staff pick",
+      "cStock": "In stock",
+      "cStockTone": "ok",
+      "cChooseLabel": "Choose a cut of Old Winstan Extra Mature Clothbound Farmhouse Cheddar, aged 24 months",
+      "cTagged": true,
+      "cCanChoose": true,
+      "cSoldOut": false
+    },
+    {
+      "cId": "c2",
+      "cName": "Ashby Log",
+      "cMaker": "Fenn & Daughter, Norfolk",
+      "cMilk": "Goat",
+      "cPrice": "£4.10 per 100 g",
+      "cImage": "assets/media/cheese-2.svg",
+      "cAlt": "A white log of goat's cheese rolled in grey ash",
+      "cTag": "",
+      "cStock": "Only 3 left",
+      "cStockTone": "attention",
+      "cChooseLabel": "Choose a cut of Ashby Log",
+      "cTagged": false,
+      "cCanChoose": true,
+      "cSoldOut": false
+    },
+    {
+      "cId": "c3",
+      "cName": "Pennerton Blue",
+      "cMaker": "Pennerton Dairy, Derbyshire",
+      "cMilk": "Cow",
+      "cPrice": "£3.65 per 100 g",
+      "cImage": "assets/media/cheese-3.svg",
+      "cAlt": "A wedge of cream cheese with blue veins",
+      "cTag": "",
+      "cStock": "In stock",
+      "cStockTone": "ok",
+      "cChooseLabel": "Choose a cut of Pennerton Blue",
+      "cTagged": false,
+      "cCanChoose": true,
+      "cSoldOut": false
+    },
+    {
+      "cId": "c4",
+      "cName": "Ewe's Fold",
+      "cMaker": "Calder Sheep Dairy, Yorkshire",
+      "cMilk": "Sheep",
+      "cPrice": "£4.80 per 100 g",
+      "cImage": "assets/media/cheese-4.svg",
+      "cAlt": "A small hard cheese with a basket-marked rind",
+      "cTag": "",
+      "cStock": "Sold out until Thursday",
+      "cStockTone": "blocked",
+      "cChooseLabel": "Choose a cut of Ewe's Fold",
+      "cTagged": false,
+      "cCanChoose": false,
+      "cSoldOut": true
+    },
+    {
+      "cId": "c5",
+      "cName": "Marsh Buffalo Soft",
+      "cMaker": "Low Marsh Buffalo, Somerset",
+      "cMilk": "Buffalo",
+      "cPrice": "£5.25 per 100 g",
+      "cImage": "assets/media/cheese-5.svg",
+      "cAlt": "A round soft cheese with a white rind on straw",
+      "cTag": "New",
+      "cStock": "Stock not yet counted",
+      "cStockTone": "unknown",
+      "cChooseLabel": "Choose a cut of Marsh Buffalo Soft",
+      "cTagged": true,
+      "cCanChoose": true,
+      "cSoldOut": false
+    },
+    {
+      "cId": "c6",
+      "cName": "Smoked Thornby",
+      "cMaker": "Thornby Creamery, Lancashire",
+      "cMilk": "Cow",
+      "cPrice": "£2.95 per 100 g",
+      "cImage": "assets/media/cheese-6.svg",
+      "cAlt": "A brown-rinded smoked cheese cut in half",
+      "cTag": "",
+      "cStock": "In stock",
+      "cStockTone": "ok",
+      "cChooseLabel": "Choose a cut of Smoked Thornby",
+      "cTagged": false,
+      "cCanChoose": true,
+      "cSoldOut": false
+    }
+  ],
+  "dName": "",
+  "dMaker": "",
+  "dImage": "",
+  "dAlt": "",
+  "dAbout": "",
+  "dKeep": "",
+  "cuts": [],
+  "quantity": "1",
+  "atMinimum": false,
+  "atMaximum": false,
+  "quantityNote": "",
+  "linePrice": "",
+  "cannotAdd": false,
+  "cannotAddReason": "",
+  "justAdded": false,
+  "addedMessage": "",
+  "basketSummary": "5 lines, 252 items in your basket",
+  "basketEmpty": false,
+  "lines": [
+    {
+      "bId": "b1",
+      "bName": "Old Winstan Extra Mature Clothbound Farmhouse Cheddar, aged 24 months",
+      "bDetail": "Quarter wheel, 1.5 kg",
+      "bQuantity": "240",
+      "bEach": "£44.00 each",
+      "bPrice": "£10,560.00",
+      "bRemoveLabel": "Remove Old Winstan Extra Mature Clothbound Farmhouse Cheddar, aged 24 months, Quarter wheel, 1.5 kg"
+    },
+    {
+      "bId": "b2",
+      "bName": "Pennerton Blue",
+      "bDetail": "Half kilo, 500 g",
+      "bQuantity": "6",
+      "bEach": "£18.25 each",
+      "bPrice": "£109.50",
+      "bRemoveLabel": "Remove Pennerton Blue, Half kilo, 500 g"
+    },
+    {
+      "bId": "b3",
+      "bName": "Smoked Thornby",
+      "bDetail": "Wedge, 300 g",
+      "bQuantity": "3",
+      "bEach": "£8.85 each",
+      "bPrice": "£26.55",
+      "bRemoveLabel": "Remove Smoked Thornby, Wedge, 300 g"
+    },
+    {
+      "bId": "b4",
+      "bName": "Ashby Log",
+      "bDetail": "Taster, 150 g",
+      "bQuantity": "2",
+      "bEach": "£6.15 each",
+      "bPrice": "£12.30",
+      "bRemoveLabel": "Remove Ashby Log, Taster, 150 g"
+    },
+    {
+      "bId": "b5",
+      "bName": "Marsh Buffalo Soft",
+      "bDetail": "Whole cheese, 250 g",
+      "bQuantity": "1",
+      "bEach": "£13.10 each",
+      "bPrice": "£13.10",
+      "bRemoveLabel": "Remove Marsh Buffalo Soft, Whole cheese, 250 g"
+    }
+  ],
+  "subtotal": "£10,721.45",
+  "delivery": "£0.00",
+  "total": "£10,721.45",
+  "minimumNote": "You have reached the £30.00 smallest order. Orders over £250.00 travel free.",
+  "minimumTone": "ok",
+  "minimumShare": "100",
+  "minimumMet": true,
+  "checkoutBlocked": false,
+  "checkoutReason": "",
+  "announcement": ""
+}
