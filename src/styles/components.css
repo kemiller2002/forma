@@ -1340,6 +1340,7 @@
 
   .forma-collection-toolbar__controls label,
   .forma-collection-toolbar__filters {
+    max-inline-size: 100%;
     min-inline-size: min(9rem, 100%);
     font-size: 0.75rem;
     font-weight: 650;
@@ -6356,6 +6357,13 @@
     text-align: start;
   }
 
+  /* A word that fits is never split: a squeezed column keeps a figure, a
+     status label or a heading whole, and the table scrolls inside its region
+     or stacks instead (round-4 holdouts H24, H25, H30, H33). */
+  .forma-table > caption,
+  .forma-table :is(th, td),
+  .forma-table :is(th, td) .forma-status-lozenge { overflow-wrap: break-word; }
+
   .forma-table > caption {
     padding: var(--forma-primitive-space-3, 0.75rem);
     color: var(--forma-color-text-heading);
@@ -7104,6 +7112,8 @@
   .forma-meter::-webkit-meter-suboptimum-value,
   .forma-meter::-webkit-meter-even-less-good-value { block-size: 100%; background: var(--forma-color-accent-primary); }
   .forma-meter::-moz-meter-bar { background: var(--forma-color-accent-primary); }
+  /* A cell whose text must stay on one line: a reference, a date, a code. */
+  .forma-table :is(th, td)[data-forma-cell="keep"] { white-space: nowrap; }
   .forma-table :is(th, td)[data-forma-cell="bar"] { inline-size: 40%; min-inline-size: 6rem; vertical-align: middle; }
   @media (forced-colors: active) {
     .forma-meter { -webkit-appearance: auto; appearance: auto; border-color: CanvasText; }

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squeezed short text and a wide select</title>
+<link rel="stylesheet" href="/dist/marketing/forma-all.css">
+</head>
+<body>
+<main>
+  <div class="forma-container forma-stack">
+    <h1>Squeezed short text</h1>
+
+    <div class="forma-table-region" role="region" aria-label="Repairs" tabindex="0">
+      <table class="forma-table" id="squeeze-table">
+        <caption id="squeeze-caption">Scores</caption>
+        <thead><tr><th scope="col">Reference</th><th scope="col">Address and fault reported by the tenant</th><th scope="col" id="squeeze-head">Priority</th><th scope="col">On time</th></tr></thead>
+        <tbody>
+          <tr><td id="squeeze-ref" data-forma-cell="keep">RR-20418</td><td>14 Larkspur Court, kitchen tap will not turn off and water is pooling under the sink unit</td><td><span class="forma-status-lozenge" data-state="blocked" id="squeeze-lozenge">Emergency</span></td><td id="squeeze-figure">94.8%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="forma-table-region" role="region" aria-label="Routes" tabindex="0">
+      <table class="forma-table" data-forma-narrow="stack" id="stack-table">
+        <thead><tr><th scope="col">Route</th><th scope="col">On time</th><th scope="col">State</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-label="Route">14 Harbour</th><td data-label="On time" id="stack-figure">94.8%</td><td data-label="State"><span class="forma-status-lozenge" data-state="attention" id="stack-lozenge">Delayed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="forma-collection-toolbar" aria-label="Tool list controls">
+      <div class="forma-collection-toolbar__controls" id="toolbar-controls">
+        <label>Category
+          <select name="category" id="toolbar-select"><option>Everything in the library, all categories together</option><option>Garden</option></select>
+        </label>
+      </div>
+    </section>
+
+    <div class="forma-surface" id="plain-holder">
+      <label for="plain-select">Depot</label>
+      <select id="plain-select"><option>Northgate and Riverside combined maintenance depot, east yard</option></select>
+    </div>
+  </div>
+</main>
+</body>
+</html>

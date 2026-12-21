@@ -4,7 +4,7 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "6ad72df98fe076cb8af1cdb74fbc15fcd257a98b27764794fa9813bed4d03cce"
+      "sha256": "15a5dae0bcdd9cbfe9cca393d6bcf9bd44eb78b54e5893e506a27949b8fae9fa"
     },
     {
       "path": "dist/marketing.css",
@@ -7326,13 +7326,16 @@
       "source": "css",
       "on": {
         "*": [
-          "bar"
+          "bar",
+          "keep"
         ],
         "\u003Ctd\u003E": [
-          "bar"
+          "bar",
+          "keep"
         ],
         "\u003Cth\u003E": [
-          "bar"
+          "bar",
+          "keep"
         ]
       }
     },
