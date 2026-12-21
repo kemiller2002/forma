@@ -4553,7 +4553,27 @@
       "updatedAt": "2026-12-21T09:45:54.000Z",
       "telemetryExecutionIds": [
         "EXE-20261221T094555793Z-3e8d647d"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "49418510241796d23e077ed8",
+        "recordedAt": "2026-12-21T09:47:21.000Z",
+        "executionId": "EXE-20261221T094555793Z-3e8d647d",
+        "repository": "echelon-design-system",
+        "branch": "claude/relaxed-johnson-wkgogn",
+        "commit": "45af4632ed18a14b0b98dd3677d708f2aa573b5f",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma"
+        },
+        "remoteBranch": "claude/relaxed-johnson-wkgogn",
+        "remoteCommit": "45af4632ed18a14b0b98dd3677d708f2aa573b5f",
+        "summary": "FCR-001 rerun on the real Studio route: route fully generated with zero local presentation, deterministic, axe clean; FCR-R19 not passed pending owner approval of eight visual differences (REPORT.md addendum 2). CI wiring with external pins not started.",
+        "nextAction": "Owner approval of visual differences; then wire check into Forma CI, release Forma and the tool, cut Studio over",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      }
     }
   ]
 }
