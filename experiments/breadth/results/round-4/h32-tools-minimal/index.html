@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="example-harbor" data-forma-type="dense">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-text="libraryTitle">Tool library</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/brand/example-harbor.css">
+</head>
+<body>
+  <a class="forma-skip-link" href="#main">Skip to main content</a>
+
+  <main id="main" tabindex="-1">
+    <div class="forma-container" data-forma-width="narrow">
+
+      <header>
+        <div class="forma-stack">
+          <h1 data-text="libraryTitle"></h1>
+          <p data-text="intro"></p>
+        </div>
+      </header>
+
+      <section class="forma-section" aria-labelledby="featured-title">
+        <div class="forma-stack">
+          <h2 id="featured-title" data-text="fName"></h2>
+          <p data-text="fSummary"></p>
+          <figure class="forma-frame" data-forma-size="small" style="--forma-frame-ratio: 3 / 2">
+            <div class="forma-frame__media"><img data-bind-src="fImage" data-bind-alt="fAlt" src="assets/media/featured.svg" alt="" width="1200" height="800"></div>
+          </figure>
+          <dl class="forma-key-value-list">
+            <div><dt>Make</dt><dd data-text="fMake"></dd></div>
+            <div><dt>Loan</dt><dd data-text="fLoan"></dd></div>
+            <div><dt>Deposit</dt><dd data-text="fDeposit"></dd></div>
+            <div><dt>Kept at</dt><dd data-text="fKeptAt"></dd></div>
+          </dl>
+          <p><span class="forma-status-lozenge" data-forma-variant="sentence" data-bind-data-state="fTone" data-text="fStatus"></span></p>
+          <div class="forma-actions">
+            <button type="button" data-forma-variant="primary" data-event="tools:reserve-featured">Reserve this tool</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="forma-section" aria-labelledby="tools-title">
+        <div class="forma-stack">
+          <h2 id="tools-title">Tools to borrow</h2>
+
+          <div class="forma-cluster">
+            <label class="forma-select-field">
+              <span class="forma-field__label">Category</span>
+              <span class="forma-select">
+                <select class="forma-select__input" name="category" data-event="tools:category">
+                  <template data-each="categories" data-key="catId">
+                    <option data-bind-value="catId" data-bind-selected="catSelected" data-text="catLabel"></option>
+                  </template>
+                </select>
+                <span class="forma-select__indicator" aria-hidden="true"></span>
+              </span>
+            </label>
+            <p data-text="listSummary"></p>
+          </div>
+
+          <template data-if="noTools">
+            <div class="forma-stack">
+              <p>No tools in this category.</p>
+              <div class="forma-actions">
+                <button type="button" data-event="tools:all">Show all tools</button>
+              </div>
+            </div>
+          </template>
+
+          <ul class="forma-stack" role="list" data-bind-hidden="noTools">
+            <template data-each="tools" data-key="tlId">
+              <li>
+                <hr class="forma-separator">
+                <article class="forma-feed-item">
+                  <div class="forma-feed-item__primary">
+                    <strong data-text="tlName"></strong>
+                  </div>
+                  <ul class="forma-cluster forma-feed-item__summary" role="list">
+                    <li>Make: <span data-text="tlMake"></span></li>
+                    <li>Category: <span data-text="tlCategory"></span></li>
+                    <li>Kept at: <span data-text="tlKeptAt"></span></li>
+                    <li>Loan: <span data-text="tlLoan"></span></li>
+                    <li>Deposit: <span data-text="tlDeposit"></span></li>
+                    <li>Condition: <span data-text="tlCondition"></span></li>
+                    <li>Status: <span class="forma-status-lozenge" data-forma-variant="sentence" data-bind-data-state="tlTone" data-text="tlStatus"></span></li>
+                    <li>Next free: <span data-text="tlNextFree"></span></li>
+                  </ul>
+                  <div class="forma-feed-item__actions">
+                    <div class="forma-actions">
+                      <template data-if="tlCanReserve">
+                        <button type="button" data-event="tools:reserve">Reserve<span class="forma-visually-hidden"> <span data-text="tlName"></span></span></button>
+                      </template>
+                      <template data-if="tlCanQueue">
+                        <button type="button" data-event="tools:queue">Join the queue<span class="forma-visually-hidden"> for <span data-text="tlName"></span></span></button>
+                      </template>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            </template>
+          </ul>
+        </div>
+      </section>
+
+      <section class="forma-section" aria-labelledby="request-title">
+        <div class="forma-stack">
+          <h2 id="request-title">Ask for a tool we do not have</h2>
+
+          <template data-if="requested">
+            <p data-text="requestedMessage"></p>
+          </template>
+
+          <form class="forma-form" data-event="tools:request" data-bind-hidden="requested" aria-labelledby="request-title" novalidate>
+            <div class="forma-field">
+              <label class="forma-field__label" for="req-tool">Tool you need</label>
+              <input type="text" id="req-tool" name="tool" data-bind-value="reqTool">
+            </div>
+            <div class="forma-field">
+              <label class="forma-field__label" for="req-email">Email address</label>
+              <input type="email" id="req-email" name="email" autocomplete="email" inputmode="email" data-bind-value="reqEmail" data-bind-aria-invalid="reqInvalid" aria-describedby="req-email-error">
+              <template data-if="reqInvalid">
+                <p class="forma-validation-message" id="req-email-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="reqError"></span></p>
+              </template>
+            </div>
+            <div class="forma-actions"><button type="submit">Send request</button></div>
+          </form>
+        </div>
+      </section>
+
+      <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+
+    </div>
+  </main>
+</body>
+</html>

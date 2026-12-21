@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repair requests</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body data-forma-type="application">
+  <div class="forma-app-shell">
+    <a class="forma-skip-link" href="#main">Skip to main content</a>
+    <main class="forma-app-shell__main" id="main" tabindex="-1">
+      <div class="forma-stack">
+        <header>
+          <h1>Repair requests</h1>
+          <p data-text="summary"></p>
+        </header>
+
+        <section class="forma-collection-toolbar" aria-label="Search and filters">
+          <form class="forma-search forma-collection-toolbar__search" role="search" data-event="rep:search">
+            <label class="forma-search__label" for="rep-query">Search by address or reference</label>
+            <div class="forma-search__control">
+              <input id="rep-query" name="query" type="search" autocomplete="off" data-bind-value="query">
+              <button type="submit">Search</button>
+            </div>
+          </form>
+          <div class="forma-collection-toolbar__controls">
+            <label class="forma-select-field">
+              <span class="forma-field__label">Status</span>
+              <span class="forma-select">
+                <select class="forma-select__input" name="status" data-event="rep:status">
+                  <template data-each="statuses" data-key="stId">
+                    <option data-bind-value="stId" data-bind-selected="stSelected" data-text="stLabel"></option>
+                  </template>
+                </select>
+                <span class="forma-select__indicator" aria-hidden="true"></span>
+              </span>
+            </label>
+            <label class="forma-checkbox">
+              <input class="forma-checkbox__input" type="checkbox" name="overdue-only" data-bind-checked="overdueOnly" data-event="rep:overdue">
+              <span class="forma-checkbox__box" aria-hidden="true"></span>
+              <span class="forma-checkbox__text">
+                <span class="forma-checkbox__label">Only overdue</span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <div class="forma-cluster" role="group" aria-label="Selection and bulk actions">
+          <label class="forma-checkbox">
+            <input class="forma-checkbox__input" type="checkbox" name="select-all" data-bind-checked="allSelected" data-event="rep:select-all">
+            <span class="forma-checkbox__box" aria-hidden="true"></span>
+            <span class="forma-checkbox__text">
+              <span class="forma-checkbox__label">Select all on this page</span>
+            </span>
+          </label>
+          <p data-text="selectionSummary"></p>
+          <label class="forma-select-field">
+            <span class="forma-field__label">Assign to</span>
+            <span class="forma-select">
+              <select class="forma-select__input" name="team" data-event="rep:team" data-bind-disabled="noneSelected">
+                <template data-each="teams" data-key="tmId">
+                  <option data-bind-value="tmId" data-bind-selected="tmSelected" data-text="tmLabel"></option>
+                </template>
+              </select>
+              <span class="forma-select__indicator" aria-hidden="true"></span>
+            </span>
+          </label>
+          <button type="button" data-event="rep:assign" data-bind-disabled="assignBlocked">Assign selected</button>
+          <button type="button" data-event="rep:complete" data-bind-disabled="completeBlocked" aria-describedby="rep-complete-reason">Mark as complete</button>
+          <p id="rep-complete-reason" data-text="completeReason"></p>
+          <template data-if="working">
+            <p class="forma-spinner" role="status">
+              <span class="forma-spinner__indicator" aria-hidden="true"></span>
+              <span class="forma-spinner__label">Working</span>
+            </p>
+          </template>
+        </div>
+
+        <template data-if="hasResult">
+          <div class="forma-alert" data-bind-data-tone="resultTone">
+            <div>
+              <p data-text="resultMessage"></p>
+            </div>
+            <button type="button" data-event="rep:dismiss">Dismiss</button>
+          </div>
+        </template>
+
+        <template data-if="loading">
+          <p class="forma-spinner" role="status">
+            <span class="forma-spinner__indicator" aria-hidden="true"></span>
+            <span class="forma-spinner__label">Loading requests</span>
+          </p>
+        </template>
+
+        <template data-if="failed">
+          <div class="forma-alert" role="alert">
+            <div class="forma-alert__icon" aria-hidden="true">!</div>
+            <div>
+              <p data-text="failureMessage"></p>
+            </div>
+            <button type="button" data-event="rep:retry">Try again</button>
+          </div>
+        </template>
+
+        <template data-if="empty">
+          <section class="forma-empty-state" aria-labelledby="rep-empty-title">
+            <h2 id="rep-empty-title">No requests match.</h2>
+            <button type="button" data-event="rep:clear">Clear search and filters</button>
+          </section>
+        </template>
+
+        <template data-if="ready">
+          <div class="forma-table-region" role="region" aria-labelledby="rep-table-caption" tabindex="0" data-forma-density="compact">
+            <table class="forma-table" data-forma-narrow="stack">
+              <caption class="forma-visually-hidden" id="rep-table-caption">Repair requests</caption>
+              <thead>
+                <tr>
+                  <th scope="col"><span class="forma-visually-hidden">Select</span></th>
+                  <th scope="col">Reference</th>
+                  <th scope="col" data-bind-aria-sort="sortAddress"><button type="button" data-event="rep:sort-address">Address</button></th>
+                  <th scope="col">Fault</th>
+                  <th scope="col" data-bind-aria-sort="sortReported"><button type="button" data-event="rep:sort-reported">Reported</button></th>
+                  <th scope="col">Target date</th>
+                  <th scope="col" data-bind-aria-sort="sortPriority"><button type="button" data-event="rep:sort-priority">Priority</button></th>
+                  <th scope="col">State</th>
+                  <th scope="col"><span class="forma-visually-hidden">Details</span></th>
+                </tr>
+              </thead>
+              <template data-each="rows" data-key="rId">
+                <tbody>
+                  <tr data-bind-aria-selected="rSelected">
+                    <td>
+                      <label class="forma-checkbox">
+                        <input class="forma-checkbox__input" type="checkbox" name="select-request" data-bind-value="rId" data-bind-checked="rSelected" data-event="rep:select">
+                        <span class="forma-checkbox__box" aria-hidden="true"></span>
+                        <span class="forma-visually-hidden">Select <span data-text="rRef"></span></span>
+                      </label>
+                    </td>
+                    <td data-label="Reference" data-text="rRef"></td>
+                    <th scope="row" data-label="Address" data-text="rAddress"></th>
+                    <th scope="row" data-label="Fault" data-text="rFault"></th>
+                    <td data-label="Reported" data-text="rReported"></td>
+                    <td data-label="Target date">
+                      <span data-text="rTarget"></span>
+                      <template data-if="rOverdue">
+                        <span class="forma-status-lozenge" data-state="attention" data-text="rOverdueText"></span>
+                      </template>
+                    </td>
+                    <td data-label="Priority"><span class="forma-status-lozenge" data-bind-data-state="rPriorityTone" data-text="rPriority"></span></td>
+                    <td data-label="State"><span class="forma-status-lozenge" data-bind-data-state="rTone" data-text="rState"></span></td>
+                    <td><button type="button" data-event="rep:open" data-bind-aria-expanded="rOpen">Details<span class="forma-visually-hidden">, <span data-text="rRef"></span></span></button></td>
+                  </tr>
+                  <template data-if="rOpen">
+                    <tr data-forma-row="detail">
+                      <td colspan="9">
+                        <div class="forma-table__detail">
+                          <dl class="forma-key-value-list">
+                            <div><dt>Tenant</dt><dd data-text="rTenant"></dd></div>
+                            <div><dt>Assigned to</dt><dd data-text="rTeam"></dd></div>
+                            <div><dt>Access</dt><dd data-text="rAccess"></dd></div>
+                            <div><dt>Estimated cost</dt><dd data-forma-align="end" data-text="rCost"></dd></div>
+                            <div><dt>Note</dt><dd data-text="rNote"></dd></div>
+                          </dl>
+                        </div>
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </template>
+            </table>
+          </div>
+        </template>
+
+        <nav class="forma-pagination" aria-label="Pagination">
+          <button type="button" data-event="rep:previous" data-bind-disabled="atFirstPage">Previous</button>
+          <button type="button" data-event="rep:next" data-bind-disabled="atLastPage">Next</button>
+          <span class="forma-pagination__summary" data-text="pageSummary"></span>
+        </nav>
+
+        <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

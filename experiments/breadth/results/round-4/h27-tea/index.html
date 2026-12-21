@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teas</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+  <div class="forma-app-shell" style="--forma-app-shell-rail-size: 24rem">
+    <a class="forma-skip-link" href="#main">Skip to main content</a>
+
+    <main class="forma-app-shell__main" id="main" tabindex="-1">
+      <div class="forma-stack">
+        <h1>Teas</h1>
+
+        <template data-if="listing">
+          <div class="forma-stack">
+            <form class="forma-search" role="search" data-event="tea:search">
+              <label class="forma-search__label" for="tea-query">Search teas</label>
+              <div class="forma-search__control">
+                <input id="tea-query" name="query" type="search" autocomplete="off" data-bind-value="query">
+                <button type="submit">Search</button>
+              </div>
+            </form>
+
+            <label class="forma-select-field">
+              <span class="forma-field__label">Type</span>
+              <span class="forma-select">
+                <select class="forma-select__input" name="type" data-event="tea:type">
+                  <template data-each="types" data-key="tyId">
+                    <option data-bind-value="tyId" data-bind-selected="tySelected" data-text="tyLabel"></option>
+                  </template>
+                </select>
+                <span class="forma-select__indicator" aria-hidden="true"></span>
+              </span>
+            </label>
+
+            <p data-text="resultSummary"></p>
+
+            <ul class="forma-card-grid" data-forma-columns="3" data-forma-rows="6" aria-label="Teas">
+              <template data-each="teas" data-key="tId">
+                <li>
+                  <article class="forma-card">
+                    <figure class="forma-frame" style="--forma-frame-ratio: 4 / 3">
+                      <div class="forma-frame__media"><img width="800" height="600" data-bind-src="tImage" data-bind-alt="tAlt" alt=""></div>
+                    </figure>
+                    <h2 class="forma-card__title" data-text="tName"></h2>
+                    <p data-text="tOrigin"></p>
+                    <div class="forma-cluster">
+                      <span data-text="tType"></span>
+                      <template data-if="tTagged">
+                        <span class="forma-badge" data-text="tTag"></span>
+                      </template>
+                    </div>
+                    <p class="forma-price"><span class="forma-price__amount" data-text="tPrice"></span></p>
+                    <div class="forma-stack">
+                      <p><span class="forma-status-lozenge" data-forma-variant="sentence" data-bind-data-state="tStockTone" data-text="tStock"></span></p>
+                      <template data-if="tCanChoose">
+                        <p><button type="button" data-event="tea:open">Choose pack<span class="forma-visually-hidden">, <span data-text="tName"></span></span></button></p>
+                      </template>
+                    </div>
+                  </article>
+                </li>
+              </template>
+            </ul>
+
+            <template data-if="nothingFound">
+              <section class="forma-empty-state" aria-labelledby="nothing-found-title">
+                <h2 id="nothing-found-title">No teas match.</h2>
+                <button type="button" data-event="tea:clear">Show all teas</button>
+              </section>
+            </template>
+          </div>
+        </template>
+
+        <template data-if="choosing">
+          <section class="forma-stack" aria-labelledby="chosen-title">
+            <h2 id="chosen-title" data-text="cName"></h2>
+            <p data-text="cOrigin"></p>
+            <figure class="forma-frame" data-forma-size="medium" style="--forma-frame-ratio: 4 / 3">
+              <div class="forma-frame__media"><img width="800" height="600" data-bind-src="cImage" data-bind-alt="cAlt" alt=""></div>
+            </figure>
+            <p data-text="cAbout"></p>
+            <h3>How to brew</h3>
+            <p data-text="cBrew"></p>
+
+            <fieldset class="forma-choice-group">
+              <legend class="forma-choice-group__legend">Pack size</legend>
+              <template data-each="packs" data-key="pkId">
+                <label class="forma-choice">
+                  <input type="radio" name="pack" data-bind-value="pkId" data-bind-checked="pkSelected" data-bind-disabled="pkSoldOut" data-event="tea:pack">
+                  <span class="forma-choice__content">
+                    <strong data-text="pkLabel"></strong>
+                    <span class="forma-price"><span class="forma-price__amount" data-text="pkPrice"></span> <span class="forma-price__unit" data-text="pkRate"></span></span>
+                    <template data-if="pkSoldOut">
+                      <span>Sold out</span>
+                    </template>
+                  </span>
+                </label>
+              </template>
+            </fieldset>
+
+            <div class="forma-cluster">
+              <span id="quantity-label">Quantity</span>
+              <div class="forma-button-stepper" role="group" aria-labelledby="quantity-label">
+                <button type="button" aria-label="Fewer" data-event="tea:fewer" data-bind-disabled="atMinimum">&minus;</button>
+                <output aria-live="polite" data-text="quantity"></output>
+                <button type="button" aria-label="More" data-event="tea:more" data-bind-disabled="atMaximum">+</button>
+              </div>
+            </div>
+            <p data-text="quantityNote"></p>
+
+            <p class="forma-price" data-forma-size="large"><span class="forma-price__amount" data-text="linePrice"></span></p>
+
+            <div class="forma-actions">
+              <button type="button" data-forma-variant="primary" data-event="tea:add" data-bind-disabled="cannotAdd" aria-describedby="cannot-add-reason">Add to basket</button>
+              <button type="button" data-event="tea:back">Back to teas</button>
+            </div>
+            <p id="cannot-add-reason" data-text="cannotAddReason"></p>
+            <template data-if="justAdded">
+              <p class="forma-inline-message" data-forma-status="success" data-text="addedMessage"></p>
+            </template>
+          </section>
+        </template>
+      </div>
+    </main>
+
+    <aside class="forma-app-shell__rail" aria-labelledby="basket-title">
+      <div class="forma-stack">
+        <h2 id="basket-title">Basket</h2>
+        <p data-text="basketSummary"></p>
+
+        <div class="forma-table-region" role="region" aria-labelledby="basket-lines-caption" tabindex="0" data-bind-hidden="basketEmpty">
+          <table class="forma-table">
+            <caption class="forma-visually-hidden" id="basket-lines-caption">Basket items</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="forma-visually-hidden">Item</span></th>
+                <th scope="col">Quantity</th>
+                <th scope="col" data-forma-align="end"><span class="forma-visually-hidden">Price</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <template data-each="lines" data-key="bId">
+                <tr>
+                  <th scope="row">
+                    <span data-text="bName"></span><br>
+                    <span data-text="bDetail"></span><br>
+                    <span data-text="bEach"></span><br>
+                    <button type="button" data-event="tea:remove">Remove<span class="forma-visually-hidden">, <span data-text="bName"></span>, <span data-text="bDetail"></span></span></button>
+                  </th>
+                  <td data-text="bQuantity"></td>
+                  <td data-forma-align="end" data-text="bPrice"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+
+        <form class="forma-form" data-event="tea:code">
+          <div class="forma-field">
+            <label class="forma-field__label" for="discount-code">Discount code</label>
+            <input type="text" id="discount-code" name="code" autocomplete="off" data-bind-value="code" data-bind-aria-invalid="codeInvalid" aria-describedby="discount-code-error">
+            <template data-if="codeInvalid">
+              <p class="forma-validation-message" id="discount-code-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="codeError"></span></p>
+            </template>
+          </div>
+          <div class="forma-actions"><button type="submit">Apply</button></div>
+        </form>
+
+        <div class="forma-table-region" role="region" aria-labelledby="basket-totals-caption" tabindex="0" data-bind-hidden="basketEmpty">
+          <table class="forma-table">
+            <caption class="forma-visually-hidden" id="basket-totals-caption">Basket totals</caption>
+            <tbody>
+              <tr>
+                <th scope="row">Subtotal</th>
+                <td data-forma-align="end" data-text="subtotal"></td>
+              </tr>
+              <template data-if="hasDiscount">
+                <tr>
+                  <th scope="row" data-text="discountLabel"></th>
+                  <td data-forma-align="end" data-text="discount"></td>
+                </tr>
+              </template>
+              <tr>
+                <th scope="row">Delivery</th>
+                <td data-forma-align="end" data-text="delivery"></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr data-forma-row="total">
+                <th scope="row">Total</th>
+                <td data-forma-align="end"><p class="forma-price"><span class="forma-price__amount" data-text="total"></span></p></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="forma-progress">
+          <div class="forma-progress__header">
+            <span class="forma-progress__label" id="delivery-note" data-text="deliveryNote"></span>
+          </div>
+          <progress class="forma-progress__bar" max="100" value="0" data-bind-value="deliveryShare" aria-labelledby="delivery-note"></progress>
+        </div>
+
+        <template data-if="listing">
+          <div class="forma-actions">
+            <button type="button" data-forma-variant="primary" data-event="tea:checkout" data-bind-disabled="basketEmpty">Go to checkout</button>
+          </div>
+        </template>
+        <template data-if="choosing">
+          <div class="forma-actions">
+            <button type="button" data-event="tea:checkout" data-bind-disabled="basketEmpty">Go to checkout</button>
+          </div>
+        </template>
+      </div>
+    </aside>
+
+    <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+  </div>
+</body>
+</html>

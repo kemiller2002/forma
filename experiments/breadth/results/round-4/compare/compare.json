@@ -1,0 +1,121 @@
+{
+ "pairs": [
+  {
+   "pair": "H31-H32",
+   "dimensions": {
+    "visual hierarchy": {
+     "rating": "substantially different",
+     "evidence": "H31's two-line display title is several times body size and the featured tool name is a second display tier, while H32's title is only slightly larger than its section headings and nothing dominates."
+    },
+    "typography": {
+     "rating": "substantially different",
+     "evidence": "H31 runs a wide scale (huge bold display title, large lead paragraph and standfirst, small labels) whereas H32 holds to a narrow scale of light-weight headings and one body size."
+    },
+    "composition": {
+     "rating": "substantially different",
+     "evidence": "At 1280 H31 is left-anchored with a two-column feature (image about 60% wide beside name, standfirst, facts, button) while H32 is one centred column about 720 px wide with wide empty margins and the feature stacked in it."
+    },
+    "density": {
+     "rating": "somewhat different",
+     "evidence": "Both are generously spaced with large gaps between sections; H31 is looser overall (3713 px tall vs 2588 px) mainly because of the hero, while list rows are spaced much alike."
+    },
+    "imagery": {
+     "rating": "substantially different",
+     "evidence": "H31's image is the dominant object on the first screen at about 745 px wide and placed first; H32's is a roughly 190 px picture sitting under the summary."
+    },
+    "information organisation": {
+     "rating": "same apart from colour and typeface",
+     "evidence": "Both list tools as rule-separated entries with a bold name, inline labelled fields wrapping over two or three lines, an outlined status pill and an outlined button on its own line, and both give the featured facts as the same four-row ruled label/value list."
+    },
+    "responsive reflow": {
+     "rating": "somewhat different",
+     "evidence": "At 320 both collapse to one column with the same wrapping inline fields, differing in that H31 puts the image full width above the featured name while H32 keeps it narrower and below the summary."
+    }
+   }
+  },
+  {
+   "pair": "H31-H33",
+   "dimensions": {
+    "visual hierarchy": {
+     "rating": "substantially different",
+     "evidence": "H31 leads with a giant title and a hero feature; H33 puts a small title inline with the intro in a header strip and makes the table the main object."
+    },
+    "typography": {
+     "rating": "substantially different",
+     "evidence": "H31 has a wide display-to-label scale with a large lead and standfirst, while H33 keeps everything near body size with bold column headers and small monospace status labels."
+    },
+    "composition": {
+     "rating": "substantially different",
+     "evidence": "H31 is a magazine-style two-column hero followed by a narrow reading column; H33 is a full-width board with a tinted horizontal banner, toolbar, table and a side-by-side form."
+    },
+    "density": {
+     "rating": "substantially different",
+     "evidence": "H33 fits title, banner, toolbar and all seven rows plus the form in about 1045 px at 1280, while H31 needs 3713 px for the same content."
+    },
+    "imagery": {
+     "rating": "substantially different",
+     "evidence": "H31's image is about 745 px and leads the page; H33's is an 80 px thumbnail inside the banner."
+    },
+    "information organisation": {
+     "rating": "substantially different",
+     "evidence": "H31 presents tools as running-text entries divided by thin rules with no boxes; H33 uses a bordered ten-column table with a header row and puts the feature in a tinted bordered panel."
+    },
+    "responsive reflow": {
+     "rating": "substantially different",
+     "evidence": "At 320 H31 entries stay as wrapping inline text under a heading, while H33 turns each row into a two-column label/value record inside a bordered block with full-width action buttons and a still-small thumbnail."
+    }
+   }
+  },
+  {
+   "pair": "H32-H33",
+   "dimensions": {
+    "visual hierarchy": {
+     "rating": "somewhat different",
+     "evidence": "Both keep the title small and the scale flat, but H33 shifts emphasis to the table and demotes the feature to a banner while H32 gives the feature and the list equal standing in sequence."
+    },
+    "typography": {
+     "rating": "somewhat different",
+     "evidence": "Both use a narrow scale with light headings; H33 adds bold table headers, bold names in a column and monospace status labels and count, which H32 does not have."
+    },
+    "composition": {
+     "rating": "substantially different",
+     "evidence": "H32 is a single centred column with wide margins; H33 spans the full width with a horizontal header strip, a three-part banner and form fields side by side."
+    },
+    "density": {
+     "rating": "substantially different",
+     "evidence": "H32 leaves large gaps between groups and takes 2588 px; H33 packs the same content into about 1045 px with sections abutting."
+    },
+    "imagery": {
+     "rating": "somewhat different",
+     "evidence": "Both keep the image small and secondary, but H32's is a roughly 190 px picture on its own line while H33's is an 80 px thumbnail tucked beside the featured name."
+    },
+    "information organisation": {
+     "rating": "substantially different",
+     "evidence": "H32 lists tools as unboxed rows with inline 'Label: value' text and a button beneath; H33 uses a bordered table with header row, aligned columns and the action in a fixed column, plus a tinted feature panel and a dashed boxed empty state."
+    },
+    "responsive reflow": {
+     "rating": "substantially different",
+     "evidence": "At 320 H32 rows wrap their inline fields under the name with visible margins; H33 rows become label/value grids in bordered blocks with full-width buttons and the category select spanning the width."
+    }
+   }
+  }
+ ],
+ "directionMatch": [
+  {
+   "page": "H31",
+   "score": 4,
+   "reasons": "Met: the title is far more than three times body size, the intro is a visibly larger lead, the image is over half the content width with the tool name second largest and the reserve button the only filled control, and the list is a single narrow column of unboxed entries divided by thin rules. Missed or weak: status is an outlined coloured pill rather than a word in the text with a small mark, each entry carries a boxed outlined button, and the two-column hero leaves a large empty area under the image at 1280."
+  },
+  {
+   "page": "H32",
+   "score": 4,
+   "reasons": "Met: the title is well under twice body size, the page is one calm centred column with wide margins, the image is under a third of the content width and below the title, there are no cards, tints or shadows, and the only filled colour is the one accent button. Missed: the per-tool action is a bordered button on its own line rather than a text-weight control at the end of the row, the category choice is a full boxed select rather than the lightest control, and at 320 the image takes about 60% of the width so is not really small."
+  },
+  {
+   "page": "H33",
+   "score": 4,
+   "reasons": "Met: at 1280 by 800 the first screen shows title, banner, category with count and six table rows; the table has all ten named columns with a header row and the action in one column; the feature is a banner under a quarter of the screen with an 80 px thumbnail; form fields sit side by side; at 320 rows become labelled stacked records with no header row. Missed: status labels break mid-word ('Availab le') because the status column is too narrow, the count floats mid-width rather than beside the category control, and at 320 the spacing and full-width buttons are not especially tight (3466 px tall)."
+  }
+ ],
+ "overall": "These are not one design in three colour schemes: H33 is a clearly separate design (full-width table board, banner feature, thumbnail, record-style phone reflow) and differs substantially from both others on most dimensions. H31 and H32 differ substantially in hierarchy, type scale, composition and imagery, since H31 is a hero-led magazine page and H32 a flat centred column. However H31 and H32 share essentially the same tool list: rule-separated entries with inline labelled fields, an outlined status pill and an outlined button below, plus the same four-row facts list, and at 320 px they look close. So there are three distinguishable designs at 1280, with the list module and phone layout of the editorial and minimal pages being the weak point."
+}

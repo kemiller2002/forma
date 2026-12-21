@@ -1,0 +1,233 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: the week reads as a diary; each date is a clear break with visible separation, not just a heading in the flow, and carries its own summary",
+   "verdict": "met",
+   "evidence": "Each date is a forma-agenda__band h3 with a heavy top rule and tinted full-width bar followed by lsDaySummary, clearly visible at 320 and 1280 (NOTES admits the extra gap above a new day is missing, but the break still reads clearly)."
+  },
+  {
+   "requirement": "Design intent: within a day, start times form a clean column down the page",
+   "verdict": "met",
+   "evidence": "At 1280 and forced-colors-768 the monospace times sit in a fixed left column; at 320 they stack above each entry on a common left edge, though at 200% text/320 each range breaks into two lines ('08:00 to' / '09:30')."
+  },
+  {
+   "requirement": "Design intent: the learner is the strongest text of each lesson",
+   "verdict": "met",
+   "evidence": "Learner is bold, larger than the grey detail lines and boxed as a button; the bold monospace time is close in weight but the name still leads."
+  },
+  {
+   "requirement": "Design intent: lesson state is said in words with a tone that does not rest on colour",
+   "verdict": "met",
+   "evidence": "status-lozenge sentence variant shows the words plus a per-tone glyph (check, !, x, ?) and border; forced-colors-768 still shows glyph and words."
+  },
+  {
+   "requirement": "Design intent: a cancelled lesson must not rely on strike-through",
+   "verdict": "met",
+   "evidence": "Cancelled entry (16:30 Siobhan Reyes) shows an x-glyph 'Cancelled' lozenge and no struck text in any screenshot."
+  },
+  {
+   "requirement": "Design intent: notes such as an unpaid balance stand out",
+   "verdict": "declared missing",
+   "evidence": "Notes render as small text with a neutral info glyph, the '£310.00 unpaid' note looking identical to routine notes; NOTES says an unpaid balance is not distinguished and no lead word is used."
+  },
+  {
+   "requirement": "Design intent: offered times are big, obvious choices, each with its end time",
+   "verdict": "met",
+   "evidence": "forma-choice radio cards span the form width with bold time and 'Ends hh:mm' below (slots-found 320 and 1280)."
+  },
+  {
+   "requirement": "Design intent: a time that has gone says so and cannot be chosen",
+   "verdict": "met",
+   "evidence": "14:30 card is dimmed, shows 'Just taken', and its radio is bound data-bind-disabled=slTaken."
+  },
+  {
+   "requirement": "Design intent: on a phone the week comes first and the booking form after it",
+   "verdict": "met",
+   "evidence": "At 320 every state shows the week then 'Book a lesson' below it (switcher keeps source order)."
+  },
+  {
+   "requirement": "Design intent: a long learner name wraps instead of widening the page",
+   "verdict": "met",
+   "evidence": "'Olumide Fairweather-Nakamura (with interpreter, Mrs Fairweather)' wraps to four lines at 320 and overflowX is 0 in every state and variant."
+  },
+  {
+   "requirement": "Page heading 'Lessons'",
+   "verdict": "met",
+   "evidence": "<h1>Lessons</h1> rendered at top of main in all states."
+  },
+  {
+   "requirement": "Week navigation: 'Previous week' (lesson:previous), 'This week' (lesson:this-week, unavailable while isThisWeek), 'Next week' (lesson:next)",
+   "verdict": "met",
+   "evidence": "Three buttons with the right events; facts list 'This week' disabled where isThisWeek is true and enabled in week-empty."
+  },
+  {
+   "requirement": "The week from weekLabel and the sentence weekSummary",
+   "verdict": "met",
+   "evidence": "h2 data-text=weekLabel and a paragraph with weekSummary appear under the page heading."
+  },
+  {
+   "requirement": "'Instructor': one choice from instructors (inLabel, inSelected, lesson:instructor)",
+   "verdict": "met",
+   "evidence": "Labelled select with data-each options bound to inSelected and data-event=lesson:instructor; facts show instructor=ek / jo as expected."
+  },
+  {
+   "requirement": "Loading: say that lessons are loading",
+   "verdict": "met",
+   "evidence": "Spinner with 'Loading lessons' under data-if=loading (wording declared in NOTES); it duplicates the same sentence already supplied in weekSummary."
+  },
+  {
+   "requirement": "While ready: one entry per lesson in order; first entry of each date preceded by heading lsDay and sentence lsDaySummary",
+   "verdict": "met",
+   "evidence": "data-each=lessons with two data-if=lsNewDay templates for h3 and summary; five day bands with summaries render in order."
+  },
+  {
+   "requirement": "Each entry: lsStart to lsEnd, lsLearner, lsKind, 'Pick-up' lsPickup, state lsState with tone lsTone, and lsNote while lsHasNote",
+   "verdict": "met",
+   "evidence": "All fields present per entry; lozenge data-state bound to lsTone; notes appear only on entries with lsHasNote ('Pick-up:' colon declared)."
+  },
+  {
+   "requirement": "Each entry opens (lesson:open)",
+   "verdict": "met",
+   "evidence": "The learner name is a button with data-event=lesson:open inside each entry (declared in NOTES)."
+  },
+  {
+   "requirement": "While weekEmpty: 'No lessons this week.'",
+   "verdict": "met",
+   "evidence": "Shown in week-empty at 320 and 1280."
+  },
+  {
+   "requirement": "'Book a lesson': a form (lesson:find) with 'Find times'",
+   "verdict": "met",
+   "evidence": "h2 'Book a lesson', form data-event=lesson:find, submit button 'Find times'."
+  },
+  {
+   "requirement": "'Learner (required)' (learner; invalid while learnerInvalid, message learnerError)",
+   "verdict": "met",
+   "evidence": "Input bound to learner with aria-invalid; week-empty shows red edge and 'Enter the learner's name.' and facts list learner as invalid."
+  },
+  {
+   "requirement": "'Lesson length', one of lengths, all visible at once (lnLabel; selected while lnSelected)",
+   "verdict": "met",
+   "evidence": "Segmented control of three radios all visible, selected one dark-filled; facts show one checked."
+  },
+  {
+   "requirement": "'Day (required)', a choice from days (dyLabel, dySelected); while dyFull it cannot be chosen and says 'Full'",
+   "verdict": "met",
+   "evidence": "Select with options bound to dySelected and disabled=dyFull plus a '(Full)' span (declared); the closed select in screenshots cannot confirm the '(Full)' text actually renders."
+  },
+  {
+   "requirement": "Day choice invalid while dayInvalid and shows dayError",
+   "verdict": "met",
+   "evidence": "week-empty shows red edge on the select and 'Choose a day. Every day this week is full.'; facts list day as invalid."
+  },
+  {
+   "requirement": "'Pick-up point (optional)' (pickup)",
+   "verdict": "met",
+   "evidence": "Labelled text input bound to pickup; value shown in slots-found."
+  },
+  {
+   "requirement": "While searched: the sentence slotsSummary, with tone slotsTone",
+   "verdict": "met",
+   "evidence": "Sentence lozenge with glyph and tone colour appears below 'Find times' in slots-found, booking and no-slots."
+  },
+  {
+   "requirement": "While slotsFound: 'Choose a time', one choice from slots (slLabel with slNote; selected while slSelected; lesson:slot)",
+   "verdict": "met",
+   "evidence": "Fieldset legend 'Choose a time' with radio cards, 09:30 shown selected (filled radio, tinted card, inverted in forced colours), data-event=lesson:slot."
+  },
+  {
+   "requirement": "While slTaken a slot cannot be chosen and says 'Just taken'",
+   "verdict": "met",
+   "evidence": "14:30 card disabled and labelled 'Just taken'."
+  },
+  {
+   "requirement": "While noSlots: nothing to choose, and the summary must read as bad news in more than colour",
+   "verdict": "met",
+   "evidence": "No choice group renders; the summary has a red border and an x glyph that survives forced colours, though the glyph is very small."
+  },
+  {
+   "requirement": "'Book lesson' (lesson:book), unavailable while cannotBook, with cannotBookReason",
+   "verdict": "met",
+   "evidence": "Primary button with data-event and disabled binding; facts show it disabled except in slots-found, and the reason sentence shows beneath it."
+  },
+  {
+   "requirement": "While booking the button says 'Booking'",
+   "verdict": "declared missing",
+   "evidence": "Button still reads 'Book lesson' (with a busy spinner) and a separate 'Booking' status line appears below; NOTES declares this."
+  },
+  {
+   "requirement": "While booked: bookedMessage as good news",
+   "verdict": "met",
+   "evidence": "Success inline-message with a green check glyph shows 'Booked: Thandiwe Marchetti, ...' in booked state."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "Section aria-live=polite with data-text=announcement; text such as 'No times found.' is visible at the top of the page."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "Only additions are the AT names listed in NOTES, the declared 'Loading lessons' wording, the colon after 'Pick-up' and '(Full)' brackets."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "The default renders are tidy and coherent: day bands, the time column and the state lozenges give the week a readable diary structure and nothing overflows at any width. It is let down by heavy boxed learner buttons whose wrapped names are centred, a narrow booking column at 1280 with a ragged stacked segmented control, long summary sentences squeezed into pill shapes, and notes that are the weakest text on the page. At 200% text on 320 the time ranges split over two lines and select and input values are truncated."
+ },
+ "defectsSeen": [
+  "All lesson states, 320 and text200: learner names sit in bordered button boxes and wrapped names are centre-aligned (e.g. 'Olumide Fairweather-Nakamura (with interpreter, Mrs Fairweather)' on four centred lines) while everything else is left-aligned.",
+  "slots-found / week-empty text200-320: each time range breaks into two lines ('08:00 to' / '09:30'), so the time column is no longer a clean single line.",
+  "slots-found text200-320: select values truncated with ellipsis ('Ewa Kowal...', 'Wednesd...', 'Choose a...') and text inputs clip their values ('Thandiwe March', 'Outside the libra').",
+  "All states 1280 and forced-colors-768: 'Pick-up point' input clips its value ('Outside the library, Abbey Stree') because the booking column is only about 255px wide.",
+  "All states 1280: the segmented 'Lesson length' control stacks vertically and the selected segment is only as wide as its text (ragged dark block), inside a double frame (fieldset border plus control border); at 320 the segments are full width, so the two widths look inconsistent.",
+  "no-slots and slots-found, all widths: the slotsSummary sentence wraps to two or three lines inside a pill-shaped lozenge with small text, and the x glyph in the bad-news version is tiny.",
+  "week-busy / slots-found, all widths: notes (including '£310.00 unpaid from the last block of lessons.') are smaller and quieter than the surrounding lines and all carry the same neutral info glyph.",
+  "loading 320 and 1280: 'Loading lessons' appears twice (weekSummary and the spinner line).",
+  "week-busy, loading, slots-found 1280 and 320: an empty band of space remains above the 'Lessons' heading where the empty announcement region sits; at 1280 'Book a lesson' starts lower than the week heading.",
+  "booked 320 and 1280: the stale reason 'Find and choose a time first.' sits between the disabled button and the success message.",
+  "All states with cannotBook: disabled 'Book lesson' is white text on pale tan with low contrast; in booking state it shows a spinner and still reads 'Book lesson'."
+ ],
+ "substitutions": [
+  {
+   "wanted": "Button label changes to 'Booking' while booking",
+   "used": "Button keeps 'Book lesson' with aria-busy; separate spinner status line 'Booking' below",
+   "declared": true
+  },
+  {
+   "wanted": "Notes such as an unpaid balance stand out",
+   "used": "inline-message with neutral info glyph and no lead word, same for every note",
+   "declared": true
+  },
+  {
+   "wanted": "One list of lessons per day under each date",
+   "used": "A wrapper div per lesson holding an optional day band and a one-item ol",
+   "declared": true
+  },
+  {
+   "wanted": "Each entry opens",
+   "used": "A bordered button whose label is the learner name inside the agenda title",
+   "declared": true
+  },
+  {
+   "wanted": "Extra space above each new day (agenda gap rule)",
+   "used": "Band rule and tinted bar only",
+   "declared": true
+  },
+  {
+   "wanted": "A sentence slotsSummary with tone",
+   "used": "status-lozenge sentence variant (pill) wrapping a multi-line sentence",
+   "declared": true
+  },
+  {
+   "wanted": "A full day says 'Full'",
+   "used": "' (Full)' appended in brackets inside the select option",
+   "declared": true
+  },
+  {
+   "wanted": "A polite live region with announcement",
+   "used": "Visible paragraph in app-shell alerts area at the top of the page",
+   "declared": true
+  }
+ ]
+}

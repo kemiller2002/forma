@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lessons</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+<div class="forma-app-shell">
+  <a class="forma-skip-link" href="#main">Skip to main content</a>
+  <section class="forma-app-shell__alerts" aria-label="Announcements" aria-live="polite">
+    <p data-text="announcement"></p>
+  </section>
+  <main class="forma-app-shell__main" id="main" tabindex="-1">
+    <h1>Lessons</h1>
+    <section class="forma-switcher" aria-label="Week and booking">
+      <article class="forma-switcher__primary">
+        <div class="forma-stack">
+          <header>
+            <h2 id="week-title" data-text="weekLabel"></h2>
+            <p data-text="weekSummary"></p>
+          </header>
+          <div class="forma-cluster" role="group" aria-label="Week">
+            <button type="button" data-event="lesson:previous">Previous week</button>
+            <button type="button" data-event="lesson:this-week" data-bind-disabled="isThisWeek">This week</button>
+            <button type="button" data-event="lesson:next">Next week</button>
+          </div>
+          <label class="forma-select-field">
+            <span class="forma-field__label">Instructor</span>
+            <span class="forma-select">
+              <select class="forma-select__input" name="instructor" data-event="lesson:instructor">
+                <template data-each="instructors" data-key="inId">
+                  <option data-bind-value="inId" data-bind-selected="inSelected" data-text="inLabel"></option>
+                </template>
+              </select>
+              <span class="forma-select__indicator" aria-hidden="true"></span>
+            </span>
+          </label>
+          <template data-if="loading">
+            <p class="forma-spinner" role="status">
+              <span class="forma-spinner__indicator" aria-hidden="true"></span>
+              <span class="forma-spinner__label">Loading lessons</span>
+            </p>
+          </template>
+          <template data-if="ready">
+            <section class="forma-agenda" aria-labelledby="week-title">
+              <template data-each="lessons" data-key="lsId">
+                <div>
+                  <template data-if="lsNewDay">
+                    <h3 class="forma-agenda__band" data-text="lsDay"></h3>
+                  </template>
+                  <template data-if="lsNewDay">
+                    <p data-text="lsDaySummary"></p>
+                  </template>
+                  <ol class="forma-agenda__list">
+                    <li class="forma-agenda__entry">
+                      <time class="forma-agenda__time" data-bind-datetime="lsStart"><span data-text="lsStart"></span> to <span data-text="lsEnd"></span></time>
+                      <div class="forma-agenda__body">
+                        <p class="forma-agenda__title"><button type="button" data-event="lesson:open" data-text="lsLearner"></button></p>
+                        <p data-text="lsKind"></p>
+                        <p>Pick-up: <span data-text="lsPickup"></span></p>
+                        <p><span class="forma-status-lozenge" data-forma-variant="sentence" data-bind-data-state="lsTone" data-text="lsState"></span></p>
+                        <template data-if="lsHasNote">
+                          <p class="forma-inline-message" data-text="lsNote"></p>
+                        </template>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+              </template>
+              <template data-if="weekEmpty">
+                <p>No lessons this week.</p>
+              </template>
+            </section>
+          </template>
+        </div>
+      </article>
+      <aside class="forma-switcher__secondary" aria-labelledby="book-title">
+        <div class="forma-stack">
+          <h2 id="book-title">Book a lesson</h2>
+          <form class="forma-form" data-event="lesson:find" aria-labelledby="book-title">
+            <div class="forma-field">
+              <label class="forma-field__label" for="learner">Learner (required)</label>
+              <input type="text" id="learner" name="learner" required autocomplete="off" data-bind-value="learner" data-bind-aria-invalid="learnerInvalid" aria-describedby="learner-error">
+              <template data-if="learnerInvalid">
+                <p class="forma-validation-message" id="learner-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="learnerError"></span></p>
+              </template>
+            </div>
+            <fieldset class="forma-field">
+              <legend class="forma-field__label">Lesson length</legend>
+              <div class="forma-segmented">
+                <template data-each="lengths" data-key="lnId">
+                  <label class="forma-segment">
+                    <input type="radio" name="length" data-bind-value="lnId" data-bind-checked="lnSelected">
+                    <span data-text="lnLabel"></span>
+                  </label>
+                </template>
+              </div>
+            </fieldset>
+            <div class="forma-field">
+              <label class="forma-field__label" for="day">Day (required)</label>
+              <span class="forma-select">
+                <select class="forma-select__input" id="day" name="day" required data-bind-aria-invalid="dayInvalid" aria-describedby="day-error">
+                  <template data-each="days" data-key="dyId">
+                    <option data-bind-value="dyId" data-bind-selected="dySelected" data-bind-disabled="dyFull"><span data-text="dyLabel"></span><template data-if="dyFull"><span> (Full)</span></template></option>
+                  </template>
+                </select>
+                <span class="forma-select__indicator" aria-hidden="true"></span>
+              </span>
+              <template data-if="dayInvalid">
+                <p class="forma-validation-message" id="day-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="dayError"></span></p>
+              </template>
+            </div>
+            <div class="forma-field">
+              <label class="forma-field__label" for="pickup">Pick-up point (optional)</label>
+              <input type="text" id="pickup" name="pickup" autocomplete="off" data-bind-value="pickup">
+            </div>
+            <div class="forma-actions"><button type="submit">Find times</button></div>
+          </form>
+          <template data-if="searched">
+            <p><span class="forma-status-lozenge" data-forma-variant="sentence" data-bind-data-state="slotsTone" data-text="slotsSummary"></span></p>
+          </template>
+          <template data-if="slotsFound">
+            <fieldset class="forma-choice-group">
+              <legend class="forma-choice-group__legend">Choose a time</legend>
+              <template data-each="slots" data-key="slId">
+                <label class="forma-choice">
+                  <input type="radio" name="slot" data-event="lesson:slot" data-bind-value="slId" data-bind-checked="slSelected" data-bind-disabled="slTaken">
+                  <span class="forma-choice__content">
+                    <strong data-text="slLabel"></strong>
+                    <span data-text="slNote"></span>
+                    <template data-if="slTaken">
+                      <span>Just taken</span>
+                    </template>
+                  </span>
+                </label>
+              </template>
+            </fieldset>
+          </template>
+          <div class="forma-actions">
+            <button type="button" data-forma-variant="primary" data-event="lesson:book" data-bind-disabled="cannotBook" data-bind-aria-busy="booking" aria-describedby="book-reason">Book lesson</button>
+          </div>
+          <p id="book-reason" data-text="cannotBookReason"></p>
+          <template data-if="booking">
+            <p class="forma-spinner" role="status">
+              <span class="forma-spinner__indicator" aria-hidden="true"></span>
+              <span class="forma-spinner__label">Booking</span>
+            </p>
+          </template>
+          <template data-if="booked">
+            <p class="forma-inline-message" data-forma-status="success" data-text="bookedMessage"></p>
+          </template>
+        </div>
+      </aside>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Punctuality</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+  <div class="forma-app-shell">
+    <a class="forma-skip-link" href="#main">Skip to main content</a>
+    <section class="forma-app-shell__alerts" aria-label="Announcements" aria-live="polite">
+      <p data-text="announcement"></p>
+    </section>
+    <main class="forma-app-shell__main" id="main" tabindex="-1">
+      <div class="forma-stack">
+        <header class="forma-record-header">
+          <div class="forma-record-header__main">
+            <div class="forma-record-header__title">
+              <h1>Punctuality</h1>
+            </div>
+            <p data-text="network"></p>
+            <p data-text="periodLabel"></p>
+          </div>
+          <div class="forma-record-header__actions">
+            <label class="forma-select-field">
+              <span class="forma-field__label">Period</span>
+              <span class="forma-select">
+                <select class="forma-select__input" name="period" data-event="bus:period">
+                  <template data-each="periods" data-key="peId">
+                    <option data-bind-value="peId" data-bind-selected="peSelected" data-text="peLabel"></option>
+                  </template>
+                </select>
+                <span class="forma-select__indicator" aria-hidden="true"></span>
+              </span>
+            </label>
+            <button type="button" data-event="bus:refresh" data-bind-disabled="refreshing">Refresh figures</button>
+          </div>
+        </header>
+
+        <template data-if="refreshing">
+          <p class="forma-spinner" role="status">
+            <span class="forma-spinner__indicator" aria-hidden="true"></span>
+            <span class="forma-spinner__label">Refreshing</span>
+          </p>
+        </template>
+        <p data-text="updated"></p>
+
+        <template data-if="loading">
+          <p class="forma-spinner" role="status">
+            <span class="forma-spinner__indicator" aria-hidden="true"></span>
+            <span class="forma-spinner__label">Figures are loading</span>
+          </p>
+        </template>
+
+        <template data-if="failed">
+          <div class="forma-alert" role="alert">
+            <div class="forma-alert__icon" aria-hidden="true">!</div>
+            <div>
+              <p data-text="failureMessage"></p>
+            </div>
+            <button type="button" data-event="bus:retry">Try again</button>
+          </div>
+        </template>
+
+        <template data-if="ready">
+          <div class="forma-stack">
+            <template data-if="stale">
+              <div class="forma-alert" role="status">
+                <div class="forma-alert__icon" aria-hidden="true">!</div>
+                <div>
+                  <p data-text="staleMessage"></p>
+                </div>
+              </div>
+            </template>
+
+            <ul class="forma-grid" role="list" aria-label="Headline figures" style="--forma-grid-min: 13rem">
+              <template data-each="kpis" data-key="kId">
+                <li>
+                  <article class="forma-metric-card">
+                    <div class="forma-metric-card__label" data-text="kLabel"></div>
+                    <template data-if="kAvailable">
+                      <div class="forma-metric-card__value"><span data-text="kValue"></span> <span data-text="kUnit"></span></div>
+                    </template>
+                    <template data-if="kAvailable">
+                      <div class="forma-metric-card__context">
+                        <p data-text="kDirection"></p>
+                        <p data-text="kChange"></p>
+                        <p><span class="forma-status-lozenge" data-bind-data-state="kTone" data-text="kStatus"></span></p>
+                      </div>
+                    </template>
+                    <template data-if="kUnavailable">
+                      <div class="forma-metric-card__context" data-text="kReason"></div>
+                    </template>
+                  </article>
+                </li>
+              </template>
+            </ul>
+
+            <section class="forma-stack">
+              <h2 id="hours-title">On time by hour</h2>
+              <p data-text="targetLabel"></p>
+              <template data-if="hasHours">
+                <div class="forma-table-region" role="region" aria-labelledby="hours-title" tabindex="0">
+                  <table class="forma-table" data-forma-narrow="stack">
+                    <thead>
+                      <tr>
+                        <th scope="col">Hour</th>
+                        <th scope="col" data-forma-align="end">On time</th>
+                        <th scope="col">On time, as a bar</th>
+                        <th scope="col" data-forma-align="end">Journeys</th>
+                        <th scope="col">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <template data-each="hours" data-key="hId">
+                        <tr>
+                          <th scope="row" data-label="Hour" data-text="hLabel"></th>
+                          <td data-label="On time" data-forma-align="end" data-text="hValue"></td>
+                          <td data-label="On time, as a bar" data-forma-cell="bar"><meter class="forma-meter" min="0" max="100" aria-label="On time" data-bind-value="hShare" data-text="hValue"></meter></td>
+                          <td data-label="Journeys" data-forma-align="end" data-text="hTrips"></td>
+                          <td data-label="Status"><span class="forma-status-lozenge" data-bind-data-state="hTone" data-text="hStatus"></span></td>
+                        </tr>
+                      </template>
+                    </tbody>
+                  </table>
+                </div>
+              </template>
+              <template data-if="noHours">
+                <p>No journeys ran in this period.</p>
+              </template>
+            </section>
+
+            <section class="forma-stack">
+              <h2 id="routes-title">Routes</h2>
+              <template data-if="hasRoutes">
+                <div class="forma-table-region" role="region" aria-labelledby="routes-title" tabindex="0">
+                  <table class="forma-table" data-forma-narrow="stack">
+                    <thead>
+                      <tr>
+                        <th scope="col">Route</th>
+                        <th scope="col" data-forma-align="end">Journeys</th>
+                        <th scope="col" data-forma-align="end">On time</th>
+                        <th scope="col" data-forma-align="end">Average delay</th>
+                        <th scope="col" data-forma-align="end">Cancelled</th>
+                        <th scope="col">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <template data-each="routes" data-key="rId">
+                        <tr>
+                          <th scope="row" data-label="Route"><span data-text="rNumber"></span> <span data-text="rName"></span></th>
+                          <td data-label="Journeys" data-forma-align="end" data-text="rTrips"></td>
+                          <td data-label="On time" data-forma-align="end" data-forma-cell="bar"><span data-text="rOnTime"></span> <meter class="forma-meter" min="0" max="100" aria-label="On time" data-bind-value="rOnTimeShare" data-text="rOnTime"></meter></td>
+                          <td data-label="Average delay" data-forma-align="end" data-text="rLate"></td>
+                          <td data-label="Cancelled" data-forma-align="end" data-text="rCancelled"></td>
+                          <td data-label="Status"><span class="forma-status-lozenge" data-bind-data-state="rTone" data-text="rStatus"></span></td>
+                        </tr>
+                      </template>
+                    </tbody>
+                  </table>
+                </div>
+              </template>
+              <template data-if="noRoutes">
+                <p>No routes ran in this period.</p>
+              </template>
+            </section>
+
+            <section class="forma-stack">
+              <h2 id="alerts-title">Disruptions</h2>
+              <template data-if="hasAlerts">
+                <div class="forma-stack">
+                  <template data-each="alerts" data-key="aId">
+                    <article class="forma-feed-item">
+                      <div class="forma-feed-item__primary">
+                        <h3 data-text="aTitle"></h3>
+                      </div>
+                      <div class="forma-feed-item__meta">
+                        <span class="forma-status-lozenge" data-bind-data-state="aTone" data-text="aStatus"></span>
+                        <span data-text="aSince"></span>
+                      </div>
+                      <p class="forma-feed-item__summary" data-text="aDetail"></p>
+                    </article>
+                  </template>
+                </div>
+              </template>
+              <template data-if="noAlerts">
+                <p>No disruptions reported.</p>
+              </template>
+            </section>
+          </div>
+        </template>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,770 @@
+{
+  "engine": "stand-in transport returning the state file as the projection",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "textScale": "200% is the root font size doubled",
+  "runs": [
+    {
+      "state": "catalogue",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=all",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "button \"Reserve Extending pole pruner \" 154x40",
+              "button \"Reserve Cordless drill and dri\" 154x40",
+              "button \"Join the queue Wallpaper steam\" 154x40",
+              "button \"Reserve Long-handled lawn edge\" 154x40",
+              "button \"Join the queue Petrol hedge tr\" 154x40",
+              "button \"Reserve Tile cutter, 600 mm\" 154x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=all",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "button \"Reserve Extending pole pruner \" 89x40",
+              "button \"Reserve Cordless drill and dri\" 89x40",
+              "button \"Reserve Long-handled lawn edge\" 89x40",
+              "button \"Reserve Tile cutter, 600 mm\" 89x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=all",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=all",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "table.forma-table 765px",
+              "thead 763px",
+              "tr 763px"
+            ],
+            "checked": 0,
+            "values": [
+              "category=all",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "button \"Reserve Extending pole pruner \" 89x40",
+              "button \"Reserve Cordless drill and dri\" 89x40",
+              "button \"Reserve Long-handled lawn edge\" 89x40",
+              "button \"Reserve Tile cutter, 600 mm\" 89x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "filtered",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=garden",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "button \"Reserve Extending pole pruner \" 154x40",
+              "button \"Reserve Long-handled lawn edge\" 154x40",
+              "button \"Join the queue Petrol hedge tr\" 154x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=garden",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "button \"Reserve Extending pole pruner \" 89x40",
+              "button \"Reserve Long-handled lawn edge\" 89x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=garden",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=garden",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=garden",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "button \"Reserve Extending pole pruner \" 89x40",
+              "button \"Reserve Long-handled lawn edge\" 89x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "none-found",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=cycle",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=cycle",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 60,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "div.forma-collection-toolbar__controls 364px",
+              "label.forma-collection-toolbar__view 364px",
+              "select 364px"
+            ],
+            "checked": 0,
+            "values": [
+              "category=cycle",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=cycle",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=cycle",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "request-error",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=all",
+              "req-tool=Pressure washer",
+              "req-email=edda.varley@"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [
+              "req-email"
+            ],
+            "disabled": [],
+            "smallTargets": [
+              "button \"Reserve Extending pole pruner \" 154x40",
+              "button \"Reserve Cordless drill and dri\" 154x40",
+              "button \"Join the queue Wallpaper steam\" 154x40",
+              "button \"Reserve Long-handled lawn edge\" 154x40",
+              "button \"Join the queue Petrol hedge tr\" 154x40",
+              "button \"Reserve Tile cutter, 600 mm\" 154x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=all",
+              "req-tool=Pressure washer",
+              "req-email=edda.varley@"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [
+              "req-email"
+            ],
+            "disabled": [],
+            "smallTargets": [
+              "button \"Reserve Extending pole pruner \" 89x40",
+              "button \"Reserve Cordless drill and dri\" 89x40",
+              "button \"Reserve Long-handled lawn edge\" 89x40",
+              "button \"Reserve Tile cutter, 600 mm\" 89x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=all",
+              "req-tool=Pressure washer",
+              "req-email=edda.varley@"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [
+              "req-email"
+            ],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=all",
+              "req-tool=Pressure washer",
+              "req-email=edda.varley@"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [
+              "req-email"
+            ],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "table.forma-table 765px",
+              "thead 763px",
+              "tr 763px"
+            ],
+            "checked": 0,
+            "values": [
+              "category=all",
+              "req-tool=Pressure washer",
+              "req-email=edda.varley@"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [
+              "req-email"
+            ],
+            "disabled": [],
+            "smallTargets": [
+              "button \"Reserve Extending pole pruner \" 89x40",
+              "button \"Reserve Cordless drill and dri\" 89x40",
+              "button \"Reserve Long-handled lawn edge\" 89x40",
+              "button \"Reserve Tile cutter, 600 mm\" 89x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "requested",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=all",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "button \"Reserve Extending pole pruner \" 154x40",
+              "button \"Reserve Cordless drill and dri\" 154x40",
+              "button \"Join the queue Wallpaper steam\" 154x40",
+              "button \"Reserve Long-handled lawn edge\" 154x40",
+              "button \"Join the queue Petrol hedge tr\" 154x40",
+              "button \"Reserve Tile cutter, 600 mm\" 154x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=all",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "button \"Reserve Extending pole pruner \" 89x40",
+              "button \"Reserve Cordless drill and dri\" 89x40",
+              "button \"Reserve Long-handled lawn edge\" 89x40",
+              "button \"Reserve Tile cutter, 600 mm\" 89x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=all",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "category=all",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "table.forma-table 765px",
+              "thead 763px",
+              "tr 763px"
+            ],
+            "checked": 0,
+            "values": [
+              "category=all",
+              "req-tool=",
+              "req-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "button \"Reserve Extending pole pruner \" 89x40",
+              "button \"Reserve Cordless drill and dri\" 89x40",
+              "button \"Reserve Long-handled lawn edge\" 89x40",
+              "button \"Reserve Tile cutter, 600 mm\" 89x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}

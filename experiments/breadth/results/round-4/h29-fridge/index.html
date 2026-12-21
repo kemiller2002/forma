@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitchen procedure editor</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+  <a class="forma-skip-link" href="#main">Skip to main content</a>
+
+    <aside class="forma-landmark-region" aria-label="Saved state">
+      <p class="forma-landmark-region__status" role="status">
+        <span class="forma-status-lozenge" data-forma-variant="sentence" data-bind-data-state="savedTone" data-text="savedState"></span>
+      </p>
+    </aside>
+
+  <main id="main" tabindex="-1">
+    <div class="forma-stack">
+      <header>
+      <div class="forma-stack">
+        <h1 data-text="procName"></h1>
+        <p>
+          <span class="forma-status-lozenge" data-forma-variant="sentence" data-bind-data-state="issueTone" data-text="issueSummary"></span>
+        </p>
+        <div class="forma-actions">
+          <button type="button" data-forma-variant="primary" data-event="proc:publish" data-bind-disabled="publishBlocked" aria-describedby="publish-reason">Publish procedure</button>
+        </div>
+        <p id="publish-reason" data-text="publishReason"></p>
+        <p role="status" aria-live="polite" data-text="announcement"></p>
+      </div>
+      </header>
+
+        <div class="forma-split-pane">
+          <div class="forma-split-pane__primary">
+            <div class="forma-stack">
+                <section class="forma-command-group" aria-labelledby="edit-steps-label">
+                  <h2 class="forma-command-group__label" id="edit-steps-label">Edit steps</h2>
+                  <div class="forma-command-group__commands" role="toolbar" aria-labelledby="edit-steps-label">
+                    <button type="button" data-event="proc:add">Add step</button>
+                    <button type="button" data-event="proc:earlier" data-bind-disabled="earlierBlocked">Move earlier</button>
+                    <button type="button" data-event="proc:later" data-bind-disabled="laterBlocked">Move later</button>
+                    <button type="button" data-event="proc:copy" data-bind-disabled="copyBlocked">Duplicate step</button>
+                    <button type="button" data-forma-variant="destructive" data-event="proc:delete" data-bind-disabled="deleteBlocked">Delete step</button>
+                    <button type="button" data-event="proc:undo" data-bind-disabled="undoBlocked">Undo</button>
+                    <button type="button" data-event="proc:redo" data-bind-disabled="redoBlocked">Redo</button>
+                  </div>
+                </section>
+
+              <section aria-labelledby="steps-heading">
+                <h2 id="steps-heading"><span class="forma-visually-hidden">Steps</span></h2>
+
+                <template data-if="hasSteps">
+                    <ol class="forma-timeline" aria-labelledby="steps-heading">
+                      <template data-each="steps" data-key="stId">
+                        <li class="forma-timeline__item" data-bind-aria-current="stSelected">
+                          <div class="forma-timeline__marker" aria-hidden="true"></div>
+                          <div class="forma-timeline__content">
+                            <div class="forma-timeline__meta">
+                              <span data-text="stNumber"></span>
+                              <span data-text="stKind"></span>
+                            </div>
+                            <h3><button type="button" data-event="proc:choose" data-bind-aria-current="stSelected" data-text="stTitle"></button></h3>
+                            <p data-text="stDetail"></p>
+                            <p data-text="stWho"></p>
+                            <template data-if="stOnPath">
+                              <p><strong data-text="stPathLabel"></strong></p>
+                            </template>
+                            <p data-text="stThen"></p>
+                            <template data-if="stBranches">
+                                <div class="forma-fork" role="group" aria-label="Ways forward">
+                                  <ul class="forma-fork__branches">
+                                    <li class="forma-fork__branch">
+                                      <div class="forma-fork__to"><p data-text="stPathA"></p></div>
+                                    </li>
+                                    <li class="forma-fork__branch">
+                                      <div class="forma-fork__to"><p data-text="stPathB"></p></div>
+                                    </li>
+                                    <template data-if="stHasThird">
+                                      <li class="forma-fork__branch">
+                                        <div class="forma-fork__to"><p data-text="stPathC"></p></div>
+                                      </li>
+                                    </template>
+                                  </ul>
+                                </div>
+                            </template>
+                            <template data-if="stBroken">
+                              <p>
+                                <span class="forma-status-lozenge" data-forma-variant="sentence" data-state="blocked" data-text="stProblem"></span>
+                              </p>
+                            </template>
+                          </div>
+                        </li>
+                      </template>
+                    </ol>
+                </template>
+
+                <template data-if="noSteps">
+                    <section class="forma-empty-state" aria-labelledby="no-steps-title">
+                      <h3 id="no-steps-title">This procedure has no steps yet.</h3>
+                      <button type="button" data-event="proc:add">Add the first step</button>
+                    </section>
+                </template>
+              </section>
+            </div>
+          </div>
+
+          <aside class="forma-split-pane__secondary" aria-label="Step settings">
+            <template data-if="nothingChosen">
+              <p>Choose a step to change it.</p>
+            </template>
+
+            <template data-if="stepChosen">
+                <form class="forma-form" data-event="proc:save" data-bind-aria-busy="saving" aria-labelledby="settings-heading">
+                  <h2 id="settings-heading" data-text="eHeading"></h2>
+
+                  <div class="forma-field">
+                    <label class="forma-field__label" for="step-title">Title (required)</label>
+                    <input type="text" id="step-title" name="title" required data-bind-value="eTitle" data-bind-aria-invalid="eTitleInvalid" aria-describedby="step-title-error">
+                    <template data-if="eTitleInvalid">
+                      <p class="forma-validation-message" id="step-title-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="eTitleError"></span></p>
+                    </template>
+                  </div>
+
+                  <label class="forma-select-field">
+                    <span class="forma-field__label">Kind</span>
+                    <span class="forma-select" data-forma-motion-weight="standard">
+                      <select class="forma-select__input" name="kind">
+                        <template data-each="eKinds" data-key="ekId">
+                          <option data-bind-value="ekId" data-bind-selected="ekSelected" data-text="ekLabel"></option>
+                        </template>
+                      </select>
+                      <span class="forma-select__indicator" aria-hidden="true"></span>
+                    </span>
+                  </label>
+
+                  <div class="forma-field">
+                    <label class="forma-field__label" for="step-instructions">Instructions</label>
+                    <textarea id="step-instructions" name="instructions" rows="4" data-bind-value="eInstructions"></textarea>
+                  </div>
+
+                  <label class="forma-select-field">
+                    <span class="forma-field__label">Who does it</span>
+                    <span class="forma-select" data-forma-motion-weight="standard">
+                      <select class="forma-select__input" name="who">
+                        <template data-each="eRoles" data-key="erId">
+                          <option data-bind-value="erId" data-bind-selected="erSelected" data-text="erLabel"></option>
+                        </template>
+                      </select>
+                      <span class="forma-select__indicator" aria-hidden="true"></span>
+                    </span>
+                  </label>
+
+                  <template data-if="eIsWait">
+                    <div class="forma-field">
+                      <label class="forma-field__label" for="step-wait">Wait for</label>
+                      <div class="forma-field__affix">
+                        <input id="step-wait" name="wait" inputmode="numeric" data-bind-value="eWait" data-bind-aria-invalid="eWaitInvalid" aria-describedby="step-wait-unit step-wait-error">
+                        <span class="forma-field__affix-text" id="step-wait-unit">minutes</span>
+                      </div>
+                      <template data-if="eWaitInvalid">
+                        <p class="forma-validation-message" id="step-wait-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="eWaitError"></span></p>
+                      </template>
+                    </div>
+                  </template>
+
+                  <template data-if="eIsDecision">
+                    <fieldset class="forma-field">
+                      <legend class="forma-field__label">Answers</legend>
+                      <ul>
+                        <template data-each="ePaths" data-key="epId">
+                          <li>
+                            <div class="forma-cluster">
+                              <span data-text="epAnswer"></span>
+                              <span data-text="epTarget"></span>
+                              <button type="button" data-event="proc:remove-path">Remove answer<span class="forma-visually-hidden">: <span data-text="epAnswer"></span></span></button>
+                            </div>
+                          </li>
+                        </template>
+                      </ul>
+                      <div class="forma-actions">
+                        <button type="button" data-event="proc:add-path" data-bind-disabled="pathsFull">Add answer</button>
+                      </div>
+                    </fieldset>
+                  </template>
+
+                  <label class="forma-checkbox" data-forma-motion-weight="standard">
+                    <input class="forma-checkbox__input" type="checkbox" name="sign-off" value="required" data-bind-checked="eSignOff">
+                    <span class="forma-checkbox__box" aria-hidden="true"></span>
+                    <span class="forma-checkbox__text">
+                      <span class="forma-checkbox__label">A manager must sign this step off</span>
+                    </span>
+                  </label>
+
+                  <template data-if="saveFailed">
+                    <p class="forma-validation-message" role="alert"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="saveFailedMessage"></span></p>
+                  </template>
+
+                  <div class="forma-actions">
+                    <button type="submit" data-forma-variant="primary" data-bind-disabled="unchanged" data-bind-aria-busy="saving" data-bind-aria-disabled="saving">Save step</button>
+                    <button type="button" data-event="proc:discard" data-bind-disabled="unchanged">Discard changes</button>
+                    <template data-if="saving">
+                      <p role="status">Saving</p>
+                    </template>
+                  </div>
+                </form>
+            </template>
+          </aside>
+        </div>
+    </div>
+  </main>
+</body>
+</html>

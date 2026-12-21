@@ -1,0 +1,1722 @@
+{
+  "engine": "stand-in transport returning the state file as the projection",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "textScale": "200% is the root font size doubled",
+  "runs": [
+    {
+      "state": "broken",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "step-title=Throw the food away and record the waste",
+              "kind=Action",
+              "step-instructions=Weigh it first. Stock worth more than £1,250,000.00 cannot be entered here: phone the owner.",
+              "who=chef"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =false",
+              "Check the food again=false",
+              "7\n                            =true",
+              "Throw the food away and record=true",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "step-title=Throw the food away and record the waste",
+              "kind=Action",
+              "step-instructions=Weigh it first. Stock worth more than £1,250,000.00 cannot be entered here: phone the owner.",
+              "who=chef"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =false",
+              "Check the food again=false",
+              "7\n                            =true",
+              "Throw the food away and record=true",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "step-title=Throw the food away and record the waste",
+              "kind=Action",
+              "step-instructions=Weigh it first. Stock worth more than £1,250,000.00 cannot be entered here: phone the owner.",
+              "who=chef"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =false",
+              "Check the food again=false",
+              "7\n                            =true",
+              "Throw the food away and record=true",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "step-title=Throw the food away and record the waste",
+              "kind=Action",
+              "step-instructions=Weigh it first. Stock worth more than £1,250,000.00 cannot be entered here: phone the owner.",
+              "who=chef"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =false",
+              "Check the food again=false",
+              "7\n                            =true",
+              "Throw the food away and record=true",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "step-title=Throw the food away and record the waste",
+              "kind=Action",
+              "step-instructions=Weigh it first. Stock worth more than £1,250,000.00 cannot be entered here: phone the owner.",
+              "who=chef"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =false",
+              "Check the food again=false",
+              "7\n                            =true",
+              "Throw the food away and record=true",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "chosen-changed-invalid",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "step-title=",
+              "kind=Wait",
+              "step-instructions=Wait 45 minutes, then probe two items.",
+              "who=super",
+              "step-wait=0"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =true",
+              "Check the food again=true",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [
+              "step-title",
+              "step-wait"
+            ],
+            "disabled": [
+              "Publish procedure",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "step-title=",
+              "kind=Wait",
+              "step-instructions=Wait 45 minutes, then probe two items.",
+              "who=super",
+              "step-wait=0"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =true",
+              "Check the food again=true",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [
+              "step-title",
+              "step-wait"
+            ],
+            "disabled": [
+              "Publish procedure",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "step-title=",
+              "kind=Wait",
+              "step-instructions=Wait 45 minutes, then probe two items.",
+              "who=super",
+              "step-wait=0"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =true",
+              "Check the food again=true",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [
+              "step-title",
+              "step-wait"
+            ],
+            "disabled": [
+              "Publish procedure",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "step-title=",
+              "kind=Wait",
+              "step-instructions=Wait 45 minutes, then probe two items.",
+              "who=super",
+              "step-wait=0"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =true",
+              "Check the food again=true",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [
+              "step-title",
+              "step-wait"
+            ],
+            "disabled": [
+              "Publish procedure",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "step-title=",
+              "kind=Wait",
+              "step-instructions=Wait 45 minutes, then probe two items.",
+              "who=super",
+              "step-wait=0"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =true",
+              "Check the food again=true",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [
+              "step-title",
+              "step-wait"
+            ],
+            "disabled": [
+              "Publish procedure",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "chosen-decision",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span 206px"
+            ],
+            "checked": 0,
+            "values": [
+              "step-title=How long has the food been above 8°C?",
+              "kind=Decision",
+              "step-instructions=Use the last good reading on the sheet.",
+              "who=super"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =true",
+              "How long has the food been abo=true",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =false",
+              "Check the food again=false",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Duplicate step",
+              "Redo",
+              "Add answer",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "step-title=How long has the food been above 8°C?",
+              "kind=Decision",
+              "step-instructions=Use the last good reading on the sheet.",
+              "who=super"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =true",
+              "How long has the food been abo=true",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =false",
+              "Check the food again=false",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Duplicate step",
+              "Redo",
+              "Add answer",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span 216px",
+              "span 180px",
+              "span 411px"
+            ],
+            "checked": 0,
+            "values": [
+              "step-title=How long has the food been above 8°C?",
+              "kind=Decision",
+              "step-instructions=Use the last good reading on the sheet.",
+              "who=super"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =true",
+              "How long has the food been abo=true",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =false",
+              "Check the food again=false",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Duplicate step",
+              "Redo",
+              "Add answer",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span 216px",
+              "span 180px",
+              "span 411px"
+            ],
+            "checked": 0,
+            "values": [
+              "step-title=How long has the food been above 8°C?",
+              "kind=Decision",
+              "step-instructions=Use the last good reading on the sheet.",
+              "who=super"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =true",
+              "How long has the food been abo=true",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =false",
+              "Check the food again=false",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Duplicate step",
+              "Redo",
+              "Add answer",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span 108px",
+              "span 90px",
+              "span 206px"
+            ],
+            "checked": 0,
+            "values": [
+              "step-title=How long has the food been above 8°C?",
+              "kind=Decision",
+              "step-instructions=Use the last good reading on the sheet.",
+              "who=super"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =true",
+              "How long has the food been abo=true",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =false",
+              "Check the food again=false",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Duplicate step",
+              "Redo",
+              "Add answer",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "idle",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =false",
+              "Check the food again=false",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Move earlier",
+              "Move later",
+              "Duplicate step",
+              "Delete step",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =false",
+              "Check the food again=false",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Move earlier",
+              "Move later",
+              "Duplicate step",
+              "Delete step",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =false",
+              "Check the food again=false",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Move earlier",
+              "Move later",
+              "Duplicate step",
+              "Delete step",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =false",
+              "Check the food again=false",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Move earlier",
+              "Move later",
+              "Duplicate step",
+              "Delete step",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =false",
+              "Check the food again=false",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Move earlier",
+              "Move later",
+              "Duplicate step",
+              "Delete step",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "no-steps",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Move earlier",
+              "Move later",
+              "Duplicate step",
+              "Delete step",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Move earlier",
+              "Move later",
+              "Duplicate step",
+              "Delete step",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Move earlier",
+              "Move later",
+              "Duplicate step",
+              "Delete step",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Move earlier",
+              "Move later",
+              "Duplicate step",
+              "Delete step",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Move earlier",
+              "Move later",
+              "Duplicate step",
+              "Delete step",
+              "Undo",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "save-failed",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "step-title=Check the food again",
+              "kind=Wait",
+              "step-instructions=Wait 30 minutes, then probe two items.",
+              "who=super",
+              "step-wait=30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =true",
+              "Check the food again=true",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "step-title=Check the food again",
+              "kind=Wait",
+              "step-instructions=Wait 30 minutes, then probe two items.",
+              "who=super",
+              "step-wait=30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =true",
+              "Check the food again=true",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "step-title=Check the food again",
+              "kind=Wait",
+              "step-instructions=Wait 30 minutes, then probe two items.",
+              "who=super",
+              "step-wait=30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =true",
+              "Check the food again=true",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "step-title=Check the food again",
+              "kind=Wait",
+              "step-instructions=Wait 30 minutes, then probe two items.",
+              "who=super",
+              "step-wait=30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =true",
+              "Check the food again=true",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "step-title=Check the food again",
+              "kind=Wait",
+              "step-instructions=Wait 30 minutes, then probe two items.",
+              "who=super",
+              "step-wait=30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =true",
+              "Check the food again=true",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Redo"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "saving",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "step-title=Check the food again",
+              "kind=Wait",
+              "step-instructions=Wait 30 minutes, then probe two items.",
+              "who=super",
+              "step-wait=30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =true",
+              "Check the food again=true",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Redo",
+              "Save step"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "step-title=Check the food again",
+              "kind=Wait",
+              "step-instructions=Wait 30 minutes, then probe two items.",
+              "who=super",
+              "step-wait=30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =true",
+              "Check the food again=true",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Redo",
+              "Save step"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "step-title=Check the food again",
+              "kind=Wait",
+              "step-instructions=Wait 30 minutes, then probe two items.",
+              "who=super",
+              "step-wait=30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =true",
+              "Check the food again=true",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Redo",
+              "Save step"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "step-title=Check the food again",
+              "kind=Wait",
+              "step-instructions=Wait 30 minutes, then probe two items.",
+              "who=super",
+              "step-wait=30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =true",
+              "Check the food again=true",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Redo",
+              "Save step"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "step-title=Check the food again",
+              "kind=Wait",
+              "step-instructions=Wait 30 minutes, then probe two items.",
+              "who=super",
+              "step-wait=30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1\n                            =false",
+              "Fridge alarm sounds=false",
+              "2\n                            =false",
+              "Read the probe thermometer in =false",
+              "3\n                            =false",
+              "How long has the food been abo=false",
+              "4\n                            =false",
+              "Move the food to the walk-in f=false",
+              "5\n                            =false",
+              "Use the food within the next s=false",
+              "6\n                            =true",
+              "Check the food again=true",
+              "7\n                            =false",
+              "Throw the food away and record=false",
+              "8\n                            =false",
+              "Call the refrigeration enginee=false",
+              "9\n                            =false",
+              "Incident closed=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Publish procedure",
+              "Redo",
+              "Save step"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}

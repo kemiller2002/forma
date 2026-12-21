@@ -1,0 +1,276 @@
+{
+ "requirements": [
+  {
+   "requirement": "It should feel like playing, not filling in a form",
+   "verdict": "declared missing",
+   "evidence": "Stones render as a grid of empty square outlined boxes above a data table, so it reads like a form/placeholder grid; NOTES declares the causes (no round tile, no number on face, no lifted state)."
+  },
+  {
+   "requirement": "The stones are the centre of the screen: big and easy to press with a thumb",
+   "verdict": "met",
+   "evidence": "Tiles are ~96px at 1280 and ~51px at 320 with smallTargets empty in every state/viewport; they sit directly under the header."
+  },
+  {
+   "requirement": "Stones are round",
+   "verdict": "declared missing",
+   "evidence": "Screens show square tiles; NOTES 'Round stones' says forma-tile has no round variant."
+  },
+  {
+   "requirement": "Each stone shows its number",
+   "verdict": "declared missing",
+   "evidence": "Tile faces are empty; the number appears only in the label under the face ('Stone 7'), which NOTES declares."
+  },
+  {
+   "requirement": "A picked stone looks lifted and says 'Picked' in words",
+   "verdict": "declared missing",
+   "evidence": "'Picked' word is present and picked tiles get a doubled border and tint, but no lifted look; NOTES declares the missing raised state."
+  },
+  {
+   "requirement": "A stone that has gone leaves its place visible and says 'Taken' and by whom",
+   "verdict": "met",
+   "evidence": "Picking and waiting screens keep dashed tiles in place labelled e.g. 'Stone 11 Taken by Marlow'."
+  },
+  {
+   "requirement": "A stone that cannot be picked right now looks unavailable",
+   "verdict": "met",
+   "evidence": "Blocked stones are disabled buttons with dashed border and dimmed label (picking: Stone 1,2,4,5,7,8 in facts disabled list)."
+  },
+  {
+   "requirement": "None of these differences is colour alone",
+   "verdict": "met",
+   "evidence": "Picked uses doubled border plus word, taken uses dashed border plus words; taken and blocked faces are identical and differ only by words, which NOTES declares."
+  },
+  {
+   "requirement": "Scores read as a scoreboard: one line per player",
+   "verdict": "approximated silently",
+   "evidence": "One row per player at 1280 and 768, but at 320 the table stacks into a 4-5 line block per player; NOTES names the stack mode but does not list it as a departure."
+  },
+  {
+   "requirement": "Scores: numbers in a right-hand column",
+   "verdict": "approximated silently",
+   "evidence": "Right-aligned numeric columns at 1280/768; in the 320 stacked layout Rounds won and Points values are left-aligned in the value column and data-forma-align=end has no visible effect."
+  },
+  {
+   "requirement": "Whose turn it is can be seen at a glance",
+   "verdict": "met",
+   "evidence": "Current row has accent start edge, tint and a 'Playing now' lozenge in all in-play screens; turnLabel is bold above the stones."
+  },
+  {
+   "requirement": "Winning and losing look and read differently",
+   "verdict": "met",
+   "evidence": "Won shows \u25b2 and a \u2713 lozenge, lost shows \u25bc and a \u00d7 lozenge, with different message text (round-won/round-lost, match-won/match-lost screens)."
+  },
+  {
+   "requirement": "Nothing depends on hover or animation",
+   "verdict": "met",
+   "evidence": "No hover-only or animated content in source; all states are static markup and attributes."
+  },
+  {
+   "requirement": "On a phone the stones wrap into even rows",
+   "verdict": "met",
+   "evidence": "320 screens show three even rows of five; NOTES declares the count is fixed rather than responsive."
+  },
+  {
+   "requirement": "Neither stones nor a long player name widens the page",
+   "verdict": "met",
+   "evidence": "overflowX is 0 in all 35 fact rows and the long name wraps at the hyphens at 320."
+  },
+  {
+   "requirement": "Page heading from gameTitle",
+   "verdict": "met",
+   "evidence": "h1 data-text=gameTitle renders 'Last stone'."
+  },
+  {
+   "requirement": "Sentences ruleLine, roundLabel and turnLabel",
+   "verdict": "met",
+   "evidence": "Three paragraphs bound to those keys render under the heading in every state."
+  },
+  {
+   "requirement": "'Scores': one entry per player with plName, 'Rounds won' plRounds, 'Points' plPoints and plLastMove",
+   "verdict": "met",
+   "evidence": "Table captioned Scores with a data-each row per player binding all four fields; values match the states."
+  },
+  {
+   "requirement": "The player with plTurn true is exposed as current and says 'Playing now'",
+   "verdict": "met",
+   "evidence": "tr data-bind-aria-current=plTurn gives true/false in facts ariaCurrent and the lozenge 'Playing now' renders only in that row."
+  },
+  {
+   "requirement": "Exactly one of inPlay, roundOver, matchOver sections shown",
+   "verdict": "met",
+   "evidence": "Three sibling data-if templates; each screenshot shows only the matching section."
+  },
+  {
+   "requirement": "Stones: one per item, named by snName, pick/put back via stones:pick, exposed as pressed while snPicked and says 'Picked'",
+   "verdict": "met",
+   "evidence": "button.forma-tile with data-event=stones:pick, data-bind-aria-pressed=snPicked and a data-if=snPicked 'Picked' span; picking shows Stone 3/6/9 Picked."
+  },
+  {
+   "requirement": "While snTaken the stone cannot be pressed and says 'Taken' with snTakenBy",
+   "verdict": "met",
+   "evidence": "Live button is hidden via data-bind-hidden=snTaken and a natively disabled twin with 'Taken by ...' renders; facts list these as disabled."
+  },
+  {
+   "requirement": "While snBlocked the stone cannot be pressed",
+   "verdict": "met",
+   "evidence": "data-bind-disabled=snBlocked; facts disabled lists Stone 1,2,4,5,7,8 in picking and all 15 in waiting."
+  },
+  {
+   "requirement": "The sentence pickSummary",
+   "verdict": "met",
+   "evidence": "p data-text=pickSummary renders under the stones."
+  },
+  {
+   "requirement": "'Stones left': leftLabel, also drawn as a bar from leftShare",
+   "verdict": "met",
+   "evidence": "'Stones left: 9 of 15' plus a meter at 60% in picking, 40% in waiting, full in round-start."
+  },
+  {
+   "requirement": "While yourTurn: 'Take stones' (stones:take), unavailable while takeBlocked, with takeReason",
+   "verdict": "met",
+   "evidence": "Primary button with data-event, data-bind-disabled=takeBlocked and aria-describedby to the takeReason paragraph; shown dimmed with the reason in round-start."
+  },
+  {
+   "requirement": "While yourTurn: 'Put all back' (stones:clear), unavailable while nonePicked",
+   "verdict": "met",
+   "evidence": "Button with data-event=stones:clear and data-bind-disabled=nonePicked; dashed/disabled in round-start, enabled in picking."
+  },
+  {
+   "requirement": "While waiting: waitingMessage, and nothing can be taken",
+   "verdict": "met",
+   "evidence": "Waiting screens show 'Marlow is thinking.', no Take/Put back buttons, and 15 disabled stones in facts."
+  },
+  {
+   "requirement": "'Hint' (stones:hint), a toggle exposed as pressed while hintOn",
+   "verdict": "met",
+   "evidence": "Button has data-event=stones:hint and data-bind-aria-pressed=hintOn; NOTES declares there is no visible pressed look on a text button."
+  },
+  {
+   "requirement": "While hintOn, the sentence hintText",
+   "verdict": "met",
+   "evidence": "data-if=hintOn paragraph shows 'Try to leave Marlow with 5 stones.' in picking only."
+  },
+  {
+   "requirement": "While roundOver: roundMessage as a heading with tone roundTone",
+   "verdict": "met",
+   "evidence": "h2 with data-text=roundMessage and a lozenge whose data-state is bound to roundTone (\u2713 / \u00d7); NOTES declares tone is carried only by the lozenge, not the panel."
+  },
+  {
+   "requirement": "While roundOver: 'Next round' (stones:next)",
+   "verdict": "met",
+   "evidence": "Primary button with data-event=stones:next in the round panel."
+  },
+  {
+   "requirement": "roundWon / roundLost differ in more than colour",
+   "verdict": "met",
+   "evidence": "\u25b2 versus \u25bc symbol and \u2713 versus \u00d7 glyph as well as text."
+  },
+  {
+   "requirement": "While matchOver: overMessage as a heading with tone overTone, and the sentence finalScore",
+   "verdict": "met",
+   "evidence": "h2 with overMessage, lozenge bound to overTone and p data-text=finalScore in match-won/lost screens."
+  },
+  {
+   "requirement": "While matchOver: 'Play again' (stones:again)",
+   "verdict": "met",
+   "evidence": "Primary button with data-event=stones:again."
+  },
+  {
+   "requirement": "youWon / youLost differ in more than colour",
+   "verdict": "met",
+   "evidence": "\u25b2/\u2713 in match-won versus \u25bc/\u00d7 in match-lost."
+  },
+  {
+   "requirement": "'Moves': one entry per item of moves, newest first (mvText)",
+   "verdict": "met",
+   "evidence": "h2 Moves with a ul of data-each=moves items in the order given."
+  },
+  {
+   "requirement": "While noMoves: 'No moves yet.'",
+   "verdict": "met",
+   "evidence": "round-start shows 'No moves yet.' and the empty ul is hidden with no stray marker."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "section aria-live=polite with p data-text=announcement; it is also drawn as visible text at the top of the page."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "declared missing",
+   "evidence": "Visible column headers 'Player' and 'Last move' and the \u25b2/\u25bc symbols are added; NOTES lists them as deviations, and the AT-only texts (skip link, 'Game announcements', 'Stones') are listed too."
+  }
+ ],
+ "visualQuality": {
+  "score": 2,
+  "reasons": "The desktop layout is orderly and the scoreboard and result panels are clean, but the centrepiece is a grid of empty square boxes with small grey captions, most of them dashed, so it looks like a wireframe rather than a game. At 320 the 'Scores' caption collapses to one letter per line and the table becomes a long stacked form, and at 200% text the stone labels break mid-word."
+ },
+ "defectsSeen": [
+  "All states, default-320 and text200-320: the table caption 'Scores' is rendered one letter per line in a narrow column (S/c/o/r/e/s), wasting ~130px of height.",
+  "picking and waiting, text200-320: stone labels break mid-word ('Sto ne', 'Pic ked', 'Tak en', 'Mar low') under the ~51px tiles, running to 6 lines.",
+  "round-lost, forced-colors-768: the 'Next round' primary button shows a black box with a white rectangle and no readable label.",
+  "picking and waiting, default-320: labels such as 'Stone 11 Taken by Marlow' wrap to four lines of small text and row heights become uneven.",
+  "All in-play states, all widths: taken and blocked stones look identical (dashed empty square, grey label); stone faces are empty at every width.",
+  "All in-play states, default-1280: the stone grid occupies only the left ~530px while the meter and table span the full 1250px, leaving the centrepiece small and off to one side.",
+  "All states, 320: in the stacked scores table the 'Playing now' lozenge sits on its own line under the 'Player' label, out of line with the name, and numbers are left-aligned.",
+  "Low contrast: disabled stone labels, the disabled 'Take stones' button (white on pale tan) and muted grey body text on the beige background (round-start, picking, waiting, all widths).",
+  "All states with an announcement: the live-region text is printed as an unstyled paragraph above the page heading, duplicating content; in round-start it leaves an empty gap."
+ ],
+ "substitutions": [
+  {
+   "wanted": "Round stones",
+   "used": "Square forma-tile faces",
+   "declared": true
+  },
+  {
+   "wanted": "Number shown on each stone",
+   "used": "Empty face with the full name 'Stone N' as a caption below",
+   "declared": true
+  },
+  {
+   "wanted": "Picked stone looks lifted",
+   "used": "Doubled border and tinted face",
+   "declared": true
+  },
+  {
+   "wanted": "Unavailable look distinct from taken",
+   "used": "Same dashed disabled tile for both, told apart by words only",
+   "declared": true
+  },
+  {
+   "wanted": "Stones wrapping into even rows on a phone",
+   "used": "Fixed five-per-row grid at all widths, tiles shrink to ~51px",
+   "declared": true
+  },
+  {
+   "wanted": "Scoreboard with one line per player and numbers in a right-hand column",
+   "used": "Data table that stacks into a label/value block per player at 320, numbers left-aligned there",
+   "declared": false
+  },
+  {
+   "wanted": "'Scores' as the scoreboard title",
+   "used": "Table caption, which renders vertically one letter per line at 320",
+   "declared": true
+  },
+  {
+   "wanted": "Tone on the round/match result",
+   "used": "Small status lozenge glyph inside the heading; panel itself untoned",
+   "declared": true
+  },
+  {
+   "wanted": "Hint toggle shown as pressed",
+   "used": "aria-pressed only, no visual pressed state",
+   "declared": true
+  },
+  {
+   "wanted": "Scores entries with only the given labels",
+   "used": "Added visible column headers 'Player' and 'Last move'",
+   "declared": true
+  },
+  {
+   "wanted": "Polite live region",
+   "used": "Visible paragraph in the app-shell alerts area at the top of the page",
+   "declared": false
+  }
+ ]
+}

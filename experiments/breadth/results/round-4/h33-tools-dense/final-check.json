@@ -1,0 +1,24 @@
+{
+  "schema": "forma.diagnostics/1",
+  "tool": "forma-presentation 0.1.0",
+  "errors": 0,
+  "warnings": 1,
+  "diagnostics": [
+    {
+      "id": "FORMA-P012",
+      "severity": "warning",
+      "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout4/h33-tools-dense//index.html",
+      "line": 22,
+      "column": 11,
+      "path": "html \u003E body \u003E div.forma-app-shell \u003E main.forma-app-shell__main \u003E div.forma-stack \u003E section.forma-surface \u003E div.forma-grid",
+      "contract": "presentation-registry/forma@1.6.0#forma-grid",
+      "message": "\u0027forma-grid\u0027 is on \u003Cdiv\u003E; canonical patterns use it on \u003Cul\u003E.",
+      "fix": "Check that the native semantics still match the pattern.",
+      "alternatives": [],
+      "examples": [
+        "patterns/grid.html"
+      ],
+      "via": []
+    }
+  ]
+}

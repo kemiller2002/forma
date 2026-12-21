@@ -1,6 +1,6 @@
 {
   "schema": "forma.coverage-matrix/1",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "updated": "2026-12-21",
   "statuses": [
     "not tested",
@@ -45,18 +45,18 @@
       "id": "commerce-catalog",
       "archetype": "Commerce/catalog",
       "representativeTest": "Product discovery, configurable detail and cart summary",
-      "status": "failed",
-      "scope": "Holdout H17, round 3 (retest; round 2 H6 failed): contrast now passes; page overflowed by 34 px at 320 px and the total broke mid-number (both Forma defects, fixed afterwards under WI-0094). Card rows do not align across cards; no price or total-row treatment (declared).",
-      "evidence": "experiments/breadth/results/round-3/REPORT.md",
+      "status": "passed with gaps",
+      "scope": "Holdout H27, round 4 (third brief; H6 and H17 failed): 38 of 41 requirements met, no page overflow, 0 axe violations. Price and quantity stepper used. Declared missing: achieved look for a complete progress bar. Basket table scrolls inside itself at 200% text on a phone (Forma defect).",
+      "evidence": "experiments/breadth/results/round-4/REPORT.md",
       "workItem": "WI-0087"
     },
     {
       "id": "dashboard-analytics",
       "archetype": "Dashboard/analytics",
       "representativeTest": "KPI overview, chart, table, time and filter context",
-      "status": "passed with gaps",
-      "scope": "Holdout H14, round 3 (retest; round 1 H4 failed): no silent approximation, no overflow, 0 axe violations. No chart exists, so the daily pattern is a table only (declared). Figures broke mid-number and list bullets showed; both fixed in Forma afterwards (WI-0094), not retested on a fresh brief.",
-      "evidence": "experiments/breadth/results/round-3/REPORT.md",
+      "status": "failed",
+      "scope": "Holdout H24, round 4 (third brief; H14 passed with gaps): 24 of 30 met; one requirement approximated silently (figures break one character per line in stacked table cells at 320 px, a Forma defect). Meter and bar column used; no chart and no target marker (declared).",
+      "evidence": "experiments/breadth/results/round-4/REPORT.md",
       "workItem": "WI-0087"
     },
     {
@@ -64,17 +64,17 @@
       "archetype": "Administrative/data-heavy",
       "representativeTest": "Searchable, sortable collection with inline detail and bulk selection",
       "status": "failed",
-      "scope": "Holdout H15, round 3 (retest; round 1 H2 failed): page scrolled sideways by 344 px at 320 px and five requirements were approximated silently. The overflow was a Forma defect, fixed afterwards (WI-0094). No stacked-record table and no row detail that keeps the table still.",
-      "evidence": "experiments/breadth/results/round-3/REPORT.md",
+      "scope": "Holdout H25, round 4 (third brief; H2 and H15 failed): 40 of 46 met, no page overflow; four approximated silently (status labels and references break mid-word in squeezed columns, a Forma defect; alert tone not styled). Row detail used. No partly selected select-all (declared).",
+      "evidence": "experiments/breadth/results/round-4/REPORT.md",
       "workItem": "WI-0087"
     },
     {
       "id": "forms-assessment",
       "archetype": "Forms/assessment",
       "representativeTest": "Multi-step form with conditional fields and validation",
-      "status": "failed",
-      "scope": "Holdout H16, round 3 (retest; round 1 H3 failed): 36 of 39 requirements met; no page gutter (silent, a Forma defect fixed afterwards under WI-0094); no currency prefix and no visible step states (declared).",
-      "evidence": "experiments/breadth/results/round-3/REPORT.md",
+      "status": "passed with gaps",
+      "scope": "Holdout H26, round 4 (third brief; H3 and H16 failed): 37 of 38 met, no overflow. Input affix used. Declared missing: a step list with done, current and to-do that binds to a true/false value and shows every step on a phone.",
+      "evidence": "experiments/breadth/results/round-4/REPORT.md",
       "workItem": "WI-0087"
     },
     {
@@ -99,18 +99,18 @@
       "id": "scheduling-calendar",
       "archetype": "Scheduling/calendar",
       "representativeTest": "Agenda and date-range selection with dense events",
-      "status": "failed",
-      "scope": "Holdout H18, round 3 (retest; round 2 H9 failed): 24 of 28 met, no overflow; patient is not the strongest text (silent); day-part bands and lozenge tones declared missing.",
-      "evidence": "experiments/breadth/results/round-3/REPORT.md",
+      "status": "passed with gaps",
+      "scope": "Holdout H28, round 4 (third brief; H9 and H18 failed): 32 of 34 met, no overflow. Agenda used. Declared missing: tone on a note; a button that changes label while busy.",
+      "evidence": "experiments/breadth/results/round-4/REPORT.md",
       "workItem": "WI-0087"
     },
     {
       "id": "workflow-diagram-editor",
       "archetype": "Workflow/diagram/editor",
       "representativeTest": "Connected workflow with inspector and semantic editing controls",
-      "status": "failed",
-      "scope": "Holdout H19, round 3 (retest; round 2 H10 failed): select value defect gone; 26 of 28 met; step text breaks into one to three letters at 200% text on a phone (silent); the fork is not drawn (declared).",
-      "evidence": "experiments/breadth/results/round-3/REPORT.md",
+      "status": "passed with gaps",
+      "scope": "Holdout H29, round 4 (third brief; H10 and H19 failed): 31 of 36 met, no overflow. Fork and current step used. Declared missing: more than three step kinds, steps grouped under a branch, branches rejoining. Page had no gutter (no page frame used).",
+      "evidence": "experiments/breadth/results/round-4/REPORT.md",
       "workItem": "WI-0087"
     },
     {
@@ -127,8 +127,8 @@
       "archetype": "Game/specialized interaction",
       "representativeTest": "Aevor Virtual card hand, encounter, resources and dice result",
       "status": "failed",
-      "scope": "Holdout H20, round 3 (retest; round 2 H12 failed): 26 of 33 met; reads as a report, not a game (silent); 142 px overflow at 200% text on a phone (Forma defect, fixed afterwards under WI-0094); big dice, set-aside state and sheet rows declared missing. Not Aevor Virtual: FCR-005 not started.",
-      "evidence": "experiments/breadth/results/round-3/REPORT.md",
+      "scope": "Holdout H30, round 4 (third brief; H12 and H20 failed): 33 of 40 met, no overflow; two approximated silently (table caption and figures break per letter; tiles do not read as game pieces). Toggle tile used. Round tile, lifted look and distinct taken and blocked looks declared missing. Not Aevor Virtual: FCR-005 not started.",
+      "evidence": "experiments/breadth/results/round-4/REPORT.md",
       "workItem": "WI-0087"
     },
     {
@@ -161,8 +161,8 @@
   ],
   "visualDiversity": {
     "requirement": "FCR-R49",
-    "status": "not shown",
-    "scope": "Holdouts H21 to H23, round 3: one lecture-series brief in three directions and three brands. No page passed. Pairs substantially different on 2, 7 and 5 of 7 dimensions (4 needed). Direction match 4, 3, 4.",
-    "evidence": "experiments/breadth/results/round-3/REPORT.md"
+    "status": "partly shown",
+    "scope": "Holdouts H31 to H33, round 4: one brief in three directions and three brands. Pairs substantially different on 4, 7 and 4 of 7 dimensions (4 needed); direction match 4, 4, 4. H31 and H32 passed with gaps; H33 failed on one overflowing render of 325.",
+    "evidence": "experiments/breadth/results/round-4/REPORT.md"
   }
 }
