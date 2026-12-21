@@ -4,7 +4,7 @@
   "repository": "echelon-design-system",
   "actor": "openai/codex",
   "startedAt": "2026-09-22T05:56:29.390Z",
-  "updatedAt": "2026-12-21T13:39:37Z",
+  "updatedAt": "2026-12-21T13:47:44Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -4471,33 +4471,34 @@
     {
       "id": "WI-0079",
       "type": "research",
-      "state": "active",
-      "semanticState": "active",
+      "state": "blocked",
+      "semanticState": "blocked",
       "evidence": [],
-      "updatedAt": "2026-12-21T13:39:37Z",
+      "updatedAt": "2026-12-21T13:47:44Z",
       "telemetryExecutionIds": [
         "EXE-20261221T133938981Z-55b27571"
       ],
       "latestCheckpoint": {
-        "id": "27adbedd29e126de390622c7",
-        "recordedAt": "2026-12-21T13:43:12Z",
+        "id": "b739932df1bd570b0d9dceaa",
+        "recordedAt": "2026-12-21T13:47:38Z",
         "executionId": "EXE-20261221T133938981Z-55b27571",
         "repository": "echelon-design-system",
         "branch": "experiment/forma-compiler-readiness",
-        "commit": "8cc77576d496ed290152f03c799a937240e450be",
+        "commit": "93670e60591eaa1aadcbc8e58ca20a4d7aec4b00",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma.git"
         },
         "remoteBranch": "experiment/forma-compiler-readiness",
-        "remoteCommit": "8cc77576d496ed290152f03c799a937240e450be",
-        "summary": "Claim and all amended requirements and pilot work IDs committed to isolated remote branch",
-        "nextAction": "Complete input derivation and establish Studio marketing baseline and minimal strict adapter",
+        "remoteCommit": "93670e60591eaa1aadcbc8e58ca20a4d7aec4b00",
+        "summary": "Strict F# adapter, shared validator repair and actual negative/determinism evidence published; pilot inconclusive",
+        "nextAction": "Correct Studio exporter dependency pin, restore browser and run controlled marketing comparison",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
         }
-      }
+      },
+      "blockReason": "Studio exporter emits Forma 0.4.0 instead of pinned 1.0.1; installed Chromium executable missing and Playwright download HTTP 403; no rendered baseline or parity evidence"
     }
   ]
 }

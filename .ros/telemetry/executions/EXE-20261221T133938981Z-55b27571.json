@@ -512,14 +512,30 @@
     },
     {
       "metricId": "agent.interruptions",
-      "status": "unknown",
-      "reason": "runtime capability not reported or mapped",
-      "discoveredAt": "2026-12-21T13:39:38.981Z",
+      "status": "derived",
+      "reason": "normalized measurement recorded",
+      "discoveredAt": "2026-12-21T13:47:44Z",
       "source": {
-        "type": "environment",
-        "name": "runtime-identity",
-        "mechanism": "explicit-or-unmapped-environment"
-      }
+        "type": "calculated",
+        "name": "ros-work-protocol",
+        "mechanism": "blocked-transition"
+      },
+      "lastAssessedAt": "2026-12-21T13:47:44Z",
+      "recordedAt": "2026-12-21T13:47:44Z",
+      "history": [
+        {
+          "status": "unknown",
+          "reason": "runtime capability not reported or mapped",
+          "source": {
+            "type": "environment",
+            "name": "runtime-identity",
+            "mechanism": "explicit-or-unmapped-environment"
+          },
+          "discoveredAt": "2026-12-21T13:39:38.981Z",
+          "lastAssessedAt": "2026-12-21T13:39:38.981Z",
+          "recordedAt": "2026-12-21T13:39:38.981Z"
+        }
+      ]
     },
     {
       "metricId": "agent.resumes",
@@ -1361,6 +1377,26 @@
       },
       "collectedAt": "2026-12-21T13:39:38.981Z",
       "schemaVersion": "1.0.0"
+    },
+    {
+      "measurementId": "MEAS-b1cfaf3d3dd45925f774c100",
+      "id": "agent.interruptions",
+      "value": 1,
+      "unit": "count",
+      "currency": null,
+      "quality": "derived",
+      "confidence": null,
+      "scope": "execution",
+      "aggregation": "sum",
+      "dimensions": {},
+      "pricing": null,
+      "source": {
+        "type": "calculated",
+        "name": "ros-work-protocol",
+        "mechanism": "blocked-transition"
+      },
+      "collectedAt": "2026-12-21T13:47:44Z",
+      "schemaVersion": "1.0.0"
     }
   ],
   "rawTelemetry": [],
@@ -1441,6 +1477,17 @@
         "name": "step",
         "mechanism": "step-lifecycle"
       }
+    },
+    {
+      "type": "work.blocked",
+      "occurredAt": "2026-12-21T13:47:44Z",
+      "reason": "Studio exporter emits Forma 0.4.0 instead of pinned 1.0.1; installed Chromium executable missing and Playwright download HTTP 403; no rendered baseline or parity evidence",
+      "source": {
+        "type": "ros-clock",
+        "name": "ros",
+        "mechanism": "work-lifecycle"
+      },
+      "eventId": "TEVT-2e689f98576658c800280a37"
     }
   ],
   "repository": {
