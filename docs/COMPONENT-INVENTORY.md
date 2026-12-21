@@ -8,8 +8,8 @@ checker (`npm run catalog:check`) fails when a canonical pattern or a public
 `.forma-*` block class is missing from this list.
 
 - Public components: **185** in **18** families
-- Rendered examples on the documentation site: **813** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **796** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **136** static specimens (rendered inert and labelled); **370** examples render no action control
+- Rendered examples on the documentation site: **814** (each component: canonical Basic + scenario examples + mobile examples)
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **796** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **137** static specimens (rendered inert and labelled); **370** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
 - Requirement-defined components not yet implemented: **17**
 
@@ -26,7 +26,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 
 | Component | Tag | Category | Implementation | Documentation | Examples | Mobile | HTML shown | Accessibility | API | Dedicated tests | Related |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Button | `<forma-button>` | Actions | implemented | complete | 6 | 1 | yes | yes | yes | release-guard.test.mjs, marketing.spec.mjs | command-group, overflow-command-disclosure, menu, mobile-action-bar, cta |
+| Button | `<forma-button>` | Actions | implemented | complete | 6 | 1 | yes | yes | yes | release-guard.test.mjs, container-fill.spec.mjs, marketing.spec.mjs | command-group, overflow-command-disclosure, menu, mobile-action-bar, cta |
 | Command group | `<forma-command-group>` | Actions | implemented | complete | 3 | 1 | yes | yes | yes | generic only | button, overflow-command-disclosure, menu, collection-toolbar, command-palette |
 | Icon button | `<forma-icon-button>` | Actions | implemented | complete | 4 | 1 | yes | yes | yes | p0-components-css.test.mjs, p0-components.spec.mjs | button, icon, chip |
 | Mobile action bar | `<forma-mobile-action-bar>` | Actions | implemented | complete | 3 | 1 | yes | yes | yes | generic only | button, command-group, overflow-command-disclosure, flyout |
@@ -113,7 +113,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Tooltip / contextual hint | `<forma-tooltip>` | Overlays and disclosure | implemented | complete | 3 | 1 | yes | yes | yes | surface-fade.spec.mjs, tooltip.spec.mjs | popover, text-field, visually-hidden, callout |
 | Bounded overflow | `<forma-bounded-overflow>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | dense-ledger, comparison-grid, data-grid, code-sample |
 | Cluster | `<forma-cluster>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | generic only | stack, command-group, status-lozenge, switcher |
-| Container | `<forma-container>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | generic only | measure, section, marketing-shell, prose |
+| Container | `<forma-container>` | Layout primitives | implemented | complete | 5 | 1 | yes | yes | yes | container-fill.spec.mjs | measure, section, marketing-shell, prose |
 | Form row | `<forma-form-row>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | text-field, date-time-field, grid, stack, validation-message |
 | Frame | `<forma-frame>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | workflow-package.test.mjs | grid, diagram, image-choice |
 | Grid | `<forma-grid>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | generic only | responsive-grid, mosaic, dashboard-grid, card-grid, character-grid |

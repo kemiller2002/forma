@@ -20,7 +20,8 @@ const [registry, ...fixtures] = process.argv.slice(2);
 const registrySha = sha256(registry);
 fixtures.forEach((fixture) => {
   const file = path.join(fixture, "policy.json");
-  const next = repinned(JSON.parse(readFileSync(file, "utf8")), registrySha, path.join(fixture, "canonical"));
+  const assetRoot = ["canonical", "out"].map((dir) => path.join(fixture, dir)).find(existsSync) ?? fixture;
+  const next = repinned(JSON.parse(readFileSync(file, "utf8")), registrySha, assetRoot);
   writeFileSync(file, JSON.stringify(next, null, 2) + "\n");
 });
 console.log(`registry sha256 ${registrySha}`);

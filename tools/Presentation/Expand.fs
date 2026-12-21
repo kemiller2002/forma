@@ -107,7 +107,15 @@ let rec private instantiate (call: Call) (nodes: Node list) : Node list =
                     match v with
                     | Some value ->
                         let whole = placeholder.Match value
+                        let given (declaration: string) =
+                            placeholder.Matches declaration |> Seq.forall (fun m -> Map.containsKey m.Groups.[1].Value call.Values)
                         if whole.Success && whole.Value = value && not (Map.containsKey whole.Groups.[1].Value call.Values) then None
+                        elif n = "style" then
+                            // A declaration that depends on an omitted optional parameter is left out, so an
+                            // unset input falls back to the component's default instead of an empty value.
+                            match value.Split(';') |> Array.filter (fun d -> d.Trim() <> "" && given d) with
+                            | [||] -> None
+                            | kept -> Some(n, Some(substitute escapeAttr call (String.concat ";" kept)))
                         else Some(n, Some(substitute escapeAttr call value))
                     | None -> Some(n, None))
             [ Element { e with Attrs = attrs; Children = instantiate call e.Children; Origin = { e.Origin with Via = call.Via :: e.Origin.Via } } ]

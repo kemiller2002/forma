@@ -1,0 +1,13 @@
+{
+  "view": {
+    "checking": "boolean",
+    "signedOut": "boolean",
+    "signedIn": "boolean",
+    "announcement": "text",
+    "loginGoogleUrl": "url",
+    "loginMicrosoftUrl": "url"
+  },
+  "events": {
+    "key": {}
+  }
+}

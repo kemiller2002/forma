@@ -260,3 +260,27 @@ test("real route: the full Forma Studio page compiles, verifies from its manifes
   writeFileSync(path.join(dir, "marketing.forma"), read(library).replace("forma-skip-link", "forma-skip-link forma-visually-hidden"));
   assert.ok(verify().ids.includes("FORMA-P042"));
 });
+
+test("actions: an empty href is a dead link, except as the start-up screen's reload action", () => {
+  const dead = checkHtml(replace("</main>", '<a class="forma-button" href="">Reload</a></main>')(canonical));
+  assert.ok(dead.errors.some(d => d.id === "FORMA-P024"));
+  const startup = '<div class="forma-startup" data-forma-state="failed"><div class="forma-startup__problem" role="alert"><p class="forma-startup__problem-title">Could not start.</p><a class="forma-button" href="">Reload</a></div></div>';
+  const reload = checkHtml(replace("</main>", `${startup}</main>`)(canonical));
+  assert.equal(reload.errors.length, 0, JSON.stringify(reload.errors));
+});
+
+test("FCR-002 HelixNote sign-in: start-up, session check and signed-out states compile against the engine's view contract", () => {
+  const pilot = path.join(root, "experiments/FCR-002");
+  const dir = workspace();
+  cpSync(path.join(pilot, "source/index.forma"), path.join(dir, "index.forma"));
+  const policy = unpinned(path.join(pilot, "policy.json"));
+  const compile = () => run(["compile", "index.forma", "--lib", path.join(experiment, "compositions/application.forma"), ...trust(policy), "--out", "out"], dir);
+  const built = compile();
+  assert.equal(built.code, 0, JSON.stringify(built.errors));
+  const html = read(path.join(dir, "out/index.html"));
+  assert.ok(!/<style/.test(html) && !/class="[^"]*\bhn-/.test(html));
+  assert.deepEqual([...new Set([...html.matchAll(/ style="([^"]*)"/g)].map(m => m[1]))], ["--forma-container-width: 28rem"]);
+  const mutated = (from, to) => { writeFileSync(path.join(dir, "index.forma"), replace(from, to)(read(path.join(pilot, "source/index.forma")))); return compile().ids; };
+  assert.ok(mutated('href-from="loginGoogleUrl"', 'href-from="loginGitHubUrl"').includes("FORMA-P034"));
+  assert.ok(mutated('max="28rem"', 'max="28rem; position: fixed"').includes("FORMA-P004"));
+});

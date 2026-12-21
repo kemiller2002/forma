@@ -1,9 +1,10 @@
-<composition name="app-page" version="1.0.0" params="title lang? brand? theme?">
+<composition name="app-page" version="1.1.0" params="title lang? brand? theme?">
 <html lang="{lang}" data-forma-brand="{brand}" data-forma-theme="{theme}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<slot name="head"></slot>
 <policy-stylesheets></policy-stylesheets>
 </head>
 <body>
@@ -21,8 +22,8 @@
 <div class="forma-visually-hidden" aria-live="polite" aria-atomic="true" data-text="{text}"></div>
 </composition>
 
-<composition name="task-main" version="1.0.0" params="id width?">
-<main id="{id}" tabindex="-1"><div class="forma-container" data-forma-width="{width}"><slot></slot></div></main>
+<composition name="task-main" version="1.1.0" params="id width? fill? max?">
+<main id="{id}" tabindex="-1"><div class="forma-container" data-forma-width="{width}" data-forma-fill="{fill}" style="--forma-container-width: {max}"><slot></slot></div></main>
 </composition>
 
 <composition name="spinner" version="1.0.0" params="">
@@ -64,4 +65,41 @@
     <a class="forma-button" data-bind-href="{href-from}" data-text="{text-from}"></a>
   </template>
 </div>
+</composition>
+
+<composition name="action-row" version="1.0.0" params="">
+<div class="forma-actions"><slot></slot></div>
+</composition>
+
+<composition name="bound-link" version="1.0.0" params="href-from">
+<a class="forma-button" data-bind-href="{href-from}"><slot></slot></a>
+</composition>
+
+<composition name="startup" version="1.0.0" params="id name status slow problem-title problem reload-label noscript">
+<div class="forma-startup" id="{id}" data-forma-state="starting">
+  <span class="forma-app-identity" data-forma-size="64"><span class="forma-app-identity__name">{name}</span></span>
+  <div class="forma-startup__status" role="status">
+    <p class="forma-spinner"><span class="forma-spinner__indicator" aria-hidden="true"></span><span class="forma-spinner__label">{status}</span></p>
+    <p class="forma-startup__slow">{slow}</p>
+  </div>
+  <div class="forma-startup__problem" role="alert">
+    <p class="forma-startup__problem-title">{problem-title}</p>
+    <p>{problem}</p>
+    <a class="forma-button" href="">{reload-label}</a>
+  </div>
+  <p class="forma-startup__noscript">{noscript}</p>
+</div>
+</composition>
+
+<composition name="pending-main" version="1.0.0" params="id name status">
+<main id="{id}" tabindex="-1"><div class="forma-startup" data-forma-state="starting">
+  <span class="forma-app-identity" data-forma-size="64"><span class="forma-app-identity__name">{name}</span></span>
+  <div class="forma-startup__status" role="status">
+    <p class="forma-spinner"><span class="forma-spinner__indicator" aria-hidden="true"></span><span class="forma-spinner__label">{status}</span></p>
+  </div>
+</div></main>
+</composition>
+
+<composition name="host-setting" version="1.0.0" params="name content">
+<meta name="{name}" content="{content}">
 </composition>

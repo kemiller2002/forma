@@ -47,6 +47,27 @@
   .forma-container[data-forma-width="wide"] { --forma-container-width: var(--forma-layout-width-wide); }
   .forma-container[data-forma-width="max"] { --forma-container-width: var(--forma-layout-width-max); }
 
+  /* Single-task page (opt-in): the container fills the viewport's block size
+     and centers its content in it, for a page that is one task (sign in,
+     confirm, a blocking notice). The block padding keeps content off the
+     viewport edges when it is taller than the viewport, where the page
+     scrolls normally. */
+  .forma-container[data-forma-fill="viewport"] {
+    display: grid;
+    align-content: center;
+    box-sizing: border-box;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    padding-block: var(--forma-layout-gutter);
+    /* Outside a page shell nothing supplies an inline gutter, so the fill
+       keeps one itself and the content never touches the viewport edge. */
+    inline-size: min(100% - 2 * var(--forma-layout-gutter), var(--forma-container-width, var(--forma-layout-width-standard)));
+  }
+
+  @media print {
+    .forma-container[data-forma-fill="viewport"] { min-block-size: 0; }
+  }
+
   /* Sections: consistent vertical rhythm between page regions. */
   .forma-site .forma-section {
     padding-block: calc(var(--forma-layout-section-space) / 2);

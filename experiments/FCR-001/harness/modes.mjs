@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 import { probe, resolvePlaywright } from "./capture.mjs";
 
 // Runs in the page. Pure with respect to `state`; mutates only the document under test.
-const project = (state) => {
+export const project = (state) => {
   const lookup = (scope, key) => key.split(".").reduce((value, part) => value?.[part], scope);
   const fill = (root, scope) => {
     [...root.querySelectorAll("template[data-if]")].filter((t) => !t.parentElement?.closest("template")).forEach((t) => {
@@ -29,7 +29,8 @@ const project = (state) => {
 // Runs in the page: what the focused element looks like, compared with its unfocused style.
 const focusFacts = () => {
   const el = document.activeElement;
-  if (!el || el === document.body) return null;
+  if (!el || el === document.body || el.hasAttribute("data-fcr-visited")) return null;
+  el.setAttribute("data-fcr-visited", "");
   const s = getComputedStyle(el);
   const r = el.getBoundingClientRect();
   return {
@@ -59,7 +60,7 @@ const tabOrder = async (page, limit = 40) => {
     if (seen.length >= limit) return seen;
     await page.keyboard.press("Tab");
     const fact = await page.evaluate(focusFacts);
-    return fact === null || (seen.length > 0 && fact.name === seen[0].name && fact.tag === seen[0].tag) ? seen : step([...seen, fact]);
+    return fact === null ? seen : step([...seen, fact]);
   };
   return step([]);
 };

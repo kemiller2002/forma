@@ -1,0 +1,32 @@
+[
+  {
+    "file": "experiments/FCR-002/out/index.html@experiments/FCR-002/states/checking.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "experiments/FCR-002/out/index.html@experiments/FCR-002/states/checking.json",
+    "width": 1280,
+    "violations": []
+  },
+  {
+    "file": "experiments/FCR-002/out/index.html@experiments/FCR-002/states/signed-out.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "experiments/FCR-002/out/index.html@experiments/FCR-002/states/signed-out.json",
+    "width": 1280,
+    "violations": []
+  },
+  {
+    "file": "experiments/FCR-002/out/index.html",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "experiments/FCR-002/out/index.html",
+    "width": 1280,
+    "violations": []
+  }
+]

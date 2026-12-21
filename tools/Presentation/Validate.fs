@@ -249,8 +249,11 @@ let private semanticFindings (doc: Document) (scope: Scope) (el: Element) : Diag
         |> List.map (fun (n, id) -> finding "FORMA-P023" Error el.Origin scope.Path a11y (sprintf "%s refers to '%s', which does not exist in this document." n id) "Point at an existing id.")
     let dead =
         let bound = [ "data-event"; "data-rich-event"; "popovertarget"; "commandfor"; "disabled"; "data-bind-href"; "data-dialog" ] |> List.exists (fun n -> has n el)
+        // An empty href reloads the current page. That is the declared outcome of the start-up
+        // screen's recovery action (patterns/startup.html) and a dead link everywhere else.
+        let reloads = attr "href" el = Some "" && scope.Path.Contains "forma-startup__problem"
         match el.Tag with
-        | "a" when not bound && (attr "href" el |> Option.forall (fun h -> h.Trim() = "" || h.Trim() = "#")) ->
+        | "a" when not bound && not reloads && (attr "href" el |> Option.forall (fun h -> h.Trim() = "" || h.Trim() = "#")) ->
             [ finding "FORMA-P024" Error el.Origin scope.Path "forma/action-outcomes" "Link has no destination." "Give it an href, or use a button bound with data-event." ]
         | "button" when not bound ->
             let kind = attr "type" el |> Option.defaultValue "submit"
