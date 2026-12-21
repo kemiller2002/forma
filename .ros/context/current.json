@@ -4621,7 +4621,27 @@
       "updatedAt": "2026-12-21T14:40:59.000Z",
       "telemetryExecutionIds": [
         "EXE-20261221T144100023Z-05916c69"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "0b039316752adb5b943eeb35",
+        "recordedAt": "2026-12-21T14:56:34.000Z",
+        "executionId": "EXE-20261221T144100023Z-05916c69",
+        "repository": "echelon-design-system",
+        "branch": "claude/relaxed-johnson-wkgogn",
+        "commit": "8141d6182750284d9215a3104298769b46e2a731",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma"
+        },
+        "remoteBranch": "claude/relaxed-johnson-wkgogn",
+        "remoteCommit": "8141d6182750284d9215a3104298769b46e2a731",
+        "summary": "Holdout round 1 run and scored: H1 editorial passes; H2 admin, H3 form, H4 dashboard fail the pre-registered rules. Matrix 0.2.0: 1 of 16 proven. Report at experiments/breadth/results/round-1/REPORT.md.",
+        "nextAction": "Owner decides: fix tool defects and shared gaps then retest with fresh briefs, or continue to the twelve untested archetypes and FCR-R49 visual-diversity trials.",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      }
     }
   ]
 }
