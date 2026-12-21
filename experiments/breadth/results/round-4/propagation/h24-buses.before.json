@@ -1,0 +1,231 @@
+{
+  "stylesheet": "pinned in the trial kit",
+  "runs": [
+    {
+      "state": "failed",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Punctuality in h1"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "loading",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Punctuality in h1"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "no-service",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Punctuality in h1"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "ready",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": [
+            "94.8% in span",
+            "87.3% in span",
+            "71.2% in span",
+            "91.0% in span",
+            "100.0% in span"
+          ]
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": [
+            "On in span.forma-status-lozenge",
+            "target in span.forma-status-lozenge",
+            "Just in span.forma-status-lozenge",
+            "below in span.forma-status-lozenge",
+            "target in span.forma-status-lozenge",
+            "Well in span.forma-status-lozenge",
+            "below in span.forma-status-lozenge",
+            "target in span.forma-status-lozenge",
+            "On in span.forma-status-lozenge",
+            "target in span.forma-status-lozenge",
+            "No in span.forma-status-lozenge",
+            "data in span.forma-status-lozenge",
+            "On in span.forma-status-lozenge",
+            "target in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Punctuality in h1"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "stale",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": [
+            "94.8% in span",
+            "87.3% in span",
+            "71.2% in span",
+            "91.0% in span",
+            "100.0% in span"
+          ]
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": [
+            "On in span.forma-status-lozenge",
+            "target in span.forma-status-lozenge",
+            "Just in span.forma-status-lozenge",
+            "below in span.forma-status-lozenge",
+            "target in span.forma-status-lozenge",
+            "Well in span.forma-status-lozenge",
+            "below in span.forma-status-lozenge",
+            "target in span.forma-status-lozenge",
+            "On in span.forma-status-lozenge",
+            "target in span.forma-status-lozenge",
+            "No in span.forma-status-lozenge",
+            "data in span.forma-status-lozenge",
+            "On in span.forma-status-lozenge",
+            "target in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Punctuality in h1"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "week-refreshing",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": [
+            "95.1% in span",
+            "90.4% in span",
+            "84.6% in span",
+            "92.2% in span",
+            "88.9% in span",
+            "96.7% in span"
+          ]
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": [
+            "On in span.forma-status-lozenge",
+            "target in span.forma-status-lozenge",
+            "On in span.forma-status-lozenge",
+            "target in span.forma-status-lozenge",
+            "Just in span.forma-status-lozenge",
+            "below in span.forma-status-lozenge",
+            "target in span.forma-status-lozenge",
+            "On in span.forma-status-lozenge",
+            "target in span.forma-status-lozenge",
+            "Just in span.forma-status-lozenge",
+            "below in span.forma-status-lozenge",
+            "target in span.forma-status-lozenge",
+            "On in span.forma-status-lozenge",
+            "target in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Punctuality in h1"
+          ]
+        }
+      ]
+    }
+  ]
+}

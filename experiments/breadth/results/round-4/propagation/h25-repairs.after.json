@@ -1,0 +1,182 @@
+{
+  "stylesheet": "dist/marketing/forma-all.css",
+  "runs": [
+    {
+      "state": "all-selected-working",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "bulk-result",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": [
+            "Dismiss in button"
+          ]
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "empty",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "failed",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "loading",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "ready",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "selected-open",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    }
+  ]
+}

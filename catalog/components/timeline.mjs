@@ -171,7 +171,7 @@ export default {
     ]
   },
   responsive: [
-    "The fixed marker column plus flexible content column works from 320px up. A timeline narrower than 20rem of its own width (a narrow column, or 200% text on a phone) puts the marker above the content and drops the box, so the text has the whole width.",
+    "The fixed marker column plus flexible content column works from 320px up. A timeline narrower than 20rem of its own width (a narrow column, or 200% text on a phone) keeps the rail with a smaller marker and a tighter gap, and drops the content's box for a top rule, so the text has nearly the whole width.",
     "The meta line wraps; the content block has `min-inline-size: 0`, so long text wraps rather than widening the list.",
     "Grouping by day or period is application markup, for example a heading before each list."
   ],

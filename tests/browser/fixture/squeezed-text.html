@@ -23,9 +23,9 @@
 
     <div class="forma-table-region" role="region" aria-label="Routes" tabindex="0">
       <table class="forma-table" data-forma-narrow="stack" id="stack-table">
-        <thead><tr><th scope="col">Route</th><th scope="col">On time</th><th scope="col">State</th></tr></thead>
+        <thead><tr><th scope="col">Route</th><th scope="col">On time</th><th scope="col">Share</th><th scope="col">State</th></tr></thead>
         <tbody>
-          <tr><th scope="row" data-label="Route">14 Harbour</th><td data-label="On time" id="stack-figure">94.8%</td><td data-label="State"><span class="forma-status-lozenge" data-state="attention" id="stack-lozenge">Delayed</span></td></tr>
+          <tr><th scope="row" data-label="Route">14 Harbour</th><td data-label="On time" id="stack-figure">94.8%</td><td data-label="Share" data-forma-cell="bar"><span id="stack-pair-figure">71.2%</span> <meter class="forma-meter" id="stack-pair-meter" min="0" max="100" value="71.2" aria-label="Share">71.2%</meter></td><td data-label="State"><span class="forma-status-lozenge" data-state="attention" id="stack-lozenge">Delayed</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -33,9 +33,10 @@
     <section class="forma-collection-toolbar" aria-label="Tool list controls">
       <div class="forma-collection-toolbar__controls" id="toolbar-controls">
         <label>Category
-          <select name="category" id="toolbar-select"><option>Everything in the library, all categories together</option><option>Garden</option></select>
+          <select name="category" id="toolbar-select"><option>All categories</option><option>Garden</option><option>Decorating and painting</option><option>Plumbing and drainage</option></select>
         </label>
       </div>
+      <p class="forma-collection-toolbar__count" role="status">No tools in this category.</p>
     </section>
 
     <div class="forma-surface" id="plain-holder">

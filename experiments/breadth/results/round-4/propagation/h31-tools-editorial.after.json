@@ -1,0 +1,152 @@
+{
+  "stylesheet": "dist/marketing/forma-all.css",
+  "runs": [
+    {
+      "state": "catalogue",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Pennybrook in h1",
+            "Library in h1",
+            "upholstery in h2"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "filtered",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Pennybrook in h1",
+            "Library in h1",
+            "upholstery in h2"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "none-found",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Pennybrook in h1",
+            "Library in h1",
+            "upholstery in h2"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "request-error",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Pennybrook in h1",
+            "Library in h1",
+            "upholstery in h2",
+            "example.org in span"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "requested",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Pennybrook in h1",
+            "Library in h1",
+            "upholstery in h2",
+            "example.org in p"
+          ]
+        }
+      ]
+    }
+  ]
+}

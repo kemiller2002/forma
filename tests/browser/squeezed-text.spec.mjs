@@ -36,7 +36,7 @@ for (const [viewport, enlarge] of cases) {
   test(`a figure and a status label in a stacked record stay whole at ${label}`, async ({ page }) => {
     await open(page, viewport);
     if (enlarge) await doubleText(page);
-    expect(await Promise.all(["stack-figure", "stack-lozenge"].map(id => lineCount(page, id)))).toEqual([1, 1]);
+    expect(await Promise.all(["stack-figure", "stack-lozenge", "stack-pair-figure"].map(id => lineCount(page, id)))).toEqual([1, 1, 1]);
   });
 
   test(`a select with a long option stays inside its container at ${label}`, async ({ page }) => {
@@ -50,6 +50,15 @@ for (const [viewport, enlarge] of cases) {
     expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
   });
 }
+
+test("a stacked cell with a figure and a bar keeps both in the value column", async ({ page }) => {
+  await open(page, phone);
+  const [figure, meter, single] = [await box(page, "stack-pair-figure"), await box(page, "stack-pair-meter"), await box(page, "stack-figure")];
+  expect(Math.abs(figure.x - meter.x)).toBeLessThan(1);
+  expect(meter.y).toBeGreaterThanOrEqual(figure.y + figure.height - 1);
+  expect(figure.x).toBeGreaterThan(single.x - 1);
+  expect(meter.width).toBeGreaterThan(48);
+});
 
 for (const viewport of [phone, wide]) {
   test(`the squeezed-text fixture has no axe violations at ${viewport.width}px`, async ({ page }) => {

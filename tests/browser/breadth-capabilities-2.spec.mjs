@@ -107,12 +107,12 @@ test("a split pane in a narrow column stacks instead of squeezing its text", asy
 });
 
 // Revised after round 4: the marker column and rail stay (reviewers found the
-// markers detached when they were dropped); the gap and padding tighten.
+// markers detached when they were dropped); the marker shrinks, the gap tightens and the content loses its box.
 test("at 200% text on a phone the timeline gives its text all but the marker column", async ({ page }) => {
   await open(page, phone);
   await doubleText(page);
   const [list, content] = [await box(page, "timeline"), await box(page, "tl-task-content")];
-  expect(content.width).toBeGreaterThanOrEqual(list.width - 57);
+  expect(content.width).toBeGreaterThanOrEqual(list.width - 37);
   expect(content.x).toBeGreaterThan(list.x);
 });
 
