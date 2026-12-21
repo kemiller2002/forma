@@ -1,0 +1,68 @@
+{
+  "view": {
+    "dayLabel": "text",
+    "daySummary": "text",
+    "isToday": "boolean",
+    "clinicians": {
+      "list": {
+        "clId": "text",
+        "clLabel": "text",
+        "clSelected": "boolean"
+      }
+    },
+    "loading": "boolean",
+    "ready": "boolean",
+    "dayEmpty": "boolean",
+    "appointments": {
+      "list": {
+        "apId": "text",
+        "apNewGroup": "boolean",
+        "apGroup": "text",
+        "apStart": "text",
+        "apEnd": "text",
+        "apPatient": "text",
+        "apKind": "text",
+        "apRoom": "text",
+        "apState": "text",
+        "apHasNote": "boolean",
+        "apNote": "text"
+      }
+    },
+    "patient": "text",
+    "kinds": {
+      "list": {
+        "kdId": "text",
+        "kdLabel": "text",
+        "kdSelected": "boolean"
+      }
+    },
+    "earliest": "text",
+    "latest": "text",
+    "windowInvalid": "boolean",
+    "windowError": "text",
+    "searched": "boolean",
+    "slotsFound": "boolean",
+    "noSlots": "boolean",
+    "slotsSummary": "text",
+    "slots": {
+      "list": {
+        "slId": "text",
+        "slLabel": "text",
+        "slSelected": "boolean",
+        "slTaken": "boolean"
+      }
+    },
+    "cannotBook": "boolean",
+    "announcement": "text"
+  },
+  "events": {
+    "clinic:previous": {},
+    "clinic:today": {},
+    "clinic:next": {},
+    "clinic:clinician": {},
+    "clinic:open": {},
+    "clinic:find": {},
+    "clinic:slot": {},
+    "clinic:book": {}
+  }
+}

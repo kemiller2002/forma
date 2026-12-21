@@ -1,0 +1,118 @@
+{
+  "listing": true,
+  "choosing": false,
+  "query": "",
+  "lights": [
+    {
+      "liId": "any",
+      "liLabel": "Any light",
+      "liSelected": true
+    },
+    {
+      "liId": "sun",
+      "liLabel": "Full sun",
+      "liSelected": false
+    },
+    {
+      "liId": "part",
+      "liLabel": "Part shade",
+      "liSelected": false
+    },
+    {
+      "liId": "shade",
+      "liLabel": "Shade",
+      "liSelected": false
+    }
+  ],
+  "resultSummary": "5 plants",
+  "nothingFound": false,
+  "plants": [
+    {
+      "pId": "p1",
+      "pName": "Japanese maple",
+      "pLatin": "Acer palmatum",
+      "pPrice": "from £34.00",
+      "pLight": "Part shade",
+      "pImage": "assets/media/plant-1.svg",
+      "pAlt": "Japanese maple",
+      "pTagged": true,
+      "pTag": "New season",
+      "pSoldOut": false,
+      "pInStock": true
+    },
+    {
+      "pId": "p2",
+      "pName": "Sea holly",
+      "pLatin": "Eryngium maritimum",
+      "pPrice": "from £8.50",
+      "pLight": "Full sun",
+      "pImage": "assets/media/plant-2.svg",
+      "pAlt": "Sea holly",
+      "pTagged": false,
+      "pTag": "",
+      "pSoldOut": false,
+      "pInStock": true
+    },
+    {
+      "pId": "p3",
+      "pName": "Climbing hydrangea for a north-facing wall",
+      "pLatin": "Hydrangea anomala subsp. petiolaris",
+      "pPrice": "from £19.00",
+      "pLight": "Shade",
+      "pImage": "assets/media/plant-3.svg",
+      "pAlt": "Climbing hydrangea for a north-facing wall",
+      "pTagged": true,
+      "pTag": "Staff pick",
+      "pSoldOut": false,
+      "pInStock": true
+    },
+    {
+      "pId": "p4",
+      "pName": "Rosemary",
+      "pLatin": "Salvia rosmarinus",
+      "pPrice": "from £6.00",
+      "pLight": "Full sun",
+      "pImage": "assets/media/plant-4.svg",
+      "pAlt": "Rosemary",
+      "pTagged": false,
+      "pTag": "",
+      "pSoldOut": true,
+      "pInStock": false
+    },
+    {
+      "pId": "p5",
+      "pName": "Hart's-tongue fern",
+      "pLatin": "Asplenium scolopendrium",
+      "pPrice": "from £9.75",
+      "pLight": "Shade",
+      "pImage": "assets/media/plant-5.svg",
+      "pAlt": "Hart's-tongue fern",
+      "pTagged": false,
+      "pTag": "",
+      "pSoldOut": false,
+      "pInStock": true
+    }
+  ],
+  "cName": "",
+  "cLatin": "",
+  "cImage": "",
+  "cAlt": "",
+  "cAbout": "",
+  "cCare": "",
+  "sizes": [],
+  "quantity": "1",
+  "atMinimum": true,
+  "linePrice": "",
+  "cannotAdd": false,
+  "cannotAddReason": "",
+  "justAdded": false,
+  "addedMessage": "",
+  "basketEmpty": true,
+  "basketSummary": "Your basket is empty.",
+  "lines": [],
+  "subtotal": "",
+  "delivery": "",
+  "total": "",
+  "deliveryNote": "",
+  "announcement": ""
+}

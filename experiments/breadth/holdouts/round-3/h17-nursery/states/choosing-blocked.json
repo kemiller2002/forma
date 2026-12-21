@@ -1,0 +1,140 @@
+{
+  "listing": false,
+  "choosing": true,
+  "query": "",
+  "lights": [
+    {
+      "liId": "any",
+      "liLabel": "Any light",
+      "liSelected": true
+    },
+    {
+      "liId": "sun",
+      "liLabel": "Full sun",
+      "liSelected": false
+    },
+    {
+      "liId": "part",
+      "liLabel": "Part shade",
+      "liSelected": false
+    },
+    {
+      "liId": "shade",
+      "liLabel": "Shade",
+      "liSelected": false
+    }
+  ],
+  "resultSummary": "5 plants",
+  "nothingFound": false,
+  "plants": [
+    {
+      "pId": "p1",
+      "pName": "Japanese maple",
+      "pLatin": "Acer palmatum",
+      "pPrice": "from £34.00",
+      "pLight": "Part shade",
+      "pImage": "assets/media/plant-1.svg",
+      "pAlt": "Japanese maple",
+      "pTagged": true,
+      "pTag": "New season",
+      "pSoldOut": false,
+      "pInStock": true
+    },
+    {
+      "pId": "p2",
+      "pName": "Sea holly",
+      "pLatin": "Eryngium maritimum",
+      "pPrice": "from £8.50",
+      "pLight": "Full sun",
+      "pImage": "assets/media/plant-2.svg",
+      "pAlt": "Sea holly",
+      "pTagged": false,
+      "pTag": "",
+      "pSoldOut": false,
+      "pInStock": true
+    },
+    {
+      "pId": "p3",
+      "pName": "Climbing hydrangea for a north-facing wall",
+      "pLatin": "Hydrangea anomala subsp. petiolaris",
+      "pPrice": "from £19.00",
+      "pLight": "Shade",
+      "pImage": "assets/media/plant-3.svg",
+      "pAlt": "Climbing hydrangea for a north-facing wall",
+      "pTagged": true,
+      "pTag": "Staff pick",
+      "pSoldOut": false,
+      "pInStock": true
+    },
+    {
+      "pId": "p4",
+      "pName": "Rosemary",
+      "pLatin": "Salvia rosmarinus",
+      "pPrice": "from £6.00",
+      "pLight": "Full sun",
+      "pImage": "assets/media/plant-4.svg",
+      "pAlt": "Rosemary",
+      "pTagged": false,
+      "pTag": "",
+      "pSoldOut": true,
+      "pInStock": false
+    },
+    {
+      "pId": "p5",
+      "pName": "Hart's-tongue fern",
+      "pLatin": "Asplenium scolopendrium",
+      "pPrice": "from £9.75",
+      "pLight": "Shade",
+      "pImage": "assets/media/plant-5.svg",
+      "pAlt": "Hart's-tongue fern",
+      "pTagged": false,
+      "pTag": "",
+      "pSoldOut": false,
+      "pInStock": true
+    }
+  ],
+  "cName": "Sea holly",
+  "cLatin": "Eryngium maritimum",
+  "cImage": "assets/media/plant-2.svg",
+  "cAlt": "Sea holly",
+  "cAbout": "Steel-blue thistle heads from June to September. Thrives in poor, sandy soil.",
+  "cCare": "Full sun. Water only in the first summer.",
+  "sizes": [
+    {
+      "zId": "9",
+      "zLabel": "9 cm pot",
+      "zPrice": "£8.50",
+      "zSelected": false,
+      "zSoldOut": false
+    },
+    {
+      "zId": "2",
+      "zLabel": "2 litre pot",
+      "zPrice": "£14.00",
+      "zSelected": false,
+      "zSoldOut": false
+    },
+    {
+      "zId": "5",
+      "zLabel": "5 litre pot",
+      "zPrice": "£26.00",
+      "zSelected": true,
+      "zSoldOut": true
+    }
+  ],
+  "quantity": "2",
+  "atMinimum": false,
+  "linePrice": "",
+  "cannotAdd": true,
+  "cannotAddReason": "The 5 litre pot is sold out. Choose another size.",
+  "justAdded": false,
+  "addedMessage": "",
+  "basketEmpty": true,
+  "basketSummary": "Your basket is empty.",
+  "lines": [],
+  "subtotal": "",
+  "delivery": "",
+  "total": "",
+  "deliveryNote": "",
+  "announcement": ""
+}

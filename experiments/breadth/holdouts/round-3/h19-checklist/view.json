@@ -1,0 +1,68 @@
+{
+  "view": {
+    "flowName": "text",
+    "savedState": "text",
+    "issueSummary": "text",
+    "hasIssues": "boolean",
+    "publishBlocked": "boolean",
+    "publishReason": "text",
+    "noSteps": "boolean",
+    "hasSteps": "boolean",
+    "tasks": {
+      "list": {
+        "tId": "text",
+        "tNumber": "text",
+        "tKind": "text",
+        "tTitle": "text",
+        "tDetail": "text",
+        "tThen": "text",
+        "tBranches": "boolean",
+        "tYes": "text",
+        "tNo": "text",
+        "tSelected": "boolean",
+        "tBroken": "boolean",
+        "tProblem": "text"
+      }
+    },
+    "upBlocked": "boolean",
+    "downBlocked": "boolean",
+    "removeBlocked": "boolean",
+    "undoBlocked": "boolean",
+    "redoBlocked": "boolean",
+    "nothingChosen": "boolean",
+    "stepChosen": "boolean",
+    "eTitle": "text",
+    "eTitleInvalid": "boolean",
+    "eTitleError": "text",
+    "eKinds": {
+      "list": {
+        "ekId": "text",
+        "ekLabel": "text",
+        "ekSelected": "boolean"
+      }
+    },
+    "eOwners": {
+      "list": {
+        "eoId": "text",
+        "eoLabel": "text",
+        "eoSelected": "boolean"
+      }
+    },
+    "eDue": "text",
+    "eRemind": "boolean",
+    "unchanged": "boolean",
+    "announcement": "text"
+  },
+  "events": {
+    "list:publish": {},
+    "list:add": {},
+    "list:up": {},
+    "list:down": {},
+    "list:remove": {},
+    "list:undo": {},
+    "list:redo": {},
+    "list:choose": {},
+    "list:save": {},
+    "list:discard": {}
+  }
+}

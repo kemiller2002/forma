@@ -1,0 +1,127 @@
+{
+  "summary": "86 invoices, £412,880.15 outstanding",
+  "query": "",
+  "states": [
+    {
+      "stId": "all",
+      "stLabel": "All",
+      "stSelected": false
+    },
+    {
+      "stId": "awaiting",
+      "stLabel": "Awaiting approval",
+      "stSelected": true
+    },
+    {
+      "stId": "overdue",
+      "stLabel": "Overdue",
+      "stSelected": false
+    },
+    {
+      "stId": "disputed",
+      "stLabel": "Disputed",
+      "stSelected": false
+    }
+  ],
+  "noneSelected": false,
+  "selectionSummary": "2 invoices selected, £27,836.25",
+  "allSelected": false,
+  "sortSupplier": "none",
+  "sortDue": "none",
+  "sortAmount": "descending",
+  "loading": false,
+  "failed": false,
+  "failureMessage": "",
+  "empty": false,
+  "ready": true,
+  "rows": [
+    {
+      "rId": "inv1",
+      "rSupplier": "Aldous & Finch Scaffolding",
+      "rNumber": "AF-20931",
+      "rDate": "2 May 2026",
+      "rDue": "1 Jun 2026",
+      "rAmount": "£4,820.00",
+      "rState": "Awaiting approval",
+      "rSelected": true,
+      "rOpen": false,
+      "rPurchaseOrder": "",
+      "rApprover": "",
+      "rNote": ""
+    },
+    {
+      "rId": "inv2",
+      "rSupplier": "Brightwater Environmental Compliance and Testing Services Ltd",
+      "rNumber": "BW/7715/26",
+      "rDate": "3 May 2026",
+      "rDue": "17 May 2026",
+      "rAmount": "£12,400.50",
+      "rState": "Overdue",
+      "rSelected": false,
+      "rOpen": false,
+      "rPurchaseOrder": "",
+      "rApprover": "",
+      "rNote": ""
+    },
+    {
+      "rId": "inv3",
+      "rSupplier": "Carrow Electrical",
+      "rNumber": "CE-1188",
+      "rDate": "6 May 2026",
+      "rDue": "5 Jun 2026",
+      "rAmount": "£960.00",
+      "rState": "Approved",
+      "rSelected": false,
+      "rOpen": false,
+      "rPurchaseOrder": "",
+      "rApprover": "",
+      "rNote": ""
+    },
+    {
+      "rId": "inv4",
+      "rSupplier": "Dunmore Aggregates",
+      "rNumber": "D-55102",
+      "rDate": "6 May 2026",
+      "rDue": "20 May 2026",
+      "rAmount": "£23,015.75",
+      "rState": "Awaiting approval",
+      "rSelected": true,
+      "rOpen": true,
+      "rPurchaseOrder": "PO-2026-00417",
+      "rApprover": "Dana Whitfield",
+      "rNote": "Second delivery of three. Weighbridge tickets attached."
+    },
+    {
+      "rId": "inv5",
+      "rSupplier": "Eastfield Plant Hire",
+      "rNumber": "EPH-0447",
+      "rDate": "8 May 2026",
+      "rDue": "7 Jun 2026",
+      "rAmount": "£1,275.00",
+      "rState": "Disputed",
+      "rSelected": false,
+      "rOpen": false,
+      "rPurchaseOrder": "",
+      "rApprover": "",
+      "rNote": ""
+    },
+    {
+      "rId": "inv6",
+      "rSupplier": "Farrow Joinery",
+      "rNumber": "FJ-3090",
+      "rDate": "9 May 2026",
+      "rDue": "8 Jun 2026",
+      "rAmount": "£7,640.20",
+      "rState": "Paid",
+      "rSelected": false,
+      "rOpen": false,
+      "rPurchaseOrder": "",
+      "rApprover": "",
+      "rNote": ""
+    }
+  ],
+  "pageSummary": "Showing 1 to 6 of 86",
+  "atFirstPage": true,
+  "atLastPage": false,
+  "announcement": ""
+}

@@ -143,9 +143,9 @@
 | WI-0085 | FCR follow-up: supply registry and policy pins to CI from outside the repository; release Forma and the presentation tool; move Forma Studio to that release and cut its site route over to the generated page (owner decisions) | captured |  | high |
 | WI-0086 | FCR-002: HelixNote sign-in pilot (baseline, generated route with Limen bindings and view contract, checks, gate evaluation); HelixNote itself not modified | complete |  | high |
 | WI-0087 | FCR-R47 to R50: interface archetype coverage matrix, holdout (unseen-composition) trials on pinned capabilities, visual-diversity trials and the breadth decision; required before any general readiness or ecosystem rollout recommendation | active |  | high |
-| WI-0088 | forma-presentation check aborts with exit 134 when the input file does not exist | captured |  | medium |
+| WI-0088 | forma-presentation check aborts with exit 134 when the input file does not exist | complete |  | medium |
 | WI-0089 | Static projection harness ignores data-bind-checked, -value, -hidden and -aria-sort and resolves row text from root scope | captured |  | medium |
 | WI-0090 | Admin data grid page overflows by 24 px at 200% text at 1280 px (holdout H2) | captured |  | medium |
-| WI-0091 | Validator refuses data-forma-variant=primary on a native button although Forma CSS defines it (FORMA-P011 false positive) | captured |  | medium |
-| WI-0092 | Select with data-each options shows the wrong data-bind-value under Limen 0.9.1 (holdouts H6, H9, H10) | captured |  | medium |
-| WI-0093 | Muted paragraph text in forma-card on the card-grid surface fails WCAG AA contrast (holdout H6) | captured |  | medium |
+| WI-0091 | Validator refuses data-forma-variant=primary on a native button although Forma CSS defines it (FORMA-P011 false positive) | complete |  | medium |
+| WI-0092 | Select with data-each options shows the wrong data-bind-value under Limen 0.9.1 (holdouts H6, H9, H10) | complete |  | medium |
+| WI-0093 | Muted paragraph text in forma-card on the card-grid surface fails WCAG AA contrast (holdout H6) | complete |  | medium |

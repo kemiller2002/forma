@@ -4,7 +4,7 @@
   "repository": "echelon-design-system",
   "actor": "claude-code",
   "startedAt": "2026-09-22T05:56:29.390Z",
-  "updatedAt": "2026-12-21T14:40:59.000Z",
+  "updatedAt": "2026-12-21T16:12:09.000Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -4642,6 +4642,94 @@
           "mechanism": "git-remote-observation"
         }
       }
+    },
+    {
+      "id": "WI-0088",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tools/Presentation/Program.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/presentation.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-12-21T16:11:57.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261221T161156348Z-320f7908"
+      ],
+      "completedAt": "2026-12-21T16:11:57.000Z",
+      "conclusion": "check reports FORMA-P045 for a missing input; test added"
+    },
+    {
+      "id": "WI-0091",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tools/presentation-registry/hooks.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/presentation.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-12-21T16:12:01.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261221T161200692Z-5102dd4c"
+      ],
+      "completedAt": "2026-12-21T16:12:01.000Z",
+      "conclusion": "Native-element attribute hooks added to the registry; primary variant legal on button; test added"
+    },
+    {
+      "id": "WI-0092",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tools/Presentation/Validate.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/presentation.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-12-21T16:12:05.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261221T161204518Z-5ce10d31"
+      ],
+      "completedAt": "2026-12-21T16:12:05.000Z",
+      "conclusion": "Cause confirmed by probe; FORMA-P025 warning added; Limen itself unchanged (not in scope)"
+    },
+    {
+      "id": "WI-0093",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/marketing/components.css"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/card-app-contrast.spec.mjs"
+        }
+      ],
+      "updatedAt": "2026-12-21T16:12:09.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261221T161208585Z-bca01e13"
+      ],
+      "completedAt": "2026-12-21T16:12:09.000Z",
+      "conclusion": "Card paragraphs re-paired with the card tone; browser test added"
     }
   ]
 }

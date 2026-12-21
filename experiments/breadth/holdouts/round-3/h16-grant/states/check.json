@@ -1,0 +1,133 @@
+{
+  "steps": [
+    {
+      "sId": "s0",
+      "sLabel": "About you",
+      "sNumber": "1",
+      "sCurrent": false,
+      "sDone": true,
+      "sStateWord": "Done"
+    },
+    {
+      "sId": "s1",
+      "sLabel": "Your project",
+      "sNumber": "2",
+      "sCurrent": false,
+      "sDone": true,
+      "sStateWord": "Done"
+    },
+    {
+      "sId": "s2",
+      "sLabel": "Check and send",
+      "sNumber": "3",
+      "sCurrent": true,
+      "sDone": false,
+      "sStateWord": "Current"
+    }
+  ],
+  "stepLabel": "Step 3 of 3",
+  "stepAbout": false,
+  "stepProject": false,
+  "stepCheck": true,
+  "sent": false,
+  "hasErrors": false,
+  "errorSummaryIntro": "",
+  "errors": [],
+  "orgName": "Saltmarsh Youth Sailing",
+  "orgNameInvalid": false,
+  "orgNameError": "",
+  "orgTypes": [
+    {
+      "otId": "",
+      "otLabel": "Choose a type",
+      "otSelected": false
+    },
+    {
+      "otId": "charity",
+      "otLabel": "Registered charity",
+      "otSelected": true
+    },
+    {
+      "otId": "cic",
+      "otLabel": "Community interest company",
+      "otSelected": false
+    },
+    {
+      "otId": "group",
+      "otLabel": "Unincorporated group",
+      "otSelected": false
+    }
+  ],
+  "orgTypeInvalid": false,
+  "orgTypeError": "",
+  "isCharity": true,
+  "charityNumber": "1184220",
+  "charityNumberInvalid": false,
+  "charityNumberError": "",
+  "email": "grants@saltmarshsailing.example",
+  "emailInvalid": false,
+  "emailError": "",
+  "title": "",
+  "titleInvalid": false,
+  "titleError": "",
+  "amount": "",
+  "amountInvalid": false,
+  "amountError": "",
+  "startDate": "",
+  "hasMatch": false,
+  "noMatch": true,
+  "matchDetail": "",
+  "summaryText": "",
+  "summaryCount": "0 of 600 characters",
+  "aboutAnswers": [
+    {
+      "anId": "a0",
+      "anLabel": "Organisation",
+      "anValue": "Saltmarsh Youth Sailing"
+    },
+    {
+      "anId": "a1",
+      "anLabel": "Type",
+      "anValue": "Registered charity"
+    },
+    {
+      "anId": "a2",
+      "anLabel": "Charity number",
+      "anValue": "1184220"
+    },
+    {
+      "anId": "a3",
+      "anLabel": "Contact email",
+      "anValue": "grants@saltmarshsailing.example"
+    }
+  ],
+  "projectAnswers": [
+    {
+      "anId": "b0",
+      "anLabel": "Project title",
+      "anValue": "Two accessible dinghies"
+    },
+    {
+      "anId": "b1",
+      "anLabel": "Amount requested",
+      "anValue": "£8,500"
+    },
+    {
+      "anId": "b2",
+      "anLabel": "Start date",
+      "anValue": "1 September 2026"
+    },
+    {
+      "anId": "b3",
+      "anLabel": "Match funding",
+      "anValue": "Yes, £2,000 from members"
+    }
+  ],
+  "declared": false,
+  "declaredInvalid": false,
+  "declaredError": "",
+  "sending": false,
+  "reference": "",
+  "sentMessage": "",
+  "announcement": ""
+}

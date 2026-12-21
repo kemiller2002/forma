@@ -1,0 +1,110 @@
+{
+  "gameTitle": "Five Lanterns",
+  "turnLabel": "Game over",
+  "rollLabel": "",
+  "inPlay": false,
+  "over": true,
+  "youWon": true,
+  "youLost": false,
+  "overMessage": "You win by 6",
+  "notRolledYet": false,
+  "hasDice": false,
+  "tumbling": false,
+  "dice": [],
+  "heldSummary": "",
+  "rollBlocked": false,
+  "rollReason": "",
+  "mustScore": false,
+  "sheet": [
+    {
+      "scId": "sc1",
+      "scName": "Three alike",
+      "scHow": "Sum of all five dice",
+      "scValue": "17",
+      "scTaken": true,
+      "scOpen": false,
+      "scOffer": ""
+    },
+    {
+      "scId": "sc2",
+      "scName": "Four alike",
+      "scHow": "Sum of all five dice",
+      "scValue": "18",
+      "scTaken": true,
+      "scOpen": false,
+      "scOffer": ""
+    },
+    {
+      "scId": "sc3",
+      "scName": "Short run",
+      "scHow": "Four numbers in a row: 30",
+      "scValue": "30",
+      "scTaken": true,
+      "scOpen": false,
+      "scOffer": ""
+    },
+    {
+      "scId": "sc4",
+      "scName": "Long run",
+      "scHow": "Five numbers in a row: 40",
+      "scValue": "18",
+      "scTaken": true,
+      "scOpen": false,
+      "scOffer": ""
+    },
+    {
+      "scId": "sc5",
+      "scName": "Full crew",
+      "scHow": "Three alike and a pair: 25",
+      "scValue": "18",
+      "scTaken": true,
+      "scOpen": false,
+      "scOffer": ""
+    },
+    {
+      "scId": "sc6",
+      "scName": "Any dice",
+      "scHow": "Sum of all five dice",
+      "scValue": "18",
+      "scTaken": true,
+      "scOpen": false,
+      "scOffer": ""
+    }
+  ],
+  "total": "131",
+  "rivals": [
+    {
+      "rvId": "r0",
+      "rvName": "You",
+      "rvScore": "131",
+      "rvTurn": false
+    },
+    {
+      "rvId": "r1",
+      "rvName": "Marguerite",
+      "rvScore": "125",
+      "rvTurn": false
+    },
+    {
+      "rvId": "r2",
+      "rvName": "Tobias Quillfeather-Oyelaran",
+      "rvScore": "98",
+      "rvTurn": false
+    }
+  ],
+  "story": [
+    {
+      "evId": "3",
+      "evText": "You held three 4s."
+    },
+    {
+      "evId": "2",
+      "evText": "You rolled 4, 4, 1, 6, 4."
+    },
+    {
+      "evId": "1",
+      "evText": "Marguerite scored 25 for Full crew."
+    }
+  ],
+  "announcement": ""
+}

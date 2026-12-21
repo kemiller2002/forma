@@ -1,0 +1,61 @@
+{
+  "view": {
+    "gameTitle": "text",
+    "turnLabel": "text",
+    "rollLabel": "text",
+    "inPlay": "boolean",
+    "over": "boolean",
+    "youWon": "boolean",
+    "youLost": "boolean",
+    "overMessage": "text",
+    "notRolledYet": "boolean",
+    "hasDice": "boolean",
+    "tumbling": "boolean",
+    "dice": {
+      "list": {
+        "dieId": "text",
+        "dieValue": "text",
+        "dieHeld": "boolean",
+        "dieFree": "boolean",
+        "dieName": "text"
+      }
+    },
+    "heldSummary": "text",
+    "rollBlocked": "boolean",
+    "rollReason": "text",
+    "mustScore": "boolean",
+    "sheet": {
+      "list": {
+        "scId": "text",
+        "scName": "text",
+        "scHow": "text",
+        "scValue": "text",
+        "scTaken": "boolean",
+        "scOpen": "boolean",
+        "scOffer": "text"
+      }
+    },
+    "total": "text",
+    "rivals": {
+      "list": {
+        "rvId": "text",
+        "rvName": "text",
+        "rvScore": "text",
+        "rvTurn": "boolean"
+      }
+    },
+    "story": {
+      "list": {
+        "evId": "text",
+        "evText": "text"
+      }
+    },
+    "announcement": "text"
+  },
+  "events": {
+    "game:hold": {},
+    "game:roll": {},
+    "game:score": {},
+    "game:again": {}
+  }
+}

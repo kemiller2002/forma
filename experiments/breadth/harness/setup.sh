@@ -16,8 +16,17 @@ for dir in "$hold"/h*/; do
   id="$(basename "$dir")"; t="$trials/$id"
   mkdir -p "$t/assets/forma" "$t/assets/theme" "$t/docs"
   cp "$root/dist/marketing/forma-all.css" "$t/assets/forma/forma-all.css"
-  cp "$theme/echelon.css" "$theme/echelon-fonts.css" "$theme/echelon-app.css" "$t/assets/theme/"
-  cp -R "$theme/fonts" "$t/assets/theme/"
+  brand="echelon"; [ -f "$dir/brand" ] && brand="$(tr -d ' \n' < "$dir/brand")"
+  if [ "$brand" = "echelon" ]; then
+    cp "$theme/echelon.css" "$theme/echelon-fonts.css" "$theme/echelon-app.css" "$t/assets/theme/"
+    cp -R "$theme/fonts" "$t/assets/theme/"
+    sheets="assets/forma/forma-all.css assets/theme/echelon.css assets/theme/echelon-fonts.css assets/theme/echelon-app.css"
+  else
+    rmdir "$t/assets/theme"; mkdir -p "$t/assets/brand"
+    cp "$root/dist/brands/$brand.css" "$t/assets/brand/$brand.css"
+    sheets="assets/forma/forma-all.css assets/brand/$brand.css"
+  fi
+  rootline="- Root element: \`lang=\"en\"\`, \`data-forma-brand=\"$brand\"\`.\\n- Load exactly these stylesheets, in this order: $(printf '\`%s\`, ' $sheets | sed 's/, $//')."
   cp -R "$root/patterns" "$t/patterns"
   cp "$root/docs/AGENT-USAGE.md" "$root/docs/CONSUMING-FORMA.md" "$root/docs/MARKETING-SITES.md" "$root/docs/COMPONENT-INVENTORY.md" "$t/docs/"
   if [ -d "$dir/assets" ]; then mkdir -p "$t/assets/$media"; cp "$dir"/assets/* "$t/assets/$media/"; fi
@@ -25,19 +34,16 @@ for dir in "$hold"/h*/; do
   if [ -f "$dir/view.json" ]; then
     cp "$dir/view.json" "$t/view.json"; cp -R "$dir/states" "$t/states"
     cp "$limen/docs/11-api-reference.md" "$t/docs/LIMEN-API.md"
-    cat "$dir/BRIEF.md" "$hold/LIMEN.md" "$hold/COMMON.md" > "$t/BRIEF.md"
+    cat "$dir/BRIEF.md" "$hold/LIMEN.md" "$hold/COMMON.md" | sed "s|^@@ROOT@@\$|$rootline|" > "$t/BRIEF.md"
     cp "$dir/view.json" "$shared/$id.view.json"; contract=", \"viewContract\": \"$id.view.json\""
   else
-    cat "$dir/BRIEF.md" "$hold/COMMON.md" > "$t/BRIEF.md"
+    cat "$dir/BRIEF.md" "$hold/COMMON.md" | sed "s|^@@ROOT@@\$|$rootline|" > "$t/BRIEF.md"
   fi
   cat > "$shared/$id.policy.json" <<POLICY
 { "schema": "forma.presentation-policy/1",
   "registry": { "forma": "1.6.0", "sha256": "$(sha256sum "$shared/registry.json" | cut -d' ' -f1)" },
   "stylesheets": [
-    { "href": "assets/forma/forma-all.css", "sha256": "$(sha256sum "$t/assets/forma/forma-all.css" | cut -d' ' -f1)" },
-    { "href": "assets/theme/echelon.css", "sha256": "$(sha256sum "$t/assets/theme/echelon.css" | cut -d' ' -f1)" },
-    { "href": "assets/theme/echelon-fonts.css", "sha256": "$(sha256sum "$t/assets/theme/echelon-fonts.css" | cut -d' ' -f1)" },
-    { "href": "assets/theme/echelon-app.css", "sha256": "$(sha256sum "$t/assets/theme/echelon-app.css" | cut -d' ' -f1)" } ],
+$(for s in $sheets; do printf '    { "href": "%s", "sha256": "%s" },\n' "$s" "$(sha256sum "$t/$s" | cut -d' ' -f1)"; done | sed '$ s/,$//') ],
   "scripts": [], "exceptions": []$contract }
 POLICY
   run="/root/.dotnet/dotnet $tool/forma-presentation.dll"

@@ -1,0 +1,154 @@
+{
+  "flowName": "New starter checklist",
+  "savedState": "You have unsaved changes",
+  "issueSummary": "1 problem found",
+  "hasIssues": true,
+  "publishBlocked": true,
+  "publishReason": "Fix 1 problem first.",
+  "noSteps": false,
+  "hasSteps": true,
+  "tasks": [
+    {
+      "tId": "t1",
+      "tNumber": "1",
+      "tKind": "Start",
+      "tTitle": "New starter added",
+      "tDetail": "Begins when HR adds a starter.",
+      "tThen": "Next: step 2",
+      "tBranches": false,
+      "tYes": "",
+      "tNo": "",
+      "tSelected": false,
+      "tBroken": false,
+      "tProblem": ""
+    },
+    {
+      "tId": "t2",
+      "tNumber": "2",
+      "tKind": "Task",
+      "tTitle": "Send the welcome pack",
+      "tDetail": "Owner: HR. Due 5 days before the start date.",
+      "tThen": "Next: step 3",
+      "tBranches": false,
+      "tYes": "",
+      "tNo": "",
+      "tSelected": false,
+      "tBroken": false,
+      "tProblem": ""
+    },
+    {
+      "tId": "t3",
+      "tNumber": "3",
+      "tKind": "Decision",
+      "tTitle": "Works remotely?",
+      "tDetail": "Checks the starter's work pattern.",
+      "tThen": "",
+      "tBranches": true,
+      "tYes": "If yes: step 4",
+      "tNo": "If no: step 5",
+      "tSelected": false,
+      "tBroken": false,
+      "tProblem": ""
+    },
+    {
+      "tId": "t4",
+      "tNumber": "4",
+      "tKind": "Task",
+      "tTitle": "",
+      "tDetail": "Owner: IT. Due 3 days before the start date.",
+      "tThen": "Next: step 6",
+      "tBranches": false,
+      "tYes": "",
+      "tNo": "",
+      "tSelected": true,
+      "tBroken": true,
+      "tProblem": "This step has no title."
+    },
+    {
+      "tId": "t5",
+      "tNumber": "5",
+      "tKind": "Task",
+      "tTitle": "Prepare a desk",
+      "tDetail": "Owner: Facilities. Due 1 day before the start date.",
+      "tThen": "Next: step 6",
+      "tBranches": false,
+      "tYes": "",
+      "tNo": "",
+      "tSelected": false,
+      "tBroken": false,
+      "tProblem": ""
+    },
+    {
+      "tId": "t6",
+      "tNumber": "6",
+      "tKind": "Finish",
+      "tTitle": "Ready for day one",
+      "tDetail": "The checklist is complete.",
+      "tThen": "No next step",
+      "tBranches": false,
+      "tYes": "",
+      "tNo": "",
+      "tSelected": false,
+      "tBroken": false,
+      "tProblem": ""
+    }
+  ],
+  "upBlocked": false,
+  "downBlocked": false,
+  "removeBlocked": false,
+  "undoBlocked": true,
+  "redoBlocked": true,
+  "nothingChosen": false,
+  "stepChosen": true,
+  "eTitle": "",
+  "eTitleInvalid": true,
+  "eTitleError": "Enter a title.",
+  "eKinds": [
+    {
+      "ekId": "Start",
+      "ekLabel": "Start",
+      "ekSelected": false
+    },
+    {
+      "ekId": "Task",
+      "ekLabel": "Task",
+      "ekSelected": true
+    },
+    {
+      "ekId": "Decision",
+      "ekLabel": "Decision",
+      "ekSelected": false
+    },
+    {
+      "ekId": "Finish",
+      "ekLabel": "Finish",
+      "ekSelected": false
+    }
+  ],
+  "eOwners": [
+    {
+      "eoId": "",
+      "eoLabel": "Choose an owner",
+      "eoSelected": false
+    },
+    {
+      "eoId": "hr",
+      "eoLabel": "HR",
+      "eoSelected": false
+    },
+    {
+      "eoId": "it",
+      "eoLabel": "IT",
+      "eoSelected": true
+    },
+    {
+      "eoId": "fac",
+      "eoLabel": "Facilities",
+      "eoSelected": false
+    }
+  ],
+  "eDue": "3",
+  "eRemind": true,
+  "unchanged": false,
+  "announcement": ""
+}

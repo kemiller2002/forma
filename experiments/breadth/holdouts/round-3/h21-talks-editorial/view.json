@@ -1,0 +1,52 @@
+{
+  "view": {
+    "seriesTitle": "text",
+    "intro": "text",
+    "fTitle": "text",
+    "fSpeaker": "text",
+    "fRole": "text",
+    "fWhen": "text",
+    "fPlace": "text",
+    "fSummary": "text",
+    "fImage": "text",
+    "fAlt": "text",
+    "themes": {
+      "list": {
+        "thId": "text",
+        "thLabel": "text",
+        "thSelected": "boolean"
+      }
+    },
+    "listSummary": "text",
+    "noTalks": "boolean",
+    "talks": {
+      "list": {
+        "tkId": "text",
+        "tkTitle": "text",
+        "tkSpeaker": "text",
+        "tkDate": "text",
+        "tkTime": "text",
+        "tkPlace": "text",
+        "tkTheme": "text",
+        "tkSummary": "text",
+        "tkSeats": "text",
+        "tkFull": "boolean",
+        "tkOpen": "boolean"
+      }
+    },
+    "subEmail": "text",
+    "subInvalid": "boolean",
+    "subError": "text",
+    "subscribed": "boolean",
+    "subscribedMessage": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "talks:reserve-featured": {},
+    "talks:theme": {},
+    "talks:reserve": {},
+    "talks:wait": {},
+    "talks:all": {},
+    "talks:subscribe": {}
+  }
+}

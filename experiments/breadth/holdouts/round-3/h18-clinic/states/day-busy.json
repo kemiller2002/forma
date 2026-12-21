@@ -1,0 +1,178 @@
+{
+  "dayLabel": "Tuesday 12 May 2026",
+  "daySummary": "9 appointments, 1 clash",
+  "isToday": true,
+  "clinicians": [
+    {
+      "clId": "all",
+      "clLabel": "All clinicians",
+      "clSelected": true
+    },
+    {
+      "clId": "patel",
+      "clLabel": "Dr Patel",
+      "clSelected": false
+    },
+    {
+      "clId": "osei",
+      "clLabel": "Nurse Osei",
+      "clSelected": false
+    }
+  ],
+  "loading": false,
+  "ready": true,
+  "dayEmpty": false,
+  "appointments": [
+    {
+      "apId": "a1",
+      "apNewGroup": true,
+      "apGroup": "Morning",
+      "apStart": "08:40",
+      "apEnd": "08:55",
+      "apPatient": "R. Okafor",
+      "apKind": "Blood test",
+      "apRoom": "Room 2",
+      "apState": "Arrived",
+      "apHasNote": false,
+      "apNote": ""
+    },
+    {
+      "apId": "a2",
+      "apNewGroup": false,
+      "apGroup": "Morning",
+      "apStart": "09:00",
+      "apEnd": "09:20",
+      "apPatient": "M. Lindqvist",
+      "apKind": "Review",
+      "apRoom": "Room 1",
+      "apState": "Booked",
+      "apHasNote": false,
+      "apNote": ""
+    },
+    {
+      "apId": "a3",
+      "apNewGroup": false,
+      "apGroup": "Morning",
+      "apStart": "09:20",
+      "apEnd": "09:40",
+      "apPatient": "T. Abernathy-Castellanos",
+      "apKind": "New patient assessment and medication review",
+      "apRoom": "Room 1",
+      "apState": "Booked",
+      "apHasNote": true,
+      "apNote": "Needs an interpreter (Polish)"
+    },
+    {
+      "apId": "a4",
+      "apNewGroup": false,
+      "apGroup": "Morning",
+      "apStart": "09:40",
+      "apEnd": "09:50",
+      "apPatient": "J. Fenwick",
+      "apKind": "Vaccination",
+      "apRoom": "Room 2",
+      "apState": "Did not attend",
+      "apHasNote": false,
+      "apNote": ""
+    },
+    {
+      "apId": "a5",
+      "apNewGroup": false,
+      "apGroup": "Morning",
+      "apStart": "11:00",
+      "apEnd": "11:30",
+      "apPatient": "S. Bello",
+      "apKind": "Review",
+      "apRoom": "Room 1",
+      "apState": "Booked",
+      "apHasNote": true,
+      "apNote": "Double-booked with 11:00 in Room 1"
+    },
+    {
+      "apId": "a6",
+      "apNewGroup": true,
+      "apGroup": "Afternoon",
+      "apStart": "13:30",
+      "apEnd": "13:45",
+      "apPatient": "A. Novak",
+      "apKind": "Blood test",
+      "apRoom": "Room 2",
+      "apState": "Booked",
+      "apHasNote": false,
+      "apNote": ""
+    },
+    {
+      "apId": "a7",
+      "apNewGroup": false,
+      "apGroup": "Afternoon",
+      "apStart": "14:00",
+      "apEnd": "14:40",
+      "apPatient": "P. Granger",
+      "apKind": "Minor procedure",
+      "apRoom": "Treatment room",
+      "apState": "Booked",
+      "apHasNote": false,
+      "apNote": ""
+    },
+    {
+      "apId": "a8",
+      "apNewGroup": false,
+      "apGroup": "Afternoon",
+      "apStart": "15:10",
+      "apEnd": "15:30",
+      "apPatient": "D. Whitlock",
+      "apKind": "Review",
+      "apRoom": "Room 1",
+      "apState": "Cancelled",
+      "apHasNote": false,
+      "apNote": ""
+    },
+    {
+      "apId": "a9",
+      "apNewGroup": false,
+      "apGroup": "Afternoon",
+      "apStart": "16:00",
+      "apEnd": "16:20",
+      "apPatient": "L. Marsh",
+      "apKind": "Review",
+      "apRoom": "Room 1",
+      "apState": "Booked",
+      "apHasNote": false,
+      "apNote": ""
+    }
+  ],
+  "patient": "",
+  "kinds": [
+    {
+      "kdId": "",
+      "kdLabel": "Choose a type",
+      "kdSelected": true
+    },
+    {
+      "kdId": "review",
+      "kdLabel": "Review (20 minutes)",
+      "kdSelected": false
+    },
+    {
+      "kdId": "blood",
+      "kdLabel": "Blood test (15 minutes)",
+      "kdSelected": false
+    },
+    {
+      "kdId": "new",
+      "kdLabel": "New patient (40 minutes)",
+      "kdSelected": false
+    }
+  ],
+  "earliest": "",
+  "latest": "",
+  "windowInvalid": false,
+  "windowError": "",
+  "searched": false,
+  "slotsFound": false,
+  "noSlots": false,
+  "slotsSummary": "",
+  "slots": [],
+  "cannotBook": true,
+  "announcement": ""
+}

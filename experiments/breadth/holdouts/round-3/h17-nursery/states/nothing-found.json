@@ -1,0 +1,52 @@
+{
+  "listing": true,
+  "choosing": false,
+  "query": "banana",
+  "lights": [
+    {
+      "liId": "any",
+      "liLabel": "Any light",
+      "liSelected": true
+    },
+    {
+      "liId": "sun",
+      "liLabel": "Full sun",
+      "liSelected": false
+    },
+    {
+      "liId": "part",
+      "liLabel": "Part shade",
+      "liSelected": false
+    },
+    {
+      "liId": "shade",
+      "liLabel": "Shade",
+      "liSelected": false
+    }
+  ],
+  "resultSummary": "0 plants",
+  "nothingFound": true,
+  "plants": [],
+  "cName": "",
+  "cLatin": "",
+  "cImage": "",
+  "cAlt": "",
+  "cAbout": "",
+  "cCare": "",
+  "sizes": [],
+  "quantity": "1",
+  "atMinimum": true,
+  "linePrice": "",
+  "cannotAdd": false,
+  "cannotAddReason": "",
+  "justAdded": false,
+  "addedMessage": "",
+  "basketEmpty": true,
+  "basketSummary": "Your basket is empty.",
+  "lines": [],
+  "subtotal": "",
+  "delivery": "",
+  "total": "",
+  "deliveryNote": "",
+  "announcement": ""
+}

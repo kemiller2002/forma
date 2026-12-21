@@ -1,0 +1,102 @@
+{
+  "gameTitle": "Five Lanterns",
+  "turnLabel": "Round 4 of 6, your turn",
+  "rollLabel": "Roll 1 of 3",
+  "inPlay": true,
+  "over": false,
+  "youWon": false,
+  "youLost": false,
+  "overMessage": "",
+  "notRolledYet": true,
+  "hasDice": false,
+  "tumbling": false,
+  "dice": [],
+  "heldSummary": "",
+  "rollBlocked": false,
+  "rollReason": "",
+  "mustScore": false,
+  "sheet": [
+    {
+      "scId": "sc1",
+      "scName": "Three alike",
+      "scHow": "Sum of all five dice",
+      "scValue": "17",
+      "scTaken": true,
+      "scOpen": false,
+      "scOffer": ""
+    },
+    {
+      "scId": "sc2",
+      "scName": "Four alike",
+      "scHow": "Sum of all five dice",
+      "scValue": "",
+      "scTaken": false,
+      "scOpen": true,
+      "scOffer": "Would score 0"
+    },
+    {
+      "scId": "sc3",
+      "scName": "Short run",
+      "scHow": "Four numbers in a row: 30",
+      "scValue": "30",
+      "scTaken": true,
+      "scOpen": false,
+      "scOffer": ""
+    },
+    {
+      "scId": "sc4",
+      "scName": "Long run",
+      "scHow": "Five numbers in a row: 40",
+      "scValue": "",
+      "scTaken": false,
+      "scOpen": true,
+      "scOffer": "Would score 0"
+    },
+    {
+      "scId": "sc5",
+      "scName": "Full crew",
+      "scHow": "Three alike and a pair: 25",
+      "scValue": "",
+      "scTaken": false,
+      "scOpen": true,
+      "scOffer": "Would score 0"
+    },
+    {
+      "scId": "sc6",
+      "scName": "Any dice",
+      "scHow": "Sum of all five dice",
+      "scValue": "",
+      "scTaken": false,
+      "scOpen": true,
+      "scOffer": "Would score 19"
+    }
+  ],
+  "total": "47",
+  "rivals": [
+    {
+      "rvId": "r0",
+      "rvName": "You",
+      "rvScore": "47",
+      "rvTurn": true
+    },
+    {
+      "rvId": "r1",
+      "rvName": "Marguerite",
+      "rvScore": "52",
+      "rvTurn": false
+    },
+    {
+      "rvId": "r2",
+      "rvName": "Tobias Quillfeather-Oyelaran",
+      "rvScore": "39",
+      "rvTurn": false
+    }
+  ],
+  "story": [
+    {
+      "evId": "1",
+      "evText": "Marguerite scored 25 for Full crew."
+    }
+  ],
+  "announcement": ""
+}
