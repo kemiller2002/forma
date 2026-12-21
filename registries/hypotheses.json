@@ -80,5 +80,42 @@
     "supersedes": [],
     "supporting_evidence": [],
     "title": "Physics-inspired energy minimization improves agent layout correctness beyond relational rules"
+  },
+  {
+    "author_agent": "anthropic/claude-code",
+    "confidence": "low",
+    "contradicting_evidence": [],
+    "created": "2026-12-21",
+    "derived_from": [
+      "INPUT-624986c6b298719e"
+    ],
+    "id": "HY-FORMA-2026-0003",
+    "path": "research/hypotheses/HY-FORMA-2026-0003--compiled-restricted-source-beats-mandatory-validation.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261221T075931775Z-92b80d44": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-12-21T08:31:08.026Z",
+          "operations": [
+            "created"
+          ]
+        }
+      }
+    },
+    "related_theories": [],
+    "research_area": "presentation-enforcement",
+    "status": "proposed",
+    "superseded_by": [],
+    "supersedes": [],
+    "supporting_evidence": [
+      "EX-FORMA-2026-0005"
+    ],
+    "title": "Compiling restricted presentation source gives enforcement and authoring benefit beyond mandatory validation of canonical HTML"
   }
 ]

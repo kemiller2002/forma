@@ -1945,10 +1945,10 @@
       "description": null,
       "tags": [],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-12-21T07:59:20.214Z",
-      "updatedAt": "2026-12-21T07:59:30.000Z",
+      "updatedAt": "2026-12-21T08:32:21.000Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",

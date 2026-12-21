@@ -196,5 +196,50 @@
     "status": "completed",
     "tests_hypotheses": [],
     "title": "LCE-001: Adversarial layout research and constraint enforcement"
+  },
+  {
+    "author_agent": "anthropic/claude-code",
+    "created": "2026-12-21",
+    "derived_from": [
+      "INPUT-624986c6b298719e"
+    ],
+    "id": "EX-FORMA-2026-0005",
+    "inputs": [
+      "research/requirements/RQ-FORMA-2026-A005--compiler-readiness-and-presentation-enforcement.md",
+      "experiments/FCR-001/HYPOTHESES.md",
+      "experiments/FCR-001/PROTOCOL.md"
+    ],
+    "outputs": [
+      "experiments/FCR-001/REPORT.md",
+      "experiments/FCR-001/DECISIONS.md",
+      "experiments/FCR-001/results/",
+      "tools/Presentation/",
+      "tests/presentation.test.mjs"
+    ],
+    "path": "research/experiments/EX-FORMA-2026-0005--fcr-001-three-arm-presentation-enforcement.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261221T075931775Z-92b80d44": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-12-21T08:31:08.749Z",
+          "operations": [
+            "created"
+          ]
+        }
+      }
+    },
+    "related_theories": [],
+    "research_area": "presentation-enforcement",
+    "status": "completed",
+    "tests_hypotheses": [
+      "HY-FORMA-2026-0003"
+    ],
+    "title": "FCR-001: Three-arm comparison of presentation enforcement (practice, validation, compilation)"
   }
 ]

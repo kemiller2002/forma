@@ -148,5 +148,50 @@
     "title": "Own the theme-choice contract in Forma with an opt-in pre-paint bootstrap published beside the package",
     "type": "decision-record",
     "updated": "2026-12-10"
+  },
+  {
+    "created": "2026-12-21",
+    "derived_from": [
+      "INPUT-624986c6b298719e"
+    ],
+    "id": "DF-FORMA-2026-0005",
+    "path": "research/decisions/DF-FORMA-2026-0005--mandatory-presentation-validation-with-optional-composition-expansion.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261221T075931775Z-92b80d44": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-12-21T08:31:09.348Z",
+          "operations": [
+            "created"
+          ]
+        }
+      }
+    },
+    "related_documents": [
+      "experiments/FCR-001/REPORT.md",
+      "experiments/FCR-001/DECISIONS.md",
+      "research/experiments/EX-FORMA-2026-0005--fcr-001-three-arm-presentation-enforcement.md",
+      "research/requirements/RQ-FORMA-2026-A005--compiler-readiness-and-presentation-enforcement.md",
+      "docs/decisions/ADR-0002-zero-runtime-html-css-components.md"
+    ],
+    "status": "draft",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "presentation-enforcement",
+      "compiler-readiness",
+      "zero-runtime",
+      "migration"
+    ],
+    "title": "Make presentation validation the mandatory gate and keep composition expansion as an optional thin layer; do not start ecosystem migration",
+    "type": "decision-record",
+    "updated": "2026-12-21"
   }
 ]

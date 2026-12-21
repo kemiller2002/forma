@@ -2,7 +2,7 @@
 id: HY-FORMA-2026-0003
 title: Compiling restricted presentation source gives enforcement and authoring benefit beyond mandatory validation of canonical HTML
 research_area: presentation-enforcement
-status: draft
+status: proposed
 confidence: low
 created: 2026-12-21
 author_agent: anthropic/claude-code
@@ -37,4 +37,4 @@ HTML (arm C) rejects more invalid presentation and costs less to author than val
 validation, which B and C share. C added one enforcement case (found after pre-registration), 42% to 58%
 smaller source by bytes, and 12% fewer total tokens than B across two agent runs per arm on one fixture.
 Confidence stays low until the comparison is repeated on a real route and an interactive fixture with
-agents. Status stays `draft` for that reason.
+agents. Status stays `proposed` for that reason.

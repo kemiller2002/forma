@@ -209,5 +209,50 @@
     "title": "Browser runtime version reporting",
     "updated": "2026-10-21",
     "version": "1.0.0"
+  },
+  {
+    "created": "2026-12-21",
+    "derived_from": [
+      "INPUT-624986c6b298719e"
+    ],
+    "id": "RQ-FORMA-2026-A005",
+    "owners": [
+      "design-system"
+    ],
+    "path": "research/requirements/RQ-FORMA-2026-A005--compiler-readiness-and-presentation-enforcement.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261221T075931775Z-92b80d44": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-12-21T08:31:07.279Z",
+          "operations": [
+            "created"
+          ]
+        }
+      }
+    },
+    "related_documents": [
+      "research/requirements/RQ-FORMA-2026-A001--design-by-construction.md",
+      "research/experiments/EX-FORMA-2026-0005--fcr-001-three-arm-presentation-enforcement.md",
+      "research/decisions/DF-FORMA-2026-0005--mandatory-presentation-validation-with-optional-composition-expansion.md",
+      "experiments/FCR-001/REPORT.md"
+    ],
+    "status": "draft",
+    "tags": [
+      "compiler-readiness",
+      "presentation-enforcement",
+      "validation",
+      "limen",
+      "migration"
+    ],
+    "title": "Forma compiler readiness and presentation enforcement",
+    "updated": "2026-12-21",
+    "version": "0.1.0"
   }
 ]
