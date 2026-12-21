@@ -80,5 +80,41 @@
     "supersedes": [],
     "supporting_evidence": [],
     "title": "Physics-inspired energy minimization improves agent layout correctness beyond relational rules"
+  },
+  {
+    "author_agent": "openai/codex",
+    "confidence": "low",
+    "contradicting_evidence": [],
+    "created": "2026-12-21",
+    "derived_from": [
+      "INPUT-4abda8d18b6842d2"
+    ],
+    "id": "HY-FORMA-2026-0003",
+    "path": "research/hypotheses/HY-FORMA-2026-0003--validated-presentation.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261221T133938981Z-55b27571": {
+          "actor": {
+            "id": "openai/codex",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "openai",
+            "runtime": "codex"
+          },
+          "at": "2026-12-21T13:41:06.555Z",
+          "operations": [
+            "created"
+          ],
+          "reason": "Derive compiler readiness requirements and falsifiable experiment from full amended input"
+        }
+      }
+    },
+    "related_theories": [],
+    "research_area": "agent-ui-construction",
+    "status": "proposed",
+    "superseded_by": [],
+    "supersedes": [],
+    "supporting_evidence": [],
+    "title": "Trusted presentation validation or compilation reduces deviations at acceptable cost"
   }
 ]

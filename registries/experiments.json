@@ -196,5 +196,43 @@
     "status": "completed",
     "tests_hypotheses": [],
     "title": "LCE-001: Adversarial layout research and constraint enforcement"
+  },
+  {
+    "author_agent": "openai/codex",
+    "created": "2026-12-21",
+    "derived_from": [
+      "INPUT-4abda8d18b6842d2"
+    ],
+    "id": "EX-FORMA-2026-0005",
+    "inputs": [
+      "research/requirements/RQ-FORMA-2026-A005--compiler-readiness.md"
+    ],
+    "outputs": [],
+    "path": "research/experiments/EX-FORMA-2026-0005--compiler-readiness.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261221T133938981Z-55b27571": {
+          "actor": {
+            "id": "openai/codex",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "openai",
+            "runtime": "codex"
+          },
+          "at": "2026-12-21T13:41:07.380Z",
+          "operations": [
+            "created"
+          ],
+          "reason": "Derive compiler readiness requirements and falsifiable experiment from full amended input"
+        }
+      }
+    },
+    "related_theories": [],
+    "research_area": "agent-ui-construction",
+    "status": "proposed",
+    "tests_hypotheses": [
+      "HY-FORMA-2026-0003"
+    ],
+    "title": "Forma compiler readiness three-arm experiment and holdout verification"
   }
 ]

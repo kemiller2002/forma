@@ -1,0 +1,74 @@
+{
+  "schema": "praxis.inbox-claim/1",
+  "claimId": "INPUT-4abda8d18b6842d2",
+  "state": "claimed",
+  "source": {
+    "path": ".praxis/inbox/documents/2026-12-20-forma-compiler-readiness-and-migration.md",
+    "fileName": "2026-12-20-forma-compiler-readiness-and-migration.md",
+    "sha256": "5bfbfdea72e28e88af8ace0feded1f681fe64a3e09f2c193423ad3e030d4de9d",
+    "size": 44198
+  },
+  "claimedAt": "2026-12-21T13:39:42.587Z",
+  "claimant": {
+    "kind": "agent",
+    "id": "openai/codex",
+    "provider": "openai",
+    "model": "unknown",
+    "runtime": "codex"
+  },
+  "executionId": "EXE-20261221T133938981Z-55b27571",
+  "derivations": [
+    {
+      "kind": "requirement",
+      "targetKind": "artifact",
+      "target": "RQ-FORMA-2026-A005",
+      "summary": "Preserve all 50 source clauses and 16-archetype verification matrix, including holdouts and visual diversity",
+      "locator": null,
+      "recordedAt": "2026-12-21T13:41:08.725Z",
+      "actor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "executionId": "EXE-20261221T133938981Z-55b27571"
+    },
+    {
+      "kind": "reference",
+      "targetKind": "artifact",
+      "target": "HY-FORMA-2026-0003",
+      "summary": "Falsifiable net benefit hypothesis",
+      "locator": null,
+      "recordedAt": "2026-12-21T13:41:09.696Z",
+      "actor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "executionId": "EXE-20261221T133938981Z-55b27571"
+    },
+    {
+      "kind": "reference",
+      "targetKind": "artifact",
+      "target": "EX-FORMA-2026-0005",
+      "summary": "Three-arm controlled trial and breadth gate",
+      "locator": null,
+      "recordedAt": "2026-12-21T13:41:10.709Z",
+      "actor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "executionId": "EXE-20261221T133938981Z-55b27571"
+    }
+  ],
+  "noDerivationReason": null,
+  "closedAt": null,
+  "releaseReason": null,
+  "rejectionReason": null
+}

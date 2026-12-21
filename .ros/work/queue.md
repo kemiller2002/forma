@@ -134,3 +134,10 @@
 | WI-0076 | Opt-in editorial site-header masthead (forma#224, PR #227): two-tier identity/navigation bands, optional utility region, identity alignment and brand name custom properties; release 1.4.0 | complete |  | medium |
 | WI-0077 | Theme choice contract (forma#223): light/dark/system control anatomy, opt-in pre-paint theme bootstrap release asset with published hashes, persistence, no-script fallback; release after 1.4.0 | complete | forma,theme,accessibility | high |
 | WI-0078 | Opt-in collapsible site navigation (forma#229): data-forma-nav="disclosure" native details disclosure for the site header below a container threshold, compact and editorial, no script; consumer GAP-MKT-10; release 1.6.0 | complete | forma,marketing,navigation,accessibility | medium |
+| WI-0079 | Forma compiler readiness: controlled marketing vertical slice | active |  | high |
+| WI-0080 | HelixNote mock auth and boot state pilot (gated by marketing) | captured |  | medium |
+| WI-0081 | HelixNote mock dashboard pilot (gated by auth) | captured |  | medium |
+| WI-0082 | HelixNote mock conversation pilot (gated by dashboard) | captured |  | medium |
+| WI-0083 | Aevor Virtual mock table and hand pilot (gated by HelixNote) | captured |  | medium |
+| WI-0084 | Forma interface breadth and independent holdout trials (gated by initial pilot) | captured |  | medium |
+| WI-0085 | Folio independent print pilot (optional, separate gate) | captured |  | medium |

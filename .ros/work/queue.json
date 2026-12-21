@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "echelon-design-system",
-  "nextSeq": 79,
+  "nextSeq": 86,
   "items": [
     {
       "id": "WI-0001",
@@ -1938,6 +1938,153 @@
       },
       "source": "manual",
       "sourceReference": null
+    },
+    {
+      "id": "WI-0079",
+      "title": "Forma compiler readiness: controlled marketing vertical slice",
+      "description": null,
+      "tags": [],
+      "priority": "high",
+      "status": "ready",
+      "attachments": [],
+      "createdAt": "2026-12-21T13:39:30Z",
+      "updatedAt": "2026-12-21T13:39:36Z",
+      "createdBy": "openai/codex",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "user",
+      "sourceReference": ".praxis/inbox/documents/2026-12-20-forma-compiler-readiness-and-migration.md"
+    },
+    {
+      "id": "WI-0080",
+      "title": "HelixNote mock auth and boot state pilot (gated by marketing)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-12-21T13:41:10Z",
+      "updatedAt": "2026-12-21T13:41:10Z",
+      "createdBy": "openai/codex",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "user",
+      "sourceReference": "INPUT-4abda8d18b6842d2"
+    },
+    {
+      "id": "WI-0081",
+      "title": "HelixNote mock dashboard pilot (gated by auth)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-12-21T13:41:11Z",
+      "updatedAt": "2026-12-21T13:41:11Z",
+      "createdBy": "openai/codex",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "user",
+      "sourceReference": "INPUT-4abda8d18b6842d2"
+    },
+    {
+      "id": "WI-0082",
+      "title": "HelixNote mock conversation pilot (gated by dashboard)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-12-21T13:41:12Z",
+      "updatedAt": "2026-12-21T13:41:12Z",
+      "createdBy": "openai/codex",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "user",
+      "sourceReference": "INPUT-4abda8d18b6842d2"
+    },
+    {
+      "id": "WI-0083",
+      "title": "Aevor Virtual mock table and hand pilot (gated by HelixNote)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-12-21T13:41:13Z",
+      "updatedAt": "2026-12-21T13:41:13Z",
+      "createdBy": "openai/codex",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "user",
+      "sourceReference": "INPUT-4abda8d18b6842d2"
+    },
+    {
+      "id": "WI-0084",
+      "title": "Forma interface breadth and independent holdout trials (gated by initial pilot)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-12-21T13:41:14Z",
+      "updatedAt": "2026-12-21T13:41:14Z",
+      "createdBy": "openai/codex",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "user",
+      "sourceReference": "INPUT-4abda8d18b6842d2"
+    },
+    {
+      "id": "WI-0085",
+      "title": "Folio independent print pilot (optional, separate gate)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-12-21T13:41:15Z",
+      "updatedAt": "2026-12-21T13:41:15Z",
+      "createdBy": "openai/codex",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "user",
+      "sourceReference": "INPUT-4abda8d18b6842d2"
     }
   ]
 }
