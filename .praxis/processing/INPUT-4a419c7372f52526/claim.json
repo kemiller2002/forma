@@ -1,0 +1,42 @@
+{
+  "schema": "praxis.inbox-claim/1",
+  "claimId": "INPUT-4a419c7372f52526",
+  "state": "claimed",
+  "source": {
+    "path": ".praxis/inbox/documents/2026-12-21-forma-compiler-readiness-breadth-amendment.md",
+    "fileName": "2026-12-21-forma-compiler-readiness-breadth-amendment.md",
+    "sha256": "5bfbfdea72e28e88af8ace0feded1f681fe64a3e09f2c193423ad3e030d4de9d",
+    "size": 44198
+  },
+  "claimedAt": "2026-12-21T13:34:48.665Z",
+  "claimant": {
+    "kind": "agent",
+    "id": "anthropic/claude-code",
+    "provider": "anthropic",
+    "model": "unknown",
+    "runtime": "claude-code"
+  },
+  "executionId": null,
+  "derivations": [
+    {
+      "kind": "requirement",
+      "targetKind": "artifact",
+      "target": "RQ-FORMA-2026-A005",
+      "summary": "FCR-R47..R50 and the interface archetype matrix preserved verbatim; none addressed yet",
+      "locator": "FCR-R47..FCR-R50",
+      "recordedAt": "2026-12-21T13:35:13.919Z",
+      "actor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "executionId": "EXE-20261221T133506156Z-dd18a6b8"
+    }
+  ],
+  "noDerivationReason": null,
+  "closedAt": null,
+  "releaseReason": null,
+  "rejectionReason": null
+}

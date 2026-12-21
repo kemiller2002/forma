@@ -213,7 +213,8 @@
   {
     "created": "2026-12-21",
     "derived_from": [
-      "INPUT-624986c6b298719e"
+      "INPUT-624986c6b298719e",
+      "INPUT-4a419c7372f52526"
     ],
     "id": "RQ-FORMA-2026-A005",
     "owners": [
@@ -234,6 +235,20 @@
           "operations": [
             "created"
           ]
+        },
+        "EXE-20261221T133506156Z-dd18a6b8": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-12-21T13:35:12.932Z",
+          "operations": [
+            "modified"
+          ],
+          "reason": "Added FCR-R47 to FCR-R50 verbatim from the owner's 2026-12-21 amendment and updated the status section after FCR-002"
         }
       }
     },
@@ -241,7 +256,8 @@
       "research/requirements/RQ-FORMA-2026-A001--design-by-construction.md",
       "research/experiments/EX-FORMA-2026-0005--fcr-001-three-arm-presentation-enforcement.md",
       "research/decisions/DF-FORMA-2026-0005--mandatory-presentation-validation-with-optional-composition-expansion.md",
-      "experiments/FCR-001/REPORT.md"
+      "experiments/FCR-001/REPORT.md",
+      "experiments/FCR-002/REPORT.md"
     ],
     "status": "draft",
     "tags": [
@@ -253,6 +269,6 @@
     ],
     "title": "Forma compiler readiness and presentation enforcement",
     "updated": "2026-12-21",
-    "version": "0.1.0"
+    "version": "0.2.0"
   }
 ]
