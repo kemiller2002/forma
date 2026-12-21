@@ -1,0 +1,2222 @@
+{
+  "engine": "stand-in transport returning the state file as the projection",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "textScale": "200% is the root font size doubled",
+  "runs": [
+    {
+      "state": "changed-invalid",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=0"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [
+              "e-title",
+              "e-wait"
+            ],
+            "disabled": [
+              "Mark step as done",
+              "Save step"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=0"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [
+              "e-title",
+              "e-wait"
+            ],
+            "disabled": [
+              "Mark step as done",
+              "Save step"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=0"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [
+              "e-title",
+              "e-wait"
+            ],
+            "disabled": [
+              "Mark step as done",
+              "Save step"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=0"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [
+              "e-title",
+              "e-wait"
+            ],
+            "disabled": [
+              "Mark step as done",
+              "Save step"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "Photograph in button"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=0"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [
+              "e-title",
+              "e-wait"
+            ],
+            "disabled": [
+              "Mark step as done",
+              "Save step"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "Done in span",
+              "arrives in h3",
+              "returns in h3",
+              "Choose in button",
+              "step in button",
+              "Parcel in button",
+              "arrives in button",
+              "returns in button",
+              "bench in button",
+              "Done in span",
+              "number in h3",
+              "postcode. in p",
+              "Choose in button",
+              "step in button",
+              "Match in button",
+              "parcel in button",
+              "return in button",
+              "number in button",
+              "Done in span",
+              "compare in h3",
+              "reason in h3",
+              "customer in h3",
+              "photographs in h3",
+              "Choose in button",
+              "step in button",
+              "Open in button",
+              "parcel in button",
+              "compare in button",
+              "what in button",
+              "inside in button",
+              "with in button",
+              "reason in button",
+              "customer in button",
+              "gave, in button",
+              "order in button",
+              "photographs in button",
+              "they in button",
+              "sent in button",
+              "Done in span",
+              "condition in h3"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=0"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [
+              "e-title",
+              "e-wait"
+            ],
+            "disabled": [
+              "Mark step as done",
+              "Save step"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "deciding",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=What condition is the item in?",
+              "kind=decision",
+              "e-instructions=Choose one answer. Ask the team leader if you are not sure.",
+              "who=lead"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionNow\n                W=true",
+              "5ActionTo do\n                R=false",
+              "6MessageTo do\n                =false",
+              "7ActionTo do\n                P=false",
+              "8WaitTo do\n                Wai=false",
+              "9ActionTo do\n                M=false",
+              "10MessageTo do\n               =false",
+              "11WaitTo do\n                Ho=false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=What condition is the item in?",
+              "kind=decision",
+              "e-instructions=Choose one answer. Ask the team leader if you are not sure.",
+              "who=lead"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionNow\n                W=true",
+              "5ActionTo do\n                R=false",
+              "6MessageTo do\n                =false",
+              "7ActionTo do\n                P=false",
+              "8WaitTo do\n                Wai=false",
+              "9ActionTo do\n                M=false",
+              "10MessageTo do\n               =false",
+              "11WaitTo do\n                Ho=false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=What condition is the item in?",
+              "kind=decision",
+              "e-instructions=Choose one answer. Ask the team leader if you are not sure.",
+              "who=lead"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionNow\n                W=true",
+              "5ActionTo do\n                R=false",
+              "6MessageTo do\n                =false",
+              "7ActionTo do\n                P=false",
+              "8WaitTo do\n                Wai=false",
+              "9ActionTo do\n                M=false",
+              "10MessageTo do\n               =false",
+              "11WaitTo do\n                Ho=false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=What condition is the item in?",
+              "kind=decision",
+              "e-instructions=Choose one answer. Ask the team leader if you are not sure.",
+              "who=lead"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionNow\n                W=true",
+              "5ActionTo do\n                R=false",
+              "6MessageTo do\n                =false",
+              "7ActionTo do\n                P=false",
+              "8WaitTo do\n                Wai=false",
+              "9ActionTo do\n                M=false",
+              "10MessageTo do\n               =false",
+              "11WaitTo do\n                Ho=false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "Photograph in button"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=What condition is the item in?",
+              "kind=decision",
+              "e-instructions=Choose one answer. Ask the team leader if you are not sure.",
+              "who=lead"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionNow\n                W=true",
+              "5ActionTo do\n                R=false",
+              "6MessageTo do\n                =false",
+              "7ActionTo do\n                P=false",
+              "8WaitTo do\n                Wai=false",
+              "9ActionTo do\n                M=false",
+              "10MessageTo do\n               =false",
+              "11WaitTo do\n                Ho=false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "Done in span",
+              "arrives in h3",
+              "returns in h3",
+              "Choose in button",
+              "step in button",
+              "Parcel in button",
+              "arrives in button",
+              "returns in button",
+              "bench in button",
+              "Done in span",
+              "number in h3",
+              "postcode. in p",
+              "Choose in button",
+              "step in button",
+              "Match in button",
+              "parcel in button",
+              "return in button",
+              "number in button",
+              "Done in span",
+              "compare in h3",
+              "reason in h3",
+              "customer in h3",
+              "photographs in h3",
+              "Choose in button",
+              "step in button",
+              "Open in button",
+              "parcel in button",
+              "compare in button",
+              "what in button",
+              "inside in button",
+              "with in button",
+              "reason in button",
+              "customer in button",
+              "gave, in button",
+              "order in button",
+              "photographs in button",
+              "they in button",
+              "sent in button",
+              "Now in span",
+              "What in h3"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=What condition is the item in?",
+              "kind=decision",
+              "e-instructions=Choose one answer. Ask the team leader if you are not sure.",
+              "who=lead"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionNow\n                W=true",
+              "5ActionTo do\n                R=false",
+              "6MessageTo do\n                =false",
+              "7ActionTo do\n                P=false",
+              "8WaitTo do\n                Wai=false",
+              "9ActionTo do\n                M=false",
+              "10MessageTo do\n               =false",
+              "11WaitTo do\n                Ho=false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "early",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckNow\n                Matc=true",
+              "3CheckTo do\n                Op=false",
+              "4DecisionTo do\n               =false",
+              "5ActionTo do\n                R=false",
+              "6MessageTo do\n                =false",
+              "7ActionTo do\n                P=false",
+              "8WaitTo do\n                Wai=false",
+              "9ActionTo do\n                M=false",
+              "10MessageTo do\n               =false",
+              "11WaitTo do\n                Ho=false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckNow\n                Matc=true",
+              "3CheckTo do\n                Op=false",
+              "4DecisionTo do\n               =false",
+              "5ActionTo do\n                R=false",
+              "6MessageTo do\n                =false",
+              "7ActionTo do\n                P=false",
+              "8WaitTo do\n                Wai=false",
+              "9ActionTo do\n                M=false",
+              "10MessageTo do\n               =false",
+              "11WaitTo do\n                Ho=false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckNow\n                Matc=true",
+              "3CheckTo do\n                Op=false",
+              "4DecisionTo do\n               =false",
+              "5ActionTo do\n                R=false",
+              "6MessageTo do\n                =false",
+              "7ActionTo do\n                P=false",
+              "8WaitTo do\n                Wai=false",
+              "9ActionTo do\n                M=false",
+              "10MessageTo do\n               =false",
+              "11WaitTo do\n                Ho=false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckNow\n                Matc=true",
+              "3CheckTo do\n                Op=false",
+              "4DecisionTo do\n               =false",
+              "5ActionTo do\n                R=false",
+              "6MessageTo do\n                =false",
+              "7ActionTo do\n                P=false",
+              "8WaitTo do\n                Wai=false",
+              "9ActionTo do\n                M=false",
+              "10MessageTo do\n               =false",
+              "11WaitTo do\n                Ho=false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [
+              "Photograph in button"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckNow\n                Matc=true",
+              "3CheckTo do\n                Op=false",
+              "4DecisionTo do\n               =false",
+              "5ActionTo do\n                R=false",
+              "6MessageTo do\n                =false",
+              "7ActionTo do\n                P=false",
+              "8WaitTo do\n                Wai=false",
+              "9ActionTo do\n                M=false",
+              "10MessageTo do\n               =false",
+              "11WaitTo do\n                Ho=false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [
+              "Done in span",
+              "arrives in h3",
+              "returns in h3",
+              "Choose in button",
+              "step in button",
+              "Parcel in button",
+              "arrives in button",
+              "returns in button",
+              "bench in button",
+              "Now in span",
+              "Match in h3",
+              "parcel in h3",
+              "return in h3",
+              "number in h3",
+              "sender in p",
+              "postcode. in p",
+              "Returns in p",
+              "Choose in button",
+              "step in button",
+              "Match in button",
+              "the in button",
+              "parcel in button",
+              "to in button",
+              "its in button",
+              "return in button",
+              "number in button",
+              "compare in h3",
+              "reason in h3",
+              "customer in h3",
+              "photographs in h3",
+              "Choose in button",
+              "step in button",
+              "Open in button",
+              "parcel in button",
+              "compare in button",
+              "what in button",
+              "inside in button",
+              "with in button",
+              "reason in button",
+              "customer in button"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckNow\n                Matc=true",
+              "3CheckTo do\n                Op=false",
+              "4DecisionTo do\n               =false",
+              "5ActionTo do\n                R=false",
+              "6MessageTo do\n                =false",
+              "7ActionTo do\n                P=false",
+              "8WaitTo do\n                Wai=false",
+              "9ActionTo do\n                M=false",
+              "10MessageTo do\n               =false",
+              "11WaitTo do\n                Ho=false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "finished",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "e-title=Open the parcel and compare what is inside with the reason the customer gave, the order line and the photographs they sent",
+              "kind=check",
+              "e-instructions=Count every piece. A trade order may hold several cartons.",
+              "who=bench"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionDone\n                Re=false",
+              "6MessageDone\n                T=false",
+              "7ActionNot needed\n            =false",
+              "8WaitNot needed\n              =false",
+              "9ActionNot needed\n            =false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionDone\n                P=false",
+              "13EndDone\n                Retu=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "e-title=Open the parcel and compare what is inside with the reason the customer gave, the order line and the photographs they sent",
+              "kind=check",
+              "e-instructions=Count every piece. A trade order may hold several cartons.",
+              "who=bench"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionDone\n                Re=false",
+              "6MessageDone\n                T=false",
+              "7ActionNot needed\n            =false",
+              "8WaitNot needed\n              =false",
+              "9ActionNot needed\n            =false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionDone\n                P=false",
+              "13EndDone\n                Retu=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "e-title=Open the parcel and compare what is inside with the reason the customer gave, the order line and the photographs they sent",
+              "kind=check",
+              "e-instructions=Count every piece. A trade order may hold several cartons.",
+              "who=bench"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionDone\n                Re=false",
+              "6MessageDone\n                T=false",
+              "7ActionNot needed\n            =false",
+              "8WaitNot needed\n              =false",
+              "9ActionNot needed\n            =false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionDone\n                P=false",
+              "13EndDone\n                Retu=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "e-title=Open the parcel and compare what is inside with the reason the customer gave, the order line and the photographs they sent",
+              "kind=check",
+              "e-instructions=Count every piece. A trade order may hold several cartons.",
+              "who=bench"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionDone\n                Re=false",
+              "6MessageDone\n                T=false",
+              "7ActionNot needed\n            =false",
+              "8WaitNot needed\n              =false",
+              "9ActionNot needed\n            =false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionDone\n                P=false",
+              "13EndDone\n                Retu=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "Photograph in button"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "e-title=Open the parcel and compare what is inside with the reason the customer gave, the order line and the photographs they sent",
+              "kind=check",
+              "e-instructions=Count every piece. A trade order may hold several cartons.",
+              "who=bench"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionDone\n                Re=false",
+              "6MessageDone\n                T=false",
+              "7ActionNot needed\n            =false",
+              "8WaitNot needed\n              =false",
+              "9ActionNot needed\n            =false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionDone\n                P=false",
+              "13EndDone\n                Retu=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "Done in span",
+              "arrives in h3",
+              "returns in h3",
+              "Choose in button",
+              "step in button",
+              "Parcel in button",
+              "arrives in button",
+              "returns in button",
+              "bench in button",
+              "Done in span",
+              "number in h3",
+              "postcode. in p",
+              "Choose in button",
+              "step in button",
+              "Match in button",
+              "parcel in button",
+              "return in button",
+              "number in button",
+              "Done in span",
+              "compare in h3",
+              "reason in h3",
+              "customer in h3",
+              "photographs in h3",
+              "Choose in button",
+              "step in button",
+              "Open in button",
+              "parcel in button",
+              "compare in button",
+              "what in button",
+              "inside in button",
+              "with in button",
+              "reason in button",
+              "customer in button",
+              "gave, in button",
+              "order in button",
+              "photographs in button",
+              "they in button",
+              "sent in button",
+              "Done in span",
+              "condition in h3"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "e-title=Open the parcel and compare what is inside with the reason the customer gave, the order line and the photographs they sent",
+              "kind=check",
+              "e-instructions=Count every piece. A trade order may hold several cartons.",
+              "who=bench"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionDone\n                Re=false",
+              "6MessageDone\n                T=false",
+              "7ActionNot needed\n            =false",
+              "8WaitNot needed\n              =false",
+              "9ActionNot needed\n            =false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionDone\n                P=false",
+              "13EndDone\n                Retu=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "on-path",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "e-title=Ask the customer for proof of purchase",
+              "kind=message",
+              "e-instructions=Use the \"Not our item\" email. Attach a picture of what arrived.",
+              "who=care"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "e-title=Ask the customer for proof of purchase",
+              "kind=message",
+              "e-instructions=Use the \"Not our item\" email. Attach a picture of what arrived.",
+              "who=care"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "e-title=Ask the customer for proof of purchase",
+              "kind=message",
+              "e-instructions=Use the \"Not our item\" email. Attach a picture of what arrived.",
+              "who=care"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "e-title=Ask the customer for proof of purchase",
+              "kind=message",
+              "e-instructions=Use the \"Not our item\" email. Attach a picture of what arrived.",
+              "who=care"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "Photograph in button"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "e-title=Ask the customer for proof of purchase",
+              "kind=message",
+              "e-instructions=Use the \"Not our item\" email. Attach a picture of what arrived.",
+              "who=care"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "Done in span",
+              "arrives in h3",
+              "returns in h3",
+              "Choose in button",
+              "step in button",
+              "Parcel in button",
+              "arrives in button",
+              "returns in button",
+              "bench in button",
+              "Done in span",
+              "number in h3",
+              "postcode. in p",
+              "Choose in button",
+              "step in button",
+              "Match in button",
+              "parcel in button",
+              "return in button",
+              "number in button",
+              "Done in span",
+              "compare in h3",
+              "reason in h3",
+              "customer in h3",
+              "photographs in h3",
+              "Choose in button",
+              "step in button",
+              "Open in button",
+              "parcel in button",
+              "compare in button",
+              "what in button",
+              "inside in button",
+              "with in button",
+              "reason in button",
+              "customer in button",
+              "gave, in button",
+              "order in button",
+              "photographs in button",
+              "they in button",
+              "sent in button",
+              "Done in span",
+              "condition in h3"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "e-title=Ask the customer for proof of purchase",
+              "kind=message",
+              "e-instructions=Use the \"Not our item\" email. Attach a picture of what arrived.",
+              "who=care"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Save step",
+              "Discard changes"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "save-failed",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=Wait for the customer to accept a part refund",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=72"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitOverdue\n                W=true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=Wait for the customer to accept a part refund",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=72"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitOverdue\n                W=true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=Wait for the customer to accept a part refund",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=72"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitOverdue\n                W=true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=Wait for the customer to accept a part refund",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=72"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitOverdue\n                W=true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [
+              "Photograph in button"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=Wait for the customer to accept a part refund",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=72"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitOverdue\n                W=true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [
+              "Done in span",
+              "arrives in h3",
+              "returns in h3",
+              "Choose in button",
+              "step in button",
+              "Parcel in button",
+              "arrives in button",
+              "returns in button",
+              "bench in button",
+              "Done in span",
+              "number in h3",
+              "postcode. in p",
+              "Choose in button",
+              "step in button",
+              "Match in button",
+              "parcel in button",
+              "return in button",
+              "number in button",
+              "Done in span",
+              "compare in h3",
+              "reason in h3",
+              "customer in h3",
+              "photographs in h3",
+              "Choose in button",
+              "step in button",
+              "Open in button",
+              "parcel in button",
+              "compare in button",
+              "what in button",
+              "inside in button",
+              "with in button",
+              "reason in button",
+              "customer in button",
+              "gave, in button",
+              "order in button",
+              "photographs in button",
+              "they in button",
+              "sent in button",
+              "Done in span",
+              "condition in h3"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=Wait for the customer to accept a part refund",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=72"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitOverdue\n                W=true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "saving",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=Wait for the customer to accept a part refund",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=72"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Saving"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=Wait for the customer to accept a part refund",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=72"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Saving"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=Wait for the customer to accept a part refund",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=72"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Saving"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=Wait for the customer to accept a part refund",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=72"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Saving"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "Photograph in button"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=Wait for the customer to accept a part refund",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=72"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Saving"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "Done in span",
+              "arrives in h3",
+              "returns in h3",
+              "Choose in button",
+              "step in button",
+              "Parcel in button",
+              "arrives in button",
+              "returns in button",
+              "bench in button",
+              "Done in span",
+              "number in h3",
+              "postcode. in p",
+              "Choose in button",
+              "step in button",
+              "Match in button",
+              "parcel in button",
+              "return in button",
+              "number in button",
+              "Done in span",
+              "compare in h3",
+              "reason in h3",
+              "customer in h3",
+              "photographs in h3",
+              "Choose in button",
+              "step in button",
+              "Open in button",
+              "parcel in button",
+              "compare in button",
+              "what in button",
+              "inside in button",
+              "with in button",
+              "reason in button",
+              "customer in button",
+              "gave, in button",
+              "order in button",
+              "photographs in button",
+              "they in button",
+              "sent in button",
+              "Done in span",
+              "condition in h3"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "e-title=Wait for the customer to accept a part refund",
+              "kind=wait",
+              "e-instructions=Customer care sends the offer by email and text. Carry on when they reply, or when the time runs out.",
+              "who=care",
+              "e-wait=72"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1StartDone\n                Par=false",
+              "2CheckDone\n                Mat=false",
+              "3CheckDone\n                Ope=false",
+              "4DecisionDone\n                =false",
+              "5ActionNot needed\n            =false",
+              "6MessageNot needed\n           =false",
+              "7ActionDone\n                Ph=false",
+              "8WaitNow\n                Wait =true",
+              "9ActionTo do\n                M=false",
+              "10MessageNot needed\n          =false",
+              "11WaitNot needed\n             =false",
+              "12ActionTo do\n                =false",
+              "13EndTo do\n                Ret=false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Mark step as done",
+              "Saving"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}

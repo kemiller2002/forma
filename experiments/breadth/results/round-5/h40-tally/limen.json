@@ -1,0 +1,1983 @@
+{
+  "engine": "stand-in transport returning the state file as the projection",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "textScale": "200% is the root font size doubled",
+  "runs": [
+    {
+      "state": "lost",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Out of play",
+              "Tile 55Held by Odile",
+              "Tile 66Held by Bram",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Held by Odile",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Held by Odile",
+              "Tile 1616Held by Bram",
+              "Tile 1717Held by Bram",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Out of play",
+              "Tile 55Held by Odile",
+              "Tile 66Held by Bram",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Held by Odile",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Held by Odile",
+              "Tile 1616Held by Bram",
+              "Tile 1717Held by Bram",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Out of play",
+              "Tile 55Held by Odile",
+              "Tile 66Held by Bram",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Held by Odile",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Held by Odile",
+              "Tile 1616Held by Bram",
+              "Tile 1717Held by Bram",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "table.forma-table 547px",
+              "thead 543px",
+              "tr 543px"
+            ],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Out of play",
+              "Tile 55Held by Odile",
+              "Tile 66Held by Bram",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Held by Odile",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Held by Odile",
+              "Tile 1616Held by Bram",
+              "Tile 1717Held by Bram",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "play in span",
+              "Held in span",
+              "Bram in span",
+              "Yours in span",
+              "play in span",
+              "Held in span",
+              "Odile in span",
+              "Held in span",
+              "Bram in span",
+              "Yours in span",
+              "Yours in span",
+              "Held in span",
+              "Odile in span",
+              "Yours in span",
+              "Held in span",
+              "Bram in span",
+              "Held in span",
+              "Odile in span",
+              "Yours in span",
+              "Held in span",
+              "Bram in span",
+              "Held in span",
+              "Odile in span",
+              "Held in span",
+              "Bram in span",
+              "Held in span",
+              "Bram in span",
+              "Held in span",
+              "Bram in span"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Out of play",
+              "Tile 55Held by Odile",
+              "Tile 66Held by Bram",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Held by Odile",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Held by Odile",
+              "Tile 1616Held by Bram",
+              "Tile 1717Held by Bram",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Out of play",
+              "Tile 55Held by Odile",
+              "Tile 66Held by Bram",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Held by Odile",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Held by Odile",
+              "Tile 1616Held by Bram",
+              "Tile 1717Held by Bram",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "over-the-call",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 88Free",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Free",
+              "Tile 1414Held by Bram",
+              "Tile 1515Free",
+              "Tile 1616Free",
+              "Tile 1717Free",
+              "Tile 1818Held by Bram",
+              "Keep tiles"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 88Free",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Free",
+              "Tile 1414Held by Bram",
+              "Tile 1515Free",
+              "Tile 1616Free",
+              "Tile 1717Free",
+              "Tile 1818Held by Bram",
+              "Keep tiles"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 88Free",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Free",
+              "Tile 1414Held by Bram",
+              "Tile 1515Free",
+              "Tile 1616Free",
+              "Tile 1717Free",
+              "Tile 1818Held by Bram",
+              "Keep tiles"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "table.forma-table 547px",
+              "thead 543px",
+              "tr 543px"
+            ],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 88Free",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Free",
+              "Tile 1414Held by Bram",
+              "Tile 1515Free",
+              "Tile 1616Free",
+              "Tile 1717Free",
+              "Tile 1818Held by Bram",
+              "Keep tiles"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "play in span",
+              "Held in span",
+              "Bram in span",
+              "Yours in span",
+              "Picked in span",
+              "Held in span",
+              "Odile in span",
+              "Picked in span",
+              "Yours in span",
+              "Free in span",
+              "Held in span",
+              "Odile in span",
+              "Yours in span",
+              "Held in span",
+              "Bram in span",
+              "Free in span",
+              "Picked in span",
+              "Held in span",
+              "Bram in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Held in span",
+              "Bram in span"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 88Free",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Free",
+              "Tile 1414Held by Bram",
+              "Tile 1515Free",
+              "Tile 1616Free",
+              "Tile 1717Free",
+              "Tile 1818Held by Bram",
+              "Keep tiles"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 88Free",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Free",
+              "Tile 1414Held by Bram",
+              "Tile 1515Free",
+              "Tile 1616Free",
+              "Tile 1717Free",
+              "Tile 1818Held by Bram",
+              "Keep tiles"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "picking",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1414Held by Bram",
+              "Tile 1818Held by Bram",
+              "Keep tiles"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1414Held by Bram",
+              "Tile 1818Held by Bram",
+              "Keep tiles"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1414Held by Bram",
+              "Tile 1818Held by Bram",
+              "Keep tiles"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "table.forma-table 547px",
+              "thead 543px",
+              "tr 543px"
+            ],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1414Held by Bram",
+              "Tile 1818Held by Bram",
+              "Keep tiles"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "play in span",
+              "Held in span",
+              "Bram in span",
+              "Yours in span",
+              "Free in span",
+              "Held in span",
+              "Odile in span",
+              "Picked in span",
+              "Yours in span",
+              "Free in span",
+              "Held in span",
+              "Odile in span",
+              "Yours in span",
+              "Held in span",
+              "Bram in span",
+              "Free in span",
+              "Picked in span",
+              "Held in span",
+              "Bram in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Held in span",
+              "Bram in span"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1414Held by Bram",
+              "Tile 1818Held by Bram",
+              "Keep tiles"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1414Held by Bram",
+              "Tile 1818Held by Bram",
+              "Keep tiles"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "ready-hint",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1414Held by Bram",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1414Held by Bram",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1414Held by Bram",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "table.forma-table 547px",
+              "thead 543px",
+              "tr 543px"
+            ],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1414Held by Bram",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "play in span",
+              "Held in span",
+              "Bram in span",
+              "Yours in span",
+              "Free in span",
+              "Held in span",
+              "Odile in span",
+              "Free in span",
+              "Yours in span",
+              "Picked in span",
+              "Held in span",
+              "Odile in span",
+              "Yours in span",
+              "Held in span",
+              "Bram in span",
+              "Free in span",
+              "Picked in span",
+              "Held in span",
+              "Bram in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Held in span",
+              "Bram in span"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1414Held by Bram",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 55Held by Odile",
+              "Tile 77Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1414Held by Bram",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "start",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Keep tiles",
+              "Put all back"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Keep tiles",
+              "Put all back"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Keep tiles",
+              "Put all back"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "table.forma-table 547px",
+              "thead 543px",
+              "tr 543px"
+            ],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Keep tiles",
+              "Put all back"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Free in span"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Keep tiles",
+              "Put all back"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=true",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Keep tiles",
+              "Put all back"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "waiting",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =true",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Free",
+              "Tile 55Held by Odile",
+              "Tile 66Free",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Free",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Free",
+              "Tile 1616Free",
+              "Tile 1717Free",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =true",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Free",
+              "Tile 55Held by Odile",
+              "Tile 66Free",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Free",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Free",
+              "Tile 1616Free",
+              "Tile 1717Free",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =true",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Free",
+              "Tile 55Held by Odile",
+              "Tile 66Free",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Free",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Free",
+              "Tile 1616Free",
+              "Tile 1717Free",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "table.forma-table 547px",
+              "thead 543px",
+              "tr 543px"
+            ],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =true",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Free",
+              "Tile 55Held by Odile",
+              "Tile 66Free",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Free",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Free",
+              "Tile 1616Free",
+              "Tile 1717Free",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "play in span",
+              "Held in span",
+              "Bram in span",
+              "Yours in span",
+              "Free in span",
+              "Held in span",
+              "Odile in span",
+              "Free in span",
+              "Yours in span",
+              "Yours in span",
+              "Held in span",
+              "Odile in span",
+              "Yours in span",
+              "Held in span",
+              "Bram in span",
+              "Free in span",
+              "Yours in span",
+              "Held in span",
+              "Bram in span",
+              "Free in span",
+              "Free in span",
+              "Free in span",
+              "Held in span",
+              "Bram in span"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =true",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Free",
+              "Tile 55Held by Odile",
+              "Tile 66Free",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Free",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Free",
+              "Tile 1616Free",
+              "Tile 1717Free",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =true",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Free",
+              "Tile 55Held by Odile",
+              "Tile 66Free",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Free",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Free",
+              "Tile 1616Free",
+              "Tile 1717Free",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "won",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Yours",
+              "Tile 55Held by Odile",
+              "Tile 66Held by Bram",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Held by Odile",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Held by Odile",
+              "Tile 1616Held by Bram",
+              "Tile 1717Yours",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Yours",
+              "Tile 55Held by Odile",
+              "Tile 66Held by Bram",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Held by Odile",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Held by Odile",
+              "Tile 1616Held by Bram",
+              "Tile 1717Yours",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Yours",
+              "Tile 55Held by Odile",
+              "Tile 66Held by Bram",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Held by Odile",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Held by Odile",
+              "Tile 1616Held by Bram",
+              "Tile 1717Yours",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "table.forma-table 547px",
+              "thead 543px",
+              "tr 543px"
+            ],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Yours",
+              "Tile 55Held by Odile",
+              "Tile 66Held by Bram",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Held by Odile",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Held by Odile",
+              "Tile 1616Held by Bram",
+              "Tile 1717Yours",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "play in span",
+              "Held in span",
+              "Bram in span",
+              "Yours in span",
+              "Yours in span",
+              "Held in span",
+              "Odile in span",
+              "Held in span",
+              "Bram in span",
+              "Yours in span",
+              "Yours in span",
+              "Held in span",
+              "Odile in span",
+              "Yours in span",
+              "Held in span",
+              "Bram in span",
+              "Held in span",
+              "Odile in span",
+              "Yours in span",
+              "Held in span",
+              "Bram in span",
+              "Held in span",
+              "Odile in span",
+              "Held in span",
+              "Bram in span",
+              "Yours in span",
+              "Held in span",
+              "Bram in span"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Yours",
+              "Tile 55Held by Odile",
+              "Tile 66Held by Bram",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Held by Odile",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Held by Odile",
+              "Tile 1616Held by Bram",
+              "Tile 1717Yours",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Bartholomew Achterberg-Nwosu (=false",
+              "Bram (computer)\n              =false",
+              "Odile (computer)\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Tile 11Out of play",
+              "Tile 22Held by Bram",
+              "Tile 33Yours",
+              "Tile 44Yours",
+              "Tile 55Held by Odile",
+              "Tile 66Held by Bram",
+              "Tile 77Yours",
+              "Tile 88Yours",
+              "Tile 99Held by Odile",
+              "Tile 1010Yours",
+              "Tile 1111Held by Bram",
+              "Tile 1212Held by Odile",
+              "Tile 1313Yours",
+              "Tile 1414Held by Bram",
+              "Tile 1515Held by Odile",
+              "Tile 1616Held by Bram",
+              "Tile 1717Yours",
+              "Tile 1818Held by Bram"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}

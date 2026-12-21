@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheese counter</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+  <a class="forma-skip-link" href="#main">Skip to main content</a>
+  <main id="main" tabindex="-1">
+   <div class="forma-container">
+    <h1>Cheese counter</h1>
+
+    <div class="forma-split">
+      <div class="forma-stack">
+        <template data-if="listing">
+          <section class="forma-stack" aria-label="Cheeses">
+            <form class="forma-search" role="search" data-event="cheese:search">
+              <label class="forma-search__label" for="cheese-query">Search cheeses</label>
+              <div class="forma-search__control">
+                <input id="cheese-query" name="query" type="search" autocomplete="off" data-bind-value="query">
+                <button type="submit">Search</button>
+              </div>
+            </form>
+
+            <label class="forma-select-field">
+              <span class="forma-field__label">Milk</span>
+              <span class="forma-select">
+                <select class="forma-select__input" name="milk" data-event="cheese:milk">
+                  <template data-each="milks" data-key="mkId">
+                    <option data-bind-value="mkId" data-bind-selected="mkSelected" data-text="mkLabel"></option>
+                  </template>
+                </select>
+                <span class="forma-select__indicator" aria-hidden="true"></span>
+              </span>
+            </label>
+
+            <p role="status" data-text="resultSummary"></p>
+
+            <ul class="forma-card-grid" data-forma-columns="3" data-forma-rows="6" aria-label="Cheeses">
+              <template data-each="cheeses" data-key="cId">
+                <li>
+                  <article class="forma-card">
+                    <figure class="forma-frame" style="--forma-frame-ratio: 4 / 3">
+                      <div class="forma-frame__media"><img width="800" height="600" data-bind-src="cImage" data-bind-alt="cAlt" alt=""></div>
+                    </figure>
+                    <h2 class="forma-card__title" data-text="cName"></h2>
+                    <p data-text="cMaker"></p>
+                    <div class="forma-cluster">
+                      <span data-text="cMilk"></span>
+                      <template data-if="cTagged">
+                        <span class="forma-badge" data-text="cTag"></span>
+                      </template>
+                    </div>
+                    <p class="forma-price"><span class="forma-price__amount" data-text="cPrice"></span></p>
+                    <div class="forma-stack">
+                      <p><span class="forma-status-lozenge" data-forma-variant="plain" data-bind-data-state="cStockTone" data-text="cStock"></span></p>
+                      <template data-if="cCanChoose">
+                        <p><button type="button" data-event="cheese:open" data-bind-aria-label="cChooseLabel">Choose a cut</button></p>
+                      </template>
+                    </div>
+                  </article>
+                </li>
+              </template>
+            </ul>
+
+            <template data-if="nothingFound">
+              <section class="forma-empty-state" aria-labelledby="nothing-found-title">
+                <h2 id="nothing-found-title">No cheeses match.</h2>
+                <button type="button" data-event="cheese:clear">Show all cheeses</button>
+              </section>
+            </template>
+          </section>
+        </template>
+
+        <template data-if="choosing">
+          <section class="forma-stack" aria-labelledby="cheese-title">
+            <h2 id="cheese-title" data-text="dName"></h2>
+            <p data-text="dMaker"></p>
+            <figure class="forma-frame" data-forma-size="medium" style="--forma-frame-ratio: 4 / 3">
+              <div class="forma-frame__media"><img width="800" height="600" data-bind-src="dImage" data-bind-alt="dAlt" alt=""></div>
+            </figure>
+            <p data-text="dAbout"></p>
+            <h3>Keeping it</h3>
+            <p data-text="dKeep"></p>
+
+            <fieldset class="forma-choice-group">
+              <legend class="forma-choice-group__legend">Cut</legend>
+              <template data-each="cuts" data-key="cuId">
+                <label class="forma-choice">
+                  <input type="radio" name="cut" data-bind-value="cuId" data-bind-checked="cuSelected" data-bind-disabled="cuSoldOut" data-event="cheese:cut">
+                  <span class="forma-choice__content">
+                    <strong data-text="cuLabel"></strong>
+                    <span data-text="cuWeight"></span>
+                    <span class="forma-price"><span class="forma-price__amount" data-text="cuPrice"></span></span>
+                    <span data-text="cuNote"></span>
+                    <template data-if="cuSoldOut">
+                      <span>Sold out</span>
+                    </template>
+                  </span>
+                </label>
+              </template>
+            </fieldset>
+
+            <div class="forma-cluster">
+              <span id="quantity-label">How many</span>
+              <div class="forma-button-stepper" role="group" aria-labelledby="quantity-label" aria-describedby="quantity-note">
+                <button type="button" data-event="cheese:fewer" data-bind-disabled="atMinimum" aria-label="Fewer">&minus;</button>
+                <output aria-live="polite" data-text="quantity"></output>
+                <button type="button" data-event="cheese:more" data-bind-disabled="atMaximum" aria-label="More">+</button>
+              </div>
+            </div>
+            <p id="quantity-note" data-text="quantityNote"></p>
+
+            <p class="forma-price" data-forma-size="large"><span class="forma-price__amount" data-text="linePrice"></span></p>
+
+            <div class="forma-actions">
+              <button type="button" data-forma-variant="primary" data-event="cheese:add" data-bind-disabled="cannotAdd" aria-describedby="cannot-add-reason">Add to basket</button>
+              <button type="button" data-forma-variant="quiet" data-event="cheese:back">Back to cheeses</button>
+            </div>
+            <p id="cannot-add-reason" data-text="cannotAddReason"></p>
+            <template data-if="justAdded">
+              <p class="forma-inline-message" data-forma-status="success" data-text="addedMessage"></p>
+            </template>
+          </section>
+        </template>
+      </div>
+
+      <aside class="forma-stack" aria-labelledby="basket-title">
+        <h2 id="basket-title">Basket</h2>
+        <p data-text="basketSummary"></p>
+
+        <div class="forma-table-region" role="region" aria-labelledby="basket-caption" tabindex="0">
+          <table class="forma-table" data-forma-narrow="stack">
+            <caption id="basket-caption" class="forma-visually-hidden">Basket lines and totals</caption>
+            <thead>
+              <tr>
+                <th scope="col">Cheese</th>
+                <th scope="col">Quantity</th>
+                <th scope="col" data-forma-align="end">Each</th>
+                <th scope="col" data-forma-align="end">Price</th>
+                <th scope="col"><span class="forma-visually-hidden">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <template data-each="lines" data-key="bId">
+                <tr>
+                  <th scope="row" data-label="Cheese"><span data-text="bName"></span><br><span data-text="bDetail"></span></th>
+                  <td data-label="Quantity" data-text="bQuantity"></td>
+                  <td data-label="Each" data-forma-align="end" data-forma-cell="keep" data-text="bEach"></td>
+                  <td data-label="Price" data-forma-align="end" data-forma-cell="keep" data-text="bPrice"></td>
+                  <td><button type="button" data-event="cheese:remove" data-bind-aria-label="bRemoveLabel">Remove</button></td>
+                </tr>
+              </template>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="3">Subtotal</th>
+                <td data-label="Price" data-forma-align="end" data-forma-cell="keep" data-text="subtotal"></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row" colspan="3">Chilled delivery</th>
+                <td data-label="Price" data-forma-align="end" data-forma-cell="keep" data-text="delivery"></td>
+                <td></td>
+              </tr>
+              <tr data-forma-row="total">
+                <th scope="row" colspan="3">Total</th>
+                <td data-label="Price" data-forma-align="end" data-forma-cell="keep" data-text="total"></td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <p id="minimum-note"><span class="forma-status-lozenge" data-forma-variant="sentence" data-bind-data-state="minimumTone" data-text="minimumNote"></span></p>
+        <div class="forma-progress" data-bind-data-forma-done="minimumMet">
+          <progress class="forma-progress__bar" max="100" data-bind-value="minimumShare" aria-labelledby="minimum-note"></progress>
+        </div>
+
+        <template data-if="listing">
+          <p><button type="button" data-forma-variant="primary" data-event="cheese:checkout" data-bind-disabled="checkoutBlocked" aria-describedby="checkout-reason">Go to checkout</button></p>
+        </template>
+        <template data-if="choosing">
+          <p><button type="button" data-event="cheese:checkout" data-bind-disabled="checkoutBlocked" aria-describedby="checkout-reason">Go to checkout</button></p>
+        </template>
+        <p id="checkout-reason" data-text="checkoutReason"></p>
+      </aside>
+    </div>
+
+    <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+   </div>
+  </main>
+</body>
+</html>

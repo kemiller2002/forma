@@ -64,3 +64,25 @@ The source's critical priorities are lifecycle cost (R51, R66, R82), agent conte
 
 - The source's Praxis concurrency note (two Forma branches independently assigned WI-0079 to WI-0086) is a Praxis matter and is untouched here.
 - Nothing here restarts a paused merge or widens rollout.
+
+## Round 5 update (2026-12-21)
+
+Round 5 ran under `HOLDOUT-PROTOCOL-ROUND-5.md`; results in `experiments/breadth/results/round-5/REPORT.md`. What it adds to the table above:
+
+| Id | Now | Evidence from round 5 |
+| --- | --- | --- |
+| FCR-R51 | First figures recorded; no comparison | 32 agents, 4,397,192 tokens in all. A page costs a median of about 131,000 tokens to write and 133,000 to review. Totals only; no arm A or C figure; correction and maintenance cost still unmeasured. |
+| FCR-R52 | Observed again | 14 authors with no Forma context; first-run gate pass 12 of 14. 13 cases where Forma has nothing, 6 where the author found the component and could not use it, 0 identified where it existed and was not found. |
+| FCR-R53 | Analysed for one round | Per-rule table in the report. One wrong diagnostic (FORMA-P004 refusing a documented property). The gate passed three pages that do not work under the engine: a false negative the diagnostics cannot show. |
+| FCR-R55 | Partly recorded | Tool calls and wall time per agent. Files read not observable. |
+| FCR-R56 | Not shown this round | Pairs 3, 7, 4 of 7; direction match 4, 3, 5; two of three pages fail as holdouts. |
+| FCR-R58 | First observation, no baseline | Seven unrelated pages: "a few shared skeletons"; three share one list-and-rail frame. |
+| FCR-R59 | Partly reachable | Off-centre unequal columns and a wide empty margin achieved; display figure outside a card and overlap not reachable. |
+| FCR-R64 | Counter-evidence | Five of ten round-4 fixes did not hold on fresh pages. |
+| FCR-R68 | First observation | 300 rows: projection 70 to 78 ms, first layout 156 to 285 ms, no overflow; 124,000 to 171,000 px tall on a phone with nothing kept in reach. |
+| FCR-R80 | First replication | Two of three second-model replicas differ from the main trial by one step; the same-model repeat agrees. |
+| FCR-R81 | Met for round 5 | Fresh isolated briefs, protocol pushed before trials, Forma frozen at a green commit. |
+| FCR-R83 | Exercised | Stop and convergence rules registered in advance; outcome "not converging"; no round 6 of the same kind started. |
+| FCR-R84 | Registered | Revalidation triggers are in the round-5 protocol. |
+
+Unchanged: R54, R57, R60 to R63, R65 to R67, R69 to R79, R82.

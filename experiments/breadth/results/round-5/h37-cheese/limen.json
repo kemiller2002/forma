@@ -1,0 +1,1214 @@
+{
+  "engine": "stand-in transport returning the state file as the projection",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "textScale": "200% is the root font size doubled",
+  "runs": [
+    {
+      "state": "choosing-added",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "+"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "+"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "+"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "+"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "cheeseboard in span",
+              "sandwiches in span"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "+"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "+"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "choosing-blocked",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "−",
+              "Add to basket",
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "−",
+              "Add to basket",
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "−",
+              "Add to basket",
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "−",
+              "Add to basket",
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "cheeseboard in span",
+              "sandwiches in span"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "−",
+              "Add to basket",
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "−",
+              "Add to basket",
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "choosing",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "cheeseboard in span",
+              "sandwiches in span"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "large-basket",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 39,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span.forma-price__amount 286px",
+              "span.forma-price__amount 286px",
+              "span.forma-price__amount 286px"
+            ],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [
+              "Clothbound in h2",
+              "Farmhouse in h2",
+              "Cheddar, in h2",
+              "Choose in button",
+              "Choose in button",
+              "Pennerton in h2",
+              "Choose in button",
+              "Choose in button",
+              "Choose in button"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "listing-empty-basket",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 39,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span.forma-price__amount 286px",
+              "span.forma-price__amount 286px",
+              "span.forma-price__amount 286px"
+            ],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "Clothbound in h2",
+              "Farmhouse in h2",
+              "Cheddar, in h2",
+              "Choose in button",
+              "Choose in button",
+              "Pennerton in h2",
+              "Choose in button",
+              "Choose in button",
+              "Choose in button"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "listing-with-basket",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=cow"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=cow"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=cow"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 39,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span.forma-price__amount 286px",
+              "span.forma-price__amount 286px",
+              "span.forma-price__amount 286px"
+            ],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=cow"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "Clothbound in h2",
+              "Farmhouse in h2",
+              "Cheddar, in h2",
+              "Choose in button",
+              "Pennerton in h2",
+              "Choose in button",
+              "Choose in button"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=cow"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=",
+              "milk=cow"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "nothing-found",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=halloumi",
+              "milk=sheep"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=halloumi",
+              "milk=sheep"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=halloumi",
+              "milk=sheep"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=halloumi",
+              "milk=sheep"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=halloumi",
+              "milk=sheep"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "cheese-query=halloumi",
+              "milk=sheep"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Go to checkout"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}

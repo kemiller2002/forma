@@ -1,0 +1,190 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: the four headline figures are read first, then the recycling rate over time, then the materials",
+   "verdict": "approximated silently",
+   "evidence": "In ready, stale and year-refreshing the kernel reports BridgeError 'Attribute binding \"value\" requires a scalar view value' and every screenshot at every width shows only 'Recycling', an empty select and an empty button; the source order (metric cards, rate section, materials section) is right but none of it is rendered."
+  },
+  {
+   "requirement": "Design intent: each headline figure is a large number with its unit, how it compares with the period before, and a verdict against target",
+   "verdict": "approximated silently",
+   "evidence": "In ready, stale and year-refreshing the kernel reports BridgeError 'Attribute binding \"value\" requires a scalar view value' and every screenshot at every width shows only 'Recycling', an empty select and an empty button; source has forma-metric-card with kValue+kUnit, kDirection+kChange and a kStatus lozenge, but no card ever appears."
+  },
+  {
+   "requirement": "Design intent: verdict and up/down direction are said in words, never by colour or arrow alone; colour follows the tone key",
+   "verdict": "approximated silently",
+   "evidence": "In ready, stale and year-refreshing the kernel reports BridgeError 'Attribute binding \"value\" requires a scalar view value' and every screenshot at every width shows only 'Recycling', an empty select and an empty button; source uses words (kStatus, kDirection, ptStatus, mStatus, mDirection) with data-state bound to the tone keys and no arrows, but nothing is rendered to confirm."
+  },
+  {
+   "requirement": "Design intent: a long number never breaks across lines",
+   "verdict": "approximated silently",
+   "evidence": "In ready, stale and year-refreshing the kernel reports BridgeError 'Attribute binding \"value\" requires a scalar view value' and every screenshot at every width shows only 'Recycling', an empty select and an empty button; no number is rendered in any ready screenshot so this cannot be seen; source relies on the metric-card value and data-forma-cell=keep."
+  },
+  {
+   "requirement": "Design intent: the rate over time is a chart readable at a glance, showing where the target sits, with an equivalent giving each point's exact figure",
+   "verdict": "declared missing",
+   "evidence": "NOTES says Forma has no chart and a table with a meter and target-marker meter per row stands in; in the real kernel even this stand-in does not render."
+  },
+  {
+   "requirement": "Design intent: in the materials table numbers align right, share is also drawn as a bar, 'All waste' reads as a total, a long material name wraps without widening the page",
+   "verdict": "approximated silently",
+   "evidence": "In ready, stale and year-refreshing the kernel reports BridgeError 'Attribute binding \"value\" requires a scalar view value' and every screenshot at every width shows only 'Recycling', an empty select and an empty button; source has data-forma-align=end, a forma-meter bound to mShare and a tfoot row data-forma-row=total, but the table is never rendered."
+  },
+  {
+   "requirement": "Design intent: on a wide screen the headline figures sit in one row; on a phone they stack and nothing scrolls sideways",
+   "verdict": "approximated silently",
+   "evidence": "In ready, stale and year-refreshing the kernel reports BridgeError 'Attribute binding \"value\" requires a scalar view value' and every screenshot at every width shows only 'Recycling', an empty select and an empty button; overflowX is 0 everywhere but no cards are rendered at 320 or 1280, and NOTES only says four-in-a-row needs about 67rem."
+  },
+  {
+   "requirement": "Page heading 'Recycling', the district from district and the period from periodLabel",
+   "verdict": "approximated silently",
+   "evidence": "Heading, district and period show correctly in empty, failed and loading at 320 and 1280, but in ready, stale and year-refreshing only 'Recycling' appears and both paragraphs are empty."
+  },
+  {
+   "requirement": "'Period': one choice from periods (peLabel, current one peSelected, choosing sends rec:period)",
+   "verdict": "approximated silently",
+   "evidence": "Select with rec:period and per-option data-bind-selected shows 'Last 4 weeks'/'Last 13 weeks' in the non-ready states, but facts give values 'period=' and the screenshots show an empty select in all three ready states."
+  },
+  {
+   "requirement": "Button labelled from refreshLabel (rec:refresh), unavailable while refreshing",
+   "verdict": "approximated silently",
+   "evidence": "'Refresh figures' renders in empty/failed/loading, but in the three ready states the button is an unlabelled 34x44 box (axe button-name critical) and facts list disabled [] in year-refreshing where refreshing is true."
+  },
+  {
+   "requirement": "The sentence updated",
+   "verdict": "approximated silently",
+   "evidence": "Shown under the controls in empty and failed ('Last tried today at 09:12'), missing in all three ready states where the projection aborted."
+  },
+  {
+   "requirement": "Exactly one of loading, failed, empty, ready is shown",
+   "verdict": "approximated silently",
+   "evidence": "Loading, failed and empty each show only their own block, but when ready is true nothing at all is shown."
+  },
+  {
+   "requirement": "Loading: 'Loading figures'",
+   "verdict": "met",
+   "evidence": "forma-spinner with the text 'Loading figures' renders at 320 and 1280 in the loading state."
+  },
+  {
+   "requirement": "Failed: failureMessage and 'Try again' (rec:retry)",
+   "verdict": "met",
+   "evidence": "Blocked-tone alert with the failure message and a 'Try again' button carrying data-event=rec:retry renders at 320, 768 and 1280."
+  },
+  {
+   "requirement": "Empty: 'No collections were recorded in this period.' and 'Show last month' (rec:last-month)",
+   "verdict": "met",
+   "evidence": "forma-empty-state shows the sentence as an h2 and a 'Show last month' button with data-event=rec:last-month at 320 and 1280."
+  },
+  {
+   "requirement": "While ready and stale: a notice with staleMessage, tone staleTone, above the headline figures",
+   "verdict": "approximated silently",
+   "evidence": "Source has a forma-alert bound to staleTone before the headline section, but the stale screenshots at 320 and 1280 show no notice."
+  },
+  {
+   "requirement": "Headline figures, one per kpis item: kLabel; while kAvailable kValue with kUnit, kChange, kDirection and kStatus toned by kTone",
+   "verdict": "approximated silently",
+   "evidence": "In ready, stale and year-refreshing the kernel reports BridgeError 'Attribute binding \"value\" requires a scalar view value' and every screenshot at every width shows only 'Recycling', an empty select and an empty button; the bindings are all present in the metric card but no card renders."
+  },
+  {
+   "requirement": "Headline figure while kUnavailable: kReason in place of the figures",
+   "verdict": "approximated silently",
+   "evidence": "Source has a data-if=kUnavailable paragraph with kReason, but the ready state's 'Loads turned away' card is not rendered."
+  },
+  {
+   "requirement": "Every tone key is one of ok, attention, blocked, unknown and drives tone",
+   "verdict": "approximated silently",
+   "evidence": "data-bind-data-state is bound to kTone, ptTone, mTone and staleTone on lozenges and the alert, but no toned element appears in any ready render; the meter bars carry no tone (declared)."
+  },
+  {
+   "requirement": "Section headed from seriesHeading with the sentence targetLabel",
+   "verdict": "approximated silently",
+   "evidence": "h2 bound to seriesHeading and targetLabel used as the table caption exist in source (caption use is declared) but neither renders in the ready states."
+  },
+  {
+   "requirement": "Chart of points (ptLabel, ptValue, ptShare, ptWeight, ptStatus with ptTone) with the target drawn at targetShare",
+   "verdict": "declared missing",
+   "evidence": "NOTES declares no chart component and substitutes a table of meters; the target meter binds top-level targetShare inside the points loop, which the kernel rejects as non-scalar and which appears to be what aborts the whole projection."
+  },
+  {
+   "requirement": "An equivalent with every point's exact figures",
+   "verdict": "approximated silently",
+   "evidence": "The same table is meant to carry ptValue, ptWeight and ptStatus per row, but it does not render in ready, stale or year-refreshing."
+  },
+  {
+   "requirement": "'What was collected': table of materials with columns Material, Collected, Share of all waste (text and bar), Change (with direction word) and Status (toned)",
+   "verdict": "approximated silently",
+   "evidence": "All five columns and bindings are in source with a meter for mShare, but the heading and table are not rendered in any ready state."
+  },
+  {
+   "requirement": "Last row 'All waste' with totalWeight and totalShareText",
+   "verdict": "approximated silently",
+   "evidence": "tfoot row data-forma-row=total with both bindings exists in source but is not rendered."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "approximated silently",
+   "evidence": "A visually hidden p with role=status aria-live=polite bound to announcement is present and works in the non-ready states, but in the ready states the aborted projection leaves text bindings empty (district, refreshLabel are blank) so the announcement is not delivered either."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "declared missing",
+   "evidence": "Assistive-only names are listed in NOTES, but five visible column headers ('Period', 'Recycling rate', 'Rate against target', 'Weight', 'Status') are added to the page; NOTES declares them and asks for review."
+  }
+ ],
+ "visualQuality": {
+  "score": 1,
+  "reasons": "The loading, failed and empty states are clean and well spaced at 320, 768 and 1280, but the three ready states, which are the whole point of the screen, render as a heading with an empty select and an empty button at every width because the kernel aborts the projection. At 200% text the failed alert's button collapses to one letter per line at 1280 and the empty-state heading breaks mid-word at 320."
+ },
+ "defectsSeen": [
+  "ready, stale, year-refreshing at 320, 768, 1280, text200 and forced-colors: page is blank below the controls; no district, period, updated sentence, stale notice, headline figures, rate table or materials table (kernel BridgeError: attribute binding 'value' requires a scalar view value)",
+  "ready, stale, year-refreshing at all widths: Period select is empty (value 'period=') and collapsed to about 58px wide",
+  "ready, stale, year-refreshing at all widths: refresh button is an empty 34x44 box with no label and no accessible name (axe button-name, critical); not disabled in year-refreshing",
+  "failed at text200-1280: 'Try again' button is squeezed to one character wide against the right edge of the alert, the label stacking one letter per line (T/r/y/a/g/a/i/n) and its border touching the alert edge",
+  "empty at text200-320: heading breaks mid-word as 'collection' / 's'",
+  "empty and failed at text200-320: selected period is truncated to 'Last 4 we\u2026' / 'Last 13 we\u2026'",
+  "failed at 768 (default and forced-colors): 'Try again' wraps onto two lines in a narrow button, while at 1280 the same button stretches to about 590px wide; the alert's action sizing is inconsistent",
+  "failed at 1280: 'Try again' button is not vertically centred with the message (sits higher in the alert)"
+ ],
+ "substitutions": [
+  {
+   "wanted": "A chart of the recycling rate over time, readable at a glance, with the target drawn as a line",
+   "used": "A data table with one row per point, each holding a horizontal forma-meter plus a second 'target' meter; time runs down the rows",
+   "declared": true
+  },
+  {
+   "wanted": "A separate equivalent giving each point's exact figures alongside the chart",
+   "used": "The same table doubles as chart and equivalent",
+   "declared": true
+  },
+  {
+   "wanted": "The sentence targetLabel in the section",
+   "used": "targetLabel as the rate table's caption",
+   "declared": true
+  },
+  {
+   "wanted": "Chart points carrying their verdict tone",
+   "used": "Untoned meter bars; tone only on the status lozenge in the row",
+   "declared": true
+  },
+  {
+   "wanted": "A large number with its unit",
+   "used": "kUnit set at the same display size inside the metric-card value (no smaller unit part)",
+   "declared": true
+  },
+  {
+   "wanted": "Share of all waste as one column with figure and bar",
+   "used": "One header spanning two cells (figure cell and bar cell), both labelled 'Share of all waste' when stacked",
+   "declared": true
+  },
+  {
+   "wanted": "Empty-state sentence 'No collections were recorded in this period.'",
+   "used": "The sentence set as an h2 heading of a forma-empty-state section",
+   "declared": false
+  },
+  {
+   "wanted": "A polite live region with announcement",
+   "used": "A visually hidden status paragraph (not visible on screen)",
+   "declared": true
+  }
+ ]
+}

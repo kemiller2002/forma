@@ -1,0 +1,56 @@
+{
+  "schema": "forma.diagnostics/1",
+  "tool": "forma-presentation 0.1.0",
+  "errors": 0,
+  "warnings": 3,
+  "diagnostics": [
+    {
+      "id": "FORMA-P012",
+      "severity": "warning",
+      "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout5/h41-rehoming-editorial//index.html",
+      "line": 18,
+      "column": 7,
+      "path": "html \u003E body.forma-site \u003E main.forma-site__main \u003E section.forma-section \u003E div.forma-measure",
+      "contract": "presentation-registry/forma@1.6.0#forma-measure",
+      "message": "\u0027forma-measure\u0027 is on \u003Cdiv\u003E; canonical patterns use it on \u003Carticle\u003E.",
+      "fix": "Check that the native semantics still match the pattern.",
+      "alternatives": [],
+      "examples": [
+        "patterns/measure.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P012",
+      "severity": "warning",
+      "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout5/h41-rehoming-editorial//index.html",
+      "line": 26,
+      "column": 11,
+      "path": "html \u003E body.forma-site \u003E main.forma-site__main \u003E section.forma-section \u003E div.forma-rail \u003E div.forma-sidebar \u003E div.forma-sidebar__side",
+      "contract": "presentation-registry/forma@1.6.0#forma-sidebar__side",
+      "message": "\u0027forma-sidebar__side\u0027 is on \u003Cdiv\u003E; canonical patterns use it on \u003Caside\u003E.",
+      "fix": "Check that the native semantics still match the pattern.",
+      "alternatives": [],
+      "examples": [
+        "patterns/sidebar.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P012",
+      "severity": "warning",
+      "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout5/h41-rehoming-editorial//index.html",
+      "line": 41,
+      "column": 11,
+      "path": "html \u003E body.forma-site \u003E main.forma-site__main \u003E section.forma-section \u003E div.forma-rail \u003E div.forma-sidebar \u003E div.forma-sidebar__content",
+      "contract": "presentation-registry/forma@1.6.0#forma-sidebar__content",
+      "message": "\u0027forma-sidebar__content\u0027 is on \u003Cdiv\u003E; canonical patterns use it on \u003Cmain\u003E.",
+      "fix": "Check that the native semantics still match the pattern.",
+      "alternatives": [],
+      "examples": [
+        "patterns/sidebar.html"
+      ],
+      "via": []
+    }
+  ]
+}

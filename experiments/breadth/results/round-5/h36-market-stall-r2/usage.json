@@ -1,0 +1,53 @@
+{
+  "bytes": 14948,
+  "elements": 213,
+  "blocks": {
+    "forma-actions": 8,
+    "forma-app-shell": 2,
+    "forma-binary-choice": 6,
+    "forma-binary-option": 4,
+    "forma-checkbox": 5,
+    "forma-choice": 2,
+    "forma-choice-group": 2,
+    "forma-field": 16,
+    "forma-form": 4,
+    "forma-key-value-list": 4,
+    "forma-price": 3,
+    "forma-select": 3,
+    "forma-skip-link": 1,
+    "forma-stack": 7,
+    "forma-status-lozenge": 2,
+    "forma-surface": 1,
+    "forma-validation-message": 22,
+    "forma-validation-summary": 4,
+    "forma-visually-hidden": 1,
+    "forma-wizard": 5
+  },
+  "unregisteredClasses": {},
+  "formaAttributes": {
+    "data-forma-brand": 1,
+    "data-forma-narrow": 1,
+    "data-forma-size": 1,
+    "data-forma-variant": 5
+  },
+  "inlineStyles": [],
+  "styleElements": 0,
+  "scriptElements": 0,
+  "limen": {
+    "data-bind-aria-busy": 1,
+    "data-bind-aria-current": 1,
+    "data-bind-aria-invalid": 10,
+    "data-bind-checked": 6,
+    "data-bind-data-forma-done": 1,
+    "data-bind-data-state": 2,
+    "data-bind-disabled": 1,
+    "data-bind-href": 1,
+    "data-bind-selected": 1,
+    "data-bind-value": 8,
+    "data-each": 7,
+    "data-event": 16,
+    "data-if": 20,
+    "data-key": 7,
+    "data-text": 34
+  }
+}

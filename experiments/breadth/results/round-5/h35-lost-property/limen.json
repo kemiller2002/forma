@@ -1,0 +1,1747 @@
+{
+  "engine": "stand-in transport returning the state file as the projection",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "textScale": "200% is the root font size doubled",
+  "runs": [
+    {
+      "state": "all-selected-working",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 9,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store=b"
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 9,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store=b"
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 9,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store=b"
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [
+              "input \"Select LP-20418, Black rucksac\" 32x44",
+              "input \"Select LP-20417, Child's cuddl\" 32x44",
+              "input \"Select LP-20411, Laptop in a g\" 32x44",
+              "input \"Select LP-20398, Bunch of five\" 32x44",
+              "input \"Select LP-20385, Cello in a ha\" 32x44",
+              "input \"Select LP-20379, Navy wool coa\" 32x44",
+              "input \"Select LP-20366, Phone with a \" 32x44",
+              "input \"Select LP-20352, Brown leather\" 32x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 9,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store=b"
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 9,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store=b"
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 9,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store=b"
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "bulk-result",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=none",
+              "Keep until=ascending"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=none",
+              "Keep until=ascending"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=none",
+              "Keep until=ascending"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal"
+            ],
+            "smallTargets": [
+              "input \"Select LP-20418, Black rucksac\" 32x44",
+              "input \"Select LP-20417, Child's cuddl\" 32x44",
+              "input \"Select LP-20411, Laptop in a g\" 32x44",
+              "input \"Select LP-20398, Bunch of five\" 32x44",
+              "input \"Select LP-20385, Cello in a ha\" 32x44",
+              "input \"Select LP-20379, Navy wool coa\" 32x44",
+              "input \"Select LP-20366, Phone with a \" 32x44",
+              "input \"Select LP-20352, Brown leather\" 32x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=none",
+              "Keep until=ascending"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal"
+            ],
+            "smallTargets": [],
+            "splitWords": [
+              "Dismiss in button"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=none",
+              "Keep until=ascending"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=none",
+              "Keep until=ascending"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "empty",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "lost-query=trombone",
+              "category=phones",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "lost-query=trombone",
+              "category=phones",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "lost-query=trombone",
+              "category=phones",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "lost-query=trombone",
+              "category=phones",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "lost-query=trombone",
+              "category=phones",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "lost-query=trombone",
+              "category=phones",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "failed",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "large",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 7,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 7,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 7,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [
+              "input \"Select LP-20418, Walking stick\" 32x44",
+              "input \"Select LP-20417, Child's cuddl\" 32x44",
+              "input \"Select LP-20416, Single walkin\" 32x44",
+              "input \"Select LP-20415, Pair of leath\" 32x44",
+              "input \"Select LP-20414, Knitted bobbl\" 32x44",
+              "input \"Select LP-20413, Phone with a \" 32x44",
+              "input \"Select LP-20412, Phone with a \" 32x44",
+              "input \"Select LP-20411, Laptop in a g\" 32x44",
+              "input \"Select LP-20410, Phone with a \" 32x44",
+              "input \"Select LP-20409, Purse with a \" 32x44",
+              "input \"Select LP-20408, Canvas tote b\" 32x44",
+              "input \"Select LP-20407, Bunch of thre\" 32x44",
+              "input \"Select LP-20406, Canvas tote b\" 32x44",
+              "input \"Select LP-20405, Phone charger\" 32x44",
+              "input \"Select LP-20404, Navy wool coa\" 32x44",
+              "input \"Select LP-20403, Child's scoot\" 32x44",
+              "input \"Select LP-20402, E-reader\" 32x44",
+              "input \"Select LP-20401, Single walkin\" 32x44",
+              "input \"Select LP-20400, Box of waterc\" 32x44",
+              "input \"Select LP-20399, Card holder\" 32x44",
+              "input \"Select LP-20398, Tablet in a p\" 32x44",
+              "input \"Select LP-20397, Smart watch\" 32x44",
+              "input \"Select LP-20396, Tablet in a p\" 32x44",
+              "input \"Select LP-20395, Laptop in a g\" 32x44",
+              "input \"Select LP-20394, Brown leather\" 32x44",
+              "input \"Select LP-20393, Reusable coff\" 32x44",
+              "input \"Select LP-20392, Single walkin\" 32x44",
+              "input \"Select LP-20391, Pair of leath\" 32x44",
+              "input \"Select LP-20390, Car key with \" 32x44",
+              "input \"Select LP-20389, Car key with \" 32x44",
+              "input \"Select LP-20388, Pair of readi\" 32x44",
+              "input \"Select LP-20387, Compact camer\" 32x44",
+              "input \"Select LP-20386, Smart watch\" 32x44",
+              "input \"Select LP-20385, Cello in a ha\" 32x44",
+              "input \"Select LP-20384, Paperback nov\" 32x44",
+              "input \"Select LP-20383, Tablet in a p\" 32x44",
+              "input \"Select LP-20382, Brown leather\" 32x44",
+              "input \"Select LP-20381, Laptop in a g\" 32x44",
+              "input \"Select LP-20380, Hi-vis vest\" 32x44",
+              "input \"Select LP-20379, Bunch of thre\" 32x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 7,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 7,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 7,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "loading",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "ready",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [
+              "input \"Select LP-20418, Black rucksac\" 32x44",
+              "input \"Select LP-20417, Child's cuddl\" 32x44",
+              "input \"Select LP-20411, Laptop in a g\" 32x44",
+              "input \"Select LP-20398, Bunch of five\" 32x44",
+              "input \"Select LP-20385, Cello in a ha\" 32x44",
+              "input \"Select LP-20379, Navy wool coa\" 32x44",
+              "input \"Select LP-20366, Phone with a \" 32x44",
+              "input \"Select LP-20352, Brown leather\" 32x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store="
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Move selected",
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "selected-open",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 3,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store=bulky"
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 3,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store=bulky"
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 3,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store=bulky"
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [
+              "input \"Select LP-20418, Black rucksac\" 32x44",
+              "input \"Select LP-20417, Child's cuddl\" 32x44",
+              "input \"Select LP-20411, Laptop in a g\" 32x44",
+              "input \"Select LP-20398, Bunch of five\" 32x44",
+              "input \"Select LP-20385, Cello in a ha\" 32x44",
+              "input \"Select LP-20379, Navy wool coa\" 32x44",
+              "input \"Select LP-20366, Phone with a \" 32x44",
+              "input \"Select LP-20352, Brown leather\" 32x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 3,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store=bulky"
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 3,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store=bulky"
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 3,
+            "values": [
+              "lost-query=",
+              "category=all",
+              "store=bulky"
+            ],
+            "ariaSort": [
+              "Item=none",
+              "Found on=descending",
+              "Keep until=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Mark for disposal",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}

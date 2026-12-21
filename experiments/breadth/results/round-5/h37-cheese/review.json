@@ -1,0 +1,248 @@
+{
+ "requirements": [
+  {
+   "requirement": "Cards are easy to compare: picture, name, maker, price and stock line sit in the same place so a row lines up even when a name runs to two lines",
+   "verdict": "met",
+   "evidence": "At 1280 and 768 the three-line Old Winstan title and one-line Ashby Log share rows: maker, milk, price, stock and button all align (card-grid with data-forma-rows=6)."
+  },
+  {
+   "requirement": "Prices are easy to pick out",
+   "verdict": "met",
+   "evidence": "Card prices are the largest bold line in each card after the title at every default width."
+  },
+  {
+   "requirement": "Stock is said in words; its tone never rests on colour alone",
+   "verdict": "met",
+   "evidence": "Each stock line has words plus a glyph (tick, !, x, ?) that survives in forced-colors-768."
+  },
+  {
+   "requirement": "Each cut shows its weight, price and what it is good for, so the cuts can be compared",
+   "verdict": "met",
+   "evidence": "Every choice card lists label, weight, bold price and note in the same order and position (choosing 320/768/1280)."
+  },
+  {
+   "requirement": "The chosen cut is obvious",
+   "verdict": "met",
+   "evidence": "Wedge has a filled radio, tinted background and accent border; forced-colors-768 shows it as a highlighted block; facts checked=1."
+  },
+  {
+   "requirement": "Basket is beside the cheeses on a wide screen, after them on a phone, and never covers anything",
+   "verdict": "met",
+   "evidence": "At 1280 the aside is a right column, at 768 and 320 it follows the content in flow; nothing overlays."
+  },
+  {
+   "requirement": "In the basket the money lines up in a column on the right",
+   "verdict": "approximated silently",
+   "evidence": "Only at 768 is there a right-aligned money column; at 1280 and 320 the table is stacked and each amount sits left-aligned next to a 'Price'/'Each' label, while NOTES claims end-aligned money cells and does not say the column is lost."
+  },
+  {
+   "requirement": "The total is clearly the strongest line in the basket",
+   "verdict": "met",
+   "evidence": "Total label and amount are bolder and larger than the other rows and follow a heavier rule, though the difference is modest in the stacked layout."
+  },
+  {
+   "requirement": "A very large total does not break or push the page wider",
+   "verdict": "met",
+   "evidence": "£10,721.45 stays on one line at 320, 768, 1280 and at text200-320; the text200-320 overflow is caused by the card prices, not the total."
+  },
+  {
+   "requirement": "Progress towards the smallest order is a bar with its sentence, and reads as reached in more than colour once it is",
+   "verdict": "met",
+   "evidence": "Bar sits under the minimumNote sentence; when met it is full and the sentence lozenge gains a tick glyph (visible in forced colours), a caveat NOTES spells out."
+  },
+  {
+   "requirement": "Each view has one visibly main action",
+   "verdict": "met",
+   "evidence": "Listing: only 'Go to checkout' is filled primary; choosing: only 'Add to basket' is primary and checkout drops to a default button."
+  },
+  {
+   "requirement": "Page heading 'Cheese counter'",
+   "verdict": "met",
+   "evidence": "Single h1 rendered at the top in every state."
+  },
+  {
+   "requirement": "Exactly one of listing / choosing shows; the basket shows in both",
+   "verdict": "met",
+   "evidence": "Two template data-if blocks for listing and choosing; the basket aside is outside both and renders in all seven states."
+  },
+  {
+   "requirement": "Search form (cheese:search) with 'Search cheeses' (query) and 'Search'",
+   "verdict": "met",
+   "evidence": "form role=search data-event=cheese:search, labelled input bound to query (facts show cheese-query=halloumi), submit button 'Search'."
+  },
+  {
+   "requirement": "'Milk': one choice from milks (mkLabel, mkSelected, cheese:milk)",
+   "verdict": "met",
+   "evidence": "Labelled select with data-each milks, option data-bind-selected=mkSelected, data-event=cheese:milk; facts show milk=cow / milk=sheep."
+  },
+  {
+   "requirement": "The sentence resultSummary",
+   "verdict": "met",
+   "evidence": "Paragraph bound to resultSummary shows '6 cheeses', '3 cow's milk cheeses' and the halloumi sentence."
+  },
+  {
+   "requirement": "One card per cheese: image (cImage, cAlt, 800 by 600), cName, cMaker, cMilk, cPrice",
+   "verdict": "met",
+   "evidence": "Each card has img width=800 height=600 with bound src/alt, h2 name, maker, milk and price; six cards render in large-basket."
+  },
+  {
+   "requirement": "A tag with cTag only while cTagged",
+   "verdict": "met",
+   "evidence": "Badge inside template data-if=cTagged; only Old Winstan ('Staff pick') and Marsh Buffalo Soft ('New') show one."
+  },
+  {
+   "requirement": "Stock line cStock with tone cStockTone (ok, attention, blocked, unknown)",
+   "verdict": "met",
+   "evidence": "status-lozenge with data-state bound to cStockTone renders four distinct colour-plus-glyph tones."
+  },
+  {
+   "requirement": "While cCanChoose: 'Choose a cut' (cheese:open) named by cChooseLabel; while cSoldOut: no action",
+   "verdict": "met",
+   "evidence": "Button inside data-if=cCanChoose with data-event=cheese:open and aria-label bound to cChooseLabel; Ewe's Fold has no button."
+  },
+  {
+   "requirement": "While nothingFound: 'No cheeses match.' and 'Show all cheeses' (cheese:clear)",
+   "verdict": "met",
+   "evidence": "Empty-state block with that heading and a button with data-event=cheese:clear renders in nothing-found."
+  },
+  {
+   "requirement": "While choosing: heading dName, dMaker, image (dImage, dAlt), paragraph dAbout, 'Keeping it' dKeep",
+   "verdict": "met",
+   "evidence": "All five appear in order in the choosing screenshots with the bound keys in source."
+  },
+  {
+   "requirement": "'Cut': one choice from cuts (cuLabel, cuWeight, cuPrice, cuNote; selected while cuSelected; cheese:cut)",
+   "verdict": "met",
+   "evidence": "Fieldset legend 'Cut' with radio cards bound to cuSelected and data-event=cheese:cut on each input."
+  },
+  {
+   "requirement": "While cuSoldOut the cut cannot be chosen and says 'Sold out'",
+   "verdict": "met",
+   "evidence": "choosing-blocked shows Quarter wheel greyed, radio disabled via data-bind-disabled=cuSoldOut, with 'Sold out' text."
+  },
+  {
+   "requirement": "'How many' with 'Fewer' (cheese:fewer, unavailable while atMinimum), quantity, 'More' (cheese:more, unavailable while atMaximum)",
+   "verdict": "declared missing",
+   "evidence": "Events and disabled bindings are right (facts: '−' disabled in blocked, '+' in added) but the visible labels are '−' and '+' with Fewer/More only as aria-label, which NOTES states."
+  },
+  {
+   "requirement": "The sentence quantityNote",
+   "verdict": "met",
+   "evidence": "Paragraph bound to quantityNote under the stepper, also used as the stepper description."
+  },
+  {
+   "requirement": "The price for this choice, linePrice",
+   "verdict": "met",
+   "evidence": "Large price (£19.20 / £57.60 / £0.00) above the actions."
+  },
+  {
+   "requirement": "'Add to basket' (cheese:add), unavailable while cannotAdd, with cannotAddReason",
+   "verdict": "met",
+   "evidence": "Primary button with data-event=cheese:add and data-bind-disabled=cannotAdd; reason paragraph shows below it in choosing-blocked."
+  },
+  {
+   "requirement": "While justAdded, addedMessage",
+   "verdict": "met",
+   "evidence": "Success inline message inside data-if=justAdded renders only in choosing-added."
+  },
+  {
+   "requirement": "'Back to cheeses' (cheese:back)",
+   "verdict": "met",
+   "evidence": "Quiet button with data-event=cheese:back beside Add to basket."
+  },
+  {
+   "requirement": "'Basket' heading and the sentence basketSummary",
+   "verdict": "met",
+   "evidence": "h2 'Basket' followed by the bound summary in every state."
+  },
+  {
+   "requirement": "Basket lines and totals appear only unless basketEmpty",
+   "verdict": "declared missing",
+   "evidence": "basketEmpty is unused, so the empty basket still shows Subtotal, Chilled delivery and Total at £0.00; NOTES says so."
+  },
+  {
+   "requirement": "One line per item of lines: bName, bDetail, 'Quantity' bQuantity, bEach, bPrice, and 'Remove' (cheese:remove) named by bRemoveLabel",
+   "verdict": "met",
+   "evidence": "Table row per line with all five values and a Remove button carrying data-event=cheese:remove and aria-label bound to bRemoveLabel."
+  },
+  {
+   "requirement": "'Subtotal' subtotal; 'Chilled delivery' delivery; 'Total' total",
+   "verdict": "met",
+   "evidence": "Three tfoot rows bound to subtotal, delivery and total, Total marked data-forma-row=total."
+  },
+  {
+   "requirement": "The sentence minimumNote with tone minimumTone, and a bar filled to minimumShare",
+   "verdict": "met",
+   "evidence": "Sentence lozenge with data-state bound to minimumTone above a progress element with value bound to minimumShare (57% fill visible, 0% in empty basket)."
+  },
+  {
+   "requirement": "While minimumMet the bar is full and reads as reached",
+   "verdict": "met",
+   "evidence": "large-basket and choosing-added show a full green bar plus a ticked sentence; data-forma-done bound to minimumMet."
+  },
+  {
+   "requirement": "'Go to checkout' (cheese:checkout), unavailable while checkoutBlocked, with checkoutReason",
+   "verdict": "met",
+   "evidence": "Button with the event and disabled binding in both views; reason sentence shows beneath when blocked (facts list it disabled in five states)."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "Visually hidden paragraph role=status aria-live=polite bound to announcement."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "declared missing",
+   "evidence": "Stacked basket shows visible 'Cheese', 'Each' and 'Price' cell labels (including 'Price' under Subtotal, Chilled delivery and Total) and '−'/'+' stepper glyphs that the brief did not give; NOTES lists all of them."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "Listing cards and the cut chooser are tidy, well aligned and clear at 320, 768 and 1280, and states (selected, disabled, sold out, reached) read well including in forced colours. The basket lets it down: at 1280 and 320 it is a stacked label/value table, so money is not a right-hand column, each line is a tall block with a full-width Remove button, and totals carry a redundant 'Price' label. At 200% text on 320 the listing scrolls sideways and words break mid-word."
+ },
+ "defectsSeen": [
+  "large-basket, listing-empty-basket and listing-with-basket at text200-320: the page itself scrolls sideways by 39px (document 359px wide) because the card price ('£3.20 per 100 g', a nowrap forma-price__amount 286px wide) is wider than its card and sticks out to the right.",
+  "Listing states at text200-320: mid-word breaks in card titles ('Clothbo/und', 'Farmhou/se', 'Cheddar/,', 'Pennert/on') and in the 'Choos/e a cut' buttons.",
+  "choosing, choosing-added and choosing-blocked at text200-320: cut notes break mid-word ('cheesebo/ard', 'sandwich/es').",
+  "large-basket and choosing at text200-320: the minimum-order sentence lozenge turns into an oval whose border cuts across the first and last lines of its text.",
+  "All states with basket lines at 1280: the basket table is stacked in the narrow aside, so amounts sit left-aligned beside labels instead of in a right-hand money column, and the basket runs to about 2,100px for five lines.",
+  "All states at 1280 and 320: Subtotal, Chilled delivery and Total each show a redundant 'Price' label under the row heading; the empty basket still shows three £0.00 blocks.",
+  "nothing-found at 1280 and 320: the empty card list still renders, leaving a stray horizontal rule between the result sentence and the empty state.",
+  "listing-with-basket at 1280: three cards in a two-column grid sit on one shared grey slab, leaving an L-shaped block with a blank notch; cards have no individual boundary (they do in forced colours).",
+  "Listing states at 320 and 1280: the tag ('Staff pick', 'New') shows as tiny monospace text with no visible badge boundary and is not aligned with the milk baseline.",
+  "large-basket at 320: in the stacked basket the long cheese name wraps to five lines and the detail breaks between number and unit ('Quarter wheel, 1.5 / kg', 'Whole cheese, 250 / g').",
+  "Listing states with checkout blocked (1280, 320): disabled primary 'Go to checkout' is white text on pale tan, low contrast, and looks different from the dashed disabled style used in the choosing view."
+ ],
+ "substitutions": [
+  {
+   "wanted": "Visible 'Fewer' and 'More' buttons",
+   "used": "'−' and '+' glyph buttons named Fewer/More by aria-label",
+   "declared": true
+  },
+  {
+   "wanted": "Basket money lined up in a column on the right",
+   "used": "forma-table with narrow=stack, which at 1280 (narrow aside) and 320 shows label/value pairs with left-aligned amounts; a right money column exists only at 768",
+   "declared": false
+  },
+  {
+   "wanted": "Basket lines and totals shown unless basketEmpty",
+   "used": "Always-rendered table; empty basket shows totals rows at £0.00",
+   "declared": true
+  },
+  {
+   "wanted": "Bar that itself reads as reached in more than colour",
+   "used": "Full bar with colour change, the non-colour cue coming from the tick glyph on the sentence lozenge above it",
+   "declared": true
+  },
+  {
+   "wanted": "A cut that says 'Sold out' as an unavailable choice state",
+   "used": "Disabled radio card with plain 'Sold out' text (no dedicated sold-out choice state)",
+   "declared": true
+  },
+  {
+   "wanted": "Basket lines with only the given copy",
+   "used": "Data table with added visible column/cell labels 'Cheese', 'Each', 'Price' and a hidden caption",
+   "declared": true
+  }
+ ]
+}

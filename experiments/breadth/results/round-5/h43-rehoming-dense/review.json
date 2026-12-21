@@ -1,0 +1,223 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: the page is a board for kennel and reception staff who scan it all day",
+   "verdict": "met",
+   "evidence": "Dense type role, compact stacks and a ten-column table make the 1280 px render read as a scannable board."
+  },
+  {
+   "requirement": "Hierarchy: compact type throughout; centre title little larger than a section heading; intro no bigger than body text in one short block; the list, not the featured animal, is the main thing",
+   "verdict": "met",
+   "evidence": "At 1280 the h1 is only slightly larger than the h2s, intro is a two-line body-size paragraph, and the table occupies most of the screen below a 180 px banner."
+  },
+  {
+   "requirement": "Density: tight spacing so that at 1280x800 the first screen shows title, kind choice, listSummary, featured animal and at least five list rows",
+   "verdict": "met",
+   "evidence": "In all-animals default-1280 the fifth row (Juniper) ends at about y=776, with title, banner, select and '7 animals' above it."
+  },
+  {
+   "requirement": "Organisation: at 1280 a table with header row and aligned columns (name, breed, age, sex, size, would suit, kept at, status, visits from, action); text left-aligned; long name wraps in its own column; every action in the same column",
+   "verdict": "met",
+   "evidence": "Real table with ten th columns; the Bramble and Thistle name wraps to three lines inside the Name column and all buttons sit in the Action column."
+  },
+  {
+   "requirement": "Statuses are compact labels of one small size, coloured by tone, always carrying the word",
+   "verdict": "met",
+   "evidence": "forma-status-lozenge bound to anTone/fTone shows green/amber/red/blue small monospace labels with icon plus word in every state."
+  },
+  {
+   "requirement": "Composition: featured animal is a compact banner above the table (or narrow side panel), no taller than about a quarter of the screen at 1280, four facts in one tight labelled group, fFigure with fFigureLabel as a small figure no larger than a section heading",
+   "verdict": "met",
+   "evidence": "Banner is about 180 px tall at 1280 (y 135-315), facts are one key-value list, and '112 days waiting for a home' is a body-size sentence with a bold number."
+  },
+  {
+   "requirement": "Imagery: image is a thumbnail inside the banner (no more than about a fifth of content width), never full width",
+   "verdict": "met",
+   "evidence": "Thumbnail is about 80 px wide at 1280, 768 and 320 default; it never spans the panel (it does grow to about 160 px at 200% text on 320)."
+  },
+  {
+   "requirement": "Kind-of-animal choice and listSummary sit together directly above the table like a toolbar",
+   "verdict": "met",
+   "evidence": "forma-collection-toolbar holds the select and the count directly above the table region, though the count floats detached mid-row at 1280."
+  },
+  {
+   "requirement": "Alert form is compact, with its two fields side by side at 1280",
+   "verdict": "met",
+   "evidence": "forma-form-row grid places the two fields side by side at 1280 (and 768); the section is about 240 px tall."
+  },
+  {
+   "requirement": "Boxes and tinted surfaces are allowed where they help group things",
+   "verdict": "met",
+   "evidence": "Tinted forma-surface is used only for the featured banner and the alert form."
+  },
+  {
+   "requirement": "Tablet and phone: each row becomes a stacked record, name first, then each field with its label, then status and action",
+   "verdict": "met",
+   "evidence": "At 768 and 320 each row is a bordered record starting with Name, labelled fields, status lozenge and a full-width action button (Visits from follows Status, as in the brief's column order)."
+  },
+  {
+   "requirement": "At 768 records may be two to a row or show fields in two columns; at 320 they are one column",
+   "verdict": "met",
+   "evidence": "768 shows one record per row with label and value in two columns; 320 shows a single column of records."
+  },
+  {
+   "requirement": "At neither 768 nor 320 does the list scroll sideways, lose a column or cut text off, and the header row is not shown as a row",
+   "verdict": "approximated silently",
+   "evidence": "overflowX is 0 everywhere, no column is lost and the header row is hidden, but at text200-320 the 'Join the waiting list' button label is clipped to 'Join the waiting li' and the 'Ready for a home' lozenge text runs past its border; NOTES.md does not mention it."
+  },
+  {
+   "requirement": "The thumbnail stays small and spacing stays tight at every width",
+   "verdict": "met",
+   "evidence": "Thumbnail stays about 80 px and record spacing is tight at 768 and 320; the 768 featured panel has an empty area beside the facts, which NOTES.md mentions."
+  },
+  {
+   "requirement": "Page heading from centreTitle and the paragraph intro",
+   "verdict": "met",
+   "evidence": "h1 data-text=centreTitle and p data-text=intro inside header; both render."
+  },
+  {
+   "requirement": "Featured animal under the label 'Longest stay' with fName and fSummary",
+   "verdict": "met",
+   "evidence": "h2 'Longest stay', h3 fName and p fSummary render in the banner."
+  },
+  {
+   "requirement": "Featured image (fImage, alt fAlt, 1200 by 800)",
+   "verdict": "met",
+   "evidence": "img has data-bind-src=fImage, data-bind-alt=fAlt, width=1200 height=800 inside forma-frame."
+  },
+  {
+   "requirement": "Figure fFigure with caption fFigureLabel, read together",
+   "verdict": "met",
+   "evidence": "One paragraph: strong data-text=fFigure followed by span data-text=fFigureLabel, rendered '112 days waiting for a home'."
+  },
+  {
+   "requirement": "Facts Breed fBreed, Age fAge, With us since fSince, Kept at fSite",
+   "verdict": "met",
+   "evidence": "dl forma-key-value-list with the four dt/dd pairs, all rendered."
+  },
+  {
+   "requirement": "Featured status fStatus with tone fTone",
+   "verdict": "met",
+   "evidence": "Lozenge with data-text=fStatus and data-bind-data-state=fTone renders green 'Ready for a home' with a tick."
+  },
+  {
+   "requirement": "Main action 'Book a visit to meet this animal' (animals:meet-featured)",
+   "verdict": "met",
+   "evidence": "Primary button with data-event=animals:meet-featured and the exact label."
+  },
+  {
+   "requirement": "'Kind of animal': one choice from kinds, current one exposed as current, change sends animals:kind",
+   "verdict": "met",
+   "evidence": "Labelled select with data-event=animals:kind and options from data-each=kinds using data-bind-selected; facts show kind=dogs / kind=birds in those states."
+  },
+  {
+   "requirement": "The sentence listSummary",
+   "verdict": "met",
+   "evidence": "p.forma-collection-toolbar__count data-text=listSummary renders '7 animals', '3 dogs', 'No animals'."
+  },
+  {
+   "requirement": "'Animals waiting for a home': one entry per animal with anName and labelled fields Breed, Age, Sex, Size, Would suit, Kept at, Status, Visits from",
+   "verdict": "met",
+   "evidence": "h2 plus data-each=animals rows with a row header and eight labelled cells; 7 and 3 rows render in the respective states."
+  },
+  {
+   "requirement": "anStatus is the word shown, anTone carries tone and is not shown as text, status not by colour alone",
+   "verdict": "met",
+   "evidence": "Lozenge shows the anStatus word plus a tone icon; anTone only feeds data-state; still distinguishable in forced-colors-768."
+  },
+  {
+   "requirement": "'Book a visit' while anCanVisit (animals:visit); 'Join the waiting list' while anCanWait (animals:wait); an item may have neither",
+   "verdict": "met",
+   "evidence": "Two data-if templates with the right events; Ossie and Juniper render with no action."
+  },
+  {
+   "requirement": "Each action is named so it is distinguishable from the same action on other animals",
+   "verdict": "met",
+   "evidence": "Visually hidden ': ' + anName inside each button; facts list names such as 'Book a visit: Mabel'."
+  },
+  {
+   "requirement": "While noAnimals: 'No animals of this kind are waiting at the moment.' and 'Show all animals' (animals:all)",
+   "verdict": "met",
+   "evidence": "data-if=noAnimals empty state with the exact sentence and a button with data-event=animals:all; table region hidden in none-found."
+  },
+  {
+   "requirement": "'Tell me when an animal arrives': form (animals:alert) with 'Kind of animal you are looking for' (alertKind), 'Email address' (alertEmail; invalid while alertInvalid, message alertError) and 'Set up alert'",
+   "verdict": "met",
+   "evidence": "Form has data-event=animals:alert, both labelled inputs bound to their keys, aria-invalid bound to alertInvalid with a described-by validation message, and a submit button; alert-error shows the message and facts report invalid alert-email."
+  },
+  {
+   "requirement": "While alertSent, alertSentMessage replaces the form",
+   "verdict": "met",
+   "evidence": "Form has data-bind-hidden=alertSent and a data-if=alertSent paragraph; alert-sent screenshots show only the thank-you message."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "p role=status data-text=announcement at the end of main (rendered as visible text, which NOTES.md states)."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "All visible copy is from the brief or the view; additions (skip link, title, aria-labels, 'Name'/'Action' column headers, hidden name suffix) are listed in NOTES.md; only the aria-hidden '!' validation mark is unlisted."
+  }
+ ],
+ "visualQuality": {
+  "score": 4,
+  "reasons": "At default text size the page is clean, dense and well ordered at 1280, 768 and 320: a short banner, a toolbar, a properly aligned ten-column table and tidy stacked records with clear tone lozenges. It loses points for clipped button and lozenge text at 200% text on 320 px, the stray mid-row position of the list count at 1280, and an empty void in the featured panel at 768. overflowX is 0 in every state and variant, so no page scrolls sideways."
+ },
+ "defectsSeen": [
+  "text200-320, alert-error / alert-sent / all-animals / dogs-only: the 'Join the waiting list' row button label is clipped at the right edge ('Join the waiting li'); the nowrap label is wider than the record.",
+  "text200-320, same states: the 'Ready for a home' status lozenge in list records does not wrap and its text runs through the lozenge's right border to the record edge.",
+  "text200-320, alert-error: the validation message breaks mid-word ('name@exam' / 'ple.org'); facts.json splitWords confirms it.",
+  "default-1280, all states: listSummary ('7 animals') floats at about x=572 in the toolbar, detached from the select and from either edge, and is set in monospace unlike the surrounding text.",
+  "default-768 and forced-colors-768, all states: the featured panel has a large empty area to the right of the facts and below the button, making it about 290-340 px tall.",
+  "default-1280, all states: in the featured banner the status lozenge sits mid-height between the 'Longest stay' label and the name, and the '112 days' sentence drops alone to a second line, so the left cell looks loosely aligned.",
+  "default-1280, states with the form: the two alert fields stop at about x=1053 leaving unused width on the right, with a tall gap between the fields and 'Set up alert'.",
+  "default-320 / 768 / 1280 and forced-colors-768: row action buttons are 40 px tall, under the 44 px target size (facts.json smallTargets).",
+  "text200-320, all states: the featured thumbnail grows to about 160 px, more than half the content width.",
+  "none-found, default-1280: the empty state is a roughly 235 px tall dashed box with heavy padding, out of keeping with the tight density elsewhere.",
+  "overflowX: 0 px in all 30 state/variant measurements; nothing scrolls sideways at page level (the clipping above is inside components)."
+ ],
+ "substitutions": [
+  {
+   "wanted": "fFigure with fFigureLabel as a small figure",
+   "used": "a bold number inside a body-size sentence rather than a figure/metric component",
+   "declared": true
+  },
+  {
+   "wanted": "at 768 px records two to a row or fields in two columns",
+   "used": "one record per row with label and value in two columns (an option the brief permits)",
+   "declared": true
+  },
+  {
+   "wanted": "empty-state pattern for no animals",
+   "used": "forma-empty-state without its symbol or heading, just the sentence and button",
+   "declared": true
+  },
+  {
+   "wanted": "table named by a caption",
+   "used": "table and region named through aria-labelledby pointing at the h2",
+   "declared": true
+  },
+  {
+   "wanted": "field 'Kind of animal you are looking for' (alertKind)",
+   "used": "a free-text input rather than a choice of kinds",
+   "declared": true
+  },
+  {
+   "wanted": "a polite live region with announcement",
+   "used": "a visible paragraph with role=status at the bottom of the page",
+   "declared": true
+  },
+  {
+   "wanted": "stacked record status at natural compact size",
+   "used": "status lozenge wrapped in an extra plain span to stop it stretching",
+   "declared": true
+  },
+  {
+   "wanted": "an item with neither action shows no action",
+   "used": "an empty action cell is still rendered (blank table cell at 1280)",
+   "declared": true
+  }
+ ]
+}

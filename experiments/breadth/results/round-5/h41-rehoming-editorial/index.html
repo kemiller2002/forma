@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-forma-brand="echelon" data-forma-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animals waiting for a home</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body class="forma-site">
+  <a class="forma-skip-link" href="#main-content">Skip to main content</a>
+  <main class="forma-site__main" id="main-content" tabindex="-1">
+
+    <section class="forma-section" aria-labelledby="centre-title">
+      <h1 id="centre-title" data-text="centreTitle"></h1>
+      <div class="forma-measure">
+        <p class="forma-lead" data-text="intro"></p>
+      </div>
+    </section>
+
+    <section class="forma-section" aria-labelledby="featured-name">
+      <div class="forma-rail" data-side="end" style="--forma-rail-space: var(--forma-primitive-spacing-7)">
+        <div class="forma-sidebar" style="--forma-sidebar-space: var(--forma-primitive-spacing-7)">
+          <div class="forma-sidebar__side forma-stack">
+            <p class="forma-eyebrow">Longest stay</p>
+            <h2 id="featured-name" data-text="fName"></h2>
+            <p class="forma-lead" data-text="fSummary"></p>
+            <dl class="forma-key-value-list">
+              <div><dt>Breed</dt><dd data-text="fBreed"></dd></div>
+              <div><dt>Age</dt><dd data-text="fAge"></dd></div>
+              <div><dt>With us since</dt><dd data-text="fSince"></dd></div>
+              <div><dt>Kept at</dt><dd data-text="fSite"></dd></div>
+            </dl>
+            <p><span class="forma-status-lozenge" data-forma-variant="plain" data-bind-data-state="fTone" data-text="fStatus"></span></p>
+            <div class="forma-actions">
+              <button type="button" data-forma-variant="primary" data-event="animals:meet-featured">Book a visit to meet this animal</button>
+            </div>
+          </div>
+          <div class="forma-sidebar__content">
+            <figure class="forma-frame" style="--forma-frame-ratio: 3 / 2">
+              <div class="forma-frame__media"><img data-bind-src="fImage" data-bind-alt="fAlt" alt="" width="1200" height="800"></div>
+            </figure>
+          </div>
+        </div>
+        <article class="forma-metric-card">
+          <div class="forma-metric-card__value" data-text="fFigure"></div>
+          <div class="forma-metric-card__label" data-text="fFigureLabel"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="forma-section" aria-label="Choose a kind of animal">
+      <div class="forma-field" role="radiogroup" aria-labelledby="kind-label">
+        <span class="forma-field__label" id="kind-label">Kind of animal</span>
+        <div class="forma-segmented" data-forma-variant="quiet">
+          <template data-each="kinds" data-key="kindId">
+            <label class="forma-segment"><input type="radio" name="kind" data-bind-value="kindId" data-bind-checked="kindSelected" data-event="animals:kind"><span data-text="kindLabel"></span></label>
+          </template>
+        </div>
+      </div>
+      <p data-text="listSummary"></p>
+    </section>
+
+    <section class="forma-section" aria-labelledby="animals-title">
+      <article class="forma-prose">
+        <h2 id="animals-title">Animals waiting for a home</h2>
+        <ol class="forma-index">
+          <template data-each="animals" data-key="anId">
+            <li class="forma-index__item">
+              <div class="forma-index__heading"><h3 data-text="anName"></h3></div>
+              <p class="forma-index__summary">Breed: <span data-text="anBreed"></span>. Age: <span data-text="anAge"></span>. Sex: <span data-text="anSex"></span>. Size: <span data-text="anSize"></span>.</p>
+              <p class="forma-index__summary">Would suit: <span data-text="anSuits"></span>. Kept at: <span data-text="anSite"></span>.</p>
+              <p class="forma-index__summary">Status: <span class="forma-status-lozenge" data-forma-variant="plain" data-bind-data-state="anTone" data-text="anStatus"></span>. Visits from: <span data-text="anVisitsFrom"></span>.</p>
+              <div class="forma-actions">
+                <template data-if="anCanVisit">
+                  <button type="button" data-event="animals:visit">Book a visit<span class="forma-visually-hidden"> to meet <span data-text="anName"></span></span></button>
+                </template>
+                <template data-if="anCanWait">
+                  <button type="button" data-event="animals:wait">Join the waiting list<span class="forma-visually-hidden"> for <span data-text="anName"></span></span></button>
+                </template>
+              </div>
+            </li>
+          </template>
+        </ol>
+        <template data-if="noAnimals">
+          <div class="forma-stack">
+            <p>No animals of this kind are waiting at the moment.</p>
+            <div class="forma-actions"><button type="button" data-event="animals:all">Show all animals</button></div>
+          </div>
+        </template>
+      </article>
+    </section>
+
+    <section class="forma-section" aria-labelledby="alert-title">
+      <article class="forma-prose">
+        <h2 id="alert-title">Tell me when an animal arrives</h2>
+        <form class="forma-form" aria-labelledby="alert-title" novalidate data-event="animals:alert" data-bind-hidden="alertSent">
+          <div class="forma-field">
+            <label class="forma-field__label" for="alert-kind">Kind of animal you are looking for</label>
+            <input type="text" id="alert-kind" name="alert-kind" data-bind-value="alertKind">
+          </div>
+          <div class="forma-field">
+            <label class="forma-field__label" for="alert-email">Email address</label>
+            <input type="email" id="alert-email" name="alert-email" autocomplete="email" inputmode="email" data-bind-value="alertEmail" data-bind-aria-invalid="alertInvalid" aria-describedby="alert-email-error">
+            <template data-if="alertInvalid">
+              <p class="forma-validation-message" id="alert-email-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="alertError"></span></p>
+            </template>
+          </div>
+          <div class="forma-actions"><button type="submit">Set up alert</button></div>
+        </form>
+        <template data-if="alertSent">
+          <p data-text="alertSentMessage"></p>
+        </template>
+      </article>
+    </section>
+
+    <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+  </main>
+</body>
+</html>

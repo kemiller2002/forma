@@ -1,6 +1,6 @@
 {
   "schema": "forma.coverage-matrix/1",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "updated": "2026-12-21",
   "statuses": [
     "not tested",
@@ -45,9 +45,9 @@
       "id": "commerce-catalog",
       "archetype": "Commerce/catalog",
       "representativeTest": "Product discovery, configurable detail and cart summary",
-      "status": "passed with gaps",
-      "scope": "Holdout H27, round 4 (third brief; H6 and H17 failed): 38 of 41 requirements met, no page overflow, 0 axe violations. Price and quantity stepper used. Declared missing: achieved look for a complete progress bar. Basket table scrolls inside itself at 200% text on a phone (Forma defect).",
-      "evidence": "experiments/breadth/results/round-4/REPORT.md",
+      "status": "failed",
+      "scope": "Holdout H37, round 5 (fourth brief; H27 passed with gaps): 35 of 39 met; the page scrolls sideways at 200% text on a phone because a no-wrap price is wider than its card; basket money loses its right-hand column when the table stacks (approximated silently).",
+      "evidence": "experiments/breadth/results/round-5/REPORT.md",
       "workItem": "WI-0087"
     },
     {
@@ -55,26 +55,26 @@
       "archetype": "Dashboard/analytics",
       "representativeTest": "KPI overview, chart, table, time and filter context",
       "status": "failed",
-      "scope": "Holdout H24, round 4 (third brief; H14 passed with gaps): 24 of 30 met; one requirement approximated silently (figures break one character per line in stacked table cells at 320 px, a Forma defect). Meter and bar column used; no chart and no target marker (declared).",
-      "evidence": "experiments/breadth/results/round-4/REPORT.md",
+      "scope": "Holdout H34, round 5 (fourth brief): the gate passed the page with 0 errors but the ready states render blank under Limen, because a page-level key is bound inside a repeated item and the checker does not check key scope. A second-model replica of the same brief passed with gaps (27 of 31 met). No chart (declared).",
+      "evidence": "experiments/breadth/results/round-5/REPORT.md",
       "workItem": "WI-0087"
     },
     {
       "id": "administrative-data",
       "archetype": "Administrative/data-heavy",
       "representativeTest": "Searchable, sortable collection with inline detail and bulk selection",
-      "status": "failed",
-      "scope": "Holdout H25, round 4 (third brief; H2 and H15 failed): 40 of 46 met, no page overflow; four approximated silently (status labels and references break mid-word in squeezed columns, a Forma defect; alert tone not styled). Row detail used. No partly selected select-all (declared).",
-      "evidence": "experiments/breadth/results/round-4/REPORT.md",
+      "status": "passed with gaps",
+      "scope": "Holdout H35, round 5 (fourth brief; H2, H15 and H25 failed): 32 of 37 met, nothing approximated silently, no overflow, 0 axe violations, 300 rows rendered. Declared missing: exposed partly selected state, alert icon by tone, a reason for every blocked action, usable 300-row list on a phone. A second-model replica of the same brief failed (4 approximated silently), so the result is not stable.",
+      "evidence": "experiments/breadth/results/round-5/REPORT.md",
       "workItem": "WI-0087"
     },
     {
       "id": "forms-assessment",
       "archetype": "Forms/assessment",
       "representativeTest": "Multi-step form with conditional fields and validation",
-      "status": "passed with gaps",
-      "scope": "Holdout H26, round 4 (third brief; H3 and H16 failed): 37 of 38 met, no overflow. Input affix used. Declared missing: a step list with done, current and to-do that binds to a true/false value and shows every step on a phone.",
-      "evidence": "experiments/breadth/results/round-4/REPORT.md",
+      "status": "failed",
+      "scope": "Holdout H36, round 5 (fourth brief; H26 passed with gaps): 37 of 38 met, but an email address in an error-summary link breaks mid-word at 320 px at default text size (a round-4 defect seen again). A repeat by the same model failed the same way.",
+      "evidence": "experiments/breadth/results/round-5/REPORT.md",
       "workItem": "WI-0087"
     },
     {
@@ -99,18 +99,18 @@
       "id": "scheduling-calendar",
       "archetype": "Scheduling/calendar",
       "representativeTest": "Agenda and date-range selection with dense events",
-      "status": "passed with gaps",
-      "scope": "Holdout H28, round 4 (third brief; H9 and H18 failed): 32 of 34 met, no overflow. Agenda used. Declared missing: tone on a note; a button that changes label while busy.",
-      "evidence": "experiments/breadth/results/round-4/REPORT.md",
+      "status": "failed",
+      "scope": "Holdout H38, round 5 (fourth brief; H28 passed with gaps): 39 of 45 met, no overflow; one requirement approximated silently (the band is not the strongest text of an entry). Declared missing: warning flag binding, a button unavailable while busy, bad news in more than a glyph.",
+      "evidence": "experiments/breadth/results/round-5/REPORT.md",
       "workItem": "WI-0087"
     },
     {
       "id": "workflow-diagram-editor",
       "archetype": "Workflow/diagram/editor",
       "representativeTest": "Connected workflow with inspector and semantic editing controls",
-      "status": "passed with gaps",
-      "scope": "Holdout H29, round 4 (third brief; H10 and H19 failed): 31 of 36 met, no overflow. Fork and current step used. Declared missing: more than three step kinds, steps grouped under a branch, branches rejoining. Page had no gutter (no page frame used).",
-      "evidence": "experiments/breadth/results/round-4/REPORT.md",
+      "status": "failed",
+      "scope": "Holdout H39, round 5 (fourth brief; H29 passed with gaps): 34 of 41 met; the \"Take this path\" buttons never render because a page-level key sits inside a repeated item (gate passed it). Procedure column squeezed to 100 to 175 px at 768 px and at 200% text; no page margin. A second-model replica failed on the same key.",
+      "evidence": "experiments/breadth/results/round-5/REPORT.md",
       "workItem": "WI-0087"
     },
     {
@@ -127,8 +127,8 @@
       "archetype": "Game/specialized interaction",
       "representativeTest": "Aevor Virtual card hand, encounter, resources and dice result",
       "status": "failed",
-      "scope": "Holdout H30, round 4 (third brief; H12 and H20 failed): 33 of 40 met, no overflow; two approximated silently (table caption and figures break per letter; tiles do not read as game pieces). Toggle tile used. Round tile, lifted look and distinct taken and blocked looks declared missing. Not Aevor Virtual: FCR-005 not started.",
-      "evidence": "experiments/breadth/results/round-4/REPORT.md",
+      "scope": "Holdout H40, round 5 (fourth brief; H12, H20 and H30 failed): 32 of 38 met; two approximated silently (tiles are about 50 px with 13 px numbers on a phone; the page reads as a document, not a game). The checker refused the documented tile-count property. Held, yours and turned-over tile looks declared missing. Not Aevor Virtual: FCR-005 not started.",
+      "evidence": "experiments/breadth/results/round-5/REPORT.md",
       "workItem": "WI-0087"
     },
     {
@@ -161,8 +161,8 @@
   ],
   "visualDiversity": {
     "requirement": "FCR-R49",
-    "status": "partly shown",
-    "scope": "Holdouts H31 to H33, round 4: one brief in three directions and three brands. Pairs substantially different on 4, 7 and 4 of 7 dimensions (4 needed); direction match 4, 4, 4. H31 and H32 passed with gaps; H33 failed on one overflowing render of 325.",
-    "evidence": "experiments/breadth/results/round-4/REPORT.md"
+    "status": "not shown",
+    "scope": "Holdouts H41 to H43, round 5: one brief in three directions and three brands. Pairs substantially different on 3, 7 and 4 of 7 dimensions (4 needed); direction match 4, 3, 5. H41 passed with gaps; H42 and H43 failed as holdouts. The reviewer still judges them three visibly different designs. Round 4 was partly shown.",
+    "evidence": "experiments/breadth/results/round-5/REPORT.md"
   }
 }

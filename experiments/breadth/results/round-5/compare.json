@@ -1,0 +1,139 @@
+{
+ "pairs": [
+  {
+   "pair": "H41-H42",
+   "dimensions": {
+    "visual hierarchy": {
+     "rating": "substantially different",
+     "evidence": "H41's title is a three-line display heading roughly 95 px tall per line and the featured name is a second large heading, while H42's title is about 22 px and the featured name is bold body-size text, so importance is carried by size in one and by order and rules in the other."
+    },
+    "typography": {
+     "rating": "substantially different",
+     "evidence": "H41 shows at least five sizes (display title, large lead and standfirst, featured name, section headings, small uppercase kicker and caption, a display numeral '112'); H42 keeps to about three near-equal sizes with the figure as a bold number in a body-size line."
+    },
+    "composition": {
+     "rating": "substantially different",
+     "evidence": "At 1280 H41 is anchored to the left edge with a narrow text column, a wider image and a figure box in a third column and the list stopping at about 60% width; H42 is one centred column about 720 px wide with equal empty margins either side."
+    },
+    "density": {
+     "rating": "somewhat different",
+     "evidence": "Both are airy single-flow pages, but H41 is 4075 px tall at 1280 with large gaps between sections and H42 is 2794 px with moderate, even gaps."
+    },
+    "imagery": {
+     "rating": "somewhat different",
+     "evidence": "Same single illustration in both, placed in the featured block; H41 shows it about 505 px wide as the main object of the first screens, H42 about 190 px wide tucked under the summary."
+    },
+    "information organisation": {
+     "rating": "somewhat different",
+     "evidence": "Both lists are name-led entries with inline 'Label: value' text separated by hairline rules, the same segmented kind chooser and the same ruled facts list; they differ in the per-animal action (outlined button vs underlined text link), the chooser sitting before vs after the list heading, and H42 boxing the chooser in a fieldset."
+    },
+    "responsive reflow": {
+     "rating": "somewhat different",
+     "evidence": "H41 goes from three columns at 1280 to text plus figure with the image dropped below at 768 to a full-width image with the figure under it at 320; H42 keeps the same column at all widths and only narrows, and both stack the kind chooser into the same vertical list at 320."
+    }
+   }
+  },
+  {
+   "pair": "H41-H43",
+   "dimensions": {
+    "visual hierarchy": {
+     "rating": "substantially different",
+     "evidence": "H41 leads with a huge title and a featured animal that fills the first screen; H43 has a small title and the ten-column table is the dominant object, with the featured animal reduced to a tinted strip."
+    },
+    "typography": {
+     "rating": "substantially different",
+     "evidence": "H41 runs from about 95 px display type down to an uppercase kicker; H43 is compact near-uniform small text with bold column headers and small monospaced status labels, and '112' is only a bold body-size number."
+    },
+    "composition": {
+     "rating": "substantially different",
+     "evidence": "H41 is a left-anchored asymmetric spread with the right 40% of the page mostly empty below the feature; H43 fills the full 1250 px width with a horizontal banner, a full-width table and a two-field form row."
+    },
+    "density": {
+     "rating": "substantially different",
+     "evidence": "At 1280 H43 fits the whole page in 1149 px and shows five table rows in the first 800 px; H41 needs 4075 px and its first 800 px shows only the title, lead and the top of the feature."
+    },
+    "imagery": {
+     "rating": "substantially different",
+     "evidence": "H41's image is about 505 px wide and the dominant picture; H43's is an 80 px thumbnail inside the banner at every width."
+    },
+    "information organisation": {
+     "rating": "substantially different",
+     "evidence": "H41 is a prose reading list with inline labels, a word-with-mark status and a segmented chooser; H43 is a table with a header row and aligned columns, boxed status labels with a tone bar, a select as the chooser beside the count like a toolbar, and tinted panels around feature and form."
+    },
+    "responsive reflow": {
+     "rating": "substantially different",
+     "evidence": "H41 stacks its feature columns and keeps the list as prose at every width; H43 turns each table row into a bordered label/value record with a full-width action button at 768 and 320 and collapses the form from two fields side by side to one column."
+    }
+   }
+  },
+  {
+   "pair": "H42-H43",
+   "dimensions": {
+    "visual hierarchy": {
+     "rating": "somewhat different",
+     "evidence": "Both have the same small title and small grey intro, but H42 gives every section equal weight down one column, while H43 makes the table the main object and pulls the eye with tinted panels, a filled purple action and boxed status labels."
+    },
+    "typography": {
+     "rating": "same apart from colour and typeface",
+     "evidence": "Title, section headings, body and bold animal names appear at the same sizes and weights in both pages (about 22 px serif headings over about 15 px sans text); the only added treatment in H43 is the small monospaced status label and count."
+    },
+    "composition": {
+     "rating": "substantially different",
+     "evidence": "H42 is one centred 720 px column with about 280 px empty either side at 1280; H43 runs edge to edge with the feature laid out horizontally in three groups and the form fields side by side."
+    },
+    "density": {
+     "rating": "substantially different",
+     "evidence": "H43's whole page is 1149 px tall at 1280 against 2794 px for H42; H42 spends about 190 px per animal with clear space around each group, H43 about 50 to 60 px per row."
+    },
+    "imagery": {
+     "rating": "somewhat different",
+     "evidence": "Both treat the image as small and secondary; H42's is about 190 px wide on its own line under the summary, H43's an 80 px thumbnail beside the name inside the tinted banner."
+    },
+    "information organisation": {
+     "rating": "substantially different",
+     "evidence": "H42 lists animals as unboxed rows of inline 'Label: value' text with a text-link action and plain coloured-word statuses and a segmented chooser; H43 uses a ten-column table with header row, outlined buttons in one action column, boxed status labels, a select chooser and tinted surfaces."
+    },
+    "responsive reflow": {
+     "rating": "substantially different",
+     "evidence": "H42 is the same column from 1280 to 320 with fields simply wrapping; H43 changes structure, from table to bordered label/value records, from horizontal banner to stacked banner, and from two form fields in a row to one column."
+    }
+   }
+  }
+ ],
+ "directionMatch": [
+  {
+   "page": "H41",
+   "score": 4,
+   "reasons": "Met: the title is far more than three times body size and clearly the largest text, the lead is larger than body and under two thirds of the width, the image column (about 505 px) is over 1.5 times the text column (about 290 px), the list is a one-column reading list narrower than the page with names as headings, thin rules, no boxes or pictures, and status is a coloured word with a small mark; the 320 px order is as asked. Missed or weak: the pull figure '112' is visibly smaller than the featured name 'Hobnob' (intent: at least as large) and sits in an outlined box, and the image is short beside a much taller text column so the featured animal's picture is not really the dominant thing on the first screen, which the oversized title mostly fills."
+  },
+  {
+   "page": "H42",
+   "score": 3,
+   "reasons": "Met: about three text sizes with the title well under twice body size, a single calm column with wide margins at 1280, an image under a third of the content width placed below the title, the figure and caption as one short line, plain rule-separated rows with a text-weight action, and only the main action filled. Missed: the kind-of-animal choice sits inside an outlined fieldset box and at 320 px becomes a tall boxed vertical stack rather than a light wrapping row (intent: no boxes anywhere; wraps onto a second line); statuses are coloured green, amber, blue and red (intent: one accent only, nothing else coloured); and at 768 px the side margins are only about 30 px, not wide."
+  },
+  {
+   "page": "H43",
+   "score": 5,
+   "reasons": "Met: compact type with a small title and body-size intro; at 1280 the first 800 px shows the title, featured banner, chooser with the count beside it and five table rows; the list is a table with a header row and all ten named columns, the long name wraps in its own column and every action sits in one column; the banner is about 180 px tall with an 80 px thumbnail and a body-size figure; form fields are side by side at 1280; at 768 and 320 rows become labelled stacked records with no header row and no sideways scroll. Small blemishes: the banner grows to about 300 px with uneven empty space at 768, and a stray status line ('Alert set up', 'No animals of this kind') shows under the form."
+  }
+ ],
+ "expressive": {
+  "offCentreUnequalColumns": {
+   "achieved": true,
+   "evidence": "At 1280 the feature text column runs from about x=51 to 340 (about 290 px) and the image from about 388 to 893 (about 505 px, roughly 1.7 times wider); the pair starts at the left page margin and is not centred. The text column is much taller than the image, leaving a blank area under the picture."
+  },
+  "wideEmptyMargin": {
+   "achieved": true,
+   "evidence": "The text-and-image pair ends at about x=893 of 1280, and the title, lead, list and form all stop between about 650 and 880 px, so the right 30 to 40% of the page is empty except for the pull-figure box in the feature row. Within the feature row itself the figure box extends to the right edge, so the empty margin is clearest below it."
+  },
+  "pullFigureApart": {
+   "achieved": true,
+   "evidence": "'112' with the caption 'days waiting for a home' sits alone in a hairline box in a third column to the right of the image (about x=941 to 1228), separated by a gap of about 48 px and not in line with the facts; it does not overlap the image, and the numeral is somewhat smaller than the featured name."
+  },
+  "readingOrder": {
+   "achieved": true,
+   "evidence": "At 320 px the page runs title, lead paragraph, featured animal (kicker, name, summary, facts, status, action, full-width image, figure box), 'Kind of animal' chooser and count, 'Animals waiting for a home' list, then the alert form."
+  }
+ },
+ "overall": "These are three visibly different designs, not one design recoloured. H41 (large-type asymmetric spread) and H43 (edge-to-edge table board) differ on every dimension, and both differ from H42 in composition, density and list structure. The weakest separation is around H42: it shares its type scale and heading treatment with H43, and its rule-separated inline-label list, segmented chooser and facts list are the same idiom as H41's, so it reads partly as a quieter, centred H41. H42 is also the page that least fully carries out its own brief (boxed chooser, multi-coloured statuses, thin margins at 768)."
+}
