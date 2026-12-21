@@ -1,0 +1,64 @@
+{
+  "view": {
+    "emptyConversation": "boolean",
+    "hasTurns": "boolean",
+    "turns": {
+      "list": {
+        "tId": "text",
+        "tFromUser": "boolean",
+        "tAuthor": "text",
+        "tTime": "text",
+        "tBody": "text",
+        "tPending": "boolean",
+        "tProgress": "text",
+        "tFailed": "boolean",
+        "tError": "text"
+      }
+    },
+    "suggestions": {
+      "list": {
+        "sgId": "text",
+        "sgLabel": "text"
+      }
+    },
+    "hasReferences": "boolean",
+    "references": {
+      "list": {
+        "rfId": "text",
+        "rfNumber": "text",
+        "rfTitle": "text",
+        "rfSource": "text",
+        "rfHref": "text"
+      }
+    },
+    "working": "boolean",
+    "steps": {
+      "list": {
+        "stId": "text",
+        "stLabel": "text",
+        "stState": "text"
+      }
+    },
+    "reviewNeeded": "boolean",
+    "reviewTitle": "text",
+    "reviewSummary": "text",
+    "changes": {
+      "list": {
+        "chId": "text",
+        "chFile": "text",
+        "chSummary": "text"
+      }
+    },
+    "draft": "text",
+    "sending": "boolean",
+    "announcement": "text"
+  },
+  "events": {
+    "chat:suggest": {},
+    "chat:retry": {},
+    "chat:stop": {},
+    "chat:approve": {},
+    "chat:reject": {},
+    "chat:send": {}
+  }
+}

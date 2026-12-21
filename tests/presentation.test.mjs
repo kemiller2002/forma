@@ -284,3 +284,9 @@ test("FCR-002 HelixNote sign-in: start-up, session check and signed-out states c
   assert.ok(mutated('href-from="loginGoogleUrl"', 'href-from="loginGitHubUrl"').includes("FORMA-P034"));
   assert.ok(mutated('max="28rem"', 'max="28rem; position: fixed"').includes("FORMA-P004"));
 });
+
+test("check reports a missing input as FORMA-P045 instead of crashing", () => {
+  const result = run(["check", path.join(workspace(), "absent.html"), ...trust(f1Policy)]);
+  assert.deepEqual(result.ids, ["FORMA-P045"]);
+  assert.equal(result.code, 3);
+});

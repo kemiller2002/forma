@@ -104,7 +104,13 @@ let private runCheck (args: Args) : int =
     match trust args with
     | None -> eprintfn "%s" usage; 2
     | Some(ctx, pins) ->
-        let findings = args.Positional |> List.collect (fun path -> if Directory.Exists path then checkDirectory ctx path else checkFile ctx path)
+        let missing (path: string) =
+            [ finding "FORMA-P045" Error (origin path) "" "presentation-policy/1#inputs" (sprintf "Input '%s' does not exist." path) "Write the file first, or correct the path." ]
+        let check (path: string) =
+            if Directory.Exists path then checkDirectory ctx path
+            elif File.Exists path then checkFile ctx path
+            else missing path
+        let findings = args.Positional |> List.collect check
         emit args (pins @ findings)
 
 let private assetElements (policy: Policy) (nodes: Node list) : Node list =

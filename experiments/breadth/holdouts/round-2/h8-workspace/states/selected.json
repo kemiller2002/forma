@@ -1,0 +1,103 @@
+{
+  "alertActive": false,
+  "alertMessage": "",
+  "tabOpen": true,
+  "tabMine": false,
+  "tabResolved": false,
+  "countOpen": "5",
+  "countMine": "1",
+  "countResolved": "38",
+  "queueEmpty": false,
+  "incidents": [
+    {
+      "iId": "INC-4412",
+      "iRef": "INC-4412",
+      "iTitle": "Checkout latency above 2 seconds in eu-west",
+      "iService": "checkout-api",
+      "iSeverity": "Critical",
+      "iAge": "12 min",
+      "iOwner": "Unassigned",
+      "iSelected": true,
+      "iUnread": false
+    },
+    {
+      "iId": "INC-4409",
+      "iRef": "INC-4409",
+      "iTitle": "Partner export queue is not draining",
+      "iService": "partner-export",
+      "iSeverity": "High",
+      "iAge": "48 min",
+      "iOwner": "Dana Whitfield",
+      "iSelected": false,
+      "iUnread": false
+    },
+    {
+      "iId": "INC-4407",
+      "iRef": "INC-4407",
+      "iTitle": "Password reset emails delayed",
+      "iService": "notifications",
+      "iSeverity": "Medium",
+      "iAge": "2 h",
+      "iOwner": "You",
+      "iSelected": false,
+      "iUnread": false
+    },
+    {
+      "iId": "INC-4401",
+      "iRef": "INC-4401",
+      "iTitle": "Search index rebuild failed on the nightly run for the archived-documents collection",
+      "iService": "search",
+      "iSeverity": "Low",
+      "iAge": "9 h",
+      "iOwner": "Rahul Subramaniam",
+      "iSelected": false,
+      "iUnread": false
+    },
+    {
+      "iId": "INC-4398",
+      "iRef": "INC-4398",
+      "iTitle": "Certificate for status page expires in 6 days",
+      "iService": "edge",
+      "iSeverity": "Low",
+      "iAge": "1 d",
+      "iOwner": "Unassigned",
+      "iSelected": false,
+      "iUnread": false
+    }
+  ],
+  "hasSelection": true,
+  "noSelection": false,
+  "dRef": "INC-4412",
+  "dTitle": "Checkout latency above 2 seconds in eu-west",
+  "dSeverity": "Critical",
+  "dService": "checkout-api",
+  "dStarted": "Today, 09:41",
+  "dOwner": "Unassigned",
+  "dSummary": "p95 latency for POST /checkout has been above 2,000 ms for 12 minutes in eu-west. Other regions are normal.",
+  "dMine": false,
+  "timeline": [
+    {
+      "tlId": "1",
+      "tlTime": "09:41",
+      "tlWho": "Monitor",
+      "tlText": "p95 latency crossed 2,000 ms in eu-west."
+    },
+    {
+      "tlId": "2",
+      "tlTime": "09:44",
+      "tlWho": "Dana Whitfield",
+      "tlText": "Rolled back the 09:30 deploy. No change yet."
+    },
+    {
+      "tlId": "3",
+      "tlTime": "09:52",
+      "tlWho": "Monitor",
+      "tlText": "Error rate 1.8% and rising."
+    }
+  ],
+  "confirmingResolve": false,
+  "resolveNote": "",
+  "resolveNoteInvalid": false,
+  "resolveNoteError": "",
+  "announcement": ""
+}

@@ -1,0 +1,59 @@
+{
+  "view": {
+    "menuOpen": "boolean",
+    "menuClosed": "boolean",
+    "menuLinks": {
+      "list": {
+        "mlId": "text",
+        "mlLabel": "text",
+        "mlHref": "text",
+        "mlCurrent": "boolean"
+      }
+    },
+    "offline": "boolean",
+    "stepLabel": "text",
+    "stageFind": "boolean",
+    "stageChoose": "boolean",
+    "stageDone": "boolean",
+    "postcode": "text",
+    "postcodeInvalid": "boolean",
+    "postcodeError": "text",
+    "finding": "boolean",
+    "foundSummary": "text",
+    "addresses": {
+      "list": {
+        "adId": "text",
+        "adLabel": "text",
+        "adSelected": "boolean"
+      }
+    },
+    "bins": {
+      "list": {
+        "bnId": "text",
+        "bnLabel": "text",
+        "bnSelected": "boolean"
+      }
+    },
+    "chooseInvalid": "boolean",
+    "chooseError": "text",
+    "cannotReport": "boolean",
+    "sending": "boolean",
+    "failed": "boolean",
+    "failureMessage": "text",
+    "phoneLabel": "text",
+    "phoneHref": "text",
+    "reference": "text",
+    "confirmation": "text",
+    "nextCollection": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "self:menu-open": {},
+    "self:menu-close": {},
+    "self:find": {},
+    "self:report": {},
+    "self:back": {},
+    "self:retry": {},
+    "self:restart": {}
+  }
+}

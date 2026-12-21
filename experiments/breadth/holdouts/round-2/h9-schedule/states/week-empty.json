@@ -1,0 +1,39 @@
+{
+  "weekLabel": "28 December 2026 to 3 January 2027",
+  "weekSummary": "No bookings",
+  "loading": false,
+  "ready": true,
+  "weekEmpty": true,
+  "entries": [],
+  "rooms": [
+    {
+      "rmId": "",
+      "rmLabel": "Choose a room"
+    },
+    {
+      "rmId": "fen",
+      "rmLabel": "Fen (4 people)"
+    },
+    {
+      "rmId": "harbour",
+      "rmLabel": "Harbour (12 people)"
+    },
+    {
+      "rmId": "lantern",
+      "rmLabel": "Lantern (8 people, video)"
+    }
+  ],
+  "bookTitle": "",
+  "bookRoom": "",
+  "bookFrom": "",
+  "bookUntil": "",
+  "bookStart": "",
+  "bookEnd": "",
+  "rangeInvalid": false,
+  "rangeError": "",
+  "checked": false,
+  "available": false,
+  "availabilityMessage": "",
+  "cannotBook": true,
+  "announcement": ""
+}

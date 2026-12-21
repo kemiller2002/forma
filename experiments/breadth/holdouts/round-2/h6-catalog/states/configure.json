@@ -1,0 +1,165 @@
+{
+  "browsing": false,
+  "configuring": true,
+  "query": "",
+  "category": "all",
+  "sortOrder": "popular",
+  "resultCount": "6 products",
+  "noResults": false,
+  "categories": [
+    {
+      "catId": "all",
+      "catLabel": "All notebooks"
+    },
+    {
+      "catId": "field",
+      "catLabel": "Field"
+    },
+    {
+      "catId": "desk",
+      "catLabel": "Desk"
+    },
+    {
+      "catId": "sketch",
+      "catLabel": "Sketch"
+    }
+  ],
+  "products": [
+    {
+      "pId": "p1",
+      "pName": "Field notebook, dot grid",
+      "pPrice": "£14.00",
+      "pImage": "assets/media/product-1.svg",
+      "pAlt": "Field notebook, dot grid",
+      "pRating": "4.6 out of 5, 212 reviews",
+      "pHasBadge": true,
+      "pBadge": "New",
+      "pOut": false
+    },
+    {
+      "pId": "p2",
+      "pName": "Field notebook, ruled",
+      "pPrice": "£14.00",
+      "pImage": "assets/media/product-2.svg",
+      "pAlt": "Field notebook, ruled",
+      "pRating": "4.4 out of 5, 180 reviews",
+      "pHasBadge": false,
+      "pBadge": "",
+      "pOut": false
+    },
+    {
+      "pId": "p3",
+      "pName": "Surveyor's waterproof notebook with pencil loop and elastic closure",
+      "pPrice": "£22.50",
+      "pImage": "assets/media/product-3.svg",
+      "pAlt": "Surveyor's waterproof notebook with pencil loop and elastic closure",
+      "pRating": "4.9 out of 5, 1,048 reviews",
+      "pHasBadge": true,
+      "pBadge": "Best seller",
+      "pOut": false
+    },
+    {
+      "pId": "p4",
+      "pName": "Pocket sketchbook",
+      "pPrice": "£9.00",
+      "pImage": "assets/media/product-4.svg",
+      "pAlt": "Pocket sketchbook",
+      "pRating": "4.1 out of 5, 37 reviews",
+      "pHasBadge": false,
+      "pBadge": "",
+      "pOut": true
+    },
+    {
+      "pId": "p5",
+      "pName": "Desk ledger, A4",
+      "pPrice": "£31.00",
+      "pImage": "assets/media/product-5.svg",
+      "pAlt": "Desk ledger, A4",
+      "pRating": "4.7 out of 5, 64 reviews",
+      "pHasBadge": false,
+      "pBadge": "",
+      "pOut": false
+    },
+    {
+      "pId": "p6",
+      "pName": "Reporter's pad, pack of 3",
+      "pPrice": "£11.50",
+      "pImage": "assets/media/product-6.svg",
+      "pAlt": "Reporter's pad, pack of 3",
+      "pRating": "No reviews yet",
+      "pHasBadge": false,
+      "pBadge": "",
+      "pOut": false
+    }
+  ],
+  "cName": "Surveyor's waterproof notebook with pencil loop and elastic closure",
+  "cPrice": "£22.50",
+  "cDescription": "Stone paper that takes pencil in the rain. 96 pages, sewn binding, rounded corners.",
+  "cImage": "assets/media/product-3.svg",
+  "cAlt": "A grey notebook with an orange elastic band",
+  "sizes": [
+    {
+      "szId": "a6",
+      "szLabel": "A6",
+      "szSelected": false,
+      "szUnavailable": false
+    },
+    {
+      "szId": "a5",
+      "szLabel": "A5",
+      "szSelected": true,
+      "szUnavailable": false
+    },
+    {
+      "szId": "a4",
+      "szLabel": "A4",
+      "szSelected": false,
+      "szUnavailable": true
+    }
+  ],
+  "colours": [
+    {
+      "coId": "moss",
+      "coLabel": "Moss",
+      "coSelected": false
+    },
+    {
+      "coId": "slate",
+      "coLabel": "Slate",
+      "coSelected": true
+    },
+    {
+      "coId": "rust",
+      "coLabel": "Rust",
+      "coSelected": false
+    }
+  ],
+  "quantity": "2",
+  "quantityAtMinimum": false,
+  "cannotAdd": false,
+  "cannotAddReason": "",
+  "added": false,
+  "addedMessage": "",
+  "basketEmpty": false,
+  "basketCount": "3 items",
+  "lines": [
+    {
+      "lnId": "l1",
+      "lnName": "Field notebook, dot grid",
+      "lnOptions": "A5, Moss",
+      "lnQuantity": "Quantity 2",
+      "lnPrice": "£28.00"
+    },
+    {
+      "lnId": "l2",
+      "lnName": "Desk ledger, A4",
+      "lnOptions": "A4, Slate",
+      "lnQuantity": "Quantity 1",
+      "lnPrice": "£31.00"
+    }
+  ],
+  "subtotal": "£59.00",
+  "shipping": "£3.95",
+  "total": "£62.95",
+  "announcement": ""
+}

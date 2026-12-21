@@ -1,0 +1,124 @@
+{
+  "encounterTitle": "The Reef Warden",
+  "encounterText": "A barnacled sentinel blocks the channel. It does not look like it wants to talk.",
+  "roundLabel": "Round 3, your turn",
+  "foeName": "Reef Warden",
+  "foeHealth": "14 of 20 health",
+  "foeIntent": "Intends to strike for 6",
+  "playing": true,
+  "ended": false,
+  "won": false,
+  "lost": false,
+  "endMessage": "",
+  "resources": [
+    {
+      "rsId": "hp",
+      "rsLabel": "Health",
+      "rsValue": "17",
+      "rsMax": "24",
+      "rsLow": false
+    },
+    {
+      "rsId": "fo",
+      "rsLabel": "Focus",
+      "rsValue": "2",
+      "rsMax": "3",
+      "rsLow": false
+    },
+    {
+      "rsId": "gu",
+      "rsLabel": "Guard",
+      "rsValue": "0",
+      "rsMax": "10",
+      "rsLow": false
+    },
+    {
+      "rsId": "dk",
+      "rsLabel": "Cards in deck",
+      "rsValue": "11",
+      "rsMax": "20",
+      "rsLow": false
+    }
+  ],
+  "hand": [
+    {
+      "cdId": "c1",
+      "cdName": "Lantern Strike",
+      "cdCost": "1",
+      "cdType": "Attack",
+      "cdText": "Roll 2 dice. Deal damage equal to the higher die.",
+      "cdPlayable": true,
+      "cdUnplayable": false,
+      "cdReason": "",
+      "cdSelected": false
+    },
+    {
+      "cdId": "c2",
+      "cdName": "Tidewall",
+      "cdCost": "2",
+      "cdType": "Guard",
+      "cdText": "Gain 5 guard until your next turn.",
+      "cdPlayable": true,
+      "cdUnplayable": false,
+      "cdReason": "",
+      "cdSelected": false
+    },
+    {
+      "cdId": "c3",
+      "cdName": "Cartographer's Gambit",
+      "cdCost": "3",
+      "cdType": "Attack",
+      "cdText": "Roll 3 dice and keep the two highest. Deal their total as damage.",
+      "cdPlayable": false,
+      "cdUnplayable": true,
+      "cdReason": "Needs 3 focus. You have 2.",
+      "cdSelected": false
+    },
+    {
+      "cdId": "c4",
+      "cdName": "Mend the Rigging",
+      "cdCost": "1",
+      "cdType": "Recover",
+      "cdText": "Restore 3 health.",
+      "cdPlayable": true,
+      "cdUnplayable": false,
+      "cdReason": "",
+      "cdSelected": false
+    },
+    {
+      "cdId": "c5",
+      "cdName": "Read the Current",
+      "cdCost": "0",
+      "cdType": "Insight",
+      "cdText": "Look at the top two cards of your deck. Put one on the bottom.",
+      "cdPlayable": true,
+      "cdUnplayable": false,
+      "cdReason": "",
+      "cdSelected": false
+    }
+  ],
+  "cannotPlay": true,
+  "playHint": "Choose a card to play.",
+  "rolling": false,
+  "rolled": false,
+  "cannotRoll": true,
+  "rollLabel": "",
+  "dice": [],
+  "rollTotal": "",
+  "rollOutcome": "",
+  "log": [
+    {
+      "lgId": "3",
+      "lgText": "The Reef Warden braces. It will strike for 6 next turn."
+    },
+    {
+      "lgId": "2",
+      "lgText": "You played Tidewall and gained 5 guard."
+    },
+    {
+      "lgId": "1",
+      "lgText": "Round 3 began."
+    }
+  ],
+  "announcement": ""
+}

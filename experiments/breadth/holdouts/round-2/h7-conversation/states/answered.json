@@ -1,0 +1,62 @@
+{
+  "emptyConversation": false,
+  "hasTurns": true,
+  "turns": [
+    {
+      "tId": "t1",
+      "tFromUser": true,
+      "tAuthor": "You",
+      "tTime": "10:02",
+      "tBody": "Which of our services still call the v1 billing endpoint, and what would break if we turned it off on Friday?",
+      "tPending": false,
+      "tProgress": "",
+      "tFailed": false,
+      "tError": ""
+    },
+    {
+      "tId": "t2",
+      "tFromUser": false,
+      "tAuthor": "Assistant",
+      "tTime": "10:03",
+      "tBody": "Three services still call v1 billing: invoicing-worker, partner-export and the legacy admin console. Turning it off on Friday would stop nightly partner exports and the refund screen in the admin console. invoicing-worker falls back to v2 already. See https://runbooks.northwind.example/billing/v1-retirement/dependency-audit-2026-12?view=callers&window=30d for the call counts.",
+      "tPending": false,
+      "tProgress": "",
+      "tFailed": false,
+      "tError": ""
+    }
+  ],
+  "suggestions": [],
+  "hasReferences": true,
+  "references": [
+    {
+      "rfId": "r1",
+      "rfNumber": "1",
+      "rfTitle": "billing-gateway access log, 30 days",
+      "rfSource": "Log search",
+      "rfHref": "#source-1"
+    },
+    {
+      "rfId": "r2",
+      "rfNumber": "2",
+      "rfTitle": "partner-export/src/client/billing.ts",
+      "rfSource": "Repository",
+      "rfHref": "#source-2"
+    },
+    {
+      "rfId": "r3",
+      "rfNumber": "3",
+      "rfTitle": "Runbook: retiring v1 billing",
+      "rfSource": "Runbook",
+      "rfHref": "#source-3"
+    }
+  ],
+  "working": false,
+  "steps": [],
+  "reviewNeeded": false,
+  "reviewTitle": "",
+  "reviewSummary": "",
+  "changes": [],
+  "draft": "",
+  "sending": false,
+  "announcement": ""
+}

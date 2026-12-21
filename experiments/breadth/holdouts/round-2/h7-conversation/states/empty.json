@@ -1,0 +1,30 @@
+{
+  "emptyConversation": true,
+  "hasTurns": false,
+  "turns": [],
+  "suggestions": [
+    {
+      "sgId": "s1",
+      "sgLabel": "What changed in billing this week?"
+    },
+    {
+      "sgId": "s2",
+      "sgLabel": "Who still calls the v1 billing endpoint?"
+    },
+    {
+      "sgId": "s3",
+      "sgLabel": "Summarise the open incidents"
+    }
+  ],
+  "hasReferences": false,
+  "references": [],
+  "working": false,
+  "steps": [],
+  "reviewNeeded": false,
+  "reviewTitle": "",
+  "reviewSummary": "",
+  "changes": [],
+  "draft": "",
+  "sending": false,
+  "announcement": ""
+}

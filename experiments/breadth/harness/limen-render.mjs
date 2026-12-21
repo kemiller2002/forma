@@ -54,6 +54,12 @@ const facts = () => ({
   ariaCurrent: [...document.querySelectorAll("[aria-current]")].map((el) => `${el.textContent.trim().slice(0, 30)}=${el.getAttribute("aria-current")}`),
   invalid: [...document.querySelectorAll("[aria-invalid=true]")].map((el) => el.id || el.name),
   disabled: [...document.querySelectorAll("button:disabled,[aria-disabled=true]")].map((el) => el.textContent.trim().slice(0, 30)),
+  // Interactive targets under 44 CSS px on either side. A checkbox or radio is measured with its label.
+  smallTargets: [...document.querySelectorAll("button,a[href],input:not([type=hidden]),select,textarea,summary")]
+    .map((el) => { const box = ((el.type === "checkbox" || el.type === "radio") && (el.closest("label") ?? (el.id && document.querySelector(`label[for="${el.id}"]`))) || el).getBoundingClientRect(); return { el, w: Math.round(box.width), h: Math.round(box.height) }; })
+    .filter(({ w, h }) => w > 1 && h > 1 && Math.min(w, h) < 44)
+    .slice(0, 40)
+    .map(({ el, w, h }) => `${el.tagName.toLowerCase()} "${(el.getAttribute("aria-label") ?? el.textContent ?? "").trim().slice(0, 30)}" ${w}x${h}`),
   diagnostics: window.__fcr?.diagnostics ?? null,
   messages: window.__fcr?.messages ?? null,
 });
@@ -61,6 +67,7 @@ const facts = () => ({
 const variants = [
   { name: "default-320", width: 320, scale: 1 }, { name: "default-1280", width: 1280, scale: 1 },
   { name: "text200-320", width: 320, scale: 2 }, { name: "text200-1280", width: 1280, scale: 2 },
+  { name: "forced-colors-768", width: 768, scale: 1, forced: true },
 ];
 
 const run = (browser, roots, out) => async (stateFile) => {
@@ -70,7 +77,7 @@ const run = (browser, roots, out) => async (stateFile) => {
   const origin = `http://127.0.0.1:${server.address().port}/`;
   const results = await variants.reduce(async (acc, variant) => {
     const done = await acc;
-    const context = await browser.newContext({ viewport: { width: variant.width, height: 900 } });
+    const context = await browser.newContext({ viewport: { width: variant.width, height: 900 }, ...(variant.forced ? { forcedColors: "active" } : {}) });
     const page = await context.newPage();
     const consoleErrors = [];
     page.on("console", (m) => m.type() === "error" && consoleErrors.push(m.text().slice(0, 300)));
@@ -80,7 +87,7 @@ const run = (browser, roots, out) => async (stateFile) => {
     await page.waitForFunction(() => document.documentElement.dataset.kernel !== undefined, null, { timeout: 10000 }).catch(() => null);
     if (variant.scale === 2) await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
     const rendered = await page.evaluate(facts);
-    const axe = variant.scale === 1 ? (await new AxeBuilder({ page }).withTags(wcag).analyze()).violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, targets: v.nodes.slice(0, 3).map((n) => n.target.join(" ")) })) : null;
+    const axe = variant.scale === 1 && !variant.forced ? (await new AxeBuilder({ page }).withTags(wcag).analyze()).violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, targets: v.nodes.slice(0, 3).map((n) => n.target.join(" ")) })) : null;
     await page.screenshot({ path: path.join(out, `limen-${label}-${variant.name}.png`), fullPage: true });
     await context.close();
     return [...done, { variant: variant.name, rendered, axe, consoleErrors }];

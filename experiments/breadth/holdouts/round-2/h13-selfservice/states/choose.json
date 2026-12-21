@@ -1,0 +1,101 @@
+{
+  "menuOpen": false,
+  "menuClosed": true,
+  "menuLinks": [
+    {
+      "mlId": "m0",
+      "mlLabel": "Report a missed collection",
+      "mlHref": "#main",
+      "mlCurrent": true
+    },
+    {
+      "mlId": "m1",
+      "mlLabel": "Check your collection day",
+      "mlHref": "#collection-day",
+      "mlCurrent": false
+    },
+    {
+      "mlId": "m2",
+      "mlLabel": "Order a new bin",
+      "mlHref": "#order",
+      "mlCurrent": false
+    },
+    {
+      "mlId": "m3",
+      "mlLabel": "Contact us",
+      "mlHref": "#contact",
+      "mlCurrent": false
+    }
+  ],
+  "offline": false,
+  "stepLabel": "Step 2 of 2",
+  "stageFind": false,
+  "stageChoose": true,
+  "stageDone": false,
+  "postcode": "KS4 7QD",
+  "postcodeInvalid": false,
+  "postcodeError": "",
+  "finding": false,
+  "foundSummary": "5 addresses for KS4 7QD",
+  "addresses": [
+    {
+      "adId": "ad0",
+      "adLabel": "12 Saltmarsh Lane",
+      "adSelected": false
+    },
+    {
+      "adId": "ad1",
+      "adLabel": "12A Saltmarsh Lane",
+      "adSelected": true
+    },
+    {
+      "adId": "ad2",
+      "adLabel": "14 Saltmarsh Lane",
+      "adSelected": false
+    },
+    {
+      "adId": "ad3",
+      "adLabel": "Flat 1, 16 Saltmarsh Lane",
+      "adSelected": false
+    },
+    {
+      "adId": "ad4",
+      "adLabel": "Flat 2, The Old Harbourmaster's House, 16 Saltmarsh Lane",
+      "adSelected": false
+    }
+  ],
+  "bins": [
+    {
+      "bnId": "general",
+      "bnLabel": "General waste (grey bin)",
+      "bnSelected": false
+    },
+    {
+      "bnId": "recycling",
+      "bnLabel": "Recycling (blue bin)",
+      "bnSelected": true
+    },
+    {
+      "bnId": "garden",
+      "bnLabel": "Garden waste (green bin)",
+      "bnSelected": false
+    },
+    {
+      "bnId": "food",
+      "bnLabel": "Food waste (caddy)",
+      "bnSelected": false
+    }
+  ],
+  "chooseInvalid": false,
+  "chooseError": "",
+  "cannotReport": false,
+  "sending": false,
+  "failed": false,
+  "failureMessage": "",
+  "phoneLabel": "01632 960 471",
+  "phoneHref": "tel:+441632960471",
+  "reference": "",
+  "confirmation": "",
+  "nextCollection": "",
+  "announcement": ""
+}

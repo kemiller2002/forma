@@ -1,0 +1,54 @@
+{
+  "menuOpen": true,
+  "menuClosed": false,
+  "menuLinks": [
+    {
+      "mlId": "m0",
+      "mlLabel": "Report a missed collection",
+      "mlHref": "#main",
+      "mlCurrent": true
+    },
+    {
+      "mlId": "m1",
+      "mlLabel": "Check your collection day",
+      "mlHref": "#collection-day",
+      "mlCurrent": false
+    },
+    {
+      "mlId": "m2",
+      "mlLabel": "Order a new bin",
+      "mlHref": "#order",
+      "mlCurrent": false
+    },
+    {
+      "mlId": "m3",
+      "mlLabel": "Contact us",
+      "mlHref": "#contact",
+      "mlCurrent": false
+    }
+  ],
+  "offline": false,
+  "stepLabel": "Step 1 of 2",
+  "stageFind": true,
+  "stageChoose": false,
+  "stageDone": false,
+  "postcode": "",
+  "postcodeInvalid": false,
+  "postcodeError": "",
+  "finding": false,
+  "foundSummary": "",
+  "addresses": [],
+  "bins": [],
+  "chooseInvalid": false,
+  "chooseError": "",
+  "cannotReport": true,
+  "sending": false,
+  "failed": false,
+  "failureMessage": "",
+  "phoneLabel": "01632 960 471",
+  "phoneHref": "tel:+441632960471",
+  "reference": "",
+  "confirmation": "",
+  "nextCollection": "",
+  "announcement": ""
+}

@@ -1,15 +1,18 @@
 #!/usr/bin/env sh
 # Builds the trial directories for a holdout round, outside the repository.
 # Usage (from the Forma repository root, after `npm run build`):
-#   experiments/breadth/harness/setup.sh <trials-dir> <published-tool-dir> <echelon-theme-dist> <limen-package-dir>
+#   experiments/breadth/harness/setup.sh <trials-dir> <published-tool-dir> <echelon-theme-dist> <limen-package-dir> [holdouts-dir] [media-folder]
+# holdouts-dir defaults to experiments/breadth/holdouts (round 1); media-folder to "article".
 set -eu
 trials="$1"; tool="$2"; theme="$3"; limen="$4"
 root="$(pwd)"; exp="$root/experiments/breadth"
+hold="${5:-$exp/holdouts}"; media="${6:-article}"
+case "$hold" in /*) ;; *) hold="$root/$hold" ;; esac
 shared="$trials/.shared"
 mkdir -p "$shared"
 cp "$root/experiments/FCR-001/registry/presentation-registry.json" "$shared/registry.json"
 
-for dir in "$exp"/holdouts/h*/; do
+for dir in "$hold"/h*/; do
   id="$(basename "$dir")"; t="$trials/$id"
   mkdir -p "$t/assets/forma" "$t/assets/theme" "$t/docs"
   cp "$root/dist/marketing/forma-all.css" "$t/assets/forma/forma-all.css"
@@ -17,15 +20,15 @@ for dir in "$exp"/holdouts/h*/; do
   cp -R "$theme/fonts" "$t/assets/theme/"
   cp -R "$root/patterns" "$t/patterns"
   cp "$root/docs/AGENT-USAGE.md" "$root/docs/CONSUMING-FORMA.md" "$root/docs/MARKETING-SITES.md" "$root/docs/COMPONENT-INVENTORY.md" "$t/docs/"
-  if [ -d "$dir/assets" ]; then mkdir -p "$t/assets/article"; cp "$dir"/assets/* "$t/assets/article/"; fi
+  if [ -d "$dir/assets" ]; then mkdir -p "$t/assets/$media"; cp "$dir"/assets/* "$t/assets/$media/"; fi
   contract=""
   if [ -f "$dir/view.json" ]; then
     cp "$dir/view.json" "$t/view.json"; cp -R "$dir/states" "$t/states"
     cp "$limen/docs/11-api-reference.md" "$t/docs/LIMEN-API.md"
-    cat "$dir/BRIEF.md" "$exp/holdouts/LIMEN.md" "$exp/holdouts/COMMON.md" > "$t/BRIEF.md"
+    cat "$dir/BRIEF.md" "$hold/LIMEN.md" "$hold/COMMON.md" > "$t/BRIEF.md"
     cp "$dir/view.json" "$shared/$id.view.json"; contract=", \"viewContract\": \"$id.view.json\""
   else
-    cat "$dir/BRIEF.md" "$exp/holdouts/COMMON.md" > "$t/BRIEF.md"
+    cat "$dir/BRIEF.md" "$hold/COMMON.md" > "$t/BRIEF.md"
   fi
   cat > "$shared/$id.policy.json" <<POLICY
 { "schema": "forma.presentation-policy/1",

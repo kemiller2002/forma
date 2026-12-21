@@ -1,0 +1,62 @@
+{
+  "emptyConversation": false,
+  "hasTurns": true,
+  "turns": [
+    {
+      "tId": "t1",
+      "tFromUser": true,
+      "tAuthor": "You",
+      "tTime": "10:02",
+      "tBody": "Which of our services still call the v1 billing endpoint, and what would break if we turned it off on Friday?",
+      "tPending": false,
+      "tProgress": "",
+      "tFailed": false,
+      "tError": ""
+    },
+    {
+      "tId": "t2",
+      "tFromUser": false,
+      "tAuthor": "Assistant",
+      "tTime": "10:03",
+      "tBody": "Three services still call v1 billing: invoicing-worker, partner-export and the legacy admin console. Turning it off on Friday would stop nightly partner exports and the refund screen in the admin console. invoicing-worker falls back to v2 already. See https://runbooks.northwind.example/billing/v1-retirement/dependency-audit-2026-12?view=callers&window=30d for the call counts.",
+      "tPending": false,
+      "tProgress": "",
+      "tFailed": false,
+      "tError": ""
+    },
+    {
+      "tId": "t3",
+      "tFromUser": true,
+      "tAuthor": "You",
+      "tTime": "10:05",
+      "tBody": "Move partner-export to v2 and open a pull request.",
+      "tPending": false,
+      "tProgress": "",
+      "tFailed": false,
+      "tError": ""
+    },
+    {
+      "tId": "t4",
+      "tFromUser": false,
+      "tAuthor": "Assistant",
+      "tTime": "10:06",
+      "tBody": "",
+      "tPending": false,
+      "tProgress": "",
+      "tFailed": true,
+      "tError": "The export tests could not start: the test database did not respond."
+    }
+  ],
+  "suggestions": [],
+  "hasReferences": false,
+  "references": [],
+  "working": false,
+  "steps": [],
+  "reviewNeeded": false,
+  "reviewTitle": "",
+  "reviewSummary": "",
+  "changes": [],
+  "draft": "Use the staging database instead",
+  "sending": false,
+  "announcement": ""
+}

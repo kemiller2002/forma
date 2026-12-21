@@ -131,3 +131,7 @@ Recorded, not fixed during the round.
 - Rule 5 depends on a reviewer's judgement, and the reviewer is the same model as the authors. H3's failure rests on two such judgements and is the least certain of the three. H2's failure is a measurement.
 - n is 1 per holdout. Chromium only. The engine under Limen is a stand-in that returns a fixed projection; no event was sent and answered.
 - Twelve archetypes are untested. FCR-R49 visual-diversity trials have not started. No general readiness recommendation is supported.
+
+## Correction, 2026-12-21, after the round
+
+Limen 0.9.1 sends `data-event` on change for an input, select or textarea (`TRIGGER_BY_TAG` in `dist/kernel/browser-kernel.js`). The H3 author's `loan:method` on the radio inputs was therefore right, and the brief's wording ("a button, link or form") was mine and incomplete. H3 has one silent approximation, the undeclared added copy, not two. H3 still fails rule 5 as registered. Round 2 corrects the wording and allows declared accessible-name text.

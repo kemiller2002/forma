@@ -1,0 +1,222 @@
+{
+  "weekLabel": "11 to 17 January 2027",
+  "weekSummary": "14 bookings, 1 conflict",
+  "loading": false,
+  "ready": true,
+  "weekEmpty": false,
+  "entries": [
+    {
+      "enId": "e1",
+      "enNewDay": true,
+      "enDayLabel": "Monday 11 January",
+      "enStart": "08:30",
+      "enEnd": "09:00",
+      "enTitle": "Stand-up",
+      "enRoom": "Fen",
+      "enOrganiser": "Priya Raman",
+      "enStatus": "Confirmed",
+      "enConflict": false,
+      "enConflictText": ""
+    },
+    {
+      "enId": "e2",
+      "enNewDay": false,
+      "enDayLabel": "Monday 11 January",
+      "enStart": "09:00",
+      "enEnd": "10:30",
+      "enTitle": "Quarterly planning",
+      "enRoom": "Harbour",
+      "enOrganiser": "Dana Whitfield",
+      "enStatus": "Confirmed",
+      "enConflict": false,
+      "enConflictText": ""
+    },
+    {
+      "enId": "e3",
+      "enNewDay": false,
+      "enDayLabel": "Monday 11 January",
+      "enStart": "10:00",
+      "enEnd": "11:00",
+      "enTitle": "Supplier call",
+      "enRoom": "Harbour",
+      "enOrganiser": "Rahul Subramaniam",
+      "enStatus": "Tentative",
+      "enConflict": true,
+      "enConflictText": "Overlaps Quarterly planning in Harbour"
+    },
+    {
+      "enId": "e4",
+      "enNewDay": false,
+      "enDayLabel": "Monday 11 January",
+      "enStart": "13:00",
+      "enEnd": "14:00",
+      "enTitle": "Interview: senior analyst",
+      "enRoom": "Fen",
+      "enOrganiser": "Adaeze Okonkwo",
+      "enStatus": "Confirmed",
+      "enConflict": false,
+      "enConflictText": ""
+    },
+    {
+      "enId": "e5",
+      "enNewDay": true,
+      "enDayLabel": "Tuesday 12 January",
+      "enStart": "08:30",
+      "enEnd": "09:00",
+      "enTitle": "Stand-up",
+      "enRoom": "Fen",
+      "enOrganiser": "Priya Raman",
+      "enStatus": "Confirmed",
+      "enConflict": false,
+      "enConflictText": ""
+    },
+    {
+      "enId": "e6",
+      "enNewDay": false,
+      "enDayLabel": "Tuesday 12 January",
+      "enStart": "11:00",
+      "enEnd": "12:30",
+      "enTitle": "Design review: onboarding flow for the partner self-service portal",
+      "enRoom": "Lantern",
+      "enOrganiser": "Gwendolyn Papadopoulos",
+      "enStatus": "Confirmed",
+      "enConflict": false,
+      "enConflictText": ""
+    },
+    {
+      "enId": "e7",
+      "enNewDay": false,
+      "enDayLabel": "Tuesday 12 January",
+      "enStart": "15:00",
+      "enEnd": "15:30",
+      "enTitle": "One to one",
+      "enRoom": "Fen",
+      "enOrganiser": "Chen Wei",
+      "enStatus": "Cancelled",
+      "enConflict": false,
+      "enConflictText": ""
+    },
+    {
+      "enId": "e8",
+      "enNewDay": true,
+      "enDayLabel": "Wednesday 13 January",
+      "enStart": "08:30",
+      "enEnd": "09:00",
+      "enTitle": "Stand-up",
+      "enRoom": "Fen",
+      "enOrganiser": "Priya Raman",
+      "enStatus": "Confirmed",
+      "enConflict": false,
+      "enConflictText": ""
+    },
+    {
+      "enId": "e9",
+      "enNewDay": false,
+      "enDayLabel": "Wednesday 13 January",
+      "enStart": "09:30",
+      "enEnd": "12:00",
+      "enTitle": "Board pre-read",
+      "enRoom": "Harbour",
+      "enOrganiser": "Dana Whitfield",
+      "enStatus": "Confirmed",
+      "enConflict": false,
+      "enConflictText": ""
+    },
+    {
+      "enId": "e10",
+      "enNewDay": false,
+      "enDayLabel": "Wednesday 13 January",
+      "enStart": "14:00",
+      "enEnd": "16:00",
+      "enTitle": "Workshop: incident reviews",
+      "enRoom": "Lantern",
+      "enOrganiser": "Emeka Nwosu",
+      "enStatus": "Tentative",
+      "enConflict": false,
+      "enConflictText": ""
+    },
+    {
+      "enId": "e11",
+      "enNewDay": true,
+      "enDayLabel": "Thursday 14 January",
+      "enStart": "08:30",
+      "enEnd": "09:00",
+      "enTitle": "Stand-up",
+      "enRoom": "Fen",
+      "enOrganiser": "Priya Raman",
+      "enStatus": "Confirmed",
+      "enConflict": false,
+      "enConflictText": ""
+    },
+    {
+      "enId": "e12",
+      "enNewDay": false,
+      "enDayLabel": "Thursday 14 January",
+      "enStart": "16:00",
+      "enEnd": "17:00",
+      "enTitle": "All hands",
+      "enRoom": "Harbour",
+      "enOrganiser": "Dana Whitfield",
+      "enStatus": "Confirmed",
+      "enConflict": false,
+      "enConflictText": ""
+    },
+    {
+      "enId": "e13",
+      "enNewDay": true,
+      "enDayLabel": "Friday 15 January",
+      "enStart": "08:30",
+      "enEnd": "09:00",
+      "enTitle": "Stand-up",
+      "enRoom": "Fen",
+      "enOrganiser": "Priya Raman",
+      "enStatus": "Confirmed",
+      "enConflict": false,
+      "enConflictText": ""
+    },
+    {
+      "enId": "e14",
+      "enNewDay": false,
+      "enDayLabel": "Friday 15 January",
+      "enStart": "12:00",
+      "enEnd": "13:00",
+      "enTitle": "Lunch and learn",
+      "enRoom": "Lantern",
+      "enOrganiser": "Hiroshi Tanaka",
+      "enStatus": "Confirmed",
+      "enConflict": false,
+      "enConflictText": ""
+    }
+  ],
+  "rooms": [
+    {
+      "rmId": "",
+      "rmLabel": "Choose a room"
+    },
+    {
+      "rmId": "fen",
+      "rmLabel": "Fen (4 people)"
+    },
+    {
+      "rmId": "harbour",
+      "rmLabel": "Harbour (12 people)"
+    },
+    {
+      "rmId": "lantern",
+      "rmLabel": "Lantern (8 people, video)"
+    }
+  ],
+  "bookTitle": "",
+  "bookRoom": "",
+  "bookFrom": "",
+  "bookUntil": "",
+  "bookStart": "",
+  "bookEnd": "",
+  "rangeInvalid": false,
+  "rangeError": "",
+  "checked": false,
+  "available": false,
+  "availabilityMessage": "",
+  "cannotBook": true,
+  "announcement": ""
+}

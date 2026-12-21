@@ -1,0 +1,67 @@
+{
+  "view": {
+    "encounterTitle": "text",
+    "encounterText": "text",
+    "roundLabel": "text",
+    "foeName": "text",
+    "foeHealth": "text",
+    "foeIntent": "text",
+    "playing": "boolean",
+    "ended": "boolean",
+    "won": "boolean",
+    "lost": "boolean",
+    "endMessage": "text",
+    "resources": {
+      "list": {
+        "rsId": "text",
+        "rsLabel": "text",
+        "rsValue": "text",
+        "rsMax": "text",
+        "rsLow": "boolean"
+      }
+    },
+    "hand": {
+      "list": {
+        "cdId": "text",
+        "cdName": "text",
+        "cdCost": "text",
+        "cdType": "text",
+        "cdText": "text",
+        "cdPlayable": "boolean",
+        "cdUnplayable": "boolean",
+        "cdReason": "text",
+        "cdSelected": "boolean"
+      }
+    },
+    "cannotPlay": "boolean",
+    "playHint": "text",
+    "rolling": "boolean",
+    "rolled": "boolean",
+    "cannotRoll": "boolean",
+    "rollLabel": "text",
+    "dice": {
+      "list": {
+        "dcId": "text",
+        "dcValue": "text",
+        "dcKept": "boolean",
+        "dcDropped": "boolean"
+      }
+    },
+    "rollTotal": "text",
+    "rollOutcome": "text",
+    "log": {
+      "list": {
+        "lgId": "text",
+        "lgText": "text"
+      }
+    },
+    "announcement": "text"
+  },
+  "events": {
+    "game:select": {},
+    "game:play": {},
+    "game:roll": {},
+    "game:end-turn": {},
+    "game:restart": {}
+  }
+}

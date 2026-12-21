@@ -1,0 +1,65 @@
+{
+  "view": {
+    "documentTitle": "text",
+    "pageLabel": "text",
+    "pageNumber": "text",
+    "firstPage": "boolean",
+    "lastPage": "boolean",
+    "zoomLabel": "text",
+    "zoomAtMinimum": "boolean",
+    "zoomAtMaximum": "boolean",
+    "pageLoading": "boolean",
+    "pageFailed": "boolean",
+    "pageFailedMessage": "text",
+    "pageReady": "boolean",
+    "pageImage": "text",
+    "pageAlt": "text",
+    "pages": {
+      "list": {
+        "pgId": "text",
+        "pgNumber": "text",
+        "pgThumb": "text",
+        "pgAlt": "text",
+        "pgCurrent": "boolean",
+        "pgComments": "text"
+      }
+    },
+    "showResolved": "boolean",
+    "commentSummary": "text",
+    "noComments": "boolean",
+    "annotations": {
+      "list": {
+        "anId": "text",
+        "anNumber": "text",
+        "anAuthor": "text",
+        "anTime": "text",
+        "anQuote": "text",
+        "anBody": "text",
+        "anResolved": "boolean",
+        "anOpen": "boolean",
+        "anSelected": "boolean"
+      }
+    },
+    "commentDraft": "text",
+    "commentInvalid": "boolean",
+    "commentError": "text",
+    "cannotApprove": "boolean",
+    "approveReason": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "doc:previous": {},
+    "doc:next": {},
+    "doc:goto": {},
+    "doc:zoom-out": {},
+    "doc:zoom-in": {},
+    "doc:retry": {},
+    "doc:page": {},
+    "doc:toggle-resolved": {},
+    "doc:resolve": {},
+    "doc:reopen": {},
+    "doc:comment": {},
+    "doc:approve": {},
+    "doc:request": {}
+  }
+}
