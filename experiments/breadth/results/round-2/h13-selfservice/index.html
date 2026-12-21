@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report a missed bin collection - Kessel Council</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+  <div class="forma-site">
+    <a class="forma-skip-link" href="#main">Skip to main content</a>
+
+    <header class="forma-site-header">
+      <div class="forma-site-header__inner">
+        <div class="forma-site-header__identity">
+          <a class="forma-site-header__brand" href="#main"><span class="forma-site-header__name">Kessel Council</span></a>
+        </div>
+        <div class="forma-site-header__utility">
+          <template data-if="menuClosed">
+            <button type="button" aria-expanded="false" data-event="self:menu-open">Menu</button>
+          </template>
+          <template data-if="menuOpen">
+            <button type="button" aria-expanded="true" data-event="self:menu-close">Menu</button>
+          </template>
+        </div>
+        <template data-if="menuOpen">
+          <nav class="forma-site-nav" aria-label="Services">
+            <ul class="forma-site-nav__list">
+              <template data-each="menuLinks" data-key="mlId">
+                <li><a class="forma-site-nav__link" data-bind-href="mlHref" data-bind-aria-current="mlCurrent" data-text="mlLabel"></a></li>
+              </template>
+            </ul>
+          </nav>
+        </template>
+      </div>
+    </header>
+
+    <main class="forma-site__main" id="main" tabindex="-1">
+      <div class="forma-container" data-forma-width="narrow">
+        <div class="forma-stack">
+          <template data-if="offline">
+            <p class="forma-inline-message" data-forma-status="warning" role="status">You are offline. Your report is saved on this phone and will be sent when you reconnect.</p>
+          </template>
+
+          <h1>Report a missed bin collection</h1>
+
+          <template data-if="failed">
+            <div class="forma-alert" role="alert" data-forma-severity="critical">
+              <div class="forma-alert__icon" aria-hidden="true">!</div>
+              <div class="forma-stack">
+                <p data-text="failureMessage"></p>
+                <button type="button" data-event="self:retry">Try again</button>
+                <a class="forma-button" data-bind-href="phoneHref">Call <span data-text="phoneLabel"></span></a>
+              </div>
+            </div>
+          </template>
+
+          <template data-if="stageFind">
+            <section class="forma-stack">
+              <p data-text="stepLabel"></p>
+              <form class="forma-form" data-event="self:find" aria-label="Find your address">
+                <div class="forma-field">
+                  <label class="forma-field__label" for="postcode">Postcode</label>
+                  <span class="forma-field__description" id="postcode-help">For example KS4 7QD</span>
+                  <input type="text" id="postcode" name="postcode" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" data-bind-value="postcode" data-bind-aria-invalid="postcodeInvalid" aria-describedby="postcode-help postcode-error">
+                  <template data-if="postcodeInvalid">
+                    <p class="forma-validation-message" id="postcode-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="postcodeError"></span></p>
+                  </template>
+                </div>
+                <div class="forma-stack">
+                  <button type="submit" data-bind-disabled="finding" data-bind-aria-busy="finding">Find address</button>
+                </div>
+              </form>
+            </section>
+          </template>
+
+          <template data-if="stageChoose">
+            <section class="forma-stack">
+              <p data-text="stepLabel"></p>
+              <form class="forma-form" data-event="self:report" aria-label="Choose address and bin">
+                <p data-text="foundSummary"></p>
+                <fieldset class="forma-choice-group">
+                  <legend class="forma-choice-group__legend">Which address?</legend>
+                  <template data-each="addresses" data-key="adId">
+                    <label class="forma-choice">
+                      <input type="radio" name="address" data-bind-value="adId" data-bind-checked="adSelected">
+                      <span class="forma-choice__content"><span data-text="adLabel"></span></span>
+                    </label>
+                  </template>
+                </fieldset>
+                <fieldset class="forma-choice-group">
+                  <legend class="forma-choice-group__legend">Which bin was missed?</legend>
+                  <template data-each="bins" data-key="bnId">
+                    <label class="forma-choice">
+                      <input type="radio" name="bin" data-bind-value="bnId" data-bind-checked="bnSelected">
+                      <span class="forma-choice__content"><span data-text="bnLabel"></span></span>
+                    </label>
+                  </template>
+                </fieldset>
+                <template data-if="chooseInvalid">
+                  <p class="forma-validation-message" role="alert"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="chooseError"></span></p>
+                </template>
+                <div class="forma-stack">
+                  <button type="button" data-event="self:back">Change postcode</button>
+                  <button type="submit" data-bind-disabled="cannotReport" data-bind-aria-busy="sending">Report missed collection</button>
+                </div>
+              </form>
+            </section>
+          </template>
+
+          <template data-if="stageDone">
+            <section class="forma-stack" aria-labelledby="done-title">
+              <h2 id="done-title">Report received</h2>
+              <dl class="forma-key-value-list">
+                <div><dt>Reference</dt><dd><span class="forma-identifier" data-text="reference"></span></dd></div>
+              </dl>
+              <p data-text="confirmation"></p>
+              <p data-text="nextCollection"></p>
+              <button type="button" data-event="self:restart">Report another missed collection</button>
+            </section>
+          </template>
+
+          <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

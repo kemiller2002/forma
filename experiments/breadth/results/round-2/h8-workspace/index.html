@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon" data-forma-type="dense">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incidents</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+  <div class="forma-app-shell">
+    <a class="forma-skip-link" href="#main">Skip to main content</a>
+
+    <section class="forma-app-shell__alerts" aria-label="Service alerts">
+      <template data-if="alertActive">
+        <div class="forma-alert" role="alert" data-tone="attention" data-forma-motion-weight="standard">
+          <div class="forma-alert__icon" aria-hidden="true">!</div>
+          <div>
+            <p data-text="alertMessage"></p>
+          </div>
+          <button type="button" data-event="ops:ack">Acknowledge</button>
+        </div>
+      </template>
+    </section>
+
+    <main class="forma-app-shell__main" id="main" tabindex="-1">
+      <h1>Incidents</h1>
+      <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+
+      <div class="forma-split-pane" role="group" aria-label="Incident workspace">
+        <div class="forma-split-pane__primary" id="queue" tabindex="-1">
+          <section class="forma-tabs" data-forma-motion-weight="light" aria-label="Incident queue">
+            <div class="forma-tabs__list" role="tablist" aria-label="Queue views">
+              <button type="button" role="tab" id="tab-open" aria-controls="queue-panel" data-event="ops:tab-open" data-bind-aria-selected="tabOpen" data-bind-aria-current="tabOpen">Open <span data-text="countOpen"></span></button>
+              <button type="button" role="tab" id="tab-mine" aria-controls="queue-panel" data-event="ops:tab-mine" data-bind-aria-selected="tabMine" data-bind-aria-current="tabMine">Mine <span data-text="countMine"></span></button>
+              <button type="button" role="tab" id="tab-resolved" aria-controls="queue-panel" data-event="ops:tab-resolved" data-bind-aria-selected="tabResolved" data-bind-aria-current="tabResolved">Resolved <span data-text="countResolved"></span></button>
+            </div>
+            <section class="forma-tabs__panel" id="queue-panel" role="tabpanel" aria-label="Incidents in this view">
+              <div class="forma-table-region" role="region" aria-labelledby="queue-caption" tabindex="0" data-forma-density="compact" data-bind-hidden="queueEmpty">
+                <table class="forma-table">
+                  <caption class="forma-visually-hidden" id="queue-caption">Incident queue</caption>
+                  <tbody>
+                    <template data-each="incidents" data-key="iId">
+                      <tr data-bind-aria-current="iSelected">
+                        <td><strong data-text="iSeverity"></strong></td>
+                        <th scope="row">
+                          <a href="#inspector" data-event="ops:select"><span class="forma-identifier" data-text="iRef"></span> <span data-text="iTitle"></span></a>
+                          <template data-if="iUnread"><span class="forma-badge" data-forma-status="info">New</span></template>
+                          <br><small><span data-text="iService"></span> · <span data-text="iOwner"></span></small>
+                        </th>
+                        <td data-text="iAge"></td>
+                      </tr>
+                    </template>
+                  </tbody>
+                </table>
+              </div>
+              <template data-if="queueEmpty">
+                <p>No incidents here.</p>
+              </template>
+            </section>
+          </section>
+        </div>
+
+        <aside class="forma-split-pane__secondary" id="inspector" tabindex="-1" aria-label="Incident details">
+          <template data-if="noSelection">
+            <p>Select an incident to see its details.</p>
+          </template>
+          <template data-if="hasSelection">
+            <article class="forma-stack" aria-labelledby="inspector-title">
+              <div class="forma-actions">
+                <a class="forma-button" href="#queue" data-event="ops:back">Back to queue</a>
+              </div>
+              <header class="forma-record-header">
+                <div class="forma-record-header__main">
+                  <div class="forma-record-header__title">
+                    <div>
+                      <span class="forma-record-header__type"><span class="forma-identifier" data-text="dRef"></span></span>
+                      <h2 id="inspector-title" data-text="dTitle"></h2>
+                    </div>
+                  </div>
+                </div>
+              </header>
+              <dl class="forma-key-value-list">
+                <div><dt>Severity</dt><dd><span class="forma-status-lozenge" data-text="dSeverity"></span></dd></div>
+                <div><dt>Service</dt><dd data-text="dService"></dd></div>
+                <div><dt>Started</dt><dd data-text="dStarted"></dd></div>
+                <div><dt>Owner</dt><dd data-text="dOwner"></dd></div>
+              </dl>
+              <p data-text="dSummary"></p>
+              <section class="forma-stack" aria-labelledby="timeline-title">
+                <h3 id="timeline-title">Timeline</h3>
+                <ol class="forma-timeline" aria-labelledby="timeline-title">
+                  <template data-each="timeline" data-key="tlId">
+                    <li class="forma-timeline__item">
+                      <div class="forma-timeline__marker" aria-hidden="true"></div>
+                      <div class="forma-timeline__content">
+                        <div class="forma-timeline__meta"><time data-text="tlTime"></time><span data-text="tlWho"></span></div>
+                        <p data-text="tlText"></p>
+                      </div>
+                    </li>
+                  </template>
+                </ol>
+              </section>
+              <div class="forma-actions" role="group" aria-label="Incident actions">
+                <button type="button" data-event="ops:assign" data-bind-disabled="dMine">Assign to me</button>
+                <button type="button" data-event="ops:escalate">Escalate</button>
+                <button type="button" data-event="ops:resolve">Resolve</button>
+              </div>
+              <template data-if="confirmingResolve">
+                <section class="forma-surface" data-forma-surface="sunken" aria-labelledby="resolve-title">
+                  <form class="forma-form" data-event="ops:resolve-confirm" aria-labelledby="resolve-title" novalidate>
+                    <h3 id="resolve-title">Resolve this incident?</h3>
+                    <div class="forma-field">
+                      <label class="forma-field__label" for="resolve-note">Resolution note (required)</label>
+                      <textarea id="resolve-note" name="resolveNote" rows="4" required aria-describedby="resolve-note-error" data-bind-value="resolveNote" data-bind-aria-invalid="resolveNoteInvalid"></textarea>
+                      <template data-if="resolveNoteInvalid">
+                        <p class="forma-validation-message" id="resolve-note-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="resolveNoteError"></span></p>
+                      </template>
+                    </div>
+                    <div class="forma-actions">
+                      <button type="submit">Resolve incident</button>
+                      <button type="button" data-event="ops:resolve-cancel">Cancel</button>
+                    </div>
+                  </form>
+                </section>
+              </template>
+            </article>
+          </template>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document review</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+  <div class="forma-app-shell">
+    <a class="forma-skip-link" href="#review-main">Skip to main content</a>
+
+    <header class="forma-app-shell__header">
+      <h1 data-text="documentTitle"></h1>
+      <p role="status" aria-live="polite" data-text="announcement"></p>
+    </header>
+
+    <main class="forma-app-shell__main" id="review-main" tabindex="-1">
+      <div class="forma-stack">
+        <div class="forma-cluster" role="group" aria-label="Page tools">
+          <div class="forma-cluster" role="group" aria-label="Page navigation">
+            <button type="button" data-event="doc:previous" data-bind-disabled="firstPage">Previous page</button>
+            <p data-text="pageLabel"></p>
+            <button type="button" data-event="doc:next" data-bind-disabled="lastPage">Next page</button>
+          </div>
+          <form data-event="doc:goto" aria-label="Go to page">
+            <div class="forma-cluster">
+              <div class="forma-field">
+                <label class="forma-field__label" for="goto-page">Go to page</label>
+                <input id="goto-page" name="page" type="number" min="1" step="1" inputmode="numeric" data-bind-value="pageNumber">
+              </div>
+              <button type="submit">Go</button>
+            </div>
+          </form>
+          <div class="forma-cluster" role="group" aria-label="Zoom">
+            <button type="button" data-event="doc:zoom-out" data-bind-disabled="zoomAtMinimum">Zoom out</button>
+            <p data-text="zoomLabel"></p>
+            <button type="button" data-event="doc:zoom-in" data-bind-disabled="zoomAtMaximum">Zoom in</button>
+          </div>
+        </div>
+
+        <template data-if="pageLoading">
+          <p class="forma-spinner" role="status">
+            <span class="forma-spinner__indicator" aria-hidden="true"></span>
+            <span class="forma-spinner__label">The page is loading.</span>
+          </p>
+        </template>
+
+        <template data-if="pageFailed">
+          <div class="forma-alert" role="alert" data-forma-motion-weight="standard">
+            <div class="forma-alert__icon" aria-hidden="true">!</div>
+            <div>
+              <p data-text="pageFailedMessage"></p>
+            </div>
+            <button type="button" data-event="doc:retry">Try again</button>
+          </div>
+        </template>
+
+        <template data-if="pageReady">
+          <figure class="forma-frame" style="--forma-frame-ratio: 850 / 1100">
+            <div class="forma-frame__media">
+              <img data-bind-src="pageImage" data-bind-alt="pageAlt" alt="" width="850" height="1100">
+            </div>
+          </figure>
+        </template>
+
+        <nav aria-labelledby="pages-title">
+          <h2 id="pages-title">Pages</h2>
+          <ul class="forma-grid" role="list" style="--forma-grid-min: 6rem">
+            <template data-each="pages" data-key="pgId">
+              <li>
+                <button type="button" data-event="doc:page" data-bind-aria-current="pgCurrent">
+                  <img data-bind-src="pgThumb" data-bind-alt="pgAlt" alt="" width="170" height="220">
+                  <span data-text="pgNumber"></span>
+                </button>
+                <p data-text="pgComments"></p>
+              </li>
+            </template>
+          </ul>
+        </nav>
+
+        <section aria-labelledby="decision-title">
+          <h2 id="decision-title">Decision</h2>
+          <div class="forma-actions">
+            <button type="button" data-event="doc:approve" data-bind-disabled="cannotApprove" aria-describedby="approve-reason">Approve document</button>
+            <button type="button" data-event="doc:request">Request changes</button>
+          </div>
+          <template data-if="cannotApprove">
+            <p id="approve-reason" data-text="approveReason"></p>
+          </template>
+        </section>
+      </div>
+    </main>
+
+    <aside class="forma-app-shell__rail" aria-labelledby="comments-title">
+      <div class="forma-stack">
+        <h2 id="comments-title">Comments</h2>
+        <p data-text="commentSummary"></p>
+
+        <label class="forma-checkbox" data-forma-motion-weight="standard">
+          <input class="forma-checkbox__input" type="checkbox" name="show-resolved" data-bind-checked="showResolved" data-event="doc:toggle-resolved">
+          <span class="forma-checkbox__box" aria-hidden="true"></span>
+          <span class="forma-checkbox__text">
+            <span class="forma-checkbox__label">Show resolved comments</span>
+          </span>
+        </label>
+
+        <template data-if="noComments">
+          <p>No comments on this page.</p>
+        </template>
+
+        <ol class="forma-timeline" aria-labelledby="comments-title">
+          <template data-each="annotations" data-key="anId">
+            <li class="forma-timeline__item" data-bind-aria-current="anSelected">
+              <div class="forma-timeline__marker" aria-hidden="true"></div>
+              <div class="forma-timeline__content">
+                <div class="forma-timeline__meta">
+                  <span data-text="anTime"></span>
+                  <template data-if="anResolved">
+                    <span class="forma-status-lozenge" data-state="ok">Resolved</span>
+                  </template>
+                </div>
+                <h3><span data-text="anNumber"></span> <span data-text="anAuthor"></span></h3>
+                <p><q data-text="anQuote"></q></p>
+                <p data-text="anBody"></p>
+                <template data-if="anOpen">
+                  <div class="forma-actions"><button type="button" data-event="doc:resolve">Resolve</button></div>
+                </template>
+                <template data-if="anResolved">
+                  <div class="forma-actions"><button type="button" data-event="doc:reopen">Reopen</button></div>
+                </template>
+              </div>
+            </li>
+          </template>
+        </ol>
+
+        <form class="forma-form" data-event="doc:comment" aria-labelledby="add-comment-title">
+          <h2 id="add-comment-title">Add a comment</h2>
+          <div class="forma-field">
+            <label class="forma-field__label" for="comment-draft">Comment</label>
+            <textarea id="comment-draft" name="comment" rows="4" data-bind-value="commentDraft" data-bind-aria-invalid="commentInvalid" aria-describedby="comment-error"></textarea>
+            <template data-if="commentInvalid">
+              <p class="forma-validation-message" id="comment-error">
+                <span class="forma-validation-message__mark" aria-hidden="true">!</span>
+                <span data-text="commentError"></span>
+              </p>
+            </template>
+          </div>
+          <div class="forma-actions"><button type="submit">Add comment</button></div>
+        </form>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

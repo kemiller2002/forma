@@ -1,0 +1,840 @@
+{
+  "engine": "stand-in transport returning the state file as the projection",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "textScale": "200% is the root font size doubled",
+  "runs": [
+    {
+      "state": "confirming",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "resolve-note="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =true",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [
+              "resolve-note"
+            ],
+            "disabled": [
+              "Assign to me"
+            ],
+            "smallTargets": [
+              "a \"INC-4407 Password reset emails\" 137x37"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "resolve-note="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =true",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [
+              "resolve-note"
+            ],
+            "disabled": [
+              "Assign to me"
+            ],
+            "smallTargets": [
+              "a \"INC-4412 Checkout latency abov\" 372x19",
+              "a \"INC-4409 Partner export queue \" 307x19",
+              "a \"INC-4407 Password reset emails\" 271x19",
+              "a \"INC-4401 Search index rebuild \" 623x19",
+              "a \"INC-4398 Certificate for statu\" 356x19"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "resolve-note="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =true",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [
+              "resolve-note"
+            ],
+            "disabled": [
+              "Assign to me"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "resolve-note="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =true",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [
+              "resolve-note"
+            ],
+            "disabled": [
+              "Assign to me"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "resolve-note="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =true",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [
+              "resolve-note"
+            ],
+            "disabled": [
+              "Assign to me"
+            ],
+            "smallTargets": [
+              "a \"INC-4412 Checkout latency abov\" 314x37",
+              "a \"INC-4409 Partner export queue \" 307x19",
+              "a \"INC-4407 Password reset emails\" 271x19",
+              "a \"INC-4398 Certificate for statu\" 311x37"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "empty-queue",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=false",
+              "Mine 0=true",
+              "Resolved 38=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=false",
+              "Mine 0=true",
+              "Resolved 38=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=false",
+              "Mine 0=true",
+              "Resolved 38=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=false",
+              "Mine 0=true",
+              "Resolved 38=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=false",
+              "Mine 0=true",
+              "Resolved 38=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "none-selected",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =false",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "a \"INC-4407 Password reset emails\" 137x37"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =false",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "a \"INC-4412 Checkout latency abov\" 372x19",
+              "a \"INC-4409 Partner export queue \" 307x19",
+              "a \"INC-4407 Password reset emails\" 271x19",
+              "a \"INC-4401 Search index rebuild \" 623x19",
+              "a \"INC-4398 Certificate for statu\" 356x19"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =false",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =false",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =false",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "a \"INC-4412 Checkout latency abov\" 314x40",
+              "a \"INC-4409 Partner export queue \" 307x19",
+              "a \"INC-4407 Password reset emails\" 271x19",
+              "a \"INC-4398 Certificate for statu\" 311x37"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "selected-alert",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =true",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "a \"INC-4407 Password reset emails\" 137x37"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =true",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "a \"INC-4412 Checkout latency abov\" 372x19",
+              "a \"INC-4409 Partner export queue \" 307x19",
+              "a \"INC-4407 Password reset emails\" 271x19",
+              "a \"INC-4401 Search index rebuild \" 623x19",
+              "a \"INC-4398 Certificate for statu\" 356x19"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =true",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =true",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =true",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "a \"INC-4412 Checkout latency abov\" 314x37",
+              "a \"INC-4409 Partner export queue \" 307x19",
+              "a \"INC-4407 Password reset emails\" 271x19",
+              "a \"INC-4398 Certificate for statu\" 311x37"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "selected",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =true",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "a \"INC-4407 Password reset emails\" 137x37"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =true",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "a \"INC-4412 Checkout latency abov\" 372x19",
+              "a \"INC-4409 Partner export queue \" 307x19",
+              "a \"INC-4407 Password reset emails\" 271x19",
+              "a \"INC-4401 Search index rebuild \" 623x19",
+              "a \"INC-4398 Certificate for statu\" 356x19"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =true",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =true",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Open 5=true",
+              "Mine 1=false",
+              "Resolved 38=false",
+              "Critical\n                     =true",
+              "High\n                        \n=false",
+              "Medium\n                       =false",
+              "Low\n                        \n =false",
+              "Low\n                        \n =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "a \"INC-4412 Checkout latency abov\" 314x37",
+              "a \"INC-4409 Partner export queue \" 307x19",
+              "a \"INC-4407 Password reset emails\" 271x19",
+              "a \"INC-4398 Certificate for statu\" 311x37"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}

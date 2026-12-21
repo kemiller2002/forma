@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card encounter</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body data-forma-type="application">
+  <a class="forma-skip-link" href="#main">Skip to main content</a>
+  <main id="main" tabindex="-1">
+    <div class="forma-container forma-stack">
+      <header>
+        <h1 data-text="encounterTitle"></h1>
+        <p class="forma-lead" data-text="encounterText"></p>
+        <p data-text="roundLabel"></p>
+      </header>
+
+      <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+
+      <section class="forma-switcher" aria-label="Game table">
+        <article class="forma-switcher__primary forma-stack">
+          <section class="forma-surface forma-stack" data-forma-surface="sunken" aria-labelledby="foe-title">
+            <h2 id="foe-title" data-text="foeName"></h2>
+            <p data-text="foeHealth"></p>
+            <p data-text="foeIntent"></p>
+          </section>
+
+          <section class="forma-stack" aria-labelledby="resources-title">
+            <h2 id="resources-title">Your resources</h2>
+            <dl class="forma-key-value-list">
+              <template data-each="resources" data-key="rsId">
+                <div>
+                  <dt data-text="rsLabel"></dt>
+                  <dd>
+                    <span data-text="rsValue"></span> of <span data-text="rsMax"></span>
+                    <template data-if="rsLow"><span class="forma-status-lozenge" data-state="attention">Low</span></template>
+                  </dd>
+                </div>
+              </template>
+            </dl>
+          </section>
+
+          <template data-if="playing">
+            <div class="forma-stack">
+              <template data-if="rolling">
+                <p class="forma-spinner">
+                  <span class="forma-spinner__indicator" aria-hidden="true"></span>
+                  <span class="forma-spinner__label">Rolling</span>
+                </p>
+              </template>
+
+              <template data-if="rolled">
+                <section class="forma-surface forma-stack" data-forma-surface="raised" aria-labelledby="roll-title">
+                  <h2 id="roll-title" data-text="rollLabel"></h2>
+                  <ul class="forma-badge-list" aria-label="Dice">
+                    <template data-each="dice" data-key="dcId">
+                      <li>
+                        <span class="forma-badge">
+                          <strong data-text="dcValue"></strong>
+                          <template data-if="dcKept"><span>kept</span></template>
+                          <template data-if="dcDropped"><span>dropped</span></template>
+                        </span>
+                      </li>
+                    </template>
+                  </ul>
+                  <article class="forma-metric-card">
+                    <div class="forma-metric-card__label">Total</div>
+                    <div class="forma-metric-card__value" data-text="rollTotal"></div>
+                    <div class="forma-metric-card__context" data-text="rollOutcome"></div>
+                  </article>
+                </section>
+              </template>
+
+              <fieldset class="forma-choice-group">
+                <legend class="forma-choice-group__legend">Your hand</legend>
+                <template data-each="hand" data-key="cdId">
+                  <label class="forma-choice">
+                    <input type="radio" name="hand-card" data-bind-value="cdId" data-bind-checked="cdSelected" data-bind-disabled="cdUnplayable" data-event="game:select">
+                    <span class="forma-choice__content">
+                      <strong data-text="cdName"></strong>
+                      <span>Cost: <span data-text="cdCost"></span> focus</span>
+                      <span data-text="cdType"></span>
+                      <span data-text="cdText"></span>
+                      <template data-if="cdUnplayable"><span data-text="cdReason"></span></template>
+                    </span>
+                  </label>
+                </template>
+              </fieldset>
+
+              <p data-text="playHint"></p>
+              <div class="forma-actions">
+                <button type="button" data-event="game:play" data-bind-disabled="cannotPlay">Play card</button>
+                <button type="button" data-event="game:roll" data-bind-disabled="cannotRoll">Roll dice</button>
+                <button type="button" data-event="game:end-turn">End turn</button>
+              </div>
+            </div>
+          </template>
+
+          <template data-if="ended">
+            <section class="forma-surface forma-stack" data-forma-surface="raised" aria-labelledby="end-title">
+              <template data-if="won"><p><span class="forma-status-lozenge" data-state="ok">Won</span></p></template>
+              <template data-if="lost"><p><span class="forma-status-lozenge" data-state="blocked">Lost</span></p></template>
+              <h2 id="end-title" data-text="endMessage"></h2>
+              <div class="forma-actions">
+                <button type="button" data-event="game:restart">Play again</button>
+              </div>
+            </section>
+          </template>
+        </article>
+
+        <aside class="forma-switcher__secondary forma-stack" aria-labelledby="log-title">
+          <h2 id="log-title">What happened</h2>
+          <ol class="forma-timeline">
+            <template data-each="log" data-key="lgId">
+              <li class="forma-timeline__item">
+                <div class="forma-timeline__marker" aria-hidden="true"></div>
+                <div class="forma-timeline__content"><p data-text="lgText"></p></div>
+              </li>
+            </template>
+          </ol>
+        </aside>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon" data-forma-type="application">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room bookings</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+  <div class="forma-app-shell">
+    <a class="forma-skip-link" href="#main">Skip to main content</a>
+    <main class="forma-app-shell__main" id="main" tabindex="-1">
+      <div class="forma-stack">
+        <h1>Room bookings</h1>
+
+        <nav aria-label="Week">
+          <div class="forma-stack">
+            <div class="forma-actions">
+              <button type="button" data-event="cal:previous">Previous week</button>
+              <button type="button" data-event="cal:today">This week</button>
+              <button type="button" data-event="cal:next">Next week</button>
+            </div>
+            <p><strong data-text="weekLabel"></strong></p>
+            <p data-text="weekSummary"></p>
+          </div>
+        </nav>
+
+        <p role="status" aria-live="polite" data-text="announcement"></p>
+
+        <div class="forma-split-pane">
+          <div class="forma-split-pane__primary">
+            <template data-if="loading">
+              <p class="forma-spinner" role="status">
+                <span class="forma-spinner__indicator" aria-hidden="true"></span>
+                <span class="forma-spinner__label">Loading bookings</span>
+              </p>
+            </template>
+
+            <template data-if="ready">
+              <section class="forma-stack" aria-label="Agenda">
+                <template data-if="weekEmpty">
+                  <p>No bookings this week.</p>
+                </template>
+
+                <template data-each="entries" data-key="enId">
+                  <div class="forma-stack">
+                    <template data-if="enNewDay">
+                      <h2 data-text="enDayLabel"></h2>
+                    </template>
+                    <article class="forma-feed-item" data-bind-aria-labelledby="enId">
+                      <div class="forma-feed-item__primary">
+                        <p class="forma-feed-item__source"><span data-text="enStart"></span> to <span data-text="enEnd"></span></p>
+                        <h3 data-bind-id="enId"><button type="button" data-event="cal:open" data-text="enTitle"></button></h3>
+                      </div>
+                      <div class="forma-feed-item__meta">
+                        <span class="forma-status-lozenge" data-text="enStatus"></span>
+                      </div>
+                      <p class="forma-feed-item__summary"><span data-text="enRoom"></span>, <span data-text="enOrganiser"></span></p>
+                      <template data-if="enConflict">
+                        <p class="forma-inline-message" data-forma-status="warning" data-text="enConflictText"></p>
+                      </template>
+                    </article>
+                  </div>
+                </template>
+              </section>
+            </template>
+          </div>
+
+          <aside class="forma-split-pane__secondary">
+            <form class="forma-form" data-event="cal:book" aria-labelledby="book-heading">
+              <div class="forma-stack">
+                <h2 id="book-heading">Book a room</h2>
+
+                <div class="forma-field">
+                  <label class="forma-field__label" for="book-title">Title (required)</label>
+                  <input type="text" id="book-title" name="title" required autocomplete="off" data-bind-value="bookTitle">
+                </div>
+
+                <label class="forma-select-field">
+                  <span class="forma-field__label">Room (required)</span>
+                  <span class="forma-select" data-forma-motion-weight="standard">
+                    <select class="forma-select__input" name="room" required data-bind-value="bookRoom">
+                      <template data-each="rooms" data-key="rmId">
+                        <option data-bind-value="rmId" data-text="rmLabel"></option>
+                      </template>
+                    </select>
+                    <span class="forma-select__indicator" aria-hidden="true"></span>
+                  </span>
+                </label>
+
+                <fieldset class="forma-date-range" aria-describedby="book-range-error">
+                  <legend>Dates</legend>
+                  <div class="forma-date-range__fields">
+                    <label>From (required) <input type="date" name="from" required data-bind-value="bookFrom" data-bind-aria-invalid="rangeInvalid" aria-describedby="book-range-error"></label>
+                    <span class="forma-date-range__separator" aria-hidden="true">→</span>
+                    <label>Until (required) <input type="date" name="until" required data-bind-value="bookUntil" data-bind-aria-invalid="rangeInvalid" aria-describedby="book-range-error"></label>
+                  </div>
+                  <template data-if="rangeInvalid">
+                    <p class="forma-validation-message" id="book-range-error">
+                      <span class="forma-validation-message__mark" aria-hidden="true">!</span>
+                      <span data-text="rangeError"></span>
+                    </p>
+                  </template>
+                </fieldset>
+
+                <fieldset class="forma-range-entry">
+                  <legend class="forma-range-entry__legend">Time each day</legend>
+                  <div class="forma-range-entry__inputs">
+                    <label>
+                      <span>Start (required)</span>
+                      <input type="time" name="start" required data-bind-value="bookStart">
+                    </label>
+                    <span class="forma-range-entry__separator" aria-hidden="true">to</span>
+                    <label>
+                      <span>End (required)</span>
+                      <input type="time" name="end" required data-bind-value="bookEnd">
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="forma-actions">
+                  <button type="button" data-event="cal:check">Check availability</button>
+                </div>
+
+                <template data-if="checked">
+                  <div class="forma-stack">
+                    <template data-if="available">
+                      <p class="forma-inline-message" data-forma-status="success" data-text="availabilityMessage"></p>
+                    </template>
+                    <p class="forma-inline-message" data-forma-status="danger" data-bind-hidden="available" data-text="availabilityMessage"></p>
+                  </div>
+                </template>
+
+                <div class="forma-actions">
+                  <button type="submit" data-bind-disabled="cannotBook">Book room</button>
+                </div>
+              </div>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

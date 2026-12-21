@@ -1,0 +1,62 @@
+{
+  "schema": "forma.diagnostics/1",
+  "tool": "forma-presentation 0.1.0",
+  "errors": 0,
+  "warnings": 3,
+  "diagnostics": [
+    {
+      "id": "FORMA-P012",
+      "severity": "warning",
+      "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout2/h10-workflow//index.html",
+      "line": 31,
+      "column": 15,
+      "path": "html \u003E body \u003E div.forma-app-shell \u003E main.forma-app-shell__main \u003E div.forma-stack \u003E header \u003E div.forma-stack \u003E div.forma-actions \u003E button.forma-button",
+      "contract": "presentation-registry/forma@1.6.0#forma-button",
+      "message": "\u0027forma-button\u0027 is on \u003Cbutton\u003E; canonical patterns use it on \u003Ca\u003E, \u003Clabel\u003E.",
+      "fix": "Check that the native semantics still match the pattern.",
+      "alternatives": [],
+      "examples": [
+        "patterns/button.html",
+        "patterns/cta.html",
+        "patterns/docs.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P012",
+      "severity": "warning",
+      "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout2/h10-workflow//index.html",
+      "line": 42,
+      "column": 17,
+      "path": "html \u003E body \u003E div.forma-app-shell \u003E main.forma-app-shell__main \u003E div.forma-stack \u003E section.forma-command-group \u003E div.forma-command-group__commands \u003E button.forma-button",
+      "contract": "presentation-registry/forma@1.6.0#forma-button",
+      "message": "\u0027forma-button\u0027 is on \u003Cbutton\u003E; canonical patterns use it on \u003Ca\u003E, \u003Clabel\u003E.",
+      "fix": "Check that the native semantics still match the pattern.",
+      "alternatives": [],
+      "examples": [
+        "patterns/button.html",
+        "patterns/cta.html",
+        "patterns/docs.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P012",
+      "severity": "warning",
+      "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout2/h10-workflow//index.html",
+      "line": 132,
+      "column": 17,
+      "path": "html \u003E body \u003E div.forma-app-shell \u003E aside.forma-app-shell__rail \u003E template \u003E form.forma-form \u003E div.forma-actions \u003E button.forma-button",
+      "contract": "presentation-registry/forma@1.6.0#forma-button",
+      "message": "\u0027forma-button\u0027 is on \u003Cbutton\u003E; canonical patterns use it on \u003Ca\u003E, \u003Clabel\u003E.",
+      "fix": "Check that the native semantics still match the pattern.",
+      "alternatives": [],
+      "examples": [
+        "patterns/button.html",
+        "patterns/cta.html",
+        "patterns/docs.html"
+      ],
+      "via": []
+    }
+  ]
+}
