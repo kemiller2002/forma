@@ -309,3 +309,36 @@ test("a select with list-driven options and a bound value is warned about unless
   assert.equal(check("value.html", 'data-bind-value="id" data-text="label"'), 1);
   assert.equal(check("selected.html", 'data-bind-value="id" data-bind-selected="chosen" data-text="label"'), 0);
 });
+
+// find searches the catalog's words, not only class names (WI-0095): round-3 authors
+// substituted for capabilities that existed under a name they did not guess.
+const find = (terms, extra = []) => spawnSync("dotnet", [dll, "find", ...terms, "--registry", registry, ...extra], { encoding: "utf8" });
+const guide = () => {
+  const file = path.join(workspace(), "guide.json");
+  execFileSync("node", [path.join(root, "tools/presentation-registry/guide.mjs"), file]);
+  return file;
+};
+const firstRoots = output => output.split("\n").filter(line => line && !line.startsWith(" ")).map(line => line.split(/\s+/)[0]);
+
+test("find with a guide matches catalog wording and names the hook to write", () => {
+  const file = guide();
+  const expectations = [
+    [["bar"], "forma-meter"], [["stacked"], "forma-table"], [["prefix"], "forma-field"], [["steps", "state"], "forma-wizard"],
+    [["rules"], "forma-index"], [["price"], "forma-price"], [["fork"], "forma-fork"], [["total"], "forma-table"]
+  ];
+  const missing = expectations.filter(([terms, root]) => !firstRoots(find(terms, ["--guide", file]).stdout).slice(0, 8).includes(root));
+  assert.deepEqual(missing, []);
+  assert.match(find(["stacked"], ["--guide", file]).stdout, /^ {4}data-forma-narrow: /m, "the matching hook is listed under its component");
+});
+
+test("find matches where a word starts, and says so when nothing matches", () => {
+  const file = guide();
+  assert.ok(!firstRoots(find(["bar"], ["--guide", file]).stdout).includes("forma-collection-toolbar"), "'bar' must not match 'toolbar'");
+  const none = find(["zzzqqq"], ["--guide", file]);
+  assert.equal(none.status, 0);
+  assert.match(none.stdout, /^No component mentions zzzqqq/);
+});
+
+test("find without a guide still lists root classes containing the term", () => {
+  assert.ok(find(["table"]).stdout.split("\n").includes("forma-table"));
+});

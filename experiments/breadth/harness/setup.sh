@@ -11,6 +11,7 @@ case "$hold" in /*) ;; *) hold="$root/$hold" ;; esac
 shared="$trials/.shared"
 mkdir -p "$shared"
 cp "$root/experiments/FCR-001/registry/presentation-registry.json" "$shared/registry.json"
+node "$root/tools/presentation-registry/guide.mjs" "$shared/guide.json"
 
 for dir in "$hold"/h*/; do
   id="$(basename "$dir")"; t="$trials/$id"
@@ -56,7 +57,7 @@ printf '%s exit=%s %s\n' "\$(date -u +%Y-%m-%dT%H:%M:%SZ)" "\$code" "\$(printf '
 exit \$code
 SH
   printf '#!/bin/sh\n# Describes one Forma component. Usage: ./forma-describe forma-hero\nexec %s describe "$1" --registry %s\n' "$run" "$shared/registry.json" > "$t/forma-describe"
-  printf '#!/bin/sh\n# Lists Forma component names containing a term. Usage: ./forma-find table\nexec %s find "$1" --registry %s\n' "$run" "$shared/registry.json" > "$t/forma-find"
+  printf '#!/bin/sh\n# Finds Forma components by what they do. Every word must appear in the catalog text of a component.\n# Usage: ./forma-find bar    ./forma-find steps state\nexec %s find "$@" --registry %s --guide %s\n' "$run" "$shared/registry.json" "$shared/guide.json" > "$t/forma-find"
   chmod +x "$t/forma-check" "$t/forma-describe" "$t/forma-find"
 done
 ls "$trials"

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capabilities added after the breadth holdouts</title>
+<link rel="stylesheet" href="/dist/marketing/forma-all.css">
+</head>
+<body>
+<main>
+  <div class="forma-container forma-stack">
+    <h1>Breadth capabilities, second set</h1>
+
+    <div class="forma-table-region" id="detail-region" role="region" aria-labelledby="detail-caption" tabindex="0">
+      <table class="forma-table" id="detail-table">
+        <caption id="detail-caption">Invoices</caption>
+        <thead><tr><th scope="col" id="detail-head-supplier">Supplier</th><th scope="col" data-forma-align="end">Amount</th><th scope="col"><span class="forma-visually-hidden">Details</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Aldous &amp; Finch</th><td data-forma-align="end" id="detail-amount">£1,240.00</td><td><button type="button" id="detail-toggle" aria-expanded="false" aria-controls="detail-row">Details<span class="forma-visually-hidden">, Aldous &amp; Finch</span></button></td></tr>
+          <tr data-forma-row="detail" id="detail-row" hidden><td colspan="3" id="detail-cell"><div class="forma-table__detail" id="detail-content"><p>Received 3 March. Awaiting a second approver because the amount is over one thousand pounds and the supplier is new to the approved list this quarter, so both checks apply.</p></div></td></tr>
+          <tr><th scope="row">Farrow Joinery</th><td data-forma-align="end">£310.00</td><td><button type="button" aria-expanded="false">Details<span class="forma-visually-hidden">, Farrow Joinery</span></button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="forma-master-detail" id="md" data-forma-narrow="single" aria-label="Messages">
+      <nav class="forma-master-detail__master" id="md-master" aria-label="Conversations">
+        <a href="#md-detail" aria-current="page"><strong>Dr Okafor</strong><span>Your results are ready</span></a>
+        <a href="#md-detail"><strong>Reception</strong><span>Appointment moved to Friday</span></a>
+      </nav>
+      <article class="forma-master-detail__detail" id="md-detail">
+        <a class="forma-master-detail__back" id="md-back" href="#md-master">Back to conversations</a>
+        <h3>Dr Okafor</h3>
+        <p>Your results are ready. Nothing needs to change.</p>
+      </article>
+    </section>
+
+    <div class="forma-cluster">
+      <span id="stepper-label">Quantity</span>
+      <div class="forma-button-stepper" id="stepper" role="group" aria-labelledby="stepper-label">
+        <button type="button" id="stepper-down" aria-label="Decrease quantity">&minus;</button>
+        <output id="stepper-value" aria-live="polite">2</output>
+        <button type="button" id="stepper-up" aria-label="Increase quantity">+</button>
+      </div>
+    </div>
+
+    <div class="forma-fork" id="fork" role="group" aria-label="Workplace">
+      <p class="forma-fork__from" id="fork-from">Will they work remotely?</p>
+      <ul class="forma-fork__branches">
+        <li class="forma-fork__branch" id="fork-a"><p class="forma-fork__condition">If remote</p><div class="forma-fork__to" id="fork-to-a"><p>Post the laptop and a welcome pack to their home address.</p></div></li>
+        <li class="forma-fork__branch" id="fork-b"><p class="forma-fork__condition">If on site</p><div class="forma-fork__to" id="fork-to-b"><p>Prepare a desk, two monitors and a door pass.</p></div></li>
+      </ul>
+    </div>
+
+    <div id="price-box" style="inline-size: 6rem">
+      <p class="forma-price" id="price"><span class="forma-price__amount" id="price-amount">£1,293.75</span> <span class="forma-price__unit">for the season</span></p>
+    </div>
+    <p id="price-plain">Body text for comparison <span class="forma-tabular-figures" id="tabular">1,293.75</span></p>
+
+    <article class="forma-feed-item" id="feed-plain" aria-labelledby="feed-plain-title"><div class="forma-feed-item__primary"><h2 id="feed-plain-title">Tide tables published</h2></div><p class="forma-feed-item__summary">Not selected.</p></article>
+    <article class="forma-feed-item" id="feed-current" aria-current="true" aria-labelledby="feed-current-title"><div class="forma-feed-item__primary"><h2 id="feed-current-title">Lecture moved to the boat shed</h2></div><p class="forma-feed-item__summary">The selected entry.</p></article>
+
+    <div class="forma-cluster">
+      <button type="button" aria-pressed="true" aria-label="Photo 1, shown"><figure class="forma-frame" data-forma-size="thumbnail"><div class="forma-frame__media" id="thumb-on"><svg viewBox="0 0 4 3" role="img" aria-label="Grey sample"><rect width="4" height="3" fill="#767676"/></svg></div></figure></button>
+      <button type="button" aria-pressed="false" aria-label="Photo 2"><figure class="forma-frame" data-forma-size="thumbnail"><div class="forma-frame__media" id="thumb-off"><svg viewBox="0 0 4 3" role="img" aria-label="Grey sample"><rect width="4" height="3" fill="#767676"/></svg></div></figure></button>
+    </div>
+
+    <ol class="forma-timeline" id="timeline" aria-label="Checklist">
+      <li class="forma-timeline__item" id="tl-task"><div class="forma-timeline__marker" id="mk-task" aria-hidden="true"></div><div class="forma-timeline__content" id="tl-task-content"><h3>Task: order a laptop</h3><p>Owner: IT</p></div></li>
+      <li class="forma-timeline__item" data-forma-kind="decision" aria-current="step"><div class="forma-timeline__marker" id="mk-decision" aria-hidden="true"></div><div class="forma-timeline__content" id="tl-current-content"><h3>Decision: will they work remotely?</h3><p>Owner: manager</p></div></li>
+      <li class="forma-timeline__item" data-forma-kind="wait"><div class="forma-timeline__marker" id="mk-wait" aria-hidden="true"></div><div class="forma-timeline__content"><h3>Wait: contract signed</h3><p>Three working days</p></div></li>
+      <li class="forma-timeline__item" data-forma-kind="milestone"><div class="forma-timeline__marker" id="mk-milestone" aria-hidden="true"></div><div class="forma-timeline__content"><h3>Milestone: first day</h3><p>Monday 2 June</p></div></li>
+    </ol>
+
+    <div id="narrow-column" style="inline-size: min(100%, 30rem)">
+      <section class="forma-split-pane" id="split" aria-label="Featured talk">
+        <div id="split-primary"><h2>Estuary lectures</h2><p>Thursday 4 June. Predictions for the summer tides.</p></div>
+        <div id="split-secondary"><p>Reserve a seat</p></div>
+      </section>
+    </div>
+
+    <div id="scroller" style="block-size: 28rem; overflow: auto" tabindex="0" role="region" aria-label="Thread">
+      <div style="block-size: 40rem"><p>Earlier messages</p></div>
+      <form class="forma-composer" id="composer" data-forma-sticky="end" aria-label="Reply">
+        <label class="forma-composer__field"><span class="forma-visually-hidden">Message</span><textarea rows="1"></textarea></label>
+        <div class="forma-composer__actions"><button type="submit" class="forma-composer__submit">Send</button></div>
+      </form>
+    </div>
+  </div>
+</main>
+</body>
+</html>

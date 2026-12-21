@@ -2,7 +2,7 @@ export default {
   name: "Data table",
   category: "data",
   behavior: "Native HTML",
-  summary: "Styling for a semantic HTML table: captioned, with scoped headers, aligned numbers, row states and a contained horizontal scroller.",
+  summary: "Styling for a semantic HTML table: captioned, with scoped headers, aligned numbers, row states, a total row, a row detail, a contained horizontal scroller and, on request, stacked records on a phone.",
   owns: ["forma-table", "forma-table-region"],
   purpose: {
     description: "A data table presents rows and columns of facts that a reader compares. Forma styles the native `table` and does not replace it: the `caption` names the table, `th scope=\"col\"` and `th scope=\"row\"` give every cell its headers, and `aria-sort` states the sort order. `forma-table` supplies spacing, a tinted header, row separators, tabular numerals, an end-aligned numeric column and a thick start edge on a selected or current row. The table sits in a `forma-table-region`, a named, keyboard-focusable scroll container, so a table wider than the screen scrolls inside its own box and never widens the page. Sorting, filtering and selection are application behavior; use [[data-grid]] when cells are edited or navigated like a spreadsheet.",
@@ -140,13 +140,14 @@ export default {
       { name: "aria-current", on: "tr", values: "true", default: "—", description: "Marks the row that is the current record, styled like a selected row." }
     ],
     hooks: {
+      "forma-table__detail": "The `div` inside a detail row's single cell. It adds no width to the columns, so opening a row never moves them.",
       "forma-table": "The `table`: collapsed borders, tinted header, row separators, tabular numerals and logical text alignment.",
       "forma-table-region": "The scroll container: contains horizontal overflow and draws the outer border.",
       "data-forma-align": "`end` or `center` on a `th` or `td` aligns the cell's text; `end` suits numbers and flips in right-to-left writing.",
       "data-forma-striped": "On the table: tints every second body row.",
-      "data-forma-narrow": "`stack` on the table: when its region is narrower than 40rem each row becomes a record and each cell shows its `data-label` beside its value (above it at very large text). Header cells that hold a control stay as a wrapping row; the others are hidden, so every cell needs a `data-label`. The region is measured, not the viewport.",
+      "data-forma-narrow": "`stack` on the table: when its region is narrower than 40rem each row becomes a stacked record and each cell shows its `data-label` beside its value (above it at very large text). Header cells that hold a control stay as a wrapping row; the others are hidden, so every cell needs a `data-label`. The region is measured, not the viewport.",
       "data-label": "On a `td` or row `th` of a table with `data-forma-narrow=\"stack\"`: the column name shown with the value when the table is stacked.",
-      "data-forma-row": "`total` on a `tr` in `tbody` or `tfoot`: the strongest line of the table, with a heavier rule above it, larger and bolder text.",
+      "data-forma-row": "`detail` on the `tr` after a row: one `td` with `colspan` across the table, holding a `div.forma-table__detail`; show and hide the row with `hidden` and say so with `aria-expanded` on the button that opens it. `total` on a `tr` in `tbody` or `tfoot`: the strongest line of the table, with a heavier rule above it, larger and bolder text.",
     },
     keyboard: [
       { keys: "Tab", action: "Focuses the scroll region, then any links or buttons inside the cells." },

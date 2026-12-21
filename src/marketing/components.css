@@ -780,6 +780,13 @@
     border-block-end: var(--forma-shape-border-width) solid var(--forma-tone-rule);
   }
 
+  /* The current or selected entry: a start rule and a tint (WI-0095). */
+  .forma-index__item:is([aria-current]:not([aria-current="false"]), [aria-selected="true"]) {
+    padding-inline: var(--forma-space-4);
+    border-inline-start: 0.35rem solid var(--forma-tone-rule-strong);
+    background: var(--forma-tone-hover);
+  }
+
   .forma-index__marker {
     margin: 0;
     color: var(--forma-tone-text);

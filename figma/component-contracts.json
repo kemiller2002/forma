@@ -181,6 +181,16 @@
       }
     },
     {
+      "id": "button-stepper",
+      "figmaName": "Forma / Button Stepper",
+      "source": "patterns/button-stepper.html",
+      "codeConnect": {
+        "id": "Forma/button-stepper",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
       "id": "button",
       "figmaName": "Forma / Button",
       "source": "patterns/button.html",
@@ -741,6 +751,16 @@
       }
     },
     {
+      "id": "fork",
+      "figmaName": "Forma / Fork",
+      "source": "patterns/fork.html",
+      "codeConnect": {
+        "id": "Forma/fork",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
       "id": "form",
       "figmaName": "Forma / Form",
       "source": "patterns/form.html",
@@ -1166,6 +1186,16 @@
       "source": "patterns/preview-surface.html",
       "codeConnect": {
         "id": "Forma/preview-surface",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
+      "id": "price",
+      "figmaName": "Forma / Price",
+      "source": "patterns/price.html",
+      "codeConnect": {
+        "id": "Forma/price",
         "nodeUrl": null,
         "status": "requires-published-figma-component"
       }

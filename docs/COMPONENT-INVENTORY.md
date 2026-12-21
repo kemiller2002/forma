@@ -7,9 +7,9 @@ the component catalog (`catalog/components/*.mjs`), the canonical patterns
 checker (`npm run catalog:check`) fails when a canonical pattern or a public
 `.forma-*` block class is missing from this list.
 
-- Public components: **188** in **18** families
-- Rendered examples on the documentation site: **826** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **796** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **141** static specimens (rendered inert and labelled); **378** examples render no action control
+- Public components: **191** in **18** families
+- Rendered examples on the documentation site: **838** (each component: canonical Basic + scenario examples + mobile examples)
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **796** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **145** static specimens (rendered inert and labelled); **386** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
 - Requirement-defined components not yet implemented: **17**
 
@@ -31,6 +31,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Icon button | `<forma-icon-button>` | Actions | implemented | complete | 4 | 1 | yes | yes | yes | p0-components-css.test.mjs, p0-components.spec.mjs | button, icon, chip |
 | Mobile action bar | `<forma-mobile-action-bar>` | Actions | implemented | complete | 3 | 1 | yes | yes | yes | generic only | button, command-group, overflow-command-disclosure, flyout |
 | Overflow command disclosure | `<forma-overflow-command-disclosure>` | Actions | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs | command-group, menu, disclosure, mobile-action-bar |
+| Button stepper | `<forma-button-stepper>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | generic only | numeric-stepper, slider, button |
 | Checkbox | `<forma-checkbox>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | core-controls-motion.spec.mjs, physics-motion.spec.mjs, selection-alignment.spec.mjs | switch, multi-choice, binary-choice, choice-group |
 | Combobox | `<forma-combobox>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | generic only | select, search, text-field, command-palette |
 | Date and time field | `<forma-date-time-field>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | generic only | date-range, text-field, numeric-stepper |
@@ -160,6 +161,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Metric value change | `<forma-metric-value-change>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | metric-card, progress-bar, operation-status, freshness |
 | Path summary | `<forma-path-summary>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | relationship-index, provenance-trail, evidence-relationship, diagram |
 | Period context | `<forma-period-context>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | application-ui.spec.mjs | freshness, date-range, scope-trail, status-lozenge |
+| Price | `<forma-price>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | metric-card, data-table, card-grid |
 | Provenance trail | `<forma-provenance-trail>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | security-evidence-chain, metric-card, evidence-relationship, timeline |
 | Relationship index | `<forma-relationship-index>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | path-summary, diagram, key-value-list, hierarchy-tree |
 | Reorder states | `<forma-reorder-states>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | direct-manipulation.spec.mjs, machine-operability.spec.mjs | ranking, lane-board, resizable-split-pane, allocation |
@@ -167,6 +169,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Work queue | `<forma-work-queue>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | application-ui.spec.mjs | feed-item, obligation-panel, readiness-checklist, operation-status |
 | Approval quorum | `<forma-approval-quorum>` | Workflow and diagrams | implemented | complete | 3 | 1 | yes | yes | yes | application-ui.spec.mjs | readiness-checklist, provenance-trail, batch-outcome |
 | Diagram | `<forma-diagram>` | Workflow and diagrams | implemented | complete | 6 | 1 | yes | yes | yes | diagram-m2.spec.mjs, diagram-nontext-contrast.spec.mjs, diagram.spec.mjs, workflow-embed.spec.mjs, workflow-static.spec.mjs | lane-board, spatial-canvas, provenance-trail, relationship-index |
+| Fork | `<forma-fork>` | Workflow and diagrams | implemented | complete | 3 | 1 | yes | yes | yes | generic only | path-summary, diagram, timeline |
 | Lane board | `<forma-lane-board>` | Workflow and diagrams | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.test.mjs | work-queue, ranking, reorder-states, diagram |
 | Spatial canvas | `<forma-spatial-canvas>` | Workflow and diagrams | implemented | complete | 3 | 1 | yes | yes | yes | machine-operability.spec.mjs | diagram, scope-trail, relationship-index, bounded-overflow |
 | Character grid | `<forma-character-grid>` | Command and keyboard-first | implemented | complete | 4 | 1 | yes | yes | yes | character-grid-3270.spec.mjs, character-grid-field.spec.mjs, character-grid-helpers.mjs, character-grid-keys-status.spec.mjs, character-grid-reveal.spec.mjs, character-grid-selection.spec.mjs, character-grid-verification.spec.mjs, character-grid-workflow.spec.mjs, character-grid.spec.mjs | character-grid-field, character-grid-keys, character-grid-status, character-grid-3270, data-grid |
@@ -218,7 +221,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 ## Categories
 
 - **Actions** (`/components/actions/`, 5): Buttons and grouped commands that start work. Forma styles the native control; the application decides what an action does and whether it is currently legal.
-- **Form inputs** (`/components/forms/`, 15): Native text, date, numeric, range, file and toggle inputs with delegated labels, help text and form participation left to the browser.
+- **Form inputs** (`/components/forms/`, 16): Native text, date, numeric, range, file and toggle inputs with delegated labels, help text and form participation left to the browser.
 - **Selection and choice** (`/components/selection/`, 8): Radio- and checkbox-backed choice structures: segmented controls, choice cards, multi-select guidance and hierarchical selection.
 - **Assessment and survey** (`/components/assessment/`, 12): Question shells and response scales that keep Unanswered distinct, keep radio semantics per row, and never compute scores.
 - **Navigation** (`/components/navigation/`, 8): Where am I and where can I go: shells, tabs, pagination, scope trails, trees, wizards and skip links.
@@ -227,8 +230,8 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 - **Overlays and disclosure** (`/components/overlays/`, 7): Native dialog, Popover API and details/summary surfaces: modal dialogs, edge flyouts, popovers, tooltips, menus and disclosure.
 - **Layout primitives** (`/components/layout/`, 19): Intrinsic, container-aware composition primitives that recompose by available space without reordering source.
 - **Workspaces and shells** (`/components/workspaces/`, 10): Multi-region application compositions: workspace shells, master/detail, split panes, dashboards and record headers.
-- **Data display** (`/components/data/`, 24): Tables, ledgers, key-value lists, metrics, timelines, diffs, collections and relationship displays.
-- **Workflow and diagrams** (`/components/workflow/`, 4): Presentation-only building blocks for boards, diagrams and spatial canvases; geometry, routing and editing stay in the application.
+- **Data display** (`/components/data/`, 25): Tables, ledgers, key-value lists, metrics, timelines, diffs, collections and relationship displays.
+- **Workflow and diagrams** (`/components/workflow/`, 5): Presentation-only building blocks for boards, diagrams and spatial canvases; geometry, routing and editing stay in the application.
 - **Command and keyboard-first** (`/components/keyboard/`, 10): Command palette and the CharacterGrid terminal family for keyboard-driven, fixed-cell interfaces.
 - **Human–agent interaction** (`/components/assisted/`, 4): Composer, conversation, understanding review and handoff surfaces that keep agent proposals inspectable and human authority explicit.
 - **Attention and verification** (`/components/verification/`, 3): Visual Engineering contracts for first-glance priority, bounded emphasis, and recognize-verify-act flows.

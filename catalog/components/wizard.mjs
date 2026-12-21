@@ -174,7 +174,7 @@ export default {
       "forma-wizard__steps": "Four-column step rail with a bottom rule. Each item has a circular number marker. Below 48rem only the current item is shown.",
       "forma-wizard__body": "Padded region for the current step's content.",
       "forma-wizard__actions": "Footer flex row with actions at opposite ends; wraps when needed.",
-      "data-state": "On step items: `current` or `complete`. Presentation only; the workflow state lives in Limen/Ordo."
+      "data-state": "The state of each step in the step list. On step items: `current` or `complete`; no value is a step still to do. Presentation only; the workflow state lives in Limen/Ordo."
     },
     keyboard: [
       { keys: "Tab / Shift+Tab", action: "Moves through the step body's fields and then the footer actions. The step rail is not interactive." },

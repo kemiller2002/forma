@@ -64,3 +64,36 @@
     </tfoot>
   </table>
 </div>
+
+<!-- Row detail: a detail row follows its row. Show and hide it with hidden; the columns do not move. -->
+<div class="forma-table-region" role="region" aria-labelledby="table-detail-caption" tabindex="0">
+  <table class="forma-table">
+    <caption id="table-detail-caption">Invoices</caption>
+    <thead>
+      <tr><th scope="col">Supplier</th><th scope="col" data-forma-align="end">Amount</th><th scope="col"><span class="forma-visually-hidden">Details</span></th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Aldous &amp; Finch</th>
+        <td data-forma-align="end">£1,240.00</td>
+        <td><button type="button" aria-expanded="true" aria-controls="table-detail-1">Details<span class="forma-visually-hidden">, Aldous &amp; Finch</span></button></td>
+      </tr>
+      <tr data-forma-row="detail" id="table-detail-1">
+        <td colspan="3"><div class="forma-table__detail"><p>Received 3 March. Awaiting a second approver because the amount is over £1,000.</p></div></td>
+      </tr>
+      <tr>
+        <th scope="row">Farrow Joinery</th>
+        <td data-forma-align="end">£310.00</td>
+        <td><button type="button" aria-expanded="false" aria-controls="table-detail-2">Details<span class="forma-visually-hidden">, Farrow Joinery</span></button></td>
+      </tr>
+      <tr data-forma-row="detail" id="table-detail-2" hidden>
+        <td colspan="3"><div class="forma-table__detail"><p>Paid 1 March.</p></div></td>
+      </tr>
+      <tr>
+        <th scope="row">Environmental Services</th>
+        <td data-forma-align="end">£88.40</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

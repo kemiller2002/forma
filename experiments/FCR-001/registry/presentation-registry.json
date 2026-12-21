@@ -4,11 +4,11 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "71df885200bf0335f7bd91f88c829d69acbf6bef2c0cbdf6732bb54aa5862b03"
+      "sha256": "6ad72df98fe076cb8af1cdb74fbc15fcd257a98b27764794fa9813bed4d03cce"
     },
     {
       "path": "dist/marketing.css",
-      "sha256": "82caf4d33725d4f44f46d82d673fe2670e385e3bb68e4ff8e9548df481d5c7ac"
+      "sha256": "4246491745cb4b94bafeb79a32ab9be9987fbb87410995f0408b9f13a52ecff5"
     }
   ],
   "classes": {
@@ -766,6 +766,17 @@
         "docs.html"
       ]
     },
+    "forma-button-stepper": {
+      "kind": "root",
+      "root": "forma-button-stepper",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "button-stepper.html"
+      ]
+    },
     "forma-callout": {
       "kind": "root",
       "root": "forma-callout",
@@ -1279,7 +1290,7 @@
       "patterns": [
         "attention-path.html",
         "avatar.html",
-        "cluster.html"
+        "button-stepper.html"
       ]
     },
     "forma-code": {
@@ -2986,6 +2997,72 @@
         "focus-stage.html"
       ]
     },
+    "forma-fork": {
+      "kind": "root",
+      "root": "forma-fork",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "fork.html"
+      ]
+    },
+    "forma-fork__branch": {
+      "kind": "element",
+      "root": "forma-fork",
+      "source": "css",
+      "tags": [
+        "li"
+      ],
+      "patterns": [
+        "fork.html"
+      ]
+    },
+    "forma-fork__branches": {
+      "kind": "element",
+      "root": "forma-fork",
+      "source": "css",
+      "tags": [
+        "ul"
+      ],
+      "patterns": [
+        "fork.html"
+      ]
+    },
+    "forma-fork__condition": {
+      "kind": "element",
+      "root": "forma-fork",
+      "source": "css",
+      "tags": [
+        "p"
+      ],
+      "patterns": [
+        "fork.html"
+      ]
+    },
+    "forma-fork__from": {
+      "kind": "element",
+      "root": "forma-fork",
+      "source": "css",
+      "tags": [
+        "p"
+      ],
+      "patterns": [
+        "fork.html"
+      ]
+    },
+    "forma-fork__to": {
+      "kind": "element",
+      "root": "forma-fork",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "fork.html"
+      ]
+    },
     "forma-form": {
       "kind": "root",
       "root": "forma-form",
@@ -3460,6 +3537,17 @@
       "source": "css",
       "tags": [
         "section"
+      ],
+      "patterns": [
+        "master-detail.html"
+      ]
+    },
+    "forma-master-detail__back": {
+      "kind": "element",
+      "root": "forma-master-detail",
+      "source": "css",
+      "tags": [
+        "a"
       ],
       "patterns": [
         "master-detail.html"
@@ -4238,6 +4326,50 @@
       ],
       "patterns": [
         "preview-surface.html"
+      ]
+    },
+    "forma-price": {
+      "kind": "root",
+      "root": "forma-price",
+      "source": "css",
+      "tags": [
+        "p"
+      ],
+      "patterns": [
+        "price.html"
+      ]
+    },
+    "forma-price__amount": {
+      "kind": "element",
+      "root": "forma-price",
+      "source": "css",
+      "tags": [
+        "span"
+      ],
+      "patterns": [
+        "price.html"
+      ]
+    },
+    "forma-price__unit": {
+      "kind": "element",
+      "root": "forma-price",
+      "source": "css",
+      "tags": [
+        "span"
+      ],
+      "patterns": [
+        "price.html"
+      ]
+    },
+    "forma-price__was": {
+      "kind": "element",
+      "root": "forma-price",
+      "source": "css",
+      "tags": [
+        "del"
+      ],
+      "patterns": [
+        "price.html"
       ]
     },
     "forma-priority-stack": {
@@ -6342,6 +6474,17 @@
         "meter.html"
       ]
     },
+    "forma-table__detail": {
+      "kind": "element",
+      "root": "forma-table",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "data-table.html"
+      ]
+    },
     "forma-tabs": {
       "kind": "root",
       "root": "forma-tabs",
@@ -6374,6 +6517,13 @@
       "patterns": [
         "tabs.html"
       ]
+    },
+    "forma-tabular-figures": {
+      "kind": "root",
+      "root": "forma-tabular-figures",
+      "source": "css",
+      "tags": [],
+      "patterns": []
     },
     "forma-task-list": {
       "kind": "root",
@@ -6927,7 +7077,7 @@
       "patterns": [
         "command-palette.html",
         "data-grid.html",
-        "icon-button.html"
+        "data-table.html"
       ]
     },
     "forma-wizard": {
@@ -7708,6 +7858,16 @@
         ]
       }
     },
+    "data-forma-kind": {
+      "source": "css",
+      "on": {
+        "forma-timeline": [
+          "decision",
+          "milestone",
+          "wait"
+        ]
+      }
+    },
     "data-forma-layout": {
       "source": "pattern",
       "on": {
@@ -8060,6 +8220,9 @@
           "contained",
           "reflow"
         ],
+        "forma-master-detail": [
+          "single"
+        ],
         "forma-table": [
           "stack"
         ]
@@ -8102,6 +8265,7 @@
     "data-forma-resizable": {
       "source": "css",
       "on": {
+        "*": [],
         "forma-split-pane": [
           ""
         ]
@@ -8236,9 +8400,11 @@
           "7",
           "8",
           "9",
+          "detail",
           "total"
         ],
         "\u003Ctr\u003E": [
+          "detail",
           "total"
         ],
         "forma-character-grid": [
@@ -8435,6 +8601,9 @@
           "small",
           "thumbnail"
         ],
+        "forma-price": [
+          "large"
+        ],
         "forma-progress-circle": [
           "large"
         ],
@@ -8540,6 +8709,14 @@
         "forma-character-grid": [
           "1",
           "2"
+        ]
+      }
+    },
+    "data-forma-sticky": {
+      "source": "css",
+      "on": {
+        "forma-composer": [
+          "end"
         ]
       }
     },
@@ -8685,6 +8862,17 @@
       "on": {
         "forma-critical-value": [
           "true"
+        ]
+      }
+    },
+    "data-forma-view": {
+      "source": "css",
+      "on": {
+        "*": [
+          "detail"
+        ],
+        "forma-master-detail": [
+          "detail"
         ]
       }
     },

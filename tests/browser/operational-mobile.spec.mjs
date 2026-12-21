@@ -98,7 +98,7 @@ test("mobile command palette fits the viewport", async ({ page }) => {
 test("mobile master/detail becomes a single-column workspace", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await page.setContent(fixture("master-detail"));
-  const columns = await page.locator(".forma-master-detail").evaluate(el => getComputedStyle(el).gridTemplateColumns);
+  const columns = await page.locator(".forma-master-detail").first().evaluate(el => getComputedStyle(el).gridTemplateColumns);
   expect(columns.trim().split(/\s+/)).toHaveLength(1);
 });
 

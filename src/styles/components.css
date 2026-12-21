@@ -7219,3 +7219,258 @@
     .forma-agenda__entry:is([aria-current="true"], [aria-current="time"]) { border-inline-start-color: Highlight; }
   }
 }
+
+
+/* WI-0095 batch C: capabilities the round-3 holdout pages had to substitute. */
+@layer forma.components {
+  /* Row detail. A detail row follows the row it belongs to and holds one cell
+     that spans the table. Its content box contributes no width to the
+     columns, so opening a row never moves them. */
+  .forma-table tr:has(+ tr[data-forma-row="detail"]:not([hidden])) > :is(th, td) { border-block-end-color: transparent; }
+  .forma-table tr[data-forma-row="detail"] > td {
+    --forma-color-text-secondary: var(--forma-color-text-on-secondary-surface);
+    --forma-color-text-muted: var(--forma-color-text-on-secondary-surface);
+    --forma-surface-accent-text-color: var(--forma-color-text-primary);
+    padding: 0;
+    background: var(--forma-color-surface-secondary);
+    color: var(--forma-color-text-on-secondary-surface);
+  }
+  .forma-table__detail {
+    display: grid;
+    gap: var(--forma-primitive-space-2, 0.5rem);
+    contain: inline-size;
+    position: sticky;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    max-inline-size: 100cqi;
+    border-inline-start: 0.35rem solid var(--forma-color-accent-primary);
+    padding: var(--forma-primitive-space-3, 0.75rem) var(--forma-primitive-space-4, 1rem);
+  }
+  .forma-table__detail > * { margin: 0; }
+  /* When the table is wider than its region the detail stays in view: it is
+     as wide as the region and holds its place while the columns scroll. */
+  .forma-table-region:has(> .forma-table tr[data-forma-row="detail"]) { container-type: inline-size; }
+
+  /* Master-detail: one pane at a time when narrow. The application (or a
+     binding) sets data-forma-view to say which pane is on screen. */
+  .forma-master-detail__back { display: none; }
+  @media (width < 48rem) {
+    .forma-master-detail[data-forma-narrow="single"] > .forma-master-detail__master {
+      display: block;
+      overflow-x: visible;
+      border-block-end: 0;
+    }
+    .forma-master-detail[data-forma-narrow="single"] > .forma-master-detail__master a { flex: none; }
+    .forma-master-detail[data-forma-narrow="single"][data-forma-view="detail"] > .forma-master-detail__master,
+    .forma-master-detail[data-forma-narrow="single"]:not([data-forma-view="detail"]) > .forma-master-detail__detail { display: none; }
+    .forma-master-detail[data-forma-narrow="single"] .forma-master-detail__back {
+      display: inline-flex;
+      margin-block-end: var(--forma-primitive-space-3, 0.75rem);
+    }
+  }
+
+  /* Button stepper: two buttons around a value the application owns. */
+  .forma-button-stepper {
+    display: inline-grid;
+    grid-template-columns: 2.75rem minmax(3.5ch, auto) 2.75rem;
+    align-items: stretch;
+    max-inline-size: 100%;
+  }
+  .forma-button-stepper > button {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding: 0;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  .forma-button-stepper > output {
+    display: grid;
+    place-items: center;
+    padding-inline: var(--forma-primitive-space-2, 0.5rem);
+    border-block: 1px solid var(--forma-color-border-functional);
+    color: var(--forma-color-text-primary);
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+  }
+
+  /* Fork: one box that leads to two or more, drawn with borders. No
+     coordinates; side by side when there is room, a nested list when not. */
+  .forma-fork {
+    display: grid;
+    justify-items: center;
+    container-type: inline-size;
+  }
+  .forma-fork__from,
+  .forma-fork__to {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    margin: 0;
+    padding: var(--forma-primitive-space-3, 0.75rem) var(--forma-primitive-space-4, 1rem);
+    border: 1px solid var(--forma-color-border-functional);
+    background: var(--forma-color-surface-primary);
+    color: var(--forma-color-text-primary);
+  }
+  .forma-fork__from { border-width: 2px; font-weight: 650; }
+  .forma-fork__to > * { margin: 0; }
+  .forma-fork__branches {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    inline-size: 100%;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .forma-fork__branches::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -0.75rem;
+    inset-inline-start: 50%;
+    block-size: 0.75rem;
+    border-inline-start: 1px solid var(--forma-color-border-functional);
+  }
+  .forma-fork__branch {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: var(--forma-primitive-space-2, 0.5rem);
+    padding: 0.75rem var(--forma-primitive-space-2, 0.5rem) 0;
+  }
+  .forma-fork__branch::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    border-block-start: 1px solid var(--forma-color-border-functional);
+  }
+  .forma-fork__branch:first-child::before { inset-inline-start: 50%; }
+  .forma-fork__branch:last-child::before { inset-inline-end: 50%; }
+  .forma-fork__branch::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    block-size: 0.75rem;
+    border-inline-start: 1px solid var(--forma-color-border-functional);
+  }
+  .forma-fork__condition {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  @container (width < 30rem) {
+    .forma-fork__from { justify-self: start; }
+    .forma-fork__branches {
+      grid-auto-flow: row;
+      gap: var(--forma-primitive-space-3, 0.75rem);
+      box-sizing: border-box;
+      margin: 0 0 0 0.5rem;
+      padding-block-start: 0.75rem;
+      inline-size: calc(100% - 0.5rem);
+      border-inline-start: 1px solid var(--forma-color-border-functional);
+    }
+    .forma-fork__branches::before,
+    .forma-fork__branch::after { content: none; }
+    .forma-fork__branch { justify-items: start; padding: 0 0 0 0.75rem; }
+    .forma-fork__from,
+    .forma-fork__to { padding: var(--forma-primitive-space-2, 0.5rem); }
+    .forma-fork__branch::before,
+    .forma-fork__branch:first-child::before,
+    .forma-fork__branch:last-child::before { inset-block-start: 0.6rem; inset-inline: 0 auto; inline-size: 0.5rem; }
+    .forma-fork__condition { text-align: start; }
+  }
+
+  /* Composer that stays at the end of its scrolling area. */
+  .forma-composer[data-forma-sticky="end"] {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 2;
+  }
+
+  /* Current or selected item in a list of entries: a start border and a
+     tint, the same treatment as a current table row. */
+  :is(.forma-feed-item, .forma-task-list__item):is([aria-current]:not([aria-current="false"]), [aria-selected="true"]) {
+    --forma-color-text-secondary: var(--forma-color-text-on-secondary-surface);
+    --forma-color-text-muted: var(--forma-color-text-on-secondary-surface);
+    --forma-surface-accent-text-color: var(--forma-color-text-primary);
+    padding-inline: var(--forma-primitive-space-3, 0.75rem);
+    border-inline-start: 0.35rem solid var(--forma-color-accent-primary);
+    background: var(--forma-color-surface-secondary);
+    color: var(--forma-color-text-on-secondary-surface);
+  }
+  .forma-feed-item:is([aria-current]:not([aria-current="false"]), [aria-selected="true"]) { padding-block: var(--forma-primitive-space-3, 0.75rem); }
+  .forma-frame:is([aria-current]:not([aria-current="false"]), [aria-selected="true"]) > .forma-frame__media,
+  :is([aria-current]:not([aria-current="false"]), [aria-selected="true"], [aria-pressed="true"]) > .forma-frame > .forma-frame__media {
+    outline: 3px solid var(--forma-color-accent-primary);
+    outline-offset: 2px;
+  }
+
+  /* Timeline: the current item, and kinds of step told apart by shape. */
+  .forma-timeline__item[aria-current]:not([aria-current="false"]) > .forma-timeline__marker { border-width: 0.4rem; }
+  .forma-timeline__item[aria-current]:not([aria-current="false"]) > .forma-timeline__content {
+    border-color: var(--forma-color-border-functional);
+    border-inline-start: 0.35rem solid var(--forma-color-accent-primary);
+  }
+  .forma-timeline__item[data-forma-kind="decision"] > .forma-timeline__marker { border-radius: 0; rotate: 45deg; }
+  .forma-timeline__item[data-forma-kind="wait"] > .forma-timeline__marker { border-style: dashed; }
+  .forma-timeline__item[data-forma-kind="milestone"] > .forma-timeline__marker { border-radius: 0; border-width: 0.4rem; }
+
+  /* Text is never squeezed into a sliver (round-3 holdouts H19, H23). A split
+     pane and a timeline measure their own width, in rem, so they stack inside
+     a narrow column and at 200% text, not only on a narrow screen. */
+  .forma-split-pane:not([data-forma-resizable]) {
+    --forma-split-secondary: minmax(min(16rem, 100% - var(--forma-split-space)), 1fr);
+    container-type: inline-size;
+  }
+  @container (width < 36rem) {
+    .forma-split-pane:not([data-forma-resizable]) > * { grid-column: 1 / -1; }
+  }
+  .forma-timeline { container-type: inline-size; }
+  @container (width < 20rem) {
+    .forma-timeline__item { grid-template-columns: minmax(0, 1fr); gap: var(--forma-primitive-space-2, 0.5rem); }
+    .forma-timeline__item:not(:last-child)::before { content: none; }
+    .forma-timeline__content { padding: var(--forma-primitive-space-2, 0.5rem) 0 0; border-width: 1px 0 0; }
+    .forma-timeline__item[aria-current]:not([aria-current="false"]) > .forma-timeline__content { padding-inline-start: var(--forma-primitive-space-2, 0.5rem); border-inline-start-width: 0.35rem; }
+  }
+
+  /* Figures that line up in a column, in the text face. */
+  .forma-tabular-figures { font-variant-numeric: tabular-nums; }
+
+  /* Price: the amount stands out and never wraps inside the number. */
+  .forma-price {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--forma-primitive-space-2, 0.5rem);
+    margin: 0;
+    color: var(--forma-color-text-primary);
+  }
+  /* The size gives way before the number would leave a narrow container
+     (cqi falls back to the viewport when no ancestor is a container). */
+  .forma-price__amount {
+    font-size: min(1.375em, max(1rem, 12cqi));
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .forma-price[data-forma-size="large"] > .forma-price__amount { font-size: min(2em, max(1rem, 12cqi)); }
+  .forma-price__was {
+    color: var(--forma-color-text-secondary);
+    font-variant-numeric: tabular-nums;
+    text-decoration: line-through;
+    white-space: nowrap;
+  }
+  .forma-price__unit { color: var(--forma-color-text-secondary); font-size: 0.875em; }
+
+  @media (forced-colors: active) {
+    .forma-table__detail,
+    :is(.forma-feed-item, .forma-task-list__item):is([aria-current]:not([aria-current="false"]), [aria-selected="true"]),
+    .forma-timeline__item[aria-current]:not([aria-current="false"]) > .forma-timeline__content { border-inline-start-color: Highlight; }
+    .forma-frame:is([aria-current]:not([aria-current="false"]), [aria-selected="true"]) > .forma-frame__media,
+    :is([aria-current]:not([aria-current="false"]), [aria-selected="true"], [aria-pressed="true"]) > .forma-frame > .forma-frame__media { outline-color: Highlight; }
+  }
+}

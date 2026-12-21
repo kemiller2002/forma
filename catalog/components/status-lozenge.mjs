@@ -97,7 +97,7 @@ export default {
       "forma-status-lozenge": "Inline-flex bordered label with monospace 0.6875rem text, a 1.75rem minimum height and a generated leading glyph.",
       "forma-status-lozenge-set": "Wrapping flex row for several lozenges. Below 30rem each lozenge takes the full row.",
       "data-forma-variant": "`sentence`: body face (`--forma-primitive-font-family-sans`), at least 0.8125rem semibold, no text transform, 1px `currentColor` border and pill radius. The glyph and state colours are unchanged.",
-      "data-state": "Chooses the glyph: ok ✓, attention !, unknown ?, blocked ×. Any other value or none shows •."
+      "data-state": "The tone of the status (good, warning, unknown, stopped). Chooses the glyph: ok ✓, attention !, unknown ?, blocked ×. Any other value or none shows •."
     },
     keyboard: [
       { keys: "—", action: "Not focusable or interactive." }
