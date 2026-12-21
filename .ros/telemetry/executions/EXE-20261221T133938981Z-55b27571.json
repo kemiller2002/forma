@@ -520,8 +520,8 @@
         "name": "ros-work-protocol",
         "mechanism": "blocked-transition"
       },
-      "lastAssessedAt": "2026-12-21T13:47:44Z",
-      "recordedAt": "2026-12-21T13:47:44Z",
+      "lastAssessedAt": "2026-12-21T13:57:00Z",
+      "recordedAt": "2026-12-21T13:57:00Z",
       "history": [
         {
           "status": "unknown",
@@ -1433,6 +1433,26 @@
       },
       "collectedAt": "2026-12-21T13:52:24Z",
       "schemaVersion": "1.0.0"
+    },
+    {
+      "measurementId": "MEAS-09d0d4bd167388cff227aca2",
+      "id": "agent.interruptions",
+      "value": 1,
+      "unit": "count",
+      "currency": null,
+      "quality": "derived",
+      "confidence": null,
+      "scope": "execution",
+      "aggregation": "sum",
+      "dimensions": {},
+      "pricing": null,
+      "source": {
+        "type": "calculated",
+        "name": "ros-work-protocol",
+        "mechanism": "blocked-transition"
+      },
+      "collectedAt": "2026-12-21T13:57:00Z",
+      "schemaVersion": "1.0.0"
     }
   ],
   "rawTelemetry": [],
@@ -1569,6 +1589,17 @@
         "name": "step",
         "mechanism": "step-lifecycle"
       }
+    },
+    {
+      "type": "work.blocked",
+      "occurredAt": "2026-12-21T13:57:00Z",
+      "reason": "Partial Studio export passes width and axe observations but lacks header/facts/visual hierarchy and functional fragment target; WI-0086 shared capability and matched A/B/C required",
+      "source": {
+        "type": "ros-clock",
+        "name": "ros",
+        "mechanism": "work-lifecycle"
+      },
+      "eventId": "TEVT-cefd7a5ee36e4000cafbb0cc"
     }
   ],
   "repository": {
