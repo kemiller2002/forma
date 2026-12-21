@@ -184,6 +184,20 @@
             "modified"
           ],
           "reason": "Owner accepted the decision in the working session on 2026-12-21; status draft to accepted"
+        },
+        "EXE-20261221T094555793Z-3e8d647d": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-12-21T12:34:10.371Z",
+          "operations": [
+            "modified"
+          ],
+          "reason": "FCR-R19 passed for the generated Studio route after owner approval of visual differences on 2026-12-21"
         }
       }
     },

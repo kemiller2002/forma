@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "echelon-design-system",
-  "nextSeq": 85,
+  "nextSeq": 86,
   "items": [
     {
       "id": "WI-0001",
@@ -1966,10 +1966,10 @@
       "description": "Source: experiments/FCR-001/REPORT.md, next legal actions 2-3. FCR-R19 is not passed until a real route is generated and verified.",
       "tags": [],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-12-21T08:31:23.983Z",
-      "updatedAt": "2026-12-21T09:45:52.000Z",
+      "updatedAt": "2026-12-21T12:35:07.000Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",
@@ -2054,6 +2054,27 @@
       "attachments": [],
       "createdAt": "2026-12-21T08:31:41.000Z",
       "updatedAt": "2026-12-21T08:31:41.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0085",
+      "title": "FCR follow-up: supply registry and policy pins to CI from outside the repository; release Forma and the presentation tool; move Forma Studio to that release and cut its site route over to the generated page (owner decisions)",
+      "description": null,
+      "tags": [],
+      "priority": "high",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-12-21T12:35:10.000Z",
+      "updatedAt": "2026-12-21T12:35:10.000Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",
