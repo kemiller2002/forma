@@ -1,0 +1,53 @@
+{
+  "view": {
+    "period": "text",
+    "range24h": "boolean",
+    "range7d": "boolean",
+    "range30d": "boolean",
+    "loading": "boolean",
+    "updated": "text",
+    "failed": "boolean",
+    "failureMessage": "text",
+    "ready": "boolean",
+    "partial": "boolean",
+    "partialMessage": "text",
+    "announcement": "text",
+    "metrics": {
+      "list": {
+        "id": "text",
+        "label": "text",
+        "value": "text",
+        "unit": "text",
+        "change": "text",
+        "direction": "text",
+        "status": "text",
+        "unavailable": "boolean",
+        "reason": "text"
+      }
+    },
+    "series": {
+      "list": {
+        "id": "text",
+        "day": "text",
+        "requests": "text",
+        "share": "text"
+      }
+    },
+    "endpoints": {
+      "list": {
+        "id": "text",
+        "path": "text",
+        "requests": "text",
+        "p95": "text",
+        "errorRate": "text"
+      }
+    }
+  },
+  "events": {
+    "health:range-24h": {},
+    "health:range-7d": {},
+    "health:range-30d": {},
+    "health:refresh": {},
+    "health:retry": {}
+  }
+}

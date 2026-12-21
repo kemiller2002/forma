@@ -1,0 +1,83 @@
+{
+  "stepDetails": false,
+  "stepEquipment": true,
+  "stepReview": false,
+  "submitted": false,
+  "name": "Priya Raman",
+  "email": "priya.raman@northwind.example",
+  "department": "fin",
+  "phone": "",
+  "item": "Camera kit",
+  "from": "2027-01-11",
+  "until": "2027-01-15",
+  "delivery": true,
+  "building": "",
+  "room": "",
+  "submitting": false,
+  "hasErrors": true,
+  "reference": "",
+  "confirmation": "",
+  "announcement": "There is 1 problem with the equipment details",
+  "steps": [
+    {
+      "id": "s1",
+      "label": "Your details",
+      "current": false,
+      "done": true
+    },
+    {
+      "id": "s2",
+      "label": "Equipment",
+      "current": true,
+      "done": false
+    },
+    {
+      "id": "s3",
+      "label": "Review",
+      "current": false,
+      "done": false
+    }
+  ],
+  "departments": [
+    {
+      "id": "eng",
+      "label": "Engineering"
+    },
+    {
+      "id": "ops",
+      "label": "Operations"
+    },
+    {
+      "id": "fin",
+      "label": "Finance and procurement"
+    },
+    {
+      "id": "ppl",
+      "label": "People"
+    }
+  ],
+  "review": [],
+  "errors": [
+    {
+      "id": "e1",
+      "message": "Enter the building to deliver to.",
+      "href": "#building"
+    }
+  ],
+  "nameError": "",
+  "nameInvalid": false,
+  "emailError": "",
+  "emailInvalid": false,
+  "departmentError": "",
+  "departmentInvalid": false,
+  "itemError": "",
+  "itemInvalid": false,
+  "fromError": "",
+  "fromInvalid": false,
+  "untilError": "",
+  "untilInvalid": false,
+  "buildingError": "Enter the building to deliver to.",
+  "buildingInvalid": true,
+  "confirmError": "",
+  "confirmInvalid": false
+}

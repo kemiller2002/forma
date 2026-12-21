@@ -1,0 +1,77 @@
+{
+  "stepDetails": true,
+  "stepEquipment": false,
+  "stepReview": false,
+  "submitted": false,
+  "name": "",
+  "email": "",
+  "department": "",
+  "phone": "",
+  "item": "",
+  "from": "",
+  "until": "",
+  "delivery": false,
+  "building": "",
+  "room": "",
+  "submitting": false,
+  "hasErrors": false,
+  "reference": "",
+  "confirmation": "",
+  "announcement": "",
+  "steps": [
+    {
+      "id": "s1",
+      "label": "Your details",
+      "current": true,
+      "done": false
+    },
+    {
+      "id": "s2",
+      "label": "Equipment",
+      "current": false,
+      "done": false
+    },
+    {
+      "id": "s3",
+      "label": "Review",
+      "current": false,
+      "done": false
+    }
+  ],
+  "departments": [
+    {
+      "id": "eng",
+      "label": "Engineering"
+    },
+    {
+      "id": "ops",
+      "label": "Operations"
+    },
+    {
+      "id": "fin",
+      "label": "Finance and procurement"
+    },
+    {
+      "id": "ppl",
+      "label": "People"
+    }
+  ],
+  "review": [],
+  "errors": [],
+  "nameError": "",
+  "nameInvalid": false,
+  "emailError": "",
+  "emailInvalid": false,
+  "departmentError": "",
+  "departmentInvalid": false,
+  "itemError": "",
+  "itemInvalid": false,
+  "fromError": "",
+  "fromInvalid": false,
+  "untilError": "",
+  "untilInvalid": false,
+  "buildingError": "",
+  "buildingInvalid": false,
+  "confirmError": "",
+  "confirmInvalid": false
+}

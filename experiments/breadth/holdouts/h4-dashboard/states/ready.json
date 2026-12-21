@@ -1,0 +1,141 @@
+{
+  "period": "14 to 20 December 2026",
+  "range24h": false,
+  "range7d": true,
+  "range30d": false,
+  "loading": false,
+  "updated": "Updated today at 10:42",
+  "failed": false,
+  "failureMessage": "",
+  "ready": true,
+  "partial": false,
+  "partialMessage": "",
+  "announcement": "",
+  "metrics": [
+    {
+      "id": "k1",
+      "label": "Availability",
+      "value": "99.982",
+      "unit": "%",
+      "change": "0.004 points lower than the previous 7 days",
+      "direction": "down",
+      "status": "good",
+      "unavailable": false,
+      "reason": ""
+    },
+    {
+      "id": "k2",
+      "label": "Requests",
+      "value": "1,284,906,113",
+      "unit": "",
+      "change": "12.4% more than the previous 7 days",
+      "direction": "up",
+      "status": "good",
+      "unavailable": false,
+      "reason": ""
+    },
+    {
+      "id": "k3",
+      "label": "95th percentile latency",
+      "value": "412",
+      "unit": "ms",
+      "change": "38 ms slower than the previous 7 days",
+      "direction": "up",
+      "status": "warning",
+      "unavailable": false,
+      "reason": ""
+    },
+    {
+      "id": "k4",
+      "label": "Error rate",
+      "value": "0.61",
+      "unit": "%",
+      "change": "no change from the previous 7 days",
+      "direction": "no change",
+      "status": "problem",
+      "unavailable": false,
+      "reason": ""
+    }
+  ],
+  "series": [
+    {
+      "id": "d0",
+      "day": "Mon 14 Dec",
+      "requests": "171,204,388",
+      "share": "80"
+    },
+    {
+      "id": "d1",
+      "day": "Tue 15 Dec",
+      "requests": "183,990,127",
+      "share": "86"
+    },
+    {
+      "id": "d2",
+      "day": "Wed 16 Dec",
+      "requests": "190,455,019",
+      "share": "89"
+    },
+    {
+      "id": "d3",
+      "day": "Thu 17 Dec",
+      "requests": "201,876,540",
+      "share": "94"
+    },
+    {
+      "id": "d4",
+      "day": "Fri 18 Dec",
+      "requests": "214,302,911",
+      "share": "100"
+    },
+    {
+      "id": "d5",
+      "day": "Sat 19 Dec",
+      "requests": "160,112,874",
+      "share": "75"
+    },
+    {
+      "id": "d6",
+      "day": "Sun 20 Dec",
+      "requests": "162,964,254",
+      "share": "76"
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "e0",
+      "path": "/api/v2/organizations/{organizationId}/workspaces/{workspaceId}/reports/export",
+      "requests": "48,112",
+      "p95": "2,940",
+      "errorRate": "1.82"
+    },
+    {
+      "id": "e1",
+      "path": "/api/v2/search",
+      "requests": "9,406,551",
+      "p95": "1,207",
+      "errorRate": "0.44"
+    },
+    {
+      "id": "e2",
+      "path": "/api/v2/organizations/{organizationId}/members",
+      "requests": "2,118,030",
+      "p95": "866",
+      "errorRate": "0.09"
+    },
+    {
+      "id": "e3",
+      "path": "/api/v2/billing/invoices/{invoiceId}/line-items",
+      "requests": "311,904",
+      "p95": "745",
+      "errorRate": "2.31"
+    },
+    {
+      "id": "e4",
+      "path": "/healthz",
+      "requests": "60,480",
+      "p95": "12",
+      "errorRate": "0.00"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "period": "14 to 20 December 2026",
+  "range24h": false,
+  "range7d": true,
+  "range30d": false,
+  "loading": true,
+  "updated": "",
+  "failed": false,
+  "failureMessage": "",
+  "ready": false,
+  "partial": false,
+  "partialMessage": "",
+  "announcement": "Loading service health",
+  "metrics": [],
+  "series": [],
+  "endpoints": []
+}

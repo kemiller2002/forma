@@ -1,0 +1,57 @@
+{
+  "view": {
+    "summary": "text",
+    "query": "text",
+    "status": "text",
+    "noSelection": "boolean",
+    "selectionSummary": "text",
+    "allSelected": "boolean",
+    "sortName": "text",
+    "sortRole": "text",
+    "sortStatus": "text",
+    "sortActive": "text",
+    "pageSummary": "text",
+    "firstPage": "boolean",
+    "lastPage": "boolean",
+    "loading": "boolean",
+    "failed": "boolean",
+    "failureMessage": "text",
+    "empty": "boolean",
+    "ready": "boolean",
+    "announcement": "text",
+    "members": {
+      "list": {
+        "id": "text",
+        "name": "text",
+        "email": "text",
+        "role": "text",
+        "status": "text",
+        "lastActive": "text",
+        "selected": "boolean",
+        "expanded": "boolean",
+        "joined": "text",
+        "teams": "text",
+        "note": "text"
+      }
+    }
+  },
+  "events": {
+    "members:search": {},
+    "members:filter": {},
+    "members:suspend": {},
+    "members:remove": {},
+    "members:toggle": {},
+    "members:toggle-all": {},
+    "members:detail": {},
+    "members:sort-name": {},
+    "members:sort-role": {},
+    "members:sort-status": {},
+    "members:sort-active": {},
+    "members:reset": {},
+    "members:edit-role": {},
+    "members:previous": {},
+    "members:next": {},
+    "members:retry": {},
+    "members:clear": {}
+  }
+}

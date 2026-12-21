@@ -1,0 +1,162 @@
+{
+  "schema": "forma.coverage-matrix/1",
+  "version": "0.1.0",
+  "updated": "2026-12-21",
+  "statuses": [
+    "not tested",
+    "tested",
+    "passed",
+    "partly passed",
+    "passed with gaps",
+    "failed",
+    "blocked",
+    "deferred"
+  ],
+  "rule": "Only 'passed' counts as proven for an archetype. Every other status is not proven (FCR-R50).",
+  "archetypes": [
+    {
+      "id": "marketing-landing",
+      "archetype": "Marketing/landing",
+      "representativeTest": "Branded cinematic hero, navigation, feature sections and CTA",
+      "status": "partly passed",
+      "scope": "Full Forma Studio landing page generated with 0 errors and no local CSS (FCR-001 real route). Static; one brand; no media, layering or cinematic hero tested.",
+      "evidence": "experiments/FCR-001/REPORT.md",
+      "workItem": "WI-0080"
+    },
+    {
+      "id": "editorial-content",
+      "archetype": "Editorial/content",
+      "representativeTest": "Long-form article with images, code, contents and cross-links",
+      "status": "not tested",
+      "scope": "Holdout H1 registered.",
+      "evidence": "experiments/breadth/HOLDOUT-PROTOCOL.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "portfolio-gallery",
+      "archetype": "Portfolio/gallery",
+      "representativeTest": "Gallery with mixed aspect ratios and detail view",
+      "status": "not tested",
+      "scope": "",
+      "evidence": null,
+      "workItem": null
+    },
+    {
+      "id": "commerce-catalog",
+      "archetype": "Commerce/catalog",
+      "representativeTest": "Product discovery, configurable detail and cart summary",
+      "status": "not tested",
+      "scope": "",
+      "evidence": null,
+      "workItem": null
+    },
+    {
+      "id": "dashboard-analytics",
+      "archetype": "Dashboard/analytics",
+      "representativeTest": "KPI overview, chart, table, time and filter context",
+      "status": "not tested",
+      "scope": "Holdout H4 registered.",
+      "evidence": "experiments/breadth/HOLDOUT-PROTOCOL.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "administrative-data",
+      "archetype": "Administrative/data-heavy",
+      "representativeTest": "Searchable, sortable collection with inline detail and bulk selection",
+      "status": "not tested",
+      "scope": "Holdout H2 registered.",
+      "evidence": "experiments/breadth/HOLDOUT-PROTOCOL.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "forms-assessment",
+      "archetype": "Forms/assessment",
+      "representativeTest": "Multi-step form with conditional fields and validation",
+      "status": "not tested",
+      "scope": "Holdout H3 registered. The FCR-001 sign-in fixture has one field and is not counted as coverage.",
+      "evidence": "experiments/breadth/HOLDOUT-PROTOCOL.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "conversational-agent",
+      "archetype": "Conversational/agent",
+      "representativeTest": "HelixNote-style conversation with composer, references, review and progress",
+      "status": "not tested",
+      "scope": "FCR-003/004 not started.",
+      "evidence": null,
+      "workItem": null
+    },
+    {
+      "id": "operational-workspace",
+      "archetype": "Operational workspace",
+      "representativeTest": "Master-detail triage queue with inspector, actions and alerts",
+      "status": "not tested",
+      "scope": "",
+      "evidence": null,
+      "workItem": null
+    },
+    {
+      "id": "scheduling-calendar",
+      "archetype": "Scheduling/calendar",
+      "representativeTest": "Agenda and date-range selection with dense events",
+      "status": "not tested",
+      "scope": "",
+      "evidence": null,
+      "workItem": null
+    },
+    {
+      "id": "workflow-diagram-editor",
+      "archetype": "Workflow/diagram/editor",
+      "representativeTest": "Connected workflow with inspector and semantic editing controls",
+      "status": "not tested",
+      "scope": "",
+      "evidence": null,
+      "workItem": null
+    },
+    {
+      "id": "media-document-review",
+      "archetype": "Media/document review",
+      "representativeTest": "Document or image preview with annotations and navigation",
+      "status": "not tested",
+      "scope": "",
+      "evidence": null,
+      "workItem": null
+    },
+    {
+      "id": "game-specialized",
+      "archetype": "Game/specialized interaction",
+      "representativeTest": "Aevor Virtual card hand, encounter, resources and dice result",
+      "status": "not tested",
+      "scope": "FCR-005 not started. Dry-run audit only: 580 findings in the live application.",
+      "evidence": null,
+      "workItem": null
+    },
+    {
+      "id": "mobile-self-service",
+      "archetype": "Mobile-first/self-service",
+      "representativeTest": "Phone-first task flow with menu, touch interaction and recovery",
+      "status": "not tested",
+      "scope": "",
+      "evidence": null,
+      "workItem": null
+    },
+    {
+      "id": "settings-identity",
+      "archetype": "Settings/identity",
+      "representativeTest": "Account preferences, settings rows, access status, confirmation and recovery",
+      "status": "partly passed",
+      "scope": "HelixNote sign-in, session check and start-up states generated and rendered under Limen with a stand-in engine (FCR-002). Preferences, toggles, destructive confirmation and recovery not tested.",
+      "evidence": "experiments/FCR-002/REPORT.md",
+      "workItem": "WI-0086"
+    },
+    {
+      "id": "print-report",
+      "archetype": "Print/report (independent Folio gate)",
+      "representativeTest": "Signal report with contents, metrics, multipage table, chart and running header",
+      "status": "deferred",
+      "scope": "FCR-006. Separate gate; a result here is not a web result.",
+      "evidence": null,
+      "workItem": null
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "period": "14 to 20 December 2026",
+  "range24h": false,
+  "range7d": true,
+  "range30d": false,
+  "loading": false,
+  "updated": "",
+  "failed": true,
+  "failureMessage": "Service health could not be loaded. The metrics store did not answer.",
+  "ready": false,
+  "partial": false,
+  "partialMessage": "",
+  "announcement": "",
+  "metrics": [],
+  "series": [],
+  "endpoints": []
+}
