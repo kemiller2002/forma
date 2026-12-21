@@ -11,13 +11,15 @@ inputs:
   - research/requirements/RQ-FORMA-2026-A005--compiler-readiness.md
 outputs:
   - experiments/FCR-001/REPORT.md
+  - experiments/FCR-001/FOLLOWUP.md
+  - experiments/FCR-001/rendered/measurements.json
   - experiments/FCR-001/studio-hero.forma-studio.json
 provenance:
   contributions:
     EXE-20261221T133938981Z-55b27571:
       operations: [created, modified]
       at: 2026-12-21T13:41:07.380Z
-      last: 2026-12-21T13:46:47.912Z
+      last: 2026-12-21T13:55:28.731Z
       actor:
         kind: agent
         id: openai/codex
@@ -25,7 +27,7 @@ provenance:
         model: unknown
         runtime: codex
       reason: "Derive compiler readiness requirements and falsifiable experiment from full amended input"
-      evidence: [experiments/FCR-001/REPORT.md]
+      evidence: [experiments/FCR-001/REPORT.md, experiments/FCR-001/FOLLOWUP.md]
 derived_from: [INPUT-4abda8d18b6842d2]
 ---
 
@@ -56,3 +58,7 @@ migration inventory or rollout before the gate; no release or deployment.
 ## Initial result
 
 Inconclusive. See [FCR-001 evidence](../../experiments/FCR-001/REPORT.md).
+
+Follow-up recovered the browser and corrected the candidate dependency pin,
+but the partial candidate failed functional and visual parity. See
+[FCR-001 follow-up](../../experiments/FCR-001/FOLLOWUP.md).

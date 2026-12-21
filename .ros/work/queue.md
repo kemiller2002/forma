@@ -141,3 +141,4 @@
 | WI-0083 | Aevor Virtual mock table and hand pilot (gated by HelixNote) | captured |  | medium |
 | WI-0084 | Forma interface breadth and independent holdout trials (gated by initial pilot) | captured |  | medium |
 | WI-0085 | Folio independent print pilot (optional, separate gate) | captured |  | medium |
+| WI-0086 | Map shared marketing hero/header/CTA/facts to Studio and validate canonical HTML comparison | captured |  | high |

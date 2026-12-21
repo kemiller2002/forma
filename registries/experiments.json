@@ -209,6 +209,8 @@
     ],
     "outputs": [
       "experiments/FCR-001/REPORT.md",
+      "experiments/FCR-001/FOLLOWUP.md",
+      "experiments/FCR-001/rendered/measurements.json",
       "experiments/FCR-001/studio-hero.forma-studio.json"
     ],
     "path": "research/experiments/EX-FORMA-2026-0005--compiler-readiness.md",
@@ -224,9 +226,10 @@
           },
           "at": "2026-12-21T13:41:07.380Z",
           "evidence": [
-            "experiments/FCR-001/REPORT.md"
+            "experiments/FCR-001/REPORT.md",
+            "experiments/FCR-001/FOLLOWUP.md"
           ],
-          "last": "2026-12-21T13:46:47.912Z",
+          "last": "2026-12-21T13:55:28.731Z",
           "operations": [
             "created",
             "modified"

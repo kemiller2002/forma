@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "echelon-design-system",
-  "nextSeq": 86,
+  "nextSeq": 87,
   "items": [
     {
       "id": "WI-0001",
@@ -2085,6 +2085,27 @@
       },
       "source": "user",
       "sourceReference": "INPUT-4abda8d18b6842d2"
+    },
+    {
+      "id": "WI-0086",
+      "title": "Map shared marketing hero/header/CTA/facts to Studio and validate canonical HTML comparison",
+      "description": null,
+      "tags": [],
+      "priority": "high",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-12-21T13:54:33Z",
+      "updatedAt": "2026-12-21T13:54:33Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "user",
+      "sourceReference": "RQ-FORMA-2026-A005"
     }
   ]
 }

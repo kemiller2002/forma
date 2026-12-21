@@ -1,0 +1,1312 @@
+{
+  "browser": "158.0.8127.0",
+  "height": 900,
+  "baseline": "unchanged Studio site-dist file URL",
+  "candidate": "partial Studio-generated fragment in document harness, pinned assets only; not complete route",
+  "records": [
+    {
+      "arm": "baseline",
+      "width": 320,
+      "state": "normal",
+      "geometry": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "heading": "Design the application.\nSpecify the implementation.",
+        "links": [
+          {
+            "text": "Skip to content",
+            "target": "#main",
+            "exists": true
+          },
+          {
+            "text": "EF\n      Echelon / FoundryForma Studio",
+            "target": "#top",
+            "exists": true
+          },
+          {
+            "text": "Why",
+            "target": "#why",
+            "exists": true
+          },
+          {
+            "text": "Workflow",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "Architecture",
+            "target": "#architecture",
+            "exists": true
+          },
+          {
+            "text": "Status",
+            "target": "#status",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "Follow development ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "echelonfoundry.com ↗",
+            "target": "https://echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "16px"
+      },
+      "axe": [],
+      "firstFocus": "Skip to content",
+      "screenshot": {
+        "file": "baseline-320.jpg",
+        "sha256": "4dc9ebb5ef3a38097ff4d90d2ebdacbc7f809903cc7fc29ca541e0e160fa78f7"
+      },
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "baseline",
+      "width": 320,
+      "state": "text200",
+      "geometry": {
+        "scrollWidth": 416,
+        "clientWidth": 320,
+        "heading": "Design the application.\nSpecify the implementation.",
+        "links": [
+          {
+            "text": "Skip to content",
+            "target": "#main",
+            "exists": true
+          },
+          {
+            "text": "EF\n      Echelon / FoundryForma Studio",
+            "target": "#top",
+            "exists": true
+          },
+          {
+            "text": "Why",
+            "target": "#why",
+            "exists": true
+          },
+          {
+            "text": "Workflow",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "Architecture",
+            "target": "#architecture",
+            "exists": true
+          },
+          {
+            "text": "Status",
+            "target": "#status",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "Follow development ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "echelonfoundry.com ↗",
+            "target": "https://echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "32px"
+      },
+      "axe": [],
+      "firstFocus": "Skip to content",
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "baseline",
+      "width": 320,
+      "state": "forced-reduced",
+      "geometry": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "heading": "Design the application.\nSpecify the implementation.",
+        "links": [
+          {
+            "text": "Skip to content",
+            "target": "#main",
+            "exists": true
+          },
+          {
+            "text": "EF\n      Echelon / FoundryForma Studio",
+            "target": "#top",
+            "exists": true
+          },
+          {
+            "text": "Why",
+            "target": "#why",
+            "exists": true
+          },
+          {
+            "text": "Workflow",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "Architecture",
+            "target": "#architecture",
+            "exists": true
+          },
+          {
+            "text": "Status",
+            "target": "#status",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "Follow development ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "echelonfoundry.com ↗",
+            "target": "https://echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "16px"
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 20
+        }
+      ],
+      "firstFocus": "Skip to content",
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "baseline",
+      "width": 390,
+      "state": "normal",
+      "geometry": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "heading": "Design the application.\nSpecify the implementation.",
+        "links": [
+          {
+            "text": "Skip to content",
+            "target": "#main",
+            "exists": true
+          },
+          {
+            "text": "EF\n      Echelon / FoundryForma Studio",
+            "target": "#top",
+            "exists": true
+          },
+          {
+            "text": "Why",
+            "target": "#why",
+            "exists": true
+          },
+          {
+            "text": "Workflow",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "Architecture",
+            "target": "#architecture",
+            "exists": true
+          },
+          {
+            "text": "Status",
+            "target": "#status",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "Follow development ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "echelonfoundry.com ↗",
+            "target": "https://echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "16px"
+      },
+      "axe": [],
+      "firstFocus": "Skip to content",
+      "screenshot": {
+        "file": "baseline-390.jpg",
+        "sha256": "f4902e572638edee126a248bf7b7d7c7807f26084599a449c60f82d4b31d9acb"
+      },
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "baseline",
+      "width": 390,
+      "state": "text200",
+      "geometry": {
+        "scrollWidth": 416,
+        "clientWidth": 390,
+        "heading": "Design the application.\nSpecify the implementation.",
+        "links": [
+          {
+            "text": "Skip to content",
+            "target": "#main",
+            "exists": true
+          },
+          {
+            "text": "EF\n      Echelon / FoundryForma Studio",
+            "target": "#top",
+            "exists": true
+          },
+          {
+            "text": "Why",
+            "target": "#why",
+            "exists": true
+          },
+          {
+            "text": "Workflow",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "Architecture",
+            "target": "#architecture",
+            "exists": true
+          },
+          {
+            "text": "Status",
+            "target": "#status",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "Follow development ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "echelonfoundry.com ↗",
+            "target": "https://echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "32px"
+      },
+      "axe": [],
+      "firstFocus": "Skip to content",
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "baseline",
+      "width": 390,
+      "state": "forced-reduced",
+      "geometry": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "heading": "Design the application.\nSpecify the implementation.",
+        "links": [
+          {
+            "text": "Skip to content",
+            "target": "#main",
+            "exists": true
+          },
+          {
+            "text": "EF\n      Echelon / FoundryForma Studio",
+            "target": "#top",
+            "exists": true
+          },
+          {
+            "text": "Why",
+            "target": "#why",
+            "exists": true
+          },
+          {
+            "text": "Workflow",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "Architecture",
+            "target": "#architecture",
+            "exists": true
+          },
+          {
+            "text": "Status",
+            "target": "#status",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "Follow development ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "echelonfoundry.com ↗",
+            "target": "https://echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "16px"
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 20
+        }
+      ],
+      "firstFocus": "Skip to content",
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "baseline",
+      "width": 768,
+      "state": "normal",
+      "geometry": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "heading": "Design the application.\nSpecify the implementation.",
+        "links": [
+          {
+            "text": "Skip to content",
+            "target": "#main",
+            "exists": true
+          },
+          {
+            "text": "EF\n      Echelon / FoundryForma Studio",
+            "target": "#top",
+            "exists": true
+          },
+          {
+            "text": "Why",
+            "target": "#why",
+            "exists": true
+          },
+          {
+            "text": "Workflow",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "Architecture",
+            "target": "#architecture",
+            "exists": true
+          },
+          {
+            "text": "Status",
+            "target": "#status",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "Follow development ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "echelonfoundry.com ↗",
+            "target": "https://echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "16px"
+      },
+      "axe": [],
+      "firstFocus": "Skip to content",
+      "screenshot": {
+        "file": "baseline-768.jpg",
+        "sha256": "d3e8233ce198f29bcd7c609d79896dba9bece8391d726761e77373b8c9cffa80"
+      },
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "baseline",
+      "width": 768,
+      "state": "text200",
+      "geometry": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "heading": "Design the application.\nSpecify the implementation.",
+        "links": [
+          {
+            "text": "Skip to content",
+            "target": "#main",
+            "exists": true
+          },
+          {
+            "text": "EF\n      Echelon / FoundryForma Studio",
+            "target": "#top",
+            "exists": true
+          },
+          {
+            "text": "Why",
+            "target": "#why",
+            "exists": true
+          },
+          {
+            "text": "Workflow",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "Architecture",
+            "target": "#architecture",
+            "exists": true
+          },
+          {
+            "text": "Status",
+            "target": "#status",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "Follow development ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "echelonfoundry.com ↗",
+            "target": "https://echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "32px"
+      },
+      "axe": [],
+      "firstFocus": "Skip to content",
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "baseline",
+      "width": 768,
+      "state": "forced-reduced",
+      "geometry": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "heading": "Design the application.\nSpecify the implementation.",
+        "links": [
+          {
+            "text": "Skip to content",
+            "target": "#main",
+            "exists": true
+          },
+          {
+            "text": "EF\n      Echelon / FoundryForma Studio",
+            "target": "#top",
+            "exists": true
+          },
+          {
+            "text": "Why",
+            "target": "#why",
+            "exists": true
+          },
+          {
+            "text": "Workflow",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "Architecture",
+            "target": "#architecture",
+            "exists": true
+          },
+          {
+            "text": "Status",
+            "target": "#status",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "Follow development ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "echelonfoundry.com ↗",
+            "target": "https://echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "16px"
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 20
+        }
+      ],
+      "firstFocus": "Skip to content",
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "baseline",
+      "width": 1280,
+      "state": "normal",
+      "geometry": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "heading": "Design the application.\nSpecify the implementation.",
+        "links": [
+          {
+            "text": "Skip to content",
+            "target": "#main",
+            "exists": true
+          },
+          {
+            "text": "EF\n      Echelon / FoundryForma Studio",
+            "target": "#top",
+            "exists": true
+          },
+          {
+            "text": "Why",
+            "target": "#why",
+            "exists": true
+          },
+          {
+            "text": "Workflow",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "Architecture",
+            "target": "#architecture",
+            "exists": true
+          },
+          {
+            "text": "Status",
+            "target": "#status",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "Follow development ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "echelonfoundry.com ↗",
+            "target": "https://echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "16px"
+      },
+      "axe": [],
+      "firstFocus": "Skip to content",
+      "screenshot": {
+        "file": "baseline-1280.jpg",
+        "sha256": "3bc0818b7f6268b0a9825276754c256a8315081e8f41887c41c6ee2ef2ead013"
+      },
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "baseline",
+      "width": 1280,
+      "state": "text200",
+      "geometry": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "heading": "Design the application.\nSpecify the implementation.",
+        "links": [
+          {
+            "text": "Skip to content",
+            "target": "#main",
+            "exists": true
+          },
+          {
+            "text": "EF\n      Echelon / FoundryForma Studio",
+            "target": "#top",
+            "exists": true
+          },
+          {
+            "text": "Why",
+            "target": "#why",
+            "exists": true
+          },
+          {
+            "text": "Workflow",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "Architecture",
+            "target": "#architecture",
+            "exists": true
+          },
+          {
+            "text": "Status",
+            "target": "#status",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "Follow development ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "echelonfoundry.com ↗",
+            "target": "https://echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "32px"
+      },
+      "axe": [],
+      "firstFocus": "Skip to content",
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "baseline",
+      "width": 1280,
+      "state": "forced-reduced",
+      "geometry": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "heading": "Design the application.\nSpecify the implementation.",
+        "links": [
+          {
+            "text": "Skip to content",
+            "target": "#main",
+            "exists": true
+          },
+          {
+            "text": "EF\n      Echelon / FoundryForma Studio",
+            "target": "#top",
+            "exists": true
+          },
+          {
+            "text": "Why",
+            "target": "#why",
+            "exists": true
+          },
+          {
+            "text": "Workflow",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "Architecture",
+            "target": "#architecture",
+            "exists": true
+          },
+          {
+            "text": "Status",
+            "target": "#status",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": true
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "Follow development ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          },
+          {
+            "text": "echelonfoundry.com ↗",
+            "target": "https://echelonfoundry.com/",
+            "exists": true
+          },
+          {
+            "text": "Forma ↗",
+            "target": "https://forma.echelonfoundry.com/",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "16px"
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 24
+        }
+      ],
+      "firstFocus": "Skip to content",
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "candidate",
+      "width": 320,
+      "state": "normal",
+      "geometry": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "heading": "Design the application. Specify the implementation.",
+        "links": [
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": false
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "16px"
+      },
+      "axe": [],
+      "firstFocus": "See how it works",
+      "screenshot": {
+        "file": "candidate-320.jpg",
+        "sha256": "8c83584c04ef4d4fd3662dff24324aa24453a3316a44bb82b4dfe439a4d4d56e"
+      },
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "candidate",
+      "width": 320,
+      "state": "text200",
+      "geometry": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "heading": "Design the application. Specify the implementation.",
+        "links": [
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": false
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "32px"
+      },
+      "axe": [],
+      "firstFocus": "See how it works",
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "candidate",
+      "width": 320,
+      "state": "forced-reduced",
+      "geometry": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "heading": "Design the application. Specify the implementation.",
+        "links": [
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": false
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "16px"
+      },
+      "axe": [],
+      "firstFocus": "See how it works",
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "candidate",
+      "width": 390,
+      "state": "normal",
+      "geometry": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "heading": "Design the application. Specify the implementation.",
+        "links": [
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": false
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "16px"
+      },
+      "axe": [],
+      "firstFocus": "See how it works",
+      "screenshot": {
+        "file": "candidate-390.jpg",
+        "sha256": "d838bc5c7d9e1effa10c1d4fbc434457153f8700b8578c9e1516d71114e364d2"
+      },
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "candidate",
+      "width": 390,
+      "state": "text200",
+      "geometry": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "heading": "Design the application. Specify the implementation.",
+        "links": [
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": false
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "32px"
+      },
+      "axe": [],
+      "firstFocus": "See how it works",
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "candidate",
+      "width": 390,
+      "state": "forced-reduced",
+      "geometry": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "heading": "Design the application. Specify the implementation.",
+        "links": [
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": false
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "16px"
+      },
+      "axe": [],
+      "firstFocus": "See how it works",
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "candidate",
+      "width": 768,
+      "state": "normal",
+      "geometry": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "heading": "Design the application. Specify the implementation.",
+        "links": [
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": false
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "16px"
+      },
+      "axe": [],
+      "firstFocus": "See how it works",
+      "screenshot": {
+        "file": "candidate-768.jpg",
+        "sha256": "1aa281d3392a819de74391ce8e447c47ff1b1878879f633a43d2f35affba80f1"
+      },
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "candidate",
+      "width": 768,
+      "state": "text200",
+      "geometry": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "heading": "Design the application. Specify the implementation.",
+        "links": [
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": false
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "32px"
+      },
+      "axe": [],
+      "firstFocus": "See how it works",
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "candidate",
+      "width": 768,
+      "state": "forced-reduced",
+      "geometry": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "heading": "Design the application. Specify the implementation.",
+        "links": [
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": false
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "16px"
+      },
+      "axe": [],
+      "firstFocus": "See how it works",
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "candidate",
+      "width": 1280,
+      "state": "normal",
+      "geometry": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "heading": "Design the application. Specify the implementation.",
+        "links": [
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": false
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "16px"
+      },
+      "axe": [],
+      "firstFocus": "See how it works",
+      "screenshot": {
+        "file": "candidate-1280.jpg",
+        "sha256": "cd84472344eedee75deb4a08101b9539b843802194ecc5ea4337f7a361b5bff7"
+      },
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "candidate",
+      "width": 1280,
+      "state": "text200",
+      "geometry": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "heading": "Design the application. Specify the implementation.",
+        "links": [
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": false
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "32px"
+      },
+      "axe": [],
+      "firstFocus": "See how it works",
+      "ctaHash": "#workflow"
+    },
+    {
+      "arm": "candidate",
+      "width": 1280,
+      "state": "forced-reduced",
+      "geometry": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "heading": "Design the application. Specify the implementation.",
+        "links": [
+          {
+            "text": "See how it works",
+            "target": "#workflow",
+            "exists": false
+          },
+          {
+            "text": "View source ↗",
+            "target": "https://github.com/kemiller2002/forma-studio",
+            "exists": true
+          }
+        ],
+        "fonts": "loaded",
+        "rootFont": "16px"
+      },
+      "axe": [],
+      "firstFocus": "See how it works",
+      "ctaHash": "#workflow"
+    }
+  ]
+}
