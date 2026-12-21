@@ -4,11 +4,11 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "36b3905a8f8aa2d3e32d17b617810d0b416db04990052b1cf1df8dfced5a5a18"
+      "sha256": "525a71392e9c3c8dd304491eb9477aa293df84698ba8daed127440d27b895774"
     },
     {
       "path": "dist/marketing.css",
-      "sha256": "9619fb96a72048f653a18af4940a3afa30ed42ceab5269f47c121536384faa61"
+      "sha256": "7eb10cb2dbc6a4ef8177c6eee217126929a7c2840c63babf493c6be2d240ce7e"
     }
   ],
   "classes": {
@@ -7408,6 +7408,7 @@
     "data-forma-fill": {
       "source": "css",
       "on": {
+        "*": [],
         "forma-container": [
           "viewport"
         ]

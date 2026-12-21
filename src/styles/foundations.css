@@ -53,6 +53,32 @@
     text-underline-offset: 0.18em;
   }
 
+  /* The hidden attribute always hides. A component's own display value
+     (grid, flex) would otherwise override the browser's rule for it, and a
+     form, list or layout bound to a hidden state would stay on screen.
+     hidden="until-found" keeps its own behaviour. */
+  [hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+
+  /* A list that is only a layout carries role="list" and shows no markers.
+     The role keeps the list semantics that removing the markers drops in
+     some browsers. */
+  :where(ul, ol):where(.forma-stack, .forma-cluster, .forma-grid, .forma-responsive-grid, .forma-priority-stack, .forma-mosaic, .forma-switcher)[role="list"] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A scrolling region is the containing block of what it holds. Without
+     this, absolutely positioned content inside it (visually hidden text in a
+     table cell) is laid out against the page and widens the page by the
+     region's scrollable width. Zero specificity: a component that positions
+     itself keeps its own value. */
+  :where(
+    .forma-table-region, .forma-bounded-overflow, .forma-data-grid, .forma-comparison-grid, .forma-lane-board,
+    .forma-tabs__list, .forma-master-detail__master, .forma-flyout__body, .forma-code, .forma-doc__aside,
+    .forma-semantic-differential__scale, .forma-spatial-canvas__viewport, .forma-character-grid__viewport, .forma-diagram__viewport
+  ) { position: relative; }
+
   :where(button, input, select, textarea) {
     max-inline-size: 100%;
     font: inherit;

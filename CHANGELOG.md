@@ -14,15 +14,22 @@ Additive (QD-004: two new attributes; nothing removed or renamed). WI-0081 and W
 ### Fixed
 - **Card text contrast outside a site wrapper**: paragraphs inside `.forma-card` now take the card's own tone. Outside `.forma-site` they took the application foundation's secondary text colour, which fails WCAG AA on the card's secondary surface (3.9:1 with the Echelon theme). No markup change. WI-0093, from holdout H6.
 
+- **The `hidden` attribute always hides**: a component's own `display` value (`.forma-form`, `.forma-index`, `.forma-stack`, `.forma-grid` and others) overrode the browser's rule, so a hidden form or list stayed on screen. `hidden="until-found"` is unchanged. WI-0094, from holdouts H21 and H22.
+- **Visually hidden text no longer widens the page from inside a scrolling region**: `.forma-table-region`, `.forma-bounded-overflow`, `.forma-data-grid` and the other scrolling regions are now the containing block of their content. Before, a `.forma-visually-hidden` label in an off-screen table cell made the whole page scroll sideways (1,178 px at a 320 px viewport in the test fixture). WI-0094, from holdouts H15, H17, H20 and H23.
+- **Layout lists show no markers**: a `ul` or `ol` that is a `.forma-stack`, `.forma-cluster`, `.forma-grid`, `.forma-responsive-grid`, `.forma-priority-stack`, `.forma-mosaic` or `.forma-switcher` and carries `role="list"` has no bullets, margin or indent. Without the role it is unchanged. WI-0094, from holdouts H14 and H20.
+- **Figures stay whole**: `.forma-metric-card__value` and `.forma-critical-value` no longer break inside a number. A metric value wraps only between the number and its unit, and inside a grid it sizes to its card. WI-0094, from holdouts H14, H17 and H18.
+
 ### Added
 - **Full-bleed band**: `data-forma-bleed="full"` on a toned `section.forma-section` inside `.forma-site`. The tone background reaches both viewport edges while the content keeps the page column. Painted with a spread shadow clipped to the band's block extent, so there is no wrapper element and no scrollable overflow. In forced colors and print the band is inset as before.
 
 - **Single-task page**: `data-forma-fill="viewport"` on `.forma-container`. The container is at least one viewport tall (`100dvh`) and centers its content in the block direction, for a page that is one task such as sign-in. Width still comes from `data-forma-width` or `--forma-container-width`. Content height in print. WI-0086, from FCR-002.
 
 ### Changed
+- **`.forma-container` keeps an inline gutter when it is a direct child of `body` or of a `main` that is not `.forma-site__main` or `.forma-app-shell__main`**. Under such a `main`, the first and last container also keep the same distance from the top and bottom of the page. Before, its content touched the viewport edge on a phone. A consumer that already pads such a `main` gets both paddings and should remove its own. Inside the site shell and the application shell nothing changes. WI-0094, from holdout H16.
 - `catalog/components/section.mjs`: a full-bleed example, the attribute, hook, state and guidance. `docs/MARKETING-SITES.md` names the opt-in.
 
 ### Tests
+- `tests/browser/round-3-defects.spec.mjs` with `tests/browser/fixture/round-3-defects.html`: hidden form, index, stack and grid; a layout list with and without `role="list"`; page width with visually hidden text in a wide table at 320 px; container gutter at 320 px; figures at 320 and 1280 px. All six fail against 1.6.0. WI-0094.
 - `tests/browser/container-fill.spec.mjs` with `tests/browser/fixture/container-fill.html`: content centered in the viewport at 320, 768 and 1280px; a container without the attribute unchanged; tall content scrolls with no clipping; no page overflow; axe.
 - `tests/browser/section-bleed.spec.mjs` with `tests/browser/fixture/section-bleed.html`: background at both viewport edges and content in the page column at 320, 768 and 1280px; no page overflow; a section without the attribute unchanged; forced colors.
 

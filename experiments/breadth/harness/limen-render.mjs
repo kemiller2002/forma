@@ -48,6 +48,11 @@ const facts = () => ({
   kernel: document.documentElement.dataset.kernel ?? null,
   overflowX: document.documentElement.scrollWidth - innerWidth,
   templatesLeft: document.querySelectorAll("template").length,
+  // The first three elements, in document order, whose right edge is past the viewport: where to look for the cause of page overflow.
+  overflowCause: [...document.querySelectorAll("body *")]
+    .filter((el) => el.getBoundingClientRect().right > innerWidth + 1)
+    .slice(0, 3)
+    .map((el) => `${el.tagName.toLowerCase()}${el.className ? "." + String(el.className).split(" ").join(".") : ""} ${Math.round(el.getBoundingClientRect().width)}px`),
   checked: [...document.querySelectorAll("input[type=checkbox],input[type=radio]")].filter((i) => i.checked).length,
   values: [...document.querySelectorAll("input:not([type=checkbox]):not([type=radio]),select,textarea")].map((i) => `${i.id || i.name}=${i.value}`),
   ariaSort: [...document.querySelectorAll("[aria-sort]")].map((el) => `${el.textContent.trim().slice(0, 20)}=${el.getAttribute("aria-sort")}`),

@@ -43,6 +43,19 @@
     margin-inline: auto;
   }
 
+  /* Directly under the page body or a plain main nothing supplies an inline
+     gutter, so the container keeps one and content never touches the viewport
+     edge. Inside the site shell, an application shell or another container
+     the parent already supplies it. */
+  :where(body, main:not(.forma-site__main, .forma-app-shell__main)) > .forma-container {
+    inline-size: min(100% - 2 * var(--forma-layout-gutter), var(--forma-container-width, var(--forma-layout-width-standard)));
+  }
+  /* Under a plain main the first and last container also stay off the top
+     and bottom edges. Containers between them are spaced by their own
+     content, and a viewport-filling container pads itself. */
+  :where(main:not(.forma-site__main, .forma-app-shell__main)) > .forma-container:first-child:not([data-forma-fill]) { margin-block-start: var(--forma-layout-gutter); }
+  :where(main:not(.forma-site__main, .forma-app-shell__main)) > .forma-container:last-child:not([data-forma-fill]) { margin-block-end: var(--forma-layout-gutter); }
+
   .forma-container[data-forma-width="narrow"] { --forma-container-width: var(--forma-layout-width-narrow); }
   .forma-container[data-forma-width="wide"] { --forma-container-width: var(--forma-layout-width-wide); }
   .forma-container[data-forma-width="max"] { --forma-container-width: var(--forma-layout-width-max); }

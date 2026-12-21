@@ -1654,6 +1654,18 @@
     font-family: var(--forma-primitive-font-family-display, Georgia, serif);
     font-size: clamp(2rem, 8vw, 3.5rem);
     line-height: 1;
+    /* A figure is one word: it wraps between the number and its unit and
+       never inside the number. */
+    overflow-wrap: break-word;
+  }
+
+  /* In a grid the card's width is set by its track, so the value can size
+     itself to the card and a long figure stays whole on one line. */
+  :where(.forma-grid, .forma-responsive-grid, .forma-mosaic) > :where(.forma-metric-card),
+  :where(.forma-grid, .forma-responsive-grid, .forma-mosaic) > :where(li) > :where(.forma-metric-card) { container-type: inline-size; }
+  @supports (font-size: 1cqi) {
+    :where(.forma-grid, .forma-responsive-grid, .forma-mosaic) > .forma-metric-card .forma-metric-card__value,
+    :where(.forma-grid, .forma-responsive-grid, .forma-mosaic) > li > .forma-metric-card .forma-metric-card__value { font-size: clamp(1.25rem, 13cqi, 3.5rem); }
   }
 
   /*
@@ -3662,7 +3674,9 @@
     overflow-wrap: anywhere;
   }
   .forma-identifier { font-size: 0.9375em; }
-  .forma-critical-value { font-weight: 750; }
+  /* A critical value (an amount, a time) is read whole: it does not shrink a
+     table column to one character and breaks only when it cannot fit at all. */
+  .forma-critical-value { font-weight: 750; overflow-wrap: break-word; }
   .forma-critical-value[data-forma-verify="true"] {
     display: inline-block;
     padding-inline: 0.25em;
