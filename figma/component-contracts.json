@@ -41,6 +41,16 @@
       }
     },
     {
+      "id": "agenda",
+      "figmaName": "Forma / Agenda",
+      "source": "patterns/agenda.html",
+      "codeConnect": {
+        "id": "Forma/agenda",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
       "id": "alert",
       "figmaName": "Forma / Alert",
       "source": "patterns/alert.html",
@@ -971,6 +981,16 @@
       }
     },
     {
+      "id": "meter",
+      "figmaName": "Forma / Meter",
+      "source": "patterns/meter.html",
+      "codeConnect": {
+        "id": "Forma/meter",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
       "id": "metric-card",
       "figmaName": "Forma / Metric Card",
       "source": "patterns/metric-card.html",
@@ -1786,6 +1806,16 @@
       "source": "patterns/toast.html",
       "codeConnect": {
         "id": "Forma/toast",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
+      "id": "toggle-tile",
+      "figmaName": "Forma / Toggle Tile",
+      "source": "patterns/toggle-tile.html",
+      "codeConnect": {
+        "id": "Forma/toggle-tile",
         "nodeUrl": null,
         "status": "requires-published-figma-component"
       }

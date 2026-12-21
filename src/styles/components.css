@@ -7056,3 +7056,166 @@
     .forma-progress-circle__arc { stroke: Highlight; }
   }
 }
+
+/* Capabilities added after the breadth holdouts (WI-0095) ------------------ */
+@layer forma.components {
+  /* Input affix: a prefix or suffix (a currency sign, a unit) joined to its
+     control. The text is decoration for sighted users; the label or the help
+     text names the unit for everyone. */
+  .forma-field__affix { display: flex; align-items: stretch; min-inline-size: 0; }
+  .forma-field__affix > :is(input, select) { flex: 1 1 auto; min-inline-size: 0; }
+  .forma-field__affix-text {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    padding-inline: var(--forma-primitive-spacing-3, 0.75rem);
+    border: 1px solid var(--forma-color-border-functional);
+    background: var(--forma-color-surface-secondary);
+    --forma-color-text-secondary: var(--forma-color-text-on-secondary-surface);
+    --forma-color-text-muted: var(--forma-color-text-on-secondary-surface);
+    --forma-surface-accent-text-color: var(--forma-color-text-primary);
+    color: var(--forma-color-text-on-secondary-surface);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .forma-field__affix-text:first-child { border-inline-end-width: 0; }
+  .forma-field__affix-text:last-child { border-inline-start-width: 0; }
+
+  /* Meter: a measurement against a range, drawn from the native meter's
+     value. In a table cell it is one bar of a bar chart whose exact figures
+     are the other cells of the same row. */
+  .forma-meter {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 3rem;
+    block-size: 0.875rem;
+    border: 1px solid var(--forma-color-border-functional);
+    background: var(--forma-color-surface-secondary);
+    --forma-color-text-secondary: var(--forma-color-text-on-secondary-surface);
+    --forma-color-text-muted: var(--forma-color-text-on-secondary-surface);
+    --forma-surface-accent-text-color: var(--forma-color-text-primary);
+  }
+  .forma-meter::-webkit-meter-inner-element { display: grid; block-size: 100%; }
+  .forma-meter::-webkit-meter-bar { box-sizing: border-box; block-size: 100%; border: 0; border-radius: 0; background: transparent; }
+  .forma-meter::-webkit-meter-optimum-value,
+  .forma-meter::-webkit-meter-suboptimum-value,
+  .forma-meter::-webkit-meter-even-less-good-value { block-size: 100%; background: var(--forma-color-accent-primary); }
+  .forma-meter::-moz-meter-bar { background: var(--forma-color-accent-primary); }
+  .forma-table :is(th, td)[data-forma-cell="bar"] { inline-size: 40%; min-inline-size: 6rem; vertical-align: middle; }
+  @media (forced-colors: active) {
+    .forma-meter { -webkit-appearance: auto; appearance: auto; border-color: CanvasText; }
+  }
+
+  /* Toggle tile: a large square toggle button (a die, a playing card, a
+     seat). Pressed is the set-aside state: a thick border, a tint and the
+     tile's label. A row of tiles stays on one line and shrinks to fit. */
+  .forma-tile-row {
+    display: grid;
+    grid-template-columns: repeat(var(--forma-tile-count, 5), minmax(0, var(--forma-tile-size, 4.5rem)));
+    gap: var(--forma-primitive-spacing-2, 0.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .forma-tile-row[data-forma-size="large"] { --forma-tile-size: 6rem; }
+  .forma-tile-row > li { min-inline-size: 0; }
+  /* The button is the square face plus a label line under it. The label line
+     is always there, so a tile with a label and one without stay level. */
+  .forma-tile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--forma-primitive-spacing-1, 0.25rem);
+    justify-items: center;
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--forma-tile-size, 4.5rem);
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--forma-color-text-primary);
+    line-height: 1.2;
+    container-type: inline-size;
+  }
+  .forma-tile__face {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 100%;
+    aspect-ratio: 1;
+    border: 2px solid var(--forma-color-border-functional);
+    background: var(--forma-color-surface-primary);
+    /* Sized from the tile, not from the text size: the face is a symbol in a
+       fixed square, and enlarging text must not push it out of the square. */
+    font-size: 50cqi;
+    font-variant-numeric: tabular-nums;
+    font-weight: 750;
+    line-height: 1;
+  }
+  .forma-tile__label { min-block-size: 1lh; font-size: 0.8125rem; font-weight: 650; overflow-wrap: anywhere; text-align: center; }
+  .forma-tile[aria-pressed="true"] .forma-tile__face {
+    border-width: 4px;
+    border-style: double;
+    background: var(--forma-color-surface-secondary);
+    --forma-color-text-secondary: var(--forma-color-text-on-secondary-surface);
+    --forma-color-text-muted: var(--forma-color-text-on-secondary-surface);
+    --forma-surface-accent-text-color: var(--forma-color-text-primary);
+    color: var(--forma-color-text-on-secondary-surface);
+  }
+  .forma-tile:disabled .forma-tile__face { border-style: dashed; }
+  .forma-tile:focus-visible { outline: none; box-shadow: none; }
+  .forma-tile:focus-visible .forma-tile__face { outline: 3px solid var(--forma-color-focus-ring); outline-offset: 2px; }
+  @media (forced-colors: active) {
+    .forma-tile[aria-pressed="true"] .forma-tile__face { border-color: Highlight; }
+  }
+
+  /* Agenda: entries against a time column, grouped into bands (a part of the
+     day, a day) that read as breaks. */
+  .forma-agenda { display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 0; container-type: inline-size; }
+  .forma-agenda__band {
+    margin: 0;
+    padding: var(--forma-primitive-spacing-2, 0.5rem) var(--forma-primitive-spacing-3, 0.75rem);
+    border-block-start: 2px solid var(--forma-color-border-functional);
+    background: var(--forma-color-surface-secondary);
+    --forma-color-text-secondary: var(--forma-color-text-on-secondary-surface);
+    --forma-color-text-muted: var(--forma-color-text-on-secondary-surface);
+    --forma-surface-accent-text-color: var(--forma-color-text-primary);
+    color: var(--forma-color-text-on-secondary-surface);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+  .forma-agenda__list + .forma-agenda__band { margin-block-start: var(--forma-primitive-spacing-5, 1.5rem); }
+  .forma-agenda__list { margin: 0; padding: 0; list-style: none; }
+  .forma-agenda__entry {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, max-content) minmax(0, 1fr);
+    gap: var(--forma-primitive-spacing-3, 0.75rem);
+    padding: var(--forma-primitive-spacing-3, 0.75rem);
+    border-block-end: 1px solid var(--forma-color-border-functional);
+    border-inline-start: 0.25rem solid transparent;
+    overflow-wrap: break-word;
+  }
+  .forma-agenda__entry:is([aria-current="true"], [aria-current="time"]) { border-inline-start-color: var(--forma-color-accent-primary); background: var(--forma-color-surface-secondary); --forma-color-text-secondary: var(--forma-color-text-on-secondary-surface); --forma-color-text-muted: var(--forma-color-text-on-secondary-surface); --forma-surface-accent-text-color: var(--forma-color-text-primary); --forma-color-text-secondary: var(--forma-color-text-on-secondary-surface); }
+  .forma-agenda__time {
+    font-family: var(--forma-primitive-font-family-mono, ui-monospace, monospace);
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+  }
+  .forma-agenda__body { display: grid; gap: var(--forma-primitive-spacing-1, 0.25rem); min-inline-size: 0; }
+  .forma-agenda__body > * { margin: 0; }
+  .forma-agenda__title { font-size: 1.0625rem; font-weight: 700; line-height: 1.3; color: var(--forma-color-text-heading); }
+  @container (width < 24rem) {
+    .forma-agenda__entry { grid-template-columns: minmax(0, 1fr); gap: var(--forma-primitive-spacing-1, 0.25rem); }
+  }
+  @media (forced-colors: active) {
+    .forma-agenda__entry:is([aria-current="true"], [aria-current="time"]) { border-inline-start-color: Highlight; }
+  }
+}

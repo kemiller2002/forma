@@ -13,7 +13,7 @@ export default {
     ],
     avoidWhen: [
       "Nothing is known about the amount of work: use [[spinner]], or keep the indeterminate variant with explicit text.",
-      "The value is a measurement against a range (disk usage, a score), not task completion: use [[measure]].",
+      "The value is a measurement against a range (disk usage, a score), not task completion: use [[meter]].",
       "Progress through a questionnaire or a multi-step form: use [[survey-progress]] or [[steps]]."
     ],
     characteristics: [
@@ -169,7 +169,7 @@ export default {
   },
   related: [
     { slug: "spinner", note: "Indeterminate activity with no amount at all." },
-    { slug: "measure", note: "A value within a range, such as capacity used, not task completion." },
+    { slug: "meter", note: "A value within a range, such as capacity used, not task completion." },
     { slug: "survey-progress", note: "Position within a questionnaire." },
     { slug: "steps", note: "Named, ordered steps rather than a quantity." }
   ]

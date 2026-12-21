@@ -26,6 +26,10 @@ Additive (QD-004: two new attributes; nothing removed or renamed). WI-0081 and W
 - **Total row**: `data-forma-row="total"` on a `tr` of a `forma-table`. WI-0095, from holdouts H6 and H17.
 - **Frame size**: `data-forma-size="thumbnail"`, `"small"` or `"medium"` on `.forma-frame`. WI-0095, from holdouts H22 and H23.
 - **Aligned card rows**: `data-forma-rows="2"` to `"6"` on `.forma-card-grid`. Cards in one row of the grid share their inner rows (subgrid), so a price or an action stays level when a title wraps. WI-0095, from holdouts H6 and H17.
+- **Meter** (`.forma-meter`): the native `meter` element drawn as a track and a filled bar; its length comes from `min`, `max` and `value`, so a page needs no inline width. `data-forma-cell="bar"` on a table cell sizes a column of bars. New catalog component and pattern. The progress-bar entry now points to it instead of `measure`, which only sets line length. WI-0095, from holdouts H14 and H23.
+- **Toggle tile** (`.forma-tile-row`, `.forma-tile`): large square pressed buttons with one glyph, five to a 320 px row, with `--forma-tile-count`, `--forma-tile-size` and `data-forma-size="large"`. New catalog component and pattern. WI-0095, from holdout H22.
+- **Agenda** (`.forma-agenda`): a timetable with a time column, band headings and a current entry (`aria-current`). New catalog component and pattern. WI-0095, from holdout H20.
+- **Input affix** (`.forma-field__affix`, `.forma-field__affix-text`): a prefix or suffix joined to a text control inside one border. WI-0095, from holdout H19.
 
 - **Single-task page**: `data-forma-fill="viewport"` on `.forma-container`. The container is at least one viewport tall (`100dvh`) and centers its content in the block direction, for a page that is one task such as sign-in. Width still comes from `data-forma-width` or `--forma-container-width`. Content height in print. WI-0086, from FCR-002.
 
@@ -35,7 +39,7 @@ Additive (QD-004: two new attributes; nothing removed or renamed). WI-0081 and W
 - `catalog/components/section.mjs`: a full-bleed example, the attribute, hook, state and guidance. `docs/MARKETING-SITES.md` names the opt-in.
 
 ### Tests
-- `tests/browser/breadth-capabilities.spec.mjs` with `tests/browser/fixture/breadth-capabilities.html`: stacked table at 320 and 1280 px, sort control reachable, total row, frame sizes, aligned card rows, axe and 200% text. WI-0095.
+- `tests/browser/breadth-capabilities.spec.mjs` with `tests/browser/fixture/breadth-capabilities.html`: stacked table at 320 and 1280 px, sort control reachable, total row, frame sizes, aligned card rows, affix, meter bar lengths, tile row at 320 px, agenda columns, axe and 200% text. WI-0095.
 - `tests/browser/round-3-defects.spec.mjs` with `tests/browser/fixture/round-3-defects.html`: hidden form, index, stack and grid; a layout list with and without `role="list"`; page width with visually hidden text in a wide table at 320 px; container gutter at 320 px; figures at 320 and 1280 px. All six fail against 1.6.0. WI-0094.
 - `tests/browser/container-fill.spec.mjs` with `tests/browser/fixture/container-fill.html`: content centered in the viewport at 320, 768 and 1280px; a container without the attribute unchanged; tall content scrolls with no clipping; no page overflow; axe.
 - `tests/browser/section-bleed.spec.mjs` with `tests/browser/fixture/section-bleed.html`: background at both viewport edges and content in the page column at 320, 768 and 1280px; no page overflow; a section without the attribute unchanged; forced colors.

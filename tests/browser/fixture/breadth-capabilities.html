@@ -56,6 +56,48 @@
       <li><article class="forma-card"><h2 class="forma-card__title">Climbing hydrangea for a shaded north-facing wall, three-year plant in a deep pot</h2><p id="plain-price-b">£32.50</p></article></li>
       <li><article class="forma-card"><h2 class="forma-card__title">Fern</h2><p>£8.00</p></article></li>
     </ul>
+
+    <div class="forma-field" id="affix-field">
+      <label class="forma-field__label" for="amount">Amount requested, in pounds</label>
+      <div class="forma-field__affix" id="affix"><span class="forma-field__affix-text" id="affix-text" aria-hidden="true">£</span><input id="amount" name="amount" inputmode="decimal" value="2500"></div>
+    </div>
+    <div class="forma-field">
+      <label class="forma-field__label" for="lead">Lead time, in days</label>
+      <div class="forma-field__affix"><input id="lead" name="lead" inputmode="numeric" value="14"><span class="forma-field__affix-text" id="suffix-text" aria-hidden="true">days</span></div>
+    </div>
+
+    <div class="forma-table-region" role="region" aria-labelledby="daily-caption" tabindex="0">
+      <table class="forma-table">
+        <caption id="daily-caption">Daily electricity</caption>
+        <thead><tr><th scope="col">Day</th><th scope="col" data-forma-align="end">kWh</th><th scope="col">Share of the highest day</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mon 4</th><td data-forma-align="end">1,640</td><td data-forma-cell="bar"><meter class="forma-meter" id="meter-82" min="0" max="100" value="82">82%</meter></td></tr>
+          <tr><th scope="row">Wed 6</th><td data-forma-align="end">2,001</td><td data-forma-cell="bar"><meter class="forma-meter" id="meter-100" min="0" max="100" value="100">100%</meter></td></tr>
+          <tr><th scope="row">Sun 10</th><td data-forma-align="end">874</td><td data-forma-cell="bar"><meter class="forma-meter" id="meter-44" min="0" max="100" value="44">44%</meter></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="forma-tile-row" id="dice" role="list" aria-label="Dice">
+      <li><button type="button" class="forma-tile" id="die-1" aria-pressed="false" aria-label="Die 1: 4"><span class="forma-tile__face">4</span><span class="forma-tile__label"></span></button></li>
+      <li><button type="button" class="forma-tile" id="die-2" aria-pressed="true" aria-label="Die 2: 6, held"><span class="forma-tile__face">6</span><span class="forma-tile__label">Held</span></button></li>
+      <li><button type="button" class="forma-tile" aria-pressed="false" aria-label="Die 3: 2"><span class="forma-tile__face">2</span><span class="forma-tile__label"></span></button></li>
+      <li><button type="button" class="forma-tile" aria-pressed="false" aria-label="Die 4: 2"><span class="forma-tile__face">2</span><span class="forma-tile__label"></span></button></li>
+      <li><button type="button" class="forma-tile" id="die-5" aria-pressed="false" aria-label="Die 5: 5"><span class="forma-tile__face">5</span><span class="forma-tile__label"></span></button></li>
+    </ul>
+
+    <section class="forma-agenda" id="agenda" aria-labelledby="agenda-title">
+      <h2 id="agenda-title">Tuesday 12 May</h2>
+      <h3 class="forma-agenda__band" id="band-morning">Morning</h3>
+      <ol class="forma-agenda__list">
+        <li class="forma-agenda__entry" id="entry-1"><time class="forma-agenda__time" id="time-1" datetime="08:40">08:40 to 09:00</time><div class="forma-agenda__body" id="body-1"><p class="forma-agenda__title">Amara Okonkwo-Fairweather</p><p>Follow-up, room 2</p></div></li>
+        <li class="forma-agenda__entry" aria-current="true" id="entry-2"><time class="forma-agenda__time" datetime="09:00">09:00 to 09:20</time><div class="forma-agenda__body"><p class="forma-agenda__title">Leo Brandt</p><p>New patient, room 1</p></div></li>
+      </ol>
+      <h3 class="forma-agenda__band" id="band-afternoon">Afternoon</h3>
+      <ol class="forma-agenda__list">
+        <li class="forma-agenda__entry"><time class="forma-agenda__time" datetime="13:30">13:30 to 14:00</time><div class="forma-agenda__body"><p class="forma-agenda__title">Wen Li</p><p>Review, room 2</p></div></li>
+      </ol>
+    </section>
   </div>
 </main>
 </body>

@@ -62,6 +62,69 @@ test("cards with aligned rows keep price and action level when one title wraps",
   expect(await top(page, "plain-price-a")).not.toBe(await top(page, "plain-price-b"));
 });
 
+test("an affix is joined to its control and the pair fits the field", async ({ page }) => {
+  await open(page, phone);
+  const [field, text, input, suffix, lead] = [await box(page, "affix-field"), await box(page, "affix-text"), await box(page, "amount"), await box(page, "suffix-text"), await box(page, "lead")];
+  expect(Math.abs(text.x + text.width - input.x)).toBeLessThanOrEqual(1);
+  expect(Math.round(text.height)).toBe(Math.round(input.height));
+  expect(input.x + input.width).toBeLessThanOrEqual(field.x + field.width + 1);
+  expect(Math.abs(lead.x + lead.width - suffix.x)).toBeLessThanOrEqual(1);
+});
+
+test("a meter's bar length follows its value", async ({ page }) => {
+  await open(page, wide);
+  const widths = await Promise.all(["meter-44", "meter-82", "meter-100"].map(async id => (await box(page, id)).width));
+  expect(new Set(widths.map(Math.round)).size).toBe(1);
+  expect(widths[0]).toBeGreaterThan(200);
+  // The bar is drawn by the browser from the value: three values give three different pictures of equal size.
+  const shots = await Promise.all(["meter-44", "meter-82", "meter-100"].map(id => page.locator(`#${id}`).screenshot()));
+  expect(shots[0].equals(shots[1])).toBe(false);
+  expect(shots[1].equals(shots[2])).toBe(false);
+});
+
+test("five tiles stay on one row on a phone, at 200% text too, and stay 44px targets", async ({ page }) => {
+  await open(page, phone);
+  for (const size of ["100%", "200%"]) {
+    await page.evaluate(value => { document.documentElement.style.fontSize = value; }, size);
+    const [first, last] = [await box(page, "die-1"), await box(page, "die-5")];
+    expect(Math.round(first.y)).toBe(Math.round(last.y));
+    expect(first.width).toBeGreaterThanOrEqual(44);
+    const face = await page.locator("#die-1 .forma-tile__face").boundingBox();
+    expect(Math.abs(face.width - face.height)).toBeLessThanOrEqual(1);
+    expect(face.width).toBeGreaterThanOrEqual(44);
+    const glyph = await page.locator("#die-1 .forma-tile__face").evaluate(el => { const range = document.createRange(); range.selectNodeContents(el); const r = range.getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; });
+    expect(glyph.top).toBeGreaterThanOrEqual(face.y);
+    expect(glyph.bottom).toBeLessThanOrEqual(face.y + face.height);
+    expect(last.x + last.width).toBeLessThanOrEqual(phone.width);
+  }
+});
+
+test("a pressed tile looks set aside and stays level with the others", async ({ page }) => {
+  await open(page, wide);
+  const face = (id, property) => page.locator(`#${id} .forma-tile__face`).evaluate((el, name) => getComputedStyle(el)[name], property);
+  expect(await face("die-2", "borderTopStyle")).toBe("double");
+  expect(await face("die-2", "backgroundColor")).not.toBe(await face("die-1", "backgroundColor"));
+  expect(await top(page, "die-2")).toBe(await top(page, "die-1"));
+  expect((await box(page, "die-2")).height).toBe((await box(page, "die-1")).height);
+});
+
+test("an agenda has a time column, bands that read as breaks and a marked current entry", async ({ page }) => {
+  await open(page, wide);
+  const [time, body, morning, afternoon, entry] = [await box(page, "time-1"), await box(page, "body-1"), await box(page, "band-morning"), await box(page, "band-afternoon"), await box(page, "entry-2")];
+  expect(body.x).toBeGreaterThan(time.x + time.width);
+  expect(await style(page, "band-afternoon", "backgroundColor")).not.toBe(await style(page, "entry-1", "backgroundColor"));
+  expect(await style(page, "band-afternoon", "borderTopWidth")).toBe("2px");
+  expect(afternoon.y - (entry.y + entry.height)).toBeGreaterThanOrEqual(16);
+  expect(morning.width).toBe(afternoon.width);
+  expect(await style(page, "entry-2", "borderLeftColor")).not.toBe(await style(page, "entry-1", "borderLeftColor"));
+});
+
+test("on a phone the agenda time sits above its entry and stays whole", async ({ page }) => {
+  await open(page, phone);
+  const [time, body] = [await box(page, "time-1"), await box(page, "body-1")];
+  expect(body.y).toBeGreaterThanOrEqual(time.y + time.height);
+});
+
 for (const viewport of [phone, wide]) {
   test(`no accessibility violations at ${viewport.width}px`, async ({ page }) => {
     await open(page, viewport);

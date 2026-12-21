@@ -7,9 +7,9 @@ the component catalog (`catalog/components/*.mjs`), the canonical patterns
 checker (`npm run catalog:check`) fails when a canonical pattern or a public
 `.forma-*` block class is missing from this list.
 
-- Public components: **185** in **18** families
-- Rendered examples on the documentation site: **814** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **796** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **137** static specimens (rendered inert and labelled); **370** examples render no action control
+- Public components: **188** in **18** families
+- Rendered examples on the documentation site: **826** (each component: canonical Basic + scenario examples + mobile examples)
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **796** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **141** static specimens (rendered inert and labelled); **378** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
 - Requirement-defined components not yet implemented: **17**
 
@@ -53,6 +53,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Image choice | `<forma-image-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | generic only | choice-group, multi-choice, segmented-control, select |
 | Multi-choice | `<forma-multi-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | generic only | choice-group, checkbox, hierarchical-multi-choice, image-choice, special-choice |
 | Segmented control | `<forma-segmented-control>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | core-controls-motion.spec.mjs, value-change-motion.spec.mjs | choice-group, tabs, select, switch, multi-choice |
+| Toggle tile | `<forma-toggle-tile>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | breadth-capabilities.spec.mjs | button, choice-group, segmented-control |
 | Allocation | `<forma-allocation>` | Assessment and survey | implemented | complete | 3 | 1 | yes | yes | yes | assessment.spec.mjs | ranking, numeric-stepper, validation-message |
 | Best–Worst | `<forma-best-worst>` | Assessment and survey | implemented | complete | 3 | 1 | yes | yes | yes | best-worst-narrow.spec.mjs, selector-completeness.spec.mjs | pairwise-choice, ranking, matrix-single |
 | Binary choice | `<forma-binary-choice>` | Assessment and survey | implemented | complete | 4 | 1 | yes | yes | yes | assessment-motion.spec.mjs | switch, special-choice, ordinal-scale, pairwise-choice |
@@ -81,7 +82,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Inline message | `<forma-inline-message>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | p0-components-css.test.mjs, p0-components.spec.mjs | alert, callout, form |
 | Obligation panel | `<forma-obligation-panel>` | Feedback and status | implemented | complete | 3 | 1 | yes | yes | yes | generic only | readiness-checklist, work-queue, operation-status, validation-summary |
 | Operation status | `<forma-operation-status>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | causa-representative.spec.mjs | alert, conflict-review, state-survivability, recovery-actions |
-| Progress bar | `<forma-progress-bar>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | generic only | spinner, measure, survey-progress, steps |
+| Progress bar | `<forma-progress-bar>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | generic only | spinner, meter, survey-progress, steps |
 | Progress circle | `<forma-progress-circle>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | p0-components-wi0074-css.test.mjs, p0-components-wi0074.spec.mjs | progress-bar, spinner, measure, steps |
 | Readiness checklist | `<forma-readiness-checklist>` | Feedback and status | implemented | complete | 3 | 1 | yes | yes | yes | generic only | obligation-panel, wizard, state-survivability |
 | Scroll progress | `<forma-scroll-progress>` | Feedback and status | implemented | complete | 3 | 1 | yes | yes | yes | progressive-motion.spec.mjs | progress-bar, entry-index, documentation-layout |
@@ -141,6 +142,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Split pane | `<forma-split-pane>` | Workspaces and shells | implemented | complete | 3 | 1 | yes | yes | yes | causa-representative.spec.mjs, direct-manipulation.spec.mjs | resizable-split-pane, sidebar, switcher, focus-stage, workspace-shell |
 | Workspace shell | `<forma-workspace-shell>` | Workspaces and shells | implemented | complete | 4 | 1 | yes | yes | yes | generic only | navigation-shell, master-detail, split-pane, focus-stage, landmark-region |
 | Active filter summary | `<forma-active-filter-summary>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | collection-toolbar, scope-trail, empty-state, status-lozenge |
+| Agenda | `<forma-agenda>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | timeline, date-time-field, data-table |
 | Avatar | `<forma-avatar>` | Data display | implemented | complete | 4 | 1 | yes | yes | yes | p0-components-wi0074-css.test.mjs, p0-components-wi0074.spec.mjs | frame, badge, icon |
 | Collection toolbar | `<forma-collection-toolbar>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | active-filter-summary, search, data-grid, flyout, pagination |
 | Comparison grid | `<forma-comparison-grid>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | comparison-pairs, dense-ledger, bounded-overflow, data-grid |
@@ -153,6 +155,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Feed item | `<forma-feed-item>` | Data display | implemented | complete | 4 | 1 | yes | yes | yes | generic only | timeline, work-queue, toast, status-lozenge |
 | Identifier & critical value | `<forma-identifier>` | Data display | implemented | complete | 4 | 1 | yes | yes | yes | visual-engineering-verification.spec.mjs | verification-frame, key-value-list, code-sample, text-roles |
 | Key-value list | `<forma-key-value-list>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | facts, relationship-index, comparison-pairs, data-grid, record-header |
+| Meter | `<forma-meter>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | progress-bar, data-table, metric-card |
 | Metric card | `<forma-metric-card>` | Data display | implemented | complete | 4 | 1 | yes | yes | yes | value-change-motion.spec.mjs | metric-value-change, dashboard-grid, freshness, key-value-list, progress-bar |
 | Metric value change | `<forma-metric-value-change>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | metric-card, progress-bar, operation-status, freshness |
 | Path summary | `<forma-path-summary>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | relationship-index, provenance-trail, evidence-relationship, diagram |
@@ -216,7 +219,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 
 - **Actions** (`/components/actions/`, 5): Buttons and grouped commands that start work. Forma styles the native control; the application decides what an action does and whether it is currently legal.
 - **Form inputs** (`/components/forms/`, 15): Native text, date, numeric, range, file and toggle inputs with delegated labels, help text and form participation left to the browser.
-- **Selection and choice** (`/components/selection/`, 7): Radio- and checkbox-backed choice structures: segmented controls, choice cards, multi-select guidance and hierarchical selection.
+- **Selection and choice** (`/components/selection/`, 8): Radio- and checkbox-backed choice structures: segmented controls, choice cards, multi-select guidance and hierarchical selection.
 - **Assessment and survey** (`/components/assessment/`, 12): Question shells and response scales that keep Unanswered distinct, keep radio semantics per row, and never compute scores.
 - **Navigation** (`/components/navigation/`, 8): Where am I and where can I go: shells, tabs, pagination, scope trails, trees, wizards and skip links.
 - **Feedback and status** (`/components/feedback/`, 21): Alerts, notifications, validation, loading and progress, and explicit operation states that never collapse unknown into failure.
@@ -224,7 +227,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 - **Overlays and disclosure** (`/components/overlays/`, 7): Native dialog, Popover API and details/summary surfaces: modal dialogs, edge flyouts, popovers, tooltips, menus and disclosure.
 - **Layout primitives** (`/components/layout/`, 19): Intrinsic, container-aware composition primitives that recompose by available space without reordering source.
 - **Workspaces and shells** (`/components/workspaces/`, 10): Multi-region application compositions: workspace shells, master/detail, split panes, dashboards and record headers.
-- **Data display** (`/components/data/`, 22): Tables, ledgers, key-value lists, metrics, timelines, diffs, collections and relationship displays.
+- **Data display** (`/components/data/`, 24): Tables, ledgers, key-value lists, metrics, timelines, diffs, collections and relationship displays.
 - **Workflow and diagrams** (`/components/workflow/`, 4): Presentation-only building blocks for boards, diagrams and spatial canvases; geometry, routing and editing stay in the application.
 - **Command and keyboard-first** (`/components/keyboard/`, 10): Command palette and the CharacterGrid terminal family for keyboard-driven, fixed-cell interfaces.
 - **Human–agent interaction** (`/components/assisted/`, 4): Composer, conversation, understanding review and handoff surfaces that keep agent proposals inspectable and human authority explicit.
