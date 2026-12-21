@@ -1,0 +1,286 @@
+{
+  "weekLabel": "11 to 17 January 2027",
+  "weekSummary": "12 lessons, 18 hours 30 minutes booked",
+  "isThisWeek": true,
+  "instructors": [
+    {
+      "inId": "ek",
+      "inLabel": "Ewa Kowalczyk (manual)",
+      "inSelected": true
+    },
+    {
+      "inId": "rb",
+      "inLabel": "Rashid Bellamy (automatic)",
+      "inSelected": false
+    },
+    {
+      "inId": "jo",
+      "inLabel": "Josephine Achebe-Lindholm (manual and automatic)",
+      "inSelected": false
+    }
+  ],
+  "loading": false,
+  "ready": true,
+  "weekEmpty": false,
+  "lessons": [
+    {
+      "lsId": "l1",
+      "lsNewDay": true,
+      "lsDay": "Monday 11 January",
+      "lsDaySummary": "4 lessons, 6 hours",
+      "lsStart": "08:00",
+      "lsEnd": "09:30",
+      "lsLearner": "Anneliese Thackeray",
+      "lsKind": "Standard lesson",
+      "lsPickup": "Home, 14 Sorrel Way",
+      "lsState": "Confirmed",
+      "lsTone": "ok",
+      "lsHasNote": false,
+      "lsNote": ""
+    },
+    {
+      "lsId": "l2",
+      "lsNewDay": false,
+      "lsDay": "Monday 11 January",
+      "lsDaySummary": "4 lessons, 6 hours",
+      "lsStart": "10:00",
+      "lsEnd": "12:00",
+      "lsLearner": "Olumide Fairweather-Nakamura (with interpreter, Mrs Fairweather)",
+      "lsKind": "Mock test",
+      "lsPickup": "Kettleby station, front entrance",
+      "lsState": "Confirmed",
+      "lsTone": "ok",
+      "lsHasNote": true,
+      "lsNote": "Bring the mock test sheets. Test booked for 28 January."
+    },
+    {
+      "lsId": "l3",
+      "lsNewDay": false,
+      "lsDay": "Monday 11 January",
+      "lsDaySummary": "4 lessons, 6 hours",
+      "lsStart": "13:00",
+      "lsEnd": "14:00",
+      "lsLearner": "Bram Castell",
+      "lsKind": "First lesson",
+      "lsPickup": "College gates, Wharf Road",
+      "lsState": "Not yet confirmed",
+      "lsTone": "attention",
+      "lsHasNote": true,
+      "lsNote": "£310.00 unpaid from the last block of lessons."
+    },
+    {
+      "lsId": "l4",
+      "lsNewDay": false,
+      "lsDay": "Monday 11 January",
+      "lsDaySummary": "4 lessons, 6 hours",
+      "lsStart": "16:30",
+      "lsEnd": "18:00",
+      "lsLearner": "Siobhan Reyes",
+      "lsKind": "Standard lesson",
+      "lsPickup": "Home, 2 Linnet Court",
+      "lsState": "Cancelled",
+      "lsTone": "blocked",
+      "lsHasNote": true,
+      "lsNote": "Cancelled by the learner on Sunday. Less than 24 hours' notice, so the lesson is charged."
+    },
+    {
+      "lsId": "l5",
+      "lsNewDay": true,
+      "lsDay": "Tuesday 12 January",
+      "lsDaySummary": "2 lessons, 3 hours",
+      "lsStart": "09:00",
+      "lsEnd": "10:30",
+      "lsLearner": "Kwabena Ostrowski",
+      "lsKind": "Motorway lesson",
+      "lsPickup": "Home, 71 Pennine Rise",
+      "lsState": "Confirmed",
+      "lsTone": "ok",
+      "lsHasNote": false,
+      "lsNote": ""
+    },
+    {
+      "lsId": "l6",
+      "lsNewDay": false,
+      "lsDay": "Tuesday 12 January",
+      "lsDaySummary": "2 lessons, 3 hours",
+      "lsStart": "17:00",
+      "lsEnd": "18:30",
+      "lsLearner": "Imogen Vandersteen",
+      "lsKind": "Standard lesson",
+      "lsPickup": "Work, Calloway Mill car park",
+      "lsState": "Learner did not attend",
+      "lsTone": "blocked",
+      "lsHasNote": false,
+      "lsNote": ""
+    },
+    {
+      "lsId": "l7",
+      "lsNewDay": true,
+      "lsDay": "Wednesday 13 January",
+      "lsDaySummary": "1 lesson, 2 hours",
+      "lsStart": "12:00",
+      "lsEnd": "14:00",
+      "lsLearner": "Bram Castell",
+      "lsKind": "Standard lesson",
+      "lsPickup": "College gates, Wharf Road",
+      "lsState": "Unknown",
+      "lsTone": "unknown",
+      "lsHasNote": true,
+      "lsNote": "Booked by phone while the system was down. Check with the learner."
+    },
+    {
+      "lsId": "l8",
+      "lsNewDay": true,
+      "lsDay": "Thursday 14 January",
+      "lsDaySummary": "2 lessons, 2 hours 30 minutes",
+      "lsStart": "08:00",
+      "lsEnd": "09:00",
+      "lsLearner": "Anneliese Thackeray",
+      "lsKind": "Standard lesson",
+      "lsPickup": "Home, 14 Sorrel Way",
+      "lsState": "Confirmed",
+      "lsTone": "ok",
+      "lsHasNote": false,
+      "lsNote": ""
+    },
+    {
+      "lsId": "l9",
+      "lsNewDay": false,
+      "lsDay": "Thursday 14 January",
+      "lsDaySummary": "2 lessons, 2 hours 30 minutes",
+      "lsStart": "11:00",
+      "lsEnd": "12:30",
+      "lsLearner": "Siobhan Reyes",
+      "lsKind": "Standard lesson",
+      "lsPickup": "Home, 2 Linnet Court",
+      "lsState": "Not yet confirmed",
+      "lsTone": "attention",
+      "lsHasNote": false,
+      "lsNote": ""
+    },
+    {
+      "lsId": "l10",
+      "lsNewDay": true,
+      "lsDay": "Friday 15 January",
+      "lsDaySummary": "3 lessons, 5 hours",
+      "lsStart": "07:30",
+      "lsEnd": "09:30",
+      "lsLearner": "Kwabena Ostrowski",
+      "lsKind": "Driving test, use of car",
+      "lsPickup": "Test centre, Fallowfield Road",
+      "lsState": "Confirmed",
+      "lsTone": "ok",
+      "lsHasNote": true,
+      "lsNote": "Test at 08:40. Arrive 10 minutes early."
+    },
+    {
+      "lsId": "l11",
+      "lsNewDay": false,
+      "lsDay": "Friday 15 January",
+      "lsDaySummary": "3 lessons, 5 hours",
+      "lsStart": "10:00",
+      "lsEnd": "11:30",
+      "lsLearner": "Imogen Vandersteen",
+      "lsKind": "Standard lesson",
+      "lsPickup": "Work, Calloway Mill car park",
+      "lsState": "Confirmed",
+      "lsTone": "ok",
+      "lsHasNote": false,
+      "lsNote": ""
+    },
+    {
+      "lsId": "l12",
+      "lsNewDay": false,
+      "lsDay": "Friday 15 January",
+      "lsDaySummary": "3 lessons, 5 hours",
+      "lsStart": "13:00",
+      "lsEnd": "14:30",
+      "lsLearner": "Olumide Fairweather-Nakamura (with interpreter, Mrs Fairweather)",
+      "lsKind": "Standard lesson",
+      "lsPickup": "Kettleby station, front entrance",
+      "lsState": "Not yet confirmed",
+      "lsTone": "attention",
+      "lsHasNote": false,
+      "lsNote": ""
+    }
+  ],
+  "learner": "Thandiwe Marchetti",
+  "learnerInvalid": false,
+  "learnerError": "",
+  "lengths": [
+    {
+      "lnId": "60",
+      "lnLabel": "1 hour",
+      "lnSelected": false
+    },
+    {
+      "lnId": "90",
+      "lnLabel": "1 hour 30 minutes",
+      "lnSelected": false
+    },
+    {
+      "lnId": "120",
+      "lnLabel": "2 hours",
+      "lnSelected": true
+    }
+  ],
+  "days": [
+    {
+      "dyId": "",
+      "dyLabel": "Choose a day",
+      "dySelected": false,
+      "dyFull": false
+    },
+    {
+      "dyId": "mon",
+      "dyLabel": "Monday 11 January",
+      "dySelected": false,
+      "dyFull": true
+    },
+    {
+      "dyId": "tue",
+      "dyLabel": "Tuesday 12 January",
+      "dySelected": false,
+      "dyFull": false
+    },
+    {
+      "dyId": "wed",
+      "dyLabel": "Wednesday 13 January",
+      "dySelected": false,
+      "dyFull": false
+    },
+    {
+      "dyId": "thu",
+      "dyLabel": "Thursday 14 January",
+      "dySelected": true,
+      "dyFull": false
+    },
+    {
+      "dyId": "fri",
+      "dyLabel": "Friday 15 January",
+      "dySelected": false,
+      "dyFull": true
+    },
+    {
+      "dyId": "sat",
+      "dyLabel": "Saturday 16 January",
+      "dySelected": false,
+      "dyFull": false
+    }
+  ],
+  "dayInvalid": false,
+  "dayError": "",
+  "pickup": "Outside the library, Abbey Street",
+  "searched": true,
+  "slotsFound": false,
+  "noSlots": true,
+  "slotsSummary": "No 2 hour times are free on Thursday 14 January. Try a shorter lesson or another day.",
+  "slotsTone": "blocked",
+  "slots": [],
+  "cannotBook": true,
+  "cannotBookReason": "There is no time to book.",
+  "booking": false,
+  "booked": false,
+  "bookedMessage": "",
+  "announcement": "No times found."
+}

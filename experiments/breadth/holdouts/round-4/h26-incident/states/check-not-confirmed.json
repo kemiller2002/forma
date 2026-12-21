@@ -1,0 +1,190 @@
+{
+  "steps": [
+    {
+      "sId": "s1",
+      "sNumber": "1",
+      "sLabel": "What happened",
+      "sCurrent": false,
+      "sDone": true,
+      "sStateWord": "Done",
+      "sTone": "ok"
+    },
+    {
+      "sId": "s2",
+      "sNumber": "2",
+      "sLabel": "Who was involved",
+      "sCurrent": false,
+      "sDone": true,
+      "sStateWord": "Done",
+      "sTone": "ok"
+    },
+    {
+      "sId": "s3",
+      "sNumber": "3",
+      "sLabel": "Check and send",
+      "sCurrent": true,
+      "sDone": false,
+      "sStateWord": "Has errors",
+      "sTone": "blocked"
+    }
+  ],
+  "stepLabel": "Step 3 of 3",
+  "stepWhat": false,
+  "stepWho": false,
+  "stepCheck": true,
+  "sent": false,
+  "hasErrors": true,
+  "errorSummaryIntro": "Fix 1 answer before you send.",
+  "errors": [
+    {
+      "erId": "e1",
+      "erMessage": "Confirm that this report is accurate",
+      "erHref": "#declared"
+    }
+  ],
+  "when": "11 January 2027",
+  "whenInvalid": false,
+  "whenError": "",
+  "places": [
+    {
+      "plId": "",
+      "plLabel": "Choose a place",
+      "plSelected": false
+    },
+    {
+      "plId": "warehouse",
+      "plLabel": "Warehouse floor",
+      "plSelected": true
+    },
+    {
+      "plId": "dock",
+      "plLabel": "Loading dock",
+      "plSelected": false
+    },
+    {
+      "plId": "office",
+      "plLabel": "Offices",
+      "plSelected": false
+    },
+    {
+      "plId": "canteen",
+      "plLabel": "Canteen and kitchen",
+      "plSelected": false
+    },
+    {
+      "plId": "yard",
+      "plLabel": "Yard and car park",
+      "plSelected": false
+    },
+    {
+      "plId": "other",
+      "plLabel": "Somewhere else",
+      "plSelected": false
+    }
+  ],
+  "placeInvalid": false,
+  "placeError": "",
+  "placeOther": false,
+  "placeDetail": "",
+  "placeDetailInvalid": false,
+  "placeDetailError": "",
+  "kinds": [
+    {
+      "kdId": "injury",
+      "kdLabel": "Injury",
+      "kdHint": "Someone was hurt, however slightly.",
+      "kdSelected": false
+    },
+    {
+      "kdId": "near",
+      "kdLabel": "Near miss",
+      "kdHint": "Nobody was hurt, but someone could have been.",
+      "kdSelected": true
+    },
+    {
+      "kdId": "damage",
+      "kdLabel": "Damage to property or equipment",
+      "kdHint": "Including vehicles, racking and stock.",
+      "kdSelected": false
+    },
+    {
+      "kdId": "ill",
+      "kdLabel": "Work-related ill health",
+      "kdHint": "For example a rash, breathing trouble or strain that built up over time.",
+      "kdSelected": false
+    }
+  ],
+  "kindInvalid": false,
+  "kindError": "",
+  "account": "A reach truck reversed out of aisle 7 without sounding its horn as I walked past the end of the racking. The driver braked about a metre from me. The mirror at the end of aisle 7 is missing.",
+  "accountCount": "You have 1,801 characters remaining",
+  "accountInvalid": false,
+  "accountError": "",
+  "hurt": false,
+  "notHurt": true,
+  "hurtInvalid": false,
+  "hurtError": "",
+  "injuredName": "",
+  "injuredNameInvalid": false,
+  "injuredNameError": "",
+  "injury": "",
+  "injuryInvalid": false,
+  "injuryError": "",
+  "reporter": "Marguerite Castellanos-Brathwaite",
+  "reporterInvalid": false,
+  "reporterError": "",
+  "email": "m.castellanos-brathwaite@tidewayfreight.example",
+  "emailInvalid": false,
+  "emailError": "",
+  "whatAnswers": [
+    {
+      "anId": "w1",
+      "anLabel": "Date of the incident",
+      "anValue": "11 January 2027"
+    },
+    {
+      "anId": "w3",
+      "anLabel": "Where it happened",
+      "anValue": "Warehouse floor"
+    },
+    {
+      "anId": "w4",
+      "anLabel": "Type of incident",
+      "anValue": "Near miss"
+    },
+    {
+      "anId": "w5",
+      "anLabel": "What happened",
+      "anValue": "A reach truck reversed out of aisle 7 without sounding its horn as I walked past the end of the racking. The driver braked about a metre from me. The mirror at the end of aisle 7 is missing."
+    }
+  ],
+  "whoAnswers": [
+    {
+      "anId": "p1",
+      "anLabel": "Was anyone hurt?",
+      "anValue": "No"
+    },
+    {
+      "anId": "p7",
+      "anLabel": "Your name",
+      "anValue": "Marguerite Castellanos-Brathwaite"
+    },
+    {
+      "anId": "p8",
+      "anLabel": "Work email",
+      "anValue": "m.castellanos-brathwaite@tidewayfreight.example"
+    }
+  ],
+  "ratingWord": "Logged, no review needed",
+  "ratingTone": "ok",
+  "ratingNote": "Near misses are looked at together at the monthly safety meeting.",
+  "declared": false,
+  "declaredInvalid": true,
+  "declaredError": "Tick the box to confirm that this report is accurate.",
+  "sending": false,
+  "sendFailed": false,
+  "sendFailedMessage": "",
+  "reference": "",
+  "sentMessage": "",
+  "announcement": "There is 1 problem on this step."
+}

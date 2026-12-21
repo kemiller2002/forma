@@ -1,0 +1,57 @@
+{
+  "view": {
+    "libraryTitle": "text",
+    "intro": "text",
+    "fName": "text",
+    "fMake": "text",
+    "fLoan": "text",
+    "fDeposit": "text",
+    "fKeptAt": "text",
+    "fSummary": "text",
+    "fStatus": "text",
+    "fTone": "text",
+    "fImage": "text",
+    "fAlt": "text",
+    "categories": {
+      "list": {
+        "catId": "text",
+        "catLabel": "text",
+        "catSelected": "boolean"
+      }
+    },
+    "listSummary": "text",
+    "noTools": "boolean",
+    "tools": {
+      "list": {
+        "tlId": "text",
+        "tlName": "text",
+        "tlMake": "text",
+        "tlCategory": "text",
+        "tlKeptAt": "text",
+        "tlLoan": "text",
+        "tlDeposit": "text",
+        "tlCondition": "text",
+        "tlStatus": "text",
+        "tlTone": "text",
+        "tlNextFree": "text",
+        "tlCanReserve": "boolean",
+        "tlCanQueue": "boolean"
+      }
+    },
+    "reqTool": "text",
+    "reqEmail": "text",
+    "reqInvalid": "boolean",
+    "reqError": "text",
+    "requested": "boolean",
+    "requestedMessage": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "tools:reserve-featured": {},
+    "tools:category": {},
+    "tools:reserve": {},
+    "tools:queue": {},
+    "tools:all": {},
+    "tools:request": {}
+  }
+}

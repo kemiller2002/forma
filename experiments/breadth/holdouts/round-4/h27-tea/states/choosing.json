@@ -1,0 +1,183 @@
+{
+  "listing": false,
+  "choosing": true,
+  "query": "",
+  "types": [
+    {
+      "tyId": "all",
+      "tyLabel": "All teas",
+      "tySelected": true
+    },
+    {
+      "tyId": "black",
+      "tyLabel": "Black",
+      "tySelected": false
+    },
+    {
+      "tyId": "green",
+      "tyLabel": "Green",
+      "tySelected": false
+    },
+    {
+      "tyId": "oolong",
+      "tyLabel": "Oolong",
+      "tySelected": false
+    },
+    {
+      "tyId": "herbal",
+      "tyLabel": "Herbal, no caffeine",
+      "tySelected": false
+    }
+  ],
+  "resultSummary": "6 teas",
+  "nothingFound": false,
+  "teas": [
+    {
+      "tId": "t1",
+      "tName": "Harbour breakfast",
+      "tOrigin": "Assam and Kenya blend",
+      "tPrice": "from £6.50",
+      "tType": "Black",
+      "tImage": "assets/media/tea-1.svg",
+      "tAlt": "A cup of dark tea beside a tin",
+      "tTagged": true,
+      "tTag": "Best seller",
+      "tStock": "In stock",
+      "tStockTone": "ok",
+      "tCanChoose": true,
+      "tSoldOut": false
+    },
+    {
+      "tId": "t2",
+      "tName": "Dragon well, first flush, hand-fired in small batches",
+      "tOrigin": "Zhejiang, China",
+      "tPrice": "from £14.00",
+      "tType": "Green",
+      "tImage": "assets/media/tea-2.svg",
+      "tAlt": "Flat green leaves in a white bowl",
+      "tTagged": true,
+      "tTag": "New harvest",
+      "tStock": "Low stock: 3 packs left",
+      "tStockTone": "attention",
+      "tCanChoose": true,
+      "tSoldOut": false
+    },
+    {
+      "tId": "t3",
+      "tName": "Smoked black",
+      "tOrigin": "Fujian, China",
+      "tPrice": "from £8.25",
+      "tType": "Black",
+      "tImage": "assets/media/tea-3.svg",
+      "tAlt": "Dark twisted leaves on a slate",
+      "tTagged": false,
+      "tTag": "",
+      "tStock": "Sold out",
+      "tStockTone": "blocked",
+      "tCanChoose": false,
+      "tSoldOut": true
+    },
+    {
+      "tId": "t4",
+      "tName": "Chamomile flowers",
+      "tOrigin": "Croatia",
+      "tPrice": "from £5.00",
+      "tType": "Herbal, no caffeine",
+      "tImage": "assets/media/tea-4.svg",
+      "tAlt": "Dried chamomile flowers in a glass jar",
+      "tTagged": false,
+      "tTag": "",
+      "tStock": "In stock",
+      "tStockTone": "ok",
+      "tCanChoose": true,
+      "tSoldOut": false
+    },
+    {
+      "tId": "t5",
+      "tName": "Blue mountain oolong",
+      "tOrigin": "Nantou, Taiwan",
+      "tPrice": "from £18.50",
+      "tType": "Oolong",
+      "tImage": "assets/media/tea-5.svg",
+      "tAlt": "Rolled oolong leaves in a scoop",
+      "tTagged": false,
+      "tTag": "",
+      "tStock": "Due back on 2 February",
+      "tStockTone": "unknown",
+      "tCanChoose": false,
+      "tSoldOut": true
+    },
+    {
+      "tId": "t6",
+      "tName": "Rooibos",
+      "tOrigin": "Cederberg, South Africa",
+      "tPrice": "from £4.75",
+      "tType": "Herbal, no caffeine",
+      "tImage": "assets/media/tea-6.svg",
+      "tAlt": "Red rooibos needles in a paper bag",
+      "tTagged": false,
+      "tTag": "",
+      "tStock": "In stock",
+      "tStockTone": "ok",
+      "tCanChoose": true,
+      "tSoldOut": false
+    }
+  ],
+  "cName": "Dragon well, first flush, hand-fired in small batches",
+  "cOrigin": "Zhejiang, China",
+  "cImage": "assets/media/tea-2.svg",
+  "cAlt": "Flat green leaves in a white bowl",
+  "cAbout": "Picked in the last week of March and pan-fired by hand the same day. Sweet, nutty and very light in the cup.",
+  "cBrew": "3 g per cup. Water at 75°C, not boiling. 2 minutes.",
+  "packs": [
+    {
+      "pkId": "50",
+      "pkLabel": "50 g pouch",
+      "pkPrice": "£14.00",
+      "pkRate": "£28.00 per 100 g",
+      "pkSelected": true,
+      "pkSoldOut": false
+    },
+    {
+      "pkId": "125",
+      "pkLabel": "125 g tin",
+      "pkPrice": "£31.50",
+      "pkRate": "£25.20 per 100 g",
+      "pkSelected": false,
+      "pkSoldOut": false
+    },
+    {
+      "pkId": "500",
+      "pkLabel": "500 g caddy",
+      "pkPrice": "£112.00",
+      "pkRate": "£22.40 per 100 g",
+      "pkSelected": false,
+      "pkSoldOut": true
+    }
+  ],
+  "quantity": "1",
+  "atMinimum": true,
+  "atMaximum": false,
+  "quantityNote": "3 packs left in this size.",
+  "linePrice": "£14.00",
+  "cannotAdd": false,
+  "cannotAddReason": "",
+  "justAdded": false,
+  "addedMessage": "",
+  "basketEmpty": true,
+  "basketSummary": "Your basket is empty.",
+  "lines": [],
+  "code": "",
+  "codeInvalid": false,
+  "codeError": "",
+  "hasDiscount": false,
+  "discountLabel": "",
+  "discount": "",
+  "subtotal": "",
+  "delivery": "",
+  "total": "",
+  "deliveryNote": "Free delivery on orders over £40.",
+  "deliveryShare": "0",
+  "deliveryFree": false,
+  "announcement": ""
+}

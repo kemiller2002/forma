@@ -1,0 +1,168 @@
+{
+  "steps": [
+    {
+      "sId": "s1",
+      "sNumber": "1",
+      "sLabel": "What happened",
+      "sCurrent": true,
+      "sDone": false,
+      "sStateWord": "Has errors",
+      "sTone": "blocked"
+    },
+    {
+      "sId": "s2",
+      "sNumber": "2",
+      "sLabel": "Who was involved",
+      "sCurrent": false,
+      "sDone": false,
+      "sStateWord": "Not started",
+      "sTone": "unknown"
+    },
+    {
+      "sId": "s3",
+      "sNumber": "3",
+      "sLabel": "Check and send",
+      "sCurrent": false,
+      "sDone": false,
+      "sStateWord": "Not started",
+      "sTone": "unknown"
+    }
+  ],
+  "stepLabel": "Step 1 of 3",
+  "stepWhat": true,
+  "stepWho": false,
+  "stepCheck": false,
+  "sent": false,
+  "hasErrors": true,
+  "errorSummaryIntro": "Fix 4 answers before you continue.",
+  "errors": [
+    {
+      "erId": "e1",
+      "erMessage": "Enter a real date for the incident",
+      "erHref": "#when"
+    },
+    {
+      "erId": "e2",
+      "erMessage": "Choose where it happened",
+      "erHref": "#place"
+    },
+    {
+      "erId": "e3",
+      "erMessage": "Choose the type of incident",
+      "erHref": "#kind"
+    },
+    {
+      "erId": "e4",
+      "erMessage": "What happened must be 2,000 characters or fewer",
+      "erHref": "#account"
+    }
+  ],
+  "when": "32/01/2027",
+  "whenInvalid": true,
+  "whenError": "Enter a real date, for example 12 January 2027.",
+  "places": [
+    {
+      "plId": "",
+      "plLabel": "Choose a place",
+      "plSelected": true
+    },
+    {
+      "plId": "warehouse",
+      "plLabel": "Warehouse floor",
+      "plSelected": false
+    },
+    {
+      "plId": "dock",
+      "plLabel": "Loading dock",
+      "plSelected": false
+    },
+    {
+      "plId": "office",
+      "plLabel": "Offices",
+      "plSelected": false
+    },
+    {
+      "plId": "canteen",
+      "plLabel": "Canteen and kitchen",
+      "plSelected": false
+    },
+    {
+      "plId": "yard",
+      "plLabel": "Yard and car park",
+      "plSelected": false
+    },
+    {
+      "plId": "other",
+      "plLabel": "Somewhere else",
+      "plSelected": false
+    }
+  ],
+  "placeInvalid": true,
+  "placeError": "Choose where it happened.",
+  "placeOther": false,
+  "placeDetail": "",
+  "placeDetailInvalid": false,
+  "placeDetailError": "",
+  "kinds": [
+    {
+      "kdId": "injury",
+      "kdLabel": "Injury",
+      "kdHint": "Someone was hurt, however slightly.",
+      "kdSelected": false
+    },
+    {
+      "kdId": "near",
+      "kdLabel": "Near miss",
+      "kdHint": "Nobody was hurt, but someone could have been.",
+      "kdSelected": false
+    },
+    {
+      "kdId": "damage",
+      "kdLabel": "Damage to property or equipment",
+      "kdHint": "Including vehicles, racking and stock.",
+      "kdSelected": false
+    },
+    {
+      "kdId": "ill",
+      "kdLabel": "Work-related ill health",
+      "kdHint": "For example a rash, breathing trouble or strain that built up over time.",
+      "kdSelected": false
+    }
+  ],
+  "kindInvalid": true,
+  "kindError": "Choose the type of incident.",
+  "account": "Pallet of bottled water slipped from the forks while being lowered from bay C14, level 3. Two cases split and the corner of the pallet struck Dariusz on the left foot. He was wearing safety boots. The floor was wet from an earlier spill that had been coned off but not mopped. Pallet of bottled water slipped from the forks while being lowered from bay C14, level 3. Two cases split and the corner of the pallet struck Dariusz on the left foot. He was wearing safety boots. The floor was wet from an earlier spill that had been coned off but not mopped. (pasted several more times)",
+  "accountCount": "You have 312 characters too many",
+  "accountInvalid": true,
+  "accountError": "What happened must be 2,000 characters or fewer.",
+  "hurt": false,
+  "notHurt": false,
+  "hurtInvalid": false,
+  "hurtError": "",
+  "injuredName": "",
+  "injuredNameInvalid": false,
+  "injuredNameError": "",
+  "injury": "",
+  "injuryInvalid": false,
+  "injuryError": "",
+  "reporter": "",
+  "reporterInvalid": false,
+  "reporterError": "",
+  "email": "",
+  "emailInvalid": false,
+  "emailError": "",
+  "whatAnswers": [],
+  "whoAnswers": [],
+  "ratingWord": "",
+  "ratingTone": "unknown",
+  "ratingNote": "",
+  "declared": false,
+  "declaredInvalid": false,
+  "declaredError": "",
+  "sending": false,
+  "sendFailed": false,
+  "sendFailedMessage": "",
+  "reference": "",
+  "sentMessage": "",
+  "announcement": "There are 4 problems on this step."
+}

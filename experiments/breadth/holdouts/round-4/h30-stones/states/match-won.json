@@ -1,0 +1,60 @@
+{
+  "gameTitle": "Last stone",
+  "ruleLine": "Take one, two or three stones. Whoever takes the last stone loses the round.",
+  "roundLabel": "Round 5",
+  "turnLabel": "Match over",
+  "players": [
+    {
+      "plId": "you",
+      "plName": "Persephone Okonkwo-Hadjigeorgiou",
+      "plRounds": "3",
+      "plPoints": "1,284,650",
+      "plTurn": false,
+      "plLastMove": "Took 2"
+    },
+    {
+      "plId": "cpu",
+      "plName": "Marlow (computer)",
+      "plRounds": "2",
+      "plPoints": "9,900",
+      "plTurn": false,
+      "plLastMove": "Took the last stone"
+    }
+  ],
+  "inPlay": false,
+  "roundOver": false,
+  "matchOver": true,
+  "yourTurn": false,
+  "waiting": false,
+  "waitingMessage": "",
+  "stones": [],
+  "pickSummary": "",
+  "leftLabel": "0 of 15",
+  "leftShare": "0",
+  "takeBlocked": true,
+  "takeReason": "",
+  "nonePicked": true,
+  "hintOn": false,
+  "hintText": "",
+  "roundWon": false,
+  "roundLost": false,
+  "roundMessage": "",
+  "roundTone": "unknown",
+  "youWon": true,
+  "youLost": false,
+  "overMessage": "You win the match",
+  "overTone": "ok",
+  "finalScore": "3 rounds to 2. You scored 1,284,650 points with a streak bonus.",
+  "moves": [
+    {
+      "mvId": "m2",
+      "mvText": "Marlow took 1 stone. None left."
+    },
+    {
+      "mvId": "m1",
+      "mvText": "You took 2 stones. 1 left."
+    }
+  ],
+  "noMoves": false,
+  "announcement": "Match over. You win, 3 rounds to 2."
+}

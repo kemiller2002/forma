@@ -1,0 +1,105 @@
+{
+  "weekLabel": "11 to 17 January 2027",
+  "weekSummary": "Loading lessons",
+  "isThisWeek": true,
+  "instructors": [
+    {
+      "inId": "ek",
+      "inLabel": "Ewa Kowalczyk (manual)",
+      "inSelected": true
+    },
+    {
+      "inId": "rb",
+      "inLabel": "Rashid Bellamy (automatic)",
+      "inSelected": false
+    },
+    {
+      "inId": "jo",
+      "inLabel": "Josephine Achebe-Lindholm (manual and automatic)",
+      "inSelected": false
+    }
+  ],
+  "loading": true,
+  "ready": false,
+  "weekEmpty": false,
+  "lessons": [],
+  "learner": "",
+  "learnerInvalid": false,
+  "learnerError": "",
+  "lengths": [
+    {
+      "lnId": "60",
+      "lnLabel": "1 hour",
+      "lnSelected": true
+    },
+    {
+      "lnId": "90",
+      "lnLabel": "1 hour 30 minutes",
+      "lnSelected": false
+    },
+    {
+      "lnId": "120",
+      "lnLabel": "2 hours",
+      "lnSelected": false
+    }
+  ],
+  "days": [
+    {
+      "dyId": "",
+      "dyLabel": "Choose a day",
+      "dySelected": true,
+      "dyFull": false
+    },
+    {
+      "dyId": "mon",
+      "dyLabel": "Monday 11 January",
+      "dySelected": false,
+      "dyFull": true
+    },
+    {
+      "dyId": "tue",
+      "dyLabel": "Tuesday 12 January",
+      "dySelected": false,
+      "dyFull": false
+    },
+    {
+      "dyId": "wed",
+      "dyLabel": "Wednesday 13 January",
+      "dySelected": false,
+      "dyFull": false
+    },
+    {
+      "dyId": "thu",
+      "dyLabel": "Thursday 14 January",
+      "dySelected": false,
+      "dyFull": false
+    },
+    {
+      "dyId": "fri",
+      "dyLabel": "Friday 15 January",
+      "dySelected": false,
+      "dyFull": true
+    },
+    {
+      "dyId": "sat",
+      "dyLabel": "Saturday 16 January",
+      "dySelected": false,
+      "dyFull": false
+    }
+  ],
+  "dayInvalid": false,
+  "dayError": "",
+  "pickup": "",
+  "searched": false,
+  "slotsFound": false,
+  "noSlots": false,
+  "slotsSummary": "",
+  "slotsTone": "unknown",
+  "slots": [],
+  "cannotBook": true,
+  "cannotBookReason": "Find and choose a time first.",
+  "booking": false,
+  "booked": false,
+  "bookedMessage": "",
+  "announcement": ""
+}

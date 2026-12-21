@@ -1,0 +1,85 @@
+{
+  "view": {
+    "weekLabel": "text",
+    "weekSummary": "text",
+    "isThisWeek": "boolean",
+    "instructors": {
+      "list": {
+        "inId": "text",
+        "inLabel": "text",
+        "inSelected": "boolean"
+      }
+    },
+    "loading": "boolean",
+    "ready": "boolean",
+    "weekEmpty": "boolean",
+    "lessons": {
+      "list": {
+        "lsId": "text",
+        "lsNewDay": "boolean",
+        "lsDay": "text",
+        "lsDaySummary": "text",
+        "lsStart": "text",
+        "lsEnd": "text",
+        "lsLearner": "text",
+        "lsKind": "text",
+        "lsPickup": "text",
+        "lsState": "text",
+        "lsTone": "text",
+        "lsHasNote": "boolean",
+        "lsNote": "text"
+      }
+    },
+    "learner": "text",
+    "learnerInvalid": "boolean",
+    "learnerError": "text",
+    "lengths": {
+      "list": {
+        "lnId": "text",
+        "lnLabel": "text",
+        "lnSelected": "boolean"
+      }
+    },
+    "days": {
+      "list": {
+        "dyId": "text",
+        "dyLabel": "text",
+        "dySelected": "boolean",
+        "dyFull": "boolean"
+      }
+    },
+    "dayInvalid": "boolean",
+    "dayError": "text",
+    "pickup": "text",
+    "searched": "boolean",
+    "slotsFound": "boolean",
+    "noSlots": "boolean",
+    "slotsSummary": "text",
+    "slotsTone": "text",
+    "slots": {
+      "list": {
+        "slId": "text",
+        "slLabel": "text",
+        "slNote": "text",
+        "slSelected": "boolean",
+        "slTaken": "boolean"
+      }
+    },
+    "cannotBook": "boolean",
+    "cannotBookReason": "text",
+    "booking": "boolean",
+    "booked": "boolean",
+    "bookedMessage": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "lesson:previous": {},
+    "lesson:this-week": {},
+    "lesson:next": {},
+    "lesson:instructor": {},
+    "lesson:open": {},
+    "lesson:find": {},
+    "lesson:slot": {},
+    "lesson:book": {}
+  }
+}

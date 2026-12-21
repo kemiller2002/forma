@@ -1,0 +1,247 @@
+{
+  "network": "Calder Valley Buses",
+  "periodLabel": "Tuesday 12 January 2027",
+  "periods": [
+    {
+      "peId": "today",
+      "peLabel": "Today",
+      "peSelected": true
+    },
+    {
+      "peId": "week",
+      "peLabel": "Last 7 days",
+      "peSelected": false
+    },
+    {
+      "peId": "four",
+      "peLabel": "Last 4 weeks",
+      "peSelected": false
+    }
+  ],
+  "loading": false,
+  "failed": false,
+  "failureMessage": "",
+  "ready": true,
+  "stale": true,
+  "staleMessage": "Tracking data stopped arriving at 11:05. Figures after that time are missing.",
+  "updated": "Figures up to today, 11:05",
+  "refreshing": false,
+  "kpis": [
+    {
+      "kId": "k1",
+      "kLabel": "On time",
+      "kAvailable": true,
+      "kUnavailable": false,
+      "kValue": "86.9",
+      "kUnit": "%",
+      "kChange": "2.8 points lower than yesterday",
+      "kDirection": "down",
+      "kStatus": "Just below target",
+      "kTone": "attention",
+      "kReason": ""
+    },
+    {
+      "kId": "k2",
+      "kLabel": "Journeys run",
+      "kAvailable": false,
+      "kUnavailable": true,
+      "kValue": "",
+      "kUnit": "",
+      "kChange": "",
+      "kDirection": "",
+      "kStatus": "",
+      "kTone": "unknown",
+      "kReason": "Cannot be counted until tracking data returns."
+    },
+    {
+      "kId": "k3",
+      "kLabel": "Average delay",
+      "kAvailable": true,
+      "kUnavailable": false,
+      "kValue": "4 min 02 s",
+      "kUnit": "",
+      "kChange": "1 minute 8 seconds longer than yesterday",
+      "kDirection": "up",
+      "kStatus": "Well over target",
+      "kTone": "blocked",
+      "kReason": ""
+    },
+    {
+      "kId": "k4",
+      "kLabel": "Passengers",
+      "kAvailable": false,
+      "kUnavailable": true,
+      "kValue": "",
+      "kUnit": "",
+      "kChange": "",
+      "kDirection": "",
+      "kStatus": "",
+      "kTone": "unknown",
+      "kReason": "Ticket machine totals arrive overnight."
+    }
+  ],
+  "targetLabel": "Target: 90% of journeys on time",
+  "targetShare": "90",
+  "hasHours": true,
+  "noHours": false,
+  "hours": [
+    {
+      "hId": "h0",
+      "hLabel": "06:00",
+      "hValue": "97.2%",
+      "hShare": "97",
+      "hTrips": "18 journeys",
+      "hStatus": "On target",
+      "hTone": "ok"
+    },
+    {
+      "hId": "h1",
+      "hLabel": "07:00",
+      "hValue": "93.5%",
+      "hShare": "94",
+      "hTrips": "46 journeys",
+      "hStatus": "On target",
+      "hTone": "ok"
+    },
+    {
+      "hId": "h2",
+      "hLabel": "08:00",
+      "hValue": "78.4%",
+      "hShare": "78",
+      "hTrips": "74 journeys",
+      "hStatus": "Well below target",
+      "hTone": "blocked"
+    },
+    {
+      "hId": "h3",
+      "hLabel": "09:00",
+      "hValue": "84.9%",
+      "hShare": "85",
+      "hTrips": "66 journeys",
+      "hStatus": "Well below target",
+      "hTone": "blocked"
+    },
+    {
+      "hId": "h4",
+      "hLabel": "10:00",
+      "hValue": "91.3%",
+      "hShare": "91",
+      "hTrips": "52 journeys",
+      "hStatus": "On target",
+      "hTone": "ok"
+    }
+  ],
+  "hasRoutes": true,
+  "noRoutes": false,
+  "routes": [
+    {
+      "rId": "r1",
+      "rNumber": "7",
+      "rName": "Halewick to Marsh Lane",
+      "rTrips": "96",
+      "rOnTime": "94.8%",
+      "rOnTimeShare": "95",
+      "rLate": "1 min 05 s",
+      "rCancelled": "0",
+      "rStatus": "On target",
+      "rTone": "ok"
+    },
+    {
+      "rId": "r2",
+      "rNumber": "12A",
+      "rName": "Town centre, Royal Infirmary, Northfield Park and Ride and Upper Thornby (via Cattle Market)",
+      "rTrips": "142",
+      "rOnTime": "87.3%",
+      "rOnTimeShare": "87",
+      "rLate": "3 min 40 s",
+      "rCancelled": "2",
+      "rStatus": "Just below target",
+      "rTone": "attention"
+    },
+    {
+      "rId": "r3",
+      "rNumber": "21",
+      "rName": "Station to Eastbrook",
+      "rTrips": "118",
+      "rOnTime": "71.2%",
+      "rOnTimeShare": "71",
+      "rLate": "8 min 12 s",
+      "rCancelled": "9",
+      "rStatus": "Well below target",
+      "rTone": "blocked"
+    },
+    {
+      "rId": "r4",
+      "rNumber": "33",
+      "rName": "Ring road circular",
+      "rTrips": "64",
+      "rOnTime": "91.0%",
+      "rOnTimeShare": "91",
+      "rLate": "2 min 20 s",
+      "rCancelled": "1",
+      "rStatus": "On target",
+      "rTone": "ok"
+    },
+    {
+      "rId": "r5",
+      "rNumber": "X4",
+      "rName": "Airport express",
+      "rTrips": "38",
+      "rOnTime": "",
+      "rOnTimeShare": "0",
+      "rLate": "",
+      "rCancelled": "",
+      "rStatus": "No data",
+      "rTone": "unknown"
+    },
+    {
+      "rId": "r6",
+      "rNumber": "58",
+      "rName": "Quarry Hill to Westgate",
+      "rTrips": "74",
+      "rOnTime": "100.0%",
+      "rOnTimeShare": "100",
+      "rLate": "0 min 31 s",
+      "rCancelled": "0",
+      "rStatus": "On target",
+      "rTone": "ok"
+    }
+  ],
+  "hasAlerts": true,
+  "noAlerts": false,
+  "alerts": [
+    {
+      "aId": "a1",
+      "aTitle": "Route 21 diverted",
+      "aDetail": "Burst water main on Eastbrook Road. Buses are using Mill Street and missing three stops.",
+      "aSince": "Since 07:42",
+      "aStatus": "Ongoing",
+      "aTone": "blocked"
+    },
+    {
+      "aId": "a2",
+      "aTitle": "Two buses short at Northfield depot",
+      "aDetail": "Routes 12A and 33 are running a reduced timetable until the afternoon.",
+      "aSince": "Since 05:30",
+      "aStatus": "Being managed",
+      "aTone": "attention"
+    },
+    {
+      "aId": "a3",
+      "aTitle": "Tracking fault on the airport express",
+      "aDetail": "Vehicles on route X4 are not reporting their position, so no figures are shown for it.",
+      "aSince": "Since 06:10",
+      "aStatus": "Cause not known",
+      "aTone": "unknown"
+    },
+    {
+      "aId": "a4",
+      "aTitle": "Roadworks on Quay Street",
+      "aDetail": "Temporary lights removed. Buses are back to the normal timetable.",
+      "aSince": "Cleared 09:15",
+      "aStatus": "Cleared",
+      "aTone": "ok"
+    }
+  ],
+  "announcement": "Figures are incomplete."
+}

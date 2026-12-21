@@ -1,0 +1,189 @@
+{
+  "gameTitle": "Last stone",
+  "ruleLine": "Take one, two or three stones. Whoever takes the last stone loses the round.",
+  "roundLabel": "Round 2",
+  "turnLabel": "Marlow's turn",
+  "players": [
+    {
+      "plId": "you",
+      "plName": "Persephone Okonkwo-Hadjigeorgiou",
+      "plRounds": "1",
+      "plPoints": "4,200",
+      "plTurn": false,
+      "plLastMove": "Took 3"
+    },
+    {
+      "plId": "cpu",
+      "plName": "Marlow (computer)",
+      "plRounds": "0",
+      "plPoints": "1,150",
+      "plTurn": true,
+      "plLastMove": "Took 3"
+    }
+  ],
+  "inPlay": true,
+  "roundOver": false,
+  "matchOver": false,
+  "yourTurn": false,
+  "waiting": true,
+  "waitingMessage": "Marlow is thinking.",
+  "stones": [
+    {
+      "snId": "s1",
+      "snName": "Stone 1",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": true,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s2",
+      "snName": "Stone 2",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": true,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s3",
+      "snName": "Stone 3",
+      "snPicked": false,
+      "snTaken": true,
+      "snBlocked": false,
+      "snTakenBy": "by you"
+    },
+    {
+      "snId": "s4",
+      "snName": "Stone 4",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": true,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s5",
+      "snName": "Stone 5",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": true,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s6",
+      "snName": "Stone 6",
+      "snPicked": false,
+      "snTaken": true,
+      "snBlocked": false,
+      "snTakenBy": "by you"
+    },
+    {
+      "snId": "s7",
+      "snName": "Stone 7",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": true,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s8",
+      "snName": "Stone 8",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": true,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s9",
+      "snName": "Stone 9",
+      "snPicked": false,
+      "snTaken": true,
+      "snBlocked": false,
+      "snTakenBy": "by you"
+    },
+    {
+      "snId": "s10",
+      "snName": "Stone 10",
+      "snPicked": false,
+      "snTaken": true,
+      "snBlocked": false,
+      "snTakenBy": "by you"
+    },
+    {
+      "snId": "s11",
+      "snName": "Stone 11",
+      "snPicked": false,
+      "snTaken": true,
+      "snBlocked": false,
+      "snTakenBy": "by Marlow"
+    },
+    {
+      "snId": "s12",
+      "snName": "Stone 12",
+      "snPicked": false,
+      "snTaken": true,
+      "snBlocked": false,
+      "snTakenBy": "by Marlow"
+    },
+    {
+      "snId": "s13",
+      "snName": "Stone 13",
+      "snPicked": false,
+      "snTaken": true,
+      "snBlocked": false,
+      "snTakenBy": "by Marlow"
+    },
+    {
+      "snId": "s14",
+      "snName": "Stone 14",
+      "snPicked": false,
+      "snTaken": true,
+      "snBlocked": false,
+      "snTakenBy": "by you"
+    },
+    {
+      "snId": "s15",
+      "snName": "Stone 15",
+      "snPicked": false,
+      "snTaken": true,
+      "snBlocked": false,
+      "snTakenBy": "by you"
+    }
+  ],
+  "pickSummary": "Nothing picked.",
+  "leftLabel": "6 of 15",
+  "leftShare": "40",
+  "takeBlocked": true,
+  "takeReason": "",
+  "nonePicked": true,
+  "hintOn": false,
+  "hintText": "",
+  "roundWon": false,
+  "roundLost": false,
+  "roundMessage": "",
+  "roundTone": "unknown",
+  "youWon": false,
+  "youLost": false,
+  "overMessage": "",
+  "overTone": "unknown",
+  "finalScore": "",
+  "moves": [
+    {
+      "mvId": "m4",
+      "mvText": "You took 3 stones. 6 left."
+    },
+    {
+      "mvId": "m3",
+      "mvText": "You took 1 stone. 9 left."
+    },
+    {
+      "mvId": "m2",
+      "mvText": "Marlow took 3 stones. 10 left."
+    },
+    {
+      "mvId": "m1",
+      "mvText": "You took 2 stones. 13 left."
+    }
+  ],
+  "noMoves": false,
+  "announcement": "You took 3 stones. Marlow's turn."
+}

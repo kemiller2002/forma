@@ -1,0 +1,163 @@
+{
+  "steps": [
+    {
+      "sId": "s1",
+      "sNumber": "1",
+      "sLabel": "What happened",
+      "sCurrent": false,
+      "sDone": true,
+      "sStateWord": "Done",
+      "sTone": "ok"
+    },
+    {
+      "sId": "s2",
+      "sNumber": "2",
+      "sLabel": "Who was involved",
+      "sCurrent": true,
+      "sDone": false,
+      "sStateWord": "Has errors",
+      "sTone": "blocked"
+    },
+    {
+      "sId": "s3",
+      "sNumber": "3",
+      "sLabel": "Check and send",
+      "sCurrent": false,
+      "sDone": false,
+      "sStateWord": "Not started",
+      "sTone": "unknown"
+    }
+  ],
+  "stepLabel": "Step 2 of 3",
+  "stepWhat": false,
+  "stepWho": true,
+  "stepCheck": false,
+  "sent": false,
+  "hasErrors": true,
+  "errorSummaryIntro": "Fix 3 answers before you continue.",
+  "errors": [
+    {
+      "erId": "e1",
+      "erMessage": "Enter the injured person's full name",
+      "erHref": "#injuredName"
+    },
+    {
+      "erId": "e2",
+      "erMessage": "Describe the injury",
+      "erHref": "#injury"
+    },
+    {
+      "erId": "e3",
+      "erMessage": "Enter a work email address, like name@example.com",
+      "erHref": "#email"
+    }
+  ],
+  "when": "12 January 2027",
+  "whenInvalid": false,
+  "whenError": "",
+  "places": [
+    {
+      "plId": "",
+      "plLabel": "Choose a place",
+      "plSelected": false
+    },
+    {
+      "plId": "warehouse",
+      "plLabel": "Warehouse floor",
+      "plSelected": true
+    },
+    {
+      "plId": "dock",
+      "plLabel": "Loading dock",
+      "plSelected": false
+    },
+    {
+      "plId": "office",
+      "plLabel": "Offices",
+      "plSelected": false
+    },
+    {
+      "plId": "canteen",
+      "plLabel": "Canteen and kitchen",
+      "plSelected": false
+    },
+    {
+      "plId": "yard",
+      "plLabel": "Yard and car park",
+      "plSelected": false
+    },
+    {
+      "plId": "other",
+      "plLabel": "Somewhere else",
+      "plSelected": false
+    }
+  ],
+  "placeInvalid": false,
+  "placeError": "",
+  "placeOther": false,
+  "placeDetail": "",
+  "placeDetailInvalid": false,
+  "placeDetailError": "",
+  "kinds": [
+    {
+      "kdId": "injury",
+      "kdLabel": "Injury",
+      "kdHint": "Someone was hurt, however slightly.",
+      "kdSelected": true
+    },
+    {
+      "kdId": "near",
+      "kdLabel": "Near miss",
+      "kdHint": "Nobody was hurt, but someone could have been.",
+      "kdSelected": false
+    },
+    {
+      "kdId": "damage",
+      "kdLabel": "Damage to property or equipment",
+      "kdHint": "Including vehicles, racking and stock.",
+      "kdSelected": false
+    },
+    {
+      "kdId": "ill",
+      "kdLabel": "Work-related ill health",
+      "kdHint": "For example a rash, breathing trouble or strain that built up over time.",
+      "kdSelected": false
+    }
+  ],
+  "kindInvalid": false,
+  "kindError": "",
+  "account": "Pallet of bottled water slipped from the forks while being lowered from bay C14, level 3. Two cases split and the corner of the pallet struck Dariusz on the left foot. He was wearing safety boots. The floor was wet from an earlier spill that had been coned off but not mopped.",
+  "accountCount": "You have 1,714 characters remaining",
+  "accountInvalid": false,
+  "accountError": "",
+  "hurt": true,
+  "notHurt": false,
+  "hurtInvalid": false,
+  "hurtError": "",
+  "injuredName": "",
+  "injuredNameInvalid": true,
+  "injuredNameError": "Enter the injured person's full name.",
+  "injury": "",
+  "injuryInvalid": true,
+  "injuryError": "Describe the injury.",
+  "reporter": "Marguerite Castellanos-Brathwaite",
+  "reporterInvalid": false,
+  "reporterError": "",
+  "email": "marguerite.castellanos",
+  "emailInvalid": true,
+  "emailError": "Enter a work email address, like name@example.com.",
+  "whatAnswers": [],
+  "whoAnswers": [],
+  "ratingWord": "",
+  "ratingTone": "unknown",
+  "ratingNote": "",
+  "declared": false,
+  "declaredInvalid": false,
+  "declaredError": "",
+  "sending": false,
+  "sendFailed": false,
+  "sendFailedMessage": "",
+  "reference": "",
+  "sentMessage": "",
+  "announcement": "There are 3 problems on this step."
+}

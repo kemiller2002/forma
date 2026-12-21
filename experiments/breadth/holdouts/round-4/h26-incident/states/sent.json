@@ -1,0 +1,194 @@
+{
+  "steps": [
+    {
+      "sId": "s1",
+      "sNumber": "1",
+      "sLabel": "What happened",
+      "sCurrent": false,
+      "sDone": true,
+      "sStateWord": "Done",
+      "sTone": "ok"
+    },
+    {
+      "sId": "s2",
+      "sNumber": "2",
+      "sLabel": "Who was involved",
+      "sCurrent": false,
+      "sDone": true,
+      "sStateWord": "Done",
+      "sTone": "ok"
+    },
+    {
+      "sId": "s3",
+      "sNumber": "3",
+      "sLabel": "Check and send",
+      "sCurrent": false,
+      "sDone": true,
+      "sStateWord": "Done",
+      "sTone": "ok"
+    }
+  ],
+  "stepLabel": "",
+  "stepWhat": false,
+  "stepWho": false,
+  "stepCheck": false,
+  "sent": true,
+  "hasErrors": false,
+  "errorSummaryIntro": "",
+  "errors": [],
+  "when": "12 January 2027",
+  "whenInvalid": false,
+  "whenError": "",
+  "places": [
+    {
+      "plId": "",
+      "plLabel": "Choose a place",
+      "plSelected": false
+    },
+    {
+      "plId": "warehouse",
+      "plLabel": "Warehouse floor",
+      "plSelected": true
+    },
+    {
+      "plId": "dock",
+      "plLabel": "Loading dock",
+      "plSelected": false
+    },
+    {
+      "plId": "office",
+      "plLabel": "Offices",
+      "plSelected": false
+    },
+    {
+      "plId": "canteen",
+      "plLabel": "Canteen and kitchen",
+      "plSelected": false
+    },
+    {
+      "plId": "yard",
+      "plLabel": "Yard and car park",
+      "plSelected": false
+    },
+    {
+      "plId": "other",
+      "plLabel": "Somewhere else",
+      "plSelected": false
+    }
+  ],
+  "placeInvalid": false,
+  "placeError": "",
+  "placeOther": false,
+  "placeDetail": "",
+  "placeDetailInvalid": false,
+  "placeDetailError": "",
+  "kinds": [
+    {
+      "kdId": "injury",
+      "kdLabel": "Injury",
+      "kdHint": "Someone was hurt, however slightly.",
+      "kdSelected": true
+    },
+    {
+      "kdId": "near",
+      "kdLabel": "Near miss",
+      "kdHint": "Nobody was hurt, but someone could have been.",
+      "kdSelected": false
+    },
+    {
+      "kdId": "damage",
+      "kdLabel": "Damage to property or equipment",
+      "kdHint": "Including vehicles, racking and stock.",
+      "kdSelected": false
+    },
+    {
+      "kdId": "ill",
+      "kdLabel": "Work-related ill health",
+      "kdHint": "For example a rash, breathing trouble or strain that built up over time.",
+      "kdSelected": false
+    }
+  ],
+  "kindInvalid": false,
+  "kindError": "",
+  "account": "Pallet of bottled water slipped from the forks while being lowered from bay C14, level 3. Two cases split and the corner of the pallet struck Dariusz on the left foot. He was wearing safety boots. The floor was wet from an earlier spill that had been coned off but not mopped.",
+  "accountCount": "You have 1,714 characters remaining",
+  "accountInvalid": false,
+  "accountError": "",
+  "hurt": true,
+  "notHurt": false,
+  "hurtInvalid": false,
+  "hurtError": "",
+  "injuredName": "Dariusz Wolstenholme-Abara",
+  "injuredNameInvalid": false,
+  "injuredNameError": "",
+  "injury": "Bruising and swelling to the left foot. Could put weight on it after ten minutes.",
+  "injuryInvalid": false,
+  "injuryError": "",
+  "reporter": "Marguerite Castellanos-Brathwaite",
+  "reporterInvalid": false,
+  "reporterError": "",
+  "email": "m.castellanos-brathwaite@tidewayfreight.example",
+  "emailInvalid": false,
+  "emailError": "",
+  "whatAnswers": [
+    {
+      "anId": "w1",
+      "anLabel": "Date of the incident",
+      "anValue": "12 January 2027"
+    },
+    {
+      "anId": "w3",
+      "anLabel": "Where it happened",
+      "anValue": "Warehouse floor"
+    },
+    {
+      "anId": "w4",
+      "anLabel": "Type of incident",
+      "anValue": "Injury"
+    },
+    {
+      "anId": "w5",
+      "anLabel": "What happened",
+      "anValue": "Pallet of bottled water slipped from the forks while being lowered from bay C14, level 3. Two cases split and the corner of the pallet struck Dariusz on the left foot. He was wearing safety boots. The floor was wet from an earlier spill that had been coned off but not mopped."
+    }
+  ],
+  "whoAnswers": [
+    {
+      "anId": "p1",
+      "anLabel": "Was anyone hurt?",
+      "anValue": "Yes"
+    },
+    {
+      "anId": "p2",
+      "anLabel": "Injured person",
+      "anValue": "Dariusz Wolstenholme-Abara"
+    },
+    {
+      "anId": "p4",
+      "anLabel": "The injury",
+      "anValue": "Bruising and swelling to the left foot. Could put weight on it after ten minutes."
+    },
+    {
+      "anId": "p7",
+      "anLabel": "Your name",
+      "anValue": "Marguerite Castellanos-Brathwaite"
+    },
+    {
+      "anId": "p8",
+      "anLabel": "Work email",
+      "anValue": "m.castellanos-brathwaite@tidewayfreight.example"
+    }
+  ],
+  "ratingWord": "Needs a manager's review",
+  "ratingTone": "attention",
+  "ratingNote": "An injury at work is reviewed by the site manager within 2 working days.",
+  "declared": true,
+  "declaredInvalid": false,
+  "declaredError": "",
+  "sending": false,
+  "sendFailed": false,
+  "sendFailedMessage": "",
+  "reference": "INC-2027-000418",
+  "sentMessage": "We have emailed a copy to m.castellanos-brathwaite@tidewayfreight.example. The site manager will contact you within 2 working days.",
+  "announcement": "Report sent. Reference INC-2027-000418."
+}
