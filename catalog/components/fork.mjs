@@ -81,6 +81,7 @@ export default {
     attributes: [],
     hooks: {
       "forma-fork": "The container. It is a size container: its own width decides whether branches sit side by side.",
+      "forma-fork__join": "Optional last child of the fork: the step where the ways come back together, joined to the branches by a line.",
       "forma-fork__from": "The box the branches leave from: the question or step.",
       "forma-fork__branches": "A `ul` with one item per branch. Draws the stem and holds the rail.",
       "forma-fork__branch": "One `li`: draws its part of the rail and the drop to its box.",

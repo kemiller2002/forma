@@ -4,11 +4,11 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "15a5dae0bcdd9cbfe9cca393d6bcf9bd44eb78b54e5893e506a27949b8fae9fa"
+      "sha256": "1ff6bb386965df3f18eb4d51635c7b262943096701fb99780121bbbb15bee7de"
     },
     {
       "path": "dist/marketing.css",
-      "sha256": "4246491745cb4b94bafeb79a32ab9be9987fbb87410995f0408b9f13a52ecff5"
+      "sha256": "0f0f03c5a1591772b25f7e0a6afce301b6fcbb4cbcfcf7b0b3f0c758598f0c61"
     }
   ],
   "classes": {
@@ -3052,6 +3052,17 @@
         "fork.html"
       ]
     },
+    "forma-fork__join": {
+      "kind": "element",
+      "root": "forma-fork",
+      "source": "css",
+      "tags": [
+        "p"
+      ],
+      "patterns": [
+        "fork.html"
+      ]
+    },
     "forma-fork__to": {
       "kind": "element",
       "root": "forma-fork",
@@ -3669,6 +3680,17 @@
       "source": "css",
       "tags": [
         "meter"
+      ],
+      "patterns": [
+        "meter.html"
+      ]
+    },
+    "forma-meter-group": {
+      "kind": "root",
+      "root": "forma-meter-group",
+      "source": "css",
+      "tags": [
+        "div"
       ],
       "patterns": [
         "meter.html"
@@ -6705,6 +6727,7 @@
         "ol"
       ],
       "patterns": [
+        "fork.html",
         "timeline.html"
       ]
     },
@@ -6716,6 +6739,7 @@
         "div"
       ],
       "patterns": [
+        "fork.html",
         "timeline.html"
       ]
     },
@@ -6727,6 +6751,7 @@
         "li"
       ],
       "patterns": [
+        "fork.html",
         "timeline.html"
       ]
     },
@@ -6735,9 +6760,11 @@
       "root": "forma-timeline",
       "source": "css",
       "tags": [
-        "div"
+        "div",
+        "span"
       ],
       "patterns": [
+        "fork.html",
         "timeline.html"
       ]
     },
@@ -7689,6 +7716,21 @@
         ]
       }
     },
+    "data-forma-done": {
+      "source": "css",
+      "on": {
+        "*": [
+          "false",
+          "true"
+        ],
+        "forma-progress": [
+          "true"
+        ],
+        "forma-timeline": [
+          "true"
+        ]
+      }
+    },
     "data-forma-drop": {
       "source": "css",
       "on": {
@@ -7725,6 +7767,14 @@
       "on": {
         "forma-startup": [
           "region"
+        ]
+      }
+    },
+    "data-forma-face": {
+      "source": "css",
+      "on": {
+        "forma-tile": [
+          "text"
         ]
       }
     },
@@ -7865,8 +7915,14 @@
       "source": "css",
       "on": {
         "forma-timeline": [
+          "Check",
+          "End",
+          "Start",
+          "check",
           "decision",
+          "end",
           "milestone",
+          "start",
           "wait"
         ]
       }
@@ -8087,6 +8143,17 @@
         ]
       }
     },
+    "data-forma-mixed": {
+      "source": "css",
+      "on": {
+        "*": [
+          "false"
+        ],
+        "forma-checkbox": [
+          "true"
+        ]
+      }
+    },
     "data-forma-motion-entry": {
       "source": "css",
       "on": {
@@ -8219,6 +8286,9 @@
     "data-forma-narrow": {
       "source": "css",
       "on": {
+        "*": [
+          "list"
+        ],
         "forma-character-grid": [
           "contained",
           "reflow"
@@ -8227,7 +8297,11 @@
           "single"
         ],
         "forma-table": [
-          "stack"
+          "stack",
+          "stack-early"
+        ],
+        "forma-wizard": [
+          "list"
         ]
       }
     },
@@ -8244,6 +8318,14 @@
       "on": {
         "forma-rule-group": [
           "and"
+        ]
+      }
+    },
+    "data-forma-pressed": {
+      "source": "css",
+      "on": {
+        "forma-tile-row": [
+          "lift"
         ]
       }
     },
@@ -8344,6 +8426,14 @@
       "on": {
         "forma-character-grid": [
           ""
+        ]
+      }
+    },
+    "data-forma-role": {
+      "source": "css",
+      "on": {
+        "forma-meter": [
+          "target"
         ]
       }
     },
@@ -8568,6 +8658,12 @@
           "ellipse",
           "pill",
           "rounded"
+        ],
+        "forma-tile": [
+          "round"
+        ],
+        "forma-tile-row": [
+          "round"
         ]
       }
     },
@@ -8739,6 +8835,18 @@
         ]
       }
     },
+    "data-forma-taken": {
+      "source": "css",
+      "on": {
+        "*": [
+          "false"
+        ],
+        "forma-tile": [
+          "false",
+          "true"
+        ]
+      }
+    },
     "data-forma-theme": {
       "source": "css",
       "on": {
@@ -8840,11 +8948,16 @@
       "on": {
         "\u003Cbutton\u003E": [
           "destructive",
-          "primary"
+          "primary",
+          "quiet"
         ],
         "forma-button": [
           "destructive",
-          "primary"
+          "primary",
+          "quiet"
+        ],
+        "forma-segmented": [
+          "quiet"
         ],
         "forma-site-header": [
           "editorial"
@@ -8853,6 +8966,7 @@
           "action"
         ],
         "forma-status-lozenge": [
+          "plain",
           "sentence"
         ],
         "forma-task-list": [

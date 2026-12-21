@@ -138,7 +138,8 @@ export default {
     ],
     hooks: {
       "aria-current": "On a `.forma-timeline__item`: any value but `false` marks the current step with a heavier marker and a start border on its content.",
-      "data-forma-kind": "On a `.forma-timeline__item`: the kind of step, shown by the marker's shape. `decision` is a diamond, `wait` a dashed circle, `milestone` a solid square; no value is a task, a circle. Name the kind in the text as well.",
+      "data-forma-kind": "On a `.forma-timeline__item`: the kind of step, shown by the marker's shape. `decision` is a diamond, `wait` a dashed circle, `milestone` a solid square, `check` a hollow square, `start` a filled circle, `end` a double ring; no value is a task, a circle. Letter case does not matter, so a display word such as `Decision` works. Name the kind in the text as well.",
+      "data-forma-done": "On a `.forma-timeline__item`: present with any value but `false` marks a finished step with a filled marker and a tick. Takes a true/false value directly.",
       "forma-timeline": "The ordered list; list styling removed.",
       "forma-timeline__item": "One event: a marker column and a content column, with the connecting rail drawn from `::before` on every item except the last.",
       "forma-timeline__marker": "Decorative hollow circle aligned with the event's first line.",

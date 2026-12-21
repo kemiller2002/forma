@@ -106,11 +106,14 @@ test("a split pane in a narrow column stacks instead of squeezing its text", asy
   expect(secondary.y).toBeGreaterThanOrEqual(primary.y + primary.height);
 });
 
-test("at 200% text on a phone the timeline gives its text the column", async ({ page }) => {
+// Revised after round 4: the marker column and rail stay (reviewers found the
+// markers detached when they were dropped); the gap and padding tighten.
+test("at 200% text on a phone the timeline gives its text all but the marker column", async ({ page }) => {
   await open(page, phone);
   await doubleText(page);
   const [list, content] = [await box(page, "timeline"), await box(page, "tl-task-content")];
-  expect(content.width).toBeGreaterThanOrEqual(list.width - 1);
+  expect(content.width).toBeGreaterThanOrEqual(list.width - 57);
+  expect(content.x).toBeGreaterThan(list.x);
 });
 
 test("a sticky composer stays at the bottom of its scrolling area", async ({ page }) => {

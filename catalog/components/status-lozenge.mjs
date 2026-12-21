@@ -89,14 +89,14 @@ export default {
   api: {
     attributes: [
       { name: "data-state", on: "span.forma-status-lozenge", values: "ok | attention | unknown | blocked", default: "absent (neutral bullet)", description: "Selects the leading glyph. Presentation only; the text must name the state." },
-      { name: "data-forma-variant", on: "span.forma-status-lozenge", values: "sentence", default: "absent (compact monospace)", description: "Sentence-case body-face variant for consumer surfaces: 13px semibold, 1px border in the state colour, rounded ends. Author the text in sentence case; Forma never transforms it." },
+      { name: "data-forma-variant", on: "span.forma-status-lozenge", values: "sentence | plain", default: "absent (compact monospace)", description: "Sentence-case body-face variant for consumer surfaces: 13px semibold, 1px border in the state colour, rounded ends. Author the text in sentence case; Forma never transforms it." },
       { name: "role", on: "div.forma-status-lozenge-set", values: "group", default: "—", description: "Optional. Lets a set carry an accessible name when its purpose is not clear from surrounding headings." },
       { name: "aria-label", on: "div.forma-status-lozenge-set", values: "string", default: "—", description: "Names the set. Use it together with a role such as group; a label on a plain div is ignored by many screen readers." }
     ],
     hooks: {
       "forma-status-lozenge": "Inline-flex bordered label with monospace 0.6875rem text, a 1.75rem minimum height and a generated leading glyph.",
       "forma-status-lozenge-set": "Wrapping flex row for several lozenges. Below 30rem each lozenge takes the full row.",
-      "data-forma-variant": "`sentence`: body face (`--forma-primitive-font-family-sans`), at least 0.8125rem semibold, no text transform, 1px `currentColor` border and pill radius. The glyph and state colours are unchanged.",
+      "data-forma-variant": "`plain`: a borderless status label in the surrounding text face and size, with no box or padding; the glyph and state colour stay, so the state never rests on colour alone. `sentence`: body face (`--forma-primitive-font-family-sans`), at least 0.8125rem semibold, no text transform, 1px `currentColor` border and pill radius. The glyph and state colours are unchanged.",
       "data-state": "The tone of the status (good, warning, unknown, stopped). Chooses the glyph: ok ✓, attention !, unknown ?, blocked ×. Any other value or none shows •."
     },
     keyboard: [

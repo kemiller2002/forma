@@ -25,7 +25,7 @@ export default {
   category: "data",
   behavior: "Native HTML",
   summary: "A horizontal bar whose length comes from a number: the native meter element, drawn as a track and a filled bar, alone or in a table column.",
-  owns: ["forma-meter"],
+  owns: ["forma-meter", "forma-meter-group"],
   purpose: {
     description: "A meter shows a measurement against a known range: capacity used, a share of a total, a score out of a maximum. The markup is the native `meter` element with `min`, `max` and `value`; the browser draws the bar's length from those numbers, so no inline style, width class or script is needed. Forma draws a bordered track and a filled bar in the accent colour. In a table, a cell marked `data-forma-cell=\"bar\"` holds one meter per row, which makes a bar chart whose figures stay in the table as text.",
     useWhen: [
@@ -90,6 +90,8 @@ export default {
     ],
     hooks: {
       "forma-meter": "The native `meter` element drawn as a full-width bordered track with a filled bar.",
+      "forma-meter-group": "Wraps a meter and its target marker so the two lie over each other.",
+      "data-forma-role": "`target` on a second `meter.forma-meter` inside a `.forma-meter-group`: draws only a vertical line where its `value` ends, the target the first meter is read against. Give it its own accessible name and say the target in the text.",
       "data-forma-cell": "On a cell of a [[data-table]], `bar` sizes the column for a meter."
     },
     keyboard: [],

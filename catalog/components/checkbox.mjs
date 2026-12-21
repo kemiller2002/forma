@@ -137,6 +137,7 @@ export default {
     ],
     hooks: {
       "forma-checkbox": "Root label element: an inline grid of box and text that makes the whole row the hit target, at least 44px tall.",
+      "data-forma-mixed": "On the input: present with any value but `false` draws the partly selected state, a dash in a filled box, for a \"select all\" that stands for some of its rows. Takes a true/false value directly. The input's `indeterminate` property draws the same and also tells assistive technology; set it where the application can, and say the count in the label either way.",
       "forma-checkbox__input": "The native checkbox, transparent and stretched over the row.",
       "forma-checkbox__box": "Decorative 1.25rem box; its ::after draws the check mark. Mark it aria-hidden=\"true\".",
       "forma-checkbox__text": "Label and description column that shrinks and wraps.",

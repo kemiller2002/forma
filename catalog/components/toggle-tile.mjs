@@ -81,6 +81,10 @@ export default {
     ],
     hooks: {
       "forma-tile-row": "A `ul` or `div` that lays tiles out in one row of equal columns.",
+      "data-forma-shape": "`round` on the row or on one tile: the face is a circle, for a counter, stone or token.",
+      "data-forma-face": "`text` on a tile: the face holds a short word or a number of two or three characters, at a smaller size, on one line.",
+      "data-forma-pressed": "`lift` on the row: a pressed tile also rises above the others, like a card pulled from a hand.",
+      "data-forma-taken": "On a tile: present with any value but `false` fills the face solid, for a place another player holds. Takes a true/false value directly. A `disabled` tile that is not taken is hatched: a place nobody may use.",
       "forma-tile": "A `button` holding a face and a label.",
       "forma-tile__face": "The bordered square that shows the glyph, sized from the tile's width.",
       "forma-tile__label": "The line under the face for a state word such as Held. Keep the element when it is empty.",

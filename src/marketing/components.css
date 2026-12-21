@@ -787,6 +787,11 @@
     background: var(--forma-tone-hover);
   }
 
+  /* No entries: no rule. No markers: no marker column. */
+  .forma-index:not(:has(> .forma-index__item)) { border-block-start: 0; }
+  .forma-index:not(:has(.forma-index__marker:not(:empty))) { grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr) minmax(0, auto); }
+  .forma-index:not(:has(.forma-index__marker:not(:empty))) .forma-index__marker { display: none; }
+
   .forma-index__marker {
     margin: 0;
     color: var(--forma-tone-text);
@@ -821,6 +826,11 @@
   @container forma-index (inline-size < 56rem) {
     .forma-index__item { grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: var(--forma-space-4); }
     .forma-index__item > :not(.forma-index__marker) { grid-column: 2; }
+  }
+
+  @container forma-index (inline-size < 56rem) {
+    .forma-index__item:not(:has(> .forma-index__marker:not(:empty))) { grid-template-columns: minmax(0, 1fr); }
+    .forma-index__item:not(:has(> .forma-index__marker:not(:empty))) > * { grid-column: 1; }
   }
 
   @container forma-index (inline-size < 28rem) {

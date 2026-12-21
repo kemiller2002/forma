@@ -328,6 +328,10 @@
   }
 
   .forma-validation-summary a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.5rem;
+    max-inline-size: 100%;
     color: var(--forma-color-text-on-secondary-surface, #303030);
     font-weight: 700;
   }

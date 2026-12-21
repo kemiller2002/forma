@@ -310,6 +310,13 @@ test("a select with list-driven options and a bound value is warned about unless
   assert.equal(check("selected.html", 'data-bind-value="id" data-bind-selected="chosen" data-text="label"'), 0);
 });
 
+test("content placed directly in main with no page frame is refused", () => {
+  const directory = workspace();
+  const check = (name, body) => { const file = path.join(directory, name); writeFileSync(file, canonical.replace(/<body[^>]*>[\s\S]*<\/body>/, `<body><main>${body}</main></body>`)); return run(["check", file, ...trust(f1Policy)]).ids.filter(id => id === "FORMA-P026").length; };
+  assert.equal(check("bare.html", '<div class="forma-stack"><h1>Title</h1></div>'), 1);
+  assert.equal(check("framed.html", '<div class="forma-container forma-stack"><h1>Title</h1></div>'), 0);
+});
+
 // find searches the catalog's words, not only class names (WI-0095): round-3 authors
 // substituted for capabilities that existed under a name they did not guess.
 const find = (terms, extra = []) => spawnSync("dotnet", [dll, "find", ...terms, "--registry", registry, ...extra], { encoding: "utf8" });

@@ -171,9 +171,12 @@ export default {
       "forma-wizard": "Bordered root section.",
       "forma-wizard__header": "Grid of position/title and a progress column (at least 10rem); stacks below 48rem.",
       "forma-wizard__position": "Small monospace \"Step n of m\" text.",
-      "forma-wizard__steps": "Four-column step rail with a bottom rule. Each item has a circular number marker. Below 48rem only the current item is shown.",
+      "forma-wizard__steps": "Step rail with a bottom rule and one equal column per step, however many. Each item has a circular number marker. Below 48rem only the current item is shown, unless the rail has `data-forma-narrow=\"list\"`.",
       "forma-wizard__body": "Padded region for the current step's content.",
       "forma-wizard__actions": "Footer flex row with actions at opposite ends; wraps when needed.",
+      "aria-current": "On a step item: `step` (any value but `false`) marks the current step, the same as `data-state=\"current\"`.",
+      "data-forma-done": "On a step item: present with any value but `false` marks a finished step with a tick, the same as `data-state=\"complete\"`. Takes a true/false value directly.",
+      "data-forma-narrow": "`list` on the step rail: below 48rem every step stays visible as a vertical list with its done, current or to-do state.",
       "data-state": "The state of each step in the step list. On step items: `current` or `complete`; no value is a step still to do. Presentation only; the workflow state lives in Limen/Ordo."
     },
     keyboard: [

@@ -268,7 +268,18 @@ let private semanticFindings (doc: Document) (scope: Scope) (el: Element) : Diag
             if scope.InForm && (kind = "submit" || kind = "reset") then []
             else [ finding "FORMA-P024" Error el.Origin scope.Path "forma/action-outcomes" "Button has no effect: it is not a form submit or reset and has no declared action." "Bind it with data-event, use a native form action, or remove it. Every enabled action needs an observable outcome." ]
         | _ -> []
-    image @ listSelect @ name @ duplicate @ dangling @ dead
+    // A main outside every Forma shell supplies no gutter; its content needs a container to keep
+    // off the viewport edge (round-4 holdout H29).
+    let gutter =
+        let framed (child: Element) =
+            child.Tag = "template" || has "data-forma-fill" child
+            || (classes child |> List.exists (fun c -> List.contains c [ "forma-container"; "forma-site"; "forma-app-shell"; "forma-section"; "forma-startup" ]))
+        let unframed = childElements el |> List.filter (framed >> not)
+        if el.Tag = "main" && not (scope.Path.Contains "forma-") && not (List.isEmpty unframed) then
+            [ finding "FORMA-P026" Error unframed.Head.Origin scope.Path "forma/page-frame" "Content sits directly in <main> with no page frame, so it touches the edge of the screen." "Wrap the content of <main> in an element with class forma-container (data-forma-width sets its width), or use the site or application shell."
+              |> withExamples [ "patterns/container.html" ] ]
+        else []
+    image @ listSelect @ name @ duplicate @ dangling @ dead @ gutter
 
 let rec private walk (ctx: Context) (doc: Document) (scope: Scope) (el: Element) : Diagnostic list =
     // Only a block or modifier class opens a component; an element class does not place itself.

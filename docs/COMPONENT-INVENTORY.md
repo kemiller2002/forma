@@ -9,7 +9,7 @@ checker (`npm run catalog:check`) fails when a canonical pattern or a public
 
 - Public components: **191** in **18** families
 - Rendered examples on the documentation site: **838** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **796** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **145** static specimens (rendered inert and labelled); **386** examples render no action control
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **797** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **145** static specimens (rendered inert and labelled); **386** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
 - Requirement-defined components not yet implemented: **17**
 
@@ -115,7 +115,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Tooltip / contextual hint | `<forma-tooltip>` | Overlays and disclosure | implemented | complete | 3 | 1 | yes | yes | yes | surface-fade.spec.mjs, tooltip.spec.mjs | popover, text-field, visually-hidden, callout |
 | Bounded overflow | `<forma-bounded-overflow>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | dense-ledger, comparison-grid, data-grid, code-sample |
 | Cluster | `<forma-cluster>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | generic only | stack, command-group, status-lozenge, switcher |
-| Container | `<forma-container>` | Layout primitives | implemented | complete | 5 | 1 | yes | yes | yes | container-fill.spec.mjs | measure, section, marketing-shell, prose |
+| Container | `<forma-container>` | Layout primitives | implemented | complete | 5 | 1 | yes | yes | yes | container-fill.spec.mjs, round-4-defects.spec.mjs | measure, section, marketing-shell, prose |
 | Form row | `<forma-form-row>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | text-field, date-time-field, grid, stack, validation-message |
 | Frame | `<forma-frame>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | workflow-package.test.mjs | grid, diagram, image-choice |
 | Grid | `<forma-grid>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | generic only | responsive-grid, mosaic, dashboard-grid, card-grid, character-grid |

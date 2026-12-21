@@ -137,6 +137,7 @@ export default {
       "forma-alert": "Root grid: icon column, flexible text column and an optional trailing action column, with a thick inline-start border.",
       "forma-alert__icon": "Bordered 2rem square holding a short text glyph. Decorative; mark it aria-hidden.",
       "forma-alert__title": "Heading for the message, with its top margin removed.",
+      "data-state": "Tone, in the status lozenge's words: `ok`, `attention`, `blocked` or `unknown`, in any letter case. Changes the start rule's colour and line (solid, double, thick, dashed). No value is a neutral notice. The message must say the tone in words.",
       "data-forma-motion-entry": "Opts a newly inserted alert into a short downward settle into place. Omit it on alerts rendered with the page.",
       "data-forma-motion-weight": "Presentation-only perceived mass for the entry cue: light, standard (default) or heavy. Never encodes severity."
     },

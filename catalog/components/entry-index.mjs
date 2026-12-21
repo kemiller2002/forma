@@ -142,7 +142,7 @@ export default {
       "aria-selected": "On a `.forma-index__item`: `true` marks a selected entry the same way.",
       "forma-index": "The `ol`. A four-column grid (5rem marker, heading, summary, link) with a strong top rule; also the `forma-index` size container for regrouping.",
       "forma-index__item": "One entry. Spans all columns and uses subgrid so rows align; separated by a bottom rule.",
-      "forma-index__marker": "Visible entry marker text in the mono label face, such as R / 01.",
+      "forma-index__marker": "Visible entry marker text in the mono label face, such as R / 01. Optional: when no entry has marker text the marker column is removed and entries start at the list's edge.",
       "forma-index__heading": "Wraps the optional eyebrow and the title.",
       "forma-index__title": "Entry title in the display face at the statement size, whatever its heading level.",
       "forma-index__summary": "One-sentence description of the entry.",

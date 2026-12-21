@@ -115,6 +115,7 @@ export default {
     ],
     hooks: {
       "forma-progress": "Root grid stacking the header above the bar.",
+      "data-forma-done": "On the root: present with any value but `false` marks the goal as reached: a tick before the label, a taller bar in the success colour. Takes a true/false value directly. The value text must say it is complete.",
       "forma-progress__header": "Wrapping flex row with the label at the start and the value at the end.",
       "forma-progress__label": "Bold label naming the task. Referenced by the bar's aria-labelledby.",
       "forma-progress__value": "Secondary, monospace text stating the amount in words or numbers.",
