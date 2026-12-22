@@ -1,14 +1,11 @@
 {
-  "app-identity": [
-    "phone-200"
-  ],
   "character-grid": [
     "phone-200"
   ],
   "choice-group": [
     "phone-200"
   ],
-  "code-sample": [
+  "collection-toolbar": [
     "phone-200"
   ],
   "command-palette": [
@@ -19,11 +16,11 @@
     "column-240",
     "phone-200"
   ],
-  "cta": [
-    "column-240",
+  "conversation": [
     "phone-200"
   ],
-  "dashboard-grid": [
+  "cta": [
+    "column-240",
     "phone-200"
   ],
   "dense-ledger": [
@@ -31,28 +28,12 @@
     "phone-200"
   ],
   "diagram": [
+    "column-240",
     "phone-200",
     "wide-200"
-  ],
-  "disclosure": [
-    "column-240",
-    "column-320",
-    "phone-200",
-    "wide-200"
-  ],
-  "fault-inline": [
-    "phone-200"
-  ],
-  "fault-notification": [
-    "column-240",
-    "column-320",
-    "phone-200"
   ],
   "key-value-list": [
     "wide-200"
-  ],
-  "lane-board": [
-    "phone-200"
   ],
   "marketing-shell": [
     "phone-200"
@@ -60,7 +41,10 @@
   "master-detail": [
     "phone-200"
   ],
-  "metric-card": [
+  "multi-choice": [
+    "phone-200"
+  ],
+  "operation-status": [
     "phone-200"
   ],
   "period-context": [
@@ -68,31 +52,30 @@
   ],
   "preview-surface": [
     "column-240",
-    "phone-200"
-  ],
-  "progress-circle": [
+    "column-320",
     "phone-200"
   ],
   "provenance-trail": [
     "phone-200"
   ],
-  "rail": [
+  "ranking": [
     "phone-200"
   ],
-  "readiness-checklist": [
-    "phone-200"
-  ],
-  "recovery-actions": [
+  "reorder-states": [
     "phone-200"
   ],
   "section": [
     "column-240"
   ],
   "security-evidence-chain": [
+    "column-240",
     "phone-200"
   ],
   "security-posture": [
     "wide-200"
+  ],
+  "sidebar": [
+    "phone-200"
   ],
   "site-header": [
     "phone-200"
@@ -100,23 +83,12 @@
   "skip-link": [
     "phone-200"
   ],
-  "stack": [
-    "phone-200"
-  ],
-  "startup": [
-    "phone-200"
-  ],
   "steps": [
     "column-240",
     "column-320",
     "phone-200"
   ],
-  "surface": [
-    "column-320",
-    "phone-200",
-    "wide-200"
-  ],
-  "switch": [
+  "task-list": [
     "phone-200"
   ],
   "toggle-tile": [
@@ -124,12 +96,19 @@
     "phone-200"
   ],
   "tooltip": [
+    "column-240",
+    "phone-200"
+  ],
+  "validation-summary": [
     "phone-200"
   ],
   "verification-frame": [
     "wide-200"
   ],
   "wizard": [
+    "phone-200"
+  ],
+  "work-queue": [
     "phone-200"
   ]
 }

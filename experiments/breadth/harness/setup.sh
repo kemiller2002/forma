@@ -58,6 +58,19 @@ exit \$code
 SH
   printf '#!/bin/sh\n# Describes one Forma component. Usage: ./forma-describe forma-hero\nexec %s describe "$1" --registry %s\n' "$run" "$shared/registry.json" > "$t/forma-describe"
   printf '#!/bin/sh\n# Finds Forma components by what they do. Every word must appear in the catalog text of a component.\n# Usage: ./forma-find bar    ./forma-find steps state\nexec %s find "$@" --registry %s --guide %s\n' "$run" "$shared/registry.json" "$shared/guide.json" > "$t/forma-find"
+  # Rendered gate (engine-driven pages only): runs the page under the Limen kernel for every state file.
+  if [ -f "$dir/view.json" ]; then
+    cat > "$t/forma-render" <<SH
+#!/bin/sh
+# Mandatory gate, with ./forma-check: runs index.html under Limen for every file in states/ at five viewports
+# and fails on a kernel error, sideways scrolling, a split word or cut-off text.
+out=\$(node $root/tools/render-check/render-check.mjs . --limen $limen/dist 2>&1); code=\$?
+printf '%s\n' "\$out"
+printf '%s render exit=%s %s\n' "\$(date -u +%Y-%m-%dT%H:%M:%SZ)" "\$code" "\$(printf '%s' "\$out" | grep -o '^FAIL [a-z -]*' | sort | uniq -c | tr -s ' \n' ' ')" >> $shared/$id.checks.log
+exit \$code
+SH
+    chmod +x "$t/forma-render"
+  fi
   chmod +x "$t/forma-check" "$t/forma-describe" "$t/forma-find"
 done
 ls "$trials"

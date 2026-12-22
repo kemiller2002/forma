@@ -492,6 +492,32 @@ belongs to the wider range. Between 576 and 767px some components (toolbars,
 dialogs actions, faults, binary choices, character-grid touch pitch) now use
 their narrow layout.
 
+**Regions.** A breakpoint reads the viewport, but a component is often narrow
+while the viewport is wide: a card in a four-column grid, the detail pane of a
+master-detail, the content beside a rail. Forma's layout slots are therefore
+query containers named `forma-region`: `.forma-container`; the cells of
+`.forma-grid`, `.forma-responsive-grid`, `.forma-mosaic` and
+`.forma-dashboard-grid`; the parts of `.forma-sidebar`, `.forma-split-pane`,
+`.forma-focus-stage` and `.forma-rail`; `.forma-master-detail__detail`; and the
+main regions of the app, workspace and navigation shells. Every Forma rule
+written for `width < 30rem`, `< 48rem` or `< 64rem` also applies when the
+nearest region is that narrow, so a component stacks in a narrow column exactly
+as it does on a narrow screen. Below 20rem of region width, marker-and-body
+rows (faults, the validation summary, a switch with its label) stack too.
+
+What this asks of an application:
+
+- Put components inside Forma layout slots, not inside columns made some other
+  way. A column Forma did not make is not a region, and components in it fall
+  back to the viewport.
+- A slot's width must come from its track or flex basis. A region's inline size
+  does not depend on its content, so a slot placed in an `auto` grid track or a
+  shrink-to-fit flex row collapses.
+- Overlays (dialog, popover, menu) are still sized against the viewport.
+
+**Behaviour change:** a component inside a slot narrower than 48rem (or 30rem)
+now takes its narrow layout on a wide screen.
+
 **Density (forma#199).** `data-forma-density="comfortable"` (rows at least
 44px, 44px in-row targets) or `"compact"` (rows at least 36px, 24px targets; 44px
 on a coarse pointer) on any ancestor sizes the rows of `data-grid`,

@@ -475,7 +475,7 @@
    */
   :where(.forma-grid, .forma-responsive-grid, .forma-mosaic, .forma-dashboard-grid, .forma-sidebar, .forma-split-pane, .forma-focus-stage, .forma-rail) > :where(:not(.forma-component-tag)),
   :where(.forma-grid, .forma-responsive-grid, .forma-mosaic, .forma-dashboard-grid, .forma-sidebar, .forma-split-pane, .forma-focus-stage, .forma-rail) > :where(.forma-component-tag) > *,
-  :where(.forma-app-shell__main, .forma-workspace-shell__primary, .forma-workspace-shell__inspector, .forma-navigation-shell__content, .forma-master-detail__detail) { container: forma-region / inline-size; }
+  :where(.forma-app-shell__main, .forma-workspace-shell__primary, .forma-workspace-shell__inspector, .forma-navigation-shell__content, .forma-master-detail__detail, .forma-container) { container: forma-region / inline-size; }
   @media (width < 48rem) { .forma-rail, .forma-rail[data-side="end"], .forma-focus-stage { grid-template-columns: minmax(0, 1fr); } .forma-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); } .forma-span-2 { grid-column: 1 / -1; } }
   @media (width < 30rem) { .forma-mosaic { grid-template-columns: minmax(0, 1fr); } .forma-mosaic > [data-span="2"], .forma-mosaic > [data-span="full"] { grid-column: auto; } .forma-responsive-grid { --forma-responsive-grid-min: 100%; } .forma-priority-stack { --forma-priority-min: 100%; } }
 

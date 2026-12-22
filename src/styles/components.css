@@ -7763,4 +7763,23 @@
     .forma-frame:is([aria-current]:not([aria-current="false"]), [aria-selected="true"]) > .forma-frame__media,
     :is([aria-current]:not([aria-current="false"]), [aria-selected="true"], [aria-pressed="true"]) > .forma-frame > .forma-frame__media { outline-color: Highlight; }
   }
+
+  /*
+   * Narrow tier. In a region under 20rem (a quarter-width card on a desktop, or a phone at 200% text) a marker
+   * or a control beside a body leaves the body less room than one ordinary word needs, so the parts stack. This
+   * is a region rule only: no viewport is this narrow at the default text size, so it is not a breakpoint.
+   * It is the last rule in the layer so that it wins over a component's own columns wherever that component is declared.
+   */
+  @container forma-region (width < 20rem) {
+    .forma-fault,
+    .forma-fault--inline,
+    .forma-fault-notification,
+    .forma-validation-summary,
+    .forma-readiness-checklist__items li,
+    .forma-switch,
+    .forma-choice { grid-template-columns: minmax(0, 1fr); }
+    .forma-progress-circle,
+    .forma-lane-board__header,
+    .forma-app-identity { flex-wrap: wrap; }
+  }
 }

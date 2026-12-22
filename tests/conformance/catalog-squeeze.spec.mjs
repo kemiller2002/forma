@@ -9,7 +9,7 @@
 //
 // Ratchet: squeeze-baseline.json lists the passes each component is known to fail. A failure not listed there
 // fails the test. A listed failure that no longer happens also fails, so the baseline can only shrink.
-// Regenerate after a fix with SQUEEZE_BASELINE=write. Fonts are mapped to DejaVu so every machine measures alike.
+// Regenerate after a fix with SQUEEZE_BASELINE=write. All text is set in DejaVu Sans so every machine measures alike.
 import { expect, test } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
@@ -32,10 +32,9 @@ const PASSES = [
 const PAGE_LEVEL = new Set(["app-shell", "workspace-shell", "navigation-shell", "marketing-shell", "documentation-layout", "site-header", "command-palette", "startup", "skip-link"]);
 const passesFor = slug => PASSES.filter(pass => pass.column === null || !PAGE_LEVEL.has(slug));
 
-const FONTS = ['"Manrope"', '"IBM Plex Mono"', '"Newsreader"'].map((family, index) => {
-  const face = ["DejaVu Sans", "DejaVu Sans Mono", "DejaVu Serif"][index];
-  return `@font-face { font-family: ${family}; src: local("${face}"); } @font-face { font-family: ${family}; font-weight: 600 900; src: local("${face} Bold"); }`;
-}).join("\n");
+// One font for every machine. Forma's families are not installed on a CI runner, and what a runner falls back to
+// differs from a developer machine, which moves marginal line breaks. DejaVu Sans is on both.
+const FONTS = `:root, body, body * { font-family: "DejaVu Sans", sans-serif !important; }`;
 const BASE_DOCUMENT = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/site-dist/assets/forma.css">

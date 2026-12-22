@@ -38,5 +38,7 @@ test("every viewport-width query in Forma's styles is either twinned or declared
 
 test("the built stylesheet carries one region twin per block", { skip: !fs.existsSync("dist/components.css") }, () => {
   const built = ["foundations.css", "components.css", "assessment.css"].map(file => fs.readFileSync(`dist/${file}`, "utf8")).join("\n");
-  assert.equal((built.match(/@container forma-region \(width < [0-9]/g) ?? []).length, sources.flatMap(regionBlocks).length);
+  // Twins, plus the region rules written by hand in the sources (the narrow tier).
+  const count = text => (text.match(/@container forma-region \(width < [0-9]/g) ?? []).length;
+  assert.equal(count(built), sources.flatMap(regionBlocks).length + count(sources.join("\n")));
 });

@@ -15,20 +15,30 @@ export const splitWords = (page, frame = null, share = 0.6) => page.evaluate(({ 
   const texts = [];
   for (let node = walker.nextNode(); node; node = walker.nextNode()) texts.push(node);
   const describe = (element) => element.tagName.toLowerCase() + Array.from(element.classList).slice(0, 1).map((name) => "." + name).join("");
+  // The width a piece of text takes on one line, in the font of the element that holds it.
+  const natural = (text, piece) => {
+    const probe = document.createElement("span");
+    probe.style.cssText = "white-space:nowrap;position:absolute;visibility:hidden";
+    probe.textContent = piece;
+    text.parentElement.appendChild(probe);
+    const width = probe.getBoundingClientRect().width;
+    probe.remove();
+    return width;
+  };
   return texts
     .filter((text) => text.parentElement?.checkVisibility())
-    .flatMap((text) => Array.from(text.data.matchAll(/[^\s\-/\u2010-\u2014]{2,}/g), (match) => {
-      const range = document.createRange();
-      range.setStart(text, match.index);
-      range.setEnd(text, match.index + match[0].length);
-      if (lines(range) < 2) return null;
-      const probe = document.createElement("span");
-      probe.style.cssText = "white-space:nowrap;position:absolute;visibility:hidden";
-      probe.textContent = match[0];
-      text.parentElement.appendChild(probe);
-      const natural = probe.getBoundingClientRect().width;
-      probe.remove();
-      return natural <= available * share ? `"${match[0].slice(0, 30)}" (${Math.round(natural)}px) split in ${describe(text.parentElement)}, ${Math.round(available)}px available` : null;
+    .flatMap((text) => Array.from(text.data.matchAll(/\S+/g)).flatMap((token) => {
+      // A run with no space in it (a URL, a path, a hash) that is wider than the column has to break somewhere:
+      // that is containment, wherever the break lands. Hyphens and slashes are break opportunities inside a run.
+      if (natural(text, token[0]) > available) return [];
+      return Array.from(token[0].matchAll(/[^\-/\u2010-\u2014]{2,}/g), (match) => {
+        const range = document.createRange();
+        range.setStart(text, token.index + match.index);
+        range.setEnd(text, token.index + match.index + match[0].length);
+        if (lines(range) < 2) return null;
+        const width = natural(text, match[0]);
+        return width <= available * share ? `"${match[0].slice(0, 30)}" (${Math.round(width)}px) split in ${describe(text.parentElement)}, ${Math.round(available)}px available` : null;
+      });
     }))
     .filter(Boolean)
     .filter((entry, index, all) => all.indexOf(entry) === index)
@@ -42,8 +52,10 @@ export const escapes = (page, frame = null) => page.evaluate((selector) => {
   const scrolls = (element) => /auto|scroll/.test(getComputedStyle(element).overflowX);
   const insideScroller = (element) => { for (let parent = element.parentElement; parent && parent !== box; parent = parent.parentElement) if (scrolls(parent)) return true; return false; };
   const describe = (element) => element.tagName.toLowerCase() + Array.from(element.classList).slice(0, 1).map((name) => "." + name).join("");
+  // An overlay anchored to the viewport (a toast region, a flyout) is not in the column at all.
+  const anchoredToViewport = (element) => { for (let node = element; node && node !== box; node = node.parentElement) if (getComputedStyle(node).position === "fixed") return true; return false; };
   return Array.from(box.querySelectorAll("*"))
-    .filter((element) => element.checkVisibility() && getComputedStyle(element).position !== "fixed")
+    .filter((element) => element.checkVisibility() && !anchoredToViewport(element))
     .filter((element) => { const rect = element.getBoundingClientRect(); return rect.width > 0 && rect.height > 1 && rect.right > limit; })
     .filter((element) => !insideScroller(element))
     .filter((element, _, all) => !all.some((other) => other !== element && other.contains(element)))
@@ -62,7 +74,12 @@ export const clippedText = (page, frame = null) => page.evaluate((selector) => {
     .filter((element) => element.clientWidth > 2)
     .filter((element) => {
       const style = getComputedStyle(element);
-      return /hidden|clip/.test(style.overflowX) && style.textOverflow !== "ellipsis" && element.scrollWidth > element.clientWidth + 1;
+      if (!/hidden|clip/.test(style.overflowX) || style.textOverflow === "ellipsis") return false;
+      // The text's own boxes, not scrollWidth: a marker or a negative margin may overhang a clipping box by design.
+      const edge = element.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return Array.from(range.getClientRects()).some((rect) => rect.width > 0 && (rect.right > edge.right + 1 || rect.left < edge.left - 1));
     })
     .map((element) => `${describe(element)} cuts off "${element.textContent.trim().slice(0, 24)}" (${element.scrollWidth}px of text in ${element.clientWidth}px)`)
     .filter((entry, index, all) => all.indexOf(entry) === index)
