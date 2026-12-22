@@ -348,6 +348,15 @@ test("find matches where a word starts, and says so when nothing matches", () =>
   const none = find(["zzzqqq"], ["--guide", file]);
   assert.equal(none.status, 0);
   assert.match(none.stdout, /^No component mentions zzzqqq/);
+  assert.match(none.stdout, /record it as a gap, do not approximate it/);
+});
+
+test("find states each component's capability status and never calls one certified", () => {
+  const file = guide();
+  const steps = find(["steps"], ["--guide", file]).stdout;
+  assert.match(steps, /^ {4}status: experimental \(not certified\); known to split a word, cut text off or overflow .*240 px column/m);
+  assert.match(find(["button"], ["--guide", file]).stdout, /^ {4}status: unverified \(not certified\)$/m);
+  assert.doesNotMatch(find(["table"], ["--guide", file]).stdout, /status: (certified|supported)/);
 });
 
 test("find without a guide still lists root classes containing the term", () => {

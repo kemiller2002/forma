@@ -17,7 +17,7 @@ test("one defect seen in several states and viewports is one finding that lists 
 });
 
 test("the gate renders narrow, medium and wide viewports, and 200% text at both ends", () => {
-  assert.deepEqual(VARIANTS.map(variant => [variant.width, variant.scale]), [[320, 1], [768, 1], [1280, 1], [320, 2], [1280, 2]]);
+  assert.deepEqual(VARIANTS.map(variant => [variant.width, variant.scale]), [[320, 1], [390, 1], [768, 1], [1280, 1], [320, 2], [1280, 2]]);
 });
 
 test("a text size that is not the one named is a blocking finding that states the measured size", () => {

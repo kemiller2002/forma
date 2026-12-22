@@ -5,9 +5,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { componentStatus } from "../capability/status.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const directory = path.join(root, "catalog/components");
+const squeezeBaseline = JSON.parse(fs.readFileSync(path.join(root, "tests/conformance/squeeze-baseline.json"), "utf8"));
 const plain = text => String(text ?? "").replace(/\[\[([^\]]+)\]\]/g, "$1").replace(/`/g, "");
 
 const describe = async file => {
@@ -19,7 +21,10 @@ const describe = async file => {
     owns: component.owns ?? [],
     useWhen: (component.purpose?.useWhen ?? []).map(plain),
     states: (component.states ?? []).map(state => plain(`${state.name}: ${state.how}. ${state.description}`)),
-    hooks: Object.entries(component.api?.hooks ?? {}).map(([name, description]) => ({ name, description: plain(description) }))
+    hooks: Object.entries(component.api?.hooks ?? {}).map(([name, description]) => ({ name, description: plain(description) })),
+    // Capability status (FCR-R109): derived, never certified by this file. See docs/CAPABILITY-STATUS.md.
+    status: componentStatus(file.replace(/\.mjs$/, ""), squeezeBaseline).status,
+    knownFailures: componentStatus(file.replace(/\.mjs$/, ""), squeezeBaseline).knownFailures
   };
 };
 

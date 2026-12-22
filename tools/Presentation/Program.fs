@@ -288,7 +288,9 @@ type private GuideEntry =
       Summary: string
       Owns: string list
       Prose: string list
-      Hooks: (string * string) list }
+      Hooks: (string * string) list
+      Status: string
+      KnownFailures: string list }
 
 let private loadGuide (path: string) : GuideEntry list =
     let entry (node: JsonNode) =
@@ -298,7 +300,9 @@ let private loadGuide (path: string) : GuideEntry list =
           Summary = Json.str (Json.child "summary" node)
           Owns = strings "owns"
           Prose = strings "useWhen" @ strings "states"
-          Hooks = Json.items (Json.child "hooks" node) |> List.map (fun hook -> Json.str (Json.child "name" hook), Json.str (Json.child "description" hook)) }
+          Hooks = Json.items (Json.child "hooks" node) |> List.map (fun hook -> Json.str (Json.child "name" hook), Json.str (Json.child "description" hook))
+          Status = Json.str (Json.child "status" node)
+          KnownFailures = strings "knownFailures" }
     Json.parse (File.ReadAllText path) |> Json.child "components" |> Json.items |> List.map entry
 
 /// Components whose catalog text holds every term, best first: a term in the
@@ -330,6 +334,14 @@ let private searchGuide (guide: GuideEntry list) (terms: string list) : (GuideEn
     |> List.sortBy (fun (total, entry, _) -> -total, entry.Slug)
     |> List.map (fun (_, entry, hooks) -> entry, hooks)
 
+/// The capability status a guide entry carries (FCR-R109). Nothing is certified by a guide file; an entry
+/// with failures on record says where, so an author can choose knowing them.
+let private statusLine (entry: GuideEntry) : string option =
+    match entry.Status, entry.KnownFailures with
+    | "", _ -> None
+    | status, [] -> Some(sprintf "status: %s (not certified)" status)
+    | status, failures -> Some(sprintf "status: %s (not certified); known to split a word, cut text off or overflow %s" status (String.concat "; " failures))
+
 let private runFind (args: Args) : int =
     match args.Positional, one args "--registry" with
     | term :: more, Some registryPath ->
@@ -343,8 +355,9 @@ let private runFind (args: Args) : int =
             results
             |> List.iter (fun (entry, hooks) ->
                 printfn "%s  (%s) %s" (entry.Owns @ (entry.Hooks |> List.map fst |> List.filter (fun name -> name.StartsWith "forma-" && kindOf name = "root")) |> List.tryHead |> Option.defaultValue entry.Slug) entry.Name entry.Summary
-                hooks |> List.iter (fun (name, description) -> printfn "    %s: %s" name description))
-            if results.IsEmpty then printfn "No component mentions %s. Try one word, or a more general one." (String.concat " and " terms)
+                hooks |> List.iter (fun (name, description) -> printfn "    %s: %s" name description)
+                statusLine entry |> Option.iter (printfn "    %s"))
+            if results.IsEmpty then printfn "No component mentions %s. Forma may not offer this: record it as a gap, do not approximate it with another component or invent a class. Or try one word, or a more general one." (String.concat " and " terms)
         0
     | _ -> eprintfn "%s" usage; 2
 

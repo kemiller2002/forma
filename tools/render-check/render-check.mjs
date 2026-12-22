@@ -24,6 +24,7 @@ const playwright = () => ["playwright", "/opt/node-tools/node_modules/playwright
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp" };
 export const VARIANTS = [
   { name: "320px", width: 320, scale: 1 },
+  { name: "390px", width: 390, scale: 1 },
   { name: "768px", width: 768, scale: 1 },
   { name: "1280px", width: 1280, scale: 1 },
   { name: "320px at 200% text", width: 320, scale: 2 },
