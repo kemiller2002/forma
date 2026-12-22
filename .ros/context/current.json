@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "e2976a230f00c45c67e419ad",
-        "recordedAt": "2026-12-22T14:37:33.000Z",
+        "id": "52ba12bdd923d5c9c534abc3",
+        "recordedAt": "2026-12-22T15:49:58.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "102e880090e5790518f24784d9d178a7e005c213",
+        "commit": "f160d4f59158c1d5c969ff14053d9b9453003dd9",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "102e880090e5790518f24784d9d178a7e005c213",
-        "summary": "Strict component-first profile (forma-strict-source/1, FORMA-S001 to S007) implemented in the F# tool for the editorial narrative: slot grammars, policy-pinned libraries, required library-produced layout claim, profile named in every result. 41 adversarial cases refused; compatibility tests unchanged (presentation suite 69 pass). DF-FORMA-2026-0006 drafted.",
-        "nextAction": "Confirm CI. Owner to accept DF-FORMA-2026-0006. Then: independent adversarial trials (R130), rendered and cross-browser run of a strict page, close the page-frame hole, sectioned form library.",
+        "remoteCommit": "f160d4f59158c1d5c969ff14053d9b9453003dd9",
+        "summary": "DF-FORMA-2026-0006 accepted by owner. Independent adversarial trials (R130): three agents, three real bypasses (comment end differential, non-.html page extensions and empty manifest, compositions outside the governed document); all fixed in the F# tool with regression tests; three by-design allowances tightened. Unit suites pass (presentation 72). CI green on 914b97b.",
+        "nextAction": "Confirm CI. Second independent round aimed at the hand-written HTML reader; rendered and cross-browser run of a strict page; close the page-frame hole; sectioned form library.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
