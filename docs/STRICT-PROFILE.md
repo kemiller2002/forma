@@ -52,9 +52,13 @@ A composition declares what each slot takes with `<slot content="…">`. A slot 
 
 Never admitted as native elements, in any slot: `div`, `span`, `section`, `article`, `nav`, `header`, `footer`, `main`, `aside`, `form`, `input`, `button`, `select`, `textarea`, `label`, `details`, `dialog`, `img`, `h1`, `h2` and anything not listed above. These come from compositions.
 
-Attributes in prose are limited to `id`, `lang`, `dir`, `title` and a few per element (`href`, `hreflang`, `rel` on a link; `datetime`; `cite`; `start`, `reversed`; `scope`, `colspan`, `rowspan`). A link in prose can therefore carry no event binding, role, class or style: it is a link and cannot be made a control. Inside a paragraph, a heading or an inline element, only `text` is admitted.
+Attributes in prose are limited to `id`, `lang`, `dir`, `title` and a few per element (`href`, `hreflang`, `rel` on a link; `datetime`; `cite`; `start`, `reversed`; `scope`, `colspan`, `rowspan`). A link in prose can therefore carry no event binding, role, class or style: it is a link and cannot be made a control. Inside a paragraph, a heading, an inline element or a table cell, only `text` is admitted, so a data table cannot be made a layout grid.
 
-An invocation may carry its declared parameters, `id`, `hidden`, `aria-*` and Limen `data-*` bindings. It may not carry `class`, `data-forma-*` or a layout claim.
+An invocation may carry its declared parameters, `id`, `hidden` and `aria-*`. It may carry a Limen `data-*` binding only if its composition declares it (`<composition accepts="data-event">`), because a binding makes an element a control. It may never carry `class`, `data-forma-*` or a layout claim.
+
+A `components` slot can list the compositions it takes (`<slot content="components" allow="narrative-figure">`); without a list it takes any.
+
+A strict page is exactly one top-level composition, the layout. Nothing may stand beside it.
 
 ## Rules
 
@@ -63,6 +67,7 @@ An invocation may carry its declared parameters, `id`, `hidden`, `aria-*` and Li
 | FORMA-S001 | A native element, a composition or loose text where the slot does not admit it, including anything outside every composition |
 | FORMA-S002 | A library slot with no content grammar, or an unknown one |
 | FORMA-S003 | An attribute prose may not carry, or a class, Forma attribute or layout claim set on an invocation |
+| FORMA-S004 | A second top-level composition, or anything written outside the document that carries the layout claim |
 | FORMA-S005 | A strict page with no layout claim, more than one, a claim with no version, or a claim not produced by a library |
 | FORMA-S006 | A library the policy does not pin, a pinned library that is missing or changed, a strict requirement against a permissive policy, an unknown profile |
 | FORMA-S007 | The compatibility checker offered as strict evidence, or a manifest built under another profile |
@@ -71,13 +76,15 @@ The existing rules still apply to the compiled page: the family contract (FORMA-
 
 ## Evidence
 
-`tests/strict-profile.test.mjs`: one strict page compiles and verifies; 41 adversarial cases are each refused by the rule written for them, and three ways of offering a compatibility result as strict are refused (native controls, card grids, list navigation, layout tables, nested and mixed content, styled or bound prose, hand-added claims, unapproved, edited and shadowing libraries, unclassified slots, forged, edited, stale and foreign output, the compatibility checker used as strict). Markup passed through a parameter is written as text. The compatibility tests run unchanged.
+`tests/strict-profile.test.mjs`: one strict page compiles and verifies, and 57 adversarial cases are each refused by the rule written for them. Markup passed through a parameter is written as text. The compatibility tests run unchanged.
+
+**Independent trials, 2026-12-22** (`experiments/strict/trials-2026-12-22/REPORT.md`). Three independent agents attacked the first version. All three found a real bypass: markup hidden behind a comment a browser ends earlier than the tool did; hand-written pages with an extension other than lowercase `.html`; approved compositions placed outside the governed document. All three are fixed, with a regression test each, and three by-design allowances they flagged were tightened.
 
 ## What this does not do
 
 - It does not detect that a page looks like a component. It enforces a grammar of structure and origin.
 - It is not an HTML sanitizer.
-- The adversarial cases were written by the author of the rules. The independent agent trials FCR-R130 asks for have not been run.
+- One round of independent trials has been run and each found a bypass. The fixes have not themselves been attacked by an independent tester, and the hand-written HTML reader is the likeliest place for another difference from a browser.
 - One library, four compositions. Sectioned forms, navigation and application patterns have none.
 - Library approval is a digest in the policy. There is no approver, expiry or revocation record for a library yet, as presentation extensions have.
 - No rendered check, second brand or cross-browser run of a strict page; no consumer build, CI gate or Studio export uses it (FCR-R129, R131, R132).

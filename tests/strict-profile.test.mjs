@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -90,6 +90,40 @@ test("components rebuilt from native elements are refused, wherever they are put
   ]), []);
 });
 
+// Found by the independent adversarial trial of 2026-12-22: the tool ended a comment only at "-->", a browser
+// also ends it at "--!>", so markup after "--!>" was comment text to the tool and live elements to the browser.
+test("markup cannot hide behind a comment that a browser ends earlier than the tool", () => {
+  const section = '<narrative-section heading="The work">';
+  const hidden = comment => ({ source: replace(section, `${section}\n${comment}`)(SOURCE) });
+  assert.deepEqual(refused([
+    ["a button after --!>", "FORMA-S001", /<button> is not allowed/, hidden('<!-- a --!><button onclick="alert(1)">Open</button><!-- b -->')],
+    ["a form after --!>", "FORMA-S001", /<form> is not allowed/, hidden('<!-- a --!><form action="https://example.org/collect"><input name="q"></form><!-- b -->')],
+    ["a button after an empty <!-->", "FORMA-S001", /<button> is not allowed/, hidden('<!--><button type="button">Open</button><!-- b -->')],
+    ["a button after an empty <!--->", "FORMA-S001", /<button> is not allowed/, hidden('<!---><button type="button">Open</button><!-- b -->')]
+  ]), []);
+  // An honest comment still compiles, and nothing a browser could reinterpret is written out.
+  const built = compile(hidden("<!-- a note for the next author -->"));
+  assert.equal(built.code, 0, built.text);
+  assert.doesNotMatch(readFileSync(path.join(built.dir, "out/index.html"), "utf8"), /--!>|<button/);
+});
+
+// Found by the independent adversarial trial of 2026-12-22: approved compositions placed beside the layout
+// composition were written outside the governed article, where no family contract looks.
+test("a page is one layout composition: nothing stands beside it, and slots take only what they list", () => {
+  const figure = '<narrative-figure src="a.svg" alt="A" caption="A banner."></narrative-figure>';
+  const section = '<narrative-section heading="The work">';
+  assert.deepEqual(refused([
+    ["a figure before the document", "FORMA-S004", /stands beside the page's layout composition/, { source: `${figure}\n${SOURCE}` }],
+    ["a section, figure and footer after the document", "FORMA-S004", /stands beside the page's layout composition/, { source: `${SOURCE}\n<narrative-section heading="Related"><ul><li><a href="a.html">One</a></li></ul></narrative-section>\n${figure}\n<narrative-closing><p>Site footer.</p></narrative-closing>` }],
+    ["a section nested in a section", "FORMA-S001", /<narrative-section> is not a composition .* takes/, { source: replace(section, `${section}<narrative-section heading="Inner"><p>Text.</p></narrative-section>`)(SOURCE) }],
+    ["a closing region inside a section", "FORMA-S001", /<narrative-closing> is not a composition .* takes/, { source: replace(section, `${section}<narrative-closing><p>Text.</p></narrative-closing>`)(SOURCE) }],
+    ["an event binding on a section", "FORMA-S003", /'data-event' may not be set on <narrative-section>/, { source: replace(section, '<narrative-section heading="The work" data-event="canal:open">')(SOURCE) }],
+    ["a list in a table cell", "FORMA-S001", /<ul> is not allowed/, { source: replace("<td>Upper</td>", "<td><ul><li>Upper</li></ul></td>")(SOURCE) }],
+    ["a table nested in a table cell", "FORMA-S001", /<table> is not allowed/, { source: replace("<td>Upper</td>", "<td><table><tr><td>x</td></tr></table></td>")(SOURCE) }],
+    ["a composition in a table cell", "FORMA-S001", /is a composition/, { source: replace("<td>Upper</td>", `<td>${figure}</td>`)(SOURCE) }]
+  ]), []);
+});
+
 test("prose cannot be turned into a control or styled", () => {
   const link = '<a href="https://example.org/survey">';
   const withAttribute = attribute => ({ source: replace(link, `<a href="https://example.org/survey" ${attribute}>`)(SOURCE) });
@@ -138,10 +172,23 @@ test("forged, edited, stale or foreign output fails verification", () => {
     ["output edited by hand", "FORMA-P042", dir => writeFileSync(page(dir), readFileSync(page(dir), "utf8").replace("</article>", '<button type="button">Added</button></article>'))],
     ["a page that was never compiled", "FORMA-P043", dir => writeFileSync(path.join(dir, "out/extra.html"), '<!doctype html><html lang="en"><head><title>x</title></head><body><main data-layout-id="LAY-EDITORIAL-NARRATIVE" data-layout-version="1"></main></body></html>')],
     ["source changed after the build", "FORMA-P042", dir => writeFileSync(path.join(dir, "index.forma"), SOURCE.replace("six weeks", "seven weeks"))],
+    // Found by the independent adversarial trial of 2026-12-22: only files named exactly *.html were examined.
+    ["a hand-written .htm page", "FORMA-P043", dir => writeFileSync(path.join(dir, "out/evil.htm"), "<button onclick=\"x()\">Open</button>")],
+    ["a hand-written .xhtml page", "FORMA-P043", dir => writeFileSync(path.join(dir, "out/evil.xhtml"), "<form><input name=\"q\"/></form>")],
+    ["a hand-written .HTML page", "FORMA-P043", dir => writeFileSync(path.join(dir, "out/EVIL.HTML"), "<nav><button>Open</button></nav>")],
+    ["a manifest emptied of its pages", "FORMA-P042", dir => { const file = path.join(dir, "out/forma.build.json"); writeFileSync(file, JSON.stringify({ ...JSON.parse(readFileSync(file, "utf8")), sources: [], outputs: [] })); }],
     ["library changed after the build", "FORMA-S006", dir => writeFileSync(path.join(dir, "library.forma"), LIBRARY.replace("<footer>", "<footer><p>Added.</p>"))]
   ];
   const wrong = cases.map(([name, id, change]) => [name, id, verify(change)]).filter(([, id, result]) => result.code === 0 || !result.ids.includes(id));
   assert.deepEqual(wrong.map(([name, id, result]) => `${name}: wanted ${id}\n${result.text}`), []);
+});
+
+test("two sources that would write the same page are refused", () => {
+  const dir = workspace();
+  mkdirSync(path.join(dir, "sub"));
+  writeFileSync(path.join(dir, "sub/index.forma"), SOURCE);
+  const result = run(dir, "compile", "index.forma", "sub/index.forma", "--out", "out");
+  assert.ok(result.code !== 0 && result.ids.includes("FORMA-P046"), result.text);
 });
 
 test("the compatibility checker cannot stand in for the strict profile", () => {

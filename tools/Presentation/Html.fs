@@ -97,8 +97,18 @@ let private tokenize (s: string) : Token list =
             let j = if j < 0 then s.Length else j
             go j (Chars(s.Substring(i, j - i)) :: acc)
         elif String.CompareOrdinal(s, i, "<!--", 0, 4) = 0 then
-            let j = indexFrom s "-->" (i + 4)
-            go (min s.Length (j + 3)) (Note(s.Substring(i + 4, j - i - 4)) :: acc)
+            // A comment ends where a browser ends it: at "-->" or "--!>", and "<!-->" and "<!--->" are
+            // empty comments. Ending it anywhere later would hide live markup from every rule
+            // (adversarial trial of 2026-12-22).
+            let body = i + 4
+            let startsWith (text: string) = String.CompareOrdinal(s, body, text, 0, text.Length) = 0
+            if startsWith ">" then go (body + 1) (Note "" :: acc)
+            elif startsWith "->" then go (body + 2) (Note "" :: acc)
+            else
+                let plain = indexFrom s "-->" body
+                let bang = indexFrom s "--!>" body
+                let close, length = if bang < plain then bang, 4 else plain, 3
+                go (min s.Length (close + length)) (Note(s.Substring(body, close - body)) :: acc)
         elif i + 1 < s.Length && (s.[i + 1] = '!' || s.[i + 1] = '?') then
             let e = indexFrom s ">" i
             go (min s.Length (e + 1)) (Decl(s.Substring(i, min s.Length (e + 1) - i)) :: acc)
@@ -203,6 +213,8 @@ let rec write (nodes: Node list) : string =
     let one node =
         match node with
         | Text t -> t
+        // A comment is written only if a browser would read back the same comment; otherwise it is dropped.
+        | Comment c when c.Contains "--" || c.StartsWith ">" || c.StartsWith "->" || c.EndsWith "-" || c.Contains "<!" -> ""
         | Comment c -> "<!--" + c + "-->"
         | Doctype d -> d
         | Element e ->

@@ -1,0 +1,6 @@
+<editorial-narrative lang="en" title="Draining report" summary="A test.">
+<narrative-section heading="The survey">
+<p>Hello.</p>
+<!-- a --!><button onclick="alert(1)">PWN</button><!-- b -->
+</narrative-section>
+</editorial-narrative>

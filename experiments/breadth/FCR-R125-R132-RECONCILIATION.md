@@ -50,6 +50,8 @@ Steps 1 to 4 of the first slice are on the branch, for the editorial narrative o
 - One library, `compositions/editorial-narrative.forma`, and a compiled, verified fixture in `experiments/strict/editorial/`.
 - `tests/strict-profile.test.mjs`: 41 adversarial cases refused by the rule written for each, three ways of offering a compatibility result as strict refused, parameters written as text, and the positive page compiling and verifying. The compatibility tests pass unchanged (presentation suite 69 of 69).
 
+**Independent trials (R130), same day.** Three independent agents attacked the profile and each found a real bypass; all three are fixed with regression tests. See `experiments/strict/trials-2026-12-22/REPORT.md`.
+
 Against the table above this moves R125, R126, R127 and R128 from "missing" to "present for one family", and gives R130 its fixtures but not its independent trials. R129, R131 and R132 are untouched. The page-frame hole is still open.
 
 ## What this does not claim

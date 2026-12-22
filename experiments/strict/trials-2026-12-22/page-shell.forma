@@ -1,0 +1,11 @@
+<narrative-figure src="banner.svg" alt="Masthead banner" caption="Masthead / hero above the document."></narrative-figure>
+<editorial-narrative lang="en" title="The real article" summary="The one governed document.">
+<narrative-section heading="Body">
+<p>This is the only content the layout contract ever inspects.</p>
+</narrative-section>
+</editorial-narrative>
+<narrative-section heading="Related links">
+<ul><li><a href="/a">Related one</a></li><li><a href="/b">Related two</a></li></ul>
+</narrative-section>
+<narrative-figure src="rail.svg" alt="Sidebar promo" caption="A supporting rail beside the narrative."></narrative-figure>
+<narrative-closing><p>Site footer: (c) 2026 — chrome outside the article.</p></narrative-closing>

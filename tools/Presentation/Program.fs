@@ -94,6 +94,15 @@ let private trust (args: Args) : (Context * Diagnostic list) option =
         Some(ctx, declared @ pin "--registry-sha256" registry.Digest "Registry" registryPath @ pin "--policy-sha256" policy.Digest "Policy" policyPath)
     | _ -> None
 
+/// Files a web server serves as a page, whatever the case of the extension. A scan for one spelling of one
+/// extension leaves every other spelling unexamined (adversarial trial of 2026-12-22).
+let private pageExtensions = set [ ".html"; ".htm"; ".xhtml"; ".xht"; ".shtml"; ".mhtml" ]
+let private pagesIn (root: string) : string list =
+    Directory.GetFiles(root, "*", SearchOption.AllDirectories)
+    |> Array.filter (fun path -> pageExtensions.Contains((Path.GetExtension(path: string) |> string).ToLowerInvariant()))
+    |> Array.sort
+    |> List.ofArray
+
 let private checkFile (ctx: Context) (path: string) : Diagnostic list =
     let ctx = { ctx with AssetRoot = ctx.AssetRoot |> Option.orElse (Path.GetDirectoryName(Path.GetFullPath path) |> Option.ofObj) }
     validate ctx (parse path (File.ReadAllText path))
@@ -109,7 +118,7 @@ let private checkDirectory (ctx: Context) (root: string) : Diagnostic list =
         |> List.map (fun path ->
             finding "FORMA-P044" Error (origin path) "" "presentation-policy/1#stylesheets" (sprintf "Stylesheet file '%s' is in the deploy directory but not named by the policy." (relative path))
                 "Remove it. Application CSS needs a reviewed policy entry.")
-    stray @ (files "*.html" |> List.collect (checkFile { ctx with AssetRoot = Some root }))
+    stray @ (pagesIn root |> List.collect (checkFile { ctx with AssetRoot = Some root }))
 
 let private runCheck (args: Args) : int =
     match trust args with
@@ -223,7 +232,13 @@ let private runCompile (args: Args) : int =
         let libraryFindings = governance @ libraryFindings @ (if isStrict ctx then Strict.libraryFindings library else [])
         let emit = emitAs (claimOf ctx)
         let compiled = args.Positional |> List.map (fun source -> source, compileSource ctx library source)
-        let findings = pins @ libraryFindings @ (compiled |> List.collect (snd >> snd))
+        // Two sources that would write the same page: one would silently replace the other.
+        let collisions =
+            args.Positional
+            |> List.groupBy outputName
+            |> List.filter (fun (_, sources) -> sources.Length > 1)
+            |> List.map (fun (name, sources) -> finding "FORMA-P046" Error (origin sources.[1]) "" "forma.build-manifest/1" (sprintf "%s would all be written to '%s'." (String.concat ", " sources) name) "Give each source a distinct file name.")
+        let findings = pins @ libraryFindings @ collisions @ (compiled |> List.collect (snd >> snd))
         if hasErrors findings then
             // Fail closed: nothing is written, and a previous output directory is left untouched.
             emit args findings |> ignore
@@ -293,13 +308,14 @@ let private runVerify (args: Args) : int =
                            [ tamper output "The generated page differs from a clean rebuild of its source." "Generated HTML is never edited by hand; change the source and rebuild." ]
                        else []))
         let expected = entries "outputs" |> List.map fst |> Set.ofList
+        // A manifest that names no page proves nothing about the directory it sits in.
+        let empty =
+            if (entries "sources").IsEmpty || (entries "outputs").IsEmpty then [ tamper manifestPath "The manifest names no source or no output, so nothing was verified." "Verify the manifest the build wrote." ] else []
         let foreign =
-            Directory.GetFiles(outDir, "*.html", SearchOption.AllDirectories)
-            |> Array.sort
-            |> List.ofArray
+            pagesIn outDir
             |> List.filter (fun path -> not (expected.Contains(Path.GetRelativePath(outDir, path).Replace('\\', '/'))))
             |> List.map (fun path -> finding "FORMA-P043" Error (origin path) "" "forma.build-manifest/1" "This page was not produced by the build." "Pages reach deployment only through the compiler. Remove it or add its source.")
-        emit args (pins @ libraryTamper @ libraryFindings @ pinsMatch @ rebuilt @ foreign)
+        emit args (pins @ libraryTamper @ libraryFindings @ pinsMatch @ empty @ rebuilt @ foreign)
     | _ -> eprintfn "%s" usage; 2
 
 let private runRegistry (args: Args) : int =

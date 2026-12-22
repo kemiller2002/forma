@@ -12,7 +12,7 @@
 <div class="forma-container">
 <article class="forma-measure forma-stack" data-layout-id="LAY-EDITORIAL-NARRATIVE" data-layout-version="1">
 <header><h1>{title}</h1><p when="summary">{summary}</p></header>
-<slot content="components"></slot>
+<slot content="components" allow="narrative-section narrative-figure narrative-closing"></slot>
 </article>
 </div>
 </main>
@@ -22,7 +22,7 @@
 
 <composition name="narrative-section" version="1.0.0" params="heading">
 <section><h2>{heading}</h2>
-<slot content="prose subheadings table components"></slot>
+<slot content="prose subheadings table components" allow="narrative-figure"></slot>
 </section>
 </composition>
 

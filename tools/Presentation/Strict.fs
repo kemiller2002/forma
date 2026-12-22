@@ -27,7 +27,8 @@ let grammars : Map<string, Set<string>> =
           "components", Set.empty ]
 
 /// Elements whose children are phrasing only, whatever the slot admits.
-let private phrasingParents = Set.unionMany [ text; subheadings; set [ "p"; "dt"; "caption"; "pre" ] ]
+/// A table cell is one of them: a data table holds words, so it cannot be turned into a layout grid.
+let private phrasingParents = Set.unionMany [ text; subheadings; set [ "p"; "dt"; "caption"; "pre"; "td"; "th" ] ]
 
 let private globalAttributes = set [ "id"; "lang"; "dir"; "title" ]
 let private elementAttributes =
@@ -39,13 +40,15 @@ let private elementAttributes =
           "th", set [ "scope"; "colspan"; "rowspan" ]
           "td", set [ "colspan"; "rowspan" ] ]
 
-/// What an invocation may carry beyond its declared parameters: an id, accessibility attributes and Limen
-/// bindings. A layout claim or a Forma attribute comes only from a library body.
-let private invocationAttribute (name: string) =
+/// What an invocation may carry beyond its declared parameters: an id and accessibility attributes, and
+/// only the bindings its composition says it accepts. A binding turns an element into a control, so a
+/// composition that is not a control accepts none. A layout claim or a Forma attribute comes only from a
+/// library body.
+let private invocationAttribute (c: Composition) (name: string) =
     name = "id" || name = "hidden" || name = "slot" || name.StartsWith "aria-"
-    || (name.StartsWith "data-" && not (name.StartsWith "data-forma-") && not (name.StartsWith "data-layout-"))
+    || (c.Accepts.Contains name && name.StartsWith "data-" && not (name.StartsWith "data-forma-") && not (name.StartsWith "data-layout-"))
 
-type private Grammar = { Tokens: Set<string>; Slot: string }
+type private Grammar = { Tokens: Set<string>; Slot: string; Allow: Set<string> option }
 
 let private admits (g: Grammar) = g.Tokens |> Set.toList |> List.choose (fun t -> Map.tryFind t grammars) |> Set.unionMany
 let private phrasingOnly (g: Grammar) = { g with Tokens = Set.intersect g.Tokens (set [ "text"; "prose" ]) |> (fun kept -> if kept.IsEmpty then Set.empty else set [ "text" ]) }
@@ -91,17 +94,19 @@ let rec private judge (library: Library) (grammar: Grammar option) (path: string
             let allowedHere =
                 match grammar with
                 | None -> []
+                | Some { Tokens = tokens; Allow = Some allowed; Slot = slot } when tokens.Contains "components" && not (allowed.Contains e.Tag) ->
+                    [ report "FORMA-S001" e.Origin path (sprintf "<%s> is not a composition %s takes." e.Tag slot) "Use one of the compositions the slot lists." |> withAlternatives (Set.toList allowed) ]
                 | Some g when g.Tokens.Contains "components" -> []
                 | Some g -> [ report "FORMA-S001" e.Origin path (sprintf "<%s> is a composition, and %s takes none (it admits %s)." e.Tag g.Slot (describe g)) "Move it to a slot that takes components." ]
             let declared = c.Params |> List.map fst |> Set.ofList
             let attributes =
                 e.Attrs
-                |> List.filter (fun (n, _) -> not (declared.Contains n) && not (invocationAttribute n))
+                |> List.filter (fun (n, _) -> not (declared.Contains n) && not (invocationAttribute c n))
                 |> List.map (fun (n, _) ->
                     report "FORMA-S003" e.Origin path (sprintf "'%s' may not be set on <%s> in a strict page." n e.Tag)
                         "A layout claim, a class or a Forma attribute comes only from the approved library. Use a declared parameter."
                     |> withAlternatives (c.Params |> List.map fst))
-            let slotGrammar (name: string) = { Tokens = Map.tryFind name c.SlotContent |> Option.map tokensOf |> Option.defaultValue Set.empty; Slot = (if name = "" then sprintf "the content of <%s>" c.Name else sprintf "slot '%s' of <%s>" name c.Name) }
+            let slotGrammar (name: string) = { Allow = Map.tryFind name c.SlotAllow; Tokens = Map.tryFind name c.SlotContent |> Option.map tokensOf |> Option.defaultValue Set.empty; Slot = (if name = "" then sprintf "the content of <%s>" c.Name else sprintf "slot '%s' of <%s>" name c.Name) }
             let children =
                 e.Children
                 |> List.collect (fun child ->
@@ -132,7 +137,15 @@ let rec private judge (library: Library) (grammar: Grammar option) (path: string
 
 /// Pure. Every departure of a page source from the strict profile.
 let sourceFindings (file: string) (library: Library) (nodes: Node list) : Diagnostic list =
-    nodes |> List.collect (judge library None "page" { File = file; Line = 1; Column = 1; Via = [] })
+    let top = { File = file; Line = 1; Column = 1; Via = [] }
+    // One page, one document: a second top-level composition would be written outside the layout it claims,
+    // where no family contract looks (adversarial trial of 2026-12-22).
+    let roots = nodes |> List.choose (function Element e -> Some e | _ -> None)
+    let single =
+        roots
+        |> List.skip (min 1 roots.Length)
+        |> List.map (fun e -> report "FORMA-S004" e.Origin "page" (sprintf "<%s> stands beside the page's layout composition, not inside it." e.Tag) "A strict page is one layout composition. Put everything else inside it.")
+    single @ (nodes |> List.collect (judge library None "page" top))
 
 /// Pure. A strict page claims exactly one versioned layout family, and the claim came from a library body.
 let claimFindings (file: string) (expanded: Node list) : Diagnostic list =
@@ -142,6 +155,11 @@ let claimFindings (file: string) (expanded: Node list) : Diagnostic list =
     match claims with
     | [] -> [ report "FORMA-S005" top "page" "A strict page must claim a versioned layout family, and this one claims none." "Build the page from a layout composition of an approved library." ]
     | [ claim ] ->
-        (if has "data-layout-version" claim then [] else [ report "FORMA-S005" claim.Origin "page" "The layout claim has no version." "The layout composition must set data-layout-version." ])
+        // Everything on the page is inside the document that holds the claim.
+        (expanded
+         |> List.choose (function Element e -> Some e | _ -> None)
+         |> List.filter (fun e -> not (obj.ReferenceEquals(e, claim)) && not (descendants e |> List.exists (fun d -> obj.ReferenceEquals(d, claim))))
+         |> List.map (fun e -> report "FORMA-S004" e.Origin "page" (sprintf "<%s> is written outside the document that carries the layout claim." e.Tag) "A strict page is one layout composition. Put everything else inside it."))
+        @ (if has "data-layout-version" claim then [] else [ report "FORMA-S005" claim.Origin "page" "The layout claim has no version." "The layout composition must set data-layout-version." ])
         @ (if claim.Origin.Via.IsEmpty then [ report "FORMA-S005" claim.Origin "page" "The layout claim was written in the page, not produced by an approved composition." "A claim cannot be added by hand; use the layout composition." ] else [])
     | _ :: second :: _ -> [ report "FORMA-S005" second.Origin "page" (sprintf "A strict page claims one layout family; this one has %d claims." claims.Length) "Keep one layout composition per page." ]

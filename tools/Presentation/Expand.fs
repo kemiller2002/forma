@@ -17,6 +17,10 @@ type Composition =
       Slots: Set<string>
       /// Slot name -> the content grammar it declares (<slot content="...">); judged by the strict profile.
       SlotContent: Map<string, string>
+      /// Slot name -> the compositions it admits (<slot allow="...">); absent means any composition.
+      SlotAllow: Map<string, Set<string>>
+      /// Binding attributes an invocation may carry (<composition accepts="data-event ...">).
+      Accepts: Set<string>
       Body: Node list
       Origin: Origin }
 
@@ -43,12 +47,13 @@ let rec private slotNames (nodes: Node list) : string list =
         | Element e -> slotNames e.Children
         | _ -> [])
 
-let rec private slotContents (nodes: Node list) : (string * string) list =
+let rec private slotAttribute (name: string) (nodes: Node list) : (string * string) list =
     nodes
     |> List.collect (function
-        | Element e when e.Tag = "slot" -> [ attr "name" e |> Option.defaultValue "", attr "content" e |> Option.defaultValue "" ]
-        | Element e -> slotContents e.Children
+        | Element e when e.Tag = "slot" -> [ attr "name" e |> Option.defaultValue "", attr name e |> Option.defaultValue "" ]
+        | Element e -> slotAttribute name e.Children
         | _ -> [])
+let private words (text: string) = text.Split(' ', StringSplitOptions.RemoveEmptyEntries) |> Set.ofArray
 
 /// Reads the compositions of one library file.
 let loadLibrary (file: string) (source: string) : Composition list * Diagnostic list =
@@ -68,7 +73,9 @@ let loadLibrary (file: string) (source: string) : Composition list * Diagnostic 
                 |> List.ofArray
                 |> List.map (fun p -> p.TrimEnd '?', not (p.EndsWith "?"))
               Slots = slotNames e.Children |> Set.ofList
-              SlotContent = slotContents e.Children |> List.filter (snd >> (<>) "") |> Map.ofList
+              SlotContent = slotAttribute "content" e.Children |> List.filter (snd >> (<>) "") |> Map.ofList
+              SlotAllow = slotAttribute "allow" e.Children |> List.filter (snd >> (<>) "") |> List.map (fun (slot, names) -> slot, words names) |> Map.ofList
+              Accepts = attr "accepts" e |> Option.defaultValue "" |> words
               Body = e.Children
               Origin = e.Origin })
     let shadowing =
