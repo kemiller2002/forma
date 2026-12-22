@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "fc8bdb1588c8d4ab27616b6e",
-        "recordedAt": "2026-12-22T14:28:54.000Z",
+        "id": "e2976a230f00c45c67e419ad",
+        "recordedAt": "2026-12-22T14:37:33.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "ca89213932479190642a5f07805e91334368bb4f",
+        "commit": "102e880090e5790518f24784d9d178a7e005c213",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "ca89213932479190642a5f07805e91334368bb4f",
-        "summary": "All 34 layout specimens given real bindings and pass the checker (owner decision); checker corrected for the character grid reset key. FCR-R125 to R132 taken into RQ-FORMA-2026-A005 0.4.0 through Praxis intake with a first reading and one measured raw-HTML probe. Local: Chromium 1665 passed, conformance 1036 passed, unit suites pass.",
-        "nextAction": "Confirm CI. Owner to choose: strict-profile decision record and first strict slice (editorial), or qualification record and holdout for the editorial contract first.",
+        "remoteCommit": "102e880090e5790518f24784d9d178a7e005c213",
+        "summary": "Strict component-first profile (forma-strict-source/1, FORMA-S001 to S007) implemented in the F# tool for the editorial narrative: slot grammars, policy-pinned libraries, required library-produced layout claim, profile named in every result. 41 adversarial cases refused; compatibility tests unchanged (presentation suite 69 pass). DF-FORMA-2026-0006 drafted.",
+        "nextAction": "Confirm CI. Owner to accept DF-FORMA-2026-0006. Then: independent adversarial trials (R130), rendered and cross-browser run of a strict page, close the page-frame hole, sectioned form library.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
