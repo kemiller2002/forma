@@ -9,6 +9,7 @@
     "phone-200"
   ],
   "command-palette": [
+    "phone-100",
     "phone-200",
     "wide-200"
   ],
@@ -22,6 +23,9 @@
   "cta": [
     "column-240",
     "phone-200"
+  ],
+  "data-grid": [
+    "phone-100"
   ],
   "dense-ledger": [
     "column-240",
@@ -78,6 +82,7 @@
     "phone-200"
   ],
   "site-header": [
+    "phone-100",
     "phone-200"
   ],
   "skip-link": [
@@ -86,13 +91,10 @@
   "steps": [
     "column-240",
     "column-320",
+    "phone-100",
     "phone-200"
   ],
   "task-list": [
-    "phone-200"
-  ],
-  "toggle-tile": [
-    "column-240",
     "phone-200"
   ],
   "tooltip": [

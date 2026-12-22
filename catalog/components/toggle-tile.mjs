@@ -14,7 +14,7 @@ export default {
   summary: "A large square button that shows one glyph and can be pressed to hold it, laid out in a row of equal tiles that fits a phone.",
   owns: ["forma-tile", "forma-tile-row"],
   purpose: {
-    description: "A toggle tile is a `button` with `aria-pressed` whose face is a large square showing one character or short value: a die, a letter, a seat. A row of tiles (`ul.forma-tile-row`) shares the available width equally, so five tiles fit a 320px phone and none exceeds its set size on a desktop. The glyph scales with the tile. A pressed tile has a doubled border and a tinted face, and a label under the face says so in words. The application owns what pressing means and updates `aria-pressed`.",
+    description: "A toggle tile is a `button` with `aria-pressed` whose face is a large square showing one character or short value: a die, a letter, a seat. A row of tiles (`ul.forma-tile-row`) keeps every tile at its set size and wraps onto another line when the column is too narrow, so a one-word label under a tile stays whole on a phone. The glyph scales with the tile. A pressed tile has a doubled border and a tinted face, and a label under the face says so in words. The application owns what pressing means and updates `aria-pressed`.",
     useWhen: [
       "A small fixed set of items the user keeps or releases, such as dice between rolls.",
       "Each item is best shown as one large glyph rather than a line of text.",
@@ -59,7 +59,7 @@ export default {
       id: "phone-dice",
       interaction: { kind: "static", reasons: ["application-behavior"] },
       title: "Five dice on a phone",
-      description: "The same five tiles in a 320px column. They shrink equally and stay in one row.",
+      description: "The same five tiles in a 320px column. They keep their size and wrap onto a second line.",
       mobile: {
         height: 200,
         notes: [
@@ -80,7 +80,7 @@ export default {
       { name: "disabled", on: "button.forma-tile", values: "boolean", description: "The tile cannot be pressed." }
     ],
     hooks: {
-      "forma-tile-row": "A `ul` or `div` that lays tiles out in one row of equal columns.",
+      "forma-tile-row": "A `ul` or `div` that lays tiles out in equal columns and wraps when they do not fit.",
       "data-forma-shape": "`round` on the row or on one tile: the face is a circle, for a counter, stone or token.",
       "data-forma-face": "`text` on a tile: the face holds a short word or a number of two or three characters, at a smaller size, on one line.",
       "data-forma-pressed": "`lift` on the row: a pressed tile also rises above the others, like a card pulled from a hand.",
@@ -90,7 +90,7 @@ export default {
       "forma-tile__label": "The line under the face for a state word such as Held. Keep the element when it is empty.",
       "aria-pressed": "On a tile, `true` draws the held state: a doubled border and a tinted face.",
       "data-forma-size": "On the row, `large` raises the largest tile size to 6rem.",
-      "--forma-tile-count": "On the row: how many tiles share it. Default 5.",
+      "--forma-tile-count": "On the row: the most tiles on one line. Default 5.",
       "--forma-tile-size": "On the row: the largest size of one tile. Default 4.5rem."
     },
     keyboard: [
@@ -109,7 +109,7 @@ export default {
     forma: [
       "Uses a native `button`, so the tile is focusable and operable from the keyboard.",
       "Shows the pressed state by border weight and surface as well as the label word.",
-      "Keeps every tile at least 44px wide in a five-tile row at 320px.",
+      "Keeps every tile at its set size, at least 44px wide, and wraps the row when it does not fit.",
       "Keeps borders and the pressed state visible in forced-colors mode."
     ],
     consumer: [
@@ -129,7 +129,7 @@ export default {
   ],
   guidance: {
     do: [
-      "Set `--forma-tile-count` to the number of tiles when it is not five.",
+      "Set `--forma-tile-count` to the most tiles wanted on one line when it is not five.",
       "Keep the glyph to one or two characters."
     ],
     avoid: [

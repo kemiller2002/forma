@@ -1,5 +1,5 @@
 // Catalog-wide squeeze sweep. Every canonical example is rendered where pages really put components: confined
-// to a column narrower than the viewport, and at 200% text. Three things must hold:
+// to a column narrower than the viewport, on a phone, and at 200% text. Three things must hold:
 //   - no word that needs 60% of its column or less is split across lines;
 //   - nothing reaches past the column unless it sits in a scroller the component declares;
 //   - no text is cut off by a box that hides its overflow.
@@ -25,6 +25,7 @@ const baseline = fs.existsSync(baselineFile) ? JSON.parse(fs.readFileSync(baseli
 const PASSES = [
   { name: "column-320", viewport: 1280, column: 320, scale: 1 },
   { name: "column-240", viewport: 1280, column: 240, scale: 1 },
+  { name: "phone-100", viewport: 320, column: null, scale: 1 },
   { name: "phone-200", viewport: 320, column: null, scale: 2 },
   { name: "wide-200", viewport: 1280, column: null, scale: 2 }
 ];

@@ -82,13 +82,16 @@ test("a meter's bar length follows its value", async ({ page }) => {
   expect(shots[1].equals(shots[2])).toBe(false);
 });
 
-test("five tiles stay on one row on a phone, at 200% text too, and stay 44px targets", async ({ page }) => {
+// Owner decision after round 5: the row wraps on a phone so that a label under a tile is never split.
+test("five tiles keep their size on a phone, at 200% text too, wrap inside the screen and keep whole labels", async ({ page }) => {
   await open(page, phone);
   for (const size of ["100%", "200%"]) {
     await page.evaluate(value => { document.documentElement.style.fontSize = value; }, size);
     const [first, last] = [await box(page, "die-1"), await box(page, "die-5")];
-    expect(Math.round(first.y)).toBe(Math.round(last.y));
-    expect(first.width).toBeGreaterThanOrEqual(44);
+    expect(last.y).toBeGreaterThan(first.y);
+    expect(first.width).toBeGreaterThanOrEqual(size === "100%" ? 72 : 144);
+    const split = await page.locator("#dice .forma-tile__label").evaluateAll(labels => labels.filter(label => { const range = document.createRange(); range.selectNodeContents(label); return new Set([...range.getClientRects()].map(rect => Math.round(rect.top))).size > 1; }).map(label => label.textContent));
+    expect(split).toEqual([]);
     const face = await page.locator("#die-1 .forma-tile__face").boundingBox();
     expect(Math.abs(face.width - face.height)).toBeLessThanOrEqual(1);
     expect(face.width).toBeGreaterThanOrEqual(44);

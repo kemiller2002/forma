@@ -7257,11 +7257,16 @@
 
   /* Toggle tile: a large square toggle button (a die, a playing card, a
      seat). Pressed is the set-aside state: a thick border, a tint and the
-     tile's label. A row of tiles stays on one line and shrinks to fit. */
+     tile's label. Tiles keep their set size and the row wraps: a tile that
+     shrank to fit a phone was too narrow for a one-word label, which then
+     split (owner decision after round 5). --forma-tile-count is the most
+     tiles on one line. */
   .forma-tile-row {
+    --forma-tile-gap: var(--forma-primitive-spacing-2, 0.5rem);
     display: grid;
-    grid-template-columns: repeat(var(--forma-tile-count, 5), minmax(0, var(--forma-tile-size, 4.5rem)));
-    gap: var(--forma-primitive-spacing-2, 0.5rem);
+    grid-template-columns: repeat(auto-fill, min(100%, var(--forma-tile-size, 4.5rem)));
+    gap: var(--forma-tile-gap);
+    max-inline-size: calc(var(--forma-tile-count, 5) * var(--forma-tile-size, 4.5rem) + (var(--forma-tile-count, 5) - 1) * var(--forma-tile-gap));
     margin: 0;
     padding: 0;
     list-style: none;
