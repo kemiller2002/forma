@@ -1,14 +1,14 @@
 {
   "schema": "praxis.inbox-claim/1",
-  "claimId": "INPUT-0e38a0edde107dc7",
-  "state": "claimed",
+  "claimId": "INPUT-ce8745a77eb12941",
+  "state": "completed",
   "source": {
-    "path": ".praxis/inbox/documents/2026-12-22-forma-first-class-layout-contracts-amendment.md",
-    "fileName": "2026-12-22-forma-first-class-layout-contracts-amendment.md",
-    "sha256": "ca6be5e081a5e44169a7a70e202a8d899656e321f757faf155204c15bac351ea",
-    "size": 9759
+    "path": ".praxis/inbox/documents/2026-12-22-forma-certification-initial-evidence-and-pilot-plan.md",
+    "fileName": "2026-12-22-forma-certification-initial-evidence-and-pilot-plan.md",
+    "sha256": "9ca2d6bb92cf9c5e1ecd53f2b3288ee66e0b0e8f6947bf388ae8e75af7a71095",
+    "size": 10410
   },
-  "claimedAt": "2026-12-22T12:37:01.611Z",
+  "claimedAt": "2026-12-22T12:37:01.163Z",
   "claimant": {
     "kind": "agent",
     "id": "anthropic/claude-code",
@@ -19,12 +19,12 @@
   "executionId": null,
   "derivations": [
     {
-      "kind": "requirement",
+      "kind": "evidence",
       "targetKind": "artifact",
       "target": "RQ-FORMA-2026-A005",
-      "summary": "FCR-R117..R124 (first-class layout-family contracts) preserved verbatim; reconciled, approach approved by owner 2026-12-22, no implementation",
+      "summary": "Owner's initial assessment and Aevor pilot plan preserved verbatim as source evidence; a review checkpoint, not a certificate",
       "locator": null,
-      "recordedAt": "2026-12-22T12:37:23.579Z",
+      "recordedAt": "2026-12-22T12:37:23.155Z",
       "actor": {
         "kind": "agent",
         "id": "anthropic/claude-code",
@@ -36,7 +36,7 @@
     }
   ],
   "noDerivationReason": null,
-  "closedAt": null,
+  "closedAt": "2026-12-22T12:37:47.611Z",
   "releaseReason": null,
   "rejectionReason": null
 }

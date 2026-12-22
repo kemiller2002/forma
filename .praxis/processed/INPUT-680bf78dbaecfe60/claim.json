@@ -1,14 +1,14 @@
 {
   "schema": "praxis.inbox-claim/1",
-  "claimId": "INPUT-2d7f4389b1b32d38",
-  "state": "claimed",
+  "claimId": "INPUT-680bf78dbaecfe60",
+  "state": "completed",
   "source": {
-    "path": ".praxis/inbox/documents/2026-12-21-forma-high-end-marketing-readiness-amendment.md",
-    "fileName": "2026-12-21-forma-high-end-marketing-readiness-amendment.md",
-    "sha256": "318cf198c6ed13e0b82dd4c8266aa2a400dfe9258f18cfbc4681e25d55dcfd0e",
-    "size": 9831
+    "path": ".praxis/inbox/documents/2026-12-21-forma-lifecycle-productivity-and-quality-amendment.md",
+    "fileName": "2026-12-21-forma-lifecycle-productivity-and-quality-amendment.md",
+    "sha256": "c08ff73d2d5fa2d92a03d2b10c81c4d3e704123c12bb6b06ff1aec255bc2606b",
+    "size": 13399
   },
-  "claimedAt": "2026-12-22T12:36:59.686Z",
+  "claimedAt": "2026-12-22T12:36:25.987Z",
   "claimant": {
     "kind": "agent",
     "id": "anthropic/claude-code",
@@ -22,9 +22,9 @@
       "kind": "requirement",
       "targetKind": "artifact",
       "target": "RQ-FORMA-2026-A005",
-      "summary": "FCR-R85..R94 (high-end marketing readiness) preserved verbatim; not started, see FCR-R85-R116-MAPPING.md",
+      "summary": "FCR-R51..R84 (lifecycle productivity, quality, interoperability) preserved verbatim; not yet mapped to work",
       "locator": null,
-      "recordedAt": "2026-12-22T12:37:21.644Z",
+      "recordedAt": "2026-12-22T12:37:21.096Z",
       "actor": {
         "kind": "agent",
         "id": "anthropic/claude-code",
@@ -36,7 +36,7 @@
     }
   ],
   "noDerivationReason": null,
-  "closedAt": null,
+  "closedAt": "2026-12-22T12:37:45.622Z",
   "releaseReason": null,
   "rejectionReason": null
 }

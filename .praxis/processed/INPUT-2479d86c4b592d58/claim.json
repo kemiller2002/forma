@@ -1,7 +1,7 @@
 {
   "schema": "praxis.inbox-claim/1",
   "claimId": "INPUT-2479d86c4b592d58",
-  "state": "claimed",
+  "state": "completed",
   "source": {
     "path": ".praxis/inbox/documents/2026-12-21-forma-folio-three-track-lifecycle-amendment.md",
     "fileName": "2026-12-21-forma-folio-three-track-lifecycle-amendment.md",
@@ -36,7 +36,7 @@
     }
   ],
   "noDerivationReason": null,
-  "closedAt": null,
+  "closedAt": "2026-12-22T12:37:46.568Z",
   "releaseReason": null,
   "rejectionReason": null
 }
