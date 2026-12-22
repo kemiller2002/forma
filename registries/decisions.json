@@ -240,9 +240,12 @@
             "runtime": "claude-code"
           },
           "at": "2026-12-22T14:35:27.651Z",
+          "last": "2026-12-22T15:13:14.441Z",
           "operations": [
-            "created"
-          ]
+            "created",
+            "modified"
+          ],
+          "reason": "Owner accepted the decision in the working session on 2026-12-22; status draft to accepted"
         }
       }
     },
@@ -252,7 +255,7 @@
       "experiments/breadth/FCR-R125-R132-RECONCILIATION.md",
       "docs/STRICT-PROFILE.md"
     ],
-    "status": "draft",
+    "status": "accepted",
     "superseded_by": [],
     "supersedes": [],
     "tags": [

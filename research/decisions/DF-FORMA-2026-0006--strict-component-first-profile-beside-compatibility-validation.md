@@ -1,7 +1,7 @@
 ---
 id: DF-FORMA-2026-0006
 title: Add a strict component-first source profile beside compatibility validation; a pass of one is never a pass of the other
-status: draft
+status: accepted
 type: decision-record
 created: 2026-12-22
 updated: 2026-12-22
@@ -17,19 +17,21 @@ derived_from: [INPUT-01aa65b5b85349fc]
 provenance:
   contributions:
     EXE-20261221T172100257Z-b76aca32:
-      operations: [created]
+      operations: [created, modified]
       at: 2026-12-22T14:35:27.651Z
+      last: 2026-12-22T15:13:14.441Z
       actor:
         kind: agent
         id: anthropic/claude-code
         provider: anthropic
         model: unknown
         runtime: claude-code
+      reason: "Owner accepted the decision in the working session on 2026-12-22; status draft to accepted"
 ---
 
 # DF-FORMA-2026-0006
 
-Status: **draft**. The direction was approved by the repository owner in the source document of 2026-12-22 (FCR-R125 to R132). This record states how that direction relates to DF-FORMA-2026-0005 and has not itself been accepted by the owner.
+Status: **accepted** by the repository owner on 2026-12-22 (stated in the working session). The direction was first approved in the source document of 2026-12-22 (FCR-R125 to R132); this record states how it relates to DF-FORMA-2026-0005. Acceptance approves the decision. It certifies nothing and authorizes no merge, release or consumer migration.
 
 ## Decision
 

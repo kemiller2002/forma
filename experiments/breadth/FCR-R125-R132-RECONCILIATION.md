@@ -45,7 +45,7 @@ The source document's own order, narrowed to what can be proved first:
 
 Steps 1 to 4 of the first slice are on the branch, for the editorial narrative only:
 
-- Decision record `DF-FORMA-2026-0006`, status draft: two profiles, neither satisfies the other, no migration.
+- Decision record `DF-FORMA-2026-0006`, accepted by the owner on 2026-12-22: two profiles, neither satisfies the other, no migration.
 - The strict profile in the existing F# tool (`Strict.fs`, rules FORMA-S001 to S007): slot grammars, policy-pinned libraries, a required library-produced layout claim, and every result naming its profile. Described in `docs/STRICT-PROFILE.md`.
 - One library, `compositions/editorial-narrative.forma`, and a compiled, verified fixture in `experiments/strict/editorial/`.
 - `tests/strict-profile.test.mjs`: 41 adversarial cases refused by the rule written for each, three ways of offering a compatibility result as strict refused, parameters written as text, and the positive page compiling and verifying. The compatibility tests pass unchanged (presentation suite 69 of 69).

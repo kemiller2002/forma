@@ -1,6 +1,6 @@
 # The strict component-first profile
 
-FCR-R125 to R130 of `RQ-FORMA-2026-A005`; decision `DF-FORMA-2026-0006` (draft). Rules FORMA-S001 to S007. Status: implemented in the presentation tool for one family, the editorial narrative. Nothing is certified, and no consumer uses it.
+FCR-R125 to R130 of `RQ-FORMA-2026-A005`; decision `DF-FORMA-2026-0006` (accepted 2026-12-22). Rules FORMA-S001 to S007. Status: implemented in the presentation tool for one family, the editorial narrative. Nothing is certified, and no consumer uses it.
 
 ## Two profiles
 
