@@ -1,0 +1,2 @@
+<editorial-narrative lang="en" title="T"><narrative-section heading="H"><narrative-code id="c" caption="C">int *p = &x;
+y = flags &mask;</narrative-code></narrative-section></editorial-narrative>

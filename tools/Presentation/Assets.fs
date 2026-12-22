@@ -20,7 +20,7 @@ let pageExtensions = set [ ".html"; ".htm"; ".xhtml"; ".xht"; ".shtml"; ".mhtml"
 /// What is wrong with a file as an image the build may carry, if anything. The build publishes what it
 /// carries, and a web server serves it by its name: named as an image, a script, a style sheet, a server
 /// configuration file or an SVG with a script in it was carried and vouched for (adversarial trial, fifth
-/// round). A carried file has an image's extension and an image's content, and an SVG holds nothing active.
+/// round). A carried file has an image's extension and an image's content, and an SVG is static drawing (Svg.fs).
 let private notAnImage (name: string) (file: string) : string option =
     // Looked at before it is read: a pipe or a device named as an image has no length and never ends, and
     // the build waited on it for ever (sixth round).
@@ -31,21 +31,15 @@ let private notAnImage (name: string) (file: string) : string option =
     let bytes = File.ReadAllBytes file
     let starts (offset: int) (magic: byte list) = bytes.Length >= offset + magic.Length && (magic |> List.mapi (fun i b -> bytes.[offset + i] = b) |> List.forall id)
     let ascii (s: string) = s |> Seq.map byte |> List.ofSeq
-    let active (text: string) =
-        [ "<script"; "<foreignobject"; "<iframe"; "<embed"; "<object"; "<handler"; "<set"; "<animate"; "<!entity"; "<?xml-stylesheet"; "javascript:"; "@import" ]
-        |> List.tryFind (fun marker -> text.Contains(marker, StringComparison.OrdinalIgnoreCase))
-        |> Option.orElse (if Text.RegularExpressions.Regex.IsMatch(text, "[\\s\"'/]on[a-z]+\\s*=", Text.RegularExpressions.RegexOptions.IgnoreCase) then Some "an event handler" else None)
-        |> Option.orElse (if Text.RegularExpressions.Regex.IsMatch(text, "(href|src)\\s*=\\s*[\"']?\\s*(?!#|data:image/(png|jpeg|gif|webp);)[^\"'\\s>]", Text.RegularExpressions.RegexOptions.IgnoreCase) || Text.RegularExpressions.Regex.IsMatch(text, "url\\(\\s*[\"']?\\s*(?!#)", Text.RegularExpressions.RegexOptions.IgnoreCase) then Some "a reference to another file" else None)
     match (Path.GetExtension(name: string) |> string).ToLowerInvariant() with
     | ".png" when starts 0 [ 0x89uy; 0x50uy; 0x4Euy; 0x47uy ] -> None
-    | ".jpg" | ".jpeg" when starts 0 [ 0xFFuy; 0xD8uy ] -> None
+    | ".jpg" | ".jpeg" when starts 0 [ 0xFFuy; 0xD8uy; 0xFFuy ] -> None
     | ".gif" when starts 0 (ascii "GIF8") -> None
     | ".webp" when starts 0 (ascii "RIFF") && starts 8 (ascii "WEBP") -> None
-    | ".avif" when starts 4 (ascii "ftyp") -> None
-    | ".svg" ->
-        let text = Text.Encoding.UTF8.GetString bytes
-        if not (text.Contains("<svg", StringComparison.OrdinalIgnoreCase)) then Some "is not an SVG image"
-        else active text |> Option.map (sprintf "is an SVG that holds %s")
+    // The box's length comes first and is small, so the file cannot open with text a browser would take
+    // for a page when the server names no type (sixth round).
+    | ".avif" when starts 0 [ 0uy; 0uy ] && starts 4 (ascii "ftyp") && ([ "avif"; "avis"; "mif1"; "msf1" ] |> List.exists (fun brand -> starts 8 (ascii brand))) -> None
+    | ".svg" -> Svg.fault bytes
     | ".png" | ".jpg" | ".jpeg" | ".gif" | ".webp" | ".avif" -> Some "does not hold the kind of image its name says"
     | _ -> Some "is not a PNG, JPEG, GIF, WebP, AVIF or SVG image by its name"
 

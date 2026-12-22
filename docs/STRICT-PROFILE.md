@@ -113,7 +113,10 @@ Its first run found a difference no trial had reported as a bypass: 30 of 240 ac
 
 - It does not detect that a page looks like a component. It enforces a grammar of structure and origin.
 - It is not an HTML sanitizer.
-- Five rounds of independent trials have been run. Fifteen of seventeen trials found a defect. Neither round run on a frozen tool came back clean, though in the fifth the written-bytes trial did. The fifth round's fixes have not been attacked. Treat a strict result as strong evidence, not as a guarantee.
+- Six rounds of independent trials have been run. Nineteen of twenty-one trials found a defect, and no round on a frozen tool has come back clean; in the sixth, all four trials found defects and the fifth round's SVG rule was replaced outright. Treat the profile as not yet qualified (see `experiments/strict/trials-2026-12-22/ROUND-6.md`).
+- Verification reads each output file once. Run it on an immutable copy of the output and deploy that copy; a file rewritten while verify runs can pass.
+- A carried SVG is static drawing only: links out of the image, `<foreignObject>`, animation, embedded fonts and internal DTD subsets are refused, though common in exported files.
+- Malformed markup is refused, not repaired: a stray end tag, a native element written as self-closing, or an end tag across an open element.
 - The build manifest is not signed. Verification no longer trusts its lists, but it trusts the sources the manifest names: someone who can change both a source and the manifest between build and verification is rebuilding, not tampering, and is held only to the strict rules.
 - The contract says figures stand between sections; the checker does not enforce that.
 - The differential corpus is 240 pages from one seed and one library. It finds differences of the kinds its fragments can express; it is not a proof. It compares parsing, not what scripts, styles or user agents do afterwards.

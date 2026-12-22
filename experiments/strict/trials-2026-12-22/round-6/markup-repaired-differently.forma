@@ -1,0 +1,1 @@
+<editorial-narrative lang="en" title="T"><narrative-section heading="H"><p>line one</br>line two</p><p><em/>emphasised</em> and <a href="https://example.org/" title="t"/>the link</a>.</p><p><b>bold</p><p>still bold in a browser</p><ul><li>a</p>b</li></ul></narrative-section></editorial-narrative>

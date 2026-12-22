@@ -21,7 +21,8 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const corpusPath = path.join(root, "tests/differential/corpus.json");
 const SEED = 20261222;
-const CANDIDATES = 6000;
+// Raised from 6000 in the sixth round: malformed markup is now refused, so fewer candidates are accepted.
+const CANDIDATES = 24000;
 const KEEP = 240;
 
 // Pure. mulberry32: a small seeded generator, so the corpus does not depend on the machine.

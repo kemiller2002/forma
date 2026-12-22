@@ -1,0 +1,2 @@
+<editorial-narrative lang="en" title="T"><narrative-section heading="H"><p title="one&#13;two">one&#13;two</p><narrative-code id="c" caption="Listing">line one&#13;still line one
+line two&#10;&#13;line three</narrative-code></narrative-section></editorial-narrative>

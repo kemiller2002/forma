@@ -182,7 +182,11 @@ test("text is written so that a browser reads it as text", () => {
     "<p>x<</x>!-- swallowed</p><p>-- y</p>",
     "<p>a < b, and a <3 too</p>"
   ];
-  cases.forEach(text => {
+  // Since the sixth round a stray end tag is refused outright, so most of these never reach the writer;
+  // whichever does must still be written as text.
+  const stray = cases.filter(text => { const built = compile(inSection(text)); return built.code !== 0 && /ends nothing that is open/.test(built.text); });
+  assert.equal(stray.length, 4, stray.join("\n"));
+  cases.filter(text => !stray.includes(text)).forEach(text => {
     const html = written(text);
     assert.doesNotMatch(html, /<(button|h1 id|iframe|div class=outside|!-- swallowed)/, text);
     const body = html.slice(html.indexOf("<h3>Depth</h3>"), html.indexOf("</section>"));

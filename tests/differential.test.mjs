@@ -26,7 +26,7 @@ test("the corpus exercises the structure a browser rebuilds, and the awkward tok
   const coverage = {
     tables: count("tree", /<table/), cells: count("tree", /<td/), items: count("tree", /<li>/), nestedLists: count("tree", /<li>.*<(ul|ol)>/), links: count("tree", /<a /),
     quotations: count("tree", /<blockquote/), descriptions: count("tree", /<dd>/), code: count("tree", /<pre/), figures: count("tree", /<figure/),
-    bareLessThan: count("source", /<[ <>3]|<<|<$/m), strayEndTags: count("source", /<\/(x|3|>|p x| p)/), droppedComments: count("source", /<!-- a--b -->|<!-- x --!>|<!--<p>-->/), references: count("source", /&#x3c;|&eacute;|&nbsp;/)
+    bareLessThan: count("source", /<[ <>3]|<<|<$/m), droppedComments: count("source", /<!-- a--b -->|<!-- x --!>|<!--<p>-->/), references: count("source", /&#x3c;|&eacute;|&nbsp;/)
   };
   Object.entries(coverage).forEach(([name, cases]) => assert.ok(cases >= 10, `only ${cases} cases with ${name}`));
 });

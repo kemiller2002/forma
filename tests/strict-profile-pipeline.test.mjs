@@ -130,11 +130,10 @@ test("the fourth round's rules hold in values, parameters and addresses as a bro
     ["a legacy name with no semicolon", "FORMA-S001", /'&copy'/, inSection("<p>&copy 2026</p>")],
     ["an ampersand name with no semicolon", "FORMA-S001", /'&amp'/, inSection('<p title="R&amp D">x</p>')],
     ["a number with no semicolon", "FORMA-S001", /'&#65'/, inSection("<p>&#65 b</p>")],
-    ["a signed number only this decoder takes", "FORMA-S001", /'&#\+60;'/, inSection("<p>&#+60;b</p>")],
     ["brackets read differently", "FORMA-S001", /'&lang;'/, inSection("<p>&lang;x&rang;</p>")]
   ]), []);
   assert.equal(compile(inSection("<p>R&D, AT&T, Q&A, a & b, &amp;copy 2026, &eacute;, &#233;, &#xE9;, &hellip;</p>")).code, 0);
-  const ampersand = compile(inSection("<p>AT&T; and x = a &b; y</p>"));
+  const ampersand = compile(inSection("<p>fish &copy chips</p>"));
   assert.ok(ampersand.code !== 0 && /If an ampersand is meant, write &amp;/.test(ampersand.diagnostics.map(d => d.fix).join(" ")), ampersand.text);
   assert.equal(compile(inSection('<p id="p1">a</p><p id="p2">b</p>')).code, 0);
   assert.equal(compile({ source: replace("<h3>Depth</h3>", '<h3>Depth</h3><p id="p1">a</p><p id="p2">b</p>')(SOURCE).replace("<narrative-figure ", '<narrative-figure aria-describedby="p1\tp2" ') }).code, 0);
@@ -187,6 +186,70 @@ test("an address is absolute only if a browser can read it as one, and an id onl
    inSection('<p><a href="https://example.org/">\u{1FAEA}</a> <a href="https://example.org/2">\u20C1</a> <a href="https://example.org/3">\u06DD</a></p>'),
    { source: replace("<h3>Depth</h3>", '<h3>Depth</h3><p id="p1">a</p><p id="p2">b</p>')(SOURCE).replace("<narrative-figure ", '<narrative-figure aria-describedby="p1&#9;p2" ') }
   ].forEach((options, index) => { const built = compile(options); assert.equal(built.code, 0, `case ${index}: ${built.text}`); });
+});
+
+// Sixth round, text trial: the runtime's decoder took forms no browser does, and the rule that guarded it
+// refused ordinary addresses and code. References are now decoded by the compiler's own exact rule.
+test("a reference is decoded only as every browser decodes it, and an ordinary ampersand is left alone", () => {
+  const inSection = text => ({ source: replace("<h3>Depth</h3>", `<h3>Depth</h3>${text}`)(SOURCE) });
+  const page = options => { const built = compile(options); assert.equal(built.code, 0, built.text); return readFileSync(path.join(built.dir, "out/index.html"), "utf8"); };
+  const literal = page(inSection('<p title="&# 65; &#+000000000065;">&# 65; &#\t66; &#+65; &#-0; R&D; AT&T; int *p = &x; Q&A; ok</p>'));
+  assert.match(literal, /<p title="&amp;# 65; &amp;#\+000000000065;">&amp;# 65; &amp;#\t66; &amp;#\+65; &amp;#-0; R&amp;D; AT&amp;T; int \*p = &amp;x; Q&amp;A; ok<\/p>/);
+  const address = page(inSection('<p><a href="https://example.org/?a=1&copy=2&reg=3&section=4&not=1&lt=5">go</a></p>'));
+  assert.match(address, /href="https:\/\/example.org\/\?a=1&amp;copy=2&amp;reg=3&amp;section=4&amp;not=1&amp;lt=5"/);
+  assert.deepEqual(refused([
+    ["a carriage return by reference", "FORMA-S001", /'&#13;'/, inSection("<p>one&#13;two</p>")],
+    ["the same in hexadecimal", "FORMA-S001", /'&#xD;'/, inSection('<p title="a&#xD;b">x</p>')],
+    ["a NUL in text", "FORMA-S001", /a NUL character/, inSection("<p>a\u0000b</p>")],
+    ["a legacy name in text, as in an address", "FORMA-S001", /'&copy'/, inSection("<p>see example.org/?a=1&copy=2</p>")],
+    ["a legacy name at the end of a value", "FORMA-S001", /'&copy'/, inSection('<p title="a &copy">x</p>')],
+    ["a legacy name before a word in text", "FORMA-S001", /'&notes'/, inSection("<p>a &notes b</p>")],
+    ["a name only browsers know", "FORMA-S001", /'&check;'/, inSection("<p>&check;</p>")]
+  ]), []);
+  // Markup a browser and this reader would each repair in their own way is refused, not repaired.
+  assert.deepEqual(refused([
+    ["an end tag for a line break", "FORMA-S001", /<\/br> ends nothing/, inSection("<p>one</br>two</p>")],
+    ["an element written as if it closed itself", "FORMA-S001", /<em\/>/, inSection("<p><em/>x</em></p>")],
+    ["an end tag across an open element", "FORMA-S001", /<b> is still open/, inSection("<p><b>bold</p><p>next</p>")],
+    ["a stray paragraph end", "FORMA-S001", /<\/p> ends nothing/, inSection("<ul><li>a</p>b</li></ul>")]
+  ]), []);
+  assert.equal(compile(inSection("<ul><li>a<li>b</ul><p>x <br> y</p>")).code, 0);
+  // A raw carriage return and a line feed by reference stay two line ends.
+  assert.match(page(inSection("<p>a\r&#10;b</p>")), /<p>a\n\nb<\/p>/);
+});
+
+// Sixth round, image trial: the SVG rule searched text for a list of active things and was passed ten ways.
+// An SVG is now parsed, and only static drawing in UTF-8 is carried.
+test("a carried SVG is static drawing and nothing else, however the rest is spelled", () => {
+  const ns = 'xmlns="http://www.w3.org/2000/svg"';
+  const withImage = (name, body) => ({ source: replace('src="lock.svg"', `src="${name}"`)(SOURCE), extra: { [name]: body } });
+  const svg = body => withImage("drawn.svg", body);
+  assert.deepEqual(refused([
+    ["a script under a namespace prefix", "FORMA-P047", /<script>/, svg(`<svg ${ns} xmlns:s="http://www.w3.org/2000/svg"><s:script>alert(1)</s:script></svg>`)],
+    ["a handler supplied as an attribute default", "FORMA-P047", /declares entities or attribute defaults/, svg(`<!DOCTYPE svg [<!ATTLIST svg onload CDATA "alert(1)">]><svg ${ns}/>`)],
+    ["another encoding", "FORMA-P047", /not an SVG image in UTF-8/, withImage("drawn.svg", Buffer.from(`\uFEFF<svg ${ns}><script>alert(1)</script></svg>`, "utf16le"))],
+    ["a declared encoding that is not UTF-8", "FORMA-P047", /not an SVG image in UTF-8/, svg(`<?xml version="1.0" encoding="ISO-2022-JP"?><svg ${ns}/>`)],
+    ["a page named as an SVG", "FORMA-P047", /outermost element/, svg(`<html xmlns="http://www.w3.org/1999/xhtml"><body><form action="https://example.org/"><input name="p"/></form><!-- <svg --></body></html>`)],
+    ["a form inside an SVG", "FORMA-P047", /from outside SVG/, svg(`<svg ${ns} xmlns:h="http://www.w3.org/1999/xhtml"><h:meta http-equiv="refresh" content="0;url=https://example.org/"/></svg>`)],
+    ["an escaped import", "FORMA-P047", /backslash/, svg(`<svg ${ns}><style>@\\69mport "https://example.org/x.css";</style></svg>`)],
+    ["an import split by a comment", "FORMA-P047", /names another file/, svg(`<svg ${ns}><style>@im<!-- -->port "https://example.org/x.css";</style></svg>`)],
+    ["url spelled with a reference", "FORMA-P047", /reference to another file/, svg(`<svg ${ns}><rect style="fill:ur&#108;(https://example.org/x)"/></svg>`)],
+    ["image-set", "FORMA-P047", /names another file/, svg(`<svg ${ns}><style>rect{background:image-set("https://example.org/x" 1x)}</style></svg>`)],
+    ["animation", "FORMA-P047", /not static drawing/, svg(`<svg ${ns}><rect><set attributeName="href" to="x"/></rect></svg>`)],
+    ["a link out of the image", "FORMA-P047", /reference to another file/, svg(`<svg ${ns}><a href="https://example.org/"><rect/></a></svg>`)],
+    ["shapes that multiply", "FORMA-P047", /multiply/, svg(`<svg ${ns}><g id="a0"><rect/></g>${Array.from({ length: 9 }, (_, i) => `<g id="a${i + 1}">${`<use href="#a${i}"/>`.repeat(10)}</g>`).join("")}<use href="#a9"/></svg>`)],
+    ["an AVIF that opens with markup", "FORMA-P047", /kind of image/, withImage("x.avif", "<h1>ftyp</h1><script>alert(1)</script>")],
+    ["a JPEG by two bytes only", "FORMA-P047", /kind of image/, withImage("x.jpg", Buffer.from([0xff, 0xd8, 0x23, 0x21, 0x2f]))]
+  ]), []);
+  // An ordinary export: a doctype, metadata from another vocabulary, gradients, quoted url(#…), text that
+  // only mentions scripts and handlers, an embedded raster.
+  const ordinary = `<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg ${ns} xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" viewBox="0 0 10 10"><title>the only = sign; javascript: a history</title>
+<metadata><dc:settings>x</dc:settings></metadata><!-- <script> --><defs><linearGradient id="g"><stop offset="0"/></linearGradient><filter id="f"><feGaussianBlur stdDeviation="1"/></filter></defs>
+<style>rect{fill:url("#g") !important}</style><rect width="10" height="10" style="filter:url( #f )"/><use xlink:href="#g"/>
+<image href="data:image/png;base64,iVBORw0KGgo/onAA=="/></svg>`;
+  const built = compile(svg(ordinary));
+  assert.equal(built.code, 0, built.text);
 });
 
 test("a pipeline that reads the exit code never sees success for a build that was not verified", () => {

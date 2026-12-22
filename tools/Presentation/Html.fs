@@ -201,6 +201,35 @@ let parse (file: string) (source: string) : Node list =
     let rec unwind frames = match frames with | [ root ] -> List.rev root.Kids | _ -> unwind (close frames)
     unwind frames
 
+let private optionalEnd = set [ "p"; "li"; "dt"; "dd"; "tr"; "td"; "th"; "thead"; "tbody"; "tfoot"; "option"; "caption" ]
+
+/// Pure. Places where this reader and a browser would build different trees from the same source, because
+/// the markup is not well formed and each recovers in its own way: `</br>` is a line break to a browser and
+/// nothing here, `<em/>x</em>` is emphasis there and an empty element here, and an end tag that closes
+/// something else left open carries the formatting on there and ends it here (adversarial trial, sixth
+/// round). The strict profile refuses them, so that the page says what the source says.
+let recovered (file: string) (source: string) : (string * Origin) list =
+    let starts = lineStarts source
+    let at offset = let line, column = position starts offset in { File = file; Line = line; Column = column; Via = [] }
+    let step (stack: (string * int) list, found: (string * Origin) list, last: int) (token: Token) =
+        match token with
+        | Start(name, _, selfClosing, offset) ->
+            let stack = match stack, Map.tryFind name impliedEnd with | (top, _) :: rest, Some group when group.Contains top -> rest | _ -> stack
+            if voids.Contains name then stack, found, offset
+            elif selfClosing && not (name.Contains '-') then stack, (sprintf "<%s/> is written as if it closed itself, and a browser reads it as left open." name, at offset) :: found, offset
+            elif selfClosing then stack, found, offset
+            else (name, offset) :: stack, found, offset
+        | End name ->
+            match stack |> List.tryFindIndex (fun (open', _) -> open' = name) with
+            | None -> stack, (sprintf "</%s> ends nothing that is open; a browser makes an element of some such end tags and ignores others." name, at last) :: found, last
+            | Some index ->
+                let crossed = stack |> List.take index |> List.filter (fun (open', _) -> not (optionalEnd.Contains open')) |> List.map (fun (open', offset) -> sprintf "<%s> is still open where </%s> ends." open' name, at offset)
+                List.skip (index + 1) stack, crossed @ found, last
+        | _ -> stack, found, last
+    let stack, found, _ = tokenize source |> List.fold step ([], [], 0)
+    let unclosed = stack |> List.filter (fun (open', _) -> not (optionalEnd.Contains open')) |> List.map (fun (open', offset) -> sprintf "<%s> is never closed." open', at offset)
+    List.rev found @ unclosed
+
 let attr (name: string) (el: Element) : string option =
     el.Attrs |> List.tryFind (fun (n, _) -> n = name) |> Option.map (snd >> Option.defaultValue "")
 
@@ -239,9 +268,8 @@ let private writable (d: string) =
 /// A carriage return becomes a line feed and a NUL the replacement character, as a browser reading the written
 /// page would have them: neither can be written so that it reads back as itself.
 let decoded (s: string) : string =
-    match System.Net.WebUtility.HtmlDecode s with
-    | null -> ""
-    | text -> text.Replace("\r\n", "\n").Replace('\r', '\n').Replace('\000', '\uFFFD')
+    // Line ends first, as a browser normalises them before it reads anything; then references.
+    References.decode (s.Replace("\r\n", "\n").Replace('\r', '\n').Replace('\000', '\uFFFD'))
 
 /// What a reader is left with once a browser has decoded a value: no white space, and none of the characters
 /// that take up no room (controls, format characters, joiners, fillers, variation selectors). A link or a

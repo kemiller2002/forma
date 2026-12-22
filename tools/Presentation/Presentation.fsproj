@@ -11,6 +11,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Json.fs" />
+    <Compile Include="References.fs" />
     <Compile Include="Html.fs" />
     <Compile Include="Diagnostics.fs" />
     <Compile Include="Registry.fs" />
@@ -20,6 +21,7 @@
     <Compile Include="Validate.fs" />
     <Compile Include="Expand.fs" />
     <Compile Include="Strict.fs" />
+    <Compile Include="Svg.fs" />
     <Compile Include="Assets.fs" />
     <Compile Include="Cli.fs" />
     <Compile Include="Guide.fs" />

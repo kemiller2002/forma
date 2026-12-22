@@ -110,11 +110,15 @@ let private governedLibraries (ctx: Context) (args: Args) (fallback: string list
 
 /// Compiles one source to HTML text and findings. Findings on expanded nodes name the composition they came through.
 let private compileSource (ctx: Context) (library: Library) (path: string) : string * Diagnostic list =
-    let source = parse path (File.ReadAllText path)
+    let written = File.ReadAllText path
+    let source = parse path written
     let nodes, expansion = expand library [] false source
+    let malformed =
+        if isStrict ctx then recovered path written |> List.map (fun (message, origin) -> finding "FORMA-S001" Error origin "" Strict.profile message "Write each element with its own start and end tag, in order.")
+        else []
     // Strict: the source is judged against the slot grammars before expansion, and the expanded page must
     // carry one layout claim that a library produced. The expanded page is validated either way.
-    let expansion = if isStrict ctx then Strict.sourceFindings path library source @ Strict.claimFindings path nodes @ expansion else expansion
+    let expansion = if isStrict ctx then Strict.sourceFindings path library source @ Strict.claimFindings path nodes @ malformed @ expansion else expansion
     let nodes = assetElements ctx.Policy nodes |> List.filter (function Text t when t.Trim() = "" -> false | _ -> true)
     let located (d: Diagnostic) = d
     let isDocument = nodes |> List.exists (function Element e -> e.Tag = "html" | _ -> false)
