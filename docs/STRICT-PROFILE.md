@@ -57,7 +57,7 @@ Never admitted as native elements, in any slot: `div`, `span`, `section`, `artic
 
 Attributes in prose are limited to `id`, `lang`, `dir`, `title` and a few per element (`href`, `hreflang`, `rel` on a link; `datetime`; `cite`; `start`, `reversed`; `scope`, `colspan`, `rowspan`). A link in prose can therefore carry no event binding, role, class or style: it is a link and cannot be made a control. Inside a paragraph, a heading, an inline element or a table cell, only `text` is admitted, so a data table cannot be made a layout grid.
 
-An invocation may carry its declared parameters, `id`, `hidden` and `aria-*`. It may carry a Limen `data-*` binding only if its composition declares it (`<composition accepts="data-event">`), because a binding makes an element a control. It may never carry `class`, `data-forma-*` or a layout claim.
+An invocation may carry its declared parameters, `id` and `aria-*` other than `aria-hidden`. It may carry a Limen `data-*` binding only if its composition declares it (`<composition accepts="data-event">`), because a binding makes an element a control. It may never carry `class`, `data-forma-*` or a layout claim.
 
 A `components` slot can list the compositions it takes (`<slot content="components" allow="narrative-figure">`); without a list it takes any.
 
@@ -77,6 +77,10 @@ A strict page is exactly one top-level composition, the layout. Nothing may stan
 
 | FORMA-P047 | A page that shows an image from beside itself when the file is missing, or lies outside the page's directory |
 
+Text is written with `<` as `&lt;`, and a declaration (`<!…>`, `<?…>`) is refused. An id is plain: not empty, with no white space or character reference (FORMA-P022).
+
+An image address with no scheme names a file beside the page: a plain file name, not a link, a page or a manifest. Under the strict profile `verify` refuses any file in the output that the build did not write or carry and the policy does not pin (FORMA-P043).
+
 The build carries each local image a page shows into the output and records its digest; `verify` refuses a carried image that is missing or changed (FORMA-P042). A link's scheme is judged as a browser reads it: character references are decoded and tabs, newlines and controls dropped before the scheme is read (FORMA-P008).
 
 The existing rules still apply to the compiled page: the family contract (FORMA-P060 to P067), the registry and policy rules, and the manifest rules that refuse edited, foreign or stale output (FORMA-P042, P043).
@@ -89,13 +93,16 @@ The existing rules still apply to the compiled page: the family contract (FORMA-
 
 **Second round, 2026-12-22** (`experiments/strict/trials-2026-12-22/ROUND-2.md`). Three more independent agents attacked the fixed tool through its HTML reader, each comparing against the tree a real Chromium builds. All three again found a bypass: a button hidden in an attribute name behind a stray quote; `javascript:` links spelled with character references; nesting past the depth at which Chromium flattens a tree. All are fixed with regression tests, along with seven differences that gave no bypass.
 
+**Third round, 2026-12-22** (`experiments/strict/trials-2026-12-22/ROUND-3.md`). Three more agents attacked the second round's fixes. The fixes held. Two trials found new bypasses that went around them: a `<` kept as text and written bare joined with the words after it into a live tag; an unclosed declaration swallowed the writer's next end tag; an image that was a symbolic link published a file from outside the page's directory; an image address with `&` in it was skipped by the build and still loaded. All are fixed with regression tests. The third trial found nothing against the fixed tool, but the tool changed while it ran.
+
 **Rendered, 2026-12-22** (`tests/browser/strict-editorial.spec.mjs`). Two strict pages, the default brand and a second brand with long words, a long link, Greek text, a four-column table and preformatted lines, are loaded as built with Forma's stylesheets and held to the family's rendered invariants at 320, 390, 768 and 1280px: one claim, one title, no sideways scroll, a column within 65 characters, regions in source order, media inside the column with its caption below, no escaped, clipped or split text, every image loaded, focus order equal to source order, no axe violation; and at 200% text with contrast in Chromium. The first run failed on three defects, each fixed in Forma's library or compiler, not in the page.
 
 ## What this does not do
 
 - It does not detect that a page looks like a component. It enforces a grammar of structure and origin.
 - It is not an HTML sanitizer.
-- Two rounds of independent trials have been run and every trial found a bypass. The second round's fixes have not themselves been attacked. The reader was compared with Chromium only. Until a round finds nothing, treat a strict result as strong evidence, not as a guarantee.
+- Three rounds of independent trials have been run. Eight of nine trials found a bypass, and no round has yet come back clean on a frozen tool. Treat a strict result as strong evidence, not as a guarantee.
+- The tool does not check that what it wrote reads back as the tree it judged, and no test compares its reader with a standard HTML parser. The third round's bypasses were of that kind.
 - One library, six compositions. Sectioned forms, navigation and application patterns have none.
 - Library approval is a digest in the policy. There is no approver, expiry or revocation record for a library yet, as presentation extensions have.
 - A link or image may point at any `https` host; the policy restricts schemes, not origins.

@@ -245,6 +245,8 @@ let rec private writeIn (raw: bool) (nodes: Node list) : string =
         | Element e ->
             let attrs =
                 e.Attrs
+                // A browser keeps the first of two attributes with one name; so does the page as written.
+                |> List.distinctBy fst
                 |> List.map (fun (n, v) -> match v with | Some v -> sprintf " %s=\"%s\"" n (v.Replace("\"", "&quot;")) | None -> " " + n)
                 |> String.concat ""
             if voids.Contains e.Tag then sprintf "<%s%s>" e.Tag attrs

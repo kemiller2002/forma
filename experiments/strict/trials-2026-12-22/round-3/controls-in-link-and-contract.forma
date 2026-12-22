@@ -1,0 +1,6 @@
+<editorial-narrative lang="en" title="T" summary="S">
+<narrative-section heading="H">
+<p><a href="https://e.org/1">outer <</x>button type=button onclick="x()">press<</x>/button> <</x>span tabindex=0 role=button>focusable<</x>/span></a></p>
+<p>x<</x>/p><</x>figure>figure with no caption<</x>/figure><</x>/section><</x>h2>heading between regions<</x>/h2><</x>section><</x>p>section with no heading</p>
+</narrative-section>
+</editorial-narrative>

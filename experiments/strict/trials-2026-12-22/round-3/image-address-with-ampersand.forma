@@ -1,0 +1,6 @@
+<editorial-narrative lang="en" title="Smuggle" summary="x" description="y">
+<narrative-section heading="S">
+<p>Body <a href="https://example.org/">ok</a>.</p>
+<narrative-figure src="smuggled.svg?a&b" alt="a" caption="c"></narrative-figure>
+</narrative-section>
+</editorial-narrative>
