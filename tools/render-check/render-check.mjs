@@ -5,6 +5,8 @@
 //   - the page scrolls sideways (the elements that cause it are named);
 //   - a word that fits its line is split across lines;
 //   - text is cut off by a box that hides its overflow.
+// Each viewport's text size is verified in the page. Where it is not the size named, that viewport is reported
+// as blocked and not measured, and the gate fails.
 // The engine is a stand-in: each state file is returned as the projection. This shows that the page renders
 // every declared state, not that a real engine produces those states.
 //
@@ -63,6 +65,28 @@ const kernelFacts = () => ({
   sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth
 });
 
+// Pure: what to report when the root text size measured in the page is not the size the viewport is named for.
+// `base` is the root font size at the default text size, so a theme whose root is 112.5% is judged against its own base.
+export const scaleMismatch = (measured, scale, base = 16) => {
+  const expected = base * scale;
+  return Math.abs(measured - expected) < 0.5
+    ? null
+    : { kind: "blocked", detail: `text size not applied: the root font size is ${Math.round(measured * 10) / 10}px, expected ${expected}px for ${scale * 100}% text, so this viewport was not measured (a root font size fixed in px does not follow the reader's text size)` };
+};
+
+// Sets the browser's default text size and verifies it in the page. Returns { measured, blocked }.
+export const applyTextScale = async (context, page, scale) => {
+  const read = () => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+  const base = await read();
+  if (scale === 1) return { measured: base, blocked: null };
+  const session = await context.newCDPSession(page);
+  await session.send("Page.setFontSizes", { fontSizes: { standard: 16 * scale, fixed: 13 * scale } });
+  await page.waitForFunction(size => Math.abs(parseFloat(getComputedStyle(document.documentElement).fontSize) - size) < 0.5, base * scale, { timeout: 3_000 }).catch(() => null);
+  // The wait may time out; the measurement below, not the wait, decides.
+  const measured = await read();
+  return { measured, blocked: scaleMismatch(measured, scale, base) };
+};
+
 // One state at one viewport: a list of { kind, detail }.
 const findingsFor = async (context, origin, variant) => {
   const page = await context.newPage();
@@ -71,10 +95,11 @@ const findingsFor = async (context, origin, variant) => {
   await page.goto(origin);
   await page.addScriptTag({ type: "module", url: "/__kernel.js" });
   await page.waitForFunction(() => document.documentElement.dataset.kernel !== undefined, null, { timeout: 10_000 }).catch(() => null);
-  if (variant.scale !== 1) {
-    const session = await context.newCDPSession(page);
-    await session.send("Page.setFontSizes", { fontSizes: { standard: 16 * variant.scale, fixed: 13 * variant.scale } });
-    await page.waitForFunction(size => parseFloat(getComputedStyle(document.documentElement).fontSize) === size, 16 * variant.scale, { timeout: 5_000 }).catch(() => null);
+  const scale = await applyTextScale(context, page, variant.scale);
+  if (scale.blocked) {
+    // A viewport whose text size is not the one named is not measured: its result would be labelled falsely.
+    await page.close();
+    return [scale.blocked];
   }
   const kernel = await page.evaluate(kernelFacts);
   const found = [
