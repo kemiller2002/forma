@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "11184aa2f835f6b0ae4ce7a0",
-        "recordedAt": "2026-12-22T18:16:16.000Z",
+        "id": "144509bed577f3bc2e16ccbd",
+        "recordedAt": "2026-12-22T18:43:44.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "85be2ac66c2ab76e4c1a250c27cdd728c2d60d88",
+        "commit": "26eed69100e411c23bbd07b7a28aecb44a4bdb0c",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "85be2ac66c2ab76e4c1a250c27cdd728c2d60d88",
-        "summary": "Cross-browser run of the strict pages passed in Chromium, Firefox and WebKit on 5c75dd5 after the split-word measure was pointed at the reading column. Third independent round: two of three trials found bypasses that went around the second round's fixes (a bare '<' written as text joined into live markup; an unclosed declaration swallowed an end tag; a symlinked image published an outside file; an image address with '&' was skipped but loaded). All reproduced, fixed and regression-tested, with six weaknesses closed (strict verify accounts for every output file; plain ids; no hidden on invocations; slot=\"\"; duplicate attributes). The third trial found nothing against the fixed tool, on a tool that changed while it ran. 80 checker tests pass.",
-        "nextAction": "Read CI on the pushed head. Consider a round on a frozen tool, a write-then-reread self-check and a differential test against a standard HTML parser. Update the PR body; close the FORMA-P026 page-frame hole.",
+        "remoteCommit": "26eed69100e411c23bbd07b7a28aecb44a4bdb0c",
+        "summary": "Built the two defences the third round called for: compile re-reads each written page and refuses it if it is not the judged tree (FORMA-P048), and a seeded corpus of 240 accepted hostile pages is compared with each browser's parser. The comparison's first run found rows written straight into a table gaining a tbody (30 of 240 pages); rows must now stand in a row group. All 240 pages match in Chromium, Firefox and WebKit locally; 83 checker tests pass.",
+        "nextAction": "Read CI on the pushed head (three browsers). Then a fourth trial round on a frozen tool, the PR body, and the FORMA-P026 page-frame hole.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
