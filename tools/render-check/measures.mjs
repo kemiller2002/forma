@@ -1,5 +1,6 @@
-// Measures for the squeeze sweep and the rendered gate. Each runs in the page and returns plain findings.
-// `frame` is a selector for the box a component is confined to (a column), or null for the viewport.
+// Measures shared by the catalog squeeze sweep (tests/conformance) and the rendered gate (render-check.mjs).
+// Each runs in the page and returns plain findings. `frame` is a selector for the box content is confined to
+// (a column), or null for the whole page.
 
 // A word that is on two lines although, set on one line, it needs no more than `share` of the frame's content width.
 // The existing word-integrity check excuses any word wider than its nearest block. This one does not excuse a
@@ -35,9 +36,9 @@ export const splitWords = (page, frame = null, share = 0.6) => page.evaluate(({ 
 }, { selector: frame, share });
 
 // Boxes that reach past the frame's right edge and are not inside a scroller the component declares.
-export const escapes = (page, frame) => page.evaluate((selector) => {
-  const box = document.querySelector(selector);
-  const limit = box.getBoundingClientRect().right + 1;
+export const escapes = (page, frame = null) => page.evaluate((selector) => {
+  const box = selector ? document.querySelector(selector) : document.body;
+  const limit = (selector ? box.getBoundingClientRect().right : document.documentElement.clientWidth) + 1;
   const scrolls = (element) => /auto|scroll/.test(getComputedStyle(element).overflowX);
   const insideScroller = (element) => { for (let parent = element.parentElement; parent && parent !== box; parent = parent.parentElement) if (scrolls(parent)) return true; return false; };
   const describe = (element) => element.tagName.toLowerCase() + Array.from(element.classList).slice(0, 1).map((name) => "." + name).join("");

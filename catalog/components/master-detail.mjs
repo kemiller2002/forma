@@ -122,6 +122,7 @@ export default {
       "data-forma-narrow": "On the root, `single` shows one pane at a time below 48rem instead of a strip of records above the detail.",
       "data-forma-view": "With `data-forma-narrow=\"single\"`: `detail` shows the detail pane; anything else, or no attribute, shows the list. The application sets it.",
       "forma-master-detail__back": "A link or button at the top of the detail pane that returns to the list. Visible only in the single-pane narrow layout.",
+      "--forma-master-detail-back": "Set by Forma on the detail pane in the single-pane narrow layout; the back link reads it for its display. Not for authors to set.",
       "forma-master-detail": "Root two-column grid with a border and a 22rem minimum height.",
       "forma-master-detail__master": "The record list, normally a `nav` of links. Each direct link is a row; a `span` inside it is the secondary line.",
       "forma-master-detail__detail": "The selected record region. Padded and allowed to shrink."

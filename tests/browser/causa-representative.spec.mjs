@@ -21,7 +21,7 @@ const VIEWPORTS = [
 // query, so page-level 200% text at iPad portrait width leaves them wider than
 // their region. The same class as the alert component's viewport-based stacking (known issue). These
 // regions must still fail here, so a fix is noticed.
-const KNOWN_LIMITATIONS = { "iPad portrait|200% text": ["dashboard", "inspector", "operation"] };
+const KNOWN_LIMITATIONS = {};
 
 for (const viewport of VIEWPORTS) {
   for (const [label, css] of [["default text", null], ["200% text", "html { font-size: 200%; }"]]) {

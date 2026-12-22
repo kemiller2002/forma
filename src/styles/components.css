@@ -2644,7 +2644,10 @@
     .forma-segment {
       flex: 1 1 min(10rem, 100%);
     }
+  }
 
+  /* Overlays are sized against the viewport, so these stay viewport rules and get no region twin. */
+  @media (width < 48rem) { /* forma:viewport-only */
     .forma-popover,
     .forma-menu {
       max-inline-size: calc(100vw - 1rem);
@@ -6400,6 +6403,13 @@
   .forma-table > caption,
   .forma-table :is(th, td),
   .forma-table :is(th, td) .forma-status-lozenge { overflow-wrap: break-word; }
+  /*
+   * Where a table sits in a declared scroller, its cells keep whole words and the table scrolls. Text elements
+   * break anywhere by default so that a long token cannot escape a box with no other way out; a scroller is
+   * another way out, and a cell that may break anywhere gives its width away and splits short words instead.
+   */
+  :is(.forma-bounded-overflow, .forma-data-grid, .forma-table-region) :is(th, td, caption),
+  :is(.forma-bounded-overflow, .forma-data-grid, .forma-table-region) :is(th, td) :is(.forma-status-lozenge, .forma-identifier, .forma-critical-value, a, button, time, span, strong) { overflow-wrap: break-word; }
 
   .forma-table > caption {
     padding: var(--forma-primitive-space-3, 0.75rem);
@@ -7389,7 +7399,8 @@
 
   /* Master-detail: one pane at a time when narrow. The application (or a
      binding) sets data-forma-view to say which pane is on screen. */
-  .forma-master-detail__back { display: none; }
+  /* The detail pane is a region, so the back link reads a property the pane sets and not a width rule of its own. */
+  .forma-master-detail__back { display: var(--forma-master-detail-back, none); margin-block-end: var(--forma-primitive-space-3, 0.75rem); }
   @media (width < 48rem) {
     .forma-master-detail[data-forma-narrow="single"] > .forma-master-detail__master {
       display: block;
@@ -7399,10 +7410,7 @@
     .forma-master-detail[data-forma-narrow="single"] > .forma-master-detail__master a { flex: none; }
     .forma-master-detail[data-forma-narrow="single"][data-forma-view="detail"] > .forma-master-detail__master,
     .forma-master-detail[data-forma-narrow="single"]:not([data-forma-view="detail"]) > .forma-master-detail__detail { display: none; }
-    .forma-master-detail[data-forma-narrow="single"] .forma-master-detail__back {
-      display: inline-flex;
-      margin-block-end: var(--forma-primitive-space-3, 0.75rem);
-    }
+    .forma-master-detail[data-forma-narrow="single"] > .forma-master-detail__detail { --forma-master-detail-back: inline-flex; }
   }
 
   /* Button stepper: two buttons around a value the application owns. */

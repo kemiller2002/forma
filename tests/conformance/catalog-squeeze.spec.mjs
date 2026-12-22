@@ -15,7 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { loadCatalog } from "../../tools/catalog/load.mjs";
 import { wrapTag } from "../../tools/catalog/html.mjs";
-import { clippedText, escapes, splitWords } from "./squeeze-measures.mjs";
+import { clippedText, escapes, splitWords } from "../../tools/render-check/measures.mjs";
 
 const catalog = await loadCatalog(process.cwd());
 const baselineFile = path.join(process.cwd(), "tests", "conformance", "squeeze-baseline.json");
@@ -39,11 +39,12 @@ const FONTS = ['"Manrope"', '"IBM Plex Mono"', '"Newsreader"'].map((family, inde
 const BASE_DOCUMENT = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/site-dist/assets/forma.css">
-<style>${FONTS} body { margin: 0; padding: 12px; } #frame { box-sizing: border-box; }</style></head><body><div id="frame"></div></body></html>`;
+<style>${FONTS} body { margin: 0; padding: 12px; }</style></head><body><div class="forma-grid" id="column"><div id="frame"></div></div></body></html>`;
 
 const render = (page, html, column) => page.evaluate(({ markup, width }) => {
+  // The column is a real Forma slot: one cell of a forma-grid whose single track is the width under test.
   const frame = document.getElementById("frame");
-  frame.style.inlineSize = width ? `${width}px` : "";
+  document.getElementById("column").style.gridTemplateColumns = width ? `${width}px` : "minmax(0, 1fr)";
   frame.innerHTML = markup;
   window.scrollTo(0, 0);
 }, { markup: html, width: column });
