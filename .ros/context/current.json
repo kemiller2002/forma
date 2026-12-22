@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "b14830da13018efc23798b40",
-        "recordedAt": "2026-12-22T13:33:13.000Z",
+        "id": "fc8bdb1588c8d4ab27616b6e",
+        "recordedAt": "2026-12-22T14:28:54.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "fab52d799231f0f4b953681295d197935e0c9f8b",
+        "commit": "ca89213932479190642a5f07805e91334368bb4f",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "fab52d799231f0f4b953681295d197935e0c9f8b",
-        "summary": "Fixed two Forma gaps found by the Aevor start-up rebuild (mode banner component; declared reload button for apps whose address carries state), Aevor rebuild now 0 checker errors and 44 of 45 Aevor tests. First layout-family contract slice: format, nine model definitions, 33-family mapping, LAY-EDITORIAL-NARRATIVE v1 with checker rules P060-P067 and tests. Local: Chromium 1665 passed (before the last start-up and layout changes), conformance 1036 passed on the final state, unit suites pass.",
-        "nextAction": "Confirm CI; qualification record format and independent holdout for the editorial narrative; confirm specimen reading with owner; next family (sectioned form).",
+        "remoteCommit": "ca89213932479190642a5f07805e91334368bb4f",
+        "summary": "All 34 layout specimens given real bindings and pass the checker (owner decision); checker corrected for the character grid reset key. FCR-R125 to R132 taken into RQ-FORMA-2026-A005 0.4.0 through Praxis intake with a first reading and one measured raw-HTML probe. Local: Chromium 1665 passed, conformance 1036 passed, unit suites pass.",
+        "nextAction": "Confirm CI. Owner to choose: strict-profile decision record and first strict slice (editorial), or qualification record and holdout for the editorial contract first.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
