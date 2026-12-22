@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -91,4 +91,14 @@ test("a finding names the contract, the place and a correction", () => {
   assert.equal(finding.contract, "layout-family/LAY-EDITORIAL-NARRATIVE@1");
   assert.ok(finding.line > 1 && finding.fix.length > 0, JSON.stringify(finding));
   assert.equal(typeof report, "object");
+});
+
+test("every catalog layout specimen passes the checker as a page: real bindings, no dead action, no dangling reference", () => {
+  const dir = path.join(root, "catalog/specimens");
+  const failing = readdirSync(dir)
+    .filter(file => /^LAY-.*\.html$/.test(file))
+    .map(file => [file, check(readFileSync(path.join(dir, file), "utf8").trim())])
+    .filter(([, result]) => result.code !== 0 || result.errors.length > 0)
+    .map(([file, result]) => `${file}: ${result.errors.map(e => `${e.id} ${e.message}`).join("; ")}`);
+  assert.deepEqual(failing, []);
 });

@@ -2,7 +2,7 @@
 id: RQ-FORMA-2026-A005
 title: Forma compiler readiness and presentation enforcement
 status: draft
-version: 0.3.0
+version: 0.4.0
 owners:
   - design-system
 created: 2026-12-21
@@ -14,7 +14,7 @@ related_documents:
   - experiments/FCR-001/REPORT.md
   - experiments/FCR-002/REPORT.md
 tags: [compiler-readiness, presentation-enforcement, validation, limen, migration]
-derived_from: [INPUT-624986c6b298719e, INPUT-4a419c7372f52526, INPUT-680bf78dbaecfe60, INPUT-2d7f4389b1b32d38, INPUT-2479d86c4b592d58, INPUT-9f130bb6df0c1e76, INPUT-ce8745a77eb12941, INPUT-0e38a0edde107dc7]
+derived_from: [INPUT-624986c6b298719e, INPUT-4a419c7372f52526, INPUT-680bf78dbaecfe60, INPUT-2d7f4389b1b32d38, INPUT-2479d86c4b592d58, INPUT-9f130bb6df0c1e76, INPUT-ce8745a77eb12941, INPUT-0e38a0edde107dc7, INPUT-01aa65b5b85349fc]
 provenance:
   contributions:
     EXE-20261221T075931775Z-92b80d44:
@@ -39,6 +39,7 @@ provenance:
     EXE-20261221T172100257Z-b76aca32:
       operations: [modified]
       at: 2026-12-22T12:37:38.000Z
+      last: 2026-12-22T14:22:58.167Z
       actor:
         kind: agent
         id: anthropic/claude-code
@@ -220,9 +221,9 @@ These explicitly extend FCR-R07/R21/R23/R28/R29/R39/R40–R46. Preserve the init
 
 For each test, record exact scope and intended design, source and dependency pins, authoring arm, mock data, screenshots and browser/runtime results, visual assessment, reused primitive/composition map, local style count and exceptions, diagnostic findings, effort/tokens when observed and next actions. Reuse existing repo fixtures (Forma Studio, HelixNote, Aevor Virtual, Signal, Folio and additional maintained consumers identified through inventory); synthetic holdouts must be distinct from training/tuning fixtures. Select risk-based representative samples before expanding to full migration inventory. Include mobile/desktop, enlarged text, long/missing content and meaningful states. Preserve approved designs and avoid expanding initial implementation while the current experiment is running. Apply the broader gate to subsequent readiness/rollout decision, not to interrupt or invalidate the existing bounded trials.
 
-## Owner-approved amendments FCR-R51 to FCR-R124 (source intake of 2026-12-21 and 2026-12-22)
+## Owner-approved amendments FCR-R51 to FCR-R132 (source intake of 2026-12-21 and 2026-12-22)
 
-Six owner documents, taken in through the Praxis inbox on 2026-12-22 and preserved verbatim below, in requirement order. They were captured on intake PR #235 (commit `5591c21`). Taking them into this record does not mean any requirement is addressed, and it authorizes no merge, release, certification or rollout; each document states its own authority and limits. The fifth is an assessment and pilot plan, kept as source evidence, not as requirements. Work against R85 to R116 so far is mapped in `experiments/breadth/FCR-R85-R116-MAPPING.md`; R117 to R124 are reconciled with Visual Engineering's questions in `experiments/breadth/FCR-R117-R124-RECONCILIATION.md`.
+Seven owner documents (the seventh, FCR-R125 to R132, from commit `56af9fa`), taken in through the Praxis inbox on 2026-12-22 and preserved verbatim below, in requirement order. They were captured on intake PR #235 (commit `5591c21`). Taking them into this record does not mean any requirement is addressed, and it authorizes no merge, release, certification or rollout; each document states its own authority and limits. The fifth is an assessment and pilot plan, kept as source evidence, not as requirements. Work against R85 to R116 so far is mapped in `experiments/breadth/FCR-R85-R116-MAPPING.md`; R117 to R124 are reconciled with Visual Engineering's questions in `experiments/breadth/FCR-R117-R124-RECONCILIATION.md`.
 
 <!-- Verbatim from .praxis/inbox/documents/2026-12-21-forma-lifecycle-productivity-and-quality-amendment.md (headings lowered one level; nothing else changed). -->
 ## Forma compiler readiness: lifecycle productivity, quality and interoperability amendment
@@ -532,6 +533,43 @@ The following common tasks have no dedicated named family in the 33-family catal
 | Print documents | Folio independent gate | Do not count paper layouts as Forma browser qualification |
 
 Prefer calendar, conversation, gallery, and common account/collection flows for evaluation after foundational qualification. Commercial, map and media playback should be prioritized by consumer demand. No broad migration, release or competing implementation authorized. Coordinate with active PR #234 and PR #232; use Praxis claim/derive/complete and approved work allocation before implementation. No tests or source changes claimed by this amendment.
+
+<!-- Verbatim from .praxis/inbox/documents/2026-12-22-forma-component-first-authoring-enforcement.md (headings lowered one level; nothing else changed). -->
+## Forma mandatory component-first authoring and anti-bypass enforcement
+
+Date: 2026-12-22.
+Authority: Kevin Miller approved stricter component-first enforcement after identifying the risk that an agent could recreate Forma controls and layouts with permitted native HTML instead of using the components. Approved source direction pending canonical Praxis reconciliation. This is not implementation or certification.
+Parent: RQ-FORMA-2026-A005, DF-FORMA-2026-0005; extends FCR-R05, R07–R08, R105–R124. Reconcile mandatory validation and optional composition guidance: no mandatory migration of existing consumers, but a page claiming the new strict authoring profile cannot use the legacy permissive authoring route as an escape hatch.
+
+### Current evidence
+
+Inspected exact candidate PR #234 at ef1537c59f490d341137b9105d9cf337b1a75968:
+- tools/Presentation/Expand.fs native allowlist has 68 element names including div, span, section, form, input, button, table, nav. It rejects page-authored class and data-forma-* attributes (FORMA-C001) and unrecognized native/composition names (FORMA-C002). Trusted library bodies can emit native markup. There is no general component-origin constraint in this allowlist.
+- tools/Presentation/Validate.fs checks registered classes, attributes, assets, semantics, Limen bindings and declared layout claims; it does not generally enforce an exhaustive HTML allowlist or require that every component originated from a composition.
+- docs/LAYOUT-CONTRACTS.md: the first enforced editorial family contract is experimental, rules FORMA-P060 to P067; a bare data-layout-id emits information and does not enforce the contract. Other 32 family contracts remain absent at this SHA.
+- experiments/breadth/FCR-R117-R124-RECONCILIATION.md records prior intake FCR-R51 to R124 reconciled on candidate branch, not merged to main.
+These are source-review observations, not newly executed exploit tests or proof that arbitrary HTML bypasses every gate.
+
+### Requirements
+
+- **FCR-R125 — Strict component-first profile.** Define a versioned strict authoring profile of the existing F# compiler, with a pinned semantic-slot policy. Layouts, components, shells, navigation, form controls, actions, tables, data grids, and other governed UI structures must originate from approved versioned Forma compositions or approved domain extensions. Reject arbitrary raw construction even if it has no classes, valid HTML, or acceptable appearance. Existing HTML validation remains a compatibility/audit mode with a clearly different claim; it cannot satisfy strict qualification merely by passing. Preserve previous interfaces with an explicit compatibility/migration decision, not a silent weakening.
+- **FCR-R126 — Slot-specific native element grammar.** Native HTML is permitted only by an explicit, versioned content-slot grammar: e.g., paragraphs, emphasis, headings where the layout allows them, links for prose navigation, code, and lists inside editorial content. Distinguish prose and data from UI controls (e.g. a prose link is not a toolbar action; a content list is not navigation or a card grid). Generic div/span, native controls, tables, layout landmarks and interactive elements are denied outside their specific approved contexts; unclassified elements, attributes, nesting, unknown slots and ambiguous usage fail closed. Document exact allowed sets and reasons; do not unnecessarily forbid semantic text or destroy Markdown usability.
+- **FCR-R127 — Mandatory structural and origin checks.** Require a versioned layout claim for strict layout pages, validate parent/child roles, cardinalities, permitted combinations, composition lineage and region/slot ownership. Prove source-origin before expansion, validate generated output again, and bind it to source, registry, library, policy and compiler pins. Unknown/missing claims or insufficient origin evidence fail strict verification; a generated HTML page cannot gain strict status by adding a class or claiming a family after the fact.
+- **FCR-R128 — Governed composition and extension authority.** Approved, pinned library entries may emit the semantic HTML and registered classes required by their contracts. Page authors/agents cannot declare an ad hoc trusted library, inline a composition, shadow a canonical name, inject HTML via parameters/slots or silently extend the registry. New reusable compositions and legitimate domain extensions require explicit scoped approval, review, test evidence, compatible version and revocation/expiry where applicable. A capability gap is a diagnostic and backlog candidate, not permission to recreate the component.
+- **FCR-R129 — End-to-end non-bypassable build gate.** Strictly qualified consumers must require both strict source validation and final output validation for every route, including F#-generated fragments, Markdown/raw HTML, includes, templates, dynamic bindings and Studio exports. Fail closed on missing/stale/incorrectly pinned evidence, unapproved files, alternate build paths and direct edits to output, and preserve the gate during CI/package upgrades. Gate changes cannot silently switch to a permissive profile; respect branch protections. Keep behavior in application/Limen and output semantic HTML with no new browser runtime. This is presentation assurance, not a claim of complete HTML security sanitization.
+- **FCR-R130 — Adversarial compiler verification.** Add repeatable negative fixtures and independent agent trials deliberately rebuilding native buttons/inputs/forms, navigation, cards, tables, grids and list-based replicas with raw div/span/section; include nested slots, raw Markdown/HTML injection, unapproved libraries, aliases, mixed permitted/disallowed content, missing layout versions, forged/stale output, and intentional use of the compatibility validator. Each must fail strict verification with stable diagnostic and actionable remedy, while positive prose, approved compositions, real bindings, content tables where explicitly permitted, and approved extensions succeed. Run existing legacy compatibility tests to prevent inadvertent reclassification. Do not claim an arbitrary visual-equivalence detector; enforce a structural/provenance grammar.
+- **FCR-R131 — Authoring ergonomics and capability discovery.** Provide the permitted layout/component/slot choices and supported parameters in the pinned registry, CLI and Studio; give an agent the smallest correct composition example and explain unsupported requests. Measure effect on correction count, authoring/context cost, successful task outcomes and visual quality against validation-only and unrestricted controls. If common requirements are denied, add a governed reusable capability after evidence, not a blanket raw-HTML exception.
+- **FCR-R132 — Scoped adoption and qualification pilot.** After the strict profile and tests are ready, independently rebuild representative editorial/marketing pages (candidate personal static site kemiller2002/kemiller2002.github.io) using the compiler; separately exercise the mixed Aevor pilot boundary. Preserve the site's F# pipeline, routes, metadata, Markdown, checksums and styling intent; include actual content-generated routes and explicit negative tests for component recreation. Measure original vs strict compiled design and behavior, not just error count. No consumer changes, deployment, release or broad rollout without established gates and approval.
+
+### Implementation sequence
+
+1. Reconcile through Praxis with FCR-R05 and existing decision DF-FORMA-2026-0005; coordinate with active WI-0095/PR #234. Define distinct legacy validation and strict source profile semantics, registry/slot schema and diagnostics, trust boundary and provenance.
+2. Implement in the existing F# presentation tool, reusing the editorial layout contract and approved compositions. First contract is editorial: prose can be freely expressed in a defined content slot; page shell, navigation, layout, action and other component slots are composition-only. Prove strict rejection using adversarial fixtures before any certification claim.
+3. Extend to sectioned forms and common application patterns with actual Limen/F# event tests and responsive, accessible, cross-browser rendering. Preserve the old profile's tests and make explicit migration decisions.
+4. Run independent adversarial authoring trials and a bounded personal static site experiment, using exact pinned source and final output. Record missing components as gaps. Accept only evidence-backed distinct family/variant scope and then evaluate Studio enforcement.
+5. Existing experiment readiness, approval, CI, release, dependency and deployment gates remain in force. No competing compiler implementation or production mutation.
+
+Source intake INPUT-01aa65b5b85349fc (intake PR #235 at `56af9fa`), taken in on 2026-12-22. FCR-R125 to R132 are not yet reconciled with FCR-R05 or DF-FORMA-2026-0005 and none is marked addressed.
 
 ## Experiment and implementation order
 

@@ -1,0 +1,58 @@
+{
+  "schema": "praxis.inbox-claim/1",
+  "claimId": "INPUT-01aa65b5b85349fc",
+  "state": "claimed",
+  "source": {
+    "path": ".praxis/inbox/documents/2026-12-22-forma-component-first-authoring-enforcement.md",
+    "fileName": "2026-12-22-forma-component-first-authoring-enforcement.md",
+    "sha256": "46bb2c78cf887f13a874c9c0f23c8a39e6636a35adde5b805648002c9e61f7a7",
+    "size": 8774
+  },
+  "claimedAt": "2026-12-22T14:22:42.816Z",
+  "claimant": {
+    "kind": "agent",
+    "id": "anthropic/claude-code",
+    "provider": "anthropic",
+    "model": "unknown",
+    "runtime": "claude-code"
+  },
+  "executionId": null,
+  "derivations": [
+    {
+      "kind": "requirement",
+      "targetKind": "artifact",
+      "target": "RQ-FORMA-2026-A005",
+      "summary": "FCR-R125 to R132 (strict component-first authoring profile, slot grammar, origin checks, governed libraries, end-to-end gate, adversarial verification, ergonomics, scoped pilot) appended verbatim to RQ-FORMA-2026-A005 0.4.0; not reconciled, none addressed",
+      "locator": null,
+      "recordedAt": "2026-12-22T14:23:29.090Z",
+      "actor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "executionId": null
+    },
+    {
+      "kind": "evidence",
+      "targetKind": "path",
+      "target": "experiments/breadth/FCR-R125-R132-RECONCILIATION.md",
+      "summary": "First reading of FCR-R125 to R132 against the branch: what exists, what is missing, relation to DF-FORMA-2026-0005, proposed first slice",
+      "locator": null,
+      "recordedAt": "2026-12-22T14:23:29.536Z",
+      "actor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "executionId": null
+    }
+  ],
+  "noDerivationReason": null,
+  "closedAt": null,
+  "releaseReason": null,
+  "rejectionReason": null
+}

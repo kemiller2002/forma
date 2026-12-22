@@ -40,7 +40,7 @@ The checker (`tools/Presentation`, `Layout.fs`) reads the claim, finds the contr
 ## What does not exist yet
 
 - A qualification record format and an independent holdout (FCR-R121). Until then the contract's status is `experimental`.
-- Contracts for the other 32 families. Of the 34 catalog specimens, the editorial narrative now claims its contract; the rest carry a bare `data-layout-id`.
+- Contracts for the other 32 families. Of the 34 catalog specimens, the editorial narrative claims its contract; the rest carry a bare `data-layout-id`. All 34 have real bindings and pass the checker as pages with no error (`tests/layout-family.test.mjs`), by owner decision of 2026-12-22.
 - Rendered invariants bound to a family (the gate runs the same measures on every page).
 - A second brand run, and Firefox and WebKit.
 - The form design contract (`forma.design` 1.0.0) is untouched and not yet related to `LAY-FORM-SECTIONED`.

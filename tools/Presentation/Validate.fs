@@ -296,6 +296,9 @@ let private semanticFindings (doc: Document) (scope: Scope) (el: Element) : Diag
         match el.Tag with
         | "a" when not bound && not reloads && (attr "href" el |> Option.forall (fun h -> h.Trim() = "" || h.Trim() = "#")) ->
             [ finding "FORMA-P024" Error el.Origin scope.Path "forma/action-outcomes" "Link has no destination." "Give it an href, or use a button bound with data-event." ]
+        // A character-grid key names its action for the host (patterns/character-grid.html); the registry
+        // holds the legal values, so an unknown one is already refused (FORMA-P011).
+        | "button" when List.contains "forma-character-grid__key" (classes el) && has "data-forma-action" el -> []
         | "button" when not bound && not hostReloads ->
             let kind = attr "type" el |> Option.defaultValue "submit"
             if scope.InForm && (kind = "submit" || kind = "reset") then []

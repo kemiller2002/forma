@@ -220,7 +220,8 @@
       "INPUT-2479d86c4b592d58",
       "INPUT-9f130bb6df0c1e76",
       "INPUT-ce8745a77eb12941",
-      "INPUT-0e38a0edde107dc7"
+      "INPUT-0e38a0edde107dc7",
+      "INPUT-01aa65b5b85349fc"
     ],
     "id": "RQ-FORMA-2026-A005",
     "owners": [
@@ -265,6 +266,7 @@
             "runtime": "claude-code"
           },
           "at": "2026-12-22T12:37:38.000Z",
+          "last": "2026-12-22T14:22:58.167Z",
           "operations": [
             "modified"
           ],
@@ -289,6 +291,6 @@
     ],
     "title": "Forma compiler readiness and presentation enforcement",
     "updated": "2026-12-22",
-    "version": "0.3.0"
+    "version": "0.4.0"
   }
 ]
