@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "7b0c84b5cd4f830000d17645",
-        "recordedAt": "2026-12-21T23:35:48.000Z",
+        "id": "50c70bf6e6677e1a1b998d3b",
+        "recordedAt": "2026-12-22T02:09:29.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "4b493932aed5f086774ebf1c9c3d430bb7e91401",
+        "commit": "f6e12051970572b0c056b1ac6b582fce6caf3b76",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "4b493932aed5f086774ebf1c9c3d430bb7e91401",
-        "summary": "Holdout round 5 run and recorded on Forma frozen at d817d2e: 2 of 10 main trials pass with gaps, 8 fail; 5 of 10 round-4 defects seen again, 19 new defects, 13 missing components; registered rule gives not converging. Checker passes page-level keys used inside a repeated item (3 pages broken at run time).",
-        "nextAction": "Owner decision on the approach (continue fixing, narrow to supported page kinds, or move to compiled source). Independent of that: add key-scope checking to the checker, fix the five recurring defects, and report the Limen nested-list and negation limits to its owner.",
+        "remoteCommit": "f6e12051970572b0c056b1ac6b582fce6caf3b76",
+        "summary": "After round 5: checker key-scope rule (FORMA-P035), rendered gate (tools/render-check, ./forma-render in the kit), layout regions with generated container twins, narrow tier, catalog squeeze sweep (81 to 32 failing components). Chromium 1659 and conformance 1030 pass. Record: experiments/breadth/results/round-5/AFTER-FIXES.md.",
+        "nextAction": "Confirm CI (WebKit, Firefox) on the region styles; clear the 32 baseline entries; resolve the tile-row conflict with the owner; re-verify Studio and HelixNote against regions; propose generated composites; then a round 6 with the rendered gate and two authors per brief.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
