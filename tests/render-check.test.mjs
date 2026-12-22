@@ -29,3 +29,17 @@ test("a text size that is not the one named is a blocking finding that states th
   assert.equal(scaleMismatch(36, 2, 18), null);
   assert.equal(scaleMismatch(18, 2, 18).kind, "blocked");
 });
+
+test("contrast is the WCAG ratio, judged against the size of the text", async () => {
+  const { contrastFindings, contrastRatio, requiredRatio } = await import("../tools/render-check/measures.mjs");
+  assert.equal(contrastRatio([0, 0, 0], [255, 255, 255]), 21);
+  assert.equal(contrastRatio([255, 255, 255], [0, 0, 0]), 21);
+  assert.equal(contrastRatio([120, 120, 120], [120, 120, 120]), 1);
+  // #767676 on white is the well-known 4.54:1 boundary grey.
+  assert.equal(contrastRatio([118, 118, 118], [255, 255, 255]).toFixed(2), "4.54");
+  assert.deepEqual([{ size: 16, bold: false }, { size: 24, bold: false }, { size: 19, bold: true }, { size: 18, bold: true }].map(requiredRatio), [4.5, 3, 3, 4.5]);
+  const sample = (text, size) => ({ where: "a.forma-button", words: "Create a room", size, bold: false, text, behind: [255, 255, 255] });
+  assert.deepEqual(contrastFindings([sample([118, 118, 118], 16), sample([0, 0, 0], 16), sample([130, 130, 130], 24)]), []);
+  assert.deepEqual(contrastFindings([sample([150, 150, 150], 16), sample([150, 150, 150], 16)]),
+    ['a.forma-button "Create a room" is 2.96:1 against its background; text this size needs 4.5:1']);
+});

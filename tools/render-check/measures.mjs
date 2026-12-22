@@ -85,3 +85,112 @@ export const clippedText = (page, frame = null) => page.evaluate((selector) => {
     .filter((entry, index, all) => all.indexOf(entry) === index)
     .slice(0, 8);
 }, frame);
+
+// Pure. WCAG 2 relative luminance of an sRGB colour given as [r, g, b] in 0..255.
+export const luminance = rgb => {
+  const [r, g, b] = rgb.map(value => value / 255).map(value => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+// Pure. WCAG 2 contrast ratio of two sRGB colours, 1 to 21.
+export const contrastRatio = (one, other) => {
+  const [light, dark] = [luminance(one), luminance(other)].sort((a, b) => b - a);
+  return (light + 0.05) / (dark + 0.05);
+};
+
+// Pure. The ratio WCAG 1.4.3 asks of text this size: 3 for large text (24px, or 18.66px bold), else 4.5.
+export const requiredRatio = ({ size, bold }) => (size >= 24 || (bold && size >= 18.66) ? 3 : 4.5);
+
+// Pure. The samples whose text does not reach its required ratio.
+export const failingContrast = samples => samples
+  .map(sample => ({ ...sample, ratio: contrastRatio(sample.text, sample.behind), needed: requiredRatio(sample) }))
+  .filter(sample => sample.ratio < sample.needed);
+
+// Pure. The samples whose text does not reach its required ratio, as findings.
+export const contrastFindings = samples => failingContrast(samples)
+  .map(sample => `${sample.where} "${sample.words}" is ${sample.ratio.toFixed(2)}:1 against its background; text this size needs ${sample.needed}:1`)
+  .filter((entry, index, all) => all.indexOf(entry) === index)
+  .slice(0, 12);
+
+// The colour of each visible piece of text and of what is painted behind it. The colours are composed in a
+// canvas, so any CSS colour syntax and any stack of translucent backgrounds resolves to what the browser paints.
+// Not measured, and so never reported: text over a background image or gradient, text in a disabled control
+// (WCAG exempts it), text under an ancestor that is not fully opaque, placeholder text, and text whose colour
+// is fully transparent (a component that hides a character to draw a replacement over it).
+export const textColours = (page, frame = null) => page.evaluate((selector) => {
+  const root = selector ? document.querySelector(selector) : document.body;
+  const canvas = Object.assign(document.createElement("canvas"), { width: 1, height: 1 });
+  const paint = canvas.getContext("2d", { willReadFrequently: true });
+  const painted = (colours) => {
+    paint.fillStyle = "#fff";
+    paint.fillRect(0, 0, 1, 1);
+    colours.forEach((colour) => { paint.fillStyle = colour; paint.fillRect(0, 0, 1, 1); });
+    return Array.from(paint.getImageData(0, 0, 1, 1).data.slice(0, 3));
+  };
+  const chain = (element) => { const list = []; for (let node = element; node; node = node.parentElement) list.unshift(node); return list; };
+  const describe = (element) => element.tagName.toLowerCase() + Array.from(element.classList).slice(0, 1).map((name) => "." + name).join("");
+  const ownText = (element) => Array.from(element.childNodes).filter((node) => node.nodeType === 3).map((node) => node.data.trim()).filter(Boolean).join(" ");
+  return Array.from(root.querySelectorAll("*"))
+    .filter((element) => element.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && ownText(element) !== "")
+    .filter((element) => { const rect = element.getBoundingClientRect(); return rect.width > 1 && rect.height > 1; })
+    .filter((element) => !element.closest(":disabled, [aria-disabled='true'], [inert]"))
+    .flatMap((element) => {
+      const ancestors = chain(element).map((node) => getComputedStyle(node));
+      if (ancestors.some((style) => style.backgroundImage !== "none" || Number(style.opacity) < 1)) return [];
+      const style = ancestors.at(-1);
+      const backgrounds = ancestors.map((entry) => entry.backgroundColor);
+      paint.clearRect(0, 0, 1, 1);
+      paint.fillStyle = style.color;
+      paint.fillRect(0, 0, 1, 1);
+      if (paint.getImageData(0, 0, 1, 1).data[3] === 0) return [];
+      const range = document.createRange();
+      range.selectNodeContents(Array.from(element.childNodes).find((node) => node.nodeType === 3 && node.data.trim() !== ""));
+      const rect = Array.from(range.getClientRects()).find((box) => box.width > 1 && box.height > 1);
+      if (!rect) return [];
+      return [{ where: describe(element), words: ownText(element).slice(0, 30), size: parseFloat(style.fontSize), bold: Number(style.fontWeight) >= 700,
+        colour: style.color, box: { x: rect.x + scrollX, y: rect.y + scrollY, width: rect.width, height: rect.height },
+        behind: painted(backgrounds), text: painted([...backgrounds, style.color]) }];
+    });
+}, frame);
+
+// The colour the browser really paints behind a piece of text: the page is photographed with all text made
+// transparent, and the most common colour in the text's box is taken. This sees what ancestor backgrounds do
+// not: a background drawn by a pseudo-element or by a positioned sibling. Returns null where no picture can be
+// taken (the text is outside the page).
+const paintedBehind = async (page, sample) => {
+  const shot = await page.screenshot({ fullPage: true, clip: sample.box, animations: "disabled", caret: "hide" }).catch(() => null);
+  return shot && page.evaluate(async ({ image, colour }) => {
+    const picture = await createImageBitmap(await (await fetch(`data:image/png;base64,${image}`)).blob());
+    const canvas = Object.assign(document.createElement("canvas"), { width: picture.width, height: picture.height });
+    const paint = canvas.getContext("2d", { willReadFrequently: true });
+    paint.drawImage(picture, 0, 0);
+    const pixels = paint.getImageData(0, 0, picture.width, picture.height).data;
+    const counts = new Map();
+    for (let at = 0; at < pixels.length; at += 4) { const key = `${pixels[at]},${pixels[at + 1]},${pixels[at + 2]}`; counts.set(key, (counts.get(key) ?? 0) + 1); }
+    const behind = [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0].split(",").map(Number);
+    const one = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d");
+    one.fillStyle = `rgb(${behind.join(" ")})`;
+    one.fillRect(0, 0, 1, 1);
+    one.fillStyle = colour;
+    one.fillRect(0, 0, 1, 1);
+    return { behind, text: Array.from(one.getImageData(0, 0, 1, 1).data.slice(0, 3)) };
+  }, { image: shot.toString("base64"), colour: sample.colour });
+};
+
+const HIDE_TEXT = "*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; transition: none !important; animation: none !important; }";
+
+// Low-contrast text as findings. Text is first judged against its ancestors' backgrounds; each piece that fails
+// is then judged again against the colour really painted behind it, so that a background drawn another way is
+// not reported as a failure.
+export const lowContrast = async (page, frame = null) => {
+  const suspects = failingContrast(await textColours(page, frame)).slice(0, 40);
+  if (suspects.length === 0) return [];
+  const hide = await page.addStyleTag({ content: HIDE_TEXT });
+  const confirmed = await suspects.reduce(async (earlier, sample) => {
+    const done = await earlier;
+    const seen = await paintedBehind(page, sample);
+    return seen ? [...done, { ...sample, ...seen }] : done;
+  }, Promise.resolve([]));
+  await hide.evaluate(node => node.remove());
+  return contrastFindings(confirmed);
+};

@@ -4,7 +4,9 @@
 //   - the kernel stops or reports a diagnostic (a binding to a key the state does not provide, for example);
 //   - the page scrolls sideways (the elements that cause it are named);
 //   - a word that fits its line is split across lines;
-//   - text is cut off by a box that hides its overflow.
+//   - text is cut off by a box that hides its overflow;
+//   - text does not reach WCAG 1.4.3 contrast against the colour painted behind it (text over an image or
+//     gradient, in a disabled control or under a translucent ancestor is not measured).
 // Each viewport's text size is verified in the page. Where it is not the size named, that viewport is reported
 // as blocked and not measured, and the gate fails.
 // The engine is a stand-in: each state file is returned as the projection. This shows that the page renders
@@ -16,7 +18,7 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
-import { clippedText, escapes, splitWords } from "./measures.mjs";
+import { clippedText, escapes, lowContrast, splitWords } from "./measures.mjs";
 
 const require = createRequire(import.meta.url);
 const playwright = () => ["playwright", "/opt/node-tools/node_modules/playwright"].reduce((found, id) => found ?? (() => { try { return require(id); } catch { return null; } })(), null);
@@ -111,7 +113,8 @@ const findingsFor = async (context, origin, variant) => {
     // Named only as the cause of sideways scrolling: an off-canvas panel or a clipped decoration is past the edge by design.
     ...(kernel.sideways > 1 ? (await escapes(page)).map(detail => ({ kind: "past the viewport", detail })) : []),
     ...(await splitWords(page)).map(detail => ({ kind: "split word", detail })),
-    ...(await clippedText(page)).map(detail => ({ kind: "cut-off text", detail }))
+    ...(await clippedText(page)).map(detail => ({ kind: "cut-off text", detail })),
+    ...(await lowContrast(page)).map(detail => ({ kind: "low contrast", detail }))
   ];
   await page.close();
   return found;
@@ -119,7 +122,7 @@ const findingsFor = async (context, origin, variant) => {
 
 // Pure: groups raw findings so that one defect seen in many states and viewports is one line.
 export const summarise = raw => {
-  const normal = detail => detail.replace(/\(\d+px\)/g, "").replace(/\d+px/g, "Npx");
+  const normal = detail => detail.replace(/\(\d+px\)/g, "").replace(/\d+px/g, "Npx").replace(/is [\d.]+:1/, "is N:1");
   const groups = raw.reduce((map, item) => {
     const key = `${item.kind}|${normal(item.detail)}`;
     const group = map.get(key) ?? { kind: item.kind, detail: item.detail, states: new Set(), variants: new Set() };

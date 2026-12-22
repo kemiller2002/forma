@@ -49,6 +49,10 @@ The owner saw the side-by-side images and accepted every difference below on 202
 - Screens are taller: 866 against 749 px for the landing screen at 390 px, 475 against 370 px for create.
 - A pale band shows above the page (the body background differs under Forma 2.0.0).
 
+## Since this report
+
+The invisible button label is now caught. The rendered gate measures text contrast (`tools/render-check/measures.mjs`, `lowContrast`), and `tests/browser/render-check-contrast.spec.mjs` reproduces this pilot's case: a consumer's unlayered `a { color }` on a Forma primary button is reported as 1.00:1. The measure was not run on the Aevor page itself, because the gate uses a stand-in engine and Aevor's page starts its own.
+
 ## Limits
 
 - One model authored the rebuild; no independent author, no blinded review.
