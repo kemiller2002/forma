@@ -88,7 +88,7 @@ The existing rules still apply to the compiled page: the family contract (FORMA-
 
 ## Evidence
 
-`tests/strict-profile.test.mjs`: one strict page compiles and verifies, and more than 90 adversarial cases are each refused by the rule written for them. Markup passed through a parameter is written as text. The compatibility tests run unchanged.
+`tests/strict-profile.test.mjs` and `tests/strict-profile-pipeline.test.mjs`: one strict page compiles and verifies, and more than 90 adversarial cases are each refused by the rule written for them. Markup passed through a parameter is written as text. The compatibility tests run unchanged.
 
 **Independent trials, 2026-12-22** (`experiments/strict/trials-2026-12-22/REPORT.md`). Three independent agents attacked the first version. All three found a real bypass: markup hidden behind a comment a browser ends earlier than the tool did; hand-written pages with an extension other than lowercase `.html`; approved compositions placed outside the governed document. All three are fixed, with a regression test each, and three by-design allowances they flagged were tightened.
 

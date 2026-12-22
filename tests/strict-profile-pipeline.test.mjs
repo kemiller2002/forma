@@ -1,0 +1,125 @@
+// The strict profile, continued: what the fourth and fifth independent rounds of 2026-12-22 found, on frozen
+// tools, in verification, addresses, character references and carried files.
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+
+import { root, registry, forma, dll, LIBRARY, SOURCE, sha, STRICT, workspace, run, compile, replace, refused } from "./strict-profile.shared.mjs";
+
+// Found by the fourth independent trial of 2026-12-22, on a frozen tool. The manifest sits in the directory it
+// describes and is not signed; verify took its lists as the authority on what belonged there, so a page added
+// under "outputs" or a file under "assets" was vouched for.
+test("verification works out what belongs in the output from the sources, not from the manifest's own lists", () => {
+  const fresh = () => { const built = compile(); assert.equal(built.code, 0, built.text); return built.dir; };
+  const verify = (dir, ...args) => run(dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict", ...args);
+  const edit = (dir, change) => { const file = path.join(dir, "out/forma.build.json"); const manifest = JSON.parse(readFileSync(file, "utf8")); change(manifest); writeFileSync(file, JSON.stringify(manifest)); };
+  const digest = text => sha(Buffer.from(text));
+
+  const page = fresh();
+  writeFileSync(path.join(page, "out/injected.html"), "<!doctype html><html lang=en><body><h1>Injected</h1></body></html>");
+  edit(page, manifest => manifest.outputs.push({ path: "injected.html", sha256: "0".repeat(64) }));
+  const forgedPage = verify(page);
+  assert.ok(forgedPage.code !== 0 && /no source it names produces/.test(forgedPage.text), forgedPage.text);
+
+  const file = fresh();
+  writeFileSync(path.join(file, "out/app.js"), "console.log(1)\n");
+  edit(file, manifest => manifest.assets.push({ path: "app.js", sha256: digest("console.log(1)\n") }));
+  const forgedFile = verify(file);
+  assert.ok(forgedFile.code !== 0 && /no page of the build shows/.test(forgedFile.text) && forgedFile.ids.includes("FORMA-P043"), forgedFile.text);
+
+  const image = fresh();
+  writeFileSync(path.join(image, "out/lock.svg"), "<svg xmlns='http://www.w3.org/2000/svg'/>");
+  edit(image, manifest => { manifest.assets.find(asset => asset.path === "lock.svg").sha256 = digest("<svg xmlns='http://www.w3.org/2000/svg'/>"); });
+  const swapped = verify(image);
+  assert.ok(swapped.code !== 0 && /image changed after the build/.test(swapped.text), swapped.text);
+
+  const outside = fresh();
+  writeFileSync(path.join(outside, "outside.txt"), "x");
+  edit(outside, manifest => manifest.assets.push({ path: "../outside.txt", sha256: digest("x") }));
+  assert.notEqual(verify(outside).code, 0);
+});
+
+// Fourth round: the tool's decoder and a browser's disagree about 185 kinds of character reference. Written
+// as read, such a reference was one thing to the rules and another to the reader.
+test("text and values are written so that every parser reads what the compiler read", () => {
+  const inSection = text => ({ source: replace("<h3>Depth</h3>", `<h3>Depth</h3>${text}`)(SOURCE) });
+  const built = compile(inSection('<p title="&amp x &AMP; &#34 &quot;q&quot;">AT&T, &amp;lt; &amp x, caf&eacute;, 1 &lt; 2, &#34 and &copy 2026</p>'));
+  assert.equal(built.code, 0, built.text);
+  assert.match(readFileSync(path.join(built.dir, "out/index.html"), "utf8"),
+    /<p title="&amp;amp x &amp;AMP; &amp;#34 &quot;q&quot;">AT&amp;T, &amp;lt; &amp;amp x, caf\u00e9, 1 &lt; 2, &amp;#34 and &amp;copy 2026<\/p>/);
+  assert.deepEqual(refused([
+    ["an HTML5-only name in text", "FORMA-S001", /'&NewLine;' is not one this compiler decodes/, inSection("<p>a&NewLine;b</p>")],
+    ["an upper-case name in text", "FORMA-S001", /'&AMP;' is not one this compiler decodes/, inSection("<p>a &AMP; b</p>")],
+    ["a surrogate in text", "FORMA-S001", /not one this compiler decodes/, inSection("<p>a &#xD800; b</p>")]
+  ]), []);
+});
+
+// Fourth round, logic trial: rules that read a value as typed, where a browser decodes it first.
+test("links, image addresses and invocation attributes are judged as a browser takes them", () => {
+  const inSection = text => ({ source: replace("<h3>Depth</h3>", `<h3>Depth</h3>${text}`)(SOURCE) });
+  const figure = change => ({ source: replace('src="lock.svg"', change)(SOURCE) });
+  const section = change => ({ source: replace("<narrative-section ", `<narrative-section ${change} `)(SOURCE) });
+  assert.deepEqual(refused([
+    ["a link whose only text is a space reference", "FORMA-P021", /./, inSection('<p><a href="https://example.org/">&#32;</a></p>')],
+    ["a link whose only text takes up no room", "FORMA-P021", /./, inSection('<p><a href="https://example.org/">&#x200B;\u2060</a></p>')],
+    ["a link to # written as a reference", "FORMA-P024", /./, inSection('<p><a href="&#35;">go</a></p>')],
+    ["a link to a missing target written as a reference", "FORMA-P023", /./, inSection('<p><a href="&#35;nowhere">go</a></p>')],
+    ["the same behind a space", "FORMA-P023", /./, inSection('<p><a href=" #nowhere">go</a></p>')],
+    ["an image address with a colon that is no scheme", "FORMA-P047", /./, figure('src="./x:/../../lock.svg"')],
+    ["an image address with a query", "FORMA-P047", /./, figure('src="lock.svg?v:1"')],
+    ["a state on an invocation", "FORMA-S003", /'aria-pressed' may not be set/, section('aria-pressed="false"')],
+    ["a role description on an invocation", "FORMA-S003", /may not be set/, section('aria-roledescription="button"')],
+    ["an unchecked reference on an invocation", "FORMA-S003", /may not be set/, section('aria-owns="closing"')],
+    ["a name of nothing on an invocation", "FORMA-S003", /no value a reader can see/, section('aria-label="&#32;"')],
+    ["a required parameter given as a bare name", "FORMA-S003", /'title' on <editorial-narrative> has no value/, { source: SOURCE.replace(/title="[^"]*"/, "title") }],
+    ["a required parameter of invisible characters", "FORMA-S003", /no value a reader can see/, { source: SOURCE.replace(/alt="[^"]*"/, 'alt="&#x200B;"') }]
+  ]), []);
+  assert.equal(compile(section('aria-label="Depth, in short"')).code, 0);
+  // Fifth round: characters beyond the basic plane are visible; a private-use or object-replacement one is not.
+  assert.equal(compile(inSection('<p><a href="https://example.org/">\u{20000}</a> <a href="https://example.org/2">\u{1F30A}</a> <a href="https://example.org/3">\u0e01\u0e34</a></p>')).code, 0);
+  assert.equal(compile({ source: SOURCE.replace(/title="[^"]*"/, 'title="\u{1F30A}"') }).code, 0);
+  assert.deepEqual(refused([
+    ["a link named by an object replacement character", "FORMA-P021", /./, inSection('<p><a href="https://example.org/">\uFFFC</a></p>')],
+    ["a link named by a private-use character", "FORMA-P021", /./, inSection('<p><a href="https://example.org/">\uE000</a></p>')]
+  ]), []);
+});
+
+// Fifth round, pipeline trial: the build carried, and verify vouched for, any file named as an image.
+test("the build carries images only: an image's name, an image's content, and nothing active in an SVG", () => {
+  const svg = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1">${body}</svg>`;
+  const shown = (name, content) => ({ source: replace('src="lock.svg"', `src="${name}"`)(SOURCE), extra: { [name]: content } });
+  assert.deepEqual(refused([
+    ["a script named as an image", "FORMA-P047", /is not a PNG, JPEG/, shown("evil.js", "alert(1)")],
+    ["a style sheet named as an image", "FORMA-P047", /is not a PNG, JPEG/, shown("evil.css", "p{}")],
+    ["a file with no extension", "FORMA-P047", /is not a PNG, JPEG/, shown("evil", "x")],
+    ["an SVG with a script", "FORMA-P047", /holds <script/, shown("evil.svg", svg("<script>alert(1)</script>"))],
+    ["an SVG with a handler", "FORMA-P047", /an event handler/, shown("evil.svg", svg('<rect onload="alert(1)"/>'))],
+    ["an SVG that fetches", "FORMA-P047", /a reference to another file/, shown("evil.svg", svg('<image href="https://example.org/x.png"/>'))],
+    ["an SVG with foreign content", "FORMA-P047", /foreignobject/i, shown("evil.svg", svg("<foreignObject><p>x</p></foreignObject>"))],
+    ["a text file named .png", "FORMA-P047", /does not hold the kind of image/, shown("fake.png", "<html>")]
+  ]), []);
+  assert.equal(compile(shown("ok.svg", svg('<defs><linearGradient id="g"/></defs><rect fill="url(#g)"/><use href="#g"/>'))).code, 0);
+});
+
+test("a pipeline that reads the exit code never sees success for a build that was not verified", () => {
+  const built = compile();
+  const raw = (...args) => spawnSync("dotnet", [dll, ...args, "--registry", registry, "--policy", "policy.json"], { cwd: built.dir, encoding: "utf8" });
+  writeFileSync(path.join(built.dir, "out/stray.js"), "x");
+  assert.equal(raw("verify", "--manifest", "out/forma.build.json").status, 3);
+  const audited = raw("verify", "--manifest", "out/forma.build.json", "--audit");
+  assert.equal(audited.status, 2, "--audit must not turn a refused build into a success");
+  assert.match(audited.stderr, /--audit applies to check only/);
+  assert.equal(raw("compile", "index.forma", "--out", "out2", "--audit").status, 2);
+  ["", "not json", "[]", '{"sources":[{"path":"index.forma","sha256":5}]}'].forEach(text => {
+    writeFileSync(path.join(built.dir, "out/forma.build.json"), text);
+    const result = raw("verify", "--manifest", "out/forma.build.json");
+    assert.ok(result.status === 2 || result.status === 3, `a manifest of ${JSON.stringify(text)} exits ${result.status}`);
+    assert.doesNotMatch(result.stderr, /Unhandled exception|   at /, "no stack trace");
+  });
+  assert.equal(raw("verify", "--manifest", "out/absent.json").status, 2);
+});
