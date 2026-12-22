@@ -1,0 +1,42 @@
+{
+  "schema": "praxis.inbox-claim/1",
+  "claimId": "INPUT-9f130bb6df0c1e76",
+  "state": "claimed",
+  "source": {
+    "path": ".praxis/inbox/documents/2026-12-22-forma-capability-based-certification-amendment.md",
+    "fileName": "2026-12-22-forma-capability-based-certification-amendment.md",
+    "sha256": "e23c55146f253d1329024f0f96e0e4e22df05dd68bf13077472d72e279650d20",
+    "size": 11892
+  },
+  "claimedAt": "2026-12-22T12:37:00.706Z",
+  "claimant": {
+    "kind": "agent",
+    "id": "anthropic/claude-code",
+    "provider": "anthropic",
+    "model": "unknown",
+    "runtime": "claude-code"
+  },
+  "executionId": null,
+  "derivations": [
+    {
+      "kind": "requirement",
+      "targetKind": "artifact",
+      "target": "RQ-FORMA-2026-A005",
+      "summary": "FCR-R105..R116 (capability-based certification, extensions, staged adoption) preserved verbatim; partly started, nothing certified",
+      "locator": null,
+      "recordedAt": "2026-12-22T12:37:22.590Z",
+      "actor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "executionId": null
+    }
+  ],
+  "noDerivationReason": null,
+  "closedAt": null,
+  "releaseReason": null,
+  "rejectionReason": null
+}

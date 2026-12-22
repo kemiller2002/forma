@@ -2,11 +2,11 @@
 id: RQ-FORMA-2026-A005
 title: Forma compiler readiness and presentation enforcement
 status: draft
-version: 0.2.0
+version: 0.3.0
 owners:
   - design-system
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-22
 related_documents:
   - research/requirements/RQ-FORMA-2026-A001--design-by-construction.md
   - research/experiments/EX-FORMA-2026-0005--fcr-001-three-arm-presentation-enforcement.md
@@ -14,7 +14,7 @@ related_documents:
   - experiments/FCR-001/REPORT.md
   - experiments/FCR-002/REPORT.md
 tags: [compiler-readiness, presentation-enforcement, validation, limen, migration]
-derived_from: [INPUT-624986c6b298719e, INPUT-4a419c7372f52526]
+derived_from: [INPUT-624986c6b298719e, INPUT-4a419c7372f52526, INPUT-680bf78dbaecfe60, INPUT-2d7f4389b1b32d38, INPUT-2479d86c4b592d58, INPUT-9f130bb6df0c1e76, INPUT-ce8745a77eb12941, INPUT-0e38a0edde107dc7]
 provenance:
   contributions:
     EXE-20261221T075931775Z-92b80d44:
@@ -36,6 +36,16 @@ provenance:
         model: unknown
         runtime: claude-code
       reason: "Added FCR-R47 to FCR-R50 verbatim from the owner's 2026-12-21 amendment and updated the status section after FCR-002"
+    EXE-20261221T172100257Z-b76aca32:
+      operations: [modified]
+      at: 2026-12-22T12:37:38.000Z
+      actor:
+        kind: agent
+        id: anthropic/claude-code
+        provider: anthropic
+        model: unknown
+        runtime: claude-code
+      reason: "Added FCR-R51 to FCR-R124 verbatim from six owner documents taken in on 2026-12-22 (intake PR #235 at 5591c21), with the owner's assessment and pilot plan as source evidence"
 ---
 
 # Forma compiler readiness and presentation enforcement
@@ -209,6 +219,319 @@ These explicitly extend FCR-R07/R21/R23/R28/R29/R39/R40–R46. Preserve the init
 | Print/report (independent Folio gate) | Signal report: contents, metrics, multipage table, chart, note and header/footer | Pagination, page breaks, print profiles, accessible equivalent, deterministic PDF where supported |
 
 For each test, record exact scope and intended design, source and dependency pins, authoring arm, mock data, screenshots and browser/runtime results, visual assessment, reused primitive/composition map, local style count and exceptions, diagnostic findings, effort/tokens when observed and next actions. Reuse existing repo fixtures (Forma Studio, HelixNote, Aevor Virtual, Signal, Folio and additional maintained consumers identified through inventory); synthetic holdouts must be distinct from training/tuning fixtures. Select risk-based representative samples before expanding to full migration inventory. Include mobile/desktop, enlarged text, long/missing content and meaningful states. Preserve approved designs and avoid expanding initial implementation while the current experiment is running. Apply the broader gate to subsequent readiness/rollout decision, not to interrupt or invalidate the existing bounded trials.
+
+## Owner-approved amendments FCR-R51 to FCR-R124 (source intake of 2026-12-21 and 2026-12-22)
+
+Six owner documents, taken in through the Praxis inbox on 2026-12-22 and preserved verbatim below, in requirement order. They were captured on intake PR #235 (commit `5591c21`). Taking them into this record does not mean any requirement is addressed, and it authorizes no merge, release, certification or rollout; each document states its own authority and limits. The fifth is an assessment and pilot plan, kept as source evidence, not as requirements. Work against R85 to R116 so far is mapped in `experiments/breadth/FCR-R85-R116-MAPPING.md`; R117 to R124 are reconciled with Visual Engineering's questions in `experiments/breadth/FCR-R117-R124-RECONCILIATION.md`.
+
+<!-- Verbatim from .praxis/inbox/documents/2026-12-21-forma-lifecycle-productivity-and-quality-amendment.md (headings lowered one level; nothing else changed). -->
+## Forma compiler readiness: lifecycle productivity, quality and interoperability amendment
+
+Date captured: 2026-12-21
+Authority: Kevin Miller requested that all 34 proposed additions be added. This is owner-approved source intake, not a claim of canonical ingestion, implementation, readiness or release.
+Parent requirement: RQ-FORMA-2026-A005, FCR-R01–R50.
+Related accepted decision: DF-FORMA-2026-0005 (mandatory presentation validation, optional thin composition expansion).
+
+### Objective
+
+Test whether Forma reduces the total intellectual and economic cost of developing, maintaining and evolving high-quality interfaces, without constraining useful expressive range. A compiler is a possible means, not the objective. Preserve the bounded initial pilot, matched A/B/C design, existing readiness gates, independent Folio gate and individual consumer approvals. No production publication, broad migration, speculative implementation or self-approved exception follows from this amendment.
+
+The following identifiers are source locators continuing FCR-R01–R50; ingest and reconcile through Praxis before allocating or changing canonical records. Cross-references identify existing overlap so that the same evidence, rule or test need not be duplicated.
+
+### Agent productivity and comprehension (extend R17, R24, R38, R40–R41, R48)
+
+- **FCR-R51 — Lifecycle token consumption:** Measure total observed token usage across implementation, testing, correction and subsequent maintenance, not just initial generation. Record input/output/cache/reasoning categories when exposed, provider/model/toolchain/revision, failed attempts and missing measurements; compare equal tasks and do not substitute estimates for observations.
+- **FCR-R52 — Unfamiliar-agent capability:** Test agents with no prior task-specific Forma context using only the pinned public capabilities and documentation plus equivalent briefs/assets. Measure compliant functional, accessible and visually acceptable task completion, first-pass success and discovery failures.
+- **FCR-R53 — Diagnostic effectiveness:** Measure whether agents correctly repair violations on their first attempt using actionable diagnostics. Track stable rule IDs, time/attempts/tokens to repair, residual errors and regressions; include positive and negative cases.
+- **FCR-R54 — Local modification:** Test whether an agent can modify existing interfaces without understanding the entire application or causing unrelated presentation changes. Isolate the requested change, compare source/rendered diffs and semantics/action parity, and record unrelated files or visual regressions.
+- **FCR-R55 — Context demand:** Measure repository context retrieved for equal presentation assignments, including files, bytes/tokens where observable, tool calls and dependency/context retrieval. Compare like-for-like starting context and record unavailable telemetry.
+
+### Creative range and visual quality (extend R21, R28–R29, R42, R47–R50)
+
+- **FCR-R56 — Visual diversity:** Produce multiple substantially distinct interfaces from identical content, functionality and pinned Forma capabilities. At least three treatments under R49; do not count palette substitution as meaningful variation.
+- **FCR-R57 — Research-backed assessment:** Evaluate generated interfaces against the applicable pinned Visual Engineering research and measurable design criteria. Record rubric version, observed geometry, hierarchy, reflow, interaction, accessible semantics and limits of subjective judgment.
+- **FCR-R58 — Cross-application uniformity:** Detect excessive visual uniformity across unrelated applications while preserving legitimate consistency within an established brand/design system. Compare visual structures and reviewer assessments; distinguish repeated primitives from repeated whole-page composition.
+- **FCR-R59 — Expressive composition:** Demonstrate deliberate asymmetry, visual hierarchy, negative space and unconventional composition using approved capabilities. Test responsive and accessible reading order, clipping, overlap and intent; gaps become shared enhancements or reviewed exceptions, not arbitrary CSS.
+- **FCR-R60 — Blind independent review:** Obtain independent visual assessment without disclosing implementation arm to reviewers. Normalize presentation order, viewport/content and artifacts; record reviewer criteria, disagreement, sample limits and whether blinding was possible.
+
+### Evolution and maintainability (extend R14, R35, R38–R39, R45)
+
+- **FCR-R61 — Upgrade effort:** Measure effort to upgrade applications between pinned Forma versions, including compatibility fixes, test reruns, manual changes, elapsed time and observed tokens/cost.
+- **FCR-R62 — Consumer impact identification:** Identify affected consumers when component contracts change using actual pinned manifests, usage and versioned dependency evidence; classify direct, transitive and unknown impacts.
+- **FCR-R63 — Compatibility diagnostics:** Provide actionable compatibility and deprecation diagnostics with old/new contract, source location, safe replacement or migration guidance and release/expiry information. Verify version skew and fail closed for unsupported constructs.
+- **FCR-R64 — Shared correction propagation:** Demonstrate a shared component correction resolving the same defect in multiple representative consumers without application-specific changes. Measure changes needed, regression results and cases where propagation is not possible.
+- **FCR-R65 — Pre-change impact analysis:** Support automated compatibility/consumer impact analysis before accepting a breaking presentation change. Report affected contracts, known consumers, uncertainty, migration/rollback implications and required tests; no automatic approval.
+- **FCR-R66 — Longitudinal maintenance:** Evaluate maintenance across multiple rounds of equivalent feature development, bug fixes and dependency upgrades. Capture human and agent effort, regression, rework, tests, churn, cost and capability maintenance; do not equate initial build success with lifetime benefit.
+
+### Performance and resilience (extend R16, R26, R32, R36–R37)
+
+- **FCR-R67 — Runtime performance:** Measure initial rendering time, layout stability, transferred assets and browser memory where supported. Record device, viewport, browser, network, cache and runtime measurement conditions; compare controlled repeated runs with baseline and report unavailable metrics.
+- **FCR-R68 — Large-scale content:** Test very large representative collections, tables, documents and complex compositions, including empty and extreme content. Verify usability, accessibility, response time, memory/reflow, and native or authorized virtualization where appropriate.
+- **FCR-R69 — Degraded conditions:** Verify operation with slow networks, unavailable services and interrupted runtime initialization. Tests cover appropriate loading/offline/error/retry states, recovery, meaningful fallback and no fabricated success; use mocks, not production data.
+- **FCR-R70 — Output overhead:** Confirm that presentation generation introduces no unnecessary wrappers, dependencies or runtime overhead. Measure DOM structure, generated bytes and complexity relative to equivalent native HTML; justify additions for semantics, layout or accessibility and preserve the zero-runtime Forma boundary.
+- **FCR-R71 — Device and assistive use:** Test representative low-powered devices or calibrated emulation, touch interfaces and applicable assistive technologies. Distinguish real-device/human assistive tests from automation or emulation; verify keyboard, touch, zoom/reflow and semantic interaction.
+
+### Forma Studio interoperability (extend R11, R30, R34, R43)
+
+- **FCR-R72 — Lossless supported round trip:** Demonstrate lossless round-trip conversion between supported authored compositions and Studio projects. Preserve semantic structure, slots, actions, version/pins and approved presentation intent; explicitly delimit unsupported cases and compare normalized structures/behavior, not merely byte equality.
+- **FCR-R73 — Preview/export parity:** Ensure Studio previews and compiled browser output produce equivalent presentation for supported profiles, pins and states. Compare semantic structure, screenshots/geometry and action contracts; reuse one authoritative registry and validation semantics.
+- **FCR-R74 — Unsupported capability reporting:** Studio must identify unsupported capabilities without silently discarding design intent. Provide stable diagnostics and safe refusal or preserved unresolved representation; test import, edit, preview and export failure paths.
+- **FCR-R75 — Localized composition editing:** Support localized modifications to compositions without regenerating unrelated presentation. Validate deterministic targeted changes, stable identities, source mappings and unrelated content/behavior preservation.
+
+### Forma and Folio integration (extend R12, R29, R34; independent Folio gate)
+
+- **FCR-R76 — Shared semantic content:** Generate web and printable representations from a shared semantic content model for representative documents; preserve data/content ownership and provenance while using target-appropriate renderers and contracts.
+- **FCR-R77 — Cross-target intent:** Preserve information hierarchy, brand identity and accessibility across web and print to the extent the target supports them. Verify semantic equivalence and appropriate target differences rather than identical pixel layouts.
+- **FCR-R78 — Independent pagination validation:** Validate pagination, table continuation, figures, footnotes and document references independently of browser layout. Use Folio print profiles, deterministic outputs and multipage fixtures; check orphaned labels, missing data, overlaps and clipping.
+- **FCR-R79 — Target-specific presentation:** Allow distinct web and print presentation structures without duplicating underlying content or application logic. Test one content change propagating to both targets, independently validated layouts and documented rules for target-specific metadata; do not force Folio onto a web compiler.
+
+### Experimental integrity (extend R17, R38, R40–R46, R48–R50)
+
+- **FCR-R80 — Model and execution replication:** Repeat appropriately matched experiments across different AI models and independent executions. Pin model/version where known, available tools/context, instructions, budgets and tasks; report sample size, variance, unknowns and model-specific effect rather than universally generalizing.
+- **FCR-R81 — Independent unseen holdouts:** Reserve previously unseen tasks separately from implementation/tuning and practice fixtures. Freeze shared capabilities during scored trials and use fresh holdouts after enhancements; prevent leaking reference implementations or answers.
+- **FCR-R82 — Total system cost:** Measure the full cost of the approach, including Forma itself: shared registry/components, validation/expansion tooling, test/CI, Studio integration, documentation, upgrades, exceptions and support; distinguish measured expense/effort from estimates and amortization assumptions.
+- **FCR-R83 — Falsification and decision:** Establish explicit preregistered conditions under which the compiler/composition approach should be simplified, reconsidered or abandoned, including negligible advantage over validation alone, unacceptable function/quality/accessibility decline, frequent legitimate exceptions or excessive ongoing cost. Record proceed/simplify/stop/inconclusive with evidence and preserve rollback.
+- **FCR-R84 — Comparative revalidation:** Repeat comparative experiments after substantial changes to models, Forma capabilities or authoring tools. Define meaningful trigger criteria and pin revisions; preserve previous results, test representative and fresh unseen fixtures, investigate regressions before extending readiness claims.
+
+### Prioritization and evidence
+
+Critical first evaluation priorities: lifecycle cost, agent context/comprehension, creative diversity. High priorities: cross-application upgrade propagation, independent model comparisons, Studio round-trip fidelity, shared Forma/Folio semantics. Phase exact tests and thresholds through the existing experiment rather than treating every possible target as an immediate implementation prerequisite. Prefer paired tasks and predeclared acceptance criteria; preserve failures, unknowns and dissent. No inferred savings, no assumption of accessible print unsupported by the target, and no broad readiness from one fixture.
+
+Create a traceable mapping to every FCR-R51–R84 item when processing; preserve all source locators and any consolidation rationale. Use existing work and accepted decision rather than starting a parallel compiler. Coordinate with Forma Studio, Folio, Visual Engineering and Praxis owners before cross-repo implementation. Keep source/experiment/decision/work evidence durable; do not change current production deployments or reopen the paused merge effort without separate authorization.
+
+Separate Praxis concurrency follow-up: the two Forma branches independently assigned WI-0079–WI-0086 and ingested overlapping requirements; investigate cross-branch intake ownership, ID allocation and stale-write prevention in Praxis rather than weakening Forma governance.
+
+<!-- Verbatim from .praxis/inbox/documents/2026-12-21-forma-high-end-marketing-readiness-amendment.md (headings lowered one level; nothing else changed). -->
+## Forma compiler readiness: demanding high-end marketing-site evaluation
+
+Date captured: 2026-12-21
+Authority: Kevin Miller requested that the proposed high-end marketing-site requirements be added.
+Status: owner-approved source intake; pending canonical reconciliation through Praxis. No test, readiness decision, production change or implementation is claimed.
+Parent: RQ-FORMA-2026-A005; related FCR-R21, R28–R29, R40–R50, R56–R60, R67–R71 and R80–R84.
+Related decision: DF-FORMA-2026-0005 (mandatory presentation validation, optional composition expansion).
+
+### Motivation and scope
+
+The initial Forma Studio marketing pilot passed its bounded gate after owner acceptance of specific differences from the live route. That is valuable evidence, but not evidence of readiness for sophisticated marketing sites. The reported changes to action emphasis, backdrop, diagrammatic relationships and section composition, plus mobile typography defects, are reasons to test expressive limits deliberately.
+
+Evaluate whether Forma can deliver intentionally diverse, premium, editorially sophisticated marketing experiences without application-specific CSS escape hatches, degraded functionality or avoidable lifecycle expense. Use original briefs and rights-cleared assets informed by pinned Visual Engineering research on award-winning sites; do not reproduce proprietary sites or treat an award as proof of usability. Preserve the zero-runtime Forma boundary and keep authorized application behavior in Limen/native web behavior.
+
+### Proposed additions (source locators FCR-R85–R94)
+
+- **FCR-R85 (P0 marketing readiness gate) — Demanding archetype briefs:** Create at least four materially distinct, complete representative marketing experiences, not merely isolated heroes or color variations:
+  1. Luxury architecture: immersive architectural photography, asymmetry, intentional overlaps, generous negative space, restrained typography, portfolio/project detail.
+  2. Premium technology: cinematic product presentation, layered imagery, technical diagrams, responsive type, progressive storytelling, sophisticated accessible transitions and actionable product information.
+  3. High-end editorial: unconventional responsive grids, mixed image ratios, long-form storytelling, complex but legible typographic hierarchy, figures and navigation.
+  4. Aevor-style cinematic storytelling: original or approved atmospheric artwork, environmental narrative, dramatic tonal contrast, distinctive brand identity, meaningful navigation and calls to action. Use mock or approved non-sensitive content.
+  Each includes an independently authored design brief, audience/task intent, required sections, actions, content, visual hierarchy, responsive behavior and assets. Require genuine structural variety, not four skins of the same template.
+- **FCR-R86 — Four-arm comparison with unrestricted control:** For each matched brief compare MKT-A: original unrestricted standards-based HTML/CSS; MKT-B: canonical Forma HTML using pinned Forma CSS and ordinary testing without mandatory presentation enforcement during authoring; MKT-C: equivalent canonical Forma HTML with mandatory pinned validation; MKT-D: .forma composed source expanded to native HTML and subject to the same mandatory validator. MKT-A is a research control only, never a production bypass. MKT-B is scored by the same independent conformance audit after authoring, but does not receive mandatory validation feedback during implementation. Do not conflate MKT-A/B/C/D with the earlier FCR A/B/C labels; preserve the original experiment and map its results explicitly.
+- **FCR-R87 — Fair matched execution and independent baselines:** Freeze content, functional tasks, approved assets, brand/visual brief, device/browser targets, time and tool access, pinned dependencies, model/reasoning budget and starting context for each matched task. Use independent executions, balance or randomize assignment/order where feasible, repeat across models where available, retain failed attempts and measure actual costs. A control must be genuinely competitive, not deliberately weakened. Do not give Forma arms a ready-made layout unavailable to other arms; document unavoidable condition differences.
+- **FCR-R88 — Expressive fidelity and creative freedom:** Demonstrate intentional focal points, hierarchy, rhythm, whitespace, editorial typography, image treatment/cropping, asymmetry, layering, meaningful transitions and diagram/section relationships. Compare against the brief and unrestricted control rather than requiring pixel identity. Record specific constrained decisions, lost visual intent, unauthorized overrides, novel reusable primitives and legitimate scope restrictions. No arbitrary local CSS, per-page hacks, duplicated component CSS or runtime escape hatch in Forma arms; brand manifests and scoped extensions must follow existing approved contracts.
+- **FCR-R89 — Responsive, accessible and functional parity:** At 320/390/768/1280 CSS px and relevant large screen/container widths, test responsive hierarchy and reflow, enlarged text, long/empty/localized content, load/error states, keyboard and touch navigation, focus, accessible names and semantic order, contrast/forced colors and reduced motion. Test every meaningful action and route, including CTA destinations, menu states and gallery/diagram interactions. Intentional overlap must not obscure controls/content. Animations must respect user preference and not impair interaction; do not add a Forma component runtime. Measure performance budgets for image-heavy sections and transitions, including load cost and layout shift. Record browser, device/emulation and limitations.
+- **FCR-R90 — Evidence and total cost:** Capture versioned screenshots at matched viewports, DOM/semantic and interaction evidence, source and generated artifact digests, observed elapsed time, tokens/context/tool calls, correction rounds, defects, exception frequency, shared enhancements and maintenance/upgrade effort. Separate image assets, handwritten HTML/CSS, generated output and shared infrastructure costs; report unavailable measurements and compare equivalent functionality. Include an equivalent follow-up content/layout change to test maintainability, not only first generation.
+- **FCR-R91 — Blinded independent visual evaluation:** Pre-register a rubric informed by applicable Visual Engineering research: sophistication, originality, hierarchy, typography, composition, negative space, brand suitability, imagery, responsive quality, accessibility and task clarity. Collect independent review of anonymized outputs without revealing authoring approach, using matched devices/content and randomized order. Record criterion-level scores, pairwise preferences, rater type (human or agent), disagreement and uncertainty. Never claim human review when agents were used; supplement subjective assessment with observed geometry and functional evidence.
+- **FCR-R92 — Gap diagnosis and controlled iteration:** Classify inability to express a design as capability/authoring discovery failure, validation false positive, composition deficiency, missing shared primitive, legitimate brand/domain-specific extension or unsupported target. Prioritize demonstrated reusable improvements. Freeze shared capabilities during scored trials; resolve gaps separately, record cost, and retest on fresh holdouts. Preserve original failures and do not quietly change a requirement, rubric, baseline or policy to pass.
+- **FCR-R93 — Unseen high-end marketing holdouts:** Reserve independently prepared premium briefs not used to tune registry, composition libraries or authoring guidance, and test novel combinations across at least two materially different high-end styles before claiming general readiness. Test frozen, pinned public capabilities during scoring. Include subsequent maintenance changes; report where results generalize, where they do not, and uncertainty. Reuse independent holdout protocol FCR-R48 and R81.
+- **FCR-R94 (P0 marketing readiness gate) — Decision and acceptance:** Before testing, specify defensible non-inferiority/quality, functional, accessibility, performance, enforcement and total-cost criteria and meaningful differences for the unrestricted baseline; define minimum credible replication and treatment of incomplete evidence. General high-end marketing readiness requires representative successes across all four demanding archetypes and independent holdouts, no unapproved quality or functional regression, no unauthorized presentation override, deterministic verified output and defensible maintenance cost. Do not claim this gate from compilation alone, component count, conventional templates, small agent trials or palette changes. Record proceed narrowly, simplify to validation-only, extend shared capabilities, defer unsupported cases, stop or inconclusive, with evidence. A failed or untested marketing archetype blocks its own rollout and broader unsupported claims, not unrelated bounded pilots already authorized.
+
+### Execution and handoff
+
+Preserve FCR-001 and FCR-002 evidence and decisions. Ingest these ten source locators through Praxis with mapping to overlapping canonical requirements; retain prior lifecycle amendment FCR-R51–R84. Establish a dedicated high-end marketing experiment and work item through authoritative coordinated intake. Use existing pinned registry, policy, validation, composition and Visual Engineering baselines. No competing compiler, wholesale site rewrite, code changes, production deployment or broad application migration is authorized by this source capture. The high-end marketing gate is a prerequisite for claims of general marketing-site readiness, not a reason to retroactively revoke earlier bounded pilot results.
+
+<!-- Verbatim from .praxis/inbox/documents/2026-12-21-forma-folio-three-track-lifecycle-amendment.md (headings lowered one level; nothing else changed). -->
+## Forma and Folio: three-track challenge and longitudinal lifecycle verification
+
+Date captured: 2026-12-21
+Authority: Kevin Miller approved adding the requirements for a premium cinematic marketing site, a complex interactive application, a sophisticated multipage Folio report, and independent-agent maintenance assignments on each.
+Status: owner-approved source intake, pending canonical reconciliation through Praxis; no pilot result, implementation, release or deployment claimed.
+Parent: RQ-FORMA-2026-A005. Related accepted decision: DF-FORMA-2026-0005 (mandatory validation and optional composition expansion).
+Related source requirements: FCR-R12, R17–R20, R34–R50, R51–R55, R61–R79, R80–R94. Reuse their tests and evidence rather than duplicating requirements.
+
+### Purpose
+
+Demonstrate that the enforceable presentation architecture reduces total intellectual and economic cost across genuinely different, difficult interfaces and their subsequent evolution without reducing creative freedom, ability to complete user tasks, document integrity, accessibility or maintainability. Initial implementation success is insufficient. Focus on three challenging vertical slices instead of speculatively expanding the compiler or building entire products. Follow current gates, preserve earlier bounded pilot results, and make each target's acceptance independently reviewable.
+
+### Additional requirements (source locators FCR-R95–R104)
+
+- **FCR-R95 — Three-track execution program:** Select and pre-register three demanding, functionally complete but bounded fixtures: a premium cinematic marketing experience, a complex interactive application workspace, and a sophisticated multipage Folio report. Document audience, tasks, functional requirements, visual/print intent, content, assets, exact dependency pins, risk, likely gaps, design and acceptance criteria. Select the marketing pilot from the FCR-R85–R94 program (initially cinematic storytelling is recommended); build on existing interactive and Folio pilots, not a competing test suite. Sequence work according to the existing per-pilot gates and dependencies; retain each track's independent scope and outcome. No production cutover or generalized readiness based on one track.
+- **FCR-R96 — Cinematic marketing challenge:** Produce a full representative original premium storytelling route with visually demanding art direction, layered imagery, responsive typographic hierarchy, intentional focal points, asymmetry, negative space, multiple differentiated sections, navigation, accessible transitions and meaningful calls to action. Use original or approved assets (Aevor-style content where appropriate). Run matched MKT-A/B/C/D comparison under FCR-R86–R94, including a genuinely competitive unrestricted baseline and blinded review. Preserve branded expressiveness, accessibility, mobile/reflow and performance. This pilot does not replace the four-archetype and independent-holdout marketing readiness gate.
+- **FCR-R97 — Complex interactive workspace challenge:** Extend beyond a sign-in form using a synthetic, realistic bounded workspace (prefer HelixNote dashboard/conversation or an operational master-detail workflow). Include at least multi-region responsive composition, searchable/filterable/sortable data, selection and detail, editable or validated controls, asynchronous actions, progress, loading, empty, partial, error/retry, offline/unavailable, disabled and permission-dependent states where relevant. Verify meaningful transitions, data/action parity, feedback, keyboard/touch and focus, live announcements and accessible semantics, long/large/empty data, mobile reflow and recovery. Use actual Limen runtime and a testable F# engine/guest with authorized event and projection contracts; mocks may substitute for real external services, never real personal medical data. Document any mocked boundary, do not pretend a stand-in engine proves production integration, and keep Ordo/application authority out of presentation. No arbitrary local CSS/JS escape hatch. Compare ordinary canonical implementation, mandatory validated HTML and compiled source under matched requirements, preserving equal underlying application behavior.
+- **FCR-R98 — Sophisticated Folio print challenge:** Use a demanding report with cover/title, structured sections and table of contents, running headers/footers, page numbering, mixed figures and captions, accessible chart/tabular equivalents, long tables spanning pages, repeated headers, notes/footnotes, cross-references, varied content lengths and conditional/optional sections. Include adversarial valid content and at least one changed page layout after revision. Use a shared semantic content model for an equivalent web presentation and independently targeted Folio print/PDF output; allow distinct composition and renderer-specific page rules without duplicating content. Verify semantic consistency, typography/hierarchy, pagination, keep/break logic, orphaned headings/captions, table continuation, text/figure legibility, clipping, overflow, missing content, navigation/references and reproducible output at actual page sizes. Where PDF accessibility or determinism is limited, distinguish tested capabilities from unknown/unsupported properties. Compare baseline and candidate using equivalent content and target-appropriate criteria, not web pixel parity. Keep Folio renderer and print gate independent; do not impose a web compiler or modify its production release without separate evidence and approval.
+- **FCR-R99 — Independent longitudinal maintenance experiment:** For each track, freeze initial accepted artifacts and assign subsequent work to different agents who did not author that implementation and do not receive its original conversation. Provide equivalent change briefs, starting artifacts, pinned dependencies, permitted documentation and tools. Run multiple matched revision rounds: routine content/label change; a meaningful layout/interaction/document change; a discovered defect correction; a dependency/contract upgrade with a demonstrated rollback path. Include a fresh unseen maintenance task. For relevant arms preserve the same functionality, content, quality criteria and starting conditions. Measure context retrieval, time, observed tokens/cost, files and semantic/visual diffs, corrections, failed attempts, tests, documentation effort and retained quality at each revision. Record missing metrics and confounds. Do not compare a trivial change in one arm to a harder assignment in another.
+- **FCR-R100 — Shared correction propagation and upgrade predictability:** Introduce or use a real observed shared component, layout, diagnostic or contract defect applicable to multiple fixtures. Compare a shared correction and pinned consumer upgrade against equivalent local corrections in baselines. Prove propagation with tests and before/after evidence in each affected target; where cross-target reuse is inappropriate, record separate target-specific fixes. Record consumer identification, localized modifications, compatibility diagnostics, conflicts, regression and rollback cost. Do not manufacture a defect or force unrelated consumers to accept an inappropriate change.
+- **FCR-R101 — Context locality and architecture drift:** On each maintenance round, measure repository/context breadth needed, unrelated changes, duplicated presentation, unauthorized CSS/classes/scripts, bypass attempts, contract violations and new dependencies. Verify changes preserve application authority, original visual intent and unaffected semantic/functional outputs. Use protected pinned validation and deterministic proof, not author self-approval. Distinguish repeated shared primitives from inappropriate template sameness; record intentional scoped design changes and their independent approvals.
+- **FCR-R102 — Human oversight and correction burden:** Record actual human interventions separately from automated checks and agent reviewer interventions: clarification, visual review, correction instructions, permission/decision escalation, mandatory approval and manual acceptance. Measure review time/effort when observable, defects escaping checks and recurrence in subsequent revisions. Do not construe reduced human intervention as permission to omit required human approval, automate subjective design judgment, or hide uncertain defects. Test whether routine presentation decisions become more reliable and whether humans spend proportionally more time on meaningful design and product decisions.
+- **FCR-R103 — Comparative evidence and total ownership cost:** Pre-register matched metrics, acceptable non-inferiority margins, replication and stopping criteria for each target. Preserve initial and revision-level evidence with exact pins, assignments, observed cost/effort, quality, functional/accessibility evidence, build/CI checks, performance and maintenance. Include shared Forma/Folio tooling, registry and component/documentation upkeep, exceptions, validation and migration/rollback overhead, not only consumer-side agent tokens. Report absolute and relative metrics with sample size, variance, unavailable measures, assumptions and uncertainty; do not aggregate unlike web/print outcomes into a misleading universal score. Use separate target results and a transparent scenario-based lifecycle cost interpretation.
+- **FCR-R104 — Three-track lifecycle decision:** Require each targeted track to pass its own documented functional, quality, accessibility, enforcement and applicable web/print/performance gates, including independent maintenance evidence, before claiming its lifecycle advantage. Determine whether validation-only, optional composition expansion or existing target-specific authoring provides the best measured tradeoff. If expressive quality degrades, recurring exception/maintenance burden overwhelms benefit, shared changes cause regressions or evidence is inadequate, narrow scope, strengthen shared capabilities, simplify, stop or record inconclusive. Preserve all results, dissent, rollback and fresh holdout plans. Passing these three tracks is evidence for a wider decision, not a substitute for FCR-R47–R50 breadth, FCR-R94 marketing coverage, independent Folio release approval, per-consumer gates or deployment authorization.
+
+### Execution and handoff
+
+Reconcile these ten source locators with existing requirements through Praxis, retaining traceable mappings and consolidating overlapping acceptance evidence. Make three-track and longitudinal tasks explicit in the current work plan rather than creating a competing compiler or duplicate work IDs. Confirm Folio and relevant consumer instructions, work ownership, dependency versions and approvals before cross-repository implementation. Preserve prior pilot evidence and respect the existing scope freeze and staged rollout. No code, release, production deployment or broad application migration is authorized by capturing these requirements.
+
+<!-- Verbatim from .praxis/inbox/documents/2026-12-22-forma-capability-based-certification-amendment.md (headings lowered one level; nothing else changed). -->
+## Forma: capability-based certification, domain extensions and staged adoption
+
+Date: 2026-12-22
+Authority: Kevin Miller approved the shift to certified, bounded presentation capabilities rather than universal design expressiveness, and asked to add requirements and execute the plan.
+Status: approved source direction pending canonical Praxis reconciliation and decision; no certification, release, merge, or production adoption is claimed.
+Parent: RQ-FORMA-2026-A005 and DF-FORMA-2026-0005. Extend FCR-R03, R07–R08, R13–R16, R19–R29, R35–R50, R51–R104. Preserve existing user-approved evidence requirements.
+Related: Forma PR #234 (WI-0087), Forma PR #232 (Visual Engineering certification questions; RQ-VE-2026-E604 / Visual Engineering PR #53), Forma PR #235 (lifecycle amendments), Praxis PR #327 (concurrent intake/identity coordination).
+
+### Strategic decision to reconcile
+
+Forma is a reliable, versioned presentation system with an explicit expressive range, not a universal design engine. Its strength is provable reusable components and compositions, with a validator that recognizes supported, unknown and unsupported requirements. Individual patterns and bounded application archetypes can qualify independently. Failure to express a specialized game surface does not block an unrelated qualified workflow. A general high-end marketing claim still requires the marketing-specific gate and independent holdouts; do not revoke earlier scoped pilots or turn breadth coverage into a mandate to support every archetype. Mandatory validation remains the gate for in-scope Forma presentation; optional expansion remains an authoring convenience. Approved domain presentation may be separately validated, never an unchecked escape hatch.
+
+### Requirements (source locators FCR-R105–R116)
+
+- **FCR-R105 (P0) — Versioned capability scope and status:** Define explicit certified, supported, experimental, unsupported and unknown/unverified states per component/composition/pattern and usage context, pinned component/registry/tool/brand/Limen versions, allowed states and property ranges, dependencies, browser/device/container profile, applicability, evidence IDs and review/expiry criteria. Documentation or a passing static validator alone cannot grant certification. Unknown and unsupported are not pass. Version changes invalidate or require scoped re-verification as appropriate. Keep authoritative metadata in or derived from the single existing registry; no parallel competing catalog.
+- **FCR-R106 (P0) — Three-level certification:** Qualify (1) individual component contracts; (2) composed arrangements of multiple primitives such as searchable tables, record editors, navigation shells, conversation panels; (3) bounded end-to-end interface patterns with specific tasks and states. At each level define scope, required semantics, interaction and geometry, accessibility and quality obligations, and applicable dependencies. Component certification never implies certification of an arbitrary composition or workflow.
+- **FCR-R107 (P0) — Shared certification taxonomy:** Reconcile Visual Engineering's proposed RQ-VE-2026-E604 (22 reference layouts, 15 defect-prevention classes; taxonomy unaccepted at capture) with the Forma component and composition contracts. Evaluate mapping and applicability with both contract owners, distinguish a catalog illustration from a validatable structural contract, define authoritative taxonomy, tests, coverage boundaries and evidence linkage. Reuse Visual Engineering/ULI and Forma conformance; avoid a redundant certification tool or contracting an unaccepted taxonomy. Pilot a non-form arrangement such as the proposed kanban reference only when supported by documented needs and prerequisites.
+- **FCR-R108 (P0) — Rendered certification and regression gate:** In addition to static validation and deterministic output, test required states and actions under actual Limen where applicable, semantic and keyboard/touch behavior, design-intent relationships, container/viewport widths (320/390/768/1280 and relevant nested widths), 200% text, long/empty/extreme content, focus, contrast, forced colors, reduced motion and supported browser targets. Include broken Limen key scope, hidden states, clipping, split words/numbers, no-wrap content and control sizing in negative/replay regressions as applicable. Test only the declared scope; document exceptions, skip reasons and review. Integrate protected external pins and rendered gate; runtime failures, unobserved mandatory checks or stale evidence fail closed.
+- **FCR-R109 (P0) — Honest agent capability discovery:** Expose versioned capability status and constraints, examples, tested properties/states, applicable patterns, dependency/browsers, diagnostics and alternatives through the existing catalog/search/CLI and Studio. On unsupported requirements, report the gap and propose a valid alternative, reviewed extension or explicit deferral; never silently approximate user intent, invent a class, or relabel an unsupported design certified. Verify independent agents can choose certified patterns without loading the whole catalog.
+- **FCR-R110 (P0) — Approved domain extension boundary:** Support separately owned, named, versioned and reviewed domain-specific composition contracts or presentation extensions for demonstrated needs (e.g., Aevor's gameplay cards, dice and table). Document their slots/properties/states, assets, semantics, action/permission boundary, applicable Forma tokens/foundations, explicit CSS scope where special presentation is required, accessibility, responsive behavior, security, performance, evidence, pins and rollback. Prefer validated existing primitives; a legitimate separate domain renderer/stylesheet requires independent approval and scoped validation, not arbitrary CSS, JS or raw markup in compiled Forma. Reject unregistered/self-approved exceptions, dependency drift and hidden unauthorized styling. Do not introduce a second domain state authority or component runtime. Promote generic capabilities to the core only when cross-consumer value outweighs ongoing complexity.
+- **FCR-R111 (P0) — Practical prioritization and bounded backlog:** Prioritize robust forms, application shells/navigation, responsive layouts, loading/empty/error states, lists/tables, master-detail, conversation, editorial and galleries. Dashboards/graphs, advanced marketing and specialized gaming receive support when evidence and economics justify it. Map current gaps to known work items (including WI-0082–0087 and proposed later items in PR #234); do not reuse conflicting IDs or start parallel implementations. Fix shared layout, contract and binding defects before adding speculative components; require before/after regression evidence. Evaluate a capability addition for frequency of need, cross-consumer reuse, cost and maintenance/extension alternatives.
+- **FCR-R112 (P0) — Scoped readiness and incremental adoption:** Publish a versioned capability matrix identifying certified patterns and explicitly deferred/unsupported surfaces. Adopt incrementally in consumer routes only when their required capabilities and independently approved extensions meet the appropriate gate, with baseline, functional/visual parity, release compatibility, CI, rollback and required owner approval. No production cutover or broad migration follows merely from passing a single fixture or the matrix. Preserve general-readiness evidence requirements for any broad claim, but do not block unrelated qualified slices on deferred archetypes. Use initial audit-only mode.
+- **FCR-R113 (P0) — Aevor Virtual mixed-presentation pilot:** Inventory actual Aevor Virtual current UI and map room create/join, loading and connection, preferences, rules, history, GM controls, encounters/resources, private hands, dice and table to certified candidate, domain composition, domain extension or non-presentation concerns. Pin current dependencies and baseline, preserve Aevor identity, game-state authority, private cards, authorization and synchronization. Test actual F# engine/Limen interactions with synthetic mock data, keyboard/touch, mobile/desktop and replay/recovery; do not require game cards/table to look like forms or claim generalized support from a mock. Keep Folio print independent for cards/handouts. Record exact supported/unsupported scope, extension policy and acceptance evidence; no consumer change or deployment until per-repository requirements and approvals pass.
+- **FCR-R114 (P0) — Qualification release and consumer enforcement:** Resolve the immutable 1.6.0 package-content mismatch via an explicitly reviewed new version and changelog; define versioned distribution and manifest for compiler/registry/policies and rendered checks, externally pinned CI and rollback. Verify all affected consumers against any changed layout contract, including container query behavior, before a release or adoption claim; no automatic production publish or deployment without applicable approval. Do not weaken branch protections or accepted review/CI gates.
+- **FCR-R115 (P1) — Studio certification integration:** Forma Studio discovers and presents the same pinned authoritative certification status, constraints, diagnostics and approved extension boundaries. Make supported round-trip and preview/export equivalence testable; never mark unsupported imports/exports as successful or discard intent. Integrate certification with existing capability lock and export contracts, not a separately maintained catalog.
+- **FCR-R116 (P1) — Economic boundary and lifecycle review:** Retain FCR-R51–R104 measurements and three-track independent maintenance tests. Measure cost of qualification, consumer effort, recurring regressions, discovery, shared corrections, support, extensions and upgrades versus savings. Use novel in-scope holdouts and test unsupported requests for correct refusal. Reconsider a core capability when cost exceeds demonstrated reuse or quality declines; choose validated HTML, optional composition, scoped extension or existing specialized presentation as evidence warrants. Record narrow proceed/simplify/defer/stop/inconclusive decisions rather than pursue unbounded coverage.
+
+### Execution order (approved direction, gated work)
+
+1. Reconcile and review the existing breadth experiment fixes (PR #234), including actual render gate, compatibility consequences and exact test evidence; do not independently implement competing fixes or merge unqualified evidence.
+2. Agree certification taxonomy with Visual Engineering (PR #232) and publish the initial scoped capability matrix/review candidate. Derive canonical requirements/decision and work items through Praxis using coordinated ownership; preserve earlier experiments and all source locators.
+3. Qualify the highest-value component/composition families with actual static, rendered and independent task tests. Do not certify based only on existing catalog names or fixture success.
+4. Resolve release/version/distribution and protected consumer CI work (WI-0085); inspect dependency and deployment gates. No unauthorized publishing or production changes.
+5. Run bounded HelixNote and Aevor Virtual mixed-presentation pilots against approved, pinned candidates. Preserve domain behavior, visual identity, and separate Folio gate; use a narrow independently reviewed extension where required.
+6. Integrate Studio and perform matched longitudinal maintenance studies. Expand scope only where justified.
+
+Maintain exact evidence and durable checkpoints; address cross-branch ownership before claiming/allocating work; reconcile overlap rather than duplicating existing R01–R104. User approval of direction and requirements is not a claim that a particular candidate, certification, merge, release or production deployment has passed its documented gates.
+
+<!-- Verbatim from .praxis/inbox/documents/2026-12-22-forma-certification-initial-evidence-and-pilot-plan.md (headings lowered one level; nothing else changed). -->
+## Forma capability certification: initial assessment and pilot plan
+
+Date: 2026-12-22. Praxis intake evidence for RQ-FORMA-2026-A005 / DF-FORMA-2026-0005 and the FCR-R105–R116 amendment. This is a review checkpoint, not a qualification certificate or approval to merge, release, deploy, or migrate applications.
+
+### Candidate and reproducibility
+
+- Forma main at inspection: 67b2b857e0516b0a584254159c6e0d953e244ca0.
+- WI-0087 experimental PR #234, draft, exact detached checkout: 7afa0f2055c4cc5e6e3e3bd29d9e1fddeed65dae. Existing experiment worktree (one unpublished commit ahead) left untouched. No candidate source changed in this review.
+- Independent command in detached checkout: node --test tests/design-contract.test.mjs tests/region-queries.test.mjs tests/render-check.test.mjs. Result: 15 tests, 14 passed, 0 failed, 1 skipped (built region-twin CSS absent). These are focused unit tests, not end-to-end compilation or qualification.
+- npm run catalog:check exited 1, ENOENT dist/all.css. Build requires dotnet for F# token/brand compilers; no dotnet executable in this environment. No full build, browser conformance, or application test was performed here.
+- Candidate CI snapshot: Praxis validation 50996931011, workflow capability 50996930760, site validation 50996930728, design system validation 50996930905 all success; Forma conformance 50996930963 in progress. Re-fetch before decisions; a passing CI run alone is not certification.
+- PR #234 is large (2,374 changed files, 151,379 additions, 92 deletions at inspection); this is a targeted source and evidence review, not a comprehensive PR review.
+
+### Preliminary capability registry (not certified)
+
+Source: candidate experiments/breadth/MATRIX.md v0.6.0 (2026-12-21), experiments/breadth/results/round-5/REPORT.md and AFTER-FIXES.md. Preserve the source outcomes and scope. No category below receives certified status merely from a holdout pass.
+
+| Interface class | Recorded result | Proposed disposition |
+| --- | --- | --- |
+| Editorial/content H1 | Passed, one Chromium holdout; missing prose breakout / narrow sticky contents | First static qualification candidate |
+| Portfolio/gallery H5 | Passed, one Chromium holdout with stand-in engine | Candidate; qualify actual filtering and detail interaction separately |
+| Conversational/agent H7 | Passed, one stand-in-engine holdout; not HelixNote | Candidate after real runtime interaction evidence |
+| Operational workspace H8 | Passed, one stand-in-engine holdout; mobile pane behavior missing | Candidate after responsive and real interaction evidence |
+| Administrative H35 | Passed with gaps, second-model replica failed | Experimental, address large-list/selection and replica stability |
+| Media/document review H11 | Passed with gaps | Experimental, selected state and annotation affordances |
+| Mobile/self-service H13 | Passed with gaps | Experimental, visible busy/recovery feedback |
+| Marketing FCR-001 | Partly passed, static single-brand route | Candidate for bounded static composition only; cinematic route unproven |
+| Identity FCR-002 | Partly passed, stand-in engine | Experimental, qualify session/startup narrowly |
+| Commerce H37 | Failed | Experimental, prevent clipped prices and lost table column |
+| Dashboard H34 | Failed | Experimental, bound repetition/key scope and real ready-state render |
+| Forms H36 | Failed | Experimental, error-summary legibility and conditional behavior |
+| Scheduling H38 | Failed | Experimental, hierarchy, status and disabled/busy semantics |
+| Workflow H39 | Failed | Experimental, binding scope and constrained pane width |
+| Game H40 | Failed, generic mock not Aevor | Domain extension/mixed presentation candidate; no claim of game UI support |
+| Folio FCR-006 | Deferred | Independent print gate |
+
+Four bounded passes, three passed with gaps, two partly passed, six failed, one deferred. Round 5 did not converge, so do not start another equivalent round merely to improve the count. No certification is granted. For each priority capability first specify the contract, limitations, supported version/toolchain, failure behavior, qualifying fixtures, fresh holdout and negative control, then record independent rendering, keyboard/accessibility, responsive/text scaling, and action evidence when applicable. Component qualification cannot imply composition or interface qualification.
+
+### Specific source review findings and gate repair
+
+1. In tools/render-check/render-check.mjs, findingsFor waits for 200% computed root font size after Page.setFontSizes, but catches and discards the timeout. A scaling measurement may therefore be labeled 200% without proof. Before certification, report unverified measurement as failed/blocked instead of success; record actual computed size and test a deliberate scale mismatch. The kernel startup timeout is followed by a kernel-status check, unlike the scaling timeout. Include 390px alongside the existing 320/768/1280 widths as applicable.
+2. The render checker uses actual Limen with a stand-in projection/kernel module for each state file. A clean rendered fixture does not establish actual F# state transitions, action effects, authorization, or visual quality. Qualification needs the genuine engine, reachable states, action outcomes and independent human/visual assessment, as applicable.
+3. Candidate tests/conformance/squeeze-baseline.json retains 32 known failing entries. Round-5 AFTER-FIXES reports 81 to 32 failing scenarios out of 191 at its earlier revision. This is encouraging regression evidence, not a fresh measurement or a clean certification baseline. Known failures must remain visible as exclusions; add region/content and scale cases where suitable. Container-query changes require rechecking previously qualified consumers.
+4. Visual Engineering PR #53 (RQ-VE-2026-E604) and Forma draft PR #232 offer proposed layout taxonomy (22 layouts, 15 prevention classes) and reconciliation questions. Map each proposed pattern to existing catalog/structural-contract coverage or a declared gap; do not adopt taxonomy or assume it is approved. Distinguish descriptive pattern, enforceable structural contract and rendered qualification; validate the initial kanban proposal in that framework.
+5. Prior main release run 50821084563 rejected an immutable 1.6.0 publication with ten changed files. Candidate package.json still says 1.6.0, and its package distribution does not include the Presentation/render-check tools. Resolve version, toolchain distribution and exact immutable consumer/Studio pins before any release or production consumption. Do not publish or change deployment in this work.
+
+### Aevor Virtual: first mixed-mode pilot scope
+
+Actual consumer source inspected at main 4807a287f923ba420feaac218ff229814f601b99:
+- src/kernel/index.html (blob 335645263f039bd08eab9f3c7f361d2d994f47ee).
+- src/kernel/aevor.css (blob 581565b39e903b1039e3d2bafa1b7e227e0ea29c).
+- docs/acceptance/FIRST-PLAYABLE.md (blob bd82718083df3fd650a0eb27b16828104bd3c572).
+- docs/architecture/capability-inventory.md (blob 32250ae3ba0cbebaca70fd370d15d62a3917019d): records Forma 1.0.1, Limen 0.9.1, Folio 0.4.1.
+
+The HTML has 158 distinct literal data-event attribute values and the CSS has 76 distinct aevor-prefixed selector names by lexical inspection. Neither count measures conformance, complexity coverage, or actual action execution.
+
+| Surface | Candidate approach | Test obligation |
+| --- | --- | --- |
+| Room creation and joining (M1-M2) | Compile bounded form, form-row, text-field, select, buttons and error recovery where expressible; use existing behavior contracts | Actual create/join success, invalid/expired code, identity/role, keyboard, 320px reflow, no lost action |
+| Startup and connection state | Candidate startup, empty-state, operation-status, app-shell and status-lozenge | Visible loading, connection/reconnection, error, focus and announcements; engine authority preserved |
+| History, preferences, rules and GM administrative controls | Subsequent scoped form/list/editorial/operational capabilities | Independent qualification and exact protected state/actions before further pilot |
+| Hand, dice, card actions, tactical encounter, reactions, specialized tabletop | Keep domain presentation; evaluate governed extension only when needed, no forced generic mapping | Preserve gameplay affordance, private state, touch usability and authoritative behavior |
+| Print outputs | Folio only, separate acceptance | Independent print qualification |
+
+For the pilot establish an unchanged consumer baseline and an isolated matched compiled/mixed implementation using the same actual Limen/F# engine and content; preserve states, behavior, accessibility, brand, authorization and performance. Include M1-M2 and applicable recovery checks; do not claim later M3-M8 until separately tested. The documented first-playable target includes p95 under two seconds with GM plus six players polling, privacy and role constraints, and 320px reflow. Retain the same acceptance constraints wherever relevant. Compare actual authoring and maintenance cost, not only generated line count. No consumer code was modified and no Aevor pilot executed in this checkpoint.
+
+### Ordered next work
+
+1. Keep one implementation line; reconcile competing attempts and active candidate review before changing source. Fix evidence integrity issues, run full candidate CI and independent review at a pinned SHA. Keep known exclusions visible.
+2. Reconcile amendment and Visual Engineering taxonomy through Praxis. Qualify a bounded editorial composition first, then common interaction/compositions and carefully chosen marketing pattern; use fresh holdouts, cross-browser/size testing and negative controls rather than breadth rounds.
+3. Resolve immutable release and compiler/tool distribution, and Studio export pin/capability discovery. Do not release as part of this checkpoint.
+4. Subject to WI-0079/WI-0086 and downstream approval/dependency gates, run isolated Aevor room/create/join pilot and a limited HelixNote conversational/identity pilot using genuine runtime and matched baselines. Test upgrade/rollback and longitudinal changes. Folio remains independent.
+5. Escalate unsupported patterns explicitly; evidence, not a target percentage of designs, decides what is promoted. No broad migration or deployment until documented authorizations and gates are satisfied.
+
+<!-- Verbatim from .praxis/inbox/documents/2026-12-22-forma-first-class-layout-contracts-amendment.md (headings lowered one level; nothing else changed). -->
+## Forma first-class layout contracts and certification
+Date: 2026-12-22
+Authority: Kevin Miller approved making the existing layout families first-class compiler capabilities rather than CSS examples alone. This is approved source direction for Praxis intake, pending canonical reconciliation; no family is certified by this document. Additional candidate families below are proposed for review, not approved additions.
+Parent: RQ-FORMA-2026-A005, DF-FORMA-2026-0005; related RQ-FORMA-2026-A001 and RQ-VE-2026-E604. Extends FCR-R105–R116; preserves earlier readiness, independent visual/functional, release and consumer gates.
+
+### Requirements
+
+- **FCR-R117 — Versioned layout-family contracts.** Every in-scope family must have a stable ID, version, source catalog mapping, scope, permitted roles, children and cardinalities, required/optional regions, legal component combinations, supported variants and explicit limits. Maintain backwards compatibility or explicit migration; unknown versions and unsupported structures fail closed.
+- **FCR-R118 — Fundamental layout semantics.** Reconcile the documented nine layout models (stack, grid, split, dock, flow, canvas, overlay, page, repeater) with Visual Engineering. Define structural validation and positive/negative fixtures for models selected for implementation, including nesting, ordering, sizing, containment and ownership. Unsupported models remain identifiable; no requirement to certify every conceivable design.
+- **FCR-R119 — Responsive and layout invariants.** Specify min/max sizing, wrapping, region/container-dependent transformations, overflow policy, source/reading/focus order, touch and keyboard interaction, landmarks, accessible names, reduced motion and directionality where applicable. Test 320/390/768/1280 px, constrained regions, 200% text and long/translated content; verify actual measurement and exceptions. No silent clipping or rearrangement of semantic actions.
+- **FCR-R120 — Compiler enforcement and diagnostics.** A valid contract must produce documented semantic markup or verify equivalent authored markup under the established presentation gate; an invalid contract must fail before promotion with stable diagnostic IDs, location and actionable correction. Distinguish static structural guarantees from rendered requirements; keep application state, authorization and transitions in Limen/F# and print qualification in Folio. No new component runtime.
+- **FCR-R121 — Family qualification evidence.** Qualify each versioned family independently with positive, intentionally invalid and fresh holdout specimens, responsive/a11y and independent visual reviews, cross-browser tests, and real runtime actions for interactive layouts. Record exact SHAs, versions, variants, browsers, limits and requalification triggers. Historical catalog verification never implies compiler certification.
+- **FCR-R122 — Composition and design variation.** Demonstrate multiple materially distinct visual expressions of the same family under the contract, including differing brands, typography, imagery and compositions where appropriate. Enforce structural guarantees without freezing visual identity or silently substituting unsupported designs. Preserve approved governed extensions.
+- **FCR-R123 — Prioritize common families; assess omissions.** Inventory all existing family IDs and common interface tasks against existing components, roles, interaction and holdout evidence. Distinguish a missing composition contract from missing primitive, variant, behavior or complete unsupported surface. Prioritize frequent reusable needs and independently qualify them; avoid duplicate families and speculative expansion. Additional family candidates require review and necessity evidence.
+- **FCR-R124 — Studio and consumer integration.** Publish machine-readable family contracts and statuses with compiler and presentation artifact compatibility. Studio must allow selection of a version-pinned family and supported variants, refuse unsupported constructs with an explicit diagnostic, provide a preview and preserve compatible export. Consumers must be able to pin, validate, upgrade and roll back. No broad adoption until existing documented readiness gates pass.
+
+### Baseline and source evidence
+Read at Forma candidate PR #234 SHA 07c0ee71d246ef965a0791340ca565d456e17cc2 (draft):
+- catalog/layouts.json: 33 layout families, 29 catalog-verified and 4 supported. Its verification baseline is commit ab619019e9b3d40d570051ff154cf105823a02e7, run 36268942143 (2026-09-26). Historical catalog specimen checks are not compiler qualification.
+- contracts/design-capabilities.json and docs/DESIGN-CONTRACT.md: forma.design 1.0.0 root is a form, stack and grid supported, native submit/reset; seven other model types named in the catalog are not equivalent structural contracts.
+- docs/CAPABILITY-STATUS.md: no certification, arrangements unknown. Keep evidence at the appropriate level.
+- Forma PR #232 at 5f04c85b52f4acc48b0811e6e4185a53bab2a61e asks taxonomy/representability/structural contract questions. Visual Engineering PR #53 at 3d791da proposes 22 references and 15 defect-prevention classes; not accepted as a certification verdict.
+
+### First implementation slices (proposed order; reuse existing work)
+1. Reconcile taxonomy and freeze family-contract schema/version, structural-vs-rendered guarantees, and compatibility. Existing stack/grid form validator remains a compatibility test; do not replace it unnecessarily.
+2. Editorial narrative (LAY-EDITORIAL-NARRATIVE), page+stack: bounded article, reading width, heading hierarchy, figures and captions, navigation and source order. Refuse missing main role, invalid nested regions, orphan captions, unauthorized overlap, unsupported version. Test independently authored brief with long text/links and narrow/large-text renders.
+3. Sectioned form (LAY-FORM-SECTIONED), stack+grid: extend existing structural contract only where scope is authorized, verify existing legacy fixtures, labels/field associations, error focus, peer alignment, action legality. Full conditional F# behavior is a separate real-engine obligation.
+4. Adaptive navigation plus master-detail workspace; exercise split/dock and source order, preserve selected record, action and recovery on one-pane mobile fallback. Follow with board/lane (flow/repeater/stack), the Visual Engineering proposed REF-06, including real keyboard reorder alternative and semantic state. Do not let board-specific failure block unrelated editorial qualification.
+5. Marketing page and product page: define bounded hero, section, CTA and variants; run existing high-end matched comparison/holdout gates before claiming high-end expressiveness. Review other families in evidence-based priority order, not a target count.
+
+### Candidate omissions to assess (not approval to expand)
+The following common tasks have no dedicated named family in the 33-family catalog, even though some primitives or related families exist. Start with contract/variant mapping, not new CSS or new primitives by default.
+
+| Candidate | Existing related coverage | Why assess a separate contract |
+| --- | --- | --- |
+| Calendar / appointments / scheduling | Timeline, agenda, date-range, grid, repeater; H38 failed | Time axis, overlapping events, time zones, day/week/month, touch and keyboard changes |
+| Chat / conversational assistant | Human-agent handoff, feed, conversation, composer; H7 scoped pass | Persistent composer, ordered messages, sources, streaming/progress, scroll/focus behavior |
+| Gallery / media browser | Search, card-grid, mosaic, immersive preview; H5 scoped pass | Mixed aspect ratios, filters, detail navigation, responsive images |
+| Account / settings / identity | Sectioned form, navigation, FCR-002 partly passed | Tabs/sections, session/recovery, security-sensitive actions and preferences |
+| Authentication / onboarding | Progressive disclosure, sectioned form, startup | Step recovery, errors, keyboard focus, sign-in/create account/multi-step variants |
+| Commerce discovery / cart / checkout | Product page, search, comparison, form; H37 failed | Product options, persistent totals, cart and mobile checkout; product page here focuses adoption not transactions |
+| Data table / record list / CRUD | Dense operations, master-detail, search | Ordinary collection workflow, sorting/filtering/pagination, empty/loading/error/bulk actions; may be a variant rather than distinct family |
+| Document review / annotation | Immersive preview, inspector, evidence path; H11 gaps | Page/thumbnails, anchored comment selection, toolbars, annotations, read order |
+| Mobile task / self-service | Adaptive navigation, progressive disclosure, sticky action frame; H13 gaps | Task-oriented one-column flow, safe area, visible async status, touch and recovery; likely a cross-family variant |
+| Map / spatial directory | Spatial canvas, search | Geospatial marker/list sync, accessible map alternative; consider domain extension if not reusable |
+| Media playback | Immersive preview | Player controls/captions/transcript, keyboard and accessible state; domain adapter rather than arbitrary player runtime |
+| Print documents | Folio independent gate | Do not count paper layouts as Forma browser qualification |
+
+Prefer calendar, conversation, gallery, and common account/collection flows for evaluation after foundational qualification. Commercial, map and media playback should be prioritized by consumer demand. No broad migration, release or competing implementation authorized. Coordinate with active PR #234 and PR #232; use Praxis claim/derive/complete and approved work allocation before implementation. No tests or source changes claimed by this amendment.
 
 ## Experiment and implementation order
 

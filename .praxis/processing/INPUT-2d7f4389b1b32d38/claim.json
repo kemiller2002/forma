@@ -1,0 +1,42 @@
+{
+  "schema": "praxis.inbox-claim/1",
+  "claimId": "INPUT-2d7f4389b1b32d38",
+  "state": "claimed",
+  "source": {
+    "path": ".praxis/inbox/documents/2026-12-21-forma-high-end-marketing-readiness-amendment.md",
+    "fileName": "2026-12-21-forma-high-end-marketing-readiness-amendment.md",
+    "sha256": "318cf198c6ed13e0b82dd4c8266aa2a400dfe9258f18cfbc4681e25d55dcfd0e",
+    "size": 9831
+  },
+  "claimedAt": "2026-12-22T12:36:59.686Z",
+  "claimant": {
+    "kind": "agent",
+    "id": "anthropic/claude-code",
+    "provider": "anthropic",
+    "model": "unknown",
+    "runtime": "claude-code"
+  },
+  "executionId": null,
+  "derivations": [
+    {
+      "kind": "requirement",
+      "targetKind": "artifact",
+      "target": "RQ-FORMA-2026-A005",
+      "summary": "FCR-R85..R94 (high-end marketing readiness) preserved verbatim; not started, see FCR-R85-R116-MAPPING.md",
+      "locator": null,
+      "recordedAt": "2026-12-22T12:37:21.644Z",
+      "actor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "executionId": null
+    }
+  ],
+  "noDerivationReason": null,
+  "closedAt": null,
+  "releaseReason": null,
+  "rejectionReason": null
+}

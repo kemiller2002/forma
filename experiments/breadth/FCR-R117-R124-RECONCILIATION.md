@@ -2,7 +2,9 @@
 
 2026-12-22. WI-0095. Asked for by the owner in this session, following the owner's comment on PR #234.
 
-**Status of this document.** A reconciliation and a set of proposals. It is not a Praxis record, it allocates no work, and it changes no source. The two intake documents it reads are on other branches (PR #235 and PR #232) and are not in this branch's Praxis inbox, so the `praxis inbox claim / derive / complete` lifecycle has **not** been run for either. Nothing here is an answer from Forma to Visual Engineering.
+**Status of this document.** A reconciliation and a set of proposals, with the owner's four decisions of 2026-12-22 recorded at the end. It allocates no work and changes no source. Nothing here has been sent to Visual Engineering as Forma's answer.
+
+**Intake (added later on 2026-12-22, at the owner's direction).** The six owner documents of PR #235 and Visual Engineering's document of PR #232 were copied into this branch's Praxis inbox, claimed, derived and completed. FCR-R51 to R124 are now in the canonical record `RQ-FORMA-2026-A005`, verbatim. Visual Engineering's five requests are derived as questions that point at this document.
 
 ## What was read
 
@@ -99,7 +101,20 @@ In the owner's order, and not started:
 3. Sectioned form, as a contract over the existing form structure with the compatibility test.
 4. Navigation and master-detail, then the board.
 
-## Decisions needed from the owner
+## Owner decisions, 2026-12-22
+
+The owner answered "yes" to each of the four questions below, in this session.
+
+| # | Question | Recorded as |
+| --- | --- | --- |
+| 1 | Is the single-place proposal right? | **Approved.** Family contracts are data, enforced by the F# presentation checker over authored markup, with the rendered gate for what only a browser can prove. The form design contract stays as it is, held in step by a compatibility test. |
+| 2 | Specimens: real bindings, or a specimen exemption? | **Real bindings**, so that the specimens pass the checker. The question offered two options and the answer was "yes"; this is read as the first option, which is also the one that adds no exemption. To be confirmed with the owner before specimens are changed. |
+| 3 | Reading (c) of "representable"? | **Approved**: a layout is representable when a versioned family contract exists and authored markup claiming it passes the checker and the rendered gate. Under it no reference is representable today. Not yet sent to Visual Engineering. |
+| 4 | Bring the intake documents into this branch and run the Praxis lifecycle here? | **Done**, see Intake above. |
+
+These approve the approach. They do not allocate the first implementation slice, certify anything, or authorize a merge or release.
+
+## The questions as they were put to the owner
 
 1. Is the single-place proposal right: family contracts as data, enforced by the F# checker over authored markup, with the form design contract left as it is?
 2. Specimens (finding 2): give them real bindings so they pass the gate, or define a specimen exemption?

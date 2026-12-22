@@ -1,0 +1,42 @@
+{
+  "schema": "praxis.inbox-claim/1",
+  "claimId": "INPUT-0e38a0edde107dc7",
+  "state": "claimed",
+  "source": {
+    "path": ".praxis/inbox/documents/2026-12-22-forma-first-class-layout-contracts-amendment.md",
+    "fileName": "2026-12-22-forma-first-class-layout-contracts-amendment.md",
+    "sha256": "ca6be5e081a5e44169a7a70e202a8d899656e321f757faf155204c15bac351ea",
+    "size": 9759
+  },
+  "claimedAt": "2026-12-22T12:37:01.611Z",
+  "claimant": {
+    "kind": "agent",
+    "id": "anthropic/claude-code",
+    "provider": "anthropic",
+    "model": "unknown",
+    "runtime": "claude-code"
+  },
+  "executionId": null,
+  "derivations": [
+    {
+      "kind": "requirement",
+      "targetKind": "artifact",
+      "target": "RQ-FORMA-2026-A005",
+      "summary": "FCR-R117..R124 (first-class layout-family contracts) preserved verbatim; reconciled, approach approved by owner 2026-12-22, no implementation",
+      "locator": null,
+      "recordedAt": "2026-12-22T12:37:23.579Z",
+      "actor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "executionId": null
+    }
+  ],
+  "noDerivationReason": null,
+  "closedAt": null,
+  "releaseReason": null,
+  "rejectionReason": null
+}
