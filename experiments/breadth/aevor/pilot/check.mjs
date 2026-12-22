@@ -1,4 +1,4 @@
-// Assembles the four rebuilt screens into one page with Forma, Aevor's brand and the aevor-identity
+// Assembles the rebuilt start-up states and the four rebuilt screens into one page with Forma, Aevor's brand and the aevor-identity
 // extension, writes a policy that pins all of them, and runs the Forma checker over it.
 // Usage: node check.mjs <out dir> <forma root> <aevor checkout> [--approve-for-test]
 // --approve-for-test writes a throwaway approval into the copied manifest to show what the checker says once
@@ -26,7 +26,7 @@ const approved = process.argv.includes("--approve-for-test")
   : manifest;
 fs.writeFileSync(path.join(out, "aevor-identity.extension.json"), `${JSON.stringify(approved, null, 2)}\n`);
 
-const screens = ["landing", "create", "join", "problem"].map(name => fs.readFileSync(path.join(here, "screens", `${name}.html`), "utf8")).join("\n");
+const screens = ["startup", "landing", "create", "join", "problem"].map(name => fs.readFileSync(path.join(here, "screens", `${name}.html`), "utf8")).join("\n");
 const emblem = `<svg width="0" height="0" aria-hidden="true" focusable="false"><symbol id="aevor-emblem" viewBox="0 0 48 48"><path d="M15 2h18l13 13v18L33 46H15L2 33V15z"/></symbol></svg>`;
 fs.writeFileSync(path.join(out, "index.html"), `<!doctype html>
 <html lang="en" data-forma-brand="aevor">

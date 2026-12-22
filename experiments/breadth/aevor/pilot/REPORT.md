@@ -9,7 +9,7 @@
 | Check | Aevor today | Rebuilt with Forma 2.0.0 |
 | --- | --- | --- |
 | Aevor's own browser tests (`journeys.spec.js`, `accessibility.spec.js`, Chromium, real engine in practice mode) | 36 of 36 pass | 36 of 36 pass |
-| Events, headings and element ids on each screen | reference | identical on all four screens |
+| Events, headings and element ids on each screen | reference | Events and headings identical on all four screens. Ids identical on three; the join screen gains one, `join-name-hint` (corrected 2026-12-22: this row first said ids were identical on all four). |
 | Renders with a split word, cut-off text, escaped content, sideways scroll, small target, script error or axe violation (6 screen states at 320, 390, 768, 1280 px and 320 px at 200% text: 30 renders) | 4 of 30 (14 split words, all on the create screen at 320 px) | 0 of 30 |
 | Forma checker, on the four screens alone (`check.mjs`) | not applicable | 0 errors, with the identity extension approved until 2027-01-05. (Before the extension mechanism: 23 unknown-class errors.) |
 
@@ -17,7 +17,7 @@ The rebuilt screens work and measure clean. The checker accepts them while the i
 
 ## What it took
 
-- **Markup.** `screens/*.html` hold the four screens; `rebuild.mjs` substitutes them into Aevor's own `index.html` at commit `4807a28`, leaving the start-up states, the table and the print view untouched. Every Limen binding, event name and id is kept.
+- **Markup.** `screens/*.html` hold the four screens; `rebuild.mjs` substitutes them into Aevor's own `index.html` at commit `4807a28`, leaving the table and the print view untouched (the start-up states were rebuilt later: `STARTUP.md`). Every Limen binding, event name and id is kept.
 - **One change to Aevor's stylesheet.** `a { color: … }` in `aevor.css` became `a:not(.forma-button) { … }`. Without it the label of the primary link-button is invisible (see finding 1).
 - **Forma 2.0.0** in place of 1.0.1 in the scratch copy's `node_modules`.
 
