@@ -11,6 +11,10 @@ import { clippedText, escapes, lowContrast, splitWords } from "../../tools/rende
 
 const PAGES = ["index", "harbor"];
 const WIDTHS = [320, 390, 768, 1280];
+// Words are judged against the reading column, not the window: a word wider than the column has to break,
+// and how wide a word is depends on the browser's fonts (Firefox and WebKit set the long title wider than the
+// column at 1280px, where Chromium fits it).
+const COLUMN = "article[data-layout-id]";
 const url = name => `/experiments/strict/editorial/out/${name}.html`;
 
 // Pure, in the page: what the layout looks like, as numbers.
@@ -61,7 +65,7 @@ for (const name of PAGES) {
       seen.captions.forEach(({ media, caption }) => expect(caption.top).toBeGreaterThanOrEqual(media.bottom - 0.5));
       expect(await escapes(page), "nothing reaches past the viewport").toEqual([]);
       expect(await clippedText(page), "no text is cut off").toEqual([]);
-      expect(await splitWords(page), "no word that fits its line is split").toEqual([]);
+      expect(await splitWords(page, COLUMN), "no word that fits its line is split").toEqual([]);
     });
   }
 
@@ -91,7 +95,7 @@ for (const name of PAGES) {
       expect(seen.sideways, `no sideways scroll at ${width}px and 200% text`).toBeLessThanOrEqual(0);
       expect(await escapes(scaled)).toEqual([]);
       expect(await clippedText(scaled)).toEqual([]);
-      expect(await splitWords(scaled)).toEqual([]);
+      expect(await splitWords(scaled, COLUMN)).toEqual([]);
       await scaled.close();
     }
     await page.setViewportSize({ width: 1280, height: 900 });
