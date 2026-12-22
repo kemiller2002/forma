@@ -7774,10 +7774,8 @@
     .forma-fault,
     .forma-fault--inline,
     .forma-fault-notification,
-    .forma-validation-summary,
     .forma-readiness-checklist__items li,
-    .forma-switch,
-    .forma-choice { grid-template-columns: minmax(0, 1fr); }
+    .forma-switch { grid-template-columns: minmax(0, 1fr); }
     .forma-progress-circle,
     .forma-lane-board__header,
     .forma-app-identity { flex-wrap: wrap; }

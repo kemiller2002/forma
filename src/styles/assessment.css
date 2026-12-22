@@ -1202,4 +1202,10 @@
       border-inline-start-color: CanvasText;
     }
   }
+
+  /* Narrow tier (see the end of components.css): last in this file so it wins over the components declared here. */
+  @container forma-region (width < 20rem) {
+    .forma-validation-summary,
+    .forma-choice { grid-template-columns: minmax(0, 1fr); }
+  }
 }
