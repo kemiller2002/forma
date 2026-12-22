@@ -4,7 +4,7 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "bf4ce27d0ede5d3bc9923f0d8f61c761b82b30fae192775ca9553bd04158f9ab"
+      "sha256": "8f4954d85dd9568885af1b60dc3b6466c83061e0fcb549936ba0fdecd1aec177"
     },
     {
       "path": "dist/marketing.css",
@@ -237,6 +237,7 @@
       ],
       "patterns": [
         "app-identity.html",
+        "startup-address-state.html",
         "startup.html"
       ]
     },
@@ -256,6 +257,7 @@
       ],
       "patterns": [
         "app-identity.html",
+        "startup-address-state.html",
         "startup.html"
       ]
     },
@@ -275,6 +277,7 @@
       ],
       "patterns": [
         "app-identity.html",
+        "startup-address-state.html",
         "startup.html"
       ]
     },
@@ -3780,6 +3783,28 @@
         "mobile-action-bar.html"
       ]
     },
+    "forma-mode-banner": {
+      "kind": "root",
+      "root": "forma-mode-banner",
+      "source": "css",
+      "tags": [
+        "p"
+      ],
+      "patterns": [
+        "mode-banner.html"
+      ]
+    },
+    "forma-mode-banner__label": {
+      "kind": "element",
+      "root": "forma-mode-banner",
+      "source": "css",
+      "tags": [
+        "span"
+      ],
+      "patterns": [
+        "mode-banner.html"
+      ]
+    },
     "forma-mosaic": {
       "kind": "root",
       "root": "forma-mosaic",
@@ -6105,6 +6130,7 @@
         "div"
       ],
       "patterns": [
+        "startup-address-state.html",
         "startup.html"
       ]
     },
@@ -6127,6 +6153,7 @@
         "div"
       ],
       "patterns": [
+        "startup-address-state.html",
         "startup.html"
       ]
     },
@@ -6138,6 +6165,7 @@
         "p"
       ],
       "patterns": [
+        "startup-address-state.html",
         "startup.html"
       ]
     },
@@ -7278,7 +7306,8 @@
       "source": "pattern",
       "on": {
         "*": [
-          "copy-reference"
+          "copy-reference",
+          "reload"
         ],
         "forma-character-grid": [
           "clear",
@@ -9247,5 +9276,177 @@
     "--forma-tile-size": [
       "forma-tile"
     ]
-  }
+  },
+  "layouts": [
+    {
+      "schema": "forma.layout-family/1",
+      "id": "LAY-EDITORIAL-NARRATIVE",
+      "version": "1",
+      "status": "experimental",
+      "statusNote": "A contract exists and its static rules are enforced. It has no qualification record (FCR-R121), so it is not certified.",
+      "catalog": {
+        "family": "LAY-EDITORIAL-NARRATIVE",
+        "specimen": "catalog/specimens/LAY-EDITORIAL-NARRATIVE.html"
+      },
+      "scope": "One long-form document read from top to bottom: a title, a sequence of headed sections, and figures that belong to the narrative. A bounded article, not a site: navigation, comments, related-content rails and side-by-side supporting columns are outside it (the last is LAY-ASYMMETRIC-EDITORIAL).",
+      "models": [
+        "page",
+        "stack"
+      ],
+      "claim": {
+        "attribute": "data-layout-id",
+        "versionAttribute": "data-layout-version"
+      },
+      "root": {
+        "elements": [
+          "main",
+          "article"
+        ],
+        "classes": [
+          "forma-measure",
+          "forma-stack"
+        ]
+      },
+      "regions": [
+        {
+          "name": "title",
+          "elements": [
+            "header"
+          ],
+          "min": 1,
+          "max": 1,
+          "position": "first",
+          "contains": [
+            {
+              "element": "h1",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "description": "The document\u0027s title and an optional summary."
+        },
+        {
+          "name": "section",
+          "elements": [
+            "section"
+          ],
+          "min": 1,
+          "firstHeading": "h2",
+          "description": "A headed part of the narrative. Its first heading is an h2."
+        },
+        {
+          "name": "figure",
+          "elements": [
+            "figure"
+          ],
+          "min": 0,
+          "description": "A figure between sections, with its caption."
+        },
+        {
+          "name": "closing",
+          "elements": [
+            "footer"
+          ],
+          "min": 0,
+          "max": 1,
+          "position": "last",
+          "description": "Sources, notes or a byline after the last section."
+        }
+      ],
+      "otherChildren": "refuse",
+      "headings": {
+        "single": "h1",
+        "noSkippedLevels": true
+      },
+      "ownership": [
+        {
+          "element": "figure",
+          "requiresChild": "figcaption"
+        },
+        {
+          "element": "figcaption",
+          "requiresParent": "figure"
+        }
+      ],
+      "refuseInside": [
+        "main",
+        "[data-layout-id]"
+      ],
+      "variants": [],
+      "limits": [
+        "One document per claim. A second main, or another layout claim inside it, is refused.",
+        "Supporting material beside the narrative is not this family.",
+        "No behaviour: nothing in this contract concerns application state, which stays with Limen and the engine.",
+        "Print is Folio\u0027s qualification, not this contract\u0027s."
+      ],
+      "invariants": [
+        {
+          "id": "EN-S1",
+          "kind": "static",
+          "statement": "The root is a main or an article carrying forma-measure and forma-stack.",
+          "enforcedBy": "FORMA-P061"
+        },
+        {
+          "id": "EN-S2",
+          "kind": "static",
+          "statement": "A title region comes first and holds exactly one h1; the root holds no other h1.",
+          "enforcedBy": "FORMA-P062, FORMA-P064"
+        },
+        {
+          "id": "EN-S3",
+          "kind": "static",
+          "statement": "At least one section follows, each opening with an h2; heading levels are not skipped.",
+          "enforcedBy": "FORMA-P062, FORMA-P064"
+        },
+        {
+          "id": "EN-S4",
+          "kind": "static",
+          "statement": "Every child of the root is a title, a section, a figure or a closing region.",
+          "enforcedBy": "FORMA-P063"
+        },
+        {
+          "id": "EN-S5",
+          "kind": "static",
+          "statement": "Every figure has a caption and every caption is in a figure.",
+          "enforcedBy": "FORMA-P065"
+        },
+        {
+          "id": "EN-S6",
+          "kind": "static",
+          "statement": "No second main and no other layout claim sits inside the document.",
+          "enforcedBy": "FORMA-P066"
+        },
+        {
+          "id": "EN-R1",
+          "kind": "rendered",
+          "statement": "Source order, reading order and focus order are the same at every width.",
+          "enforcedBy": "not yet enforced"
+        },
+        {
+          "id": "EN-R2",
+          "kind": "rendered",
+          "statement": "Lines of body text stay within a reading measure at 1280 px and nothing scrolls sideways at 320, 390 and 768 px or at 200% text.",
+          "enforcedBy": "render-check: sideways scroll, past the viewport (measure not yet enforced)"
+        },
+        {
+          "id": "EN-R3",
+          "kind": "rendered",
+          "statement": "Media stays inside the measure; no text is cut off, split mid-word or overlapped.",
+          "enforcedBy": "render-check: cut-off text, split word (overlap not yet enforced)"
+        },
+        {
+          "id": "EN-R4",
+          "kind": "rendered",
+          "statement": "Text meets WCAG 1.4.3 contrast.",
+          "enforcedBy": "render-check: low contrast"
+        }
+      ],
+      "qualification": null,
+      "requalifyWhen": [
+        "this contract changes",
+        "Forma\u0027s major version changes",
+        "a component named in the root or regions changes its markup"
+      ]
+    }
+  ]
 }

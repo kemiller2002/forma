@@ -128,6 +128,27 @@ test("on a phone the agenda time sits above its entry and stays whole", async ({
   expect(body.y).toBeGreaterThanOrEqual(time.y + time.height);
 });
 
+test("a mode banner spans the page, reads without colour and keeps its link legible", async ({ page }) => {
+  const { lowContrast } = await import("../../tools/render-check/measures.mjs");
+  for (const viewport of [phone, wide]) {
+    await open(page, viewport);
+    const banner = await box(page, "mode-banner");
+    expect(Math.round(banner.x)).toBe(0);
+    expect(Math.round(banner.width)).toBe(viewport.width);
+    // The dashed lower edge is the cue that does not depend on colour.
+    expect(await style(page, "mode-banner", "borderBottomStyle")).toBe("dashed");
+    expect(parseFloat(await style(page, "mode-banner", "borderBottomWidth"))).toBeGreaterThanOrEqual(3);
+    expect(await style(page, "mode-link", "color")).toBe(await style(page, "mode-banner", "color"));
+    expect(await style(page, "mode-link", "textDecorationLine")).toBe("underline");
+    expect(Number(await style(page, "mode-label", "fontWeight"))).toBeGreaterThanOrEqual(700);
+    expect(await lowContrast(page, "#mode-banner")).toEqual([]);
+  }
+  // A consumer's own link colour, the defect found in the Aevor pilot, does not reach into the banner's meaning:
+  // the link is still measured, and here it would be reported.
+  await page.addStyleTag({ content: "a { color: var(--forma-color-surface-inverse, #232323); }" });
+  expect(await lowContrast(page, "#mode-banner")).toHaveLength(1);
+});
+
 for (const viewport of [phone, wide]) {
   test(`no accessibility violations at ${viewport.width}px`, async ({ page }) => {
     await open(page, viewport);

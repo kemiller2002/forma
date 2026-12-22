@@ -8,14 +8,16 @@
 
 | Check | Aevor today | Rebuilt with Forma 2.0.0 |
 | --- | --- | --- |
-| Aevor's own browser tests: `journeys`, `accessibility` and `smoke` (Chromium) | 40 of 40 pass | 39 of 40 pass. The one failure is a test that looks for the old loading bar by class name (below). |
+| Aevor's own browser tests: `journeys`, `accessibility`, `smoke`, `mock-table` and `mock-access` (Chromium) | `journeys`, `accessibility` and `smoke`: 40 of 40 pass. The two mock suites were not run on the unchanged page. | 44 of 45 pass. The one failure is a test that looks for the old loading bar by class name (below). |
 | Renders with a defect, of 45 (nine states at 320, 390, 768, 1280 px and 320 px at 200% text). Defects counted: split word, cut-off text, escaped content, sideways scroll, low contrast, axe violation, script error, animation under reduced motion. | 5 of 45: the four known create-screen renders, and the loading bar reaching 64 px past the screen at 320 px with 200% text | 0 of 45 |
-| Forma checker on the start-up states and the four screens (`check.mjs`) | not applicable | **1 error**, 2 warnings (below) |
+| Forma checker on the start-up states and the four screens (`check.mjs`) | not applicable | **0 errors**, 2 warnings (below) |
+| "Try again" reloads the page and keeps the room in the address (`reload-check.mjs`) | not measured | yes |
 
-## The two things that do not pass
+Updated later on 2026-12-22, after the owner's direction to fix Forma and not work around it. The first version of this report had one checker error and left the mock-table banner as Aevor's own markup. Both were gaps in Forma and both are now closed in Forma (findings 1 and 6).
 
-1. **One Aevor test fails because it names a class that no longer exists.** `accessibility.spec.js` "the system's reduced-motion setting stops every animation" reads the animation of `.aevor-loading__bar`. The rebuild has Forma's spinner in place of the bar, so the locator finds nothing and the test times out. The behaviour the test protects was measured another way: with reduced motion requested, no element in the rebuilt loading state has a running animation (`movingUnderReducedMotion` is empty in `evidence/startup/compare.json`). Adopting the rebuild would need that test to name the new indicator.
-2. **The checker refuses the "Try again" button** (FORMA-P024: a button with no declared action). Aevor's script attaches the reload to it at run time, which the checker cannot see. Forma's own start-up pattern uses a link that reloads the page with no script (`<a class="forma-button" href="">`). The rebuild keeps Aevor's button, because Aevor's smoke test asks for a button by role. This is an owner decision: change it to Forma's reload link and the test with it, or keep the button and give the checker a way to know a start-up script owns it.
+## The one thing that does not pass
+
+**One Aevor test fails because it names a class that no longer exists.** `accessibility.spec.js` "the system's reduced-motion setting stops every animation" reads the animation of `.aevor-loading__bar`. The rebuild has Forma's spinner in place of the bar, so the locator finds nothing and the test times out. The behaviour the test protects was measured another way: with reduced motion requested, no element in the rebuilt loading state has a running animation (`movingUnderReducedMotion` is empty in `evidence/startup/compare.json`). Adopting the rebuild would need that test to name the new indicator.
 
 The two warnings: the failed-start title is an `h1` where Forma's pattern has a paragraph (kept, so the page still has its heading), and the policy names no view contract.
 
@@ -27,17 +29,20 @@ The two warnings: the failed-start title is an `h1` where Forma's pattern has a 
 | `#load-failed`: emblem, heading, remembered room, advice, "Try again" | a second `forma-startup` in its `failed` state, using `forma-startup__problem` |
 | `#fault`: title, message, reference | `forma-fault` (inline, error) with `forma-fault-reference`, in a narrow `forma-container` |
 | `#announcer` (`aevor-visually-hidden`) | `forma-visually-hidden` |
-| Mock-table banner (`aevor-banner--mock`) | **not rebuilt**: Forma has no component for an environment or mode banner |
+| Mock-table banner (`aevor-banner--mock`) | `forma-mode-banner`, a component added to Forma for this (finding 1) |
+| "Try again" button, wired by Aevor's script | the same button, declared with `data-forma-action="reload"` (finding 6) |
 
 All ids, Limen bindings, roles on the live regions and Aevor's start-up script are unchanged.
 
 ## Findings
 
-1. **Forma has no environment or mode banner.** Aevor marks a mock table with a full-width inverse strip. Forma's fault banner is for Aegis faults and its callout is for prose. This is a missing component, left as Aevor's own markup and recorded as a gap, not substituted.
+1. **Forma had no environment or mode banner; it has one now.** Aevor marks a mock table with a full-width inverse strip. Forma's fault banner is for Aegis faults and its callout is for prose. `forma-mode-banner` was added to Forma (catalog, pattern, styles, browser test) and the rebuild uses it. Aevor's `mock-table` and `mock-access` tests pass with it. It was not compared side by side with Aevor's banner: the comparison harness has no mock-table state.
 2. **Forma's start-up component models state one way and Aevor's script another.** Forma has one element whose `data-forma-state` moves from starting to failed. Aevor's script hides one panel and shows another. The rebuild uses two `forma-startup` elements so that Aevor's script is untouched. One element would be the faithful use and needs a small change to Aevor's script.
 3. **The fault state has no browser path.** Nothing in Aevor's browser tests raises an operational fault, so the comparison stamps the page's own fault template with sample words. Both versions are rendered the same way; neither is the real engine raising a real fault.
 4. **Forma's fault needs a severity word; Aevor does not project one.** The rebuild writes a fixed "Error", matching the error styling Aevor gives the panel today. If Aevor's faults have other severities, the engine should project it.
 5. **Correction to the first report.** It said ids were identical on all four entry screens. The join screen gained one id, `join-name-hint`, for the field's description. `REPORT.md` is corrected.
+
+6. **Forma's reload link loses the room.** Forma's start-up pattern recovers with `<a class="forma-button" href="">`, which reloads without script. Tried here, it reloaded the page but dropped `#/room/table-9` from the address, so a person who failed to load a table would land on the front page. Aevor keeps its place after `#`; so do other single-page applications. Forma now has a second declared form for that case: a button marked `data-forma-action="reload"` inside the problem panel, which the checker accepts there and nowhere else, and which the application's start-up script performs. It is in the catalog (`startup`, example "Failed start when the address carries state") and in `patterns/variants/startup-address-state.html`. The rebuild uses it, so Aevor's button, script and smoke test are unchanged.
 
 ## Visible differences an owner must judge
 

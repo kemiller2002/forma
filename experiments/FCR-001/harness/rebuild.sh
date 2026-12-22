@@ -11,7 +11,7 @@ work="$(mktemp -d)"
 tool="dotnet run --project tools/Presentation -c Release --"
 
 node tools/presentation-registry/hooks.mjs "$work/hooks.json"
-$tool registry --hooks "$work/hooks.json" --patterns patterns --patterns examples/marketing-site --out "$exp/registry/presentation-registry.json"
+$tool registry --hooks "$work/hooks.json" --patterns patterns --patterns patterns/variants --patterns examples/marketing-site --layouts contracts/layouts --out "$exp/registry/presentation-registry.json"
 
 for dir in canonical out; do
   sh "$exp/harness/install-assets.sh" dist "$theme" "$exp/fixtures/f1/$dir/assets" >/dev/null

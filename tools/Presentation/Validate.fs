@@ -290,10 +290,13 @@ let private semanticFindings (doc: Document) (scope: Scope) (el: Element) : Diag
         // An empty href reloads the current page. That is the declared outcome of the start-up
         // screen's recovery action (patterns/startup.html) and a dead link everywhere else.
         let reloads = attr "href" el = Some "" && scope.Path.Contains "forma-startup__problem"
+        // The same recovery action for an application whose address carries state after '#': an empty href
+        // would drop it, so the host's start-up script reloads on a button that declares the action.
+        let hostReloads = attr "data-forma-action" el = Some "reload" && scope.Path.Contains "forma-startup__problem"
         match el.Tag with
         | "a" when not bound && not reloads && (attr "href" el |> Option.forall (fun h -> h.Trim() = "" || h.Trim() = "#")) ->
             [ finding "FORMA-P024" Error el.Origin scope.Path "forma/action-outcomes" "Link has no destination." "Give it an href, or use a button bound with data-event." ]
-        | "button" when not bound ->
+        | "button" when not bound && not hostReloads ->
             let kind = attr "type" el |> Option.defaultValue "submit"
             if scope.InForm && (kind = "submit" || kind = "reset") then []
             else [ finding "FORMA-P024" Error el.Origin scope.Path "forma/action-outcomes" "Button has no effect: it is not a form submit or reset and has no declared action." "Bind it with data-event, use a native form action, or remove it. Every enabled action needs an observable outcome." ]
@@ -368,4 +371,5 @@ let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
                   "Limen bindings are present but the policy names no view contract, so binding names are not verified."
                   "Add a <page>.view.json (Limen docs/28) and name it in the policy." ]
         | _ -> []
-    unverified @ extensionFindings ctx tops @ (tops |> List.collect (walk ctx doc scope))
+    let layouts = Layout.findings ctx.Registry.Forma (ctx.Registry.Layouts |> List.map Layout.parse) segment all
+    unverified @ extensionFindings ctx tops @ layouts @ (tops |> List.collect (walk ctx doc scope))

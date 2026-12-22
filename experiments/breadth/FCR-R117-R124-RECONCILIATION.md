@@ -114,6 +114,8 @@ The owner answered "yes" to each of the four questions below, in this session.
 
 These approve the approach. They do not allocate the first implementation slice, certify anything, or authorize a merge or release.
 
+**Later on 2026-12-22** the owner said "Do what you recommend", which is taken as allocating the first slice as recommended. Done on the branch: the family-contract format (`forma.layout-family/1`), working definitions of the nine models, the 33 families mapped to them, and `LAY-EDITORIAL-NARRATIVE` version 1 with its static rules in the checker (FORMA-P060 to P067) and tests. See `docs/LAYOUT-CONTRACTS.md`. Still not done: a qualification record, an independent holdout, a second brand, and the other families. The reading of answer 2 (real bindings for specimens) is still unconfirmed, so only the editorial narrative specimen was changed, and only by adding its version.
+
 ## The questions as they were put to the owner
 
 1. Is the single-place proposal right: family contracts as data, enforced by the F# checker over authored markup, with the form design contract left as it is?

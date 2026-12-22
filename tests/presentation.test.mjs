@@ -270,6 +270,10 @@ test("real route: the full Forma Studio page compiles, verifies from its manifes
 test("actions: an empty href is a dead link, except as the start-up screen's reload action", () => {
   const dead = checkHtml(replace("</main>", '<a class="forma-button" href="">Reload</a></main>')(canonical));
   assert.ok(dead.errors.some(d => d.id === "FORMA-P024"));
+  // A button that declares the reload is accepted in the same place and nowhere else.
+  const hostReload = inside => `<div class="forma-startup" data-forma-state="failed"><div class="${inside}" role="alert"><p>Could not start.</p><button type="button" data-forma-action="reload">Try again</button></div></div>`;
+  assert.ok(!checkHtml(replace("</main>", `${hostReload("forma-startup__problem")}</main>`)(canonical)).ids.includes("FORMA-P024"));
+  assert.ok(checkHtml(replace("</main>", `${hostReload("forma-startup__status")}</main>`)(canonical)).ids.includes("FORMA-P024"));
   const startup = '<div class="forma-startup" data-forma-state="failed"><div class="forma-startup__problem" role="alert"><p class="forma-startup__problem-title">Could not start.</p><a class="forma-button" href="">Reload</a></div></div>';
   const reload = checkHtml(replace("</main>", `${startup}</main>`)(canonical));
   assert.equal(reload.errors.length, 0, JSON.stringify(reload.errors));

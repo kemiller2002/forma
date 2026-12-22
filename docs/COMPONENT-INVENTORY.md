@@ -7,9 +7,9 @@ the component catalog (`catalog/components/*.mjs`), the canonical patterns
 checker (`npm run catalog:check`) fails when a canonical pattern or a public
 `.forma-*` block class is missing from this list.
 
-- Public components: **191** in **18** families
-- Rendered examples on the documentation site: **838** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **307** live demos with **797** declared, outcome-tested actions (**216** of them use the documentation site's own demonstration script, which is not part of the package); **145** static specimens (rendered inert and labelled); **386** examples render no action control
+- Public components: **192** in **18** families
+- Rendered examples on the documentation site: **844** (each component: canonical Basic + scenario examples + mobile examples)
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **310** live demos with **800** declared, outcome-tested actions (**217** of them use the documentation site's own demonstration script, which is not part of the package); **145** static specimens (rendered inert and labelled); **389** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
 - Requirement-defined components not yet implemented: **17**
 
@@ -81,6 +81,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Empty state | `<forma-empty-state>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | generic only | skeleton, alert, collection-toolbar, active-filter-summary |
 | Freshness | `<forma-freshness>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | generic only | security-evidence-age, state-survivability, provenance-trail, status-lozenge |
 | Inline message | `<forma-inline-message>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | p0-components-css.test.mjs, p0-components.spec.mjs | alert, callout, form |
+| Mode banner | `<forma-mode-banner>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | generic only | fault-banner, alert, startup |
 | Obligation panel | `<forma-obligation-panel>` | Feedback and status | implemented | complete | 3 | 1 | yes | yes | yes | generic only | readiness-checklist, work-queue, operation-status, validation-summary |
 | Operation status | `<forma-operation-status>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | causa-representative.spec.mjs | alert, conflict-review, state-survivability, recovery-actions |
 | Progress bar | `<forma-progress-bar>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | generic only | spinner, meter, survey-progress, steps |
@@ -89,7 +90,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Scroll progress | `<forma-scroll-progress>` | Feedback and status | implemented | complete | 3 | 1 | yes | yes | yes | progressive-motion.spec.mjs | progress-bar, entry-index, documentation-layout |
 | Skeleton | `<forma-skeleton>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | loading-progress.spec.mjs | spinner, empty-state, progress-bar |
 | Spinner | `<forma-spinner>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | ais-001.spec.mjs, loading-progress.spec.mjs | progress-bar, skeleton, operation-status |
-| Start-up screen | `<forma-startup>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | ais-001.spec.mjs | app-identity, spinner, fault-blocking, skeleton |
+| Start-up screen | `<forma-startup>` | Feedback and status | implemented | complete | 5 | 1 | yes | yes | yes | ais-001.spec.mjs | app-identity, spinner, fault-blocking, skeleton |
 | State survivability | `<forma-state-survivability>` | Feedback and status | implemented | complete | 3 | 1 | yes | yes | yes | visual-engineering-semantics.spec.mjs | operation-status, status-lozenge, freshness, security-state-matrix |
 | Status lozenge | `<forma-status-lozenge>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | application-ui.spec.mjs, color-contract.spec.mjs, forced-colors-projection.spec.mjs, layout-reliability.spec.mjs, value-change-motion.spec.mjs | badge, operation-status, state-survivability, diagnostic-status |
 | Task list | `<forma-task-list>` | Feedback and status | implemented | complete | 3 | 1 | yes | yes | yes | application-ui.spec.mjs | work-queue, readiness-checklist, alert, status-lozenge |
@@ -225,7 +226,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 - **Selection and choice** (`/components/selection/`, 8): Radio- and checkbox-backed choice structures: segmented controls, choice cards, multi-select guidance and hierarchical selection.
 - **Assessment and survey** (`/components/assessment/`, 12): Question shells and response scales that keep Unanswered distinct, keep radio semantics per row, and never compute scores.
 - **Navigation** (`/components/navigation/`, 8): Where am I and where can I go: shells, tabs, pagination, scope trails, trees, wizards and skip links.
-- **Feedback and status** (`/components/feedback/`, 21): Alerts, notifications, validation, loading and progress, and explicit operation states that never collapse unknown into failure.
+- **Feedback and status** (`/components/feedback/`, 22): Alerts, notifications, validation, loading and progress, and explicit operation states that never collapse unknown into failure.
 - **Faults and recovery** (`/components/faults/`, 10): The Aegis fault presentation family: safe inline, notification, banner and blocking faults with application-authorized recovery.
 - **Overlays and disclosure** (`/components/overlays/`, 7): Native dialog, Popover API and details/summary surfaces: modal dialogs, edge flyouts, popovers, tooltips, menus and disclosure.
 - **Layout primitives** (`/components/layout/`, 19): Intrinsic, container-aware composition primitives that recompose by available space without reordering source.

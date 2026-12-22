@@ -17,7 +17,7 @@ let private version = "0.1.0"
 let private usage =
     """forma-presentation 0.1.0: validate canonical Forma HTML, or compile restricted .forma source to it
 
-  registry  --hooks FILE --patterns DIR... --out FILE         build the presentation registry
+  registry  --hooks FILE --patterns DIR... [--layouts DIR...] --out FILE         build the presentation registry
   check     PATH... --registry FILE --policy FILE           validate HTML files or deploy directories
   compile   SOURCE... --lib FILE... --registry FILE --policy FILE --out DIR
   verify    --manifest FILE [--lib FILE...] --registry FILE --policy FILE
@@ -246,6 +246,13 @@ let private runRegistry (args: Args) : int =
     match one args "--hooks", many args "--patterns", one args "--out" with
     | Some hooks, (_ :: _ as patterns), Some out ->
         let registry = Registry.build hooks patterns
+        // Family contracts travel inside the registry, so one pinned digest covers classes and layouts alike.
+        let contracts =
+            many args "--layouts"
+            |> List.collect (fun dir -> Directory.GetFiles(dir, "*.json", SearchOption.AllDirectories) |> Array.sort |> List.ofArray)
+            |> List.map (fun file -> Json.parse (File.ReadAllText file))
+            |> List.filter (fun json -> Json.str json.["schema"] = "forma.layout-family/1")
+        registry.["layouts"] <- Json.array contracts
         File.WriteAllText(out, writeJson registry + "\n")
         let loaded = Registry.load out
         eprintfn "Registry for Forma %s: %d classes, %d attributes, sha256 %s" loaded.Forma loaded.Classes.Count loaded.Attributes.Count loaded.Digest

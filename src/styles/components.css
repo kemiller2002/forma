@@ -6806,6 +6806,39 @@
     vertical-align: middle;
   }
 
+  /* Mode banner -------------------------------------------------------- */
+  /*
+   * A mode that is true of the whole application (test, demonstration,
+   * mock, read-only). One strip outside the page, in words. The dashed lower
+   * edge is drawn in the text colour, so the strip is distinguishable
+   * without colour and in forced colours.
+   */
+  .forma-mode-banner {
+    box-sizing: border-box;
+    /* A paragraph is held to a reading measure; a banner spans its container. */
+    max-inline-size: none;
+    margin: 0;
+    padding: var(--forma-primitive-spacing-2, 0.5rem) var(--forma-primitive-spacing-4, 1rem);
+    border-block-end: 0.25rem dashed currentColor;
+    background: var(--forma-color-surface-inverse, CanvasText);
+    color: var(--forma-color-text-inverse, Canvas);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: break-word;
+  }
+
+  .forma-mode-banner__label { font-weight: 700; }
+  .forma-mode-banner__label::after { content: ":"; }
+
+  .forma-mode-banner a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .forma-mode-banner a:focus-visible { outline-color: currentColor; }
+
   /* Inline message ----------------------------------------------------- */
   .forma-inline-message {
     position: relative;

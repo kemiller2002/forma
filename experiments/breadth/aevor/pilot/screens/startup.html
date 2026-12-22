@@ -1,3 +1,5 @@
+  <template data-if="mock"><p class="forma-mode-banner" id="mock-banner" role="status" data-text="mockText"></p></template>
+
   <!-- Announcements: polite, whole, and muted when the participant says so (AV-056). -->
   <p class="forma-visually-hidden" id="announcer" role="status" aria-live="polite" aria-atomic="true" data-text="announcement"></p>
 
@@ -23,7 +25,7 @@
       <h1 class="forma-startup__problem-title">The table did not open</h1>
       <p id="load-failed-room-line" hidden>Your room: <strong id="load-failed-room"></strong></p>
       <p>Aevor could not start in this browser. Your room is still there. Try again, and if it keeps failing, check your connection or try another browser.</p>
-      <button type="button" data-forma-variant="primary" id="load-retry">Try again</button>
+      <button type="button" data-forma-variant="primary" data-forma-action="reload" id="load-retry">Try again</button>
     </div>
   </div>
 

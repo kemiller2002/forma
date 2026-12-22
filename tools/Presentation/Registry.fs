@@ -31,7 +31,9 @@ type Registry =
       Classes: Map<string, ClassInfo>
       Attributes: Map<string, AttributeInfo>
       /// Component input custom properties an inline style may set -> the roots that read them.
-      Properties: Map<string, Set<string>> }
+      Properties: Map<string, Set<string>>
+      /// Layout-family contracts (forma.layout-family/1), as published; parsed by Layout.
+      Layouts: JsonNode list }
 
 let sha256 (text: string) =
     SHA256.HashData(Encoding.UTF8.GetBytes text) |> Convert.ToHexString |> fun s -> s.ToLowerInvariant()
@@ -165,7 +167,7 @@ let load (path: string) : Registry =
               Values = fields v.["on"] |> List.map (fun (root, values) -> root, items values |> List.map str |> Set.ofList) |> Map.ofList })
         |> Map.ofList
     let properties = fields json.["properties"] |> List.map (fun (name, roots) -> name, items roots |> List.map str |> Set.ofList) |> Map.ofList
-    { Forma = str json.["forma"]; Digest = sha256 text; Classes = classes; Attributes = attributes; Properties = properties }
+    { Forma = str json.["forma"]; Digest = sha256 text; Classes = classes; Attributes = attributes; Properties = properties; Layouts = items json.["layouts"] }
 
 let contract (registry: Registry) (subject: string) = sprintf "presentation-registry/forma@%s#%s" registry.Forma subject
 

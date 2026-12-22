@@ -15,6 +15,11 @@ for (const file of fs.readdirSync("patterns")) {
     fs.copyFileSync(path.join("patterns", file), path.join("dist/patterns", file));
   }
 }
+// Variants: further canonical markup for a component whose one pattern cannot show every declared form.
+fs.mkdirSync("dist/patterns/variants", { recursive: true });
+fs.readdirSync("patterns/variants")
+  .filter(file => file.endsWith(".html"))
+  .forEach(file => fs.copyFileSync(path.join("patterns/variants", file), path.join("dist/patterns/variants", file)));
 
 // Icons are compiled as static SVG and HTML assets; CSS is authored in components.css.
 buildIcons();

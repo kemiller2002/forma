@@ -1939,6 +1939,16 @@
         "nodeUrl": null,
         "status": "requires-published-figma-component"
       }
+    },
+    {
+      "id": "mode-banner",
+      "figmaName": "Forma / Mode Banner",
+      "source": "patterns/mode-banner.html",
+      "codeConnect": {
+        "id": "Forma/mode-banner",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
     }
   ]
 }

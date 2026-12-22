@@ -1,6 +1,6 @@
 // Builds the pilot page: Aevor Virtual's own index.html with its four entry screens and its start-up and
-// fault states replaced by the Forma versions in screens/. Everything else in the file (the mock banner, the
-// table, the print view) is untouched.
+// fault states replaced by the Forma versions in screens/. Everything else in the file (the table, the print
+// view) is untouched.
 // Usage: node rebuild.mjs <aevor index.html> <out index.html>
 import fs from "node:fs";
 import path from "node:path";
@@ -24,9 +24,9 @@ export const rebuild = (source, replacements) =>
     return [...lines.slice(0, start), ...fragment.replace(/\n$/, "").split("\n"), ...lines.slice(end + 1)];
   }, source.split("\n")).join("\n");
 
-// Pure: the span of the start-up block, from the announcer's comment to the end of the fault template.
+// Pure: the span of the start-up block, from the mock banner to the end of the fault template.
 export const startupSpan = lines => {
-  const start = lines.findIndex(line => line.startsWith("  <!-- Announcements:"));
+  const start = lines.findIndex(line => line.startsWith('  <template data-if="mock">'));
   const fault = lines.findIndex(line => line === '  <template data-if="hasOperationalFault">');
   const end = lines.findIndex((line, index) => index > fault && line === "  </template>");
   if (start < 0 || fault < start || end < 0) throw new Error("start-up block not found: the source page has changed");

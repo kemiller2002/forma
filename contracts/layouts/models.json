@@ -1,0 +1,52 @@
+{
+  "schema": "forma.layout-models/1",
+  "status": "proposed",
+  "note": "Working definitions of the nine layout models named in contracts/design-capabilities.json. They are Forma's proposal and have not been reconciled with Visual Engineering (FCR-R118, VE-DBC-FORMA-1). A model has structural rules only where a family contract uses it.",
+  "models": [
+    {
+      "id": "stack",
+      "definition": "Children in one sequence along the block axis. Order in the source is the order on screen.",
+      "structuralRules": "contracted for forms (forma.design 1.0.0) and for LAY-EDITORIAL-NARRATIVE 1"
+    },
+    {
+      "id": "grid",
+      "definition": "Children in two-dimensional tracks whose peers align in both directions.",
+      "structuralRules": "contracted for forms (forma.design 1.0.0)"
+    },
+    {
+      "id": "split",
+      "definition": "Two or a few regions side by side that share a boundary; at a narrow width they follow one another in source order.",
+      "structuralRules": "none"
+    },
+    {
+      "id": "dock",
+      "definition": "Regions attached to the edges of a frame around one primary region: a header, a sidebar, a status or action bar.",
+      "structuralRules": "none"
+    },
+    {
+      "id": "flow",
+      "definition": "Children placed along the inline axis and wrapping to further lines, each keeping its own size.",
+      "structuralRules": "none"
+    },
+    {
+      "id": "canvas",
+      "definition": "Content placed freely in two dimensions on a bounded surface that can pan or zoom.",
+      "structuralRules": "none"
+    },
+    {
+      "id": "overlay",
+      "definition": "Content shown above the page that takes focus until it is dismissed.",
+      "structuralRules": "none"
+    },
+    {
+      "id": "page",
+      "definition": "The document frame: landmarks, one main region, a reading measure and a heading outline.",
+      "structuralRules": "contracted for LAY-EDITORIAL-NARRATIVE 1"
+    },
+    {
+      "id": "repeater",
+      "definition": "A collection of like items produced from data: rows, cards, entries, lanes.",
+      "structuralRules": "none"
+    }
+  ]
+}
