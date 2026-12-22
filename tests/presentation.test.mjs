@@ -108,7 +108,7 @@ for (const [name, mutateHtml, expectB, mutateSource, expectC] of cases) {
 test("diagnostics carry id, location, path, contract, fix and alternatives", () => {
   const [d] = checkHtml(replace('class="forma-lead"', 'class="forma-leed"')(canonical)).errors;
   assert.equal(d.id, "FORMA-P001");
-  assert.ok(d.line > 1 && d.column > 0 && d.path.includes("forma-hero") && d.contract.includes("forma@1.6.0") && d.fix);
+  assert.ok(d.line > 1 && d.column > 0 && d.path.includes("forma-hero") && d.contract.includes("forma@2.0.0") && d.fix);
   assert.ok(d.alternatives.includes("forma-lead"));
 });
 

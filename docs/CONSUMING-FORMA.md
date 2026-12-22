@@ -419,6 +419,18 @@ It exits 1 on any error. The installed package is the source of truth: its token
 
 Application-owned properties such as `--causa-*` are never reported. Keep `forma-color` for color-role pairing rules; the two validators agree on the color namespace.
 
+## 2.0.0
+
+Major release (owner decision, FCR-R114). Nothing is removed or renamed, but existing markup lays out differently, so check each page before upgrading:
+
+- A component in a narrow column of a wide page takes its narrow layout (see **Regions** below). Look at sidebars, inspectors, split panes and grid cells.
+- Below 20rem of region width, fault, readiness checklist, switch, validation summary and choice stack; progress circle, lane board header and app identity wrap.
+- A tile row wraps and tiles keep their set size. `--forma-tile-count` is the most tiles on one line.
+- Cells of a table inside a scroller break only between words, so such a table can be wider than before and scroll.
+- The checker's FORMA-P035 refuses a page-level key inside a `data-each` item.
+
+`docs/CAPABILITY-STATUS.md` states what is and is not proven for each component. Nothing is certified.
+
 ## 1.6.0
 
 Minor release (WI-0078, forma#229): an opt-in collapsible navigation for the marketing site header. Nothing is renamed or removed and a header without the new attribute renders exactly as in 1.5.0, so upgrading needs no migration. Opt in with `data-forma-nav="disclosure"` on `header.forma-site-header` and wrap the existing list in `<details class="forma-site-nav__disclosure"><summary class="forma-site-nav__toggle">Menu</summary> … </details>` inside the `nav`. Below a 48rem header width the masthead is one row with the toggle at its end and the list opens below it; from 48rem the list is always shown and the toggle hidden. No script. See "Opt-in collapsible navigation" in `docs/MARKETING-SITES.md` and the site header page in the documentation site.
