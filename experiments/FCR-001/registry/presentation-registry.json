@@ -4,7 +4,7 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "81f8913ba2d57966a884742dc3b998ea18592697513adb52e4749fadecd616bc"
+      "sha256": "cd7452ffe0513c8246c03b2d1320886028c4c1c3751ddb0551d051dfc1053c55"
     },
     {
       "path": "dist/marketing.css",
@@ -9144,6 +9144,9 @@
     ],
     "--forma-icon-size": [
       "forma-icon"
+    ],
+    "--forma-master-detail-back": [
+      "forma-master-detail"
     ],
     "--forma-mosaic-space": [
       "forma-mosaic"
