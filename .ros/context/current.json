@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "8be07bc08c8ba073495324f8",
-        "recordedAt": "2026-12-22T21:21:14.000Z",
+        "id": "d05c278caf38d621eb50c1cf",
+        "recordedAt": "2026-12-22T22:56:22.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "3f233ada68f90de37c6d0a31a6e5d00a5f7ca2af",
+        "commit": "cdd2ac98b17cc75292f4b7c5faa469db342668ae",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "3f233ada68f90de37c6d0a31a6e5d00a5f7ca2af",
-        "summary": "Fifth adversarial round on a frozen tool: not clean but narrower. Written-bytes trial clean (110,151 accepted pages, three browsers, no difference); manifest and network-path fixes held. Found and fixed: build carried any file named as an image incl. scripted SVG; link addresses behind control characters; hash routes; silently dropped forwarded label; references refused in text only; false refusal of non-BMP characters. CI structural failure fixed by splitting Program.fs and the strict test file.",
-        "nextAction": "Read CI on the pushed head; a sixth frozen round should attack the SVG/image rule and the widened reference rule; owner decisions pending on figure order and decorative images.",
+        "remoteCommit": "cdd2ac98b17cc75292f4b7c5faa469db342668ae",
+        "summary": "Sixth trial round on a frozen tool (8a53116): not clean, all four trials found defects. Fixed: backslash-twin verify bypass, SVG rule replaced by a parsed allowlist, exact character-reference decoder, malformed markup refused, http: without host, fragment and id rules. Recorded: verify race.",
+        "nextAction": "Seventh round on a frozen copy of this head; read CI on the pushed head.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
