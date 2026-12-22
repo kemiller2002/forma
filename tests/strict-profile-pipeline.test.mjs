@@ -48,10 +48,10 @@ test("verification works out what belongs in the output from the sources, not fr
 // as read, such a reference was one thing to the rules and another to the reader.
 test("text and values are written so that every parser reads what the compiler read", () => {
   const inSection = text => ({ source: replace("<h3>Depth</h3>", `<h3>Depth</h3>${text}`)(SOURCE) });
-  const built = compile(inSection('<p title="&amp x &AMP; &#34 &quot;q&quot;">AT&T, &amp;lt; &amp x, caf&eacute;, 1 &lt; 2, &#34 and &copy 2026</p>'));
+  const built = compile(inSection('<p title="&amp x &#34 &quot;q&quot;">AT&T, &amp;lt; &amp x, caf&eacute;, 1 &lt; 2, &#34 and &copy 2026</p>'));
   assert.equal(built.code, 0, built.text);
   assert.match(readFileSync(path.join(built.dir, "out/index.html"), "utf8"),
-    /<p title="&amp;amp x &amp;AMP; &amp;#34 &quot;q&quot;">AT&amp;T, &amp;lt; &amp;amp x, caf\u00e9, 1 &lt; 2, &amp;#34 and &amp;copy 2026<\/p>/);
+    /<p title="&amp;amp x &amp;#34 &quot;q&quot;">AT&amp;T, &amp;lt; &amp;amp x, caf\u00e9, 1 &lt; 2, &amp;#34 and &amp;copy 2026<\/p>/);
   assert.deepEqual(refused([
     ["an HTML5-only name in text", "FORMA-S001", /'&NewLine;' is not one this compiler decodes/, inSection("<p>a&NewLine;b</p>")],
     ["an upper-case name in text", "FORMA-S001", /'&AMP;' is not one this compiler decodes/, inSection("<p>a &AMP; b</p>")],
@@ -104,6 +104,31 @@ test("the build carries images only: an image's name, an image's content, and no
     ["a text file named .png", "FORMA-P047", /does not hold the kind of image/, shown("fake.png", "<html>")]
   ]), []);
   assert.equal(compile(shown("ok.svg", svg('<defs><linearGradient id="g"/></defs><rect fill="url(#g)"/><use href="#g"/>'))).code, 0);
+});
+
+// Fifth round, logic trial: where the fourth round's fixes stopped short.
+test("the fourth round's rules hold in values, parameters and addresses as a browser takes them", () => {
+  const inSection = text => ({ source: replace("<h3>Depth</h3>", `<h3>Depth</h3>${text}`)(SOURCE) });
+  const section = change => ({ source: replace("<narrative-section ", `<narrative-section ${change} `)(SOURCE) });
+  const layout = change => ({ source: replace("<editorial-narrative ", `<editorial-narrative ${change} `)(SOURCE) });
+  const table = change => ({ source: replace("<narrative-table ", `<narrative-table ${change} `)(SOURCE) });
+  assert.deepEqual(refused([
+    ["a missing target behind a control character", "FORMA-P023", /./, inSection('<p><a href="&#1;#nowhere">x</a></p>')],
+    ["# behind a control character", "FORMA-P024", /./, inSection('<p><a href="&#31;#">x</a></p>')],
+    ["an empty address behind a control character", "FORMA-P024", /./, inSection('<p><a href="&#1;">x</a></p>')],
+    ["a hash route on a page with no script", "FORMA-P023", /./, inSection('<p><a href="#!nowhere">x</a></p>')],
+    ["the same with a slash", "FORMA-P023", /./, inSection('<p><a href="#/nowhere">x</a></p>')],
+    ["a label the table already sets", "FORMA-C003", /already sets 'aria-labelledby'/, table('aria-labelledby="nope"')],
+    ["a name on the layout", "FORMA-C003", /would name the whole document/, layout('aria-label="Doc"')],
+    ["an unknown reference in a parameter", "FORMA-S001", /'&check;' in 'heading'/, section('heading="done &check;"').source.includes("heading=\"done") ? { source: SOURCE.replace(/heading="[^"]*"/, 'heading="done &check;"') } : {}],
+    ["an unknown reference in a prose attribute", "FORMA-S001", /'&NewLine;' in 'title'/, inSection('<p title="a&NewLine;b">x</p>')],
+    ["a reference browsers read as Windows-1252", "FORMA-S001", /'&#128;'/, inSection("<p>&#128;</p>")],
+    ["a link named by an enclosing mark alone", "FORMA-P021", /./, inSection('<p><a href="https://example.org/">\u20E3</a></p>')]
+  ]), []);
+  const ampersand = compile(inSection("<p>AT&T; and x = a &b; y</p>"));
+  assert.ok(ampersand.code !== 0 && /If an ampersand is meant, write &amp;/.test(ampersand.diagnostics.map(d => d.fix).join(" ")), ampersand.text);
+  assert.equal(compile(inSection('<p id="p1">a</p><p id="p2">b</p>')).code, 0);
+  assert.equal(compile({ source: replace("<h3>Depth</h3>", '<h3>Depth</h3><p id="p1">a</p><p id="p2">b</p>')(SOURCE).replace("<narrative-figure ", '<narrative-figure aria-describedby="p1\tp2" ') }).code, 0);
 });
 
 test("a pipeline that reads the exit code never sees success for a build that was not verified", () => {

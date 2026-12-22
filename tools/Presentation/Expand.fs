@@ -209,7 +209,20 @@ and private expandNode (library: Library) (stack: string list) (trusted: bool) (
                   Via = sprintf "%s@%s at %s:%d:%d" c.Name c.Version e.Origin.File e.Origin.Line e.Origin.Column }
             let body, inner = expand library (c.Name :: stack) true (instantiate call c.Body)
             let forwarded = body |> mapFirstElement (fun root -> { root with Attrs = root.Attrs @ (extra |> List.filter (fst >> forwardable)) })
-            forwarded, authored @ unknown @ missing @ badSlots @ noDefault @ (expandedSlots |> List.collect (snd >> snd)) @ inner
+            // An attribute the composition's first element already carries is the library's: written twice a
+            // browser keeps the first, so the author's was dropped without a word. A name or description on the
+            // layout would land on <html>, where it means nothing (adversarial trial, fifth round).
+            let displaced =
+                let root = body |> List.tryPick (function Element r -> Some r | _ -> None)
+                extra
+                |> List.filter (fun (n, _) -> forwardable n && (n = "id" || n.StartsWith "aria-"))
+                |> List.choose (fun (n, _) ->
+                    match root with
+                    | Some r when r.Attrs |> List.exists (fst >> (=) n) -> Some(sprintf "<%s> already sets '%s' itself, so it cannot be given here." e.Tag n)
+                    | Some r when r.Tag = "html" && n.StartsWith "aria-" -> Some(sprintf "'%s' on <%s> would name the whole document, which takes its name from its title." n e.Tag)
+                    | _ -> None)
+                |> List.map (fun message -> finding "FORMA-C003" Error e.Origin path contract message "Leave it out, or use a parameter the composition declares.")
+            forwarded, displaced @ authored @ unknown @ missing @ badSlots @ noDefault @ (expandedSlots |> List.collect (snd >> snd)) @ inner
         | None when trusted || native.Contains e.Tag ->
             let children, inner = expand library stack trusted e.Children
             [ Element { e with Children = children } ], authored @ inner

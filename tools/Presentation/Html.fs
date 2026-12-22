@@ -254,6 +254,7 @@ let visible (s: string) : string =
         | System.Globalization.UnicodeCategory.Control | System.Globalization.UnicodeCategory.Format
         | System.Globalization.UnicodeCategory.SpaceSeparator | System.Globalization.UnicodeCategory.LineSeparator
         | System.Globalization.UnicodeCategory.ParagraphSeparator | System.Globalization.UnicodeCategory.NonSpacingMark
+        | System.Globalization.UnicodeCategory.EnclosingMark
         | System.Globalization.UnicodeCategory.Surrogate | System.Globalization.UnicodeCategory.OtherNotAssigned
         | System.Globalization.UnicodeCategory.PrivateUse -> true
         | _ -> [ 0x3164; 0x115F; 0x1160; 0xFFA0; 0x180E; 0x2800; 0xFFFC; 0xFFFD ] |> List.contains r.Value

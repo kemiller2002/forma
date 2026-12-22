@@ -123,7 +123,9 @@ let libraryFindings (library: Library) : Diagnostic list =
 let private undecoded (text: string) : string option =
     System.Text.RegularExpressions.Regex.Matches(text, "&#?[A-Za-z0-9]+;")
     |> Seq.map (fun m -> m.Value)
-    |> Seq.tryFind (fun reference -> decoded reference = reference)
+    // Also one that decodes to a C1 control: every browser reads `&#128;` to `&#159;` as Windows-1252 (a euro
+    // sign, a dash), so the character written would not be the character shown (fifth round).
+    |> Seq.tryFind (fun reference -> decoded reference = reference || decoded reference |> Seq.exists (fun c -> c >= '\u0080' && c <= '\u009F'))
 
 /// Pure. Judges one page source against the library's slot grammars. `None` is the page itself, where only
 /// compositions may stand.
@@ -137,7 +139,7 @@ let rec private judge (library: Library) (grammar: Grammar option) (path: string
     // meant. Say so, so that the author writes the character itself.
     | Text t when undecoded t |> Option.isSome ->
         let shown = undecoded t |> Option.defaultValue ""
-        [ report "FORMA-S001" parent path (sprintf "The character reference '%s' is not one this compiler decodes." shown) "Write the character itself (the page is UTF-8), or one of the HTML 4 names such as &amp;, &lt;, &nbsp; or &eacute;." ]
+        [ report "FORMA-S001" parent path (sprintf "The character reference '%s' is not one this compiler decodes." shown) "If an ampersand is meant, write &amp;. Otherwise write the character itself (the page is UTF-8), or one of the HTML 4 names such as &amp;, &lt;, &nbsp; or &eacute;." ]
     | Text _ ->
         (match grammar with
          | Some g when g.Only.IsNone && (g.Tokens.Contains "text" || g.Tokens.Contains "prose") -> []
@@ -216,7 +218,16 @@ let sourceFindings (file: string) (library: Library) (nodes: Node list) : Diagno
         roots
         |> List.skip (min 1 roots.Length)
         |> List.map (fun e -> report "FORMA-S004" e.Origin "page" (sprintf "<%s> stands beside the page's layout composition, not inside it." e.Tag) "A strict page is one layout composition. Put everything else inside it.")
-    single @ (nodes |> List.collect (judge library None "page" top))
+    // The same holds in an attribute value and a parameter as in text: the fourth round's rule covered text
+    // alone, and `heading="done &check;"` was written as the letters typed (fifth round).
+    let values =
+        nodes
+        |> List.collect (function Element e -> e :: descendants e | _ -> [])
+        |> List.collect (fun e ->
+            e.Attrs
+            |> List.choose (fun (n, v) -> v |> Option.bind undecoded |> Option.map (fun shown -> n, shown))
+            |> List.map (fun (n, shown) -> report "FORMA-S001" e.Origin e.Tag (sprintf "The character reference '%s' in '%s' is not one this compiler decodes." shown n) "If an ampersand is meant, write &amp;. Otherwise write the character itself (the page is UTF-8), or one of the HTML 4 names."))
+    single @ values @ (nodes |> List.collect (judge library None "page" top))
 
 /// Pure. A strict page claims exactly one versioned layout family, and the claim came from a library body.
 let claimFindings (file: string) (expanded: Node list) : Diagnostic list =

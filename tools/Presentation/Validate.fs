@@ -71,7 +71,10 @@ let private segment (el: Element) =
 
 /// An address as a browser takes it: references decoded, then the white space around it dropped. Judged as
 /// typed, `&#35;` was not `#` and ` #nowhere` was not a reference (adversarial trial, fourth round).
-let private address (value: string) : string = (decoded value).Trim([| ' '; '\t'; '\n'; '\r'; '\012' |])
+/// A browser also drops every control character and space at either end, and every tab and line break inside
+/// (fifth round: `&#1;#nowhere` was a reference to nothing).
+let private address (value: string) : string =
+    (decoded value) |> String.filter (fun c -> c <> '\t' && c <> '\n' && c <> '\r') |> fun s -> s.Trim([| for c in '\000' .. ' ' -> c |])
 
 let private hasText (el: Element) = visible (textOf (Element el)) <> ""
 
@@ -264,7 +267,8 @@ let private assetFindings (ctx: Context) (scope: Scope) (el: Element) : Diagnost
               |> withAlternatives (ctx.Policy.Stylesheets |> List.map (fun s -> s.Href)) ]
     | _ -> []
 
-let private semanticFindings (doc: Document) (scope: Scope) (el: Element) : Diagnostic list =
+/// `routed`: the page may have a script that routes `#/` and `#!` addresses; a strict page has none.
+let private semanticFindings (routed: bool) (doc: Document) (scope: Scope) (el: Element) : Diagnostic list =
     let a11y = "forma/accessibility-obligations"
     let image =
         if el.Tag = "img" && not (has "alt" el) && not (has "data-bind-alt" el) then
@@ -307,8 +311,8 @@ let private semanticFindings (doc: Document) (scope: Scope) (el: Element) : Diag
         | _ -> []
     let dangling =
         let targets =
-            (referenceAttributes |> List.collect (fun n -> attr n el |> Option.map (fun v -> v.Split(' ', StringSplitOptions.RemoveEmptyEntries) |> List.ofArray |> List.map (fun id -> n, id)) |> Option.defaultValue []))
-            @ (match attr "href" el |> Option.map address with | Some h when h.StartsWith "#" && h.Length > 1 && not (h.StartsWith "#/") && not (h.StartsWith "#!") -> [ "href", h.Substring 1 ] | _ -> [])
+            (referenceAttributes |> List.collect (fun n -> attr n el |> Option.map (fun v -> v.Split([| ' '; '\t'; '\n'; '\r'; '\012' |], StringSplitOptions.RemoveEmptyEntries) |> List.ofArray |> List.map (fun id -> n, id)) |> Option.defaultValue []))
+            @ (match attr "href" el |> Option.map address with | Some h when h.StartsWith "#" && h.Length > 1 && (not routed || (not (h.StartsWith "#/") && not (h.StartsWith "#!"))) -> [ "href", h.Substring 1 ] | _ -> [])
         targets
         |> List.filter (fun (_, id) -> not (doc.Ids.ContainsKey id))
         |> List.map (fun (n, id) -> finding "FORMA-P023" Error el.Origin scope.Path a11y (sprintf "%s refers to '%s', which does not exist in this document." n id) "Point at an existing id.")
@@ -349,7 +353,7 @@ let rec private walk (ctx: Context) (doc: Document) (scope: Scope) (el: Element)
     let roots = classes el |> List.filter (fun c -> c.StartsWith "forma-" && not (c.Contains "__")) |> List.map rootOf |> Set.ofList |> Set.union scope.Roots
     let here = { scope with Path = (if scope.Path = "" then segment el else scope.Path + " > " + segment el) }
     let own =
-        classFindings ctx here el roots @ attributeFindings ctx here el roots @ limenFindings ctx here el @ assetFindings ctx here el @ semanticFindings doc here el
+        classFindings ctx here el roots @ attributeFindings ctx here el roots @ limenFindings ctx here el @ assetFindings ctx here el @ semanticFindings (ctx.Policy.Profile <> "forma-strict-source/1") doc here el
     let fields, inItem =
         match attr "data-each" el, ctx.Policy.View with
         | Some list, Some view -> (Map.tryFind list view.Lists |> Option.defaultValue Set.empty), true
