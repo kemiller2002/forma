@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "52ba12bdd923d5c9c534abc3",
-        "recordedAt": "2026-12-22T15:49:58.000Z",
+        "id": "fd38fbe94fd5eda04c9d018a",
+        "recordedAt": "2026-12-22T16:41:31.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "f160d4f59158c1d5c969ff14053d9b9453003dd9",
+        "commit": "901ac8208c5778fe02af2a4fb9b0e3357a86c022",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "f160d4f59158c1d5c969ff14053d9b9453003dd9",
-        "summary": "DF-FORMA-2026-0006 accepted by owner. Independent adversarial trials (R130): three agents, three real bypasses (comment end differential, non-.html page extensions and empty manifest, compositions outside the governed document); all fixed in the F# tool with regression tests; three by-design allowances tightened. Unit suites pass (presentation 72). CI green on 914b97b.",
-        "nextAction": "Confirm CI. Second independent round aimed at the hand-written HTML reader; rendered and cross-browser run of a strict page; close the page-frame hole; sectioned form library.",
+        "remoteCommit": "901ac8208c5778fe02af2a4fb9b0e3357a86c022",
+        "summary": "Second independent round on the HTML reader: three trials, three bypasses (button hidden in an attribute name; javascript links spelled with character references; nesting past Chromium's 512-level flattening), all reproduced, fixed and regression-tested, with seven harmless differences closed. Rendered two strict pages (second brand, long and translated content) in Chromium: found and fixed a word-splitting bare table, a sideways-scrolling bare pre and images the build did not carry; added narrative-table and narrative-code, FORMA-P047, and a cross-browser test. 77 checker tests and 12 rendered tests pass locally; Firefox and WebKit run in CI only and are not yet reported.",
+        "nextAction": "Read CI on the pushed head for the Firefox and WebKit results of tests/browser/strict-editorial.spec.mjs; fix anything found. Then update the PR body, close the FORMA-P026 page-frame hole, and consider a third round against this round's fixes.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
