@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "50c70bf6e6677e1a1b998d3b",
-        "recordedAt": "2026-12-22T02:09:29.000Z",
+        "id": "a02a70e37fc502457fd489a8",
+        "recordedAt": "2026-12-22T08:17:44.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "f6e12051970572b0c056b1ac6b582fce6caf3b76",
+        "commit": "4ba741969ff4d86bcfabd91abcd28474d93183ac",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "f6e12051970572b0c056b1ac6b582fce6caf3b76",
-        "summary": "After round 5: checker key-scope rule (FORMA-P035), rendered gate (tools/render-check, ./forma-render in the kit), layout regions with generated container twins, narrow tier, catalog squeeze sweep (81 to 32 failing components). Chromium 1659 and conformance 1030 pass. Record: experiments/breadth/results/round-5/AFTER-FIXES.md.",
-        "nextAction": "Confirm CI (WebKit, Firefox) on the region styles; clear the 32 baseline entries; resolve the tile-row conflict with the owner; re-verify Studio and HelixNote against regions; propose generated composites; then a round 6 with the rendered gate and two authors per brief.",
+        "remoteCommit": "4ba741969ff4d86bcfabd91abcd28474d93183ac",
+        "summary": "Tile row wraps (owner decision); rendered gate verifies text scale and runs at 390 px; capability status derived from catalog, sweep baseline and breadth matrix and shown in search; FCR-R85 to R116 mapped for this branch. Nothing certified.",
+        "nextAction": "Clear the 32 known sweep failures; define the first arrangement contract and qualification record (FCR-R105, R106) starting with editorial; re-verify Forma Studio and HelixNote against regions.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
