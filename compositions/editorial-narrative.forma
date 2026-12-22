@@ -1,0 +1,35 @@
+<composition name="editorial-narrative" version="1.0.0" params="title summary? lang? description?">
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{description}" when="description">
+<title>{title}</title>
+<policy-stylesheets></policy-stylesheets>
+</head>
+<body>
+<main>
+<div class="forma-container">
+<article class="forma-measure forma-stack" data-layout-id="LAY-EDITORIAL-NARRATIVE" data-layout-version="1">
+<header><h1>{title}</h1><p when="summary">{summary}</p></header>
+<slot content="components"></slot>
+</article>
+</div>
+</main>
+</body>
+</html>
+</composition>
+
+<composition name="narrative-section" version="1.0.0" params="heading">
+<section><h2>{heading}</h2>
+<slot content="prose subheadings table components"></slot>
+</section>
+</composition>
+
+<composition name="narrative-figure" version="1.0.0" params="src alt caption">
+<figure class="forma-frame"><div class="forma-frame__media"><img src="{src}" alt="{alt}"></div><figcaption>{caption}</figcaption></figure>
+</composition>
+
+<composition name="narrative-closing" version="1.0.0" params="">
+<footer><slot content="prose"></slot></footer>
+</composition>

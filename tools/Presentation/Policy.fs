@@ -31,6 +31,11 @@ type Policy =
       Exceptions: Exception list
       /// Presentation extensions the page may use (FCR-R110), each pinned by digest.
       Extensions: (Asset * Extension.Extension option) list
+      /// The authoring profile the policy claims: "" is compatibility (authored HTML is validated),
+      /// "forma-strict-source/1" is strict (pages are compiled from approved compositions only).
+      Profile: string
+      /// Composition libraries a strict build may use, each pinned by digest (FCR-R128).
+      Libraries: Asset list
       View: ViewContract option }
 
 let private str = Json.str
@@ -72,4 +77,6 @@ let load (path: string) : Policy =
             let pinned = asset e
             let file = Path.Combine(directory, pinned.Href)
             pinned, (if File.Exists file && Registry.sha256File file = pinned.Sha256 then Some(Extension.load file) else None))
+      Profile = str json.["profile"]
+      Libraries = items json.["libraries"] |> List.map (fun l -> let pinned = asset l in { pinned with Href = Path.Combine(directory, pinned.Href) })
       View = (match str json.["viewContract"] with | "" -> None | relative -> Some(loadView (Path.Combine(directory, relative)))) }

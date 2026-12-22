@@ -1,6 +1,6 @@
 # FCR-R125 to R132 (strict component-first authoring): first reading against the branch
 
-2026-12-22. WI-0095. Source: `.praxis/inbox/documents/2026-12-22-forma-component-first-authoring-enforcement.md` (intake PR #235 at `56af9fa`), taken into `RQ-FORMA-2026-A005` 0.4.0 verbatim as INPUT-01aa65b5b85349fc. This is a reading, not an implementation: nothing below is built, and no requirement is marked addressed.
+2026-12-22. WI-0095. Source: `.praxis/inbox/documents/2026-12-22-forma-component-first-authoring-enforcement.md` (intake PR #235 at `56af9fa`), taken into `RQ-FORMA-2026-A005` 0.4.0 verbatim as INPUT-01aa65b5b85349fc. It began as a reading; the first slice was then built (see "Done since this reading"). No requirement is marked addressed.
 
 ## The document's observations are correct
 
@@ -41,6 +41,17 @@ The source document's own order, narrowed to what can be proved first:
 3. Adversarial fixtures before any positive claim: a raw `button`, a `div` card grid, a list used as navigation, a table used for layout, an inlined library, a claim added to finished HTML, and a page passed through the compatibility checker and presented as strict. Each must fail with a stable id.
 4. The existing compatibility tests rerun unchanged, to show nothing was reclassified.
 
+## Done since this reading (later on 2026-12-22)
+
+Steps 1 to 4 of the first slice are on the branch, for the editorial narrative only:
+
+- Decision record `DF-FORMA-2026-0006`, status draft: two profiles, neither satisfies the other, no migration.
+- The strict profile in the existing F# tool (`Strict.fs`, rules FORMA-S001 to S007): slot grammars, policy-pinned libraries, a required library-produced layout claim, and every result naming its profile. Described in `docs/STRICT-PROFILE.md`.
+- One library, `compositions/editorial-narrative.forma`, and a compiled, verified fixture in `experiments/strict/editorial/`.
+- `tests/strict-profile.test.mjs`: 41 adversarial cases refused by the rule written for each, three ways of offering a compatibility result as strict refused, parameters written as text, and the positive page compiling and verifying. The compatibility tests pass unchanged (presentation suite 69 of 69).
+
+Against the table above this moves R125, R126, R127 and R128 from "missing" to "present for one family", and gives R130 its fixtures but not its independent trials. R129, R131 and R132 are untouched. The page-frame hole is still open.
+
 ## What this does not claim
 
-No strict profile exists. One probe page was run, by the same author who wrote the rules; that is one example, not an adversarial trial (FCR-R130). The limits in FCR-R129 stand: this is presentation assurance, and an agent with write access to the compiler, the registry or the pipeline can defeat it.
+When this reading was written no strict profile existed. One probe page was run, by the same author who wrote the rules; that is one example, not an adversarial trial (FCR-R130). The limits in FCR-R129 stand: this is presentation assurance, and an agent with write access to the compiler, the registry or the pipeline can defeat it.

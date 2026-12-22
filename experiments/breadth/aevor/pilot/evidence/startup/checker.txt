@@ -1,3 +1,4 @@
+Profile: compatibility (authored HTML validated; not strict qualification)
 index.html:13:3 warning FORMA-P035 Limen bindings are present but the policy names no view contract, so binding names are not verified.
   at: template
   contract: limen/view-contract

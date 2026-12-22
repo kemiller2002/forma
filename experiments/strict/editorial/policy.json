@@ -1,0 +1,17 @@
+{
+  "schema": "forma.presentation-policy/1",
+  "profile": "forma-strict-source/1",
+  "registry": {
+    "forma": "2.0.0",
+    "sha256": "8d5997b8f093e2fe1d3bbeeb8a1e845246a41cd624e4bcd9cbcba6aceff3762d"
+  },
+  "libraries": [
+    {
+      "href": "../../../compositions/editorial-narrative.forma",
+      "sha256": "07d1232fd962a2c1f128fef437bbde6446902893c51aa7791b2dfc1223bd99d1"
+    }
+  ],
+  "stylesheets": [],
+  "scripts": [],
+  "exceptions": []
+}

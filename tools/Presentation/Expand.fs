@@ -15,6 +15,8 @@ type Composition =
       /// Parameter name and whether it is required.
       Params: (string * bool) list
       Slots: Set<string>
+      /// Slot name -> the content grammar it declares (<slot content="...">); judged by the strict profile.
+      SlotContent: Map<string, string>
       Body: Node list
       Origin: Origin }
 
@@ -41,6 +43,13 @@ let rec private slotNames (nodes: Node list) : string list =
         | Element e -> slotNames e.Children
         | _ -> [])
 
+let rec private slotContents (nodes: Node list) : (string * string) list =
+    nodes
+    |> List.collect (function
+        | Element e when e.Tag = "slot" -> [ attr "name" e |> Option.defaultValue "", attr "content" e |> Option.defaultValue "" ]
+        | Element e -> slotContents e.Children
+        | _ -> [])
+
 /// Reads the compositions of one library file.
 let loadLibrary (file: string) (source: string) : Composition list * Diagnostic list =
     let tops = parse file source |> List.choose (function Element e -> Some e | _ -> None)
@@ -59,6 +68,7 @@ let loadLibrary (file: string) (source: string) : Composition list * Diagnostic 
                 |> List.ofArray
                 |> List.map (fun p -> p.TrimEnd '?', not (p.EndsWith "?"))
               Slots = slotNames e.Children |> Set.ofList
+              SlotContent = slotContents e.Children |> List.filter (snd >> (<>) "") |> Map.ofList
               Body = e.Children
               Origin = e.Origin })
     let shadowing =

@@ -24,6 +24,8 @@ let private usage =
   describe  CLASS --registry FILE                           one component's classes, attributes and patterns
   find      TERM... --registry FILE [--guide FILE]          components whose name (or, with --guide, catalog text) holds every TERM
 
+  --profile strict         require the strict component-first profile (forma-strict-source/1): the policy must
+                           claim it and pin its libraries; check, which validates authored HTML, cannot satisfy it
   --json                   machine-readable output (forma.diagnostics/1)
   --audit                  report findings but exit 0 (check only)
   --registry-sha256 HEX    pin supplied by the protected build
@@ -52,13 +54,22 @@ let private has (args: Args) name = args.Options.ContainsKey name
 let private jsonOptions = JsonSerializerOptions(WriteIndented = true)
 let private writeJson (node: JsonNode) = node.ToJsonString jsonOptions
 
-let private emit (args: Args) (diagnostics: Diagnostic list) : int =
-    if has args "--json" then printfn "%s" (writeJson (report ("forma-presentation " + version) diagnostics))
+/// `claim` says what a clean result establishes, so that a pass of the compatibility checker is never read
+/// as strict qualification (FCR-R125).
+let private emitAs (claim: string) (args: Args) (diagnostics: Diagnostic list) : int =
+    if has args "--json" then
+        let json = report ("forma-presentation " + version) diagnostics
+        json.["profile"] <- JsonValue.Create claim
+        printfn "%s" (writeJson json)
     else
+        eprintfn "Profile: %s" claim
         diagnostics |> List.iter (text >> eprintfn "%s")
         let count severity = diagnostics |> List.filter (fun d -> d.Severity = severity) |> List.length
         eprintfn "%d error(s), %d warning(s)" (count Error) (count Warning)
     if hasErrors diagnostics && not (has args "--audit") then 3 else 0
+
+let private compatibility = "compatibility (authored HTML validated; not strict qualification)"
+let private emit (args: Args) (diagnostics: Diagnostic list) : int = emitAs compatibility args diagnostics
 
 let private origin file = { File = file; Line = 1; Column = 1; Via = [] }
 
@@ -111,7 +122,13 @@ let private runCheck (args: Args) : int =
             elif File.Exists path then checkFile ctx path
             else missing path
         let findings = args.Positional |> List.collect check
-        emit args (pins @ findings)
+        // The compatibility checker judges finished HTML and knows nothing of where it came from.
+        let notStrict =
+            if one args "--profile" = Some "strict" then
+                [ finding "FORMA-S007" Error (origin (args.Positional |> List.tryHead |> Option.defaultValue "")) "" Strict.profile "check validates authored HTML. It cannot establish the strict profile, whatever it finds."
+                      "Compile the page from strict source with `compile`, then `verify --profile strict` the build manifest." ]
+            else []
+        emit args (pins @ notStrict @ findings)
 
 let private assetElements (policy: Policy) (nodes: Node list) : Node list =
     let synthetic tag attrs = Element { Tag = tag; Attrs = attrs; Children = []; Origin = origin policy.Path }
@@ -134,9 +151,42 @@ let private loadLibraries (paths: string list) : Library * Diagnostic list =
         |> List.map (fun (name, group) -> finding "FORMA-C009" Error group.[1].Origin ("composition " + name) "forma-source/1" (sprintf "Composition '%s' is defined more than once." name) "Give each composition one definition.")
     compositions |> List.map (fun c -> c.Name, c) |> Map.ofList, (loaded |> List.collect snd) @ duplicates
 
+let private isStrict (ctx: Context) = ctx.Policy.Profile = Strict.profile
+let private claimOf (ctx: Context) = if isStrict ctx then Strict.profile else compatibility
+
+/// The libraries a build may use. Under the strict profile they are the ones the policy pins, by digest;
+/// a library named on the command line that the policy does not pin is refused (FCR-R128).
+let private governedLibraries (ctx: Context) (args: Args) (fallback: string list) : string list * Diagnostic list =
+    let refuse path message fix = finding "FORMA-S006" Error (origin path) "" Strict.profile message fix
+    let requested = many args "--lib"
+    match ctx.Policy.Profile with
+    | "" ->
+        (if requested.IsEmpty then fallback else requested),
+        (if one args "--profile" = Some "strict" then [ refuse ctx.Policy.Path "The strict profile was required, but the policy does not claim it." (sprintf "A strict consumer's policy sets \"profile\": \"%s\" and pins its libraries. A build cannot be switched to the permissive profile silently." Strict.profile) ] else [])
+    | p when p = Strict.profile ->
+        let pinned = ctx.Policy.Libraries
+        let full (path: string) = Path.GetFullPath path
+        let unpinned =
+            requested
+            |> List.filter (fun r -> pinned |> List.exists (fun l -> full l.Href = full r) |> not)
+            |> List.map (fun r -> refuse r "This composition library is not pinned by the policy." "Under the strict profile a page cannot bring its own library. A new library needs a reviewed policy entry.")
+        let broken =
+            pinned
+            |> List.collect (fun l ->
+                if not (File.Exists l.Href) then [ refuse l.Href "A composition library pinned by the policy is missing." "Restore the library." ]
+                elif sha256File l.Href <> l.Sha256 then [ refuse l.Href "A composition library does not match the digest the policy pins." "A library changes only through a reviewed policy change." ]
+                else [])
+        let none = if pinned.IsEmpty then [ refuse ctx.Policy.Path "The strict profile is claimed but the policy pins no composition library." "Pin the approved libraries under \"libraries\"." ] else []
+        (pinned |> List.filter (fun l -> File.Exists l.Href) |> List.map (fun l -> l.Href)), unpinned @ broken @ none
+    | other -> [], [ refuse ctx.Policy.Path (sprintf "The policy claims an unknown profile '%s'." other) (sprintf "Use \"%s\" or leave the profile out." Strict.profile) ]
+
 /// Compiles one source to HTML text and findings. Findings on expanded nodes name the composition they came through.
 let private compileSource (ctx: Context) (library: Library) (path: string) : string * Diagnostic list =
-    let nodes, expansion = expand library [] false (parse path (File.ReadAllText path))
+    let source = parse path (File.ReadAllText path)
+    let nodes, expansion = expand library [] false source
+    // Strict: the source is judged against the slot grammars before expansion, and the expanded page must
+    // carry one layout claim that a library produced. The expanded page is validated either way.
+    let expansion = if isStrict ctx then Strict.sourceFindings path library source @ Strict.claimFindings path nodes @ expansion else expansion
     let nodes = assetElements ctx.Policy nodes |> List.filter (function Text t when t.Trim() = "" -> false | _ -> true)
     let located (d: Diagnostic) = d
     let isDocument = nodes |> List.exists (function Element e -> e.Tag = "html" | _ -> false)
@@ -152,6 +202,7 @@ let private manifestJson (ctx: Context) (libraries: string list) (root: string) 
     let entries (nodes: JsonNode list) = Json.array nodes
     let o = JsonObject()
     o.["schema"] <- JsonValue.Create "forma.build-manifest/1"
+    o.["profile"] <- JsonValue.Create ctx.Policy.Profile
     o.["compiler"] <- JsonValue.Create version
     o.["forma"] <- JsonValue.Create ctx.Registry.Forma
     o.["registrySha256"] <- JsonValue.Create ctx.Registry.Digest
@@ -167,8 +218,10 @@ let private runCompile (args: Args) : int =
     match trust args, one args "--out" with
     | Some(ctx, pins), Some outDir ->
         let clock = Stopwatch.StartNew()
-        let libraries = many args "--lib"
+        let libraries, governance = governedLibraries ctx args []
         let library, libraryFindings = loadLibraries libraries
+        let libraryFindings = governance @ libraryFindings @ (if isStrict ctx then Strict.libraryFindings library else [])
+        let emit = emitAs (claimOf ctx)
         let compiled = args.Positional |> List.map (fun source -> source, compileSource ctx library source)
         let findings = pins @ libraryFindings @ (compiled |> List.collect (snd >> snd))
         if hasErrors findings then
@@ -206,7 +259,13 @@ let private runVerify (args: Args) : int =
         // The manifest names the libraries the build used. Verification rebuilds with those unless
         // the caller supplies them, and refuses a library that changed after the build either way.
         let recordedLibraries = entries "libraries"
-        let libraryPaths = match many args "--lib" with | [] -> recordedLibraries |> List.map fst | given -> given
+        let libraryPaths, governance = governedLibraries ctx args (recordedLibraries |> List.map fst)
+        let emit = emitAs (claimOf ctx)
+        // A manifest written under one profile cannot be presented under another.
+        let profileMatch =
+            if str manifest.["profile"] <> ctx.Policy.Profile then
+                [ finding "FORMA-S007" Error (origin manifestPath) "" Strict.profile (sprintf "The build was made under profile '%s' but the policy claims '%s'." (str manifest.["profile"]) ctx.Policy.Profile) "Rebuild under the policy's profile. A compatibility build is not strict evidence." ]
+            else []
         let libraryTamper =
             recordedLibraries
             |> List.collect (fun (path, digest) ->
@@ -214,6 +273,7 @@ let private runVerify (args: Args) : int =
                 elif sha256File path <> digest then [ tamper path "A composition library changed after the build." "Rebuild in the protected pipeline." ]
                 else [])
         let library, libraryFindings = loadLibraries libraryPaths
+        let libraryFindings = governance @ profileMatch @ libraryFindings @ (if isStrict ctx then Strict.libraryFindings library else [])
         let pinsMatch =
             [ (if str manifest.["registrySha256"] <> ctx.Registry.Digest then [ tamper manifestPath "The build used a different registry than the one supplied." "Rebuild from the pinned registry." ] else [])
               (if str manifest.["policySha256"] <> ctx.Policy.Digest then [ tamper manifestPath "The build used a different policy than the one supplied." "Rebuild from the pinned policy." ] else []) ]

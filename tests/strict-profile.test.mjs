@@ -1,0 +1,172 @@
+// The strict component-first profile (FCR-R125 to R130), editorial narrative first. A strict page is compiled
+// from approved compositions; native HTML is allowed only where a slot's grammar admits it. Each adversarial
+// case is a pure change to a passing source, plus the stable finding it must raise. These are the author's own
+// fixtures, not the independent agent trials FCR-R130 also asks for.
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const registry = path.join(root, "experiments/FCR-001/registry/presentation-registry.json");
+const forma = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).version;
+if (!process.env.FORMA_PRESENTATION_BUILT) execFileSync("dotnet", ["build", path.join(root, "tools/Presentation"), "-c", "Release", "--nologo", "-v", "q"], { stdio: "pipe" });
+const dll = path.join(root, "tools/Presentation/bin/Release/net10.0/forma-presentation.dll");
+
+const LIBRARY = readFileSync(path.join(root, "compositions/editorial-narrative.forma"), "utf8");
+const SOURCE = readFileSync(path.join(root, "experiments/strict/editorial/source/index.forma"), "utf8");
+const sha = text => createHash("sha256").update(text).digest("hex");
+const STRICT = "forma-strict-source/1";
+
+// A workspace: the library, a policy that pins it (or not), and one page source.
+const workspace = ({ source = SOURCE, library = LIBRARY, pinned = library, profile = STRICT, extra = {} } = {}) => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "forma-strict-"));
+  writeFileSync(path.join(dir, "library.forma"), library);
+  writeFileSync(path.join(dir, "index.forma"), source);
+  writeFileSync(path.join(dir, "policy.json"), JSON.stringify({
+    schema: "forma.presentation-policy/1", ...(profile ? { profile } : {}),
+    registry: { forma, sha256: sha(readFileSync(registry)) },
+    ...(profile ? { libraries: [{ href: "library.forma", sha256: sha(pinned) }] } : {}),
+    stylesheets: [], scripts: [], exceptions: []
+  }));
+  Object.entries(extra).forEach(([name, text]) => writeFileSync(path.join(dir, name), text));
+  return dir;
+};
+const run = (dir, ...args) => {
+  const result = spawnSync("dotnet", [dll, ...args, "--registry", registry, "--policy", "policy.json", "--json"], { cwd: dir, encoding: "utf8" });
+  const report = JSON.parse(result.stdout);
+  return { code: result.status, profile: report.profile, ids: report.diagnostics.filter(d => d.severity === "error").map(d => d.id), diagnostics: report.diagnostics, text: report.diagnostics.map(d => `${d.id} ${d.message}`).join("\n") };
+};
+const compile = (options, ...args) => { const dir = workspace(options); return { dir, ...run(dir, "compile", "index.forma", "--out", "out", ...args) }; };
+const replace = (from, to) => text => { assert.ok(text.includes(from), `fixture has no ${from}`); return text.replace(from, to); };
+const refused = cases => cases
+  .map(([name, id, reason, options, args = []]) => [name, id, reason, compile(options, ...args)])
+  .filter(([, id, reason, result]) => result.code === 0 || !result.diagnostics.some(d => d.id === id && d.severity === "error" && reason.test(d.message) && d.fix.length > 0))
+  .map(([name, id, reason, result]) => `${name}: wanted ${id} ${reason}; got code ${result.code}\n${result.text}`);
+
+test("a strict editorial page compiles, claims its family from the library, and verifies as strict", () => {
+  const built = compile();
+  assert.equal(built.code, 0, built.text);
+  assert.equal(built.profile, STRICT);
+  const html = readFileSync(path.join(built.dir, "out/index.html"), "utf8");
+  assert.match(html, /data-layout-id="LAY-EDITORIAL-NARRATIVE" data-layout-version="1"/);
+  assert.match(html, /<table><caption>Depth by lock<\/caption>/, "a content table is kept where the slot admits it");
+  assert.equal(JSON.parse(readFileSync(path.join(built.dir, "out/forma.build.json"), "utf8")).profile, STRICT);
+  const verified = run(built.dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict");
+  assert.deepEqual([verified.code, verified.ids, verified.profile], [0, [], STRICT], verified.text);
+});
+
+test("components rebuilt from native elements are refused, wherever they are put", () => {
+  const section = '<narrative-section heading="The work">';
+  const inSection = html => ({ source: replace(section, `${section}\n${html}`)(SOURCE) });
+  const outside = html => ({ source: `${html}\n${SOURCE}` });
+  const atTop = html => ({ source: replace("<narrative-closing>", `${html}\n<narrative-closing>`)(SOURCE) });
+  assert.deepEqual(refused([
+    ["a native button", "FORMA-S001", /<button> is not allowed/, inSection('<button type="button">Save</button>')],
+    ["a native input", "FORMA-S001", /<input> is not allowed/, inSection('<input name="q">')],
+    ["a native form", "FORMA-S001", /<form> is not allowed/, inSection("<form><p>Name</p></form>")],
+    ["a card grid of divs", "FORMA-S001", /<div> is not allowed/, inSection("<div><div><h3>Card one</h3><p>Text.</p></div><div><h3>Card two</h3><p>Text.</p></div></div>")],
+    ["a card grid of sections at the top", "FORMA-S001", /<section> is not allowed in the content of <editorial-narrative>/, atTop("<section><h2>Card</h2><p>Text.</p></section>")],
+    ["a span used as a control", "FORMA-S001", /<span> is not allowed/, inSection("<p><span>Open</span></p>")],
+    ["navigation built from a list", "FORMA-S001", /<nav> is not allowed/, inSection('<nav><ul><li><a href="a.html">Orders</a></li></ul></nav>')],
+    ["navigation at the top of the page", "FORMA-S001", /<ul> is not allowed in the content of <editorial-narrative>/, atTop('<ul><li><a href="a.html">Orders</a></li></ul>')],
+    ["a table where the slot takes prose only", "FORMA-S001", /<table> is not allowed/, { source: replace("<narrative-closing><p>", "<narrative-closing><table><tr><td>Layout</td></tr></table><p>")(SOURCE) }],
+    ["a table at the top, used for layout", "FORMA-S001", /<table> is not allowed in the content of <editorial-narrative>/, atTop("<table><tr><td>Left</td><td>Right</td></tr></table>")],
+    ["a button nested in a list item", "FORMA-S001", /<button> is not allowed/, inSection('<ul><li>One <button type="button">Remove</button></li></ul>')],
+    ["a block inside a paragraph", "FORMA-S001", /<ul> is not allowed/, inSection("<p>Text <ul><li>x</li></ul></p>")],
+    ["a heading inside a paragraph", "FORMA-S001", /<h3> is not allowed/, inSection("<p><h3>Loud</h3></p>")],
+    ["a second title", "FORMA-S001", /<h1> is not allowed/, inSection("<h1>Another title</h1>")],
+    ["a composition where the slot takes prose only", "FORMA-S001", /is a composition/, { source: replace("<narrative-closing><p>", '<narrative-closing><narrative-figure src="a.svg" alt="A" caption="C"></narrative-figure><p>')(SOURCE) }],
+    ["loose text in the layout", "FORMA-S001", /Loose text is not allowed/, atTop("Just some words.")],
+    ["a div outside every composition", "FORMA-S001", /<div> is not allowed at the top of a strict page/, outside("<div><p>Banner</p></div>")],
+    ["a paragraph outside every composition", "FORMA-S001", /<p> is not allowed at the top of a strict page/, outside("<p>Words.</p>")],
+    ["loose text outside every composition", "FORMA-S001", /Loose text is not allowed at the top/, outside("Just some words.")],
+    ["an inline composition", "FORMA-S001", /<composition> is not allowed/, atTop('<composition name="my-card" version="1.0.0" params=""><div class="forma-card"><slot content="prose"></slot></div></composition>')],
+    ["a details disclosure", "FORMA-S001", /<details> is not allowed/, inSection("<details><summary>More</summary><p>Text.</p></details>")]
+  ]), []);
+});
+
+test("prose cannot be turned into a control or styled", () => {
+  const link = '<a href="https://example.org/survey">';
+  const withAttribute = attribute => ({ source: replace(link, `<a href="https://example.org/survey" ${attribute}>`)(SOURCE) });
+  assert.deepEqual(refused([
+    ["a link bound to an event", "FORMA-S003", /'data-event' is not an attribute <a> may carry/, withAttribute('data-event="canal:save"')],
+    ["a link given a button role", "FORMA-S003", /'role' is not an attribute/, withAttribute('role="button"')],
+    ["a link given a Forma class", "FORMA-S003", /'class' is not an attribute/, withAttribute('class="forma-button"')],
+    ["an inline style", "FORMA-S003", /'style' is not an attribute/, withAttribute('style="display:inline-block;padding:1rem"')],
+    ["an inline handler", "FORMA-S003", /'onclick' is not an attribute/, withAttribute('onclick="go()"')],
+    ["a tab stop on a paragraph", "FORMA-S003", /'tabindex' is not an attribute <p> may carry/, { source: replace("<p>Depth was taken", '<p tabindex="0">Depth was taken')(SOURCE) }]
+  ]), []);
+});
+
+test("a layout claim cannot be added by hand or left out", () => {
+  assert.deepEqual(refused([
+    ["a claim set on an invocation", "FORMA-S003", /'data-layout-id' may not be set/, { source: replace('<narrative-section heading="The work">', '<narrative-section heading="The work" data-layout-id="LAY-EDITORIAL-NARRATIVE" data-layout-version="1">')(SOURCE) }],
+    ["a Forma attribute set on an invocation", "FORMA-S003", /'data-forma-density' may not be set/, { source: replace('<narrative-section heading="The work">', '<narrative-section heading="The work" data-forma-density="compact">')(SOURCE) }],
+    ["a page with no layout composition", "FORMA-S005", /claims none/, { source: '<narrative-section heading="Alone"><p>Text.</p></narrative-section>' }],
+    ["a layout composition that sets no version", "FORMA-S005", /has no version/, { library: replace(' data-layout-version="1"', "")(LIBRARY) }]
+  ]), []);
+});
+
+test("a page cannot bring, change or shadow a library, and an unclassified slot fails closed", () => {
+  const own = '<composition name="raw-card" version="1.0.0" params=""><div class="forma-card"><slot content="prose"></slot></div></composition>';
+  const shadow = LIBRARY.replace('<section><h2>{heading}</h2>', '<section><h2>{heading}</h2><button type="button" data-event="x:y">Injected</button>');
+  assert.deepEqual(refused([
+    ["an unapproved library on the command line", "FORMA-S006", /not pinned by the policy/, { extra: { "own.forma": own } }, ["--lib", "own.forma"]],
+    ["a pinned library edited after approval", "FORMA-S006", /does not match the digest/, { library: shadow, pinned: LIBRARY }],
+    ["a strict policy that pins no library", "FORMA-S006", /pins no composition library|is missing/, { extra: { "policy.json": JSON.stringify({ schema: "forma.presentation-policy/1", profile: STRICT, registry: { forma, sha256: sha(readFileSync(registry)) }, stylesheets: [], scripts: [], exceptions: [] }) } }],
+    ["an unknown profile name", "FORMA-S006", /unknown profile/, { profile: "forma-strict-source/9" }],
+    ["a slot with no grammar", "FORMA-S002", /declares no content grammar/, { library: replace('<footer><slot content="prose"></slot></footer>', "<footer><slot></slot></footer>")(LIBRARY) }],
+    ["a slot with an unknown grammar", "FORMA-S002", /unknown content grammar 'anything'/, { library: replace('<slot content="prose"></slot>', '<slot content="anything"></slot>')(LIBRARY) }]
+  ]), []);
+});
+
+test("markup passed through a parameter is written as text, not as elements", () => {
+  const built = compile({ source: replace('heading="The work"', 'heading="&lt;button type=button&gt;Save&lt;/button&gt;<b>x</b>"')(SOURCE) });
+  const html = built.code === 0 ? readFileSync(path.join(built.dir, "out/index.html"), "utf8") : "";
+  assert.ok(built.code !== 0 || !/<button|<b>x<\/b>/.test(html), `a parameter produced an element:\n${html}`);
+});
+
+test("forged, edited, stale or foreign output fails verification", () => {
+  const verify = change => { const built = compile(); assert.equal(built.code, 0, built.text); change(built.dir); return run(built.dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict"); };
+  const page = dir => path.join(dir, "out/index.html");
+  const cases = [
+    ["output edited by hand", "FORMA-P042", dir => writeFileSync(page(dir), readFileSync(page(dir), "utf8").replace("</article>", '<button type="button">Added</button></article>'))],
+    ["a page that was never compiled", "FORMA-P043", dir => writeFileSync(path.join(dir, "out/extra.html"), '<!doctype html><html lang="en"><head><title>x</title></head><body><main data-layout-id="LAY-EDITORIAL-NARRATIVE" data-layout-version="1"></main></body></html>')],
+    ["source changed after the build", "FORMA-P042", dir => writeFileSync(path.join(dir, "index.forma"), SOURCE.replace("six weeks", "seven weeks"))],
+    ["library changed after the build", "FORMA-S006", dir => writeFileSync(path.join(dir, "library.forma"), LIBRARY.replace("<footer>", "<footer><p>Added.</p>"))]
+  ];
+  const wrong = cases.map(([name, id, change]) => [name, id, verify(change)]).filter(([, id, result]) => result.code === 0 || !result.ids.includes(id));
+  assert.deepEqual(wrong.map(([name, id, result]) => `${name}: wanted ${id}\n${result.text}`), []);
+});
+
+test("the compatibility checker cannot stand in for the strict profile", () => {
+  const built = compile();
+  // Finished HTML, however good, checked directly: a pass says "compatibility" and a strict request is refused.
+  const plain = run(built.dir, "check", "out/index.html");
+  assert.equal(plain.code, 0, plain.text);
+  assert.match(plain.profile, /^compatibility/);
+  const asStrict = run(built.dir, "check", "out/index.html", "--profile", "strict");
+  assert.ok(asStrict.code !== 0 && asStrict.ids.includes("FORMA-S007"), asStrict.text);
+  // A build made under a permissive policy is not strict evidence, with or without the flag.
+  const permissive = workspace({ profile: "" });
+  const loose = run(permissive, "compile", "index.forma", "--lib", "library.forma", "--out", "out");
+  assert.equal(loose.code, 0, loose.text);
+  assert.match(loose.profile, /^compatibility/);
+  const demanded = run(permissive, "verify", "--manifest", "out/forma.build.json", "--profile", "strict");
+  assert.ok(demanded.code !== 0 && demanded.ids.includes("FORMA-S006"), demanded.text);
+  // The same permissive build presented with a strict policy swapped in.
+  cpSync(path.join(built.dir, "policy.json"), path.join(permissive, "policy.json"));
+  const swapped = run(permissive, "verify", "--manifest", "out/forma.build.json", "--profile", "strict");
+  assert.ok(swapped.code !== 0 && swapped.ids.some(id => id === "FORMA-S007" || id === "FORMA-P042"), swapped.text);
+});
+
+test("the committed strict fixture still verifies against the current registry and library", () => {
+  const dir = path.join(root, "experiments/strict/editorial");
+  const verified = run(dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict");
+  assert.deepEqual([verified.code, verified.ids], [0, []], `${verified.text}\nRun experiments/FCR-001/harness/rebuild.sh after changing the registry or the library.`);
+});

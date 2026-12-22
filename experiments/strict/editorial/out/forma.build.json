@@ -1,0 +1,26 @@
+{
+  "schema": "forma.build-manifest/1",
+  "profile": "forma-strict-source/1",
+  "compiler": "0.1.0",
+  "forma": "2.0.0",
+  "registrySha256": "8d5997b8f093e2fe1d3bbeeb8a1e845246a41cd624e4bcd9cbcba6aceff3762d",
+  "policySha256": "b9e312d7275e091d925245cf891e89a468fcf0c341b863c6fe130b9510d908f7",
+  "libraries": [
+    {
+      "path": "../../../compositions/editorial-narrative.forma",
+      "sha256": "07d1232fd962a2c1f128fef437bbde6446902893c51aa7791b2dfc1223bd99d1"
+    }
+  ],
+  "sources": [
+    {
+      "path": "source/index.forma",
+      "sha256": "4310743f4a5bfe9ffc787b6ecf8d14d7ed16890c38f7b57b488f985d770df8b5"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "index.html",
+      "sha256": "f3e5ad8bb9ab8bd22622b45d1d7de66280cc350df2adf32e078cc71933466c70"
+    }
+  ]
+}

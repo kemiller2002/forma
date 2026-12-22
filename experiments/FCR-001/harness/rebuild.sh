@@ -36,3 +36,4 @@ $tool compile "$exp/fixtures/route/source/index.forma" --lib "$exp/compositions/
 $tool check "$exp/fixtures/f1/canonical/index.html" --registry "$exp/registry/presentation-registry.json" --policy "$exp/fixtures/f1/policy.json"
 $tool check "$exp/fixtures/f2/canonical/index.html" --registry "$exp/registry/presentation-registry.json" --policy "$exp/fixtures/f2/policy.json"
 $tool compile "$pilot/source/index.forma" --lib "$exp/compositions/application.forma" --registry "$exp/registry/presentation-registry.json" --policy "$pilot/policy.json" --out "$pilot/out"
+node experiments/strict/editorial/repin.mjs
