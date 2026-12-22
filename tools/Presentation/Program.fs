@@ -212,9 +212,9 @@ let rec private localImages (nodes: Node list) : string list =
                 else
                     e.Attrs
                     |> List.choose (function | "src", Some(value: string) -> Some value | _ -> None)
-                    |> List.filter (fun value -> not (value.Contains ':') && not (value.StartsWith "/") && not (value.StartsWith "#") && not (value.Contains '&'))
-                    |> List.map (fun value -> (value.Split([| '?'; '#' |]).[0]).Replace('\\', '/'))
-                    |> List.filter ((<>) "")
+                    // Every address without a scheme or a leading slash is a file beside the page. None is
+                    // left out for looking odd: an address the build skips is an image nothing vouches for.
+                    |> List.filter (fun value -> not (value.Contains ':') && not (value.StartsWith "/") && not (value.StartsWith "#") && value <> "")
             own @ localImages e.Children
         | _ -> [])
 
@@ -227,7 +227,21 @@ let private pageAssets (source: string) (html: string) : (string * string) list 
         |> List.distinct
         |> List.map (fun name ->
             let file = Path.GetFullPath(Path.Combine(folder, name))
-            if name.Split('/') |> Array.contains ".." || not (file.StartsWith(folder + string Path.DirectorySeparatorChar)) then
+            // A link, or a directory that is one, would have the build publish a file from somewhere else.
+            let linked =
+                name.Split('/')
+                |> Array.scan (fun (soFar: string) part -> Path.Combine(soFar, part)) folder
+                |> Array.skip 1
+                |> Array.exists (fun step -> (File.Exists step || Directory.Exists step) && (File.GetAttributes step).HasFlag FileAttributes.ReparsePoint)
+            let plain = name |> Seq.forall (fun ch -> Char.IsAsciiLetterOrDigit ch || ch = '.' || ch = '-' || ch = '_' || ch = '/')
+            let taken = pageExtensions.Contains((Path.GetExtension(name: string) |> string).ToLowerInvariant()) || name.EndsWith ".json" || name.EndsWith ".forma"
+            if not plain then
+                Choice2Of2(finding "FORMA-P047" Error (origin source) "" "forma.build-manifest/1" (sprintf "The image address '%s' is not a plain file name, so the build cannot say which file it shows." name) "Name the image with letters, digits, dots, hyphens and underscores, with no query, fragment or character reference.")
+            elif taken then
+                Choice2Of2(finding "FORMA-P047" Error (origin source) "" "forma.build-manifest/1" (sprintf "'%s' is a page, a manifest or a source, not an image the build can carry." name) "Show an image file.")
+            elif linked then
+                Choice2Of2(finding "FORMA-P047" Error (origin source) "" "forma.build-manifest/1" (sprintf "The image '%s' is a link to a file elsewhere, so the build will not carry it." name) "Put the image file itself beside the page source.")
+            elif name.Split('/') |> Array.contains ".." || not (file.StartsWith(folder + string Path.DirectorySeparatorChar)) then
                 Choice2Of2(finding "FORMA-P047" Error (origin source) "" "forma.build-manifest/1" (sprintf "The image '%s' lies outside the page's own directory, so the build cannot carry it." name) "Keep the image beside the page source, or give a full https address.")
             elif not (File.Exists file) then
                 Choice2Of2(finding "FORMA-P047" Error (origin source) "" "forma.build-manifest/1" (sprintf "The page shows the image '%s', and there is no such file beside its source." name) "Add the file beside the page source, or correct the address.")
@@ -361,6 +375,21 @@ let private runVerify (args: Args) : int =
                 elif sha256File file <> digest then [ tamper file "An image changed after the build." "Change the image beside the page source and rebuild." ]
                 else [])
         let expected = entries "outputs" |> List.map fst |> Set.ofList
+        // Strict: every file in the output is one the build wrote or carried, or one the policy pins. A file
+        // nobody vouches for can be shown or fetched from a deployed directory (adversarial trial, third round).
+        let unaccounted =
+            if not (isStrict ctx) then []
+            else
+                let relative (path: string) = Path.GetRelativePath(outDir, path).Replace('\\', '/')
+                let known =
+                    Set.unionMany [ expected
+                                    (match manifest.["assets"] with | null -> [] | _ -> entries "assets") |> List.map fst |> Set.ofList
+                                    ctx.Policy.Stylesheets @ ctx.Policy.Scripts |> List.map (fun a -> a.Href) |> Set.ofList
+                                    set [ relative (Path.GetFullPath manifestPath) ] ]
+                Directory.GetFiles(outDir, "*", SearchOption.AllDirectories)
+                |> Array.sort |> List.ofArray
+                |> List.filter (fun path -> not (known.Contains(relative path)) && not (pageExtensions.Contains((Path.GetExtension(path: string) |> string).ToLowerInvariant())))
+                |> List.map (fun path -> finding "FORMA-P043" Error (origin path) "" "forma.build-manifest/1" "This file was not written or carried by the build, and the policy does not pin it." "Remove it, or have a page show it so the build carries it.")
         // A manifest that names no page proves nothing about the directory it sits in.
         let empty =
             if (entries "sources").IsEmpty || (entries "outputs").IsEmpty then [ tamper manifestPath "The manifest names no source or no output, so nothing was verified." "Verify the manifest the build wrote." ] else []
@@ -368,7 +397,7 @@ let private runVerify (args: Args) : int =
             pagesIn outDir
             |> List.filter (fun path -> not (expected.Contains(Path.GetRelativePath(outDir, path).Replace('\\', '/'))))
             |> List.map (fun path -> finding "FORMA-P043" Error (origin path) "" "forma.build-manifest/1" "This page was not produced by the build." "Pages reach deployment only through the compiler. Remove it or add its source.")
-        emit args (pins @ libraryTamper @ libraryFindings @ pinsMatch @ empty @ rebuilt @ assets @ foreign)
+        emit args (pins @ libraryTamper @ libraryFindings @ pinsMatch @ empty @ rebuilt @ assets @ foreign @ unaccounted)
     | _ -> eprintfn "%s" usage; 2
 
 let private runRegistry (args: Args) : int =

@@ -224,20 +224,31 @@ let rec textOf (node: Node) : string =
 let escapeText (s: string) = s.Replace("<", "&lt;").Replace(">", "&gt;")
 let escapeAttr (s: string) = s.Replace("\"", "&quot;").Replace("<", "&lt;")
 
-/// Serializes nodes. Text is written as read, so parse then write is stable.
-let rec write (nodes: Node list) : string =
+/// A declaration a browser reads back as the same single token: a closed <!doctype …> and nothing else.
+/// Any other is dropped when written. An unclosed one ran on into the writer's next end tag and swallowed it
+/// (adversarial trial of 2026-12-22, third round).
+let private writable (d: string) =
+    d.StartsWith("<!doctype", StringComparison.OrdinalIgnoreCase) && d.EndsWith ">" && d.IndexOf '>' = d.Length - 1 && d.IndexOf('<', 1) < 0
+
+/// Serializes nodes. In text, `<` is written as `&lt;`: the reader keeps a `<` that opens no tag as text,
+/// and written bare it joined with whatever followed it once a comment or stray end tag between them was
+/// dropped, making live markup no rule had seen (third round). Script and style hold raw text and are
+/// written as read.
+let rec private writeIn (raw: bool) (nodes: Node list) : string =
     let one node =
         match node with
-        | Text t -> t
+        | Text t -> if raw then t else t.Replace("<", "&lt;")
         // A comment is written only if a browser would read back the same comment; otherwise it is dropped.
         | Comment c when c.Contains "--" || c.StartsWith ">" || c.StartsWith "->" || c.EndsWith "-" || c.Contains "<!" -> ""
         | Comment c -> "<!--" + c + "-->"
-        | Doctype d -> d
+        | Doctype d -> if writable d then d else ""
         | Element e ->
             let attrs =
                 e.Attrs
                 |> List.map (fun (n, v) -> match v with | Some v -> sprintf " %s=\"%s\"" n (v.Replace("\"", "&quot;")) | None -> " " + n)
                 |> String.concat ""
             if voids.Contains e.Tag then sprintf "<%s%s>" e.Tag attrs
-            else sprintf "<%s%s>%s</%s>" e.Tag attrs (write e.Children) e.Tag
+            else sprintf "<%s%s>%s</%s>" e.Tag attrs (writeIn (e.Tag = "script" || e.Tag = "style") e.Children) e.Tag
     nodes |> List.map one |> String.concat ""
+
+let write (nodes: Node list) : string = writeIn false nodes

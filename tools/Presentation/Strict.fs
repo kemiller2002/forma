@@ -52,7 +52,9 @@ let private elementAttributes =
 let private invocationAttribute (c: Composition) (name: string) =
     // A forwarded name is written into the page as it stands, so it is held to plain letters, digits and hyphens.
     let plain = name |> Seq.forall (fun ch -> Char.IsAsciiLetterOrDigit ch || ch = '-')
-    name = "id" || name = "hidden" || name = "slot" || (plain && name.StartsWith "aria-")
+    // Not `hidden` or `aria-hidden`: on a layout either would blank the page, and on a focusable region
+    // hide something a keyboard still reaches. A composition that can be hidden declares a parameter.
+    name = "id" || name = "slot" || (plain && name.StartsWith "aria-" && name <> "aria-hidden")
     || (plain && c.Accepts.Contains name && name.StartsWith "data-" && not (name.StartsWith "data-forma-") && not (name.StartsWith "data-layout-"))
 
 /// `Only`: inside a structural element (a table, a row, a list), the only elements that may come next.
@@ -116,7 +118,8 @@ let libraryFindings (library: Library) : Diagnostic list =
 let rec private judge (library: Library) (grammar: Grammar option) (path: string) (parent: Origin) (node: Node) : Diagnostic list =
     let where = match grammar with | None -> "at the top of a strict page" | Some g -> sprintf "in %s, which admits %s" g.Slot (describe g)
     match node with
-    | Comment _ | Doctype _ -> []
+    | Comment _ -> []
+    | Doctype _ -> [ report "FORMA-S001" parent path "A declaration (<!…> or <?…>) is not content, and a strict page carries none." "Remove it. The compiler writes the document type." ]
     | Text t when blank t -> []
     | Text _ ->
         (match grammar with

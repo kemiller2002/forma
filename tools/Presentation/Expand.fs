@@ -181,14 +181,19 @@ and private expandNode (library: Library) (stack: string list) (trusted: bool) (
             let slotOf (child: Node) = match child with | Element k -> attr "slot" k | _ -> None
             let named =
                 e.Children
-                |> List.choose (fun child -> match child, slotOf child with | Element k, Some name -> Some(name, k) | _ -> None)
+                // slot="" names the default slot, so such a child stays with the unnamed content. Treated
+                // as a named slot it replaced every unnamed sibling, which then vanished without a finding.
+                |> List.choose (fun child -> match child, slotOf child with | Element k, Some name when name <> "" -> Some(name, k) | _ -> None)
             let badSlots =
                 named
                 |> List.filter (fun (name, _) -> not (c.Slots.Contains name))
                 |> List.map (fun (name, k) ->
                     finding "FORMA-C005" Error k.Origin path (sprintf "%s#%s@%s" contract c.Name c.Version) (sprintf "<%s> has no slot '%s'." c.Name name) "Use a declared slot."
                     |> withAlternatives (c.Slots |> Set.toList |> List.filter ((<>) "")))
-            let rest = e.Children |> List.filter (fun child -> (slotOf child).IsNone)
+            let rest =
+                e.Children
+                |> List.filter (fun child -> (slotOf child).IsNone || slotOf child = Some "")
+                |> List.map (function Element k when (attr "slot" k) = Some "" -> Element { k with Attrs = k.Attrs |> List.filter (fun (n, _) -> n <> "slot") } | other -> other)
             let hasDefaultContent = rest |> List.exists (function Text t -> t.Trim() <> "" | Element _ -> true | _ -> false)
             let noDefault =
                 if hasDefaultContent && not (c.Slots.Contains "") then

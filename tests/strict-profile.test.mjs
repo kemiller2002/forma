@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -202,6 +202,83 @@ test("a tag ends where a browser ends it, so markup cannot hide in an attribute"
   const built = compile(inSection('<p title="a > b">Fine</p>'));
   assert.equal(built.code, 0, built.text);
   assert.match(readFileSync(path.join(built.dir, "out/index.html"), "utf8"), /<p title="a > b">Fine<\/p>/);
+});
+
+// Found by the third independent trial of 2026-12-22. The reader keeps a `<` that opens no tag as text; the
+// writer wrote it bare, and it joined with the words after it once a stray end tag or a dropped comment
+// between them wrote nothing: `<</x>button onclick=…>` reached the browser as a live button.
+test("text is written so that a browser reads it as text", () => {
+  const inSection = text => ({ source: replace("<h3>Depth</h3>", `<h3>Depth</h3>${text}`)(SOURCE) });
+  const written = text => { const built = compile(inSection(text)); assert.equal(built.code, 0, built.text); return readFileSync(path.join(built.dir, "out/index.html"), "utf8"); };
+  const cases = [
+    '<p>one <</x>button onclick="alert(1)">go<</x>/button></p>',
+    "<p>c <<!-- a--b -->h1 id=evil>Second title<<!-- a--b -->/h1></p>",
+    "<p>x<</>iframe src=https://example.org/></p>",
+    "<p>x<</x>/p><</x>/section><</x>/article><</x>div class=outside>Outside<</x>/div></p>",
+    "<p>x<</x>!-- swallowed</p><p>-- y</p>",
+    "<p>a < b, and a <3 too</p>"
+  ];
+  cases.forEach(text => {
+    const html = written(text);
+    assert.doesNotMatch(html, /<(button|h1 id|iframe|div class=outside|!-- swallowed)/, text);
+    const body = html.slice(html.indexOf("<h3>Depth</h3>"), html.indexOf("</section>"));
+    assert.doesNotMatch(body.replace(/<\/?(h3|p|a|strong|em|code|ul|ol|li|div|table|caption|thead|tbody|tr|th|td|figure|figcaption|img|pre|blockquote|dl|dt|dd|time|cite|small|q|abbr|b|i|br|hr)\b[^>]*>/g, ""), /</, `a bare < survives in: ${body.slice(0, 200)}`);
+  });
+  assert.match(written(cases[5]), /a &lt; b, and a &lt;3 too/);
+  assert.deepEqual(refused([
+    ["an unclosed declaration at the end of the file", "FORMA-S001", /declaration/, { source: SOURCE.slice(0, SOURCE.indexOf("</p>")) + "<!x" }],
+    ["a declaration in prose", "FORMA-S001", /declaration/, inSection("<p>a<!x>b</p>")],
+    ["a processing instruction in prose", "FORMA-S001", /declaration/, inSection("<p>a<?x y?>b</p>")]
+  ]), []);
+});
+
+// Third round: what the tool compared as written, a browser decodes or splits first; and attributes forwarded
+// from an invocation could blank a page.
+test("ids are plain, and an invocation cannot hide what it invokes", () => {
+  const table = '<narrative-table id="depth-by-lock"';
+  const withId = id => ({ source: replace(table, `<narrative-table id="${id}"`)(replace("<h3>Depth</h3>", '<h3>Depth</h3><p id="t1">x</p>')(SOURCE)) });
+  assert.deepEqual(refused([
+    ["an id that duplicates another once decoded", "FORMA-P022", /character reference/, withId("t&#49;")],
+    ["an id with a tab in it", "FORMA-P022", /white space/, withId("a\tb")],
+    ["an id with a space in it", "FORMA-P022", /white space/, withId("a b")],
+    ["an empty id", "FORMA-P022", /empty/, withId("")],
+    ["hidden on the layout", "FORMA-S003", /'hidden' may not be set/, { source: replace('<editorial-narrative ', '<editorial-narrative hidden ')(SOURCE) }],
+    ["aria-hidden on a table region", "FORMA-S003", /'aria-hidden' may not be set/, { source: replace(table, '<narrative-table aria-hidden="true" id="depth-by-lock"')(SOURCE) }]
+  ]), []);
+  // slot="" is the default slot: the child stays, and so do its unnamed siblings.
+  const kept = compile({ source: replace('<narrative-closing>', '<narrative-closing slot="">')(SOURCE) });
+  assert.equal(kept.code, 0, kept.text);
+  const html = readFileSync(path.join(kept.dir, "out/index.html"), "utf8");
+  assert.equal((html.match(/<section>/g) ?? []).length, (SOURCE.match(/<narrative-section /g) ?? []).length);
+  assert.match(html, /<footer>/);
+});
+
+// Third round: an image that is a link to a file elsewhere was copied into the output, an address with `&`
+// in it was skipped by the build and still loaded by the browser, and verification looked only at pages.
+test("the build carries only plain image files of its own, and strict verification accounts for every file", () => {
+  const shows = name => ({ source: replace('src="lock.svg"', `src="${name}"`)(SOURCE) });
+  const linked = workspace(shows("leak.svg"));
+  writeFileSync(path.join(os.tmpdir(), "forma-strict-outside.txt"), "outside");
+  symlinkSync(path.join(os.tmpdir(), "forma-strict-outside.txt"), path.join(linked, "leak.svg"));
+  const leak = run(linked, "compile", "index.forma", "--out", "out");
+  assert.ok(leak.ids.includes("FORMA-P047") && /link to a file elsewhere/.test(leak.text), leak.text);
+  assert.deepEqual(refused([
+    ["an address with a query and an ampersand", "FORMA-P047", /not a plain file name/, shows("lock.svg?a&amp;b")],
+    ["an address with a query", "FORMA-P047", /not a plain file name/, shows("lock.svg?x")],
+    ["a percent-encoded address", "FORMA-P047", /not a plain file name/, shows("lock%2Esvg")],
+    ["a page shown as an image", "FORMA-P047", /not an image the build can carry/, shows("index.html")],
+    ["the manifest shown as an image", "FORMA-P047", /not an image the build can carry/, shows("forma.build.json")]
+  ]), []);
+  const built = compile();
+  const verify = () => run(built.dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict");
+  assert.equal(verify().code, 0);
+  ["payload.js", "theme.css", "extra.svg"].forEach(name => {
+    writeFileSync(path.join(built.dir, "out", name), "x");
+    const found = verify();
+    assert.ok(found.ids.includes("FORMA-P043") && /not written or carried by the build/.test(found.text), `${name}: ${found.text}`);
+    rmSync(path.join(built.dir, "out", name));
+  });
+  assert.equal(verify().code, 0);
 });
 
 // Found by rendering a strict page: the build did not bring the images its pages show.

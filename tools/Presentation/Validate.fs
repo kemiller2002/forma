@@ -280,6 +280,13 @@ let private semanticFindings (doc: Document) (scope: Scope) (el: Element) : Diag
             if labelled || List.contains kind [ "hidden"; "submit"; "reset"; "button" ] then []
             else [ finding "FORMA-P021" Error el.Origin scope.Path a11y (sprintf "<%s> has no label." el.Tag) "Associate a <label for> with the control's id, as the Forma field pattern does." |> withExamples [ "patterns/field.html" ] ]
         | _ -> []
+    // An id is compared and referenced as written, and a browser decodes it first and splits references on
+    // any white space: "t&#49;" is "t1" there, and an id with a tab in it is two references that find nothing.
+    let unplain =
+        match attr "id" el with
+        | Some id when id = "" || id |> Seq.exists (fun ch -> ch = '&' || Char.IsWhiteSpace ch || Char.IsControl ch) ->
+            [ finding "FORMA-P022" Error el.Origin scope.Path a11y (sprintf "id '%s' is empty or holds white space or a character reference." id) "Use a plain id: letters, digits, hyphens and underscores." ]
+        | _ -> []
     let duplicate =
         match attr "id" el with
         | Some id when Map.tryFind id doc.Ids |> Option.exists (fun n -> n > 1) ->
@@ -325,7 +332,7 @@ let private semanticFindings (doc: Document) (scope: Scope) (el: Element) : Diag
             [ finding "FORMA-P026" Error unframed.Head.Origin scope.Path "forma/page-frame" "Content sits directly in <main> with no page frame, so it touches the edge of the screen." "Wrap the content of <main> in an element with class forma-container (data-forma-width sets its width), or use the site or application shell."
               |> withExamples [ "patterns/container.html" ] ]
         else []
-    image @ listSelect @ name @ duplicate @ dangling @ dead @ gutter
+    image @ listSelect @ name @ unplain @ duplicate @ dangling @ dead @ gutter
 
 let rec private walk (ctx: Context) (doc: Document) (scope: Scope) (el: Element) : Diagnostic list =
     // Only a block or modifier class opens a component; an element class does not place itself.
