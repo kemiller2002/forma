@@ -351,6 +351,30 @@ test("links, image addresses and invocation attributes are judged as a browser t
     ["a required parameter of invisible characters", "FORMA-S003", /no value a reader can see/, { source: SOURCE.replace(/alt="[^"]*"/, 'alt="&#x200B;"') }]
   ]), []);
   assert.equal(compile(section('aria-label="Depth, in short"')).code, 0);
+  // Fifth round: characters beyond the basic plane are visible; a private-use or object-replacement one is not.
+  assert.equal(compile(inSection('<p><a href="https://example.org/">\u{20000}</a> <a href="https://example.org/2">\u{1F30A}</a> <a href="https://example.org/3">\u0e01\u0e34</a></p>')).code, 0);
+  assert.equal(compile({ source: SOURCE.replace(/title="[^"]*"/, 'title="\u{1F30A}"') }).code, 0);
+  assert.deepEqual(refused([
+    ["a link named by an object replacement character", "FORMA-P021", /./, inSection('<p><a href="https://example.org/">\uFFFC</a></p>')],
+    ["a link named by a private-use character", "FORMA-P021", /./, inSection('<p><a href="https://example.org/">\uE000</a></p>')]
+  ]), []);
+});
+
+// Fifth round, pipeline trial: the build carried, and verify vouched for, any file named as an image.
+test("the build carries images only: an image's name, an image's content, and nothing active in an SVG", () => {
+  const svg = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1">${body}</svg>`;
+  const shown = (name, content) => ({ source: replace('src="lock.svg"', `src="${name}"`)(SOURCE), extra: { [name]: content } });
+  assert.deepEqual(refused([
+    ["a script named as an image", "FORMA-P047", /is not a PNG, JPEG/, shown("evil.js", "alert(1)")],
+    ["a style sheet named as an image", "FORMA-P047", /is not a PNG, JPEG/, shown("evil.css", "p{}")],
+    ["a file with no extension", "FORMA-P047", /is not a PNG, JPEG/, shown("evil", "x")],
+    ["an SVG with a script", "FORMA-P047", /holds <script/, shown("evil.svg", svg("<script>alert(1)</script>"))],
+    ["an SVG with a handler", "FORMA-P047", /an event handler/, shown("evil.svg", svg('<rect onload="alert(1)"/>'))],
+    ["an SVG that fetches", "FORMA-P047", /a reference to another file/, shown("evil.svg", svg('<image href="https://example.org/x.png"/>'))],
+    ["an SVG with foreign content", "FORMA-P047", /foreignobject/i, shown("evil.svg", svg("<foreignObject><p>x</p></foreignObject>"))],
+    ["a text file named .png", "FORMA-P047", /does not hold the kind of image/, shown("fake.png", "<html>")]
+  ]), []);
+  assert.equal(compile(shown("ok.svg", svg('<defs><linearGradient id="g"/></defs><rect fill="url(#g)"/><use href="#g"/>'))).code, 0);
 });
 
 test("a pipeline that reads the exit code never sees success for a build that was not verified", () => {

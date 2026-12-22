@@ -20,6 +20,9 @@
     <Compile Include="Validate.fs" />
     <Compile Include="Expand.fs" />
     <Compile Include="Strict.fs" />
+    <Compile Include="Assets.fs" />
+    <Compile Include="Cli.fs" />
+    <Compile Include="Guide.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 </Project>

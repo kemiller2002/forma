@@ -247,14 +247,17 @@ let decoded (s: string) : string =
 /// that take up no room (controls, format characters, joiners, fillers, variation selectors). A link or a
 /// title made only of those has no words, however it was typed (adversarial trial, fourth round).
 let visible (s: string) : string =
-    let unseen (c: char) =
-        match System.Char.GetUnicodeCategory c with
+    // By code point, not by UTF-16 unit: judged by unit, every character beyond the basic plane (an emoji, a
+    // rare ideograph) was a pair of surrogates and so "unseen" (adversarial trial, fifth round).
+    let unseen (r: System.Text.Rune) =
+        match System.Text.Rune.GetUnicodeCategory r with
         | System.Globalization.UnicodeCategory.Control | System.Globalization.UnicodeCategory.Format
         | System.Globalization.UnicodeCategory.SpaceSeparator | System.Globalization.UnicodeCategory.LineSeparator
         | System.Globalization.UnicodeCategory.ParagraphSeparator | System.Globalization.UnicodeCategory.NonSpacingMark
-        | System.Globalization.UnicodeCategory.Surrogate | System.Globalization.UnicodeCategory.OtherNotAssigned -> true
-        | _ -> c = '\u3164' || c = '\u115F' || c = '\u1160' || c = '\uFFA0' || c = '\u180E' || c = '\u2800'
-    decoded s |> String.filter (unseen >> not)
+        | System.Globalization.UnicodeCategory.Surrogate | System.Globalization.UnicodeCategory.OtherNotAssigned
+        | System.Globalization.UnicodeCategory.PrivateUse -> true
+        | _ -> [ 0x3164; 0x115F; 0x1160; 0xFFA0; 0x180E; 0x2800; 0xFFFC; 0xFFFD ] |> List.contains r.Value
+    (decoded s).EnumerateRunes() |> Seq.filter (unseen >> not) |> Seq.map string |> String.concat ""
 
 /// Text and values are written decoded and then encoded in the one way every parser agrees on: `&amp;`,
 /// `&lt;`, `&gt;`, `&quot;` and nothing else. Written as read, a reference this decoder does not know (`&AMP;`, `&amp`
