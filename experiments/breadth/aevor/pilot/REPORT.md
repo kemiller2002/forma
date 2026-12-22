@@ -36,7 +36,9 @@ Each is a gap in Forma or in the gates unless it says otherwise.
 9. **Side effect of 8, recorded and not fixed.** With the smaller padding one rail example now breaks an identifier (`0x4f2a…91`) across lines in a 240 px column. It is in the sweep baseline, which now holds 33 components.
 10. **Double gutter.** Aevor's page wrapper and Forma's container each add a side gutter, so the rebuilt column is narrower (at 320 px and 200% text, 192 px of 320). A composition matter for the full adoption, when the wrapper would be rebuilt too.
 
-## Visible differences an owner must judge
+## Visible differences, accepted by the owner
+
+The owner saw the side-by-side images and accepted every difference below on 2026-12-22 ("Accept all"). Forma is not changed to match today's look. This accepts the appearance of these four screens only; it is not an independent review and does not authorize changing the Aevor repository.
 
 `evidence/pair-*.png` put each screen side by side. The rebuilt screens differ in these ways:
 
