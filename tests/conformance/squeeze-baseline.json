@@ -1,0 +1,298 @@
+{
+  "alert": [
+    "column-240",
+    "column-320"
+  ],
+  "app-identity": [
+    "phone-200"
+  ],
+  "approval-quorum": [
+    "column-240",
+    "column-320"
+  ],
+  "best-worst": [
+    "column-240",
+    "column-320"
+  ],
+  "bounded-overflow": [
+    "column-240",
+    "column-320",
+    "phone-200",
+    "wide-200"
+  ],
+  "character-grid": [
+    "phone-200"
+  ],
+  "choice-group": [
+    "phone-200"
+  ],
+  "code-sample": [
+    "phone-200"
+  ],
+  "collection-toolbar": [
+    "column-240",
+    "column-320"
+  ],
+  "command-palette": [
+    "phone-200",
+    "wide-200"
+  ],
+  "comparison-pairs": [
+    "column-240",
+    "column-320"
+  ],
+  "composer": [
+    "phone-200"
+  ],
+  "conflict-review": [
+    "column-240",
+    "column-320"
+  ],
+  "conversation": [
+    "column-240"
+  ],
+  "cta": [
+    "column-240",
+    "phone-200"
+  ],
+  "dashboard-grid": [
+    "column-240",
+    "column-320",
+    "phone-200"
+  ],
+  "data-grid": [
+    "column-240",
+    "column-320",
+    "wide-200"
+  ],
+  "dense-ledger": [
+    "column-240",
+    "column-320",
+    "phone-200",
+    "wide-200"
+  ],
+  "diagram": [
+    "phone-200",
+    "wide-200"
+  ],
+  "diff-viewer": [
+    "column-240",
+    "column-320"
+  ],
+  "disclosure": [
+    "column-240",
+    "column-320",
+    "phone-200",
+    "wide-200"
+  ],
+  "fault": [
+    "column-240",
+    "column-320"
+  ],
+  "fault-banner": [
+    "column-240",
+    "column-320"
+  ],
+  "fault-details": [
+    "column-240"
+  ],
+  "fault-inline": [
+    "column-240",
+    "column-320",
+    "phone-200"
+  ],
+  "fault-notification": [
+    "column-240",
+    "column-320",
+    "phone-200"
+  ],
+  "feed-item": [
+    "column-240"
+  ],
+  "file-upload": [
+    "column-240"
+  ],
+  "focus-stage": [
+    "column-240",
+    "column-320"
+  ],
+  "handoff-summary": [
+    "column-240"
+  ],
+  "identifier": [
+    "column-240"
+  ],
+  "image-choice": [
+    "column-240"
+  ],
+  "key-value-list": [
+    "column-240",
+    "column-320",
+    "wide-200"
+  ],
+  "lane-board": [
+    "phone-200"
+  ],
+  "marketing-shell": [
+    "phone-200"
+  ],
+  "master-detail": [
+    "column-240",
+    "column-320",
+    "phone-200"
+  ],
+  "matrix-single": [
+    "column-240",
+    "column-320"
+  ],
+  "metric-card": [
+    "column-240",
+    "column-320",
+    "phone-200"
+  ],
+  "mosaic": [
+    "column-240",
+    "column-320"
+  ],
+  "obligation-panel": [
+    "column-240",
+    "column-320"
+  ],
+  "operation-status": [
+    "column-240",
+    "column-320"
+  ],
+  "ordinal-scale": [
+    "column-240",
+    "column-320"
+  ],
+  "pagination": [
+    "column-240"
+  ],
+  "pairwise-choice": [
+    "column-240"
+  ],
+  "period-context": [
+    "phone-200"
+  ],
+  "preview-surface": [
+    "column-240",
+    "phone-200"
+  ],
+  "progress-circle": [
+    "phone-200"
+  ],
+  "provenance-trail": [
+    "phone-200"
+  ],
+  "question": [
+    "column-240",
+    "column-320"
+  ],
+  "rail": [
+    "column-240",
+    "column-320",
+    "phone-200"
+  ],
+  "range-entry": [
+    "column-240"
+  ],
+  "ranking": [
+    "column-240"
+  ],
+  "readiness-checklist": [
+    "column-240",
+    "phone-200"
+  ],
+  "record-header": [
+    "column-240",
+    "column-320"
+  ],
+  "recovery-actions": [
+    "column-240",
+    "column-320",
+    "phone-200"
+  ],
+  "relationship-index": [
+    "column-240"
+  ],
+  "reorder-states": [
+    "column-240"
+  ],
+  "resizable-split-pane": [
+    "column-240",
+    "column-320"
+  ],
+  "responsive-grid": [
+    "column-240",
+    "column-320"
+  ],
+  "rule-builder": [
+    "column-240",
+    "column-320"
+  ],
+  "section": [
+    "column-240"
+  ],
+  "security-evidence-chain": [
+    "phone-200"
+  ],
+  "security-posture": [
+    "wide-200"
+  ],
+  "semantic-differential": [
+    "column-240"
+  ],
+  "site-header": [
+    "phone-200"
+  ],
+  "skip-link": [
+    "phone-200"
+  ],
+  "stack": [
+    "column-240",
+    "phone-200"
+  ],
+  "startup": [
+    "phone-200"
+  ],
+  "state-survivability": [
+    "column-240"
+  ],
+  "steps": [
+    "column-240",
+    "column-320",
+    "phone-200"
+  ],
+  "surface": [
+    "column-240",
+    "column-320",
+    "phone-200",
+    "wide-200"
+  ],
+  "switch": [
+    "phone-200"
+  ],
+  "toggle-tile": [
+    "column-240",
+    "phone-200"
+  ],
+  "tooltip": [
+    "phone-200"
+  ],
+  "understanding": [
+    "column-240",
+    "column-320"
+  ],
+  "verification-frame": [
+    "wide-200"
+  ],
+  "wizard": [
+    "column-240",
+    "column-320",
+    "phone-200"
+  ],
+  "work-queue": [
+    "column-240"
+  ]
+}
