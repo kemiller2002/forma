@@ -29,7 +29,7 @@ let private checkFile (ctx: Context) (path: string) : Diagnostic list =
 /// A deploy directory: every HTML file is checked and every stylesheet must be named by the policy.
 let private checkDirectory (ctx: Context) (root: string) : Diagnostic list =
     let files pattern = Directory.GetFiles(root, pattern, SearchOption.AllDirectories) |> Array.sort |> List.ofArray
-    let relative (path: string) = Path.GetRelativePath(root, path).Replace('\\', '/')
+    let relative (path: string) = Path.GetRelativePath(root, path) |> slashed
     let allowed = ctx.Policy.Stylesheets |> List.map (fun s -> s.Href.TrimStart('.', '/')) |> Set.ofList
     let stray =
         files "*.css"
@@ -131,7 +131,7 @@ let private compileSource (ctx: Context) (library: Library) (path: string) : str
 let private manifestJson (ctx: Context) (libraries: string list) (root: string) (assets: (string * string) list) (compiled: (string * string * string) list) : JsonNode =
     let entry (path: string) (digest: string) =
         let o = JsonObject()
-        o.["path"] <- JsonValue.Create(path.Replace('\\', '/'))
+        o.["path"] <- JsonValue.Create(slashed path)
         o.["sha256"] <- JsonValue.Create digest
         o :> JsonNode
     let entries (nodes: JsonNode list) = Json.array nodes
@@ -296,7 +296,7 @@ let private runVerify (args: Args) : int =
         let unaccounted =
             if not (isStrict ctx) then []
             else
-                let relative (path: string) = Path.GetRelativePath(outDir, path).Replace('\\', '/')
+                let relative (path: string) = Path.GetRelativePath(outDir, path) |> slashed
                 let known =
                     Set.unionMany [ expected
                                     carried |> List.map fst |> Set.ofList
@@ -311,7 +311,7 @@ let private runVerify (args: Args) : int =
             if (entries "sources").IsEmpty || (entries "outputs").IsEmpty then [ tamper manifestPath "The manifest names no source or no output, so nothing was verified." "Verify the manifest the build wrote." ] else []
         let foreign =
             pagesIn outDir
-            |> List.filter (fun path -> not (expected.Contains(Path.GetRelativePath(outDir, path).Replace('\\', '/'))))
+            |> List.filter (fun path -> not (expected.Contains(Path.GetRelativePath(outDir, path) |> slashed)))
             |> List.map (fun path -> finding "FORMA-P043" Error (origin path) "" "forma.build-manifest/1" "This page was not produced by the build." "Pages reach deployment only through the compiler. Remove it or add its source.")
         emit args (pins @ libraryTamper @ libraryFindings @ pinsMatch @ empty @ rebuilt @ invented @ assets @ foreign @ unaccounted)
     | _ -> eprintfn "%s" usage; 2

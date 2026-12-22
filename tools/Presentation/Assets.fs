@@ -9,6 +9,11 @@ open Forma.Presentation.Diagnostics
 
 let origin file = { File = file; Line = 1; Column = 1; Via = [] }
 
+/// A path with the platform's own separator written as a slash, and nothing else changed. Where the
+/// separator is already a slash, a backslash is an ordinary character of a file name: turned into a slash
+/// too, a planted file named `sub\\a.svg` passed for the carried `sub/a.svg` (adversarial trial, sixth round).
+let slashed (path: string) : string = path.Replace(Path.DirectorySeparatorChar, '/')
+
 /// File extensions a browser or server treats as a page.
 let pageExtensions = set [ ".html"; ".htm"; ".xhtml"; ".xht"; ".shtml"; ".mhtml" ]
 
@@ -17,6 +22,12 @@ let pageExtensions = set [ ".html"; ".htm"; ".xhtml"; ".xht"; ".shtml"; ".mhtml"
 /// configuration file or an SVG with a script in it was carried and vouched for (adversarial trial, fifth
 /// round). A carried file has an image's extension and an image's content, and an SVG holds nothing active.
 let private notAnImage (name: string) (file: string) : string option =
+    // Looked at before it is read: a pipe or a device named as an image has no length and never ends, and
+    // the build waited on it for ever (sixth round).
+    let size = FileInfo(file).Length
+    if size = 0L then Some "is empty or is not a regular file"
+    elif size > 33554432L then Some "is larger than 32 MB"
+    else
     let bytes = File.ReadAllBytes file
     let starts (offset: int) (magic: byte list) = bytes.Length >= offset + magic.Length && (magic |> List.mapi (fun i b -> bytes.[offset + i] = b) |> List.forall id)
     let ascii (s: string) = s |> Seq.map byte |> List.ofSeq

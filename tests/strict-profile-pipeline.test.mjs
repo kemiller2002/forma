@@ -140,6 +140,29 @@ test("the fourth round's rules hold in values, parameters and addresses as a bro
   assert.equal(compile({ source: replace("<h3>Depth</h3>", '<h3>Depth</h3><p id="p1">a</p><p id="p2">b</p>')(SOURCE).replace("<narrative-figure ", '<narrative-figure aria-describedby="p1\tp2" ') }).code, 0);
 });
 
+// Sixth round, pipeline trial: a backslash is a separator on one platform and a letter of a name on another.
+test("a file whose name differs from a carried one by a backslash is not accounted for, and a pipe is not an image", () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>';
+  const built = compile({ source: replace('src="lock.svg"', 'src="sub/a.svg"')(SOURCE), extra: {} });
+  // The helper writes flat files; build the subdirectory case by hand.
+  mkdirSync(path.join(built.dir, "sub"), { recursive: true });
+  writeFileSync(path.join(built.dir, "sub/a.svg"), svg);
+  const again = run(built.dir, "compile", "index.forma", "--out", "out");
+  assert.equal(again.code, 0, again.text);
+  const verify = () => run(built.dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict");
+  assert.equal(verify().code, 0);
+  if (path.sep === "/") {
+    writeFileSync(path.join(built.dir, "out", "sub\\a.svg"), "<svg xmlns='http://www.w3.org/2000/svg'><script>alert(1)</script></svg>");
+    const twin = verify();
+    assert.ok(twin.code !== 0 && twin.ids.includes("FORMA-P043"), twin.text);
+    const fifo = workspace({ source: replace('src="lock.svg"', 'src="pipe.svg"')(SOURCE) });
+    execFileSync("mkfifo", [path.join(fifo, "pipe.svg")]);
+    const piped = spawnSync("dotnet", [dll, "compile", "index.forma", "--out", "out", "--registry", registry, "--policy", "policy.json", "--json"], { cwd: fifo, encoding: "utf8", timeout: 20000 });
+    assert.equal(piped.status, 3, "a pipe named as an image is refused, not waited on");
+    assert.match(piped.stdout, /is empty or is not a regular file/);
+  }
+});
+
 test("a pipeline that reads the exit code never sees success for a build that was not verified", () => {
   const built = compile();
   const raw = (...args) => spawnSync("dotnet", [dll, ...args, "--registry", registry, "--policy", "policy.json"], { cwd: built.dir, encoding: "utf8" });
