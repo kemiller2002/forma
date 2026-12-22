@@ -48,10 +48,10 @@ test("verification works out what belongs in the output from the sources, not fr
 // as read, such a reference was one thing to the rules and another to the reader.
 test("text and values are written so that every parser reads what the compiler read", () => {
   const inSection = text => ({ source: replace("<h3>Depth</h3>", `<h3>Depth</h3>${text}`)(SOURCE) });
-  const built = compile(inSection('<p title="&amp x &#34 &quot;q&quot;">AT&T, &amp;lt; &amp x, caf&eacute;, 1 &lt; 2, &#34 and &copy 2026</p>'));
+  const built = compile(inSection('<p title="R&D &quot;q&quot; &amp;amp;">AT&T, &amp;lt;, caf&eacute;, 1 &lt; 2, a > b, &#233;</p>'));
   assert.equal(built.code, 0, built.text);
   assert.match(readFileSync(path.join(built.dir, "out/index.html"), "utf8"),
-    /<p title="&amp;amp x &amp;#34 &quot;q&quot;">AT&amp;T, &amp;lt; &amp;amp x, caf\u00e9, 1 &lt; 2, &amp;#34 and &amp;copy 2026<\/p>/);
+    /<p title="R&amp;D &quot;q&quot; &amp;amp;">AT&amp;T, &amp;lt;, caf\u00e9, 1 &lt; 2, a &gt; b, \u00e9<\/p>/);
   assert.deepEqual(refused([
     ["an HTML5-only name in text", "FORMA-S001", /'&NewLine;' is not one this compiler decodes/, inSection("<p>a&NewLine;b</p>")],
     ["an upper-case name in text", "FORMA-S001", /'&AMP;' is not one this compiler decodes/, inSection("<p>a &AMP; b</p>")],
@@ -125,6 +125,15 @@ test("the fourth round's rules hold in values, parameters and addresses as a bro
     ["a reference browsers read as Windows-1252", "FORMA-S001", /'&#128;'/, inSection("<p>&#128;</p>")],
     ["a link named by an enclosing mark alone", "FORMA-P021", /./, inSection('<p><a href="https://example.org/">\u20E3</a></p>')]
   ]), []);
+  // Byte trial, fifth round: the page always matched the judged tree, but these read differently as HTML.
+  assert.deepEqual(refused([
+    ["a legacy name with no semicolon", "FORMA-S001", /'&copy'/, inSection("<p>&copy 2026</p>")],
+    ["an ampersand name with no semicolon", "FORMA-S001", /'&amp'/, inSection('<p title="R&amp D">x</p>')],
+    ["a number with no semicolon", "FORMA-S001", /'&#65'/, inSection("<p>&#65 b</p>")],
+    ["a signed number only this decoder takes", "FORMA-S001", /'&#\+60;'/, inSection("<p>&#+60;b</p>")],
+    ["brackets read differently", "FORMA-S001", /'&lang;'/, inSection("<p>&lang;x&rang;</p>")]
+  ]), []);
+  assert.equal(compile(inSection("<p>R&D, AT&T, Q&A, a & b, &amp;copy 2026, &eacute;, &#233;, &#xE9;, &hellip;</p>")).code, 0);
   const ampersand = compile(inSection("<p>AT&T; and x = a &b; y</p>"));
   assert.ok(ampersand.code !== 0 && /If an ampersand is meant, write &amp;/.test(ampersand.diagnostics.map(d => d.fix).join(" ")), ampersand.text);
   assert.equal(compile(inSection('<p id="p1">a</p><p id="p2">b</p>')).code, 0);

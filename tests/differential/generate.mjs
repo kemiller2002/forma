@@ -44,8 +44,10 @@ const PARTS = ["<narrative-figure src=\"depth.svg\" alt=\"A chart\" caption=\"De
   "<narrative-code id=\"c1\" caption=\"Notice\">", "<narrative-code id=c2 caption=x>", "</narrative-code>", "<narrative-figure src=\"depth.svg\" alt=\"x\" caption=\"y\" aria-label=\"z\"></narrative-figure>"];
 // Character references as a browser reads them and the tool's decoder did not (fourth round): legacy names
 // with no semicolon, numeric ones with none, a carriage return, a NUL, and values that hold them.
-const REFS = ["R&amp D", "&amp", "&lt b", "&gt", "&quot x", "&copy 2026", "&nbsp", "&not it", "&frac12 cup", "&#34 q", "&#x22 q", "a&#13;b", "a&#0;b", "a&#10;b", "&eacute", "&amp;amp;", "&ampx", "&#x26;lt;", "a\rb", "a\r\nb",
-  "<p title=\"&amp x\">", "<p title=\"&copy 2026\">", "<p title=\"&#34 q\">", "<p title=\"a&#13;b\">", "<p title=\"a&#0;b\">", "<p title=&quot>", "<a href=\"https://example.org/?a=1&copy=2\">", "<a href=\"https://example.org/?a&amp\">", "<q cite=\"https://example.org/&#13;x\">"];
+const REFS = ["R&D", "AT&T", "a & b", "&amp;copy 2026", "&amp;amp;", "&amp;#34;", "&#233;", "&#xE9;", "&hellip;", "a&#10;b", "&#x26;lt;", "&ampx", "a\rb", "a\r\nb",
+  "<p title=\"R&D &amp;lt;\">", "<p title=\"&amp;copy &quot;q&quot;\">", "<p title=\"a&#10;b\">", "<a href=\"https://example.org/?a=1&b=2\">",
+  // Refused since the fifth round (they read differently as HTML); kept so that stays true.
+  "&copy 2026", "&#34 q", "a&#13;b"];
 const POOLS = [[WORDS, 30], [OPEN, 26], [CLOSE, 22], [VOID, 3], [ODD, 7], [TABLE, 7], [PARTS, 5], [REFS, 10]];
 const WEIGHT = POOLS.reduce((sum, [, weight]) => sum + weight, 0);
 

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120">
+<script type="application/ecmascript"><![CDATA[
+  console.log("SVG-SCRIPT-EXECUTED location="+location.href);
+  var m=document.createElementNS("http://www.w3.org/2000/svg","text");
+  m.setAttribute("id","xssmarker"); m.setAttribute("x","5"); m.setAttribute("y","60");
+  m.textContent="RAN"; document.documentElement.appendChild(m);
+]]></script>
+<rect width="120" height="120" fill="orange"/>
+</svg>

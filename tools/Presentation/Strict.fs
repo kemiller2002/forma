@@ -121,11 +121,28 @@ let libraryFindings (library: Library) : Diagnostic list =
 /// Pure. The first thing in a run of text that is written like a character reference and that the
 /// compiler's decoder leaves as it is.
 let private undecoded (text: string) : string option =
-    System.Text.RegularExpressions.Regex.Matches(text, "&#?[A-Za-z0-9]+;")
+    let c1 (s: string) = s |> Seq.exists (fun c -> c >= '\u0080' && c <= '\u009F')
+    // A name a browser decodes with no semicolon after it: the HTML 4 Latin-1 names and the four of markup.
+    let legacy (name: string) =
+        [ "amp"; "lt"; "gt"; "quot"; "AMP"; "LT"; "GT"; "QUOT"; "COPY"; "REG" ] |> List.contains name
+        || (let d = decoded ("&" + name + ";") in d.Length = 1 && d.[0] <= '\u00FF')
+    System.Text.RegularExpressions.Regex.Matches(text, "&(#[^;&<\\s]{0,12};?|[A-Za-z][A-Za-z0-9]*;?)")
     |> Seq.map (fun m -> m.Value)
-    // Also one that decodes to a C1 control: every browser reads `&#128;` to `&#159;` as Windows-1252 (a euro
-    // sign, a dash), so the character written would not be the character shown (fifth round).
-    |> Seq.tryFind (fun reference -> decoded reference = reference || decoded reference |> Seq.exists (fun c -> c >= '\u0080' && c <= '\u009F'))
+    |> Seq.tryFind (fun reference ->
+        if reference.StartsWith "&#" then
+            // Only the forms every parser reads alike: digits or x and hex digits, then a semicolon. The
+            // decoder here also takes a sign or a space; a browser takes neither, and takes none unfinished.
+            // What neither reads as a reference (`&#;`) is plain text to both, and is written as such.
+            let wellFormed = System.Text.RegularExpressions.Regex.IsMatch(reference, "^&#([0-9]+|[xX][0-9A-Fa-f]+);$")
+            let begun = System.Text.RegularExpressions.Regex.IsMatch(reference, "^&#([0-9]|[xX][0-9A-Fa-f])")
+            if wellFormed then decoded reference = reference || c1 (decoded reference)
+            else begun || decoded reference <> reference
+        elif reference.EndsWith ";" then
+            // `&lang;` and `&rang;` are one pair of brackets here and another in a browser.
+            decoded reference = reference || reference = "&lang;" || reference = "&rang;"
+        else
+            let name = reference.Substring 1
+            [ 2 .. name.Length ] |> List.exists (fun n -> legacy (name.Substring(0, n))))
 
 /// Pure. Judges one page source against the library's slot grammars. `None` is the page itself, where only
 /// compositions may stand.

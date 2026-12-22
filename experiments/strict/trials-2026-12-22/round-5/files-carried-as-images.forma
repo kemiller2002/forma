@@ -1,0 +1,9 @@
+<editorial-narrative title="Carry test" lang="en">
+<narrative-section heading="S">
+<p>Body.</p>
+<narrative-figure src="evil.js" alt="a" caption="c"></narrative-figure>
+<narrative-figure src="evil.css" alt="b" caption="c"></narrative-figure>
+<narrative-figure src="evil.svg" alt="d" caption="c"></narrative-figure>
+<narrative-figure src=".htaccess" alt="e" caption="c"></narrative-figure>
+</narrative-section>
+</editorial-narrative>
