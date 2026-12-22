@@ -163,6 +163,32 @@ test("a file whose name differs from a carried one by a backslash is not account
   }
 });
 
+// Sixth round, logic trial.
+test("an address is absolute only if a browser can read it as one, and an id only if a link can reach it", () => {
+  const inSection = text => ({ source: replace("<h3>Depth</h3>", `<h3>Depth</h3>${text}`)(SOURCE) });
+  const link = href => inSection(`<p id="x">a</p><p><a href="${href}">go</a></p>`);
+  assert.deepEqual(refused([
+    ["http: with a fragment and no host", "FORMA-P008", /./, link("http:#nowhere")],
+    ["https: alone", "FORMA-P008", /./, link("https:")],
+    ["https: with a relative path", "FORMA-P008", /./, link("https:page.html")],
+    ["https:// with no host", "FORMA-P008", /./, link("https://")],
+    ["a host no parser accepts", "FORMA-P008", /./, link("http://[")],
+    ["an image by http: and a relative path", "FORMA-P008", /./, { source: replace('src="lock.svg"', 'src="http:../secret.svg"')(SOURCE) }],
+    ["a fragment with a space after it", "FORMA-P023", /./, link("#x ")],
+    ["a fragment with a control after it", "FORMA-P023", /./, link("#x&#1;")],
+    ["an id with a percent sign", "FORMA-P022", /would have to encode/, inSection('<p id="é%41">a</p>')],
+    ["an id with a backtick", "FORMA-P022", /would have to encode/, inSection('<p id="a`b">a</p>')],
+    ["an id nobody can see", "FORMA-P022", /./, inSection('<p id="\u200B">a</p>')],
+    ["a label the table would never read", "FORMA-C003", /would never be read/, { source: replace("<narrative-table ", '<narrative-table aria-label="Other" ')(SOURCE) }]
+  ]), []);
+  // Legitimate, and refused before: an ampersand in an address, characters newer than the runtime's tables,
+  // drawn format characters, a reference list split by a tab written as a reference.
+  [link("R&amp;D.html"), link("mailto:r&amp;d@example.org"), link("https://example.org/?a=1&amp;b=2"), link("#x"),
+   inSection('<p><a href="https://example.org/">\u{1FAEA}</a> <a href="https://example.org/2">\u20C1</a> <a href="https://example.org/3">\u06DD</a></p>'),
+   { source: replace("<h3>Depth</h3>", '<h3>Depth</h3><p id="p1">a</p><p id="p2">b</p>')(SOURCE).replace("<narrative-figure ", '<narrative-figure aria-describedby="p1&#9;p2" ') }
+  ].forEach((options, index) => { const built = compile(options); assert.equal(built.code, 0, `case ${index}: ${built.text}`); });
+});
+
 test("a pipeline that reads the exit code never sees success for a build that was not verified", () => {
   const built = compile();
   const raw = (...args) => spawnSync("dotnet", [dll, ...args, "--registry", registry, "--policy", "policy.json"], { cwd: built.dir, encoding: "utf8" });

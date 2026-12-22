@@ -57,7 +57,7 @@ Never admitted as native elements, in any slot: `div`, `span`, `section`, `artic
 
 Attributes in prose are limited to `id`, `lang`, `dir`, `title` and a few per element (`href`, `hreflang`, `rel` on a link; `datetime`; `cite`; `start`, `reversed`; `scope`, `colspan`, `rowspan`). A link in prose can therefore carry no event binding, role, class or style: it is a link and cannot be made a control. Inside a paragraph, a heading, an inline element or a table cell, only `text` is admitted, so a data table cannot be made a layout grid.
 
-An invocation may carry its declared parameters, `id`, `aria-label`, `aria-labelledby` and `aria-describedby`, and no other `aria-*`. A required parameter, an id or a name must have a value a reader can see. It may carry a Limen `data-*` binding only if its composition declares it (`<composition accepts="data-event">`), because a binding makes an element a control. It may never carry `class`, `data-forma-*` or a layout claim.
+An invocation may carry its declared parameters, `id`, `aria-label`, `aria-labelledby` and `aria-describedby`, and no other `aria-*`; not one its composition already sets or that its own name would override (the table names itself by its caption), and none on the layout, which is named by its title. A required parameter, an id or a name must have a value a reader can see. It may carry a Limen `data-*` binding only if its composition declares it (`<composition accepts="data-event">`), because a binding makes an element a control. It may never carry `class`, `data-forma-*` or a layout claim.
 
 A `components` slot can list the compositions it takes (`<slot content="components" allow="narrative-figure">`); without a list it takes any.
 

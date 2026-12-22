@@ -51,7 +51,17 @@ let scheme (url: string) =
     let trimmed = decoded.Trim().ToLowerInvariant() |> String.filter (fun c -> c > ' ' && c <> '\u00a0' && not (Char.IsControl c))
     // Not cut at '#': a numeric reference contains one.
     let head = match trimmed.IndexOfAny [| '/'; '?' |] with | -1 -> trimmed | i -> trimmed.Substring(0, i)
-    let undecoded = System.Text.RegularExpressions.Regex.IsMatch(head, "&#?[a-z0-9]+;?")
+    // Only before the colon, where a scheme could hide in it: after one, or with none, an ampersand is part
+    // of an address (`mailto:r&d@…`, `R&D.html` were refused; sixth round).
+    let undecoded = System.Text.RegularExpressions.Regex.IsMatch(head, "^[^:]*&#?[a-z0-9]+;?[^:]*:")
+                    // A finished reference this decoder left alone could be the colon itself (`&colon;`).
+                    || System.Text.RegularExpressions.Regex.IsMatch(head, "&#?[a-z0-9]+;")
+    // `http:` or `https:` without `//` and a host is no absolute address: a browser on a page of that scheme
+    // reads the rest as relative (`http:#nowhere` is a fragment, `http:../x.svg` a file elsewhere), and
+    // otherwise cannot read it at all (sixth round). The same for a host no parser accepts.
+    let malformed =
+        (trimmed.StartsWith "http:" || trimmed.StartsWith "https:")
+        && (not (System.Text.RegularExpressions.Regex.IsMatch(trimmed, "^https?://[^/?#\\\\@:]")) || not (Uri.IsWellFormedUriString(trimmed, UriKind.Absolute)) && not (Uri.TryCreate(trimmed, UriKind.Absolute) |> fst))
     // "//host/x" names another host with the page's own scheme, and a browser reads a backslash there as a
     // slash, so "/\\host/x" does too. Neither has a colon, and both were taken for local paths: an image
     // so addressed was fetched from another origin as the page opened (adversarial trial, fourth round).
@@ -60,6 +70,7 @@ let scheme (url: string) =
     match trimmed.IndexOf ':' with
     | _ when networkPath -> Some "network-path"
     | _ when undecoded -> Some "character-reference"
+    | _ when malformed -> Some "malformed-address"
     | -1 -> None
     | i when trimmed.Substring(0, i) |> Seq.forall (fun c -> Char.IsLetterOrDigit c || c = '+' || c = '-' || c = '.') -> Some(trimmed.Substring(0, i))
     | _ -> None
@@ -75,6 +86,11 @@ let private segment (el: Element) =
 /// (fifth round: `&#1;#nowhere` was a reference to nothing).
 let private address (value: string) : string =
     (decoded value) |> String.filter (fun c -> c <> '\t' && c <> '\n' && c <> '\r') |> fun s -> s.Trim([| for c in '\000' .. ' ' -> c |])
+
+/// The same for a reference to a place in the page, with the end left as typed: not every browser drops a
+/// space or control after a fragment, so `#x ` reached `x` in two browsers and nothing in the third.
+let private fragmentAddress (value: string) : string =
+    (decoded value) |> String.filter (fun c -> c <> '\t' && c <> '\n' && c <> '\r') |> fun s -> s.TrimStart([| for c in '\000' .. ' ' -> c |])
 
 let private hasText (el: Element) = visible (textOf (Element el)) <> ""
 
@@ -298,8 +314,11 @@ let private semanticFindings (routed: bool) (doc: Document) (scope: Scope) (el: 
     // any white space: "t&#49;" is "t1" there, and an id with a tab in it is two references that find nothing.
     let unplain =
         match attr "id" el with
-        | Some id when id = "" || id |> Seq.exists (fun ch -> ch = '&' || Char.IsWhiteSpace ch || Char.IsControl ch) ->
-            [ finding "FORMA-P022" Error el.Origin scope.Path a11y (sprintf "id '%s' is empty or holds white space or a character reference." id) "Use a plain id: letters, digits, hyphens and underscores." ]
+        // Nor a character a link to it would have to encode: `%`, a quote, an angle bracket or a backtick.
+        // A browser encodes the fragment and then looks, so such an id was unreachable, or another id was
+        // reached in its place. Nor one a reader cannot see (sixth round).
+        | Some id when id = "" || visible id = "" || id |> Seq.exists (fun ch -> ch = '&' || ch = '%' || ch = '"' || ch = '<' || ch = '>' || ch = '`' || Char.IsWhiteSpace ch || Char.IsControl ch) ->
+            [ finding "FORMA-P022" Error el.Origin scope.Path a11y (sprintf "id '%s' is empty, or holds white space, a character reference or a character a link would have to encode." id) "Use a plain id: letters, digits, hyphens and underscores." ]
         | _ -> []
     let duplicate =
         match attr "id" el with
@@ -311,8 +330,8 @@ let private semanticFindings (routed: bool) (doc: Document) (scope: Scope) (el: 
         | _ -> []
     let dangling =
         let targets =
-            (referenceAttributes |> List.collect (fun n -> attr n el |> Option.map (fun v -> v.Split([| ' '; '\t'; '\n'; '\r'; '\012' |], StringSplitOptions.RemoveEmptyEntries) |> List.ofArray |> List.map (fun id -> n, id)) |> Option.defaultValue []))
-            @ (match attr "href" el |> Option.map address with | Some h when h.StartsWith "#" && h.Length > 1 && (not routed || (not (h.StartsWith "#/") && not (h.StartsWith "#!"))) -> [ "href", h.Substring 1 ] | _ -> [])
+            (referenceAttributes |> List.collect (fun n -> attr n el |> Option.map (fun v -> (decoded v).Split([| ' '; '\t'; '\n'; '\r'; '\012' |], StringSplitOptions.RemoveEmptyEntries) |> List.ofArray |> List.map (fun id -> n, id)) |> Option.defaultValue []))
+            @ (match attr "href" el |> Option.map fragmentAddress with | Some h when h.StartsWith "#" && h.Length > 1 && (not routed || (not (h.StartsWith "#/") && not (h.StartsWith "#!"))) -> [ "href", h.Substring 1 ] | _ -> [])
         targets
         |> List.filter (fun (_, id) -> not (doc.Ids.ContainsKey id))
         |> List.map (fun (n, id) -> finding "FORMA-P023" Error el.Origin scope.Path a11y (sprintf "%s refers to '%s', which does not exist in this document." n id) "Point at an existing id.")

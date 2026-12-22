@@ -255,9 +255,16 @@ let visible (s: string) : string =
         | System.Globalization.UnicodeCategory.SpaceSeparator | System.Globalization.UnicodeCategory.LineSeparator
         | System.Globalization.UnicodeCategory.ParagraphSeparator | System.Globalization.UnicodeCategory.NonSpacingMark
         | System.Globalization.UnicodeCategory.EnclosingMark
-        | System.Globalization.UnicodeCategory.Surrogate | System.Globalization.UnicodeCategory.OtherNotAssigned
-        | System.Globalization.UnicodeCategory.PrivateUse -> true
+        | System.Globalization.UnicodeCategory.Surrogate | System.Globalization.UnicodeCategory.PrivateUse -> true
+        // Not "unassigned": that is what this runtime's tables call every character newer than they are
+        // (all of Unicode 17 was refused; sixth round). The noncharacters are named instead.
+        | System.Globalization.UnicodeCategory.OtherNotAssigned -> (r.Value &&& 0xFFFE) = 0xFFFE || (r.Value >= 0xFDD0 && r.Value <= 0xFDEF)
         | _ -> [ 0x3164; 0x115F; 0x1160; 0xFFA0; 0x180E; 0x2800; 0xFFFC; 0xFFFD ] |> List.contains r.Value
+    // Format characters and one space that are drawn: Arabic number signs, the Ogham space mark and others.
+    let drawn (r: System.Text.Rune) =
+        let v = r.Value
+        (v >= 0x0600 && v <= 0x0605) || v = 0x06DD || v = 0x070F || v = 0x0890 || v = 0x0891 || v = 0x08E2 || v = 0x1680 || v = 0x110BD || v = 0x110CD || (v >= 0x13430 && v <= 0x1343F)
+    let unseen (r: System.Text.Rune) = not (drawn r) && unseen r
     (decoded s).EnumerateRunes() |> Seq.filter (unseen >> not) |> Seq.map string |> String.concat ""
 
 /// Text and values are written decoded and then encoded in the one way every parser agrees on: `&amp;`,
