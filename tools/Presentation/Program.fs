@@ -382,29 +382,43 @@ let private runVerify (args: Args) : int =
             [ (if str manifest.["registrySha256"] <> ctx.Registry.Digest then [ tamper manifestPath "The build used a different registry than the one supplied." "Rebuild from the pinned registry." ] else [])
               (if str manifest.["policySha256"] <> ctx.Policy.Digest then [ tamper manifestPath "The build used a different policy than the one supplied." "Rebuild from the pinned policy." ] else []) ]
             |> List.concat
-        let rebuilt =
+        // What belongs in the output is worked out again from the sources, never taken from the manifest's
+        // own lists. The manifest sits in the directory it describes and is not signed: read as the
+        // authority on what is "known", it let anyone who could write there add a page under "outputs" or a
+        // file under "assets" and have both vouched for (adversarial trial, fourth round).
+        let derived =
             entries "sources"
-            |> List.collect (fun (source, digest) ->
-                if not (File.Exists source) then [ tamper source "A source named by the manifest is missing." "Restore the source." ]
-                elif sha256File source <> digest then [ tamper source "The source changed after the build." "Rebuild in the protected pipeline." ]
+            |> List.map (fun (source, digest) ->
+                if not (File.Exists source) then None, [ tamper source "A source named by the manifest is missing." "Restore the source." ]
+                elif sha256File source <> digest then None, [ tamper source "The source changed after the build." "Rebuild in the protected pipeline." ]
                 else
                     let html, findings = compileSource ctx library source
+                    let carried, missing = pageAssets source html
                     let output = Path.Combine(outDir, outputName source)
                     let recorded = entries "outputs" |> List.tryFind (fun (path, _) -> path = outputName source) |> Option.map snd
-                    findings
+                    Some(outputName source, carried),
+                    findings @ missing
                     @ (if not (File.Exists output) then [ tamper output "A generated page is missing." "Rebuild." ]
                        elif File.ReadAllText output <> html || recorded <> Some(sha256 html) then
                            [ tamper output "The generated page differs from a clean rebuild of its source." "Generated HTML is never edited by hand; change the source and rebuild." ]
                        else []))
-        // An image the build carried is part of the page: it must still be the file the build copied.
+        let rebuilt = derived |> List.collect snd
+        let expected = derived |> List.choose (fst >> Option.map fst) |> Set.ofList
+        let carried = derived |> List.choose fst |> List.collect snd |> List.distinct
+        let listed (name: string) = match manifest.[name] with | null -> [] | _ -> entries name
+        // The manifest may name only what the rebuild accounts for.
+        let invented =
+            (listed "outputs" |> List.filter (fun (path, _) -> not (expected.Contains path)) |> List.map (fun (path, _) -> tamper (Path.Combine(outDir, path)) "The manifest lists a page that no source it names produces." "Pages reach deployment only through the compiler."))
+            @ (listed "assets" |> List.filter (fun (path, _) -> carried |> List.exists (fst >> (=) path) |> not) |> List.map (fun (path, _) -> tamper (Path.Combine(outDir, path)) "The manifest lists a file that no page of the build shows." "Only images the pages show are carried."))
+        // An image the build carried is part of the page: it must still be the file beside the source.
         let assets =
-            (match manifest.["assets"] with | null -> [] | _ -> entries "assets")
-            |> List.collect (fun (name, digest) ->
+            carried
+            |> List.collect (fun (name, original) ->
                 let file = Path.Combine(outDir, name)
+                let recorded = listed "assets" |> List.tryFind (fst >> (=) name) |> Option.map snd
                 if not (File.Exists file) then [ tamper file "An image the build carried is missing." "Rebuild." ]
-                elif sha256File file <> digest then [ tamper file "An image changed after the build." "Change the image beside the page source and rebuild." ]
+                elif sha256File file <> sha256File original || recorded <> Some(sha256File original) then [ tamper file "An image changed after the build." "Change the image beside the page source and rebuild." ]
                 else [])
-        let expected = entries "outputs" |> List.map fst |> Set.ofList
         // Strict: every file in the output is one the build wrote or carried, or one the policy pins. A file
         // nobody vouches for can be shown or fetched from a deployed directory (adversarial trial, third round).
         let unaccounted =
@@ -413,7 +427,7 @@ let private runVerify (args: Args) : int =
                 let relative (path: string) = Path.GetRelativePath(outDir, path).Replace('\\', '/')
                 let known =
                     Set.unionMany [ expected
-                                    (match manifest.["assets"] with | null -> [] | _ -> entries "assets") |> List.map fst |> Set.ofList
+                                    carried |> List.map fst |> Set.ofList
                                     ctx.Policy.Stylesheets @ ctx.Policy.Scripts |> List.map (fun a -> a.Href) |> Set.ofList
                                     set [ relative (Path.GetFullPath manifestPath) ] ]
                 Directory.GetFiles(outDir, "*", SearchOption.AllDirectories)
@@ -427,7 +441,7 @@ let private runVerify (args: Args) : int =
             pagesIn outDir
             |> List.filter (fun path -> not (expected.Contains(Path.GetRelativePath(outDir, path).Replace('\\', '/'))))
             |> List.map (fun path -> finding "FORMA-P043" Error (origin path) "" "forma.build-manifest/1" "This page was not produced by the build." "Pages reach deployment only through the compiler. Remove it or add its source.")
-        emit args (pins @ libraryTamper @ libraryFindings @ pinsMatch @ empty @ rebuilt @ assets @ foreign @ unaccounted)
+        emit args (pins @ libraryTamper @ libraryFindings @ pinsMatch @ empty @ rebuilt @ invented @ assets @ foreign @ unaccounted)
     | _ -> eprintfn "%s" usage; 2
 
 let private runRegistry (args: Args) : int =
@@ -561,13 +575,25 @@ let main argv =
     match List.ofArray argv with
     | command :: rest ->
         let args = parseArgs rest { Positional = []; Options = Map.empty }
-        match command with
-        | "registry" -> runRegistry args
-        | "check" -> runCheck args
-        | "compile" -> runCompile args
-        | "verify" -> runVerify args
-        | "probe" -> runProbe args
-        | "describe" -> runDescribe args
-        | "find" -> runFind args
-        | _ -> eprintfn "%s" usage; 2
+        // --audit reports without failing, for the compatibility check alone. On compile or verify it would
+        // turn every refused build into a success for a pipeline that reads the exit code.
+        if command <> "check" && has args "--audit" then
+            eprintfn "--audit applies to check only; %s does not accept it." command
+            2
+        else
+        // A file that cannot be read as what it should be (a manifest that is not a manifest, a missing
+        // registry) ends in one line and exit 2, not in a stack trace.
+        try
+          match command with
+          | "registry" -> runRegistry args
+          | "check" -> runCheck args
+          | "compile" -> runCompile args
+          | "verify" -> runVerify args
+          | "probe" -> runProbe args
+          | "describe" -> runDescribe args
+          | "find" -> runFind args
+          | _ -> eprintfn "%s" usage; 2
+        with error ->
+            eprintfn "forma-presentation %s could not run: %s" command error.Message
+            2
     | [] -> eprintfn "%s" usage; 2

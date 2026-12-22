@@ -282,6 +282,57 @@ test("the build carries only plain image files of its own, and strict verificati
   assert.equal(verify().code, 0);
 });
 
+// Found by the fourth independent trial of 2026-12-22, on a frozen tool. The manifest sits in the directory it
+// describes and is not signed; verify took its lists as the authority on what belonged there, so a page added
+// under "outputs" or a file under "assets" was vouched for.
+test("verification works out what belongs in the output from the sources, not from the manifest's own lists", () => {
+  const fresh = () => { const built = compile(); assert.equal(built.code, 0, built.text); return built.dir; };
+  const verify = (dir, ...args) => run(dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict", ...args);
+  const edit = (dir, change) => { const file = path.join(dir, "out/forma.build.json"); const manifest = JSON.parse(readFileSync(file, "utf8")); change(manifest); writeFileSync(file, JSON.stringify(manifest)); };
+  const digest = text => sha(Buffer.from(text));
+
+  const page = fresh();
+  writeFileSync(path.join(page, "out/injected.html"), "<!doctype html><html lang=en><body><h1>Injected</h1></body></html>");
+  edit(page, manifest => manifest.outputs.push({ path: "injected.html", sha256: "0".repeat(64) }));
+  const forgedPage = verify(page);
+  assert.ok(forgedPage.code !== 0 && /no source it names produces/.test(forgedPage.text), forgedPage.text);
+
+  const file = fresh();
+  writeFileSync(path.join(file, "out/app.js"), "console.log(1)\n");
+  edit(file, manifest => manifest.assets.push({ path: "app.js", sha256: digest("console.log(1)\n") }));
+  const forgedFile = verify(file);
+  assert.ok(forgedFile.code !== 0 && /no page of the build shows/.test(forgedFile.text) && forgedFile.ids.includes("FORMA-P043"), forgedFile.text);
+
+  const image = fresh();
+  writeFileSync(path.join(image, "out/lock.svg"), "<svg xmlns='http://www.w3.org/2000/svg'/>");
+  edit(image, manifest => { manifest.assets.find(asset => asset.path === "lock.svg").sha256 = digest("<svg xmlns='http://www.w3.org/2000/svg'/>"); });
+  const swapped = verify(image);
+  assert.ok(swapped.code !== 0 && /image changed after the build/.test(swapped.text), swapped.text);
+
+  const outside = fresh();
+  writeFileSync(path.join(outside, "outside.txt"), "x");
+  edit(outside, manifest => manifest.assets.push({ path: "../outside.txt", sha256: digest("x") }));
+  assert.notEqual(verify(outside).code, 0);
+});
+
+test("a pipeline that reads the exit code never sees success for a build that was not verified", () => {
+  const built = compile();
+  const raw = (...args) => spawnSync("dotnet", [dll, ...args, "--registry", registry, "--policy", "policy.json"], { cwd: built.dir, encoding: "utf8" });
+  writeFileSync(path.join(built.dir, "out/stray.js"), "x");
+  assert.equal(raw("verify", "--manifest", "out/forma.build.json").status, 3);
+  const audited = raw("verify", "--manifest", "out/forma.build.json", "--audit");
+  assert.equal(audited.status, 2, "--audit must not turn a refused build into a success");
+  assert.match(audited.stderr, /--audit applies to check only/);
+  assert.equal(raw("compile", "index.forma", "--out", "out2", "--audit").status, 2);
+  ["", "not json", "[]", '{"sources":[{"path":"index.forma","sha256":5}]}'].forEach(text => {
+    writeFileSync(path.join(built.dir, "out/forma.build.json"), text);
+    const result = raw("verify", "--manifest", "out/forma.build.json");
+    assert.ok(result.status === 2 || result.status === 3, `a manifest of ${JSON.stringify(text)} exits ${result.status}`);
+    assert.doesNotMatch(result.stderr, /Unhandled exception|   at /, "no stack trace");
+  });
+  assert.equal(raw("verify", "--manifest", "out/absent.json").status, 2);
+});
+
 // Found by rendering a strict page: the build did not bring the images its pages show.
 test("the build carries the images a page shows, and verification holds them", () => {
   const verify = dir => run(dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict");
