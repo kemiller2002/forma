@@ -1,0 +1,8 @@
+<editorial-narrative lang="en" title="What aria attributes on an invocation can say" aria-busy="true">
+<narrative-section heading="One" aria-label="Site navigation" aria-roledescription="navigation">
+<p id="words">Words.</p>
+<narrative-table id="t" caption="Figures" aria-roledescription="button" aria-pressed="false" aria-haspopup="menu" aria-expanded="false" aria-owns="closing" aria-labelledby="nowhere" aria-describedby="words"><tbody><tr><td>1</td></tr></tbody></narrative-table>
+<narrative-figure src="lock.svg" alt="a" caption="c" aria-activedescendant="nowhere" aria-details="nowhere" aria-labelledby=""></narrative-figure>
+</narrative-section>
+<narrative-closing id="closing"><p>Sources.</p></narrative-closing>
+</editorial-narrative>

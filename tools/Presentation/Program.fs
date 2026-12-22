@@ -222,7 +222,10 @@ let rec private localImages (nodes: Node list) : string list =
                     |> List.choose (function | "src", Some(value: string) -> Some value | _ -> None)
                     // Every address without a scheme or a leading slash is a file beside the page. None is
                     // left out for looking odd: an address the build skips is an image nothing vouches for.
-                    |> List.filter (fun value -> not (value.Contains ':') && not (value.StartsWith "/") && not (value.StartsWith "#") && value <> "")
+                    // An address from the site's root is not left out either: the build cannot carry it. Nor
+                    // is one with a colon that is no scheme ("./x:/../../a.svg", "a.svg?v:1"): what counts is
+                    // the scheme the rules read, and where they read none the file is the build's to carry.
+                    |> List.filter (fun value -> (Validate.scheme value).IsNone && not (value.StartsWith "#") && value <> "")
             own @ localImages e.Children
         | _ -> [])
 

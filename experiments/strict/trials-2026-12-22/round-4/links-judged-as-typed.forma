@@ -1,0 +1,7 @@
+<editorial-narrative lang="en" title="Links judged as written, not as read">
+<narrative-section heading="One">
+<p>A link with no name: <a href="https://example.org/">&#32;</a> and one named by a blank title: <a href="https://example.org/" title="&#32;"></a>.</p>
+<p>A link with no destination: <a href="&#35;">go</a>, another: <a href="&#32;">go</a>.</p>
+<p>A link to a place that does not exist: <a href="&#35;nowhere">go</a>, and <a href=" #nowhere">go</a>.</p>
+</narrative-section>
+</editorial-narrative>

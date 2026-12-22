@@ -1,0 +1,5 @@
+<editorial-narrative title summary description lang>
+<narrative-section heading><h3></h3><p></p><ul></ul><dl></dl><blockquote></blockquote><narrative-table id="t" caption></narrative-table><narrative-code id="c" caption></narrative-code></narrative-section>
+<narrative-figure src alt caption></narrative-figure>
+<narrative-closing></narrative-closing>
+</editorial-narrative>

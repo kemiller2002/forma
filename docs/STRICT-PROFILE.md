@@ -57,7 +57,7 @@ Never admitted as native elements, in any slot: `div`, `span`, `section`, `artic
 
 Attributes in prose are limited to `id`, `lang`, `dir`, `title` and a few per element (`href`, `hreflang`, `rel` on a link; `datetime`; `cite`; `start`, `reversed`; `scope`, `colspan`, `rowspan`). A link in prose can therefore carry no event binding, role, class or style: it is a link and cannot be made a control. Inside a paragraph, a heading, an inline element or a table cell, only `text` is admitted, so a data table cannot be made a layout grid.
 
-An invocation may carry its declared parameters, `id` and `aria-*` other than `aria-hidden`. It may carry a Limen `data-*` binding only if its composition declares it (`<composition accepts="data-event">`), because a binding makes an element a control. It may never carry `class`, `data-forma-*` or a layout claim.
+An invocation may carry its declared parameters, `id`, `aria-label`, `aria-labelledby` and `aria-describedby`, and no other `aria-*`. A required parameter, an id or a name must have a value a reader can see. It may carry a Limen `data-*` binding only if its composition declares it (`<composition accepts="data-event">`), because a binding makes an element a control. It may never carry `class`, `data-forma-*` or a layout claim.
 
 A `components` slot can list the compositions it takes (`<slot content="components" allow="narrative-figure">`); without a list it takes any.
 
@@ -96,6 +96,8 @@ The existing rules still apply to the compiled page: the family contract (FORMA-
 
 **Third round, 2026-12-22** (`experiments/strict/trials-2026-12-22/ROUND-3.md`). Three more agents attacked the second round's fixes. The fixes held. Two trials found new bypasses that went around them: a `<` kept as text and written bare joined with the words after it into a live tag; an unclosed declaration swallowed the writer's next end tag; an image that was a symbolic link published a file from outside the page's directory; an image address with `&` in it was skipped by the build and still loaded. All are fixed with regression tests. The third trial found nothing against the fixed tool, but the tool changed while it ran.
 
+**Fourth round, on a frozen tool, 2026-12-22** (`experiments/strict/trials-2026-12-22/ROUND-4.md`). Four agents attacked a read-only copy of the build. All four found a defect; none found a forbidden element or a difference in structure across about 9,800 accepted pages compared in three browsers. Found and fixed: verification took the unsigned manifest's own lists as the authority, so a page or file added to both the output and the manifest was vouched for (verify now derives what belongs from the sources); `//host` and `/\host` image addresses fetched from another origin (refused); an image address with a colon that is no scheme escaped the carry rule; 185 kinds of character reference read one way by the tool and another by browsers (text and values are now written decoded and re-encoded in one unambiguous way, and unknown references are refused); link rules read values as typed; any ARIA state could be put on an invocation; a page with no words passed. `--audit` no longer applies to `verify` or `compile`.
+
 **Judged tree against written bytes, 2026-12-22.** Two defences answer the third round, whose bypasses were all bytes a browser read differently from the tree the rules had looked at.
 
 - *In the compiler.* After writing a page, `compile` reads it back and refuses to write it if it is not the tree that was judged (FORMA-P048). This uses the tool's own reader, so it catches what the writer gets wrong, not what the reader gets wrong.
@@ -109,7 +111,9 @@ Its first run found a difference no trial had reported as a bypass: 30 of 240 ac
 
 - It does not detect that a page looks like a component. It enforces a grammar of structure and origin.
 - It is not an HTML sanitizer.
-- Three rounds of independent trials have been run. Eight of nine trials found a bypass, and no round has yet come back clean on a frozen tool. Treat a strict result as strong evidence, not as a guarantee.
+- Four rounds of independent trials have been run. Twelve of thirteen trials found a defect, and the one round run on a frozen tool did not come back clean. The fourth round's fixes have not been attacked. Treat a strict result as strong evidence, not as a guarantee.
+- The build manifest is not signed. Verification no longer trusts its lists, but it trusts the sources the manifest names: someone who can change both a source and the manifest between build and verification is rebuilding, not tampering, and is held only to the strict rules.
+- The contract says figures stand between sections; the checker does not enforce that.
 - The differential corpus is 240 pages from one seed and one library. It finds differences of the kinds its fragments can express; it is not a proof. It compares parsing, not what scripts, styles or user agents do afterwards.
 - One library, six compositions. Sectioned forms, navigation and application patterns have none.
 - Library approval is a digest in the policy. There is no approver, expiry or revocation record for a library yet, as presentation extensions have.

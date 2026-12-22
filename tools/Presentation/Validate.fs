@@ -46,13 +46,19 @@ let private referenceAttributes = [ "for"; "aria-labelledby"; "aria-describedby"
 /// "javascript&colon;" through (adversarial trial of 2026-12-22). A reference this decoder does not know,
 /// standing before the path, could decode to anything, so it is reported as a scheme of its own, which no
 /// policy allows.
-let private scheme (url: string) =
+let scheme (url: string) =
     let decoded = match System.Net.WebUtility.HtmlDecode url with | null -> "" | text -> text
     let trimmed = decoded.Trim().ToLowerInvariant() |> String.filter (fun c -> c > ' ' && c <> '\u00a0' && not (Char.IsControl c))
     // Not cut at '#': a numeric reference contains one.
     let head = match trimmed.IndexOfAny [| '/'; '?' |] with | -1 -> trimmed | i -> trimmed.Substring(0, i)
     let undecoded = System.Text.RegularExpressions.Regex.IsMatch(head, "&#?[a-z0-9]+;?")
+    // "//host/x" names another host with the page's own scheme, and a browser reads a backslash there as a
+    // slash, so "/\\host/x" does too. Neither has a colon, and both were taken for local paths: an image
+    // so addressed was fetched from another origin as the page opened (adversarial trial, fourth round).
+    let slash (c: char) = c = '/' || c = '\\'
+    let networkPath = trimmed.Length >= 2 && slash trimmed.[0] && slash trimmed.[1]
     match trimmed.IndexOf ':' with
+    | _ when networkPath -> Some "network-path"
     | _ when undecoded -> Some "character-reference"
     | -1 -> None
     | i when trimmed.Substring(0, i) |> Seq.forall (fun c -> Char.IsLetterOrDigit c || c = '+' || c = '-' || c = '.') -> Some(trimmed.Substring(0, i))
@@ -63,12 +69,16 @@ let private segment (el: Element) =
     | c :: _ -> el.Tag + "." + c
     | [] -> match attr "id" el with | Some id when id <> "" -> el.Tag + "#" + id | _ -> el.Tag
 
-let private hasText (el: Element) = (textOf (Element el)).Trim() <> ""
+/// An address as a browser takes it: references decoded, then the white space around it dropped. Judged as
+/// typed, `&#35;` was not `#` and ` #nowhere` was not a reference (adversarial trial, fourth round).
+let private address (value: string) : string = (decoded value).Trim([| ' '; '\t'; '\n'; '\r'; '\012' |])
+
+let private hasText (el: Element) = visible (textOf (Element el)) <> ""
 
 let private named (el: Element) =
     hasText el
-    || [ "aria-label"; "aria-labelledby"; "title"; "data-text"; "data-bind-aria-label" ] |> List.exists (fun n -> attr n el |> Option.exists (fun v -> v.Trim() <> ""))
-    || descendants el |> List.exists (fun d -> (d.Tag = "img" && attr "alt" d |> Option.exists (fun v -> v.Trim() <> "")) || has "data-text" d)
+    || [ "aria-label"; "aria-labelledby"; "title"; "data-text"; "data-bind-aria-label" ] |> List.exists (fun n -> attr n el |> Option.exists (fun v -> visible v <> ""))
+    || descendants el |> List.exists (fun d -> (d.Tag = "img" && attr "alt" d |> Option.exists (fun v -> visible v <> "")) || has "data-text" d)
 
 let private extensions (ctx: Context) : Extension.Extension list = ctx.Policy.Extensions |> List.choose snd
 
@@ -298,7 +308,7 @@ let private semanticFindings (doc: Document) (scope: Scope) (el: Element) : Diag
     let dangling =
         let targets =
             (referenceAttributes |> List.collect (fun n -> attr n el |> Option.map (fun v -> v.Split(' ', StringSplitOptions.RemoveEmptyEntries) |> List.ofArray |> List.map (fun id -> n, id)) |> Option.defaultValue []))
-            @ (match attr "href" el with | Some h when h.StartsWith "#" && h.Length > 1 && not (h.StartsWith "#/") && not (h.StartsWith "#!") -> [ "href", h.Substring 1 ] | _ -> [])
+            @ (match attr "href" el |> Option.map address with | Some h when h.StartsWith "#" && h.Length > 1 && not (h.StartsWith "#/") && not (h.StartsWith "#!") -> [ "href", h.Substring 1 ] | _ -> [])
         targets
         |> List.filter (fun (_, id) -> not (doc.Ids.ContainsKey id))
         |> List.map (fun (n, id) -> finding "FORMA-P023" Error el.Origin scope.Path a11y (sprintf "%s refers to '%s', which does not exist in this document." n id) "Point at an existing id.")
@@ -311,7 +321,7 @@ let private semanticFindings (doc: Document) (scope: Scope) (el: Element) : Diag
         // would drop it, so the host's start-up script reloads on a button that declares the action.
         let hostReloads = attr "data-forma-action" el = Some "reload" && scope.Path.Contains "forma-startup__problem"
         match el.Tag with
-        | "a" when not bound && not reloads && (attr "href" el |> Option.forall (fun h -> h.Trim() = "" || h.Trim() = "#")) ->
+        | "a" when not bound && not reloads && (attr "href" el |> Option.forall (fun h -> address h = "" || address h = "#")) ->
             [ finding "FORMA-P024" Error el.Origin scope.Path "forma/action-outcomes" "Link has no destination." "Give it an href, or use a button bound with data-event." ]
         // A character-grid key names its action for the host (patterns/character-grid.html); the registry
         // holds the legal values, so an unknown one is already refused (FORMA-P011).

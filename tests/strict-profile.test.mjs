@@ -315,6 +315,44 @@ test("verification works out what belongs in the output from the sources, not fr
   assert.notEqual(verify(outside).code, 0);
 });
 
+// Fourth round: the tool's decoder and a browser's disagree about 185 kinds of character reference. Written
+// as read, such a reference was one thing to the rules and another to the reader.
+test("text and values are written so that every parser reads what the compiler read", () => {
+  const inSection = text => ({ source: replace("<h3>Depth</h3>", `<h3>Depth</h3>${text}`)(SOURCE) });
+  const built = compile(inSection('<p title="&amp x &AMP; &#34 &quot;q&quot;">AT&T, &amp;lt; &amp x, caf&eacute;, 1 &lt; 2, &#34 and &copy 2026</p>'));
+  assert.equal(built.code, 0, built.text);
+  assert.match(readFileSync(path.join(built.dir, "out/index.html"), "utf8"),
+    /<p title="&amp;amp x &amp;AMP; &amp;#34 &quot;q&quot;">AT&amp;T, &amp;lt; &amp;amp x, caf\u00e9, 1 &lt; 2, &amp;#34 and &amp;copy 2026<\/p>/);
+  assert.deepEqual(refused([
+    ["an HTML5-only name in text", "FORMA-S001", /'&NewLine;' is not one this compiler decodes/, inSection("<p>a&NewLine;b</p>")],
+    ["an upper-case name in text", "FORMA-S001", /'&AMP;' is not one this compiler decodes/, inSection("<p>a &AMP; b</p>")],
+    ["a surrogate in text", "FORMA-S001", /not one this compiler decodes/, inSection("<p>a &#xD800; b</p>")]
+  ]), []);
+});
+
+// Fourth round, logic trial: rules that read a value as typed, where a browser decodes it first.
+test("links, image addresses and invocation attributes are judged as a browser takes them", () => {
+  const inSection = text => ({ source: replace("<h3>Depth</h3>", `<h3>Depth</h3>${text}`)(SOURCE) });
+  const figure = change => ({ source: replace('src="lock.svg"', change)(SOURCE) });
+  const section = change => ({ source: replace("<narrative-section ", `<narrative-section ${change} `)(SOURCE) });
+  assert.deepEqual(refused([
+    ["a link whose only text is a space reference", "FORMA-P021", /./, inSection('<p><a href="https://example.org/">&#32;</a></p>')],
+    ["a link whose only text takes up no room", "FORMA-P021", /./, inSection('<p><a href="https://example.org/">&#x200B;\u2060</a></p>')],
+    ["a link to # written as a reference", "FORMA-P024", /./, inSection('<p><a href="&#35;">go</a></p>')],
+    ["a link to a missing target written as a reference", "FORMA-P023", /./, inSection('<p><a href="&#35;nowhere">go</a></p>')],
+    ["the same behind a space", "FORMA-P023", /./, inSection('<p><a href=" #nowhere">go</a></p>')],
+    ["an image address with a colon that is no scheme", "FORMA-P047", /./, figure('src="./x:/../../lock.svg"')],
+    ["an image address with a query", "FORMA-P047", /./, figure('src="lock.svg?v:1"')],
+    ["a state on an invocation", "FORMA-S003", /'aria-pressed' may not be set/, section('aria-pressed="false"')],
+    ["a role description on an invocation", "FORMA-S003", /may not be set/, section('aria-roledescription="button"')],
+    ["an unchecked reference on an invocation", "FORMA-S003", /may not be set/, section('aria-owns="closing"')],
+    ["a name of nothing on an invocation", "FORMA-S003", /no value a reader can see/, section('aria-label="&#32;"')],
+    ["a required parameter given as a bare name", "FORMA-S003", /'title' on <editorial-narrative> has no value/, { source: SOURCE.replace(/title="[^"]*"/, "title") }],
+    ["a required parameter of invisible characters", "FORMA-S003", /no value a reader can see/, { source: SOURCE.replace(/alt="[^"]*"/, 'alt="&#x200B;"') }]
+  ]), []);
+  assert.equal(compile(section('aria-label="Depth, in short"')).code, 0);
+});
+
 test("a pipeline that reads the exit code never sees success for a build that was not verified", () => {
   const built = compile();
   const raw = (...args) => spawnSync("dotnet", [dll, ...args, "--registry", registry, "--policy", "policy.json"], { cwd: built.dir, encoding: "utf8" });
@@ -365,6 +403,11 @@ test("a link's scheme is judged as a browser reads it, character references deco
     ["a numeric tab inside the scheme", "FORMA-P008", /not allowed/, href("jav&#x09;ascript:alert(1)")],
     ["a control character before the scheme", "FORMA-P008", /not allowed/, href("&#x01;javascript:alert(1)")],
     ["a reference without its semicolon", "FORMA-P008", /not allowed/, href("java&#x73cript:alert(1)")],
+    ["a link to another host with no scheme", "FORMA-P008", /not allowed/, href("//example.org/x")],
+    ["the same with a backslash", "FORMA-P008", /not allowed/, href("/\\\\example.org/x")],
+    ["an image from another host with no scheme", "FORMA-P008", /not allowed/, { source: replace('src="lock.svg"', 'src="//example.org/x.png"')(SOURCE) }],
+    ["the same with a backslash", "FORMA-P008", /not allowed/, { source: replace('src="lock.svg"', 'src="/\\\\example.org/x.png"')(SOURCE) }],
+    ["an image addressed from the site's root", "FORMA-P047", /outside the page's own directory|not a plain file name/, { source: replace('src="lock.svg"', 'src="/lock.svg"')(SOURCE) }],
     ["the same through a composition parameter", "FORMA-P008", /not allowed/, { source: replace('src="lock.svg"', 'src="java&#x73;cript:alert(1)"')(SOURCE) }],
     ["the same on a quotation's source", "FORMA-P008", /not allowed/, { source: replace('cite="https://example.org/diary"', 'cite="javascript&colon;alert(1)"')(SOURCE) }]
   ]), []);

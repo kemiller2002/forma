@@ -54,7 +54,10 @@ let private invocationAttribute (c: Composition) (name: string) =
     let plain = name |> Seq.forall (fun ch -> Char.IsAsciiLetterOrDigit ch || ch = '-')
     // Not `hidden` or `aria-hidden`: on a layout either would blank the page, and on a focusable region
     // hide something a keyboard still reaches. A composition that can be hidden declares a parameter.
-    name = "id" || name = "slot" || (plain && name.StartsWith "aria-" && name <> "aria-hidden")
+    // Of ARIA, only a name or a description: both are checked to resolve. A state or a role description
+    // (`aria-pressed`, `aria-roledescription="button"`, `aria-busy` on the page) announces behaviour that no
+    // composition has, and a reference nothing checks points nowhere (adversarial trial, fourth round).
+    name = "id" || name = "slot" || name = "aria-label" || name = "aria-labelledby" || name = "aria-describedby"
     || (plain && c.Accepts.Contains name && name.StartsWith "data-" && not (name.StartsWith "data-forma-") && not (name.StartsWith "data-layout-"))
 
 /// `Only`: inside a structural element (a table, a row, a list), the only elements that may come next.
@@ -115,6 +118,13 @@ let libraryFindings (library: Library) : Diagnostic list =
                 |> List.filter (grammars.ContainsKey >> not)
                 |> List.map (fun t -> report "FORMA-S002" c.Origin ("composition " + c.Name) (sprintf "The %s of <%s> names an unknown content grammar '%s'." label c.Name t) "Use a grammar this compiler defines." |> withAlternatives (grammars |> Map.toList |> List.map fst))))
 
+/// Pure. The first thing in a run of text that is written like a character reference and that the
+/// compiler's decoder leaves as it is.
+let private undecoded (text: string) : string option =
+    System.Text.RegularExpressions.Regex.Matches(text, "&#?[A-Za-z0-9]+;")
+    |> Seq.map (fun m -> m.Value)
+    |> Seq.tryFind (fun reference -> decoded reference = reference)
+
 /// Pure. Judges one page source against the library's slot grammars. `None` is the page itself, where only
 /// compositions may stand.
 let rec private judge (library: Library) (grammar: Grammar option) (path: string) (parent: Origin) (node: Node) : Diagnostic list =
@@ -123,6 +133,11 @@ let rec private judge (library: Library) (grammar: Grammar option) (path: string
     | Comment _ -> []
     | Doctype _ -> [ report "FORMA-S001" parent path "A declaration (<!…> or <?…>) is not content, and a strict page carries none." "Remove it. The compiler writes the document type." ]
     | Text t when blank t -> []
+    // A reference the compiler does not decode would be written as the characters typed, not the character
+    // meant. Say so, so that the author writes the character itself.
+    | Text t when undecoded t |> Option.isSome ->
+        let shown = undecoded t |> Option.defaultValue ""
+        [ report "FORMA-S001" parent path (sprintf "The character reference '%s' is not one this compiler decodes." shown) "Write the character itself (the page is UTF-8), or one of the HTML 4 names such as &amp;, &lt;, &nbsp; or &eacute;." ]
     | Text _ ->
         (match grammar with
          | Some g when g.Only.IsNone && (g.Tokens.Contains "text" || g.Tokens.Contains "prose") -> []
@@ -149,6 +164,12 @@ let rec private judge (library: Library) (grammar: Grammar option) (path: string
                     report "FORMA-S003" e.Origin path (sprintf "'%s' may not be set on <%s> in a strict page." n e.Tag)
                         "A layout claim, a class or a Forma attribute comes only from the approved library. Use a declared parameter."
                     |> withAlternatives (c.Params |> List.map fst))
+            // A parameter the composition requires says something: its bare name, or a value of nothing a
+            // reader can see, gave a page with no title and images with no address.
+            let hollow =
+                e.Attrs
+                |> List.filter (fun (n, v) -> (declared.Contains n || invocationAttribute c n) && n <> "slot" && (c.Params |> List.exists (fun (p, required) -> p = n && not required) |> not) && visible (defaultArg v "") = "")
+                |> List.map (fun (n, _) -> report "FORMA-S003" e.Origin path (sprintf "'%s' on <%s> has no value a reader can see." n e.Tag) "Give it words, or leave an optional parameter out.")
             let slotGrammar (name: string) = { Only = None; InLink = false; Allow = Map.tryFind name c.SlotAllow; Tokens = Map.tryFind name c.SlotContent |> Option.map tokensOf |> Option.defaultValue Set.empty; Slot = (if name = "" then sprintf "the content of <%s>" c.Name else sprintf "slot '%s' of <%s>" name c.Name) }
             let children =
                 e.Children
@@ -159,7 +180,7 @@ let rec private judge (library: Library) (grammar: Grammar option) (path: string
                         // A <fragment> only carries content to the slot; its children are what is judged.
                         if k.Tag = "fragment" then k.Children |> List.collect (judge library (Some g) (path + " > " + e.Tag) k.Origin) else judge library (Some g) (path + " > " + e.Tag) e.Origin (Element { k with Attrs = k.Attrs |> List.filter (fun (n, _) -> n <> "slot") })
                     | other -> judge library (Some(slotGrammar "")) (path + " > " + e.Tag) e.Origin other)
-            allowedHere @ attributes @ children
+            allowedHere @ attributes @ hollow @ children
         | None ->
             match grammar with
             | Some g when e.Tag = "a" && g.InLink ->

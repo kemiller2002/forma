@@ -1,0 +1,8 @@
+<editorial-narrative lang="en" title="Figures round one section">
+<narrative-figure src="lock.svg" alt="a" caption="Before every section."></narrative-figure>
+<narrative-figure src="lock.svg" alt="b" caption="Still before every section."></narrative-figure>
+<narrative-section heading="The only section"></narrative-section>
+<!-- a comment between regions -->
+<narrative-figure src="lock.svg" alt="c" caption="After the last section."></narrative-figure>
+<narrative-figure src="lock.svg" alt="d" caption="The last thing in the document."></narrative-figure>
+</editorial-narrative>

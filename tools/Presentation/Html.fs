@@ -234,10 +234,39 @@ let private writable (d: string) =
 /// and written bare it joined with whatever followed it once a comment or stray end tag between them was
 /// dropped, making live markup no rule had seen (third round). Script and style hold raw text and are
 /// written as read.
+/// What the tool takes a run of text or an attribute value to say. Every rule that reads a value (a link's
+/// scheme, an id) and the canonical form use this one decoder.
+/// A carriage return becomes a line feed and a NUL the replacement character, as a browser reading the written
+/// page would have them: neither can be written so that it reads back as itself.
+let decoded (s: string) : string =
+    match System.Net.WebUtility.HtmlDecode s with
+    | null -> ""
+    | text -> text.Replace("\r\n", "\n").Replace('\r', '\n').Replace('\000', '\uFFFD')
+
+/// What a reader is left with once a browser has decoded a value: no white space, and none of the characters
+/// that take up no room (controls, format characters, joiners, fillers, variation selectors). A link or a
+/// title made only of those has no words, however it was typed (adversarial trial, fourth round).
+let visible (s: string) : string =
+    let unseen (c: char) =
+        match System.Char.GetUnicodeCategory c with
+        | System.Globalization.UnicodeCategory.Control | System.Globalization.UnicodeCategory.Format
+        | System.Globalization.UnicodeCategory.SpaceSeparator | System.Globalization.UnicodeCategory.LineSeparator
+        | System.Globalization.UnicodeCategory.ParagraphSeparator | System.Globalization.UnicodeCategory.NonSpacingMark
+        | System.Globalization.UnicodeCategory.Surrogate | System.Globalization.UnicodeCategory.OtherNotAssigned -> true
+        | _ -> c = '\u3164' || c = '\u115F' || c = '\u1160' || c = '\uFFA0' || c = '\u180E' || c = '\u2800'
+    decoded s |> String.filter (unseen >> not)
+
+/// Text and values are written decoded and then encoded in the one way every parser agrees on: `&amp;`,
+/// `&lt;`, `&gt;`, `&quot;` and nothing else. Written as read, a reference this decoder does not know (`&AMP;`, `&amp`
+/// with no semicolon, `&NewLine;`, `&#xD800;`) was one thing to the tool and another to every browser
+/// (adversarial trial, fourth round: 185 kinds, in attribute values and words).
+let private encodedText (s: string) = (decoded s).Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;")
+let private encodedValue (s: string) = (decoded s).Replace("&", "&amp;").Replace("\"", "&quot;")
+
 let rec private writeIn (raw: bool) (nodes: Node list) : string =
     let one node =
         match node with
-        | Text t -> if raw then t else t.Replace("<", "&lt;")
+        | Text t -> if raw then t else encodedText t
         // A comment is written only if a browser would read back the same comment; otherwise it is dropped.
         | Comment c when c.Contains "--" || c.StartsWith ">" || c.StartsWith "->" || c.EndsWith "-" || c.Contains "<!" -> ""
         | Comment c -> "<!--" + c + "-->"
@@ -247,7 +276,7 @@ let rec private writeIn (raw: bool) (nodes: Node list) : string =
                 e.Attrs
                 // A browser keeps the first of two attributes with one name; so does the page as written.
                 |> List.distinctBy fst
-                |> List.map (fun (n, v) -> match v with | Some v -> sprintf " %s=\"%s\"" n (v.Replace("\"", "&quot;")) | None -> " " + n)
+                |> List.map (fun (n, v) -> match v with | Some v -> sprintf " %s=\"%s\"" n (encodedValue v) | None -> " " + n)
                 |> String.concat ""
             if voids.Contains e.Tag then sprintf "<%s%s>" e.Tag attrs
             else sprintf "<%s%s>%s</%s>" e.Tag attrs (writeIn (e.Tag = "script" || e.Tag = "style") e.Children) e.Tag
@@ -261,7 +290,7 @@ let write (nodes: Node list) : string = writeIn false nodes
 /// comments, declarations and blank text left out. Two trees with the same canonical form have the same
 /// elements, attributes and words in the same places.
 let canonical (nodes: Node list) : string =
-    let decode (s: string) = match System.Net.WebUtility.HtmlDecode s with | null -> "" | text -> text
+    let decode = decoded
     let collapse (s: string) = System.Text.RegularExpressions.Regex.Replace(s, "[ \t\n\r\f]+", " ").Trim(' ')
     let quote (s: string) = "\"" + s.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\""
     let rec go (raw: bool) (nodes: Node list) : string =
