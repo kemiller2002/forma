@@ -15,7 +15,9 @@ const library = path.join(experiment, "compositions/marketing.forma");
 const fixture = name => path.join(experiment, "fixtures", name);
 const read = file => readFileSync(file, "utf8");
 
-execFileSync("dotnet", ["build", path.join(root, "tools/Presentation"), "-c", "Release", "--nologo", "-v", "q"], { stdio: "pipe" });
+// The suite builds the checker once before the test files start (package.json); two files building the same
+// project at the same time collide. Run alone, a file builds it itself.
+if (!process.env.FORMA_PRESENTATION_BUILT) execFileSync("dotnet", ["build", path.join(root, "tools/Presentation"), "-c", "Release", "--nologo", "-v", "q"], { stdio: "pipe" });
 const dll = path.join(root, "tools/Presentation/bin/Release/net10.0/forma-presentation.dll");
 
 const workspace = () => mkdtempSync(path.join(os.tmpdir(), "forma-presentation-"));

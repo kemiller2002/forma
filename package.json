@@ -84,7 +84,7 @@
     "runtime:build": "node tools/build-runtime.mjs",
     "theme:build": "node tools/theme-bootstrap/build.mjs",
     "test:theme": "node --test tests/theme-bootstrap.test.mjs && playwright test tests/browser/theme-bootstrap.spec.mjs --project=chromium",
-    "test:presentation": "node --test tests/presentation.test.mjs tests/render-check.test.mjs tests/capability-status.test.mjs tests/presentation-extension.test.mjs",
+    "test:presentation": "dotnet build tools/Presentation -c Release --nologo -v q && FORMA_PRESENTATION_BUILT=1 node --test tests/presentation.test.mjs tests/render-check.test.mjs tests/capability-status.test.mjs tests/presentation-extension.test.mjs",
     "test:tokens": "node --test tests/token-compiler.test.mjs tests/token-validator.test.mjs",
     "tokens:validate": "dotnet run --project tools/TokenValidator/TokenValidator.fsproj -c Release -- --self",
     "test:browser": "playwright test",

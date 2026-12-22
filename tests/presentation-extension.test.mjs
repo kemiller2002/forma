@@ -12,7 +12,9 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const registry = path.join(root, "experiments/FCR-001/registry/presentation-registry.json");
 const forma = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).version;
-execFileSync("dotnet", ["build", path.join(root, "tools/Presentation"), "-c", "Release", "--nologo", "-v", "q"], { stdio: "pipe" });
+// The suite builds the checker once before the test files start (package.json); two files building the same
+// project at the same time collide. Run alone, a file builds it itself.
+if (!process.env.FORMA_PRESENTATION_BUILT) execFileSync("dotnet", ["build", path.join(root, "tools/Presentation"), "-c", "Release", "--nologo", "-v", "q"], { stdio: "pipe" });
 const dll = path.join(root, "tools/Presentation/bin/Release/net10.0/forma-presentation.dll");
 const sha = text => createHash("sha256").update(text).digest("hex");
 
