@@ -14,6 +14,7 @@
     <Compile Include="Html.fs" />
     <Compile Include="Diagnostics.fs" />
     <Compile Include="Registry.fs" />
+    <Compile Include="Extension.fs" />
     <Compile Include="Policy.fs" />
     <Compile Include="Validate.fs" />
     <Compile Include="Expand.fs" />

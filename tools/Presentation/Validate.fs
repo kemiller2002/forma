@@ -22,6 +22,8 @@ type Context =
 type private Scope =
     { Path: string
       Roots: Set<string>
+      /// Root classes of presentation extensions that an ancestor carries.
+      ExtensionRoots: Set<string>
       InForm: bool
       InLabel: bool
       Conditional: bool
@@ -58,6 +60,8 @@ let private named (el: Element) =
     || [ "aria-label"; "aria-labelledby"; "title"; "data-text"; "data-bind-aria-label" ] |> List.exists (fun n -> attr n el |> Option.exists (fun v -> v.Trim() <> ""))
     || descendants el |> List.exists (fun d -> (d.Tag = "img" && attr "alt" d |> Option.exists (fun v -> v.Trim() <> "")) || has "data-text" d)
 
+let private extensions (ctx: Context) : Extension.Extension list = ctx.Policy.Extensions |> List.choose snd
+
 let private classFindings (ctx: Context) (scope: Scope) (el: Element) (roots: Set<string>) : Diagnostic list =
     let registry = ctx.Registry
     classes el
@@ -81,6 +85,22 @@ let private classFindings (ctx: Context) (scope: Scope) (el: Element) (roots: Se
                   |> withExamples (info.Patterns |> List.map ((+) "patterns/")) ]
             | Some _ -> []
         else
+            match extensions ctx |> List.tryFind (fun x -> x.Classes.ContainsKey name) with
+            | Some extension ->
+                // Whether the extension is in force is reported once for the page (extensionFindings); here, only misuse.
+                let declared = extension.Classes.[name]
+                let contract = sprintf "presentation-extension/%s@%s" extension.Name extension.Version
+                (if not declared.Elements.IsEmpty && not (declared.Elements.Contains el.Tag) then
+                    [ finding "FORMA-P096" Error el.Origin scope.Path contract
+                          (sprintf "Extension class '%s' is on <%s>; the extension declares it for %s." name el.Tag (declared.Elements |> Seq.map (sprintf "<%s>") |> String.concat ", "))
+                          "Use the element the extension declares, or have the extension reviewed again." ]
+                 else [])
+                @ (if declared.Kind = "part" && not (scope.ExtensionRoots.Contains declared.Of) && not (classes el |> List.contains declared.Of) then
+                    [ finding "FORMA-P096" Error el.Origin scope.Path contract
+                          (sprintf "Extension class '%s' is used outside its component '%s'." name declared.Of)
+                          (sprintf "Place it on or inside an element with class '%s'." declared.Of) ]
+                   else [])
+            | None ->
             match ctx.Policy.Exceptions |> List.tryFind (fun e -> e.Class = name && e.Rule = "FORMA-P002") with
             | Some e when e.ApprovedBy.Trim() = "" || e.ApprovedBy = e.Owner ->
                 [ finding "FORMA-P091" Error el.Origin scope.Path "presentation-policy/1#exceptions"
@@ -216,7 +236,8 @@ let private assetFindings (ctx: Context) (scope: Scope) (el: Element) : Diagnost
             [ finding "FORMA-P006" Error el.Origin scope.Path "presentation-policy/1#scripts" "This script is not named by the policy." "Only the pinned Limen kernel and scripts listed in the policy may load. Behaviour belongs to the application engine." ]
     | "link" when attr "rel" el |> Option.exists (fun rel -> rel.ToLowerInvariant().Split(' ') |> Array.contains "stylesheet") ->
         let href = attr "href" el |> Option.defaultValue ""
-        match ctx.Policy.Stylesheets |> List.tryFind (fun s -> s.Href = href) with
+        let fromExtension = extensions ctx |> List.tryFind (fun x -> x.StylesheetHref = href) |> Option.map (fun x -> { Href = x.StylesheetHref; Sha256 = x.StylesheetSha256 })
+        match ctx.Policy.Stylesheets |> List.tryFind (fun s -> s.Href = href) |> Option.orElse fromExtension with
         | Some asset -> digest asset href
         | None ->
             [ finding "FORMA-P009" Error el.Origin scope.Path "presentation-policy/1#stylesheets" (sprintf "Stylesheet '%s' is not named by the policy." href) "Pages load only the pinned Forma and brand stylesheets."
@@ -300,8 +321,38 @@ let rec private walk (ctx: Context) (doc: Document) (scope: Scope) (el: Element)
         match attr "data-each" el, ctx.Policy.View with
         | Some list, Some view -> (Map.tryFind list view.Lists |> Option.defaultValue Set.empty), true
         | _ -> here.Fields, here.InItem
-    let inner = { here with Roots = roots; InForm = here.InForm || el.Tag = "form"; InLabel = here.InLabel || el.Tag = "label"; Conditional = here.Conditional || (el.Tag = "template" && has "data-if" el); Fields = fields; InItem = inItem }
+    let extensionRoots = classes el |> List.filter (fun c -> extensions ctx |> List.exists (fun x -> x.Classes |> Map.tryFind c |> Option.exists (fun d -> d.Kind = "root"))) |> Set.ofList
+    let inner = { here with Roots = roots; ExtensionRoots = Set.union here.ExtensionRoots extensionRoots; InForm = here.InForm || el.Tag = "form"; InLabel = here.InLabel || el.Tag = "label"; Conditional = here.Conditional || (el.Tag = "template" && has "data-if" el); Fields = fields; InItem = inItem }
     own @ (childElements el |> List.collect (walk ctx doc inner))
+
+/// Once for the page: whether each extension the policy names is in force (FCR-R110). An extension that is
+/// not approved, has expired, was reviewed against another Forma version, or whose stylesheet reaches outside
+/// its own classes fails the page, whether or not the page uses it.
+let private extensionFindings (ctx: Context) (tops: Element list) : Diagnostic list =
+    match tops with
+    | [] -> []
+    | first :: _ ->
+        ctx.Policy.Extensions
+        |> List.collect (fun (pinned, loaded) ->
+            match loaded with
+            | None ->
+                [ finding "FORMA-P094" Error first.Origin "" "presentation-policy/1#extensions"
+                      (sprintf "Extension '%s' is missing or does not match the digest the policy pins." pinned.Href)
+                      "Install the approved extension manifest; a changed manifest needs a new review and a new pin." ]
+            | Some extension ->
+                let contract = sprintf "presentation-extension/%s@%s" extension.Name extension.Version
+                let reasons = Extension.problems ctx.Registry.Forma ctx.Today extension
+                let violations = extension.Stylesheet |> Option.map (Extension.stylesheetViolations extension.Prefix (extension.Classes |> Map.toList |> List.map fst |> Set.ofList)) |> Option.defaultValue []
+                (if reasons.IsEmpty then
+                    [ finding "FORMA-P093" Info first.Origin "" contract
+                          (sprintf "Extension %s %s, owned by %s and approved by %s until %s, allows %d classes." extension.Name extension.Version extension.Owner extension.ApprovedBy extension.Expires extension.Classes.Count) "" ]
+                 else
+                    [ finding "FORMA-P094" Error first.Origin "" contract
+                          (sprintf "Extension %s %s is not in force: %s." extension.Name extension.Version (String.concat "; " reasons))
+                          "An extension needs an owner, an approver who is not the owner, an expiry date, the Forma version it was reviewed against, and a stylesheet matching its approved digest." ])
+                @ (violations |> List.truncate 20 |> List.map (fun violation ->
+                    finding "FORMA-P095" Error first.Origin "" contract (sprintf "Extension %s stylesheet: %s" extension.Name violation)
+                        "An extension stylesheet styles only the classes the extension declares. Read Forma's tokens; do not restyle Forma, bare elements or the page.")))
 
 let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
     let tops = nodes |> List.choose (function Element e -> Some e | _ -> None)
@@ -309,7 +360,7 @@ let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
     let doc =
         { Ids = all |> List.choose (attr "id") |> List.countBy id |> Map.ofList
           LabelTargets = all |> List.filter (fun e -> e.Tag = "label") |> List.choose (attr "for") |> Set.ofList }
-    let scope = { Path = ""; Roots = Set.empty; InForm = false; InLabel = false; Conditional = false; Fields = Set.empty; InItem = false }
+    let scope = { Path = ""; Roots = Set.empty; ExtensionRoots = Set.empty; InForm = false; InLabel = false; Conditional = false; Fields = Set.empty; InItem = false }
     let unverified =
         match ctx.Policy.View, all |> List.tryFind (fun e -> e.Attrs |> List.exists (fun (n, _) -> n = "data-event" || n = "data-text" || n = "data-if" || n = "data-each" || n.StartsWith "data-bind-")) with
         | None, Some first ->
@@ -317,4 +368,4 @@ let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
                   "Limen bindings are present but the policy names no view contract, so binding names are not verified."
                   "Add a <page>.view.json (Limen docs/28) and name it in the policy." ]
         | _ -> []
-    unverified @ (tops |> List.collect (walk ctx doc scope))
+    unverified @ extensionFindings ctx tops @ (tops |> List.collect (walk ctx doc scope))

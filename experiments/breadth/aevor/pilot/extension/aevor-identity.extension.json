@@ -1,0 +1,22 @@
+{
+  "schema": "forma.presentation-extension/1",
+  "name": "aevor-identity",
+  "version": "0.1.0",
+  "owner": "Aevor Virtual",
+  "purpose": "Aevor's wordmark, emblem, double rule and the pack's frame and art images. Brand identity that Forma has no component for.",
+  "prefix": "aevor-",
+  "forma": "2.0.0",
+  "stylesheet": { "href": "assets/extension/aevor-identity.css", "source": "aevor-identity.css", "sha256": "c69737587eec4f9c1cae5577e31d8d3a2321758ff6bcd8b4615c75bf4b9d73bd" },
+  "classes": {
+    "aevor-wordmark": { "kind": "root", "elements": ["div"], "description": "The emblem, the name and an optional line under it, centred." },
+    "aevor-wordmark__name": { "kind": "part", "of": "aevor-wordmark", "elements": ["h1", "p"], "description": "The name, in the display face, widely spaced capitals." },
+    "aevor-wordmark__sub": { "kind": "part", "of": "aevor-wordmark", "elements": ["p"], "description": "A short line under the name." },
+    "aevor-emblem": { "kind": "root", "elements": ["svg", "img"], "description": "The emblem: Aevor's own drawing, or the pack's logo image." },
+    "aevor-emblem--pack": { "kind": "part", "of": "aevor-emblem", "elements": ["img"], "description": "The emblem when it is a pack's logo image." },
+    "aevor-slot": { "kind": "root", "elements": ["span"], "description": "Holds the drawn emblem so a Limen template has one root; takes no space." },
+    "aevor-rule": { "kind": "root", "elements": ["div"], "description": "A decorative triple rule. Always aria-hidden." },
+    "aevor-frame": { "kind": "root", "elements": ["img"], "description": "The pack's frame image in place of the rule. Decorative: empty alt." },
+    "aevor-art": { "kind": "root", "elements": ["img"], "description": "The pack's art image on the landing screen. Decorative: empty alt." }
+  },
+  "approval": { "approvedBy": "", "approvedOn": "", "expires": "", "evidence": "experiments/breadth/aevor/pilot/REPORT.md" }
+}

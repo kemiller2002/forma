@@ -29,6 +29,8 @@ type Policy =
       Stylesheets: Asset list
       Scripts: Asset list
       Exceptions: Exception list
+      /// Presentation extensions the page may use (FCR-R110), each pinned by digest.
+      Extensions: (Asset * Extension.Extension option) list
       View: ViewContract option }
 
 let private str = Json.str
@@ -64,4 +66,10 @@ let load (path: string) : Policy =
         |> List.map (fun e ->
             { Class = str e.["class"]; Rule = str e.["rule"]; Rationale = str e.["rationale"]; Owner = str e.["owner"]
               ApprovedBy = str e.["approvedBy"]; Expires = str e.["expires"] })
+      Extensions =
+        items json.["extensions"]
+        |> List.map (fun e ->
+            let pinned = asset e
+            let file = Path.Combine(directory, pinned.Href)
+            pinned, (if File.Exists file && Registry.sha256File file = pinned.Sha256 then Some(Extension.load file) else None))
       View = (match str json.["viewContract"] with | "" -> None | relative -> Some(loadView (Path.Combine(directory, relative)))) }

@@ -15,9 +15,9 @@ Each source says to reconcile through Praxis before canonical records are alloca
 
 | Standing | Requirements |
 | --- | --- |
-| Started on this branch | R105, R106, R108, R109, R111, R112 |
+| Started on this branch | R105, R106, R108, R109, R110, R111, R112, R113 |
 | Not started; needs its own experiment and work item | R85 to R94, R95 to R104 |
-| Not started; needs another owner or repository | R107, R110, R113, R115 |
+| Not started; needs another owner or repository | R107, R115 |
 | Not started; needs an owner decision on the release | R114 |
 | Not started | R116 |
 
@@ -60,10 +60,10 @@ Each source says to reconcile through Praxis before canonical records are alloca
 | FCR-R107 | Shared taxonomy with Visual Engineering | None. PR #232 holds the questions. | Not started; needs both owners | Do not adopt the taxonomy before it is accepted. |
 | FCR-R108 | Rendered certification and regression gate | Rendered gate under real Limen (states, kernel error, sideways scroll, split word, cut-off text) at four widths and 200% text; checker rule FORMA-P037 for broken key scope; squeeze sweep over every component. Missing: keyboard and touch, forced colours, reduced motion, other browsers in the gate, extreme content, fail-closed on stale evidence. | Partly in place | Add the missing conditions per declared scope. |
 | FCR-R109 | Honest capability discovery | The search command prints each result's status and its known failures, and on no match says to record a gap and not approximate. Not yet in Forma Studio. No test that agents choose by status. | Started | Test in the next trial whether authors read and act on it. |
-| FCR-R110 | Domain extension boundary | None. Game holdouts failed four times with generic components. | Not started | Needs the extension contract designed and approved. |
+| FCR-R110 | Domain extension boundary | Mechanism built: `docs/PRESENTATION-EXTENSIONS.md`, checker rules FORMA-P093 to P096, `tests/presentation-extension.test.mjs`. First extension drafted and unapproved: `aevor/pilot/extension/aevor-identity` (nine identity classes). No extension for game presentation (cards, dice, table) yet. | Started; nothing approved | Owner approval of `aevor-identity`; then a game extension, which needs the layout limits the document lists. |
 | FCR-R111 | Prioritisation and bounded backlog | The 32 known failures and the 13 missing components of round 5 are listed; shared layout defects were fixed before adding components. | Practised | Order the backlog by the source's priority list. |
 | FCR-R112 | Scoped readiness and incremental adoption | The status page is the first matrix; it lists nothing as certified. | Started | Publish after the taxonomy is agreed. |
-| FCR-R113 | Aevor Virtual pilot | None. The repository is outside this session's access. | Not started | Needs access and per-repository approval. |
+| FCR-R113 | Aevor Virtual pilot | Inventory (`aevor/INVENTORY.md`) and first slice (`aevor/pilot/REPORT.md`): four entry screens rebuilt in a scratch copy with the real engine; Aevor's 36 tests pass on both versions. No Aevor file changed. | First slice run, not accepted | Owner judgement of the visible differences; approval of the identity extension; then start-up states. |
 | FCR-R114 | Release and consumer enforcement | `package.json` still says 1.6.0; the package does not ship the Presentation or render-check tools. Regions change layout for consumers; Forma Studio and HelixNote are not re-verified. | Not started; needs an owner decision | Decide the new version; verify consumers against regions first. |
 | FCR-R115 | Studio certification integration | None. | Not started; Forma Studio | After R105 has a stable format. |
 | FCR-R116 | Economic boundary and lifecycle review | None. | Not started | After the measurements of R51 to R104 exist. |
