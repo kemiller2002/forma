@@ -1,6 +1,6 @@
 # Presentation extensions
 
-FCR-R110 of `RQ-FORMA-2026-A005` (source intake, not yet canonical). Checker rules FORMA-P093 to P096. Status: implemented in the checker and tested; **no extension has been approved**.
+FCR-R110 of `RQ-FORMA-2026-A005` (source intake, not yet canonical). Checker rules FORMA-P093 to P096. Status: implemented in the checker and tested. One extension is approved, for a pilot and for two weeks (see First use).
 
 ## The problem
 
@@ -66,4 +66,4 @@ Stated so that an approver knows what remains theirs to judge.
 
 ## First use
 
-`experiments/breadth/aevor/pilot/extension/` holds `aevor-identity`: the nine identity classes the Aevor pilot could not express. It is **unapproved**, so the pilot page fails with one FORMA-P094 in place of 23 unknown-class errors. Approving it is the Aevor and Forma owners' decision.
+`experiments/breadth/aevor/pilot/extension/` holds `aevor-identity`: the nine identity classes the Aevor pilot could not express. The owner approved version 0.1.0 on 2026-12-22 until 2027-01-05, for the pilot. With it the pilot page has 0 errors in place of 23 unknown-class errors; after the expiry it fails with FORMA-P094 until reviewed again.

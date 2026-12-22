@@ -2,7 +2,7 @@
 // extension, writes a policy that pins all of them, and runs the Forma checker over it.
 // Usage: node check.mjs <out dir> <forma root> <aevor checkout> [--approve-for-test]
 // --approve-for-test writes a throwaway approval into the copied manifest to show what the checker says once
-// an extension is in force. It approves nothing: the committed manifest stays unapproved.
+// an extension is in force when the committed manifest carries no approval. It approves nothing.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";

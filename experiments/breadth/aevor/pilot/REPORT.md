@@ -11,9 +11,9 @@
 | Aevor's own browser tests (`journeys.spec.js`, `accessibility.spec.js`, Chromium, real engine in practice mode) | 36 of 36 pass | 36 of 36 pass |
 | Events, headings and element ids on each screen | reference | identical on all four screens |
 | Renders with a split word, cut-off text, escaped content, sideways scroll, small target, script error or axe violation (6 screen states at 320, 390, 768, 1280 px and 320 px at 200% text: 30 renders) | 4 of 30 (14 split words, all on the create screen at 320 px) | 0 of 30 |
-| Forma checker, on the four screens alone (`check.mjs`) | not applicable | 1 error: the identity extension is not approved. (Before the extension mechanism: 23 unknown-class errors.) |
+| Forma checker, on the four screens alone (`check.mjs`) | not applicable | 0 errors, with the identity extension approved until 2027-01-05. (Before the extension mechanism: 23 unknown-class errors.) |
 
-The rebuilt screens work and measure clean. **They are not accepted by the checker** until the identity extension is approved, and they look different from today's screens in ways an owner has to judge. Both are below.
+The rebuilt screens work and measure clean. The checker accepts them while the identity extension's approval lasts, and they look different from today's screens in ways an owner has to judge. Both are below.
 
 ## What it took
 
@@ -26,7 +26,7 @@ The rebuilt screens work and measure clean. **They are not accepted by the check
 Each is a gap in Forma or in the gates unless it says otherwise.
 
 1. **A consumer's unlayered CSS silently beats Forma.** Forma's rules are in cascade layers, so Aevor's plain `a { color: accent }` overrode the button's text colour: "Create a room" rendered accent on accent, unreadable. Aevor's 36 tests, axe and the rendered measures all passed with the label invisible. *Gate gap:* nothing measures text contrast as rendered. *Adoption cost:* a page that mixes its own global element rules with Forma components must scope them.
-2. **Brand presentation had no accepted home; it now has a mechanism and no approval.** The wordmark, emblem, rule, frame and art are Aevor's identity and have no Forma component. They are now declared in a presentation extension (`extension/aevor-identity`, nine classes, `docs/PRESENTATION-EXTENSIONS.md`). The extension is **unapproved**, so the checker fails the page with one FORMA-P094. `node check.mjs <out> <forma> <aevor> --approve-for-test` shows that with an approval the page has 0 errors; that flag approves nothing.
+2. **Brand presentation had no accepted home; it now has a mechanism and no approval.** The wordmark, emblem, rule, frame and art are Aevor's identity and have no Forma component. They are now declared in a presentation extension (`extension/aevor-identity`, nine classes, `docs/PRESENTATION-EXTENSIONS.md`). The owner approved `aevor-identity` 0.1.0 on 2026-12-22 for two weeks (to 2027-01-05), so the checker now accepts the four screens with 0 errors and reports the extension once. From 2027-01-06 the page fails again until the extension is reviewed. The same person owns Forma and Aevor Virtual, so this is an owner decision, not an independent review.
 3. **No lead paragraph.** Forma has no component for an introductory paragraph. `aevor-lead` has no rule in Aevor's stylesheet either, so the rebuilt screen uses a plain paragraph.
 4. **No compact page header.** Aevor's header is one row: emblem, title, Back. Forma's record header is a bordered block that stacks; the pilot uses a cluster instead, and Back wraps under the title on a phone.
 5. **Rule number clash, fixed.** The rule added after round 5 for a page-level key inside a list item had taken the number of an existing warning (`FORMA-P035`). It is now `FORMA-P037`.

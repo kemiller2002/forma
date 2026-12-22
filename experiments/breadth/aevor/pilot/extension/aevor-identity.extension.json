@@ -18,5 +18,5 @@
     "aevor-frame": { "kind": "root", "elements": ["img"], "description": "The pack's frame image in place of the rule. Decorative: empty alt." },
     "aevor-art": { "kind": "root", "elements": ["img"], "description": "The pack's art image on the landing screen. Decorative: empty alt." }
   },
-  "approval": { "approvedBy": "", "approvedOn": "", "expires": "", "evidence": "experiments/breadth/aevor/pilot/REPORT.md" }
+  "approval": { "approvedBy": "Kevin Miller", "approvedOn": "2026-12-22", "expires": "2027-01-05", "evidence": "experiments/breadth/aevor/pilot/REPORT.md", "note": "Approved by the owner for two weeks, for the pilot. The same person owns Forma and Aevor Virtual, so this is an owner decision and not an independent review." }
 }
