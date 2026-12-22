@@ -12,7 +12,7 @@ Pins in `package.json`: Forma 1.0.1, Limen 0.9.1, Folio print components 0.4.1, 
 
 **Aevor Virtual uses no Forma component.** Its markup has 75 distinct classes and all 75 are its own (`aevor-*`), used 557 times; not one `forma-*` class appears. It loads Forma's `all.css` for tokens and base styles, and styles every control from `aevor.css`.
 
-So the pilot is not an upgrade from Forma 1.0.1 components to 2.0.0 components. It is a first adoption: replacing Aevor's own buttons, fields and lists with Forma's, on the screens where that is appropriate. The counts below are counted from the file; the Forma equivalents are my proposal and are not tested.
+So the pilot is not an upgrade from Forma 1.0.1 components to 2.0.0 components. It is a first adoption: replacing Aevor's own buttons, fields and lists with Forma's, on the screens where that is appropriate. The counts below are counted from the file; the Forma equivalents are my proposal and are not tested. Every Forma class named exists in the 2.0.0 registry. Aevor uses 33 plain lists and Forma has no general list component, which is a gap to settle before the table screen.
 
 ## Screens
 
@@ -37,12 +37,12 @@ The table screen is three quarters of the file. Landing, create, join and not-fo
 | --- | --- | --- |
 | `aevor-button` | 105 | `forma-button` |
 | `aevor-hint` | 51 | `forma-field hint` |
-| `aevor-input` | 39 | `forma-input` |
+| `aevor-input` | 39 | native `input` inside `forma-field` |
 | `aevor-section` | 34 | `forma-section / forma-card` |
 | `aevor-field` | 34 | `forma-field` |
-| `aevor-list` | 33 | `forma-item-list` |
+| `aevor-list` | 33 | `forma-task-list` or a plain list (no general list component) |
 | `aevor-choice` | 25 | `forma-choice` |
-| `aevor-button--primary` | 21 | `forma-button--primary` |
+| `aevor-button--primary` | 21 | `button data-forma-variant="primary"` |
 | `aevor-actions` | 21 | `forma-cluster` |
 | `aevor-choices` | 14 | `forma-choice-group` |
 | `aevor-column` | 13 | `forma-container / forma-stack` |
@@ -52,13 +52,13 @@ The table screen is three quarters of the file. Landing, create, join and not-fo
 | `aevor-points` | 4 | `forma-key-value-list` |
 | `aevor-audience` | 4 | `forma-status-lozenge` |
 | `aevor-status` | 3 | `forma-status-lozenge / forma-operation-status` |
-| `aevor-button--danger` | 3 | `forma-button--danger` |
+| `aevor-button--danger` | 3 | `button data-forma-variant="destructive"` |
 | `aevor-loading` | 2 | `forma-startup` |
-| `aevor-header` | 2 | `forma-page-header` |
-| `aevor-header__title` | 2 | `forma-page-header` |
+| `aevor-header` | 2 | `forma-record-header` |
+| `aevor-header__title` | 2 | `forma-record-header` |
 | `aevor-reason` | 2 | `forma-field hint` |
 | `aevor-prefs` | 2 | `forma-form` |
-| `aevor-app` | 1 | `forma-app` |
+| `aevor-app` | 1 | `forma-app-shell` |
 | `aevor-banner` | 1 | `forma-alert` |
 | `aevor-banner--mock` | 1 | `forma-alert` |
 | `aevor-visually-hidden` | 1 | `forma-visually-hidden` |
@@ -66,8 +66,8 @@ The table screen is three quarters of the file. Landing, create, join and not-fo
 | `aevor-lead` | 1 | `forma-lead` |
 | `aevor-connection` | 1 | `forma-operation-status` |
 | `aevor-facts` | 1 | `forma-key-value-list` |
-| `aevor-history` | 1 | `forma-item-list` |
-| `aevor-groups` | 1 | `forma-item-list` |
+| `aevor-history` | 1 | `forma-task-list` or a plain list (no general list component) |
+| `aevor-groups` | 1 | `forma-task-list` or a plain list (no general list component) |
 | `aevor-rehearsal` | 1 | `forma-alert` |
 
 ### Game presentation: stays Aevor-owned (a domain extension under FCR-R110, if governed at all)
@@ -128,7 +128,7 @@ The table screen is three quarters of the file. Landing, create, join and not-fo
 
 ## What this means for the pilot
 
-- **First slice.** Landing, create, join and not-found use only generic and brand classes (plus the pack emblem and frame images). They can be rebuilt with Forma's field, input, button, alert and empty-state components and checked against the unchanged screens.
+- **First slice.** Landing, create, join and not-found use only generic and brand classes (plus the pack emblem and frame images). They can be rebuilt with Forma's field, native input, button, alert and empty-state components and checked against the unchanged screens.
 - **Known obstacles in that slice.** The wordmark, emblem slot, rule and frame are brand presentation with no Forma component; they need either a brand-owned stylesheet that the checker accepts or a declared extension. The checker currently refuses any class it does not know.
 - **The table screen is mixed.** Its generic parts (86 buttons, 48 inputs, lists, sections) sit inside game structures (hand, cards, rolls, seats). It should not be attempted until the extension boundary (FCR-R110) is designed and approved.
 - **Each status matters.** Per `docs/CAPABILITY-STATUS.md`, the Forma components proposed above are unverified or experimental; none is certified.
