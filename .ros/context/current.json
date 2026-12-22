@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "2a02b5ab2c712dd12aab351f",
-        "recordedAt": "2026-12-22T19:33:41.000Z",
+        "id": "8be07bc08c8ba073495324f8",
+        "recordedAt": "2026-12-22T21:21:14.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "ae3bdcc7db4df6698aae83e0673462dc75ab2a84",
+        "commit": "3f233ada68f90de37c6d0a31a6e5d00a5f7ca2af",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "ae3bdcc7db4df6698aae83e0673462dc75ab2a84",
-        "summary": "Fourth adversarial round run on a frozen tool: not clean. Four of four trials found a defect (manifest trusted by verify, network-path and colon image addresses, character references read differently by browsers, link rules on undecoded values, ARIA states on invocations, hollow required parameters); no structural difference in about 9,800 accepted pages across three browsers. All fixed with regression tests; demonstrators and record in ROUND-4.md.",
-        "nextAction": "Read CI on the pushed head; run a fifth round on a frozen tool against these fixes; decide the figure-order contract wording.",
+        "remoteCommit": "3f233ada68f90de37c6d0a31a6e5d00a5f7ca2af",
+        "summary": "Fifth adversarial round on a frozen tool: not clean but narrower. Written-bytes trial clean (110,151 accepted pages, three browsers, no difference); manifest and network-path fixes held. Found and fixed: build carried any file named as an image incl. scripted SVG; link addresses behind control characters; hash routes; silently dropped forwarded label; references refused in text only; false refusal of non-BMP characters. CI structural failure fixed by splitting Program.fs and the strict test file.",
+        "nextAction": "Read CI on the pushed head; a sixth frozen round should attack the SVG/image rule and the widened reference rule; owner decisions pending on figure order and decorative images.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
