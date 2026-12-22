@@ -51,7 +51,7 @@ A composition declares what each slot takes with `<slot content="…">`. A slot 
 | `rows` | `thead tbody tfoot tr th td` | The rows of a table whose `<table>` the composition writes, so it can bound and label it |
 | `components` | Compositions only | Structure comes from the library |
 
-Structure is judged as a browser builds it. A table holds only a caption, row groups and rows; a row group only rows; a row only cells; a list only items; a description list only terms and descriptions. A cell, row, item or term stands only inside its parent. No words and no composition stand directly in a table, row or list. A link may not stand inside a link. Nesting stops at 32 levels. White space means HTML's white space: a no-break space is content.
+Structure is judged as a browser builds it. A table holds only a caption and row groups; a row group only rows (a browser puts a `<tbody>` round a row written straight into a table); a row only cells; a list only items; a description list only terms and descriptions. A cell, row, item or term stands only inside its parent. No words and no composition stand directly in a table, row or list. A link may not stand inside a link. Nesting stops at 32 levels. White space means HTML's white space: a no-break space is content.
 
 Never admitted as native elements, in any slot: `div`, `span`, `section`, `article`, `nav`, `header`, `footer`, `main`, `aside`, `form`, `input`, `button`, `select`, `textarea`, `label`, `details`, `dialog`, `img`, `h1`, `h2` and anything not listed above. These come from compositions.
 
@@ -75,6 +75,7 @@ A strict page is exactly one top-level composition, the layout. Nothing may stan
 | FORMA-S006 | A library the policy does not pin, a pinned library that is missing or changed, a strict requirement against a permissive policy, an unknown profile |
 | FORMA-S007 | The compatibility checker offered as strict evidence, or a manifest built under another profile |
 
+| FORMA-P048 | A page whose written bytes do not read back as the tree that was judged. Nothing known raises it; it is there for the next defect of that kind |
 | FORMA-P047 | A page that shows an image from beside itself when the file is missing, or lies outside the page's directory |
 
 Text is written with `<` as `&lt;`, and a declaration (`<!…>`, `<?…>`) is refused. An id is plain: not empty, with no white space or character reference (FORMA-P022).
@@ -95,6 +96,13 @@ The existing rules still apply to the compiled page: the family contract (FORMA-
 
 **Third round, 2026-12-22** (`experiments/strict/trials-2026-12-22/ROUND-3.md`). Three more agents attacked the second round's fixes. The fixes held. Two trials found new bypasses that went around them: a `<` kept as text and written bare joined with the words after it into a live tag; an unclosed declaration swallowed the writer's next end tag; an image that was a symbolic link published a file from outside the page's directory; an image address with `&` in it was skipped by the build and still loaded. All are fixed with regression tests. The third trial found nothing against the fixed tool, but the tool changed while it ran.
 
+**Judged tree against written bytes, 2026-12-22.** Two defences answer the third round, whose bypasses were all bytes a browser read differently from the tree the rules had looked at.
+
+- *In the compiler.* After writing a page, `compile` reads it back and refuses to write it if it is not the tree that was judged (FORMA-P048). This uses the tool's own reader, so it catches what the writer gets wrong, not what the reader gets wrong.
+- *Against real browsers.* `tests/differential/generate.mjs` makes 6,000 hostile page sources from a fixed seed: joined fragments, and well-formed tables, lists and quotations with faults put in (a bare `<`, stray and empty end tags, comments the writer drops, odd quoting, character references, missing end tags). The compiler refuses about 4,300. Of those it accepts, 240 are kept with the page it wrote and the tree it judged (`forma-presentation probe`). `tests/browser/strict-differential.spec.mjs` gives each page to the browser's own parser and requires the same elements, attributes and words in the same places, in Chromium, Firefox and WebKit. The same test shows the comparison can fail: it must disagree with the bytes written before seven of the fixes. `tests/differential.test.mjs` keeps the corpus current with the compiler and checks what it covers.
+
+Its first run found a difference no trial had reported as a bypass: 30 of 240 accepted pages had a row written straight into a table, where every browser inserts a `<tbody>`. Rows must now stand in a row group, and all 240 pages match in all three browsers.
+
 **Rendered, 2026-12-22** (`tests/browser/strict-editorial.spec.mjs`). Two strict pages, the default brand and a second brand with long words, a long link, Greek text, a four-column table and preformatted lines, are loaded as built with Forma's stylesheets and held to the family's rendered invariants at 320, 390, 768 and 1280px: one claim, one title, no sideways scroll, a column within 65 characters, regions in source order, media inside the column with its caption below, no escaped, clipped or split text, every image loaded, focus order equal to source order, no axe violation; and at 200% text with contrast in Chromium. The first run failed on three defects, each fixed in Forma's library or compiler, not in the page.
 
 ## What this does not do
@@ -102,7 +110,7 @@ The existing rules still apply to the compiled page: the family contract (FORMA-
 - It does not detect that a page looks like a component. It enforces a grammar of structure and origin.
 - It is not an HTML sanitizer.
 - Three rounds of independent trials have been run. Eight of nine trials found a bypass, and no round has yet come back clean on a frozen tool. Treat a strict result as strong evidence, not as a guarantee.
-- The tool does not check that what it wrote reads back as the tree it judged, and no test compares its reader with a standard HTML parser. The third round's bypasses were of that kind.
+- The differential corpus is 240 pages from one seed and one library. It finds differences of the kinds its fragments can express; it is not a proof. It compares parsing, not what scripts, styles or user agents do afterwards.
 - One library, six compositions. Sectioned forms, navigation and application patterns have none.
 - Library approval is a digest in the policy. There is no approver, expiry or revocation record for a library yet, as presentation extensions have.
 - A link or image may point at any `https` host; the policy restricts schemes, not origins.

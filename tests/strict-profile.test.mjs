@@ -168,6 +168,7 @@ test("source a browser would rebuild differently is refused", () => {
     ["a link directly in a row group", "FORMA-S001", /<a> is not allowed/, inRows('<a href="https://example.org/">x</a>')],
     ["a composition among rows", "FORMA-S001", /holds only its own structure/, inRows('<narrative-figure src="depth.svg" alt="a" caption="c"></narrative-figure>')],
     ["a cell with no row", "FORMA-S001", /<td> is not allowed/, inRows("<td>x</td>")],
+    ["a row with no row group", "FORMA-S001", /<tr> is not allowed/, { source: replace("<tbody>", "")(replace("</tbody>", "")(SOURCE)) }],
     ["a cell in a section", "FORMA-S001", /<td> is not allowed/, inSection("<td>x</td>")],
     ["a row in a section", "FORMA-S001", /<tr> is not allowed/, inSection("<tr><td>x</td></tr>")],
     ["a list item with no list", "FORMA-S001", /<li> is not allowed/, inSection("<li>x</li>")],

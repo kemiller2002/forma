@@ -21,6 +21,7 @@ let private usage =
   check     PATH... --registry FILE --policy FILE           validate HTML files or deploy directories
   compile   SOURCE... --lib FILE... --registry FILE --policy FILE --out DIR
   verify    --manifest FILE [--lib FILE...] --registry FILE --policy FILE
+  probe     SOURCE... --registry FILE --policy FILE       print each source that compiles, with its page and tree
   describe  CLASS --registry FILE                           one component's classes, attributes and patterns
   find      TERM... --registry FILE [--guide FILE]          components whose name (or, with --guide, catalog text) holds every TERM
 
@@ -200,7 +201,14 @@ let private compileSource (ctx: Context) (library: Library) (path: string) : str
     let located (d: Diagnostic) = d
     let isDocument = nodes |> List.exists (function Element e -> e.Tag = "html" | _ -> false)
     let html = (if isDocument then "<!doctype html>\n" else "") + (write nodes).Trim() + "\n"
-    html, expansion @ (validate ctx nodes |> List.map located)
+    // The page as written must read back as the tree that was judged. Every rule looked at the tree; a
+    // browser gets the bytes. In the third adversarial round the two differed three ways (a bare '<' in text,
+    // a dropped comment, an unclosed declaration), and each difference was live markup no rule had seen.
+    let reread =
+        if canonical (parse path html) = canonical nodes then []
+        else
+            [ finding "FORMA-P048" Error (origin path) "" "forma.build-manifest/1" "The page as written does not read back as the tree that was judged, so it is not written." "This is a defect in the compiler or a construct it cannot write faithfully. Simplify the source near any '<', comment or declaration, and report it." ]
+    html, expansion @ (validate ctx nodes |> List.map located) @ reread
 
 /// Pure. The image files a page shows from beside itself: relative addresses with no scheme, as written.
 let rec private localImages (nodes: Node list) : string list =
@@ -267,6 +275,28 @@ let private manifestJson (ctx: Context) (libraries: string list) (root: string) 
     o.["outputs"] <- entries (compiled |> List.map (fun (_, output, html) -> entry output (sha256 html)))
     o.["assets"] <- entries (assets |> List.map (fun (name, file) -> entry name (sha256File file)))
     o
+
+/// `probe`: compiles each source on its own and prints, for those with no error, the page and the canonical
+/// form of the tree that was judged. It writes nothing to disk. The differential corpus is made with it.
+let private runProbe (args: Args) : int =
+    match trust args with
+    | Some(ctx, _) ->
+        let libraries, _ = governedLibraries ctx args []
+        let library, _ = loadLibraries libraries
+        let passed =
+            args.Positional
+            |> List.choose (fun source ->
+                let html, findings = compileSource ctx library source
+                if hasErrors findings then None
+                else
+                    let o = JsonObject()
+                    o.["source"] <- JsonValue.Create(Path.GetFileName(source: string) |> string)
+                    o.["html"] <- JsonValue.Create html
+                    o.["tree"] <- JsonValue.Create(canonical (parse source html))
+                    Some(o :> JsonNode))
+        printfn "%s" (writeJson (Json.array passed))
+        0
+    | None -> eprintfn "%s" usage; 2
 
 let private outputName (source: string) = (Path.GetFileNameWithoutExtension(source: string) |> string) + ".html"
 
@@ -536,6 +566,7 @@ let main argv =
         | "check" -> runCheck args
         | "compile" -> runCompile args
         | "verify" -> runVerify args
+        | "probe" -> runProbe args
         | "describe" -> runDescribe args
         | "find" -> runFind args
         | _ -> eprintfn "%s" usage; 2

@@ -65,7 +65,9 @@ type private Grammar = { Tokens: Set<string>; Slot: string; Allow: Set<string> o
 /// else out of a table to before it, and unwraps a cell or item that has no proper parent, so the tree it
 /// builds would not be the tree that was judged (adversarial trial of 2026-12-22, second round).
 let private structure : Map<string, Set<string>> =
-    Map [ "table", set [ "caption"; "thead"; "tbody"; "tfoot"; "tr" ]
+    // A row stands in a row group. A browser puts a <tbody> round a row written straight into a table, and
+    // the page then holds an element no rule judged (found by the differential corpus).
+    Map [ "table", set [ "caption"; "thead"; "tbody"; "tfoot" ]
           "thead", set [ "tr" ]; "tbody", set [ "tr" ]; "tfoot", set [ "tr" ]
           "tr", set [ "th"; "td" ]
           "ul", set [ "li" ]; "ol", set [ "li" ]
@@ -74,7 +76,7 @@ let private structure : Map<string, Set<string>> =
 /// Elements that exist only inside their structural parent. A slot that takes rows stands inside a table the
 /// composition supplies, so rows and row groups may open it.
 let private inner (g: Grammar) =
-    Set.union (set [ "caption"; "th"; "td"; "li"; "dt"; "dd" ]) (if g.Tokens.Contains "rows" then Set.empty else set [ "thead"; "tbody"; "tfoot"; "tr" ])
+    Set.union (set [ "caption"; "th"; "td"; "li"; "dt"; "dd"; "tr" ]) (if g.Tokens.Contains "rows" then Set.empty else set [ "thead"; "tbody"; "tfoot" ])
 
 /// HTML's own white space. Trim() also drops a no-break space, which a browser keeps as content.
 let private blank (text: string) = text |> Seq.forall (fun c -> c = ' ' || c = '\t' || c = '\n' || c = '\r' || c = '\012')

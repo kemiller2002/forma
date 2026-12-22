@@ -254,3 +254,35 @@ let rec private writeIn (raw: bool) (nodes: Node list) : string =
     nodes |> List.map one |> String.concat ""
 
 let write (nodes: Node list) : string = writeIn false nodes
+
+/// Pure. A tree as one string, in a form a browser's tree can be put into as well (tests/browser/
+/// strict-differential.spec.mjs does so): elements with their attributes in order, each name once, values and
+/// text with character references decoded; runs of HTML white space as one space; neighbouring text joined;
+/// comments, declarations and blank text left out. Two trees with the same canonical form have the same
+/// elements, attributes and words in the same places.
+let canonical (nodes: Node list) : string =
+    let decode (s: string) = match System.Net.WebUtility.HtmlDecode s with | null -> "" | text -> text
+    let collapse (s: string) = System.Text.RegularExpressions.Regex.Replace(s, "[ \t\n\r\f]+", " ").Trim(' ')
+    let quote (s: string) = "\"" + s.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\""
+    let rec go (raw: bool) (nodes: Node list) : string =
+        // Join neighbouring text first: a comment or declaration between two runs writes nothing.
+        let pieces =
+            nodes
+            |> List.filter (function Comment _ | Doctype _ -> false | _ -> true)
+            |> List.fold (fun acc node ->
+                match acc, node with
+                | Choice1Of2(text: string) :: rest, Text t -> Choice1Of2(text + t) :: rest
+                | _, Text t -> Choice1Of2 t :: acc
+                | _, Element e -> Choice2Of2 e :: acc
+                | _ -> acc) []
+            |> List.rev
+        pieces
+        |> List.map (function
+            | Choice1Of2 text ->
+                let words = collapse (if raw then text else decode text)
+                if words = "" then "" else quote words
+            | Choice2Of2 e ->
+                let attrs = e.Attrs |> List.distinctBy fst |> List.map (fun (n, v) -> sprintf " %s=%s" n (quote (decode (defaultArg v "")))) |> String.concat ""
+                sprintf "<%s%s>%s</>" e.Tag attrs (go (e.Tag = "script" || e.Tag = "style") e.Children))
+        |> String.concat ""
+    go false nodes
