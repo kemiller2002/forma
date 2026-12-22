@@ -7,7 +7,7 @@ what was measured afterwards. It is **not** a holdout result: no fresh brief was
 
 | Change | Where | Why |
 | --- | --- | --- |
-| Checker refuses a page-level key inside a list item (`FORMA-P035`) | `tools/Presentation/Validate.fs` | H34 went blank and H39 (and its replica) lost a control; the checker passed all three. |
+| Checker refuses a page-level key inside a list item (`FORMA-P037`) | `tools/Presentation/Validate.fs` | H34 went blank and H39 (and its replica) lost a control; the checker passed all three. |
 | Rendered gate | `tools/render-check/render-check.mjs`; `./forma-render` in the holdout kit | The checker reads vocabulary. Nothing ran the page before delivery. |
 | Layout regions with generated container twins for every viewport-width rule | `src/styles/foundations.css`, `tools/region-queries.mjs` | Components stacked by viewport width, so in a narrow column on a wide screen a fluid track collapsed and words split. |
 | Narrow tier: marker-and-body rows stack in a region under 20rem | end of `components.css` and `assessment.css` | A fixed marker beside a body left less room than one word. |
@@ -16,7 +16,7 @@ what was measured afterwards. It is **not** a holdout result: no fresh brief was
 
 ## Measured
 
-**Checker over delivered pages.** `FORMA-P035` run over every engine-driven page delivered in rounds 3 to 5
+**Checker over delivered pages.** `FORMA-P037` run over every engine-driven page delivered in rounds 3 to 5
 flags three pages (h34-recycling, h39-returns, h39-returns-m2) and no other.
 
 **Squeeze sweep, all 191 catalog components, one font (DejaVu Sans), same measures before and after.**
@@ -70,3 +70,5 @@ Unit suites pass. WebKit and Firefox run only in CI and had not reported when th
 - Regions change behaviour for existing consumers: a component in a slot narrower than 48rem now takes its narrow
   layout on a wide screen. Forma Studio and HelixNote have not been re-verified against this.
 - The 13 missing components or variants and the Limen limits listed in `REPORT.md` are untouched.
+
+Note, 2026-12-22: the checker rule for a page-level key inside a list item was first numbered FORMA-P035, which was already the number of the "no view contract" warning. It is FORMA-P037 from Forma 2.0.0; this record uses the new number throughout.

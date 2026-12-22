@@ -15,7 +15,8 @@ Major release (QD-004), by owner decision of 2026-12-22 (FCR-R114). Not yet rele
 - **Narrow tier.** Below 20rem of region width several components stack (fault, readiness checklist, switch, validation summary, choice) or wrap (progress circle, lane board header, app identity).
 - **Tile row.** Tiles keep their set size and the row wraps; in 1.6.0 they shrank onto one row.
 - **Tables in a scroller** break only between words.
-- **Checker.** FORMA-P035 refuses a page-level key inside a list item, which rendered blank under Limen.
+- **Checker.** FORMA-P037 refuses a page-level key inside a list item, which rendered blank under Limen. (First numbered P035, which clashed with an existing warning.) The checker also now accepts `src="data:,"` on an image that carries `data-bind-src`, the placeholder Limen replaces.
+- **Narrow tier, more.** In a region under 20rem a surface's padding shrinks and an inline message's glyph joins the first line.
 
 Verify each consumer against these before upgrading; Forma Studio and HelixNote have not been re-verified. The package still does not ship the Presentation or render-check tools.
 
@@ -43,7 +44,7 @@ Also in this release, from WI-0081 and WI-0086 (FCR-001 and FCR-002): two new op
 - **Tables in a declared scroller keep whole words and scroll.** Cells inside `forma-bounded-overflow`, `forma-data-grid` and `forma-table-region` no longer break inside a word that fits.
 - **Catalog-wide squeeze sweep** (`tests/conformance/catalog-squeeze.spec.mjs`): every catalog example is rendered in a 320 px and a 240 px grid cell on a wide viewport and at 200% text, and checked for split words, content past the column and cut-off text. Components known to fail are listed in `squeeze-baseline.json`, which can only shrink. All text is set in one font so every machine measures alike. Before the region work 81 of 191 components failed at least one pass (36 in a 320 px column, 60 in a 240 px column); 32 remain (2 and 10), 18 of them only on a 320 px screen at 200% text.
 - **Three Causa-shaped regions known to overflow at iPad portrait with 200% text are now contained** (dashboard, inspector, operation); the known-limitation entry is removed.
-- **Checker refuses a page-level key inside a list item** (`FORMA-P035`): Limen resolves keys inside a `data-each` template against the item only, so a text or attribute binding to a page-level key stops the page and a `data-if` on one is never true. The checker accepted both. It now reports the key by name and says to move the element out of the list or have the engine supply the value per item. From H34 and H39 (round 5), where the gate passed three pages that did not work.
+- **Checker refuses a page-level key inside a list item** (`FORMA-P037`): Limen resolves keys inside a `data-each` template against the item only, so a text or attribute binding to a page-level key stops the page and a `data-if` on one is never true. The checker accepted both. It now reports the key by name and says to move the element out of the list or have the engine supply the value per item. From H34 and H39 (round 5), where the gate passed three pages that did not work.
 - **Checker refuses a page with no frame** (`FORMA-P026`): content placed directly in `<main>`, outside every shell and with no `.forma-container`, touches the screen edge; the checker now reports it as an error and names the container. From H29.
 - **Validation summary links** are at least 24 px tall and wrap inside the summary. From H26.
 

@@ -42,7 +42,7 @@ for dir in "$hold"/h*/; do
   fi
   cat > "$shared/$id.policy.json" <<POLICY
 { "schema": "forma.presentation-policy/1",
-  "registry": { "forma": "1.6.0", "sha256": "$(sha256sum "$shared/registry.json" | cut -d' ' -f1)" },
+  "registry": { "forma": "$(node -p "require('$root/package.json').version")", "sha256": "$(sha256sum "$shared/registry.json" | cut -d' ' -f1)" },
   "stylesheets": [
 $(for s in $sheets; do printf '    { "href": "%s", "sha256": "%s" },\n' "$s" "$(sha256sum "$t/$s" | cut -d' ' -f1)"; done | sed '$ s/,$//') ],
   "scripts": [], "exceptions": []$contract }

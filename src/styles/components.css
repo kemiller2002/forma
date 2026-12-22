@@ -7784,5 +7784,10 @@
     .forma-progress-circle,
     .forma-lane-board__header,
     .forma-app-identity { flex-wrap: wrap; }
+    /* A surface's padding is a quarter of a region this narrow, and a one-word label inside it no longer fits. */
+    .forma-surface { padding: min(var(--forma-surface-space, var(--forma-primitive-spacing-5, 1.5rem)), var(--forma-primitive-spacing-3, 0.75rem)); }
+    /* The glyph's reserved indent would leave the lead word no room: the glyph joins the first line. */
+    .forma-inline-message { padding-inline-start: 0; }
+    .forma-inline-message::before { position: static; display: inline-grid; margin-inline-end: 0.5rem; vertical-align: -0.2em; }
   }
 }

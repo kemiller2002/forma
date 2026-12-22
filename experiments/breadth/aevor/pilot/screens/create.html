@@ -1,0 +1,31 @@
+  <template data-if="screenCreate">
+    <main id="screen-create" aria-labelledby="create-title">
+    <div class="forma-container forma-stack" data-forma-width="narrow">
+      <header><div class="forma-cluster">
+        <template data-if="noPackLogo"><span class="aevor-slot"><svg class="aevor-emblem" aria-hidden="true" focusable="false"><use href="#aevor-emblem"/></svg></span></template><template data-if="hasPackLogo"><img class="aevor-emblem aevor-emblem--pack" alt="" src="data:," data-bind-src="packLogo"></template>
+        <div><h1 id="create-title">Create a room</h1><p>You will be the game master.</p></div>
+        <a class="forma-button" href="#/">Back</a>
+      </div></header>
+      <section class="forma-surface" aria-labelledby="create-title"><form class="forma-form" id="create-form" data-event="createRoom" novalidate>
+        <div class="forma-field">
+          <label class="forma-field__label" for="session-name">Session name</label>
+          <input id="session-name" type="text" autocomplete="off" data-on="input" data-event="sessionName" data-bind-value="sessionNameValue">
+        </div>
+        <div class="forma-field">
+          <label class="forma-field__label" for="gm-name">Your display name</label>
+          <span class="forma-field__description" id="gm-name-hint" data-text="gmNameHint"></span>
+          <input id="gm-name" type="text" autocomplete="nickname" aria-describedby="gm-name-hint" data-on="input" data-event="gmName" data-bind-value="gmNameValue">
+        </div>
+        <template data-if="showRevisions">
+          <div class="forma-field">
+            <label class="forma-field__label" for="starter-revision">Rules</label>
+            <span class="forma-field__description" id="starter-revision-hint">Leave this on the default unless you want a specific revision of the starter rules.</span>
+            <span class="forma-select"><select class="forma-select__input" id="starter-revision" aria-describedby="starter-revision-hint" data-event="pickRevision"><option value="">Default (current starter)</option><template data-each="revisionChoices" data-key="key"><option data-bind-value="key" data-bind-selected="picked" data-text="label"></option></template></select><span class="forma-select__indicator" aria-hidden="true"></span></span>
+          </div>
+        </template>
+        <template data-if="hasProblem"><p class="forma-inline-message" data-forma-status="danger" role="alert"><span class="forma-inline-message__label">Problem:</span> <span data-text="problem"></span></p></template>
+        <div class="forma-cluster"><button type="submit" data-forma-variant="primary" id="create-submit">Create the room</button></div>
+      </form></section>
+    </div>
+    </main>
+  </template>

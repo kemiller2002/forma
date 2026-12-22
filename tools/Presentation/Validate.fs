@@ -113,7 +113,9 @@ let private attributeFindings (ctx: Context) (scope: Scope) (el: Element) (roots
         elif name.StartsWith "on" && name.Length > 2 && name |> Seq.forall Char.IsLetter then
             [ finding "FORMA-P007" Error el.Origin scope.Path "presentation-policy/1#scripts" (sprintf "Inline event handler '%s' is not allowed." name)
                   "Declare the action with Limen: data-event on the element, handled by the application engine." ]
-        elif urlAttributes.Contains name && (scheme value |> Option.exists (safeSchemes.Contains >> not)) && not (el.Tag = "img" && name = "src" && value.StartsWith "data:image/") then
+        elif urlAttributes.Contains name && (scheme value |> Option.exists (safeSchemes.Contains >> not)) && not (el.Tag = "img" && name = "src" && value.StartsWith "data:image/")
+             // An empty data URL is the placeholder an image carries until Limen binds its real source.
+             && not (el.Tag = "img" && name = "src" && value = "data:," && el.Attrs |> List.exists (fun (n, _) -> n = "data-bind-src")) then
             [ finding "FORMA-P008" Error el.Origin scope.Path "presentation-policy/1#urls" (sprintf "URL scheme in %s=\"%s\" is not allowed." name value)
                   "Use http, https, mailto, tel, a relative URL or a fragment." ]
         elif isFormaAttribute name then
@@ -175,7 +177,7 @@ let private limenFindings (ctx: Context) (scope: Scope) (el: Element) : Diagnost
             // Inside a list item Limen reads the item's fields only: a page-level key there throws (text, attribute) or is silently false (data-if).
             let keys = if scope.InItem then scope.Fields else view.Scalars
             let outOfScope (name: string) =
-                finding "FORMA-P035" Error el.Origin scope.Path limen (sprintf "Projection key '%s' is a page-level key used inside a list item, where only the item's fields exist. Under Limen a text or attribute binding to it stops the page and a data-if on it is never true." name) "Move the element outside the data-each template, or have the engine provide the value as a field of each item."
+                finding "FORMA-P037" Error el.Origin scope.Path limen (sprintf "Projection key '%s' is a page-level key used inside a list item, where only the item's fields exist. Under Limen a text or attribute binding to it stops the page and a data-if on it is never true." name) "Move the element outside the data-each template, or have the engine provide the value as a field of each item."
                 |> withAlternatives (scope.Fields |> Set.toList |> List.filter (fun (k: string) -> k.Contains(name: string) || name.Contains k) |> List.truncate 6)
             let key (value: string) = if scope.InItem && view.Scalars.Contains value then [ outOfScope value ] else [ unknown "Projection key" value keys ]
             el.Attrs

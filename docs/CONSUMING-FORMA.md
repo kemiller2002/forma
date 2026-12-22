@@ -427,7 +427,7 @@ Major release (owner decision, FCR-R114). Nothing is removed or renamed, but exi
 - Below 20rem of region width, fault, readiness checklist, switch, validation summary and choice stack; progress circle, lane board header and app identity wrap.
 - A tile row wraps and tiles keep their set size. `--forma-tile-count` is the most tiles on one line.
 - Cells of a table inside a scroller break only between words, so such a table can be wider than before and scroll.
-- The checker's FORMA-P035 refuses a page-level key inside a `data-each` item.
+- The checker's FORMA-P037 refuses a page-level key inside a `data-each` item.
 
 `docs/CAPABILITY-STATUS.md` states what is and is not proven for each component. Nothing is certified.
 

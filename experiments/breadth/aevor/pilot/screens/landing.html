@@ -1,0 +1,31 @@
+  <template data-if="screenLanding">
+    <main id="screen-landing" aria-labelledby="landing-title">
+    <div class="forma-container forma-stack" data-forma-width="narrow">
+      <div class="aevor-wordmark">
+        <template data-if="noPackLogo"><span class="aevor-slot"><svg class="aevor-emblem" aria-hidden="true" focusable="false"><use href="#aevor-emblem"/></svg></span></template><template data-if="hasPackLogo"><img class="aevor-emblem aevor-emblem--pack" alt="" src="data:," data-bind-src="packLogo"></template>
+        <h1 class="aevor-wordmark__name" id="landing-title">Aevor Virtual</h1>
+        <p class="aevor-wordmark__sub">A table for two or more</p>
+      </div>
+      <template data-if="noPackFrame"><div class="aevor-rule" aria-hidden="true"></div></template><template data-if="hasPackFrame"><img class="aevor-frame" alt="" src="data:," data-bind-src="packFrame"></template>
+      <template data-if="hasPackArt"><img class="aevor-art" alt="" src="data:," data-bind-src="packArt"></template>
+      <p class="aevor-lead">Cards, dice and a game master, on one shared table. No account, no installation.</p>
+      <section class="forma-surface forma-stack" aria-labelledby="route-create">
+        <h2 id="route-create">Run a table</h2>
+        <p>Create a private room, name the session and send the join link.</p>
+        <div class="forma-cluster"><a class="forma-button" data-forma-variant="primary" id="create-link" href="#/create">Create a room</a></div>
+        <p>Want to try it alone first? <a id="practice-link" href="?practice#/create">Practice at a table of your own</a>. Nothing is saved and nobody else can join.</p>
+      </section>
+      <section class="forma-surface forma-stack" aria-labelledby="route-join">
+        <h2 id="route-join">Join a table</h2>
+        <form class="forma-form" id="join-form" data-event="openJoin" novalidate>
+          <div class="forma-field">
+            <label class="forma-field__label" for="join-code">Room code from your invitation</label>
+            <input id="join-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-on="input" data-event="joinCode" data-bind-value="joinCodeValue">
+          </div>
+          <div class="forma-cluster"><button type="submit">Join a room</button></div>
+        </form>
+        <template data-if="hasProblem"><p class="forma-inline-message" data-forma-status="danger" role="alert"><span class="forma-inline-message__label">Problem:</span> <span data-text="problem"></span></p></template>
+      </section>
+    </div>
+    </main>
+  </template>

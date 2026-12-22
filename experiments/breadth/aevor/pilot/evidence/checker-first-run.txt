@@ -1,0 +1,25 @@
+First checker run over the mixed pilot page (before the fixes this record describes). 554 findings; the page is mostly the untouched table screen.
+
+index.html:74:7 error FORMA-P002 Class 'aevor-wordmark' is not a Forma class.
+index.html:75:40 error FORMA-P002 Class 'aevor-slot' is not a Forma class.
+index.html:75:65 error FORMA-P002 Class 'aevor-emblem' is not a Forma class.
+index.html:75:211 error FORMA-P002 Class 'aevor-emblem' is not a Forma class.
+index.html:75:211 error FORMA-P002 Class 'aevor-emblem--pack' is not a Forma class.
+index.html:76:9 error FORMA-P002 Class 'aevor-wordmark__name' is not a Forma class.
+index.html:77:9 error FORMA-P002 Class 'aevor-wordmark__sub' is not a Forma class.
+index.html:79:39 error FORMA-P002 Class 'aevor-rule' is not a Forma class.
+index.html:79:132 error FORMA-P002 Class 'aevor-frame' is not a Forma class.
+index.html:80:38 error FORMA-P002 Class 'aevor-art' is not a Forma class.
+index.html:81:7 error FORMA-P002 Class 'aevor-lead' is not a Forma class.
+index.html:108:40 error FORMA-P002 Class 'aevor-slot' is not a Forma class.
+index.html:108:65 error FORMA-P002 Class 'aevor-emblem' is not a Forma class.
+index.html:108:211 error FORMA-P002 Class 'aevor-emblem' is not a Forma class.
+index.html:108:211 error FORMA-P002 Class 'aevor-emblem--pack' is not a Forma class.
+index.html:140:7 error FORMA-P002 Class 'aevor-wordmark' is not a Forma class.
+index.html:141:40 error FORMA-P002 Class 'aevor-slot' is not a Forma class.
+index.html:141:65 error FORMA-P002 Class 'aevor-emblem' is not a Forma class.
+index.html:141:211 error FORMA-P002 Class 'aevor-emblem' is not a Forma class.
+index.html:141:211 error FORMA-P002 Class 'aevor-emblem--pack' is not a Forma class.
+index.html:142:9 error FORMA-P002 Class 'aevor-wordmark__name' is not a Forma class.
+index.html:144:39 error FORMA-P002 Class 'aevor-rule' is not a Forma class.
+index.html:144:132 error FORMA-P002 Class 'aevor-frame' is not a Forma class.

@@ -188,8 +188,8 @@ test("Limen: a contracted sign-in view passes; unknown names and malformed templ
   assert.ok(check(replace('data-each="providers" data-key="id"', 'data-each="providers"')(html)).ids.includes("FORMA-P031"));
   // Inside a list item Limen sees the item's fields only, so a page-level key there is refused by name.
   const scoped = check(replace('data-text="label"', 'data-text="signInMessage"')(html));
-  assert.ok(scoped.ids.includes("FORMA-P035") && !scoped.ids.includes("FORMA-P034"), JSON.stringify(scoped.ids));
-  assert.ok(check(replace('data-text="label"', 'data-text="label" data-bind-title="signInMessage"')(html)).ids.includes("FORMA-P035"));
+  assert.ok(scoped.ids.includes("FORMA-P037") && !scoped.ids.includes("FORMA-P034"), JSON.stringify(scoped.ids));
+  assert.ok(check(replace('data-text="label"', 'data-text="label" data-bind-title="signInMessage"')(html)).ids.includes("FORMA-P037"));
   assert.ok(check(replace('<template data-if="checking">', '<template data-if="checking"><p>extra root</p>')(html)).ids.includes("FORMA-P032"));
   assert.ok(check(replace('data-text="label"', 'data-text="label" data-bind-class="look"')(html)).ids.includes("FORMA-P036"));
   const uncontracted = path.join(workspace(), "uncontracted.json");
