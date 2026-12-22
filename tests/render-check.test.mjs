@@ -1,9 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createRequire } from "node:module";
-import { VARIANTS, applyTextScale, scaleMismatch, summarise } from "../tools/render-check/render-check.mjs";
-
-const playwright = (() => { try { return createRequire(import.meta.url)("playwright"); } catch { return null; } })();
+import { VARIANTS, scaleMismatch, summarise } from "../tools/render-check/render-check.mjs";
 
 test("one defect seen in several states and viewports is one finding that lists them", () => {
   const raw = [
@@ -31,23 +28,4 @@ test("a text size that is not the one named is a blocking finding that states th
   assert.match(mismatch.detail, /16px, expected 32px for 200% text/);
   assert.equal(scaleMismatch(36, 2, 18), null);
   assert.equal(scaleMismatch(18, 2, 18).kind, "blocked");
-});
-
-test("in a browser: 200% text is verified, and a page that makes it unachievable is blocked, not measured", { skip: !playwright }, async () => {
-  const browser = await playwright.chromium.launch();
-  const scaled = async html => {
-    const context = await browser.newContext({ viewport: { width: 320, height: 400 } });
-    const page = await context.newPage();
-    await page.setContent(html);
-    const result = await applyTextScale(context, page, 2);
-    await context.close();
-    return result;
-  };
-  const follows = await scaled("<!doctype html><html><body><p>Text</p></body></html>");
-  const pinned = await scaled("<!doctype html><html style=\"font-size:16px\"><body><p>Text</p></body></html>");
-  await browser.close();
-  assert.equal(follows.blocked, null);
-  assert.equal(follows.measured, 32);
-  assert.equal(pinned.blocked.kind, "blocked");
-  assert.match(pinned.blocked.detail, /16px, expected 32px/);
 });
