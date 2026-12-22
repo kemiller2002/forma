@@ -182,6 +182,28 @@ test("source a browser would rebuild differently is refused", () => {
   assert.equal(built.code, 0, built.text);
 });
 
+// Found by the second independent trial of 2026-12-22: the reader took any quote in a tag as opening a value,
+// so it ended the tag later than a browser does and read live markup as part of an attribute name.
+test("a tag ends where a browser ends it, so markup cannot hide in an attribute", () => {
+  const figure = '<narrative-figure src="lock.svg"';
+  const withAttributes = text => ({ source: replace(figure, `<narrative-figure ${text} src="lock.svg"`)(SOURCE) });
+  const inSection = text => ({ source: replace("<h3>Depth</h3>", `<h3>Depth</h3>${text}`)(SOURCE) });
+  assert.deepEqual(refused([
+    ["a button behind a stray quote in an unquoted value", "FORMA-S001", /<button> is not allowed/, { source: replace("</narrative-figure>", "")(replace(figure, '<narrative-figure aria-a=1" aria-x><button>q" ></button></narrative-figure><narrative-figure src="lock.svg"')(SOURCE)) }],
+    ["the same in prose", "FORMA-S001", /<button> is not allowed/, inSection('<p title=a"><button>x</button>" ></p>')],
+    ["a quote inside an attribute name", "FORMA-S001", /<button> is not allowed/, inSection('<p a"><button>x</button>"></p>')],
+    ["a second attribute straight after a quoted value", "FORMA-S003", /'b' is not an attribute/, inSection('<p title="a"b="><button>x</button>"></p>')],
+    ["a forwarded attribute name with a quote in it", "FORMA-S003", /may not be set/, withAttributes('aria-x"y')],
+    ["a forwarded attribute name with a bracket in it", "FORMA-S003", /may not be set/, withAttributes("aria-x<b")],
+    ["a no-break space used as a separator in a tag", "FORMA-S001", /is not allowed/, inSection("<p\u00a0onclick=x>y</p>")],
+    ["an end tag with words after its name still ends the element", "FORMA-S001", /<button> is not allowed/, inSection("<p>a</p x><button>b</button>")]
+  ]), []);
+  // A quoted value may still hold a bracket.
+  const built = compile(inSection('<p title="a > b">Fine</p>'));
+  assert.equal(built.code, 0, built.text);
+  assert.match(readFileSync(path.join(built.dir, "out/index.html"), "utf8"), /<p title="a > b">Fine<\/p>/);
+});
+
 // Found by rendering a strict page: the build did not bring the images its pages show.
 test("the build carries the images a page shows, and verification holds them", () => {
   const verify = dir => run(dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict");

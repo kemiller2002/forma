@@ -50,8 +50,10 @@ let private elementAttributes =
 /// composition that is not a control accepts none. A layout claim or a Forma attribute comes only from a
 /// library body.
 let private invocationAttribute (c: Composition) (name: string) =
-    name = "id" || name = "hidden" || name = "slot" || name.StartsWith "aria-"
-    || (c.Accepts.Contains name && name.StartsWith "data-" && not (name.StartsWith "data-forma-") && not (name.StartsWith "data-layout-"))
+    // A forwarded name is written into the page as it stands, so it is held to plain letters, digits and hyphens.
+    let plain = name |> Seq.forall (fun ch -> Char.IsAsciiLetterOrDigit ch || ch = '-')
+    name = "id" || name = "hidden" || name = "slot" || (plain && name.StartsWith "aria-")
+    || (plain && c.Accepts.Contains name && name.StartsWith "data-" && not (name.StartsWith "data-forma-") && not (name.StartsWith "data-layout-"))
 
 /// `Only`: inside a structural element (a table, a row, a list), the only elements that may come next.
 /// `InLink`: inside a link, where a browser will not nest another.

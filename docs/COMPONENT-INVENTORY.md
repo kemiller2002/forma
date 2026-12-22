@@ -118,7 +118,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Cluster | `<forma-cluster>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | generic only | stack, command-group, status-lozenge, switcher |
 | Container | `<forma-container>` | Layout primitives | implemented | complete | 5 | 1 | yes | yes | yes | container-fill.spec.mjs, round-4-defects.spec.mjs | measure, section, marketing-shell, prose |
 | Form row | `<forma-form-row>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | text-field, date-time-field, grid, stack, validation-message |
-| Frame | `<forma-frame>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | workflow-package.test.mjs | grid, diagram, image-choice |
+| Frame | `<forma-frame>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | workflow-package.test.mjs, strict-editorial.spec.mjs | grid, diagram, image-choice |
 | Grid | `<forma-grid>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | generic only | responsive-grid, mosaic, dashboard-grid, card-grid, character-grid |
 | Landmark region | `<forma-landmark-region>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | workspace-shell, navigation-shell, site-header, alert |
 | Measure | `<forma-measure>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | prose, container, stack |

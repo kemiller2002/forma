@@ -1,0 +1,7 @@
+<editorial-narrative lang="en" title="T" summary="S" description="D">
+<narrative-section heading="H">
+<p>A link <a href="javascript&colon;alert(2)">one</a> and <a href="jav&Tab;ascript:alert(3)">two</a>.</p>
+<blockquote cite="javascript&colon;alert(4)"><p>q</p></blockquote>
+</narrative-section>
+<narrative-closing><p>end</p></narrative-closing>
+</editorial-narrative>

@@ -46,7 +46,8 @@ type private Token =
     | Note of string
     | Decl of string
 
-let private isSpace (c: char) = Char.IsWhiteSpace c
+/// HTML's white space and no other: a no-break space does not separate a tag name from an attribute.
+let private isSpace (c: char) = c = ' ' || c = '\t' || c = '\n' || c = '\r' || c = '\012'
 
 let private indexFrom (s: string) (needle: string) (start: int) =
     let i = s.IndexOf(needle, start, StringComparison.OrdinalIgnoreCase)
@@ -77,17 +78,30 @@ let rec private attrs (s: string) (i: int) (stop: int) (acc: (string * string op
         else
             attrs s afterName stop ((name, None) :: acc)
 
-/// The end of a start tag: the first `>` outside a quoted attribute value.
+/// Where a browser's tokenizer stands inside a start tag.
+type private TagState = TagName | BeforeAttr | AttrName | AfterAttrName | BeforeValue | Quoted of char | Unquoted
+
+/// The end of a start tag, as a browser finds it. A quote opens a value only straight after `=`; anywhere
+/// else it is an ordinary character, and the first `>` outside a quoted value ends the tag. Treating every
+/// quote as opening a value let `<x aria-a=1" aria-x><button>q" >` hide a button inside an attribute name
+/// (adversarial trial of 2026-12-22, second round).
 let private tagEnd (s: string) (i: int) =
-    let rec go k quote =
+    let rec go k state =
         if k >= s.Length then s.Length
         else
-            match quote, s.[k] with
-            | None, '>' -> k
-            | None, ('"' | '\'' as q) -> go (k + 1) (Some q)
-            | Some q, c when c = q -> go (k + 1) None
-            | _ -> go (k + 1) quote
-    go i None
+            match state, s.[k] with
+            | Quoted q, c when c = q -> go (k + 1) BeforeAttr
+            | Quoted _, _ -> go (k + 1) state
+            | _, '>' -> k
+            | (TagName | AttrName | Unquoted), c when isSpace c -> go (k + 1) (if state = AttrName then AfterAttrName else BeforeAttr)
+            | (TagName | AttrName | AfterAttrName | BeforeAttr), '/' -> go (k + 1) BeforeAttr
+            | (AttrName | AfterAttrName), '=' -> go (k + 1) BeforeValue
+            | (BeforeAttr | AfterAttrName | BeforeValue), c when isSpace c -> go (k + 1) state
+            | BeforeValue, ('"' | '\'' as q) -> go (k + 1) (Quoted q)
+            | BeforeValue, _ -> go (k + 1) Unquoted
+            | (BeforeAttr | AfterAttrName), _ -> go (k + 1) AttrName
+            | _ -> go (k + 1) state
+    go (i + 1) TagName
 
 let private tokenize (s: string) : Token list =
     let rec go (i: int) (acc: Token list) =
@@ -114,8 +128,10 @@ let private tokenize (s: string) : Token list =
             go (min s.Length (e + 1)) (Decl(s.Substring(i, min s.Length (e + 1) - i)) :: acc)
         elif i + 1 < s.Length && s.[i + 1] = '/' then
             let e = indexFrom s ">" i
-            go (min s.Length (e + 1)) (End(s.Substring(i + 2, e - i - 2).Trim().ToLowerInvariant()) :: acc)
-        elif i + 1 < s.Length && Char.IsLetter s.[i + 1] then
+            // An end tag's name stops at white space or a slash, as a browser's does; the rest is ignored.
+            let nameEnd = scan s (i + 2) e (fun c -> isSpace c || c = '/')
+            go (min s.Length (e + 1)) (End(s.Substring(i + 2, nameEnd - i - 2).ToLowerInvariant()) :: acc)
+        elif i + 1 < s.Length && Char.IsAsciiLetter s.[i + 1] then
             let gt = tagEnd s i
             let nameEnd = scan s (i + 1) gt (fun c -> isSpace c || c = '/')
             let name = s.Substring(i + 1, nameEnd - i - 1).ToLowerInvariant()

@@ -83,16 +83,21 @@ The existing rules still apply to the compiled page: the family contract (FORMA-
 
 ## Evidence
 
-`tests/strict-profile.test.mjs`: one strict page compiles and verifies, and 57 adversarial cases are each refused by the rule written for them. Markup passed through a parameter is written as text. The compatibility tests run unchanged.
+`tests/strict-profile.test.mjs`: one strict page compiles and verifies, and more than 90 adversarial cases are each refused by the rule written for them. Markup passed through a parameter is written as text. The compatibility tests run unchanged.
 
 **Independent trials, 2026-12-22** (`experiments/strict/trials-2026-12-22/REPORT.md`). Three independent agents attacked the first version. All three found a real bypass: markup hidden behind a comment a browser ends earlier than the tool did; hand-written pages with an extension other than lowercase `.html`; approved compositions placed outside the governed document. All three are fixed, with a regression test each, and three by-design allowances they flagged were tightened.
+
+**Second round, 2026-12-22** (`experiments/strict/trials-2026-12-22/ROUND-2.md`). Three more independent agents attacked the fixed tool through its HTML reader, each comparing against the tree a real Chromium builds. All three again found a bypass: a button hidden in an attribute name behind a stray quote; `javascript:` links spelled with character references; nesting past the depth at which Chromium flattens a tree. All are fixed with regression tests, along with seven differences that gave no bypass.
+
+**Rendered, 2026-12-22** (`tests/browser/strict-editorial.spec.mjs`). Two strict pages, the default brand and a second brand with long words, a long link, Greek text, a four-column table and preformatted lines, are loaded as built with Forma's stylesheets and held to the family's rendered invariants at 320, 390, 768 and 1280px: one claim, one title, no sideways scroll, a column within 65 characters, regions in source order, media inside the column with its caption below, no escaped, clipped or split text, every image loaded, focus order equal to source order, no axe violation; and at 200% text with contrast in Chromium. The first run failed on three defects, each fixed in Forma's library or compiler, not in the page.
 
 ## What this does not do
 
 - It does not detect that a page looks like a component. It enforces a grammar of structure and origin.
 - It is not an HTML sanitizer.
-- One round of independent trials has been run and each found a bypass. The fixes have not themselves been attacked by an independent tester, and the hand-written HTML reader is the likeliest place for another difference from a browser.
-- One library, four compositions. Sectioned forms, navigation and application patterns have none.
+- Two rounds of independent trials have been run and every trial found a bypass. The second round's fixes have not themselves been attacked. The reader was compared with Chromium only. Until a round finds nothing, treat a strict result as strong evidence, not as a guarantee.
+- One library, six compositions. Sectioned forms, navigation and application patterns have none.
 - Library approval is a digest in the policy. There is no approver, expiry or revocation record for a library yet, as presentation extensions have.
-- No rendered check, second brand or cross-browser run of a strict page; no consumer build, CI gate or Studio export uses it (FCR-R129, R131, R132).
+- A link or image may point at any `https` host; the policy restricts schemes, not origins.
+- No consumer build, CI gate or Studio export uses it (FCR-R129, R131, R132).
 - An agent with write access to the compiler, registry, policy or pipeline can defeat it.
