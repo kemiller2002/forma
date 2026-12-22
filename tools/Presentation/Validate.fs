@@ -26,7 +26,9 @@ type private Scope =
       InLabel: bool
       Conditional: bool
       /// Field names of the enclosing data-each list.
-      Fields: Set<string> }
+      Fields: Set<string>
+      /// True inside a data-each template: Limen resolves keys there against the item only.
+      InItem: bool }
 
 type private Document =
     { Ids: Map<string, int>
@@ -170,7 +172,12 @@ let private limenFindings (ctx: Context) (scope: Scope) (el: Element) : Diagnost
             let unknown (kind: string) (name: string) (known: Set<string>) =
                 finding "FORMA-P034" Error el.Origin scope.Path limen (sprintf "%s '%s' is not in the view contract." kind name) "Use a declared name, or add it to the application's view contract with the engine change that provides it."
                 |> withAlternatives (known |> Set.toList |> List.filter (fun (k: string) -> k.Contains(name: string) || name.Contains k) |> List.truncate 6)
-            let keys = Set.union view.Scalars scope.Fields
+            // Inside a list item Limen reads the item's fields only: a page-level key there throws (text, attribute) or is silently false (data-if).
+            let keys = if scope.InItem then scope.Fields else view.Scalars
+            let outOfScope (name: string) =
+                finding "FORMA-P035" Error el.Origin scope.Path limen (sprintf "Projection key '%s' is a page-level key used inside a list item, where only the item's fields exist. Under Limen a text or attribute binding to it stops the page and a data-if on it is never true." name) "Move the element outside the data-each template, or have the engine provide the value as a field of each item."
+                |> withAlternatives (scope.Fields |> Set.toList |> List.filter (fun (k: string) -> k.Contains(name: string) || name.Contains k) |> List.truncate 6)
+            let key (value: string) = if scope.InItem && view.Scalars.Contains value then [ outOfScope value ] else [ unknown "Projection key" value keys ]
             el.Attrs
             |> List.collect (fun (name, value) ->
                 let value = defaultArg value ""
@@ -181,8 +188,8 @@ let private limenFindings (ctx: Context) (scope: Scope) (el: Element) : Diagnost
                     match attr "data-each" el |> Option.bind (fun list -> Map.tryFind list view.Lists) with
                     | Some fields when not (fields.Contains value) -> [ unknown "Field" value fields ]
                     | _ -> []
-                | "data-text" | "data-if" when not (keys.Contains value) -> [ unknown "Projection key" value keys ]
-                | n when n.StartsWith "data-bind-" && not (keys.Contains value) -> [ unknown "Projection key" value keys ]
+                | "data-text" | "data-if" when not (keys.Contains value) -> key value
+                | n when n.StartsWith "data-bind-" && not (keys.Contains value) -> key value
                 | _ -> [])
     placement @ keyed @ singleRoot @ references
 
@@ -287,11 +294,11 @@ let rec private walk (ctx: Context) (doc: Document) (scope: Scope) (el: Element)
     let here = { scope with Path = (if scope.Path = "" then segment el else scope.Path + " > " + segment el) }
     let own =
         classFindings ctx here el roots @ attributeFindings ctx here el roots @ limenFindings ctx here el @ assetFindings ctx here el @ semanticFindings doc here el
-    let fields =
+    let fields, inItem =
         match attr "data-each" el, ctx.Policy.View with
-        | Some list, Some view -> Map.tryFind list view.Lists |> Option.defaultValue Set.empty
-        | _ -> here.Fields
-    let inner = { here with Roots = roots; InForm = here.InForm || el.Tag = "form"; InLabel = here.InLabel || el.Tag = "label"; Conditional = here.Conditional || (el.Tag = "template" && has "data-if" el); Fields = fields }
+        | Some list, Some view -> (Map.tryFind list view.Lists |> Option.defaultValue Set.empty), true
+        | _ -> here.Fields, here.InItem
+    let inner = { here with Roots = roots; InForm = here.InForm || el.Tag = "form"; InLabel = here.InLabel || el.Tag = "label"; Conditional = here.Conditional || (el.Tag = "template" && has "data-if" el); Fields = fields; InItem = inItem }
     own @ (childElements el |> List.collect (walk ctx doc inner))
 
 let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
@@ -300,7 +307,7 @@ let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
     let doc =
         { Ids = all |> List.choose (attr "id") |> List.countBy id |> Map.ofList
           LabelTargets = all |> List.filter (fun e -> e.Tag = "label") |> List.choose (attr "for") |> Set.ofList }
-    let scope = { Path = ""; Roots = Set.empty; InForm = false; InLabel = false; Conditional = false; Fields = Set.empty }
+    let scope = { Path = ""; Roots = Set.empty; InForm = false; InLabel = false; Conditional = false; Fields = Set.empty; InItem = false }
     let unverified =
         match ctx.Policy.View, all |> List.tryFind (fun e -> e.Attrs |> List.exists (fun (n, _) -> n = "data-event" || n = "data-text" || n = "data-if" || n = "data-each" || n.StartsWith "data-bind-")) with
         | None, Some first ->
