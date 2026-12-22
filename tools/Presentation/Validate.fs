@@ -41,9 +41,19 @@ let private safeSchemes = set [ "http"; "https"; "mailto"; "tel" ]
 let private forbiddenBindings = set [ "style"; "srcdoc"; "srcset"; "imagesrcset"; "ping"; "is"; "http-equiv"; "attributename" ]
 let private referenceAttributes = [ "for"; "aria-labelledby"; "aria-describedby"; "aria-controls"; "popovertarget"; "commandfor"; "list" ]
 
+/// The scheme a browser would act on. A browser decodes character references before it reads the URL, and
+/// drops tabs, newlines and other controls; judging the raw text let "java&#x73;cript:" and
+/// "javascript&colon;" through (adversarial trial of 2026-12-22). A reference this decoder does not know,
+/// standing before the path, could decode to anything, so it is reported as a scheme of its own, which no
+/// policy allows.
 let private scheme (url: string) =
-    let trimmed = url.Trim().ToLowerInvariant() |> String.filter (fun c -> c > ' ')
+    let decoded = match System.Net.WebUtility.HtmlDecode url with | null -> "" | text -> text
+    let trimmed = decoded.Trim().ToLowerInvariant() |> String.filter (fun c -> c > ' ' && c <> '\u00a0' && not (Char.IsControl c))
+    // Not cut at '#': a numeric reference contains one.
+    let head = match trimmed.IndexOfAny [| '/'; '?' |] with | -1 -> trimmed | i -> trimmed.Substring(0, i)
+    let undecoded = System.Text.RegularExpressions.Regex.IsMatch(head, "&#?[a-z0-9]+;?")
     match trimmed.IndexOf ':' with
+    | _ when undecoded -> Some "character-reference"
     | -1 -> None
     | i when trimmed.Substring(0, i) |> Seq.forall (fun c -> Char.IsLetterOrDigit c || c = '+' || c = '-' || c = '.') -> Some(trimmed.Substring(0, i))
     | _ -> None

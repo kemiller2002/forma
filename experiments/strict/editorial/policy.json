@@ -8,10 +8,19 @@
   "libraries": [
     {
       "href": "../../../compositions/editorial-narrative.forma",
-      "sha256": "1430dce13670b63caf2d0745bbdd3296ae124d184cc74c73c650259e26f43b65"
+      "sha256": "624cacf2ab3d6a98eeab353e5661f3c6a02205bbe3977b2c4a15ee115f85ee10"
     }
   ],
-  "stylesheets": [],
+  "stylesheets": [
+    {
+      "href": "../../../../dist/all.css",
+      "sha256": "8f4954d85dd9568885af1b60dc3b6466c83061e0fcb549936ba0fdecd1aec177"
+    },
+    {
+      "href": "../../../../dist/brands/example-harbor.css",
+      "sha256": "723899f7c0c4ea846bf0b457b7e0326e25dab4749784561bd1db536c2761525e"
+    }
+  ],
   "scripts": [],
   "exceptions": []
 }

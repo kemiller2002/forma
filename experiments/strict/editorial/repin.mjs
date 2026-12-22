@@ -16,9 +16,11 @@ const policy = {
   profile: "forma-strict-source/1",
   registry: { forma: JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).version, sha256: sha(registry) },
   libraries: [{ href: library, sha256: sha(path.join(here, library)) }],
-  stylesheets: [], scripts: [], exceptions: []
+  // The pages link Forma's built stylesheets where the repository's test server serves them.
+  stylesheets: ["all.css", "brands/example-harbor.css"].map(file => ({ href: `../../../../dist/${file}`, sha256: sha(path.join(root, "dist", file)) })),
+  scripts: [], exceptions: []
 };
 writeFileSync(path.join(here, "policy.json"), `${JSON.stringify(policy, null, 2)}\n`);
 const tool = (...args) => execFileSync("dotnet", [path.join(root, "tools/Presentation/bin/Release/net10.0/forma-presentation.dll"), ...args, "--registry", registry, "--policy", "policy.json"], { cwd: here, stdio: "inherit" });
-tool("compile", "source/index.forma", "--out", "out");
+tool("compile", "source/index.forma", "source/harbor.forma", "--out", "out");
 tool("verify", "--manifest", "out/forma.build.json", "--profile", "strict");

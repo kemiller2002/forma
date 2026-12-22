@@ -1,0 +1,21 @@
+<editorial-narrative lang="en" brand="example-harbor" title="Hafenbehördenzuständigkeitsverordnung: how one long word governs a small harbour" summary="A second brand, long words, long links and translated text, to see what the reading column does with them." description="A stress page for the editorial narrative.">
+<narrative-section heading="Eine Überschrift mit einem Donaudampfschifffahrtsgesellschaftskapitän darin">
+<p>The harbour master's office publishes its rules at <a href="https://example.org/harbour/regulations/2026/consolidated/section-14/subsection-3/paragraph-b/annex-ii/berthing-and-mooring-requirements-for-vessels-over-twelve-metres">https://example.org/harbour/regulations/2026/consolidated/section-14/subsection-3/paragraph-b/annex-ii/berthing-and-mooring-requirements-for-vessels-over-twelve-metres</a>, and nobody has ever typed that address by hand.</p>
+<p>Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz is a real word. So is <code>harbour_master_berth_allocation_override_token_2026</code>, in its way.</p>
+<h3>Πίνακας παλιρροιών και αγκυροβολίων</h3>
+<p>Οι παλίρροιες καταγράφονται δύο φορές την ημέρα από το λιμεναρχείο, και τα αποτελέσματα αναρτώνται στον πίνακα ανακοινώσεων δίπλα στην αποβάθρα.</p>
+<narrative-table id="berths" caption="Berths by quay, with the longest vessel each can take"><thead><tr><th scope="col">Quay</th><th scope="col">Berths</th><th scope="col">Longest vessel (m)</th><th scope="col">Harbour master's note</th></tr></thead><tbody><tr><td>North breakwater</td><td>14</td><td>32.5</td><td>Closed in north-easterly gales above force eight</td></tr><tr><td>Fish quay</td><td>9</td><td>18</td><td>Landing only between 04:00 and 09:00</td></tr><tr><td>Old slip</td><td>3</td><td>9.5</td><td>Dries at low water</td></tr></tbody></narrative-table>
+<h4>Signals</h4>
+<ol><li>One long blast: a vessel is leaving its berth.</li><li>Two short blasts: <strong>keep clear of the fairway</strong>.</li><li>Three short blasts followed by one long: the harbour is closed to all traffic until further notice from the harbour master's office.</li></ol>
+<narrative-figure src="depth.svg" alt="Chart of the harbour entrance" caption="The entrance at low water, with the dredged channel marked: a caption long enough to wrap onto several lines on a small screen."></narrative-figure>
+</narrative-section>
+<narrative-figure src="depth.svg" alt="The fish quay at dawn" caption="The fish quay."></narrative-figure>
+<narrative-section heading="Fees">
+<p>Fees are set each <time datetime="2026-04-01">April</time> and published in the <cite>Harbour Gazette</cite>.</p>
+<blockquote><p>No vessel shall lie alongside for more than fourteen tides without the written leave of the harbour master.</p></blockquote>
+<dl><dt>Visitor</dt><dd>Per metre, per night.</dd><dt>Resident</dt><dd>Per metre, per year, payable in advance.</dd></dl>
+<narrative-code id="notice" caption="The notice board, as posted">NORTH BREAKWATER ....... 14 berths ....... max 32.5 m ....... closed NE force 8+
+FISH QUAY .............. 9 berths ........ max 18 m ......... landing 04:00 to 09:00</narrative-code>
+</narrative-section>
+<narrative-closing><p>Sources: the consolidated harbour regulations, 2026. <small>Translations are illustrative.</small></p></narrative-closing>
+</editorial-narrative>

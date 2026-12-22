@@ -202,7 +202,39 @@ let private compileSource (ctx: Context) (library: Library) (path: string) : str
     let html = (if isDocument then "<!doctype html>\n" else "") + (write nodes).Trim() + "\n"
     html, expansion @ (validate ctx nodes |> List.map located)
 
-let private manifestJson (ctx: Context) (libraries: string list) (root: string) (compiled: (string * string * string) list) : JsonNode =
+/// Pure. The image files a page shows from beside itself: relative addresses with no scheme, as written.
+let rec private localImages (nodes: Node list) : string list =
+    nodes
+    |> List.collect (function
+        | Element e ->
+            let own =
+                if e.Tag <> "img" then []
+                else
+                    e.Attrs
+                    |> List.choose (function | "src", Some(value: string) -> Some value | _ -> None)
+                    |> List.filter (fun value -> not (value.Contains ':') && not (value.StartsWith "/") && not (value.StartsWith "#") && not (value.Contains '&'))
+                    |> List.map (fun value -> (value.Split([| '?'; '#' |]).[0]).Replace('\\', '/'))
+                    |> List.filter ((<>) "")
+            own @ localImages e.Children
+        | _ -> [])
+
+/// The images a compiled page needs, each with the file it comes from, and a finding for each that the build
+/// cannot carry. A page that shows an image the build did not bring is a broken page (found by rendering one).
+let private pageAssets (source: string) (html: string) : (string * string) list * Diagnostic list =
+    let folder = Path.GetDirectoryName(Path.GetFullPath source) |> Option.ofObj |> Option.defaultValue "."
+    let judged =
+        localImages (parse source html)
+        |> List.distinct
+        |> List.map (fun name ->
+            let file = Path.GetFullPath(Path.Combine(folder, name))
+            if name.Split('/') |> Array.contains ".." || not (file.StartsWith(folder + string Path.DirectorySeparatorChar)) then
+                Choice2Of2(finding "FORMA-P047" Error (origin source) "" "forma.build-manifest/1" (sprintf "The image '%s' lies outside the page's own directory, so the build cannot carry it." name) "Keep the image beside the page source, or give a full https address.")
+            elif not (File.Exists file) then
+                Choice2Of2(finding "FORMA-P047" Error (origin source) "" "forma.build-manifest/1" (sprintf "The page shows the image '%s', and there is no such file beside its source." name) "Add the file beside the page source, or correct the address.")
+            else Choice1Of2(name, file))
+    judged |> List.choose (function Choice1Of2 asset -> Some asset | _ -> None), judged |> List.choose (function Choice2Of2 d -> Some d | _ -> None)
+
+let private manifestJson (ctx: Context) (libraries: string list) (root: string) (assets: (string * string) list) (compiled: (string * string * string) list) : JsonNode =
     let entry (path: string) (digest: string) =
         let o = JsonObject()
         o.["path"] <- JsonValue.Create(path.Replace('\\', '/'))
@@ -219,6 +251,7 @@ let private manifestJson (ctx: Context) (libraries: string list) (root: string) 
     o.["libraries"] <- entries (libraries |> List.map (fun l -> entry (Path.GetRelativePath(root, l)) (sha256File l)))
     o.["sources"] <- entries (compiled |> List.map (fun (source, _, _) -> entry (Path.GetRelativePath(root, source)) (sha256File source)))
     o.["outputs"] <- entries (compiled |> List.map (fun (_, output, html) -> entry output (sha256 html)))
+    o.["assets"] <- entries (assets |> List.map (fun (name, file) -> entry name (sha256File file)))
     o
 
 let private outputName (source: string) = (Path.GetFileNameWithoutExtension(source: string) |> string) + ".html"
@@ -238,7 +271,15 @@ let private runCompile (args: Args) : int =
             |> List.groupBy outputName
             |> List.filter (fun (_, sources) -> sources.Length > 1)
             |> List.map (fun (name, sources) -> finding "FORMA-P046" Error (origin sources.[1]) "" "forma.build-manifest/1" (sprintf "%s would all be written to '%s'." (String.concat ", " sources) name) "Give each source a distinct file name.")
-        let findings = pins @ libraryFindings @ collisions @ (compiled |> List.collect (snd >> snd))
+        let carried = compiled |> List.map (fun (source, (html, _)) -> pageAssets source html)
+        let assets = carried |> List.collect fst |> List.distinct
+        // One name, two different files: one page would show the other's image.
+        let clashes =
+            assets
+            |> List.groupBy fst
+            |> List.filter (fun (_, files) -> files.Length > 1)
+            |> List.map (fun (name, files) -> finding "FORMA-P046" Error (origin (snd files.[1])) "" "forma.build-manifest/1" (sprintf "%s would all be written to '%s'." (files |> List.map snd |> String.concat ", ") name) "Give each image a distinct name.")
+        let findings = pins @ libraryFindings @ collisions @ clashes @ (compiled |> List.collect (snd >> snd)) @ (carried |> List.collect snd)
         if hasErrors findings then
             // Fail closed: nothing is written, and a previous output directory is left untouched.
             emit args findings |> ignore
@@ -250,7 +291,11 @@ let private runCompile (args: Args) : int =
             Directory.CreateDirectory staging |> ignore
             let outputs = compiled |> List.map (fun (source, (html, _)) -> source, outputName source, html)
             outputs |> List.iter (fun (_, name, html) -> File.WriteAllText(Path.Combine(staging, name), html))
-            File.WriteAllText(Path.Combine(staging, "forma.build.json"), writeJson (manifestJson ctx libraries (Directory.GetCurrentDirectory()) outputs) + "\n")
+            assets |> List.iter (fun (name, file) ->
+                let target = Path.Combine(staging, name)
+                Directory.CreateDirectory(Path.GetDirectoryName target |> Option.ofObj |> Option.defaultValue staging) |> ignore
+                File.Copy(file, target, true))
+            File.WriteAllText(Path.Combine(staging, "forma.build.json"), writeJson (manifestJson ctx libraries (Directory.GetCurrentDirectory()) assets outputs) + "\n")
             // Keep assets a previous build or install placed beside the pages.
             if Directory.Exists outDir then
                 Directory.GetFileSystemEntries outDir
@@ -307,6 +352,14 @@ let private runVerify (args: Args) : int =
                        elif File.ReadAllText output <> html || recorded <> Some(sha256 html) then
                            [ tamper output "The generated page differs from a clean rebuild of its source." "Generated HTML is never edited by hand; change the source and rebuild." ]
                        else []))
+        // An image the build carried is part of the page: it must still be the file the build copied.
+        let assets =
+            (match manifest.["assets"] with | null -> [] | _ -> entries "assets")
+            |> List.collect (fun (name, digest) ->
+                let file = Path.Combine(outDir, name)
+                if not (File.Exists file) then [ tamper file "An image the build carried is missing." "Rebuild." ]
+                elif sha256File file <> digest then [ tamper file "An image changed after the build." "Change the image beside the page source and rebuild." ]
+                else [])
         let expected = entries "outputs" |> List.map fst |> Set.ofList
         // A manifest that names no page proves nothing about the directory it sits in.
         let empty =
@@ -315,7 +368,7 @@ let private runVerify (args: Args) : int =
             pagesIn outDir
             |> List.filter (fun path -> not (expected.Contains(Path.GetRelativePath(outDir, path).Replace('\\', '/'))))
             |> List.map (fun path -> finding "FORMA-P043" Error (origin path) "" "forma.build-manifest/1" "This page was not produced by the build." "Pages reach deployment only through the compiler. Remove it or add its source.")
-        emit args (pins @ libraryTamper @ libraryFindings @ pinsMatch @ empty @ rebuilt @ foreign)
+        emit args (pins @ libraryTamper @ libraryFindings @ pinsMatch @ empty @ rebuilt @ assets @ foreign)
     | _ -> eprintfn "%s" usage; 2
 
 let private runRegistry (args: Args) : int =

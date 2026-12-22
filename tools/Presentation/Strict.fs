@@ -14,9 +14,13 @@ let profile = "forma-strict-source/1"
 
 /// Phrasing: words and their emphasis. A link here is a prose link; it can carry no binding, so it cannot be an action.
 let private text = set [ "a"; "abbr"; "b"; "br"; "cite"; "code"; "em"; "i"; "kbd"; "q"; "s"; "small"; "strong"; "sub"; "sup"; "time" ]
-let private blocks = set [ "p"; "ul"; "ol"; "li"; "dl"; "dt"; "dd"; "blockquote"; "pre"; "hr" ]
+/// No bare <pre>: a line that cannot wrap makes the page scroll sideways (measured, 467px at 320px wide). A
+/// library offers preformatted text through a composition that bounds it, as Forma's code sample does.
+let private blocks = set [ "p"; "ul"; "ol"; "li"; "dl"; "dt"; "dd"; "blockquote"; "hr" ]
 let private subheadings = set [ "h3"; "h4"; "h5"; "h6" ]
 let private table = set [ "table"; "caption"; "thead"; "tbody"; "tfoot"; "tr"; "th"; "td" ]
+/// The rows of a table whose <table> the composition supplies, so that it can bound and label it.
+let private rows = set [ "thead"; "tbody"; "tfoot"; "tr"; "th"; "td" ]
 
 /// Slot grammars a composition may declare on <slot content="...">, and the native elements each admits.
 let grammars : Map<string, Set<string>> =
@@ -24,6 +28,7 @@ let grammars : Map<string, Set<string>> =
           "prose", Set.union text blocks
           "subheadings", subheadings
           "table", table
+          "rows", rows
           "components", Set.empty ]
 
 /// Elements whose children are phrasing only, whatever the slot admits.
@@ -48,10 +53,38 @@ let private invocationAttribute (c: Composition) (name: string) =
     name = "id" || name = "hidden" || name = "slot" || name.StartsWith "aria-"
     || (c.Accepts.Contains name && name.StartsWith "data-" && not (name.StartsWith "data-forma-") && not (name.StartsWith "data-layout-"))
 
-type private Grammar = { Tokens: Set<string>; Slot: string; Allow: Set<string> option }
+/// `Only`: inside a structural element (a table, a row, a list), the only elements that may come next.
+/// `InLink`: inside a link, where a browser will not nest another.
+type private Grammar = { Tokens: Set<string>; Slot: string; Allow: Set<string> option; Only: Set<string> option; InLink: bool }
 
-let private admits (g: Grammar) = g.Tokens |> Set.toList |> List.choose (fun t -> Map.tryFind t grammars) |> Set.unionMany
-let private phrasingOnly (g: Grammar) = { g with Tokens = Set.intersect g.Tokens (set [ "text"; "prose" ]) |> (fun kept -> if kept.IsEmpty then Set.empty else set [ "text" ]) }
+/// What a structural element holds, and nothing else: no words, no compositions. A browser moves anything
+/// else out of a table to before it, and unwraps a cell or item that has no proper parent, so the tree it
+/// builds would not be the tree that was judged (adversarial trial of 2026-12-22, second round).
+let private structure : Map<string, Set<string>> =
+    Map [ "table", set [ "caption"; "thead"; "tbody"; "tfoot"; "tr" ]
+          "thead", set [ "tr" ]; "tbody", set [ "tr" ]; "tfoot", set [ "tr" ]
+          "tr", set [ "th"; "td" ]
+          "ul", set [ "li" ]; "ol", set [ "li" ]
+          "dl", set [ "dt"; "dd" ] ]
+
+/// Elements that exist only inside their structural parent. A slot that takes rows stands inside a table the
+/// composition supplies, so rows and row groups may open it.
+let private inner (g: Grammar) =
+    Set.union (set [ "caption"; "th"; "td"; "li"; "dt"; "dd" ]) (if g.Tokens.Contains "rows" then Set.empty else set [ "thead"; "tbody"; "tfoot"; "tr" ])
+
+/// HTML's own white space. Trim() also drops a no-break space, which a browser keeps as content.
+let private blank (text: string) = text |> Seq.forall (fun c -> c = ' ' || c = '\t' || c = '\n' || c = '\r' || c = '\012')
+
+/// Chromium flattens a tree at 512 levels, so deeper source is rebuilt differently from how it was judged.
+/// No page needs a fraction of that.
+let private deepest = 32
+
+let private admits (g: Grammar) =
+    match g.Only with
+    | Some only -> only
+    | None -> Set.difference (g.Tokens |> Set.toList |> List.choose (fun t -> Map.tryFind t grammars) |> Set.unionMany) (inner g)
+/// An admitted element that holds words holds words and their emphasis, whatever else its slot takes.
+let private phrasingOnly (g: Grammar) = { g with Tokens = set [ "text" ]; Only = None }
 let private tokensOf (declared: string) = declared.Split(' ', StringSplitOptions.RemoveEmptyEntries) |> Set.ofArray
 let private describe (g: Grammar) = if g.Tokens.IsEmpty then "nothing" else g.Tokens |> Set.toList |> String.concat ", "
 
@@ -82,18 +115,21 @@ let rec private judge (library: Library) (grammar: Grammar option) (path: string
     let where = match grammar with | None -> "at the top of a strict page" | Some g -> sprintf "in %s, which admits %s" g.Slot (describe g)
     match node with
     | Comment _ | Doctype _ -> []
-    | Text t when t.Trim() = "" -> []
+    | Text t when blank t -> []
     | Text _ ->
         (match grammar with
-         | Some g when g.Tokens.Contains "text" || g.Tokens.Contains "prose" -> []
+         | Some g when g.Only.IsNone && (g.Tokens.Contains "text" || g.Tokens.Contains "prose") -> []
          | _ ->
              [ report "FORMA-S001" parent path (sprintf "Loose text is not allowed %s." where) "Put the words in a composition parameter or in a slot that takes prose." ])
+    | Element e when (path.Split " > ").Length > deepest ->
+        [ report "FORMA-S001" e.Origin path (sprintf "<%s> is nested more than %d levels deep." e.Tag deepest) "Flatten the content. A browser rebuilds a very deep tree differently from how it was written." ]
     | Element e ->
         match Map.tryFind e.Tag library with
         | Some c ->
             let allowedHere =
                 match grammar with
                 | None -> []
+                | Some { Only = Some _; Slot = slot } -> [ report "FORMA-S001" e.Origin path (sprintf "<%s> is a composition, and %s holds only its own structure." e.Tag slot) "Put the composition beside the table or list, or inside a cell or item that takes it." ]
                 | Some { Tokens = tokens; Allow = Some allowed; Slot = slot } when tokens.Contains "components" && not (allowed.Contains e.Tag) ->
                     [ report "FORMA-S001" e.Origin path (sprintf "<%s> is not a composition %s takes." e.Tag slot) "Use one of the compositions the slot lists." |> withAlternatives (Set.toList allowed) ]
                 | Some g when g.Tokens.Contains "components" -> []
@@ -106,7 +142,7 @@ let rec private judge (library: Library) (grammar: Grammar option) (path: string
                     report "FORMA-S003" e.Origin path (sprintf "'%s' may not be set on <%s> in a strict page." n e.Tag)
                         "A layout claim, a class or a Forma attribute comes only from the approved library. Use a declared parameter."
                     |> withAlternatives (c.Params |> List.map fst))
-            let slotGrammar (name: string) = { Allow = Map.tryFind name c.SlotAllow; Tokens = Map.tryFind name c.SlotContent |> Option.map tokensOf |> Option.defaultValue Set.empty; Slot = (if name = "" then sprintf "the content of <%s>" c.Name else sprintf "slot '%s' of <%s>" name c.Name) }
+            let slotGrammar (name: string) = { Only = None; InLink = false; Allow = Map.tryFind name c.SlotAllow; Tokens = Map.tryFind name c.SlotContent |> Option.map tokensOf |> Option.defaultValue Set.empty; Slot = (if name = "" then sprintf "the content of <%s>" c.Name else sprintf "slot '%s' of <%s>" name c.Name) }
             let children =
                 e.Children
                 |> List.collect (fun child ->
@@ -119,6 +155,8 @@ let rec private judge (library: Library) (grammar: Grammar option) (path: string
             allowedHere @ attributes @ children
         | None ->
             match grammar with
+            | Some g when e.Tag = "a" && g.InLink ->
+                [ report "FORMA-S001" e.Origin path "A link may not stand inside a link." "End the first link before the second begins." ]
             | Some g when (admits g).Contains e.Tag ->
                 let allowed = Set.union globalAttributes (Map.tryFind e.Tag elementAttributes |> Option.defaultValue Set.empty)
                 let attributes =
@@ -128,7 +166,12 @@ let rec private judge (library: Library) (grammar: Grammar option) (path: string
                         report "FORMA-S003" e.Origin path (sprintf "'%s' is not an attribute <%s> may carry in prose." n e.Tag)
                             "Prose carries words, not behaviour or styling. An action, a binding, a class or a role comes from a composition."
                         |> withAlternatives (Set.toList allowed))
-                let inner = if phrasingParents.Contains e.Tag then phrasingOnly g else g
+                let inner =
+                    match Map.tryFind e.Tag structure with
+                    | Some kids -> { g with Only = Some kids }
+                    | None when phrasingParents.Contains e.Tag -> phrasingOnly g
+                    | None -> { g with Only = None }
+                let inner = { inner with InLink = g.InLink || e.Tag = "a" }
                 attributes @ (e.Children |> List.collect (judge library (Some { inner with Slot = sprintf "<%s> in %s" e.Tag g.Slot }) (path + " > " + e.Tag) e.Origin))
             | _ ->
                 [ report "FORMA-S001" e.Origin path (sprintf "<%s> is not allowed %s." e.Tag where)

@@ -33,6 +33,8 @@ const workspace = ({ source = SOURCE, library = LIBRARY, pinned = library, profi
     ...(profile ? { libraries: [{ href: "library.forma", sha256: sha(pinned) }] } : {}),
     stylesheets: [], scripts: [], exceptions: []
   }));
+  // The images the fixture shows, beside its source, as the compiler requires.
+  ["depth.svg", "lock.svg"].forEach(name => writeFileSync(path.join(dir, name), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 5"/>'));
   Object.entries(extra).forEach(([name, text]) => writeFileSync(path.join(dir, name), text));
   return dir;
 };
@@ -54,7 +56,7 @@ test("a strict editorial page compiles, claims its family from the library, and 
   assert.equal(built.profile, STRICT);
   const html = readFileSync(path.join(built.dir, "out/index.html"), "utf8");
   assert.match(html, /data-layout-id="LAY-EDITORIAL-NARRATIVE" data-layout-version="1"/);
-  assert.match(html, /<table><caption>Depth by lock<\/caption>/, "a content table is kept where the slot admits it");
+  assert.match(html, /<div class="forma-table-region" role="region" aria-labelledby="depth-by-lock" tabindex="0"><table class="forma-table"><caption id="depth-by-lock">Depth by lock<\/caption>/, "a table is Forma's bounded, labelled table");
   assert.equal(JSON.parse(readFileSync(path.join(built.dir, "out/forma.build.json"), "utf8")).profile, STRICT);
   const verified = run(built.dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict");
   assert.deepEqual([verified.code, verified.ids, verified.profile], [0, [], STRICT], verified.text);
@@ -135,6 +137,89 @@ test("prose cannot be turned into a control or styled", () => {
     ["an inline handler", "FORMA-S003", /'onclick' is not an attribute/, withAttribute('onclick="go()"')],
     ["a tab stop on a paragraph", "FORMA-S003", /'tabindex' is not an attribute <p> may carry/, { source: replace("<p>Depth was taken", '<p tabindex="0">Depth was taken')(SOURCE) }]
   ]), []);
+});
+
+// Found by rendering a strict page (tests/browser/strict-editorial.spec.mjs): a bare table split words that fit,
+// and a bare preformatted line made the page scroll sideways. Both now come only through a composition.
+test("tables and preformatted text come through compositions that bound them", () => {
+  const inSection = text => ({ source: replace("<h3>Depth</h3>", `<h3>Depth</h3>${text}`)(SOURCE) });
+  assert.deepEqual(refused([
+    ["a bare table in a section", "FORMA-S001", /<table> is not allowed/, inSection("<table><tr><td>x</td></tr></table>")],
+    ["a bare preformatted block", "FORMA-S001", /<pre> is not allowed/, inSection("<pre>a    b</pre>")],
+    ["words between a table's rows", "FORMA-S001", /Loose text is not allowed/, { source: replace("<tbody>", "<tbody>stray words")(SOURCE) }],
+    ["a paragraph among a table's rows", "FORMA-S001", /<p> is not allowed/, { source: replace("<tbody>", "<tbody><p>x</p>")(SOURCE) }],
+    ["a block inside preformatted text", "FORMA-S001", /<p> is not allowed/, inSection('<narrative-code id="c" caption="c"><p>x</p></narrative-code>')]
+  ]), []);
+  const built = compile(inSection('<narrative-code id="notice" caption="Notice">UPPER   2.1\nLOWER   1.8</narrative-code>'));
+  assert.equal(built.code, 0, built.text);
+  assert.match(readFileSync(path.join(built.dir, "out/index.html"), "utf8"), /<pre class="forma-code" tabindex="0" role="region" aria-labelledby="notice"><code>UPPER   2\.1\nLOWER   1\.8<\/code><\/pre>/);
+});
+
+// Found by the second independent trial of 2026-12-22: a browser rebuilds some trees. It flattens one deeper
+// than 512 levels, moves anything that is not table structure out of a table, unwraps a cell or item with no
+// proper parent, and will not nest a link in a link. The judged tree must be the tree a browser builds.
+test("source a browser would rebuild differently is refused", () => {
+  const at = "<h3>Depth</h3>";
+  const inSection = text => ({ source: replace(at, `${at}${text}`)(SOURCE) });
+  const inRows = text => ({ source: replace("<tbody>", `<tbody>${text}`)(SOURCE) });
+  assert.deepEqual(refused([
+    ["nesting 506 levels deep", "FORMA-S001", /nested more than 32 levels deep/, inSection(`${"<blockquote>".repeat(506)}<p>x</p>${"</blockquote>".repeat(506)}`)],
+    ["a paragraph directly in a row", "FORMA-S001", /<p> is not allowed/, inRows("<tr><p>x</p><td>y</td></tr>")],
+    ["a link directly in a row group", "FORMA-S001", /<a> is not allowed/, inRows('<a href="https://example.org/">x</a>')],
+    ["a composition among rows", "FORMA-S001", /holds only its own structure/, inRows('<narrative-figure src="depth.svg" alt="a" caption="c"></narrative-figure>')],
+    ["a cell with no row", "FORMA-S001", /<td> is not allowed/, inRows("<td>x</td>")],
+    ["a cell in a section", "FORMA-S001", /<td> is not allowed/, inSection("<td>x</td>")],
+    ["a row in a section", "FORMA-S001", /<tr> is not allowed/, inSection("<tr><td>x</td></tr>")],
+    ["a list item with no list", "FORMA-S001", /<li> is not allowed/, inSection("<li>x</li>")],
+    ["words directly in a list", "FORMA-S001", /Loose text is not allowed/, inSection("<ul>words<li>x</li></ul>")],
+    ["a paragraph directly in a list", "FORMA-S001", /<p> is not allowed/, inSection("<ul><p>x</p></ul>")],
+    ["a term with no description list", "FORMA-S001", /<dt> is not allowed/, inSection("<dt>x</dt>")],
+    ["a link inside a link", "FORMA-S001", /may not stand inside a link/, inSection('<p><a href="https://example.org/1">x<b><a href="https://example.org/2">y</a></b>z</a></p>')],
+    ["a no-break space between regions", "FORMA-S001", /Loose text is not allowed/, { source: replace("</narrative-section>", "</narrative-section>\u00a0")(SOURCE) }]
+  ]), []);
+  // Ordinary nesting is untouched: a list in a list, a paragraph in an item, a quotation in a quotation.
+  const built = compile(inSection("<ul><li><p>One</p><ul><li>Inner</li></ul></li></ul><blockquote><blockquote><p>Twice</p></blockquote></blockquote><dl><dt>T</dt><dd><p>D</p></dd></dl>"));
+  assert.equal(built.code, 0, built.text);
+});
+
+// Found by rendering a strict page: the build did not bring the images its pages show.
+test("the build carries the images a page shows, and verification holds them", () => {
+  const verify = dir => run(dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict");
+  const built = compile();
+  assert.equal(built.code, 0, built.text);
+  const manifest = JSON.parse(readFileSync(path.join(built.dir, "out/forma.build.json"), "utf8"));
+  assert.deepEqual(manifest.assets.map(asset => asset.path).sort(), ["depth.svg", "lock.svg"]);
+  assert.equal(readFileSync(path.join(built.dir, "out/lock.svg"), "utf8"), readFileSync(path.join(built.dir, "lock.svg"), "utf8"));
+  assert.equal(verify(built.dir).code, 0);
+  writeFileSync(path.join(built.dir, "out/lock.svg"), "<svg xmlns='http://www.w3.org/2000/svg'><script>1</script></svg>");
+  const swapped = verify(built.dir);
+  assert.ok(swapped.ids.includes("FORMA-P042") && /image changed after the build/.test(swapped.text), swapped.text);
+  assert.deepEqual(refused([
+    ["an image that is not there", "FORMA-P047", /no such file beside its source/, { source: replace('src="lock.svg"', 'src="missing.svg"')(SOURCE) }],
+    ["an image outside the page's directory", "FORMA-P047", /outside the page's own directory/, { source: replace('src="lock.svg"', 'src="../lock.svg"')(SOURCE) }]
+  ]), []);
+});
+
+// Found by the second independent trial of 2026-12-22: the scheme was read from the raw attribute text, and a
+// browser decodes character references first.
+test("a link's scheme is judged as a browser reads it, character references decoded", () => {
+  const link = '<a href="https://example.org/survey">';
+  const href = value => ({ source: replace(link, `<a href="${value}">`)(SOURCE) });
+  assert.deepEqual(refused([
+    ["a numeric reference in the scheme", "FORMA-P008", /not allowed/, href("java&#x73;cript:alert(1)")],
+    ["a decimal reference in the scheme", "FORMA-P008", /not allowed/, href("&#106;avascript:alert(1)")],
+    ["&colon; for the colon", "FORMA-P008", /not allowed/, href("javascript&colon;alert(1)")],
+    ["&Tab; inside the scheme", "FORMA-P008", /not allowed/, href("jav&Tab;ascript:alert(1)")],
+    ["&NewLine; inside the scheme", "FORMA-P008", /not allowed/, href("jav&NewLine;ascript:alert(1)")],
+    ["a numeric tab inside the scheme", "FORMA-P008", /not allowed/, href("jav&#x09;ascript:alert(1)")],
+    ["a control character before the scheme", "FORMA-P008", /not allowed/, href("&#x01;javascript:alert(1)")],
+    ["a reference without its semicolon", "FORMA-P008", /not allowed/, href("java&#x73cript:alert(1)")],
+    ["the same through a composition parameter", "FORMA-P008", /not allowed/, { source: replace('src="lock.svg"', 'src="java&#x73;cript:alert(1)"')(SOURCE) }],
+    ["the same on a quotation's source", "FORMA-P008", /not allowed/, { source: replace('cite="https://example.org/diary"', 'cite="javascript&colon;alert(1)"')(SOURCE) }]
+  ]), []);
+  // An ordinary address with an ampersand in its query is still a link.
+  const built = compile(href("https://example.org/search?q=canal&amp;year=1894"));
+  assert.equal(built.code, 0, built.text);
 });
 
 test("a layout claim cannot be added by hand or left out", () => {

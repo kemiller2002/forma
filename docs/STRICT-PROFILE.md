@@ -45,10 +45,13 @@ A composition declares what each slot takes with `<slot content="…">`. A slot 
 | Grammar | Admits | Why |
 | --- | --- | --- |
 | `text` | `a abbr b br cite code em i kbd q s small strong sub sup time` | Words and their emphasis |
-| `prose` | `text` and `p ul ol li dl dt dd blockquote pre hr` | Paragraphs and lists of words |
+| `prose` | `text` and `p ul ol li dl dt dd blockquote hr` | Paragraphs and lists of words. No bare `pre`: a line that cannot wrap made a page scroll sideways, so preformatted text comes through a composition that bounds it |
 | `subheadings` | `h3 h4 h5 h6` | Headings below the one the composition writes |
 | `table` | `table caption thead tbody tfoot tr th td` | A table of data, where the composition allows one |
+| `rows` | `thead tbody tfoot tr th td` | The rows of a table whose `<table>` the composition writes, so it can bound and label it |
 | `components` | Compositions only | Structure comes from the library |
+
+Structure is judged as a browser builds it. A table holds only a caption, row groups and rows; a row group only rows; a row only cells; a list only items; a description list only terms and descriptions. A cell, row, item or term stands only inside its parent. No words and no composition stand directly in a table, row or list. A link may not stand inside a link. Nesting stops at 32 levels. White space means HTML's white space: a no-break space is content.
 
 Never admitted as native elements, in any slot: `div`, `span`, `section`, `article`, `nav`, `header`, `footer`, `main`, `aside`, `form`, `input`, `button`, `select`, `textarea`, `label`, `details`, `dialog`, `img`, `h1`, `h2` and anything not listed above. These come from compositions.
 
@@ -71,6 +74,10 @@ A strict page is exactly one top-level composition, the layout. Nothing may stan
 | FORMA-S005 | A strict page with no layout claim, more than one, a claim with no version, or a claim not produced by a library |
 | FORMA-S006 | A library the policy does not pin, a pinned library that is missing or changed, a strict requirement against a permissive policy, an unknown profile |
 | FORMA-S007 | The compatibility checker offered as strict evidence, or a manifest built under another profile |
+
+| FORMA-P047 | A page that shows an image from beside itself when the file is missing, or lies outside the page's directory |
+
+The build carries each local image a page shows into the output and records its digest; `verify` refuses a carried image that is missing or changed (FORMA-P042). A link's scheme is judged as a browser reads it: character references are decoded and tabs, newlines and controls dropped before the scheme is read (FORMA-P008).
 
 The existing rules still apply to the compiled page: the family contract (FORMA-P060 to P067), the registry and policy rules, and the manifest rules that refuse edited, foreign or stale output (FORMA-P042, P043).
 
