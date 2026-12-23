@@ -12,7 +12,7 @@ The pattern of rounds five to seven is the same each time: a rule that reads the
 - **An address is matched against a grammar, not repaired.** Under the strict profile an address is a fragment, a relative path, `http(s)://` with a named host, `mailto:` or `tel:`, with no space, control or invisible character anywhere.
 - **Every element has its own end tag,** an end tag is its name alone, and tag names are ASCII.
 
-What held: the character-reference decoder (1,000,000 accepted cases across nine runs, no difference in three browsers); the judged tree against the browsers'; the backslash fix; the forged two-source manifest that round six left untested (refused, exit 3); scheme hiding (4,575 obfuscations, none reached a scheme outside the allowed four); the raster signature checks; a contract sweep of 1,551 accepted pages.
+What held: the character-reference decoder (694,708 accepted cases across nine runs, no difference in three browsers); the judged tree against the browsers'; the backslash fix; the forged two-source manifest that round six left untested (refused, exit 3); scheme hiding (4,575 obfuscations, none reached a scheme outside the allowed four); the raster signature checks; a contract sweep of 1,551 accepted pages.
 
 | Trial | Finding | Fix | Rule |
 | --- | --- | --- | --- |
