@@ -133,7 +133,7 @@ let private compileSource (ctx: Context) (library: Library) (path: string) : str
         else []
     // Strict: the source is judged against the slot grammars before expansion, and the expanded page must
     // carry one layout claim that a library produced. The expanded page is validated either way.
-    let expansion = if isStrict ctx then Strict.sourceFindings path library source @ Strict.claimFindings path nodes @ ((Strict.addressFindings path nodes @ Strict.addressFindings path source) |> List.distinctBy (fun d -> d.Id, d.Message)) @ malformed @ expansion else expansion
+    let expansion = if isStrict ctx then Strict.sourceFindings path library source @ Strict.claimFindings path nodes @ ((Strict.addressFindings path nodes @ Strict.addressFindings path source) |> List.distinctBy (fun d -> d.Id, d.Message, d.Line, d.Column)) @ malformed @ expansion else expansion
     let nodes = assetElements ctx.Policy nodes |> List.filter (function Text t when t.Trim() = "" -> false | _ -> true)
     let located (d: Diagnostic) = d
     let isDocument = nodes |> List.exists (function Element e -> e.Tag = "html" | _ -> false)

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, renameSync, symlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { LIBRARY, compile, dll, registry, run } from "./strict-profile.shared.mjs";
+import { LIBRARY, SOURCE, compile, dll, refused, registry, replace, run } from "./strict-profile.shared.mjs";
 
 const verify = (dir, manifest = "out/forma.build.json") => run(dir, "verify", "--manifest", manifest, "--profile", "strict");
 const raw = (dir, ...args) => spawnSync("dotnet", [dll, ...args, "--registry", registry, "--policy", "policy.json"], { cwd: dir, encoding: "utf8" });
@@ -60,4 +60,15 @@ test("a library is bounded as a source is", () => {
     const result = raw(dir, "compile", "index.forma", "--out", "out2");
     assert.ok(result.status !== 0 && !/Stack overflow|   at /.test(result.stderr), result.stderr.slice(0, 300));
   });
+});
+
+// Ninth round (experiments/strict/trials-2026-12-22/ROUND-9.md).
+test("an image names a file, and every fault is reported where it is", () => {
+  const figure = src => ({ source: SOURCE.replace(/(<narrative-figure[^>]*\ssrc=")[^"]*"/, `$1${src}"`) });
+  assert.deepEqual(refused([
+    ["an image that is a fragment", "FORMA-P008", /names no file/, figure("#x")],
+    ["an image that is only a query", "FORMA-P008", /names no file/, figure("?x")]
+  ]), []);
+  const twice = compile({ source: replace("<h3>Depth</h3>", '<h3>Depth</h3><p><a href="/a">one</a></p>\n<p><a href="/a">two</a></p>')(SOURCE) });
+  assert.equal(twice.diagnostics.filter(d => d.id === "FORMA-P008" && /begins with/.test(d.message)).length, 2, twice.text);
 });

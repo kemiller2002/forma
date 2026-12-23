@@ -259,10 +259,13 @@ let private addressFault (image: bool) (raw: string) : string option =
     elif value.StartsWith "/" then Some "begins with '/', a path from the site's root, which the build cannot vouch for; write a relative path"
     elif value.Contains ":~:" then Some "holds ':~:', which a browser reads as a directive, not as part of the address"
     elif image && value.StartsWith("http:", StringComparison.OrdinalIgnoreCase) then Some "is an http address, which a page served over https does not load in every browser; write https"
+    // An image is a file: `src="#x"` named none, so nothing was carried and every browser showed a broken
+    // image (ninth round).
+    elif image && (value = "" || value.StartsWith "#" || value.StartsWith "?") then Some "names no file, so there is no image to carry or show"
     elif relative || web then None
     elif image then Some "is not a file beside the page or a plain https address, so no browser can show it as an image"
     elif mail || phone then None
-    else Some "is not a fragment, a relative path, a plain http(s) address with a named host, or a mail or telephone address"
+    else Some "is not a fragment, a relative path, a plain http(s) address with a named host (ASCII letters, digits and hyphens; no IP address, user name or underscore), or a mail or telephone address. A file name that holds a colon is written ./name"
 
 /// Pure. Every address and id on the page as written, against the grammar above.
 let addressFindings (file: string) (expanded: Node list) : Diagnostic list =
@@ -270,7 +273,7 @@ let addressFindings (file: string) (expanded: Node list) : Diagnostic list =
     |> List.collect (function Element e -> e :: descendants e | _ -> [])
     |> List.collect (fun e ->
         (e.Attrs |> List.choose (fun (n, v) -> match n, v with | ("href" | "src" | "cite"), Some v -> addressFault (n = "src") v |> Option.map (fun why -> n, v, why) | _ -> None)
-         |> List.map (fun (n, v, why) -> finding "FORMA-P008" Error e.Origin e.Tag profile (sprintf "The address in %s=\"%s\" %s." n v why) "Write the address plainly: https://host/path, a relative path, #id, mailto: or tel:."))
+         |> List.map (fun (n, v, why) -> finding "FORMA-P008" Error e.Origin e.Tag profile (sprintf "The address in %s=\"%s\" %s." n v why) (if n = "src" then "Name an image file beside the page source, or write https://host/path." else "Write the address plainly: https://host/path, a relative path, #id, mailto: or tel:.")))
         @ (match attr "id" e with
            | Some id when id.Contains ":~:" -> [ finding "FORMA-P022" Error e.Origin e.Tag profile (sprintf "id '%s' holds ':~:', where a browser cuts a fragment." id) "Use a plain id." ]
            // An id is something a link can name: one the address grammar refuses could be written and never reached.
