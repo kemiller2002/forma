@@ -4,7 +4,7 @@
   "repository": "echelon-design-system",
   "actor": "claude-code",
   "startedAt": "2026-09-22T05:56:29.390Z",
-  "updatedAt": "2026-12-21T13:35:35.000Z",
+  "updatedAt": "2026-12-21T17:20:59.000Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -4611,6 +4611,178 @@
       ],
       "completedAt": "2026-12-21T13:35:35.000Z",
       "conclusion": "Bounded scope passes: sign-in, loading and failed-start states compile from Forma source with no local CSS and render under the Limen 0.9.1 kernel with a stand-in engine; 10 of 10 bypass attempts refused. HelixNote unchanged; real engine, Firefox and WebKit not run."
+    },
+    {
+      "id": "WI-0087",
+      "type": "task",
+      "state": "active",
+      "semanticState": "active",
+      "evidence": [],
+      "updatedAt": "2026-12-21T14:40:59.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261221T144100023Z-05916c69"
+      ],
+      "latestCheckpoint": {
+        "id": "bb848c739327230a63d4f9f0",
+        "recordedAt": "2026-12-21T16:56:04.000Z",
+        "executionId": "EXE-20261221T144100023Z-05916c69",
+        "repository": "echelon-design-system",
+        "branch": "claude/relaxed-johnson-wkgogn",
+        "commit": "e25decf4b171017e82fa48282aceb2bfe1117759",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma"
+        },
+        "remoteBranch": "claude/relaxed-johnson-wkgogn",
+        "remoteCommit": "e25decf4b171017e82fa48282aceb2bfe1117759",
+        "summary": "Round 3 scored: 1 of 10 passes with gaps, 9 fail; visual diversity not shown. Owner direction: a substitution is a Forma gap to fix. Five Forma defects fixed (WI-0094). Missing components captured as WI-0095.",
+        "nextAction": "Start WI-0095: add missing components in priority order, then retest on fresh briefs",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      }
+    },
+    {
+      "id": "WI-0088",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tools/Presentation/Program.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/presentation.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-12-21T16:11:57.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261221T161156348Z-320f7908"
+      ],
+      "completedAt": "2026-12-21T16:11:57.000Z",
+      "conclusion": "check reports FORMA-P045 for a missing input; test added"
+    },
+    {
+      "id": "WI-0091",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tools/presentation-registry/hooks.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/presentation.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-12-21T16:12:01.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261221T161200692Z-5102dd4c"
+      ],
+      "completedAt": "2026-12-21T16:12:01.000Z",
+      "conclusion": "Native-element attribute hooks added to the registry; primary variant legal on button; test added"
+    },
+    {
+      "id": "WI-0092",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tools/Presentation/Validate.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/presentation.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-12-21T16:12:05.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261221T161204518Z-5ce10d31"
+      ],
+      "completedAt": "2026-12-21T16:12:05.000Z",
+      "conclusion": "Cause confirmed by probe; FORMA-P025 warning added; Limen itself unchanged (not in scope)"
+    },
+    {
+      "id": "WI-0093",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/marketing/components.css"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/card-app-contrast.spec.mjs"
+        }
+      ],
+      "updatedAt": "2026-12-21T16:12:09.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261221T161208585Z-bca01e13"
+      ],
+      "completedAt": "2026-12-21T16:12:09.000Z",
+      "conclusion": "Card paragraphs re-paired with the card tone; browser test added"
+    },
+    {
+      "id": "WI-0094",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/styles/foundations.css"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/round-3-defects.spec.mjs"
+        }
+      ],
+      "updatedAt": "2026-12-21T16:55:30.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261221T163207188Z-b5db52b1"
+      ],
+      "completedAt": "2026-12-21T16:55:30.000Z",
+      "conclusion": "Five defects fixed in foundations.css, components.css and marketing/layouts.css. Six new browser tests fail on 1.6.0 and pass now. Chromium: 1,554 of 1,579 browser tests passed in a full run that hit the time limit; the workflow and affected specs were then run separately and passed (172 passed, 1 skipped, after the final change). Unit suites css, marketing, design, presentation, motion, package pass. WebKit and Firefox not run locally. Seven round-3 pages re-rendered against the fixed CSS show no page overflow."
+    },
+    {
+      "id": "WI-0095",
+      "type": "task",
+      "state": "active",
+      "semanticState": "active",
+      "evidence": [],
+      "updatedAt": "2026-12-21T17:20:59.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261221T172100257Z-b76aca32"
+      ],
+      "latestCheckpoint": {
+        "id": "b3ea6d75551f55009d3f2c41",
+        "recordedAt": "2026-12-23T13:08:30.000Z",
+        "executionId": "EXE-20261221T172100257Z-b76aca32",
+        "repository": "echelon-design-system",
+        "branch": "claude/relaxed-johnson-wkgogn",
+        "commit": "0322ccd7214b7cf893d8b1ad729bd063e54c6596",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma"
+        },
+        "remoteBranch": "claude/relaxed-johnson-wkgogn",
+        "remoteCommit": "0322ccd7214b7cf893d8b1ad729bd063e54c6596",
+        "summary": "Readiness decision recorded as Simplify (DF-FORMA-2026-0007, owner's words). Sectioned form gained field messages and a submission outcome through the library; three Forma defects found by rendering and fixed (when-invalid cascade, select message, layout first/last for several members). Checker suite 111 pass, package 29, conformance 1036 pass locally, form browser specs pass in three engines.",
+        "nextAction": "Bounded consumer qualification pilots under the remaining gates; owner to pick the first consumer.",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      }
     }
   ]
 }

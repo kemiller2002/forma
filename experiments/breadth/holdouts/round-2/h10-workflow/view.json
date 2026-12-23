@@ -1,0 +1,60 @@
+{
+  "view": {
+    "workflowName": "text",
+    "saveState": "text",
+    "problemSummary": "text",
+    "hasProblems": "boolean",
+    "cannotPublish": "boolean",
+    "publishReason": "text",
+    "empty": "boolean",
+    "hasNodes": "boolean",
+    "nodes": {
+      "list": {
+        "ndId": "text",
+        "ndNumber": "text",
+        "ndKind": "text",
+        "ndTitle": "text",
+        "ndSummary": "text",
+        "ndNext": "text",
+        "ndSelected": "boolean",
+        "ndInvalid": "boolean",
+        "ndProblem": "text"
+      }
+    },
+    "cannotMoveUp": "boolean",
+    "cannotMoveDown": "boolean",
+    "cannotDelete": "boolean",
+    "cannotUndo": "boolean",
+    "cannotRedo": "boolean",
+    "hasSelection": "boolean",
+    "noSelection": "boolean",
+    "kinds": {
+      "list": {
+        "kdId": "text",
+        "kdLabel": "text"
+      }
+    },
+    "sName": "text",
+    "sKind": "text",
+    "sAssignee": "text",
+    "sWait": "text",
+    "sNotify": "boolean",
+    "sNameInvalid": "boolean",
+    "sNameError": "text",
+    "dirty": "boolean",
+    "clean": "boolean",
+    "announcement": "text"
+  },
+  "events": {
+    "flow:publish": {},
+    "flow:add": {},
+    "flow:up": {},
+    "flow:down": {},
+    "flow:delete": {},
+    "flow:undo": {},
+    "flow:redo": {},
+    "flow:select": {},
+    "flow:save": {},
+    "flow:discard": {}
+  }
+}

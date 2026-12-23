@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workflow editor</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body data-forma-type="application">
+    <div class="forma-app-shell">
+      <a class="forma-skip-link" href="#workflow-main">Skip to main content</a>
+
+      <section class="forma-app-shell__alerts" aria-label="Announcements" aria-live="polite">
+        <p data-text="announcement"></p>
+      </section>
+
+      <main class="forma-app-shell__main" id="workflow-main" tabindex="-1">
+        <div class="forma-stack">
+          <header>
+            <div class="forma-stack">
+            <h1 data-text="workflowName"></h1>
+            <p data-text="saveState"></p>
+            <p data-text="problemSummary" data-bind-hidden="hasProblems"></p>
+            <template data-if="hasProblems">
+              <p class="forma-inline-message" data-forma-status="warning" data-text="problemSummary"></p>
+            </template>
+            <div class="forma-actions">
+              <button type="button" class="forma-button" data-forma-variant="primary" data-event="flow:publish" data-bind-disabled="cannotPublish" aria-describedby="publish-reason">Publish</button>
+              <p id="publish-reason" data-text="publishReason"></p>
+            </div>
+            </div>
+          </header>
+            <section class="forma-command-group" aria-labelledby="edit-workflow-title">
+              <h2 class="forma-command-group__label" id="edit-workflow-title">Edit workflow</h2>
+              <div class="forma-command-group__commands" role="toolbar" aria-labelledby="edit-workflow-title">
+                <button type="button" data-event="flow:add">Add step</button>
+                <button type="button" data-event="flow:up" data-bind-disabled="cannotMoveUp">Move up</button>
+                <button type="button" data-event="flow:down" data-bind-disabled="cannotMoveDown">Move down</button>
+                <button type="button" class="forma-button" data-forma-variant="destructive" data-event="flow:delete" data-bind-disabled="cannotDelete">Delete step</button>
+                <button type="button" data-event="flow:undo" data-bind-disabled="cannotUndo">Undo</button>
+                <button type="button" data-event="flow:redo" data-bind-disabled="cannotRedo">Redo</button>
+              </div>
+            </section>
+
+          <template data-if="hasNodes">
+              <fieldset class="forma-choice-group">
+                <legend class="forma-choice-group__legend"><span class="forma-visually-hidden">Workflow steps</span></legend>
+                  <ol class="forma-timeline">
+                    <template data-each="nodes" data-key="ndId">
+                      <li class="forma-timeline__item" data-bind-aria-current="ndSelected">
+                        <div class="forma-timeline__marker" aria-hidden="true"></div>
+                        <div class="forma-timeline__content">
+                          <label class="forma-choice">
+                            <input type="radio" name="selected-step" data-bind-value="ndId" data-bind-checked="ndSelected" data-event="flow:select">
+                            <span class="forma-choice__content">
+                              <span><span data-text="ndNumber"></span> <span data-text="ndKind"></span></span>
+                              <strong data-text="ndTitle"></strong>
+                              <span data-text="ndSummary"></span>
+                            </span>
+                          </label>
+                          <p data-text="ndNext"></p>
+                          <template data-if="ndInvalid">
+                            <p class="forma-validation-message"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="ndProblem"></span></p>
+                          </template>
+                        </div>
+                      </li>
+                    </template>
+                  </ol>
+              </fieldset>
+          </template>
+
+          <template data-if="empty">
+              <section class="forma-empty-state" aria-labelledby="empty-flow-title">
+                <h2 id="empty-flow-title">This workflow has no steps.</h2>
+                <button type="button" data-event="flow:add">Add the first step</button>
+              </section>
+          </template>
+        </div>
+      </main>
+
+      <aside class="forma-app-shell__rail" aria-label="Step inspector">
+        <template data-if="noSelection">
+          <p>Select a step to edit it.</p>
+        </template>
+        <template data-if="hasSelection">
+            <form class="forma-form" data-event="flow:save" aria-labelledby="step-settings-title">
+              <h2 id="step-settings-title">Step settings</h2>
+
+              <div class="forma-field">
+                <label class="forma-field__label" for="step-name">Step name (required)</label>
+                <input type="text" id="step-name" name="step-name" required autocomplete="off" data-bind-value="sName" data-bind-aria-invalid="sNameInvalid" aria-describedby="step-name-error">
+                <template data-if="sNameInvalid">
+                  <p class="forma-validation-message" id="step-name-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="sNameError"></span></p>
+                </template>
+              </div>
+
+              <label class="forma-select-field">
+                <span class="forma-field__label">Kind</span>
+                <span class="forma-select" data-forma-motion-weight="standard">
+                  <select class="forma-select__input" name="step-kind" data-bind-value="sKind">
+                    <template data-each="kinds" data-key="kdId">
+                      <option data-bind-value="kdId" data-text="kdLabel"></option>
+                    </template>
+                  </select>
+                  <span class="forma-select__indicator" aria-hidden="true"></span>
+                </span>
+              </label>
+
+              <div class="forma-field">
+                <label class="forma-field__label" for="step-assignee">Assigned to</label>
+                <input type="text" id="step-assignee" name="step-assignee" autocomplete="off" data-bind-value="sAssignee">
+              </div>
+
+              <div class="forma-field">
+                <label class="forma-field__label" for="step-wait">Wait at most</label>
+                <span class="forma-field__description" id="step-wait-unit">hours</span>
+                <input type="number" id="step-wait" name="step-wait" min="0" step="1" inputmode="numeric" data-bind-value="sWait" aria-describedby="step-wait-unit">
+              </div>
+
+              <label class="forma-switch" data-forma-motion-weight="standard">
+                <input class="forma-switch__input" type="checkbox" role="switch" name="step-notify" value="enabled" data-bind-checked="sNotify">
+                <span class="forma-switch__track" aria-hidden="true"></span>
+                <span class="forma-switch__text">
+                  <span class="forma-switch__label">Notify the requester</span>
+                </span>
+              </label>
+
+              <div class="forma-actions">
+                <button type="submit" class="forma-button" data-forma-variant="primary" data-bind-disabled="clean">Save step</button>
+                <button type="button" data-event="flow:discard" data-bind-disabled="clean">Discard changes</button>
+              </div>
+            </form>
+        </template>
+      </aside>
+    </div>
+</body>
+</html>

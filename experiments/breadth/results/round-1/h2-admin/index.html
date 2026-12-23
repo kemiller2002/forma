@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Members</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body data-forma-type="dense">
+<div class="forma-app-shell">
+  <main class="forma-app-shell__main" id="main">
+    <div class="forma-stack">
+      <header>
+        <h1>Members</h1>
+        <p data-text="summary"></p>
+      </header>
+
+      <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+        <section class="forma-collection-toolbar" aria-label="Search and filter members">
+          <form class="forma-search forma-collection-toolbar__search" role="search" data-event="members:search">
+            <label class="forma-search__label" for="members-search">Search members</label>
+            <input id="members-search" name="query" type="search" autocomplete="off" data-bind-value="query" data-event="members:search" data-on="input">
+          </form>
+          <div class="forma-collection-toolbar__controls">
+            <label>Status
+              <select name="status" data-bind-value="status" data-event="members:filter">
+                <option value="All">All</option>
+                <option value="Active">Active</option>
+                <option value="Invited">Invited</option>
+                <option value="Suspended">Suspended</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+      <div class="forma-cluster" role="group" aria-label="Bulk actions">
+        <label class="forma-checkbox">
+          <input class="forma-checkbox__input" type="checkbox" name="select-all" data-bind-checked="allSelected" data-event="members:toggle-all">
+          <span class="forma-checkbox__box" aria-hidden="true"></span>
+          <span class="forma-checkbox__text">
+            <span class="forma-checkbox__label">Select all</span>
+          </span>
+        </label>
+        <p data-text="selectionSummary"></p>
+        <div class="forma-actions">
+          <button type="button" data-bind-disabled="noSelection" data-event="members:suspend">Suspend selected</button>
+          <button type="button" class="forma-button" data-forma-variant="destructive" data-bind-disabled="noSelection" data-event="members:remove">Remove selected</button>
+        </div>
+      </div>
+
+      <template data-if="loading">
+        <p class="forma-spinner" role="status">
+          <span class="forma-spinner__indicator" aria-hidden="true"></span>
+          <span class="forma-spinner__label">Loading members</span>
+        </p>
+      </template>
+
+      <template data-if="failed">
+        <div class="forma-alert" role="alert">
+          <div class="forma-alert__icon" aria-hidden="true">!</div>
+          <div>
+            <p data-text="failureMessage"></p>
+          </div>
+          <button type="button" data-event="members:retry">Try again</button>
+        </div>
+      </template>
+
+      <template data-if="empty">
+        <section class="forma-empty-state" aria-labelledby="members-empty-title">
+          <h2 id="members-empty-title">No members match</h2>
+          <button type="button" data-event="members:clear">Clear search</button>
+        </section>
+      </template>
+
+      <template data-if="ready">
+        <div class="forma-data-grid" role="region" tabindex="0" aria-label="Members">
+          <table>
+            <caption class="forma-visually-hidden">Members</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="forma-visually-hidden">Select</span></th>
+                <th scope="col" data-bind-aria-sort="sortName"><button type="button" data-event="members:sort-name">Name</button></th>
+                <th scope="col">Email</th>
+                <th scope="col" data-bind-aria-sort="sortRole"><button type="button" data-event="members:sort-role">Role</button></th>
+                <th scope="col" data-bind-aria-sort="sortStatus"><button type="button" data-event="members:sort-status">Status</button></th>
+                <th scope="col" data-bind-aria-sort="sortActive"><button type="button" data-event="members:sort-active">Last active</button></th>
+                <th scope="col"><span class="forma-visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <template data-each="members" data-key="id">
+              <tbody>
+                <tr>
+                  <td data-label="Select">
+                    <label class="forma-checkbox">
+                      <input class="forma-checkbox__input" type="checkbox" name="member" data-bind-value="id" data-bind-checked="selected" data-event="members:toggle">
+                      <span class="forma-checkbox__box" aria-hidden="true"></span>
+                      <span class="forma-checkbox__text forma-visually-hidden">
+                        <span class="forma-checkbox__label" data-text="name"></span>
+                      </span>
+                    </label>
+                  </td>
+                  <td data-label="Name" data-text="name"></td>
+                  <td data-label="Email" data-text="email"></td>
+                  <td data-label="Role" data-text="role"></td>
+                  <td data-label="Status"><span class="forma-status-lozenge" data-text="status"></span></td>
+                  <td data-label="Last active" data-text="lastActive"></td>
+                  <td data-label="Actions"><button type="button" data-bind-aria-expanded="expanded" data-event="members:detail">Details<span class="forma-visually-hidden">, <span data-text="name"></span></span></button></td>
+                </tr>
+                <template data-if="expanded">
+                  <tr>
+                    <td colspan="7" data-label="Details">
+                      <div class="forma-stack">
+                        <p data-text="joined"></p>
+                        <dl class="forma-key-value-list">
+                          <div><dt>Teams</dt><dd data-text="teams"></dd></div>
+                          <div><dt>Note</dt><dd data-text="note"></dd></div>
+                        </dl>
+                        <div class="forma-actions">
+                          <button type="button" data-event="members:reset">Reset password</button>
+                          <button type="button" data-event="members:edit-role">Edit role</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+            </template>
+          </table>
+        </div>
+      </template>
+        <nav class="forma-pagination" aria-label="Pagination">
+          <button type="button" data-bind-disabled="firstPage" data-event="members:previous">Previous</button>
+          <button type="button" data-bind-disabled="lastPage" data-event="members:next">Next</button>
+          <span class="forma-pagination__summary" data-text="pageSummary"></span>
+        </nav>
+    </div>
+  </main>
+</div>
+</body>
+</html>

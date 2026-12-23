@@ -1,0 +1,35 @@
+{
+  "schema": "forma.build-manifest/1",
+  "profile": "forma-strict-source/1",
+  "compiler": "0.1.0",
+  "forma": "2.0.0",
+  "registrySha256": "350524bf224d646640ab22065503f2ab061e89e4da369863793ef4e6f39ac95b",
+  "policySha256": "0e1c417a5213c8a1192911ed6ddf02648f4eb8f3dd5d915751dbfb037104ea55",
+  "libraries": [
+    {
+      "path": "../../../compositions/form-sectioned.forma",
+      "sha256": "48c05d0d9e8c9283c1203cabe6cda9b152865dd516cac0f36ded1dac5e67faae"
+    }
+  ],
+  "sources": [
+    {
+      "path": "source/index.forma",
+      "sha256": "32f69a29c2f59c93e3c40ed942786bc7ccb4506e717d7716b34a0f208795d8ee"
+    },
+    {
+      "path": "source/saved.forma",
+      "sha256": "4259216915395cc2df5a4e55764d03c061720ad796cdd219bf769ac83cba2dc9"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "index.html",
+      "sha256": "358b59c051906c2b89b9694b5b51a85d4dce46e15917d37929ac5cf678b9f950"
+    },
+    {
+      "path": "saved.html",
+      "sha256": "5cd38d3244e97042904ba2346070d741f5356b8ee5b45535f938ae29bf1f7b22"
+    }
+  ],
+  "assets": []
+}

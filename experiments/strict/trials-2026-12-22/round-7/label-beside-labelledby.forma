@@ -1,0 +1,5 @@
+<editorial-narrative lang="en" title="A label that is written and never read">
+<narrative-section heading="Survey" aria-labelledby="n" aria-label="This label is never read"><p id="n">Named by this paragraph</p></narrative-section>
+<narrative-figure src="lock.svg" alt="lock" caption="Caption" aria-label="Never read either" aria-labelledby="n"></narrative-figure>
+<narrative-closing aria-label="Colophon"><p>A footer inside an article is no landmark; the label names nothing.</p></narrative-closing>
+</editorial-narrative>

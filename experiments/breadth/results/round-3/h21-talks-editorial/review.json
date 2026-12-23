@@ -1,0 +1,161 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: reads like a well-made printed programme",
+   "verdict": "met",
+   "evidence": "Cream page, serif display headings, single rules and plain text blocks in every default screenshot give a printed-programme look."
+  },
+  {
+   "requirement": "Design intent: generous white space",
+   "verdict": "met",
+   "evidence": "Large margins above and between sections at 1280 and 320 in all five states."
+  },
+  {
+   "requirement": "Design intent: large serif headings with a clear scale from series title down to talk title",
+   "verdict": "met",
+   "evidence": "h1 hero title, h2 featured/section headings and h3 talk titles render in three clearly stepped serif sizes at 320 and 1280."
+  },
+  {
+   "requirement": "Design intent: featured talk is a lead story with big image and standfirst-like summary",
+   "verdict": "met",
+   "evidence": "forma-frame 3/2 image spans the full container above the h2, and fSummary is set as forma-lead, larger than the surrounding meta text."
+  },
+  {
+   "requirement": "Design intent: talks are a reading list in one main column, each with its summary in full, quiet rules between them",
+   "verdict": "met",
+   "evidence": "ol.forma-index in a narrow container shows each tkSummary untruncated with hairline rules between entries (programme and filtered, 320 and 1280)."
+  },
+  {
+   "requirement": "Design intent: unhurried; nothing boxed unless it must be",
+   "verdict": "met",
+   "evidence": "Only buttons, the select and the email input have borders; no cards or panels appear in any screenshot."
+  },
+  {
+   "requirement": "Page heading from seriesTitle and paragraph intro",
+   "verdict": "met",
+   "evidence": "h1.forma-hero__title data-text=seriesTitle and p.forma-lead data-text=intro render as 'Estuary Lectures, summer 2026' plus the intro."
+  },
+  {
+   "requirement": "Featured talk: fTitle, fSpeaker, fRole, fWhen, fPlace, fSummary",
+   "verdict": "met",
+   "evidence": "All six keys are bound with data-text and visible under the image in every state."
+  },
+  {
+   "requirement": "Featured image: fImage with alt fAlt, 1200 by 800",
+   "verdict": "met",
+   "evidence": "img has data-bind-src=fImage, data-bind-alt=fAlt, width=1200 height=800 inside a 3/2 frame and renders at both widths."
+  },
+  {
+   "requirement": "Featured 'Reserve a seat' sending talks:reserve-featured",
+   "verdict": "met",
+   "evidence": "Primary button with data-event=talks:reserve-featured is shown below the featured text."
+  },
+  {
+   "requirement": "'Theme': one choice from themes (thLabel, thSelected current, change sends talks:theme)",
+   "verdict": "met",
+   "evidence": "Labelled select with data-event=talks:theme and options from themes using data-bind-selected=thSelected; facts show theme=history / wildlife / all matching each state."
+  },
+  {
+   "requirement": "The sentence listSummary",
+   "verdict": "met",
+   "evidence": "p data-text=listSummary shows '6 talks', '2 talks on History' and '0 talks' under the select."
+  },
+  {
+   "requirement": "'All talks': one entry per talk with tkTitle, tkSpeaker, tkDate, tkTime, tkPlace, tkTheme, tkSummary, tkSeats",
+   "verdict": "met",
+   "evidence": "h2 'All talks' and a data-each=talks item binding all eight fields; six entries in programme and two in filtered are fully visible."
+  },
+  {
+   "requirement": "While tkOpen: 'Reserve a seat' (talks:reserve)",
+   "verdict": "met",
+   "evidence": "template data-if=tkOpen holds a button with data-event=talks:reserve, shown only on talks with seats left."
+  },
+  {
+   "requirement": "While tkFull: 'Join the waiting list' (talks:wait)",
+   "verdict": "met",
+   "evidence": "template data-if=tkFull holds a button with data-event=talks:wait, shown only on the two 'Full' talks."
+  },
+  {
+   "requirement": "Each action is named so that it is distinguishable from the others",
+   "verdict": "met",
+   "evidence": "Each list button carries a visually hidden ': <tkTitle>' suffix (listed in NOTES.md) and the featured button is plain 'Reserve a seat'."
+  },
+  {
+   "requirement": "While noTalks: 'No talks on this theme.' and 'Show all talks' (talks:all)",
+   "verdict": "met",
+   "evidence": "no-talks screenshots show the sentence and a button with data-event=talks:all, though a rule from the supposedly hidden empty list remains above it."
+  },
+  {
+   "requirement": "'Get the programme by email': form (talks:subscribe) with 'Email address' (subEmail) and 'Subscribe'",
+   "verdict": "met",
+   "evidence": "form data-event=talks:subscribe with a labelled email input data-bind-value=subEmail and a submit button; facts show subscribe-email=amara@kessel in subscribe-error."
+  },
+  {
+   "requirement": "Email invalid while subInvalid, with message subError",
+   "verdict": "met",
+   "evidence": "aria-invalid bound to subInvalid (facts list subscribe-email invalid only in subscribe-error) and forma-validation-message shows subError with a red input edge."
+  },
+  {
+   "requirement": "While subscribed, subscribedMessage replaces the form",
+   "verdict": "approximated silently",
+   "evidence": "In subscribed at 320, 1280 and forced-colors the email field and Subscribe button are still displayed with the thank-you message below them; NOTES.md only says the hiding 'relies on the engine', not that it fails."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "p role=status aria-live=polite data-text=announcement is present (visually hidden, which NOTES.md states)."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "Visible text is the brief's copy and state data; added texts (skip link, <title>, hidden ': title' suffix) are listed in NOTES.md, with only an aria-hidden '!' mark unlisted."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "At default sizes the page is a calm, convincing editorial programme with a clear heading scale, a strong lead image and quiet rules, and no horizontal overflow anywhere. It is let down by the subscribed state leaving the whole form on screen, a stray rule in the empty state, and at 200% text on 320 px by mid-word breaks in the h1 and h2, a truncated select value and a talk list that sits wider than the rest of the column. Meta text at 1280 is small and pale against the large headings."
+ },
+ "defectsSeen": [
+  "subscribed, 320 / 1280 / forced-colors-768: the email field and Subscribe button remain visible and the thank-you message sits directly under the button with no gap; data-bind-hidden on .forma-form does not hide it.",
+  "no-talks, 320 / 1280 / forced-colors-768: a horizontal rule (top border of the empty ol.forma-index, which data-bind-hidden does not remove) remains between '0 talks' and 'No talks on this theme.', with the sentence tight against it.",
+  "programme and subscribe-error, text200-320: h1 breaks mid-word ('Estuar/y Lectur/es, summe/r 2026').",
+  "subscribe-error, text200-320: h2 breaks mid-word ('Get the program/me by email') and the error message breaks 'name@exampl/e.org'.",
+  "programme, text200-320: the Theme select value is truncated to 'All them...'.",
+  "programme and subscribe-error, text200-320: talk-list buttons and entry rules extend to about x=310 while all other content ends at about x=285, so the list is misaligned with the column and nearly touches the viewport edge.",
+  "subscribe-error, text200-320: the entered email value is clipped in the input ('amara@kesse').",
+  "programme / filtered, 1280: date, place, seats and summary are set in small pale grey text (about 13 px) that reads weakly against the display headings.",
+  "all states, 1280: featured text block sits in a narrow measure at the left under a full-width image, leaving the right two thirds empty beneath the image."
+ ],
+ "substitutions": [
+  {
+   "wanted": "subscribedMessage replaces the form (form absent while subscribed)",
+   "used": "form kept in the DOM with data-bind-hidden=subscribed, which does not hide it under the real kernel, plus a data-if message",
+   "declared": false
+  },
+  {
+   "wanted": "talk list shown only when there are talks",
+   "used": "ol.forma-index kept in the DOM with data-bind-hidden=noTalks, leaving its top rule visible in the empty state",
+   "declared": false
+  },
+  {
+   "wanted": "reading list of talks with date and time together",
+   "used": "ol.forma-index (ordered index pattern) with tkTime as the index marker, separated from tkDate",
+   "declared": true
+  },
+  {
+   "wanted": "empty state for 'No talks on this theme.'",
+   "used": "plain forma-stack with a paragraph and button instead of forma-empty-state",
+   "declared": true
+  },
+  {
+   "wanted": "data-forma-type chosen for the editorial direction (marketing scale)",
+   "used": "attribute left unset because the checker accepts only accessible, application, dense",
+   "declared": true
+  },
+  {
+   "wanted": "a heading or label marking the featured section as the next talk",
+   "used": "the talk title itself as the section h2, no 'Next talk' label",
+   "declared": true
+  }
+ ]
+}

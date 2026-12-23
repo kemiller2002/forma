@@ -1,0 +1,24 @@
+{
+  "schema": "forma.diagnostics/1",
+  "tool": "forma-presentation 0.1.0",
+  "errors": 0,
+  "warnings": 1,
+  "diagnostics": [
+    {
+      "id": "FORMA-P012",
+      "severity": "warning",
+      "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout4/h27-tea//index.html",
+      "line": 98,
+      "column": 21,
+      "path": "html \u003E body \u003E div.forma-app-shell \u003E main.forma-app-shell__main \u003E div.forma-stack \u003E template \u003E section.forma-stack \u003E fieldset.forma-choice-group \u003E template \u003E label.forma-choice \u003E span.forma-choice__content \u003E span.forma-price",
+      "contract": "presentation-registry/forma@1.6.0#forma-price",
+      "message": "\u0027forma-price\u0027 is on \u003Cspan\u003E; canonical patterns use it on \u003Cp\u003E.",
+      "fix": "Check that the native semantics still match the pattern.",
+      "alternatives": [],
+      "examples": [
+        "patterns/price.html"
+      ],
+      "via": []
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lost property</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+  <a class="forma-skip-link" href="#items">Skip to items</a>
+  <main>
+    <div class="forma-container" data-forma-width="max">
+      <div class="forma-stack">
+        <h1>Lost property</h1>
+        <p data-text="summary"></p>
+
+        <section class="forma-collection-toolbar" aria-label="Search and filters">
+          <form class="forma-search forma-collection-toolbar__search" role="search" data-event="lost:search">
+            <label class="forma-search__label" for="query">Search by item or reference</label>
+            <div class="forma-search__control">
+              <input id="query" name="query" type="search" autocomplete="off" data-bind-value="query">
+              <button type="submit">Search</button>
+            </div>
+          </form>
+          <div class="forma-collection-toolbar__controls">
+            <label class="forma-select-field">
+              <span class="forma-field__label">Category</span>
+              <span class="forma-select">
+                <select class="forma-select__input" name="category" data-event="lost:category">
+                  <template data-each="categories" data-key="caId">
+                    <option data-bind-value="caId" data-bind-selected="caSelected" data-text="caLabel"></option>
+                  </template>
+                </select>
+                <span class="forma-select__indicator" aria-hidden="true"></span>
+              </span>
+            </label>
+            <label class="forma-checkbox">
+              <input class="forma-checkbox__input" type="checkbox" data-bind-checked="dueOnly" data-event="lost:due">
+              <span class="forma-checkbox__box" aria-hidden="true"></span>
+              <span class="forma-checkbox__text"><span class="forma-checkbox__label">Only items past their keep-until date</span></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="forma-stack" aria-label="Selection and bulk actions">
+          <label class="forma-checkbox">
+            <input class="forma-checkbox__input" type="checkbox" data-bind-checked="allSelected" data-bind-data-forma-mixed="someSelected" data-event="lost:select-all" aria-describedby="selection-summary">
+            <span class="forma-checkbox__box" aria-hidden="true"></span>
+            <span class="forma-checkbox__text"><span class="forma-checkbox__label">Select all on this page</span></span>
+          </label>
+          <p id="selection-summary" data-text="selectionSummary"></p>
+          <div class="forma-cluster">
+            <label class="forma-select-field">
+              <span class="forma-field__label">Move to</span>
+              <span class="forma-select">
+                <select class="forma-select__input" name="store" data-bind-disabled="noneSelected" data-event="lost:store">
+                  <template data-each="stores" data-key="soId">
+                    <option data-bind-value="soId" data-bind-selected="soSelected" data-text="soLabel"></option>
+                  </template>
+                </select>
+                <span class="forma-select__indicator" aria-hidden="true"></span>
+              </span>
+            </label>
+            <button type="button" data-bind-disabled="moveBlocked" data-event="lost:move" aria-describedby="selection-summary">Move selected</button>
+            <button type="button" data-bind-disabled="disposeBlocked" data-event="lost:dispose" aria-describedby="selection-summary dispose-reason">Mark for disposal</button>
+          </div>
+          <p id="dispose-reason" data-text="disposeReason"></p>
+          <template data-if="working">
+            <p class="forma-spinner" role="status">
+              <span class="forma-spinner__indicator" aria-hidden="true"></span>
+              <span class="forma-spinner__label" data-text="workingMessage"></span>
+            </p>
+          </template>
+        </section>
+
+        <template data-if="hasResult">
+          <div class="forma-alert" data-bind-data-state="resultTone">
+            <div class="forma-alert__icon" aria-hidden="true"></div>
+            <div><p class="forma-inline-message" data-bind-data-state="resultTone" data-text="resultMessage"></p></div>
+            <button type="button" data-event="lost:dismiss">Dismiss</button>
+          </div>
+        </template>
+
+        <div class="forma-stack" id="items" tabindex="-1">
+          <template data-if="loading">
+            <p class="forma-spinner">
+              <span class="forma-spinner__indicator" aria-hidden="true"></span>
+              <span class="forma-spinner__label">Loading items</span>
+            </p>
+          </template>
+          <template data-if="failed">
+            <section class="forma-empty-state">
+              <p data-text="failureMessage"></p>
+              <button type="button" data-event="lost:retry">Try again</button>
+            </section>
+          </template>
+          <template data-if="empty">
+            <section class="forma-empty-state">
+              <p>No items match.</p>
+              <button type="button" data-event="lost:clear">Clear search and filters</button>
+            </section>
+          </template>
+          <template data-if="ready">
+            <div class="forma-stack">
+              <div class="forma-table-region" role="region" aria-labelledby="items-caption" tabindex="0">
+                <table class="forma-table" data-forma-narrow="stack-early">
+                  <caption class="forma-visually-hidden" id="items-caption">Items handed in</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col"><span class="forma-visually-hidden">Select</span></th>
+                      <th scope="col">Reference</th>
+                      <th scope="col" data-bind-aria-sort="sortItem"><button type="button" data-event="lost:sort-item">Item</button></th>
+                      <th scope="col">Category</th>
+                      <th scope="col">Found</th>
+                      <th scope="col" data-bind-aria-sort="sortFound"><button type="button" data-event="lost:sort-found">Found on</button></th>
+                      <th scope="col" data-bind-aria-sort="sortKeep"><button type="button" data-event="lost:sort-keep">Keep until</button></th>
+                      <th scope="col">State</th>
+                      <th scope="col"><span class="forma-visually-hidden">Details</span></th>
+                    </tr>
+                  </thead>
+                  <template data-each="rows" data-key="rId">
+                    <tbody>
+                      <tr>
+                        <td>
+                          <label class="forma-checkbox">
+                            <input class="forma-checkbox__input" type="checkbox" data-bind-checked="rSelected" data-event="lost:select">
+                            <span class="forma-checkbox__box" aria-hidden="true"></span>
+                            <span class="forma-checkbox__text"><span class="forma-visually-hidden" data-text="rSelectLabel"></span></span>
+                          </label>
+                        </td>
+                        <td data-label="Reference" data-forma-cell="keep" data-text="rRef"></td>
+                        <th scope="row" data-label="Item" data-text="rItem"></th>
+                        <td data-label="Category" data-text="rCategory"></td>
+                        <td data-label="Found"><strong data-text="rWhere"></strong></td>
+                        <td data-label="Found on" data-forma-cell="keep" data-text="rFoundOn"></td>
+                        <td data-label="Keep until">
+                          <span data-text="rKeepUntil"></span>
+                          <template data-if="rDue">
+                            <span class="forma-status-lozenge" data-forma-variant="sentence" data-state="blocked" data-text="rDueText"></span>
+                          </template>
+                        </td>
+                        <td data-label="State"><span class="forma-status-lozenge" data-forma-variant="sentence" data-bind-data-state="rTone" data-text="rState"></span></td>
+                        <td><button type="button" data-bind-aria-label="rDetailsLabel" data-bind-aria-expanded="rOpen" data-event="lost:open">Details</button></td>
+                      </tr>
+                      <template data-if="rOpen">
+                        <tr data-forma-row="detail">
+                          <td colspan="9">
+                            <div class="forma-table__detail">
+                              <dl class="forma-key-value-list">
+                                <div><dt>Description</dt><dd data-text="rDescription"></dd></div>
+                                <div><dt>Handed in by</dt><dd data-text="rHandedBy"></dd></div>
+                                <div><dt>Stored in</dt><dd data-text="rStore"></dd></div>
+                                <div><dt>Estimated value</dt><dd data-forma-align="end" data-text="rValue"></dd></div>
+                                <div><dt>Owner contact</dt><dd data-text="rContact"></dd></div>
+                              </dl>
+                            </div>
+                          </td>
+                        </tr>
+                      </template>
+                    </tbody>
+                  </template>
+                </table>
+              </div>
+              <nav class="forma-pagination" aria-label="Pages">
+                <button type="button" data-bind-disabled="atFirstPage" data-event="lost:previous">Previous</button>
+                <span class="forma-pagination__summary" data-text="pageSummary"></span>
+                <button type="button" data-bind-disabled="atLastPage" data-event="lost:next">Next</button>
+              </nav>
+            </div>
+          </template>
+        </div>
+
+        <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

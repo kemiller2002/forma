@@ -1,0 +1,46 @@
+{
+  "intro": "Seven projects from the last four years.",
+  "filterAll": false,
+  "filterIdentity": false,
+  "filterInteriors": false,
+  "filterPrint": true,
+  "resultSummary": "Showing 2 projects in Print",
+  "loading": false,
+  "browsing": true,
+  "noWorks": false,
+  "detailOpen": false,
+  "works": [
+    {
+      "wId": "w3",
+      "wTitle": "Field Notes, issue 12",
+      "wClient": "Quarto Press",
+      "wYear": "2026",
+      "wDiscipline": "Print",
+      "wImage": "assets/media/square-3.svg",
+      "wAlt": "Magazine cover with a red moth",
+      "wShape": "square"
+    },
+    {
+      "wId": "w6",
+      "wTitle": "Atlas of Small Rivers",
+      "wClient": "Quarto Press",
+      "wYear": "2023",
+      "wDiscipline": "Print",
+      "wImage": "assets/media/landscape-6.svg",
+      "wAlt": "An open book showing a river map",
+      "wShape": "landscape"
+    }
+  ],
+  "dTitle": "",
+  "dClient": "",
+  "dYear": "",
+  "dDiscipline": "",
+  "dSummary": "",
+  "dImage": "",
+  "dAlt": "",
+  "dPosition": "",
+  "dFirst": false,
+  "dLast": false,
+  "credits": [],
+  "announcement": ""
+}

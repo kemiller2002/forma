@@ -1,0 +1,1792 @@
+[
+  {
+    "state": "failed",
+    "rows": [
+      {
+        "mode": "default-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              209.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              255.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "default-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              64,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              158.5,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              235.3,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              36,
+              291.1,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              36,
+              381.1,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              36,
+              471.1,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              64,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              187.4,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              292.9,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "forced-colors-768",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              118.5,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              195.3,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "state": "loading",
+    "rows": [
+      {
+        "mode": "default-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "Loading service health",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              209.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              255.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "default-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "Loading service health",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              64,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              158.5,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              235.3,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "Loading service health",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              253.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              343.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "Loading service health",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              64,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              158.5,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              235.3,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "forced-colors-768",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "clipped",
+            "text": "Loading service health",
+            "element": "p.forma-visually-hidden",
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              118.5,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              195.3,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "state": "partial",
+    "rows": [
+      {
+        "mode": "default-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "offscreen",
+            "text": "Slowest endpoints by 95th percentile lat",
+            "element": "caption",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Slowest endpoints by 95th percentile lat",
+            "element": "caption",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path Requests p95 (ms) Error rate (%)",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path Requests p95 (ms) Error rate (%)",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Requests",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "p95 (ms)",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Error rate (%)",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "48,112",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "2,940",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "1.82",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/search 9,406,551 1,207 0.44",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/search",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "9,406,551",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "1,207",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "0.44",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/m",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              209.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              255.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "default-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              64,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              158.5,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              235.3,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "offscreen",
+            "text": "Slowest endpoints by 95th percentile lat",
+            "element": "caption",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Slowest endpoints by 95th percentile lat",
+            "element": "caption",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path Requests p95 (ms) Error rate (%)",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path Requests p95 (ms) Error rate (%)",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Requests",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "p95 (ms)",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Error rate (%)",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "48,112",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "2,940",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "1.82",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/search 9,406,551 1,207 0.44",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/search",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "9,406,551",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "1,207",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "0.44",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/m",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              253.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              343.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "offscreen",
+            "text": "Slowest endpoints by 95th percentile lat",
+            "element": "caption",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Slowest endpoints by 95th percentile lat",
+            "element": "caption",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path Requests p95 (ms) Error rate (%)",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path Requests p95 (ms) Error rate (%)",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Requests",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "p95 (ms)",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Error rate (%)",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "48,112",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "2,940",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "1.82",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/search 9,406,551 1,207 0.44",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/search",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "9,406,551",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "1,207",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "0.44",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/m",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              36,
+              304.9,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              223.1,
+              304.9,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              374.6,
+              304.9,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "forced-colors-768",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "offscreen",
+            "text": "Slowest endpoints by 95th percentile lat",
+            "element": "caption",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Slowest endpoints by 95th percentile lat",
+            "element": "caption",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path Requests p95 (ms) Error rate (%)",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path Requests p95 (ms) Error rate (%)",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "p95 (ms)",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Error rate (%)",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "2,940",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "1.82",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/search 9,406,551 1,207 0.44",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "1,207",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "0.44",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/m",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "866",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "0.09",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/billing/invoices/{invoiceId}/lin",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "745",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "2.31",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/healthz 60,480 12 0.00",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              118.5,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              195.3,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "state": "ready",
+    "rows": [
+      {
+        "mode": "default-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "offscreen",
+            "text": "Slowest endpoints by 95th percentile lat",
+            "element": "caption",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Slowest endpoints by 95th percentile lat",
+            "element": "caption",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path Requests p95 (ms) Error rate (%)",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path Requests p95 (ms) Error rate (%)",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Requests",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "p95 (ms)",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Error rate (%)",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "48,112",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "2,940",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "1.82",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/search 9,406,551 1,207 0.44",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/search",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "9,406,551",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "1,207",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "0.44",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/m",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              209.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              255.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "default-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              64,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              158.5,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              235.3,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-320",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "offscreen",
+            "text": "Requests for each day Day Requests Mon 1",
+            "element": "table.forma-table",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Requests for each day",
+            "element": "caption",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Day Requests",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Day Requests",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Requests",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Mon 14 Dec 171,204,388 Tue 15 Dec 183,99",
+            "element": "tbody",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Mon 14 Dec 171,204,388",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "171,204,388",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Tue 15 Dec 183,990,127",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "183,990,127",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Wed 16 Dec 190,455,019",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "190,455,019",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Thu 17 Dec 201,876,540",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "201,876,540",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Fri 18 Dec 214,302,911",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "214,302,911",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Sat 19 Dec 160,112,874",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "160,112,874",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Sun 20 Dec 162,964,254",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "162,964,254",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              36,
+              421.3,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              36,
+              511.3,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              36,
+              601.3,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "text200-1280",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "offscreen",
+            "text": "Slowest endpoints by 95th percentile lat",
+            "element": "caption",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Slowest endpoints by 95th percentile lat",
+            "element": "caption",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path Requests p95 (ms) Error rate (%)",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path Requests p95 (ms) Error rate (%)",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Requests",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "p95 (ms)",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Error rate (%)",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "48,112",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "2,940",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "1.82",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/search 9,406,551 1,207 0.44",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/search",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "9,406,551",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "1,207",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "0.44",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/m",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              36,
+              304.9,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              223.1,
+              304.9,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              374.6,
+              304.9,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      },
+      {
+        "mode": "forced-colors-768",
+        "overflowX": 0,
+        "verdicts": [
+          {
+            "kind": "offscreen",
+            "text": "Slowest endpoints by 95th percentile lat",
+            "element": "caption",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Slowest endpoints by 95th percentile lat",
+            "element": "caption",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path Requests p95 (ms) Error rate (%)",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Path Requests p95 (ms) Error rate (%)",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "p95 (ms)",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "Error rate (%)",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/w",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "2,940",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "1.82",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/search 9,406,551 1,207 0.44",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "1,207",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "0.44",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/organizations/{organizationId}/m",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "866",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "0.09",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/api/v2/billing/invoices/{invoiceId}/lin",
+            "element": "th",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "745",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "2.31",
+            "element": "td",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "offscreen",
+            "text": "/healthz 60,480 12 0.00",
+            "element": "tr",
+            "verdict": "inside scroll region forma-table-region"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              24,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              118.5,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          },
+          {
+            "kind": "smallTargets",
+            "text": "",
+            "box": [
+              195.3,
+              163.4,
+              1,
+              1
+            ],
+            "verdict": "hidden by design"
+          }
+        ]
+      }
+    ]
+  }
+]

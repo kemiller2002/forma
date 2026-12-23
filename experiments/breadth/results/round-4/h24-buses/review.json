@@ -1,0 +1,203 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: the four headline figures are read first, then the pattern across the day, then the routes, then the disruptions",
+   "verdict": "met",
+   "evidence": "Source and every ready-state screenshot order the page as figure cards, 'On time by hour', 'Routes', 'Disruptions'."
+  },
+  {
+   "requirement": "Design intent: each headline figure is a large number with its unit, how it compares with the period before, and a verdict against target",
+   "verdict": "met",
+   "evidence": "Each forma-metric-card shows a large serif value plus unit ('87.6 %', '532 of 544'), the kChange sentence and a status lozenge (ready 320 and 1280)."
+  },
+  {
+   "requirement": "Design intent: verdict and up/down direction are said in words, never by colour or an arrow alone; colour follows the tone key",
+   "verdict": "met",
+   "evidence": "Direction is the plain word 'down'/'up'/'no change' and the verdict is a worded lozenge with glyph whose data-state is bound to kTone/hTone/rTone/aTone; words survive in forced-colors-768."
+  },
+  {
+   "requirement": "Design intent: a long number never breaks across lines",
+   "verdict": "approximated silently",
+   "evidence": "Headline numbers stay whole (1,284,650 wraps only before 'boardings'), but at 320 px the routes 'On time' figure breaks one character per line ('9/4/./8/%') in ready and week-refreshing, and NOTES.md does not mention it."
+  },
+  {
+   "requirement": "Design intent: the pattern across the day is a chart readable at a glance, shows where the target sits, and has an equivalent with each hour's exact figure",
+   "verdict": "declared missing",
+   "evidence": "Delivered as a table with a meter-bar column and no target marker; NOTES.md declares both the missing target line and that chart and equivalent are one table (bars shrink to about 48 px at 320)."
+  },
+  {
+   "requirement": "Design intent: in the routes table numbers line up on the right",
+   "verdict": "met",
+   "evidence": "Numeric columns carry data-forma-align=end and are right-aligned at 1280 and 768; at 320 the table is stacked so alignment does not apply."
+  },
+  {
+   "requirement": "Design intent: the on-time share is also drawn as a bar",
+   "verdict": "met",
+   "evidence": "Each route's On time cell holds rOnTime text plus a forma-meter bound to rOnTimeShare, visible at 320 and 1280."
+  },
+  {
+   "requirement": "Design intent: a long route name wraps without widening the page",
+   "verdict": "met",
+   "evidence": "The 12A name wraps over three lines at 1280 and eight at 320 with overflowX 0 in every variant."
+  },
+  {
+   "requirement": "Design intent: on a wide screen the headline figures sit in one row; on a phone they stack and nothing scrolls sideways",
+   "verdict": "met",
+   "evidence": "Four cards in one row at 1280 in all ready states, one per row at 320, overflowX 0 everywhere."
+  },
+  {
+   "requirement": "Page heading 'Punctuality', network from network, period from periodLabel",
+   "verdict": "met",
+   "evidence": "h1 'Punctuality' with 'Calder Valley Buses' and the period label beneath in every state."
+  },
+  {
+   "requirement": "'Period': one choice from periods (peLabel, current has peSelected, choosing sends bus:period)",
+   "verdict": "met",
+   "evidence": "Labelled select with data-event=bus:period and options bound to peLabel/peSelected; facts show period=today and period=week in week-refreshing."
+  },
+  {
+   "requirement": "'Refresh figures' (bus:refresh), unavailable while refreshing",
+   "verdict": "met",
+   "evidence": "Button has data-event=bus:refresh and data-bind-disabled=refreshing; facts list it disabled in week-refreshing and it renders dashed/greyed."
+  },
+  {
+   "requirement": "Says 'Refreshing' in words while refreshing",
+   "verdict": "met",
+   "evidence": "A spinner with the label 'Refreshing' appears under the header in week-refreshing at 320 and 1280."
+  },
+  {
+   "requirement": "The sentence updated",
+   "verdict": "met",
+   "evidence": "'Figures up to today, 14:20' and equivalents render below the header in ready states."
+  },
+  {
+   "requirement": "Loading: say that figures are loading",
+   "verdict": "met",
+   "evidence": "Loading state shows a spinner with 'Figures are loading' (role=status) at 320 and 1280."
+  },
+  {
+   "requirement": "Failed: failureMessage and 'Try again' (bus:retry)",
+   "verdict": "met",
+   "evidence": "Failed state shows the alert with the message and a 'Try again' button carrying data-event=bus:retry."
+  },
+  {
+   "requirement": "While stale: a notice with staleMessage, above the headline figures",
+   "verdict": "met",
+   "evidence": "Stale screenshots show the alert with the tracking-data message between the updated sentence and the cards."
+  },
+  {
+   "requirement": "Headline figures, one per kpis item: kLabel; while kAvailable kValue with kUnit, kChange, kDirection and verdict kStatus toned by kTone",
+   "verdict": "met",
+   "evidence": "All bound inside forma-metric-card under data-if=kAvailable; four cards render with value, direction word, change and toned lozenge."
+  },
+  {
+   "requirement": "While kUnavailable: kReason in their place",
+   "verdict": "met",
+   "evidence": "Stale and no-service show cards with only the label and the reason sentence."
+  },
+  {
+   "requirement": "'On time by hour' heading with the sentence targetLabel",
+   "verdict": "met",
+   "evidence": "h2 followed by 'Target: 90% of journeys on time' in all ready states including no-service."
+  },
+  {
+   "requirement": "While hasHours: a chart of hours (hLabel, hValue, hShare, hTrips, hStatus toned by hTone)",
+   "verdict": "declared missing",
+   "evidence": "A meter-bar table binds every field, but NOTES.md states it is the nearest shipped capability and not a true chart."
+  },
+  {
+   "requirement": "The target drawn on the chart at targetShare",
+   "verdict": "declared missing",
+   "evidence": "targetShare is bound nowhere and no marker appears on any bar; NOTES.md declares this as left out."
+  },
+  {
+   "requirement": "An equivalent with every hour's exact figures",
+   "verdict": "declared missing",
+   "evidence": "Exact figures are the other cells of the same bar table rather than a separate equivalent, which NOTES.md states."
+  },
+  {
+   "requirement": "While noHours: 'No journeys ran in this period.'",
+   "verdict": "met",
+   "evidence": "Shown in no-service at 320 and 1280."
+  },
+  {
+   "requirement": "'Routes': while hasRoutes a table with columns Route (rNumber, rName), Journeys, On time (rOnTime plus bar from rOnTimeShare), Average delay, Cancelled, Status (rStatus, tone rTone)",
+   "verdict": "met",
+   "evidence": "Table has exactly these six columns and bindings; all rows render at 1280 and as stacked label/value rows at 320."
+  },
+  {
+   "requirement": "While noRoutes: 'No routes ran in this period.'",
+   "verdict": "met",
+   "evidence": "Shown in no-service."
+  },
+  {
+   "requirement": "'Disruptions': while hasAlerts one entry per alert with aTitle, aDetail, aSince and aStatus toned by aTone",
+   "verdict": "met",
+   "evidence": "Four forma-feed-item entries each show title, lozenge, since text and detail in ready and stale."
+  },
+  {
+   "requirement": "While noAlerts: 'No disruptions reported.'",
+   "verdict": "met",
+   "evidence": "Shown in no-service and week-refreshing."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "section aria-live=polite holds data-text=announcement and shows 'Refreshing figures.' / 'Figures are incomplete.' at the top of the page."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "declared missing",
+   "evidence": "Visible additions are the hour-table headers 'Hour', 'On time', 'On time, as a bar', 'Journeys', 'Status' and the wording 'Figures are loading', all listed in NOTES.md along with the AT-only names."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "At 1280 the page is calm, well ordered and legible, with clear toned lozenges and tidy bar tables. It degrades at narrower widths: the stacked routes table at 320 shatters the on-time figure into single characters and shoves the route name and bar into the narrow label column, and at 768 the status lozenges collapse to one letter per line. The hourly 'chart' is a table of bars with no target line, and unequal card heights and an odd wide On time column weaken the desktop view."
+ },
+ "defectsSeen": [
+  "ready, stale and week-refreshing at 320 (default): routes 'On time' value breaks one character per line ('9', '4', '.', '8', '%') in the stacked table.",
+  "ready and week-refreshing at 320 (default): route name drops below the number and is squeezed into the ~100 px label column (12A name runs to eight lines) while the value column is empty; the route bar is also confined to that column.",
+  "ready at forced-colors-768: routes Status lozenges break one letter per line ('J/u/s/t/b/e/l/o/w...'), making rows very tall; route names squeezed to a ~80 px column.",
+  "ready and week-refreshing at 320 (default): hour bars are only about 48 px wide, so differences between hours are barely visible.",
+  "ready and week-refreshing at 1280: 'Average delay' route values wrap with the unit orphaned ('1 min 05' / 's'), and status lozenges wrap to two or three lines in a narrow column while the On time column takes 40% of the table.",
+  "ready and week-refreshing at 1280: On time figure sits above the right end of the bar, vertically offset from the other cells in the row.",
+  "week-refreshing, stale and no-service at 1280: headline cards have unequal heights with ragged bottoms (not stretched to the row).",
+  "ready and week-refreshing at text200-320: heading breaks mid-word ('Punctua' / 'lity').",
+  "week-refreshing at text200-320: selected period truncated to 'Last ...' in the select.",
+  "week-refreshing at 1280 and 320: '1,284,650 boardings' wraps the unit to a second line, and at text200-320 '7,308 of 7,359' splits across lines (numbers themselves unbroken).",
+  "ready at 1280: disruption status and since text float right, vertically misaligned above the title baseline."
+ ],
+ "substitutions": [
+  {
+   "wanted": "A chart of on-time share by hour, readable at a glance",
+   "used": "forma-table with a forma-meter bar column (stacked label/value rows on phones)",
+   "declared": true
+  },
+  {
+   "wanted": "The target drawn on the chart at targetShare",
+   "used": "Target stated only in words via targetLabel and per-hour status lozenges; targetShare unbound",
+   "declared": true
+  },
+  {
+   "wanted": "A chart plus a separate equivalent giving each hour's exact figures",
+   "used": "One table serving as both, exact figures in adjacent cells",
+   "declared": true
+  },
+  {
+   "wanted": "Routes table with right-aligned numeric columns at every width",
+   "used": "Stacked label/value rows (data-forma-narrow=stack) on narrow screens, where numbers are left-aligned beside labels",
+   "declared": true
+  },
+  {
+   "wanted": "'Refreshing' said in words with the Refresh figures control",
+   "used": "Separate forma-spinner status line below the header",
+   "declared": true
+  },
+  {
+   "wanted": "Notice / failure message with appropriate tone",
+   "used": "forma-alert with no tone set, same styling for stale notice and failure",
+   "declared": true
+  }
+ ]
+}

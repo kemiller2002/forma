@@ -15,7 +15,9 @@ const library = path.join(experiment, "compositions/marketing.forma");
 const fixture = name => path.join(experiment, "fixtures", name);
 const read = file => readFileSync(file, "utf8");
 
-execFileSync("dotnet", ["build", path.join(root, "tools/Presentation"), "-c", "Release", "--nologo", "-v", "q"], { stdio: "pipe" });
+// The suite builds the checker once before the test files start (package.json); two files building the same
+// project at the same time collide. Run alone, a file builds it itself.
+if (!process.env.FORMA_PRESENTATION_BUILT) execFileSync("dotnet", ["build", path.join(root, "tools/Presentation"), "-c", "Release", "--nologo", "-v", "q"], { stdio: "pipe" });
 const dll = path.join(root, "tools/Presentation/bin/Release/net10.0/forma-presentation.dll");
 
 const workspace = () => mkdtempSync(path.join(os.tmpdir(), "forma-presentation-"));
@@ -108,7 +110,7 @@ for (const [name, mutateHtml, expectB, mutateSource, expectC] of cases) {
 test("diagnostics carry id, location, path, contract, fix and alternatives", () => {
   const [d] = checkHtml(replace('class="forma-lead"', 'class="forma-leed"')(canonical)).errors;
   assert.equal(d.id, "FORMA-P001");
-  assert.ok(d.line > 1 && d.column > 0 && d.path.includes("forma-hero") && d.contract.includes("forma@1.6.0") && d.fix);
+  assert.ok(d.line > 1 && d.column > 0 && d.path.includes("forma-hero") && d.contract.includes("forma@2.0.0") && d.fix);
   assert.ok(d.alternatives.includes("forma-lead"));
 });
 
@@ -186,6 +188,10 @@ test("Limen: a contracted sign-in view passes; unknown names and malformed templ
   assert.ok(check(replace('data-event="signin:retry"', 'data-event="signin:reset-password"')(html)).ids.includes("FORMA-P034"));
   assert.ok(check(replace('data-text="signInMessage"', 'data-text="secretToken"')(html)).ids.includes("FORMA-P034"));
   assert.ok(check(replace('data-each="providers" data-key="id"', 'data-each="providers"')(html)).ids.includes("FORMA-P031"));
+  // Inside a list item Limen sees the item's fields only, so a page-level key there is refused by name.
+  const scoped = check(replace('data-text="label"', 'data-text="signInMessage"')(html));
+  assert.ok(scoped.ids.includes("FORMA-P037") && !scoped.ids.includes("FORMA-P034"), JSON.stringify(scoped.ids));
+  assert.ok(check(replace('data-text="label"', 'data-text="label" data-bind-title="signInMessage"')(html)).ids.includes("FORMA-P037"));
   assert.ok(check(replace('<template data-if="checking">', '<template data-if="checking"><p>extra root</p>')(html)).ids.includes("FORMA-P032"));
   assert.ok(check(replace('data-text="label"', 'data-text="label" data-bind-class="look"')(html)).ids.includes("FORMA-P036"));
   const uncontracted = path.join(workspace(), "uncontracted.json");
@@ -264,6 +270,10 @@ test("real route: the full Forma Studio page compiles, verifies from its manifes
 test("actions: an empty href is a dead link, except as the start-up screen's reload action", () => {
   const dead = checkHtml(replace("</main>", '<a class="forma-button" href="">Reload</a></main>')(canonical));
   assert.ok(dead.errors.some(d => d.id === "FORMA-P024"));
+  // A button that declares the reload is accepted in the same place and nowhere else.
+  const hostReload = inside => `<div class="forma-startup" data-forma-state="failed"><div class="${inside}" role="alert"><p>Could not start.</p><button type="button" data-forma-action="reload">Try again</button></div></div>`;
+  assert.ok(!checkHtml(replace("</main>", `${hostReload("forma-startup__problem")}</main>`)(canonical)).ids.includes("FORMA-P024"));
+  assert.ok(checkHtml(replace("</main>", `${hostReload("forma-startup__status")}</main>`)(canonical)).ids.includes("FORMA-P024"));
   const startup = '<div class="forma-startup" data-forma-state="failed"><div class="forma-startup__problem" role="alert"><p class="forma-startup__problem-title">Could not start.</p><a class="forma-button" href="">Reload</a></div></div>';
   const reload = checkHtml(replace("</main>", `${startup}</main>`)(canonical));
   assert.equal(reload.errors.length, 0, JSON.stringify(reload.errors));
@@ -283,4 +293,78 @@ test("FCR-002 HelixNote sign-in: start-up, session check and signed-out states c
   const mutated = (from, to) => { writeFileSync(path.join(dir, "index.forma"), replace(from, to)(read(path.join(pilot, "source/index.forma")))); return compile().ids; };
   assert.ok(mutated('href-from="loginGoogleUrl"', 'href-from="loginGitHubUrl"').includes("FORMA-P034"));
   assert.ok(mutated('max="28rem"', 'max="28rem; position: fixed"').includes("FORMA-P004"));
+});
+
+test("check reports a missing input as FORMA-P045 instead of crashing", () => {
+  const result = run(["check", path.join(workspace(), "absent.html"), ...trust(f1Policy)]);
+  assert.deepEqual(result.ids, ["FORMA-P045"]);
+  assert.equal(result.code, 3);
+});
+
+test("the primary variant is legal on a native button, as Forma's stylesheet defines it", () => {
+  const directory = workspace();
+  const file = path.join(directory, "index.html");
+  writeFileSync(file, canonical.replace("</main>", '<button type="button" data-forma-variant="primary">Go</button><button type="button" data-forma-variant="loud">No</button><p data-forma-variant="primary">No</p></main>'));
+  const result = run(["check", file, ...trust(f1Policy)]);
+  const refused = result.errors.filter(d => d.id === "FORMA-P011");
+  assert.equal(refused.length, 2);
+  assert.match(refused[0].message, /loud/);
+  assert.match(refused[1].message, /not defined for/);
+});
+
+test("a select with list-driven options and a bound value is warned about unless each option binds selected", () => {
+  const directory = workspace();
+  const page = options => canonical.replace("</main>", `<label>Room <select data-bind-value="room"><template data-each="rooms" data-key="id"><option ${options}></option></template></select></label></main>`);
+  const check = (name, options) => { const file = path.join(directory, name); writeFileSync(file, page(options)); return run(["check", file, ...trust(f1Policy)]).ids.filter(id => id === "FORMA-P025").length; };
+  assert.equal(check("value.html", 'data-bind-value="id" data-text="label"'), 1);
+  assert.equal(check("selected.html", 'data-bind-value="id" data-bind-selected="chosen" data-text="label"'), 0);
+});
+
+test("content placed directly in main with no page frame is refused", () => {
+  const directory = workspace();
+  const check = (name, body) => { const file = path.join(directory, name); writeFileSync(file, canonical.replace(/<body[^>]*>[\s\S]*<\/body>/, `<body><main>${body}</main></body>`)); return run(["check", file, ...trust(f1Policy)]).ids.filter(id => id === "FORMA-P026").length; };
+  assert.equal(check("bare.html", '<div class="forma-stack"><h1>Title</h1></div>'), 1);
+  assert.equal(check("framed.html", '<div class="forma-container forma-stack"><h1>Title</h1></div>'), 0);
+});
+
+// find searches the catalog's words, not only class names (WI-0095): round-3 authors
+// substituted for capabilities that existed under a name they did not guess.
+const find = (terms, extra = []) => spawnSync("dotnet", [dll, "find", ...terms, "--registry", registry, ...extra], { encoding: "utf8" });
+const guide = () => {
+  const file = path.join(workspace(), "guide.json");
+  execFileSync("node", [path.join(root, "tools/presentation-registry/guide.mjs"), file]);
+  return file;
+};
+const firstRoots = output => output.split("\n").filter(line => line && !line.startsWith(" ")).map(line => line.split(/\s+/)[0]);
+
+test("find with a guide matches catalog wording and names the hook to write", () => {
+  const file = guide();
+  const expectations = [
+    [["bar"], "forma-meter"], [["stacked"], "forma-table"], [["prefix"], "forma-field"], [["steps", "state"], "forma-wizard"],
+    [["rules"], "forma-index"], [["price"], "forma-price"], [["fork"], "forma-fork"], [["total"], "forma-table"]
+  ];
+  const missing = expectations.filter(([terms, root]) => !firstRoots(find(terms, ["--guide", file]).stdout).slice(0, 8).includes(root));
+  assert.deepEqual(missing, []);
+  assert.match(find(["stacked"], ["--guide", file]).stdout, /^ {4}data-forma-narrow: /m, "the matching hook is listed under its component");
+});
+
+test("find matches where a word starts, and says so when nothing matches", () => {
+  const file = guide();
+  assert.ok(!firstRoots(find(["bar"], ["--guide", file]).stdout).includes("forma-collection-toolbar"), "'bar' must not match 'toolbar'");
+  const none = find(["zzzqqq"], ["--guide", file]);
+  assert.equal(none.status, 0);
+  assert.match(none.stdout, /^No component mentions zzzqqq/);
+  assert.match(none.stdout, /record it as a gap, do not approximate it/);
+});
+
+test("find states each component's capability status and never calls one certified", () => {
+  const file = guide();
+  const steps = find(["steps"], ["--guide", file]).stdout;
+  assert.match(steps, /^ {4}status: experimental \(not certified\); known to split a word, cut text off or overflow .*240 px column/m);
+  assert.match(find(["button"], ["--guide", file]).stdout, /^ {4}status: unverified \(not certified\)$/m);
+  assert.doesNotMatch(find(["table"], ["--guide", file]).stdout, /status: (certified|supported)/);
+});
+
+test("find without a guide still lists root classes containing the term", () => {
+  assert.ok(find(["table"]).stdout.split("\n").includes("forma-table"));
 });

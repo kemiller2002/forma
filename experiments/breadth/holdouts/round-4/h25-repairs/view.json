@@ -1,0 +1,86 @@
+{
+  "view": {
+    "summary": "text",
+    "query": "text",
+    "statuses": {
+      "list": {
+        "stId": "text",
+        "stLabel": "text",
+        "stSelected": "boolean"
+      }
+    },
+    "overdueOnly": "boolean",
+    "allSelected": "boolean",
+    "someSelected": "boolean",
+    "noneSelected": "boolean",
+    "selectionSummary": "text",
+    "teams": {
+      "list": {
+        "tmId": "text",
+        "tmLabel": "text",
+        "tmSelected": "boolean"
+      }
+    },
+    "assignBlocked": "boolean",
+    "completeBlocked": "boolean",
+    "completeReason": "text",
+    "working": "boolean",
+    "hasResult": "boolean",
+    "resultMessage": "text",
+    "resultTone": "text",
+    "sortAddress": "text",
+    "sortReported": "text",
+    "sortPriority": "text",
+    "loading": "boolean",
+    "failed": "boolean",
+    "failureMessage": "text",
+    "empty": "boolean",
+    "ready": "boolean",
+    "rows": {
+      "list": {
+        "rId": "text",
+        "rRef": "text",
+        "rAddress": "text",
+        "rFault": "text",
+        "rReported": "text",
+        "rTarget": "text",
+        "rOverdue": "boolean",
+        "rOverdueText": "text",
+        "rPriority": "text",
+        "rPriorityTone": "text",
+        "rState": "text",
+        "rTone": "text",
+        "rSelected": "boolean",
+        "rOpen": "boolean",
+        "rTenant": "text",
+        "rTeam": "text",
+        "rAccess": "text",
+        "rCost": "text",
+        "rNote": "text"
+      }
+    },
+    "pageSummary": "text",
+    "atFirstPage": "boolean",
+    "atLastPage": "boolean",
+    "announcement": "text"
+  },
+  "events": {
+    "rep:search": {},
+    "rep:status": {},
+    "rep:overdue": {},
+    "rep:select-all": {},
+    "rep:team": {},
+    "rep:assign": {},
+    "rep:complete": {},
+    "rep:dismiss": {},
+    "rep:retry": {},
+    "rep:clear": {},
+    "rep:select": {},
+    "rep:open": {},
+    "rep:sort-address": {},
+    "rep:sort-reported": {},
+    "rep:sort-priority": {},
+    "rep:previous": {},
+    "rep:next": {}
+  }
+}

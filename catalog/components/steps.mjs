@@ -11,7 +11,7 @@ export default {
       "Pairing an install procedure with a [[code-sample]] on a product page."
     ],
     avoidWhen: [
-      "Users are moving through a multi-step form and need to see progress: use [[wizard]] or [[survey-progress]].",
+      "The steps have a state (done, current, to do), or users are moving through a multi-step form and need to see progress: use the step list of [[wizard]], or [[survey-progress]].",
       "Showing events with dates: use [[timeline]].",
       "The items are ordered destinations with links: use [[entry-index]]."
     ],

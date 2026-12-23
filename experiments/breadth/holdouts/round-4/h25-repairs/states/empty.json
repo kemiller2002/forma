@@ -1,0 +1,88 @@
+{
+  "summary": "No requests found",
+  "query": "Brindel Close",
+  "statuses": [
+    {
+      "stId": "all",
+      "stLabel": "All open",
+      "stSelected": false
+    },
+    {
+      "stId": "new",
+      "stLabel": "New",
+      "stSelected": false
+    },
+    {
+      "stId": "assigned",
+      "stLabel": "Assigned",
+      "stSelected": false
+    },
+    {
+      "stId": "parts",
+      "stLabel": "Waiting for parts",
+      "stSelected": true
+    },
+    {
+      "stId": "done",
+      "stLabel": "Completed",
+      "stSelected": false
+    },
+    {
+      "stId": "cancelled",
+      "stLabel": "Cancelled",
+      "stSelected": false
+    }
+  ],
+  "overdueOnly": true,
+  "allSelected": false,
+  "someSelected": false,
+  "noneSelected": true,
+  "selectionSummary": "None selected",
+  "teams": [
+    {
+      "tmId": "",
+      "tmLabel": "Choose a team",
+      "tmSelected": true
+    },
+    {
+      "tmId": "plumb",
+      "tmLabel": "Plumbing and heating",
+      "tmSelected": false
+    },
+    {
+      "tmId": "elec",
+      "tmLabel": "Electrical",
+      "tmSelected": false
+    },
+    {
+      "tmId": "join",
+      "tmLabel": "Joinery and glazing",
+      "tmSelected": false
+    },
+    {
+      "tmId": "contract",
+      "tmLabel": "Hollin & Marsh Roofing (contractor)",
+      "tmSelected": false
+    }
+  ],
+  "assignBlocked": true,
+  "completeBlocked": true,
+  "completeReason": "",
+  "working": false,
+  "hasResult": false,
+  "resultMessage": "",
+  "resultTone": "unknown",
+  "sortAddress": "none",
+  "sortReported": "descending",
+  "sortPriority": "none",
+  "loading": false,
+  "failed": false,
+  "failureMessage": "",
+  "empty": true,
+  "ready": false,
+  "rows": [],
+  "pageSummary": "No results",
+  "atFirstPage": true,
+  "atLastPage": true,
+  "announcement": "No requests match."
+}

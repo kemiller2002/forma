@@ -1,0 +1,84 @@
+{
+  "listing": true,
+  "choosing": false,
+  "query": "matcha latte powder",
+  "types": [
+    {
+      "tyId": "all",
+      "tyLabel": "All teas",
+      "tySelected": false
+    },
+    {
+      "tyId": "black",
+      "tyLabel": "Black",
+      "tySelected": false
+    },
+    {
+      "tyId": "green",
+      "tyLabel": "Green",
+      "tySelected": true
+    },
+    {
+      "tyId": "oolong",
+      "tyLabel": "Oolong",
+      "tySelected": false
+    },
+    {
+      "tyId": "herbal",
+      "tyLabel": "Herbal, no caffeine",
+      "tySelected": false
+    }
+  ],
+  "resultSummary": "0 teas",
+  "nothingFound": true,
+  "teas": [],
+  "cName": "",
+  "cOrigin": "",
+  "cImage": "",
+  "cAlt": "",
+  "cAbout": "",
+  "cBrew": "",
+  "packs": [],
+  "quantity": "1",
+  "atMinimum": true,
+  "atMaximum": false,
+  "quantityNote": "",
+  "linePrice": "",
+  "cannotAdd": false,
+  "cannotAddReason": "",
+  "justAdded": false,
+  "addedMessage": "",
+  "basketEmpty": false,
+  "basketSummary": "2 items in your basket",
+  "lines": [
+    {
+      "bId": "b1",
+      "bName": "Harbour breakfast",
+      "bDetail": "250 g bag",
+      "bQuantity": "2",
+      "bEach": "£14.00 each",
+      "bPrice": "£28.00"
+    },
+    {
+      "bId": "b2",
+      "bName": "Chamomile flowers",
+      "bDetail": "50 g pouch",
+      "bQuantity": "1",
+      "bEach": "£5.00 each",
+      "bPrice": "£5.00"
+    }
+  ],
+  "code": "WINTER10",
+  "codeInvalid": false,
+  "codeError": "",
+  "hasDiscount": true,
+  "discountLabel": "Discount (WINTER10, 10% off)",
+  "discount": "−£3.30",
+  "subtotal": "£33.00",
+  "delivery": "£3.95",
+  "total": "£33.65",
+  "deliveryNote": "Spend £10.30 more for free delivery.",
+  "deliveryShare": "74",
+  "deliveryFree": false,
+  "announcement": "No teas match."
+}

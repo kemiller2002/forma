@@ -1,0 +1,248 @@
+{
+ "requirements": [
+  {
+   "requirement": "Intent: one step at a time",
+   "verdict": "met",
+   "evidence": "Each step form sits in its own data-if template (stepWhat/stepWho/stepCheck/sent) and every screenshot shows exactly one step body."
+  },
+  {
+   "requirement": "Intent: the person always knows which step they are on, which are done and which are left",
+   "verdict": "met",
+   "evidence": "A three-item timeline is always shown with the current item outlined with an accent edge and filled marker, and 'Done'/'Not started' lozenges on the others (all states, 320 and 1280)."
+  },
+  {
+   "requirement": "Intent: each step's state is given in words",
+   "verdict": "met",
+   "evidence": "sStateWord is rendered as lozenge text ('Done', 'Has errors', 'In progress', 'Not started') in every state."
+  },
+  {
+   "requirement": "Intent: labels sit above their fields and say '(required)' or '(optional)' in words",
+   "verdict": "met",
+   "evidence": "All labels render above the controls with '(required)' in the label text; no optional fields exist in the brief."
+  },
+  {
+   "requirement": "Intent: a question that depends on an earlier answer appears directly under it",
+   "verdict": "met",
+   "evidence": "'Describe the place' renders directly under 'Where it happened' (what-other-place) and 'The injured person' group directly under 'Was anyone hurt?' (who-errors)."
+  },
+  {
+   "requirement": "Intent: a summary at the top of the step lists each problem as a link to its field, and each field shows its own message",
+   "verdict": "met",
+   "evidence": "forma-validation-summary is the first child of each form with one <a data-bind-href=erHref> per error, and each invalid field shows its validation message (what-errors, who-errors, check-not-confirmed)."
+  },
+  {
+   "requirement": "Intent: on the check step questions and answers line up in two columns on a wide screen and stack on a phone",
+   "verdict": "met",
+   "evidence": "forma-key-value-list renders label/value side by side at 1280 and 768 and stacked at 320 in all check states."
+  },
+  {
+   "requirement": "Intent: the assessment stands apart",
+   "verdict": "met",
+   "evidence": "Assessment sits in its own sunken forma-surface panel below the answer lists."
+  },
+  {
+   "requirement": "Page heading 'Report an incident'",
+   "verdict": "met",
+   "evidence": "<h1>Report an incident</h1> visible in every screenshot."
+  },
+  {
+   "requirement": "Progress from steps: sNumber, sLabel, sStateWord with tone sTone",
+   "verdict": "met",
+   "evidence": "Timeline items bind sNumber, sLabel and a status lozenge with data-state=sTone; tones render green/red/amber/blue with glyphs."
+  },
+  {
+   "requirement": "Progress: sDone marks finished steps",
+   "verdict": "declared missing",
+   "evidence": "sDone is not bound anywhere in index.html; NOTES.md 'Left out' says so and that finished steps show only via sStateWord and tone."
+  },
+  {
+   "requirement": "Progress: the step with sCurrent true is exposed as current",
+   "verdict": "met",
+   "evidence": "li has data-bind-aria-current=sCurrent and facts.json shows =true on the right step only (as 'true', not 'step', which NOTES notes)."
+  },
+  {
+   "requirement": "The sentence stepLabel",
+   "verdict": "met",
+   "evidence": "<p data-text=stepLabel> renders 'Step N of 3' above the timeline."
+  },
+  {
+   "requirement": "Exactly one of stepWhat, stepWho, stepCheck, sent is shown",
+   "verdict": "met",
+   "evidence": "Four sibling data-if templates; templatesLeft is 0 and each state renders one body."
+  },
+  {
+   "requirement": "While hasErrors: summary headed 'There is a problem', errorSummaryIntro, one link per error to erHref, at top of the step",
+   "verdict": "met",
+   "evidence": "Summary with h2, intro and linked list present in all three forms and rendered in the three error states."
+  },
+  {
+   "requirement": "Each field or group with an Invalid key is exposed as invalid and shows its Error message; ids are key names / place, kind, hurt",
+   "verdict": "met",
+   "evidence": "aria-invalid bound on every control and on the kind/hurt radiogroups, facts.json invalid lists match the states, and ids when, place, placeDetail, kind, account, hurt, injuredName, injury, reporter, email, declared exist."
+  },
+  {
+   "requirement": "'What happened' form sending report:what",
+   "verdict": "met",
+   "evidence": "<form data-event=\"report:what\"> with h2 'What happened'."
+  },
+  {
+   "requirement": "'Date of the incident (required)' (when)",
+   "verdict": "met",
+   "evidence": "Labelled text input id=when bound to when; shows '32/01/2027' and '12 January 2027'."
+  },
+  {
+   "requirement": "'Where it happened (required)': choice from places, current one selected, change sends report:place",
+   "verdict": "met",
+   "evidence": "Select id=place with options from places using data-bind-selected=plSelected and data-event=report:place; shows 'Somewhere else' / 'Choose a place'."
+  },
+  {
+   "requirement": "Only while placeOther: 'Describe the place (required)' (placeDetail)",
+   "verdict": "met",
+   "evidence": "Field inside data-if=placeOther; present in what-other-place, absent in what-errors."
+  },
+  {
+   "requirement": "'Type of incident (required)': one of kinds, all visible, kdLabel with hint kdHint, selected while kdSelected, report:kind",
+   "verdict": "met",
+   "evidence": "Four radio cards with bold label and hint render at once; radios bind kdSelected and send report:kind."
+  },
+  {
+   "requirement": "'What happened (required)' (account), multi-line, with count sentence accountCount",
+   "verdict": "met",
+   "evidence": "Textarea rows=8 id=account with accountCount shown as description between label and field."
+  },
+  {
+   "requirement": "'Continue' on What happened",
+   "verdict": "met",
+   "evidence": "Primary submit button 'Continue' at the end of the form."
+  },
+  {
+   "requirement": "'Who was involved' form sending report:who",
+   "verdict": "met",
+   "evidence": "<form data-event=\"report:who\"> with h2 'Who was involved'."
+  },
+  {
+   "requirement": "'Was anyone hurt? (required)': Yes (hurt) or No (notHurt), sending report:hurt",
+   "verdict": "met",
+   "evidence": "Binary choice radios bound to hurt/notHurt with report:hurt; 'Yes' is shown filled dark in who-errors and checked=1."
+  },
+  {
+   "requirement": "Only while hurt: group 'The injured person' with 'Full name (required)' (injuredName) and 'The injury (required)' (injury)",
+   "verdict": "met",
+   "evidence": "Fieldset with that legend inside data-if=hurt containing both fields, visible in who-errors."
+  },
+  {
+   "requirement": "'Your name (required)' (reporter) and 'Work email (required)' (email)",
+   "verdict": "met",
+   "evidence": "Both labelled inputs present and populated in who-errors."
+  },
+  {
+   "requirement": "Who step: 'Back' (report:back) and 'Continue'",
+   "verdict": "met",
+   "evidence": "Button type=button data-event=report:back plus primary submit 'Continue'."
+  },
+  {
+   "requirement": "'Check and send' form sending report:send",
+   "verdict": "met",
+   "evidence": "<form data-event=\"report:send\"> with h2 'Check and send'."
+  },
+  {
+   "requirement": "'What happened' answers from whatAnswers with 'Change what happened' (report:edit-what)",
+   "verdict": "met",
+   "evidence": "h3, dl over whatAnswers (anLabel/anValue) and a button with report:edit-what."
+  },
+  {
+   "requirement": "'Who was involved' answers from whoAnswers with 'Change who was involved' (report:edit-who)",
+   "verdict": "met",
+   "evidence": "h3, dl over whoAnswers and a button with report:edit-who."
+  },
+  {
+   "requirement": "'Assessment': ratingWord (tone ratingTone) and ratingNote",
+   "verdict": "met",
+   "evidence": "Lozenge bound to ratingTone renders green/amber/red with glyph, with the note beneath."
+  },
+  {
+   "requirement": "Required checkbox 'I confirm this report is accurate.' (declared; invalid while declaredInvalid; message declaredError)",
+   "verdict": "met",
+   "evidence": "Checkbox id=declared required, aria-invalid bound, message shown in check-not-confirmed; facts list declared as invalid."
+  },
+  {
+   "requirement": "While sendFailed, sendFailedMessage as an error",
+   "verdict": "met",
+   "evidence": "forma-alert role=alert with '!' icon renders the message in check-send-failed, though it carries no error tone or wording beyond the icon."
+  },
+  {
+   "requirement": "'Back' (report:back) and 'Send report', unavailable while sending, when it also says 'Sending'",
+   "verdict": "met",
+   "evidence": "Submit has data-bind-disabled=sending and appends ' Sending'; facts show disabled 'Send report Sending' and it renders dimmed."
+  },
+  {
+   "requirement": "While sent: heading 'Report sent', 'Reference' reference, sentMessage, 'Report another incident' (report:restart)",
+   "verdict": "met",
+   "evidence": "All four render in the sent screenshots; button carries report:restart."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "<p role=status aria-live=polite data-text=announcement>, visually hidden, outside the conditional templates."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "Only added strings are 'Skip to main content', aria-labels 'Progress' and 'Steps', the <title> and decorative '!' marks, all listed in NOTES.md."
+  }
+ ],
+ "visualQuality": {
+  "score": 4,
+  "reasons": "At default text size the page is clean, consistent and well aligned at both 320 and 1280, with clear error, selected and current states that survive forced colours. It loses points for the progress list, which is tall, has greyed low-emphasis step titles and markers detached from their items at 320, for the cramped 'injured person' fieldset, and for heavy mid-word breaking at 200% text on a 320 viewport."
+ },
+ "defectsSeen": [
+  "text200-320, what-errors and who-errors: error-summary links break mid-word ('inciden/t', 'happen/ed', 'charact/ers', 'person'/s', 'Describ/e', 'addres/s', 'exampl/e.com').",
+  "text200-320, what-errors: choice-card label 'Damage to property or equipment' breaks mid-word ('Damag/e', 'propert/y', 'equipm/ent').",
+  "text200-320, check-send-failed: heading 'Assessment' breaks as 'Assessme/nt' and the email answer breaks mid-word ('tide/wayfreight.exam/ple').",
+  "text200-320, what-errors: the select's value is truncated to 'Choos...'; who-errors: 'Your name' and 'Work email' input values are clipped.",
+  "default-320, all states: timeline markers sit alone on their own line above each step with no connecting line, so they look detached from the step they mark.",
+  "All states, 320 and 1280: step titles in the progress list are mid-grey bold on cream, lower emphasis than body text, including the current step.",
+  "who-errors, 320/768/1280: 'The injured person' legend sits in a thin native-looking fieldset border with no gap before the first label, and is not styled like the other group legends; at text200-320 the legend wraps and leaves a broken border.",
+  "check-send-failed, 320: the alert's '!' icon stacks above the message with a large empty gap; at 1280 the message baseline sits below the icon.",
+  "what-errors, who-errors, check-not-confirmed at 1280 and 768 (and one link at 320): error-summary links are 22 px tall, under the 44 px target size (facts.json smallTargets).",
+  "check-sending, forced-colors-768: the ticked checkbox renders as a solid filled square with no visible tick mark.",
+  "check-send-failed, all widths: the send-failure alert uses the same neutral/brown treatment as other panels and is placed below the checkbox, so it reads weakly as an error."
+ ],
+ "substitutions": [
+  {
+   "wanted": "Step progress with done/current/remaining states (Forma's wizard rail) and sDone marking finished steps",
+   "used": "forma-timeline with a status lozenge per step; sDone unbound",
+   "declared": true
+  },
+  {
+   "wanted": "Current step exposed as current (aria-current=\"step\")",
+   "used": "aria-current bound to the boolean, giving \"true\"/\"false\"",
+   "declared": true
+  },
+  {
+   "wanted": "Date of the incident field",
+   "used": "Plain text input rather than a date control",
+   "declared": true
+  },
+  {
+   "wanted": "'Send report' that says 'Sending' while sending",
+   "used": "Label with ' Sending' appended, reading 'Send report Sending'",
+   "declared": true
+  },
+  {
+   "wanted": "Plain fieldset groups for 'Type of incident' and 'Was anyone hurt?'",
+   "used": "fieldset with role=radiogroup, tabindex=-1 and aria-invalid/aria-required",
+   "declared": true
+  },
+  {
+   "wanted": "Step titles as headings in the timeline pattern",
+   "used": "Bold paragraphs",
+   "declared": true
+  },
+  {
+   "wanted": "Group 'The injured person'",
+   "used": "fieldset carrying forma-field with the legend styled as a field label, holding a two-column forma-form-row",
+   "declared": true
+  }
+ ]
+}

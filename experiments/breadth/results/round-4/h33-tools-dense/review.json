@@ -1,0 +1,229 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: a board for counter staff who scan it all day",
+   "verdict": "met",
+   "evidence": "At 1280 the page is a dense banner plus a ten-column table with all seven rows scannable in one view."
+  },
+  {
+   "requirement": "Hierarchy: compact type throughout; page title little larger than a section heading; intro no bigger than body text, one short block",
+   "verdict": "met",
+   "evidence": "data-forma-type=dense; the h1 is only slightly larger than the h2s and intro is two body-size lines beside the title at 1280."
+  },
+  {
+   "requirement": "The list, not the featured tool, is the main thing on the screen",
+   "verdict": "met",
+   "evidence": "At 1280 the banner is about 180 px tall and the table takes roughly 420 px of the first screen."
+  },
+  {
+   "requirement": "Density: tight spacing; at 1280x800 the first screen shows title, category choice, listSummary, featured tool and at least five rows",
+   "verdict": "met",
+   "evidence": "catalogue-default-1280 shows title, banner, select, '7 tools' and six full rows (to Petrol hedge trimmer) above 800 px."
+  },
+  {
+   "requirement": "1280: tools are a table with a header row and aligned columns for name, make, category, kept at, loan, deposit, condition, status, next free and action",
+   "verdict": "met",
+   "evidence": "forma-table with ten th scope=col in that order, rendered as aligned columns in every 1280 screenshot."
+  },
+  {
+   "requirement": "Text columns align left; the long name wraps inside its own column without pushing others out of line; each row's action sits in the same column",
+   "verdict": "met",
+   "evidence": "The pole pruner name wraps to two lines in the Name column and all buttons start at the same x in the Action column."
+  },
+  {
+   "requirement": "Statuses are compact labels of the same small size, coloured by tone and always carrying the word",
+   "verdict": "declared missing",
+   "evidence": "Lozenges carry glyph, word and tone colour, but at 1280 they break mid-word ('Availab/le') which NOTES.md declares; at 320 they stretch to the full value width, which is not declared."
+  },
+  {
+   "requirement": "Tool of the month reduced to a compact banner above the table (or narrow side panel), no taller than about a quarter of the screen at 1280",
+   "verdict": "met",
+   "evidence": "The tinted surface above the list is about 180 px of 800 (22%) at 1280."
+  },
+  {
+   "requirement": "Featured facts in one tight labelled group",
+   "verdict": "met",
+   "evidence": "Make, Loan, Deposit, Kept at are one forma-key-value-list in the banner's middle column."
+  },
+  {
+   "requirement": "Imagery: thumbnail inside the banner, no more than about a fifth of content width, never full width",
+   "verdict": "met",
+   "evidence": "forma-frame thumbnail renders about 80 px wide at 1280 and at 320 (about 6% and 28% of content width; small in both)."
+  },
+  {
+   "requirement": "Category choice and listSummary sit together directly above the table like a toolbar",
+   "verdict": "met",
+   "evidence": "forma-collection-toolbar with the select and the count sits immediately above the table, though the count floats mid-row away from the select at 1280."
+  },
+  {
+   "requirement": "Request form is compact, with fields side by side at 1280 where they fit",
+   "verdict": "met",
+   "evidence": "Two fields share a form-row at 1280; the submit button sits below after a large gap, which NOTES.md declares."
+  },
+  {
+   "requirement": "Boxes and tinted surfaces allowed where they help group things",
+   "verdict": "met",
+   "evidence": "One tinted surface for the banner and a bordered table region; nothing excessive."
+  },
+  {
+   "requirement": "Phone 320: each row becomes a stacked record, name first, then each field with its label, then status and action",
+   "verdict": "met",
+   "evidence": "data-forma-narrow=stack with data-label gives Name, Make ... Condition, Status, Next free, Action per record at 320 (Next free falls between status and action, following column order)."
+  },
+  {
+   "requirement": "Phone 320: table does not scroll sideways and the header row is not shown as a row",
+   "verdict": "met",
+   "evidence": "overflowX is 0 at default-320 in all states and no header row is visible; labels come from data-label."
+  },
+  {
+   "requirement": "Phone 320: thumbnail stays small and spacing stays tight",
+   "verdict": "met",
+   "evidence": "Thumbnail is 80 px wide at 320; record rows are tight, though the header and banner are looser than the table."
+  },
+  {
+   "requirement": "Page heading from libraryTitle and paragraph intro",
+   "verdict": "met",
+   "evidence": "h1 data-text=libraryTitle and p data-text=intro in the app-shell header."
+  },
+  {
+   "requirement": "Featured: fName, fSummary, image (fImage, fAlt, 1200x800)",
+   "verdict": "met",
+   "evidence": "h2 fName, p fSummary and img with data-bind-src/alt and width=1200 height=800 are present and rendered."
+  },
+  {
+   "requirement": "Featured facts Make, Loan, Deposit, Kept at",
+   "verdict": "met",
+   "evidence": "Four dt/dd pairs bound to fMake, fLoan, fDeposit, fKeptAt."
+  },
+  {
+   "requirement": "Featured status fStatus with tone fTone",
+   "verdict": "met",
+   "evidence": "status-lozenge with data-text=fStatus and data-bind-data-state=fTone renders a green tick and 'Available'."
+  },
+  {
+   "requirement": "Main action 'Reserve this tool' (tools:reserve-featured)",
+   "verdict": "met",
+   "evidence": "Primary button with data-event=tools:reserve-featured, the only filled button on the page."
+  },
+  {
+   "requirement": "'Category': one choice from categories, current exposed as the current choice, change sends tools:category",
+   "verdict": "met",
+   "evidence": "Labelled select with data-event=tools:category and data-bind-selected per option; facts show category=garden / cycle in the filtered states."
+  },
+  {
+   "requirement": "The sentence listSummary",
+   "verdict": "met",
+   "evidence": "p.forma-collection-toolbar__count data-text=listSummary shows '7 tools', '3 tools in Garden', '0 tools in Cycle repair'."
+  },
+  {
+   "requirement": "'Tools to borrow': one entry per tool with tlName and labelled fields Make, Category, Kept at, Loan, Deposit, Condition, Status, Next free",
+   "verdict": "met",
+   "evidence": "h2 'Tools to borrow' and a data-each row with all eight fields bound, labelled by column header at 1280 and by data-label at 320."
+  },
+  {
+   "requirement": "tlStatus shown as the word, tlTone not shown as text, status not dependent on colour alone",
+   "verdict": "met",
+   "evidence": "Lozenge shows the word plus a tone glyph (tick, !, x, ?); tlTone is bound only to data-state."
+  },
+  {
+   "requirement": "While tlCanReserve: 'Reserve' (tools:reserve); while tlCanQueue: 'Join the queue' (tools:queue); an item may have neither",
+   "verdict": "declared missing",
+   "evidence": "Both buttons are in data-if templates with the right events and the sander has none, but at 320 an empty 'Action' label remains for it, which NOTES.md declares."
+  },
+  {
+   "requirement": "Each action is named so it is distinguishable from the same action on other tools",
+   "verdict": "met",
+   "evidence": "Each button ends with a visually hidden span bound to tlName (facts: 'Reserve Extending pole pruner ...')."
+  },
+  {
+   "requirement": "While noTools: 'No tools in this category.' and 'Show all tools' (tools:all)",
+   "verdict": "met",
+   "evidence": "Empty-state in data-if=noTools with the sentence and a button with data-event=tools:all; table region hidden via data-bind-hidden."
+  },
+  {
+   "requirement": "'Ask for a tool we do not have': form (tools:request) with 'Tool you need' (reqTool), 'Email address' (reqEmail) and 'Send request'",
+   "verdict": "met",
+   "evidence": "form data-event=tools:request with two labelled inputs bound by data-bind-value and a submit button."
+  },
+  {
+   "requirement": "Email invalid while reqInvalid with message reqError",
+   "verdict": "met",
+   "evidence": "data-bind-aria-invalid=reqInvalid plus a validation-message in data-if; facts list req-email invalid and the message renders in request-error."
+  },
+  {
+   "requirement": "While requested, requestedMessage replaces the form",
+   "verdict": "met",
+   "evidence": "In the requested screenshots the form is gone and the thank-you paragraph shows (form is hidden with data-bind-hidden, not removed)."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "Visually hidden p role=status aria-live=polite data-text=announcement at the top of main."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "Added text is the title, skip link, toolbar label, caption and the 'Name'/'Action' column headers, all listed in NOTES.md."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "At 1280 and 320 the page is orderly and genuinely dense: a compact tinted banner, a clean aligned table and tidy stacked records. It is let down by status lozenges that break mid-word in almost every table row, a count that floats detached in the toolbar, and loose gaps in the header and before the submit button. At 768 the table falls apart: statuses turn into one-letter-per-line columns and the action buttons are cut off."
+ },
+ "defectsSeen": [
+  "All states with rows, 768 (forced-colors): status lozenges wrap one letter per line ('A/v/a/i/l/a/b/l/e'), making rows up to 170 px tall.",
+  "All states with rows, 768 (forced-colors): the Action column is cut off at the right edge of the table region ('Reserv', 'Join th'); the table is 765 px in a narrower region so it scrolls inside the region.",
+  "catalogue, request-error, requested, 1280: status words break mid-word ('Availab/le'); filtered 1280 breaks 'Avail/able' and 'On/loan'.",
+  "none-found, text200-320: the category select is 364 px wide and sticks out past the right edge, so the whole page scrolls sideways by 60 px.",
+  "All states, 1280: listSummary sits alone in the middle of the toolbar row, far from the select, in a different monospace face.",
+  "All states, 1280: 'Join the queue' wraps to two lines, making those rows taller than the rest.",
+  "All states, 1280 and 320: a large empty gap (about 40 px) between the request fields and 'Send request'; 320 and 768 also have a large gap between title and intro.",
+  "catalogue, request-error, requested, 320: the 'Random orbital sander' record ends with an 'Action' label and no value.",
+  "All states with rows, 320: status lozenges stretch to the full value width instead of being compact labels.",
+  "All states with rows: Reserve / Join the queue buttons are 40 px high, under the 44 px target size.",
+  "All states, 1280: the right third of the featured banner is empty while the status and button float mid-height.",
+  "none-found, all widths: the empty-state box has much looser padding than the rest of the page."
+ ],
+ "substitutions": [
+  {
+   "wanted": "Compact status labels of the same small size",
+   "used": "status-lozenge that wraps mid-word at 1280 because column width cannot be set",
+   "declared": true
+  },
+  {
+   "wanted": "Compact status labels on the phone",
+   "used": "Lozenges stretched to the full width of the value column at 320",
+   "declared": false
+  },
+  {
+   "wanted": "Compact request form at 1280",
+   "used": "Two fields side by side with the submit button on its own row below",
+   "declared": true
+  },
+  {
+   "wanted": "Stacked record ending with status and action; an item may have neither action",
+   "used": "Stacked table rows that always print an 'Action' label, empty when there is no action",
+   "declared": true
+  },
+  {
+   "wanted": "requestedMessage replaces the form",
+   "used": "Form kept in the page and hidden with data-bind-hidden; message in a data-if template",
+   "declared": true
+  },
+  {
+   "wanted": "Table that stays usable between phone and desktop",
+   "used": "Full ten-column table kept at 768 px, scrolling inside its region with clipped actions",
+   "declared": false
+  },
+  {
+   "wanted": "Page heading then the intro paragraph",
+   "used": "Title and intro share one header row at 1280",
+   "declared": true
+  },
+  {
+   "wanted": "Compact empty message",
+   "used": "empty-state component with its large default padding and the sentence as an h3",
+   "declared": true
+  }
+ ]
+}

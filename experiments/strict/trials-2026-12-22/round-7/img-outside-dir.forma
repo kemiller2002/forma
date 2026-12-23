@@ -1,0 +1,7 @@
+<editorial-narrative lang="en" title="Image from outside the output directory">
+<narrative-section heading="Three spellings"><p>Each figure names a file one level above the output directory. None is carried; none is in the manifest.</p></narrative-section>
+<narrative-figure src="&nbsp;https://x/../../../../outside.svg" alt="outside, by a no-break space before https" caption="No-break space, then https."></narrative-figure>
+<narrative-figure src="tel :/../../outside.svg" alt="outside, by tel and a no-break space" caption="tel, a no-break space, a colon."></narrative-figure>
+<narrative-figure src="https://x/../../../../outside.svg" alt="outside, by a C1 control before https" caption="U+0085, then https."></narrative-figure>
+<narrative-figure src="　mailto:/../../outside.svg" alt="outside, by an ideographic space" caption="U+3000, then mailto."></narrative-figure>
+</editorial-narrative>

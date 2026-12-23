@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Last stone</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+  <div class="forma-app-shell">
+    <a class="forma-skip-link" href="#main">Skip to the game</a>
+    <section class="forma-app-shell__alerts" aria-label="Game announcements" aria-live="polite">
+      <p data-text="announcement"></p>
+    </section>
+    <main class="forma-app-shell__main" id="main" tabindex="-1">
+      <div class="forma-stack">
+        <header>
+          <h1 data-text="gameTitle">Last stone</h1>
+          <p data-text="ruleLine"></p>
+          <p data-text="roundLabel"></p>
+          <p><strong data-text="turnLabel"></strong></p>
+        </header>
+
+        <template data-if="inPlay">
+          <section class="forma-stack" aria-label="Stones">
+            <ul class="forma-tile-row" role="list" aria-label="Stones" data-forma-size="large">
+              <template data-each="stones" data-key="snId">
+                <li>
+                  <button type="button" class="forma-tile" data-event="stones:pick" data-bind-aria-pressed="snPicked" data-bind-disabled="snBlocked" data-bind-hidden="snTaken" aria-pressed="false">
+                    <span class="forma-tile__face"></span>
+                    <span class="forma-tile__label"><span data-text="snName"></span> <template data-if="snPicked"><span>Picked</span></template></span>
+                  </button>
+                  <template data-if="snTaken">
+                    <button type="button" class="forma-tile" disabled>
+                      <span class="forma-tile__face"></span>
+                      <span class="forma-tile__label"><span data-text="snName"></span> Taken <span data-text="snTakenBy"></span></span>
+                    </button>
+                  </template>
+                </li>
+              </template>
+            </ul>
+
+            <p data-text="pickSummary"></p>
+
+            <div>
+              <p id="left-label">Stones left: <span data-text="leftLabel"></span></p>
+              <meter class="forma-meter" min="0" max="100" value="0" data-bind-value="leftShare" aria-labelledby="left-label" data-text="leftLabel"></meter>
+            </div>
+
+            <template data-if="yourTurn">
+              <div class="forma-stack">
+                <div class="forma-actions">
+                  <button type="button" data-forma-variant="primary" data-event="stones:take" data-bind-disabled="takeBlocked" aria-describedby="take-reason">Take stones</button>
+                  <button type="button" data-event="stones:clear" data-bind-disabled="nonePicked">Put all back</button>
+                </div>
+                <p id="take-reason" data-text="takeReason"></p>
+              </div>
+            </template>
+
+            <template data-if="waiting">
+              <p data-text="waitingMessage"></p>
+            </template>
+
+            <div class="forma-actions">
+              <button type="button" data-event="stones:hint" data-bind-aria-pressed="hintOn" aria-pressed="false">Hint</button>
+            </div>
+            <template data-if="hintOn">
+              <p data-text="hintText"></p>
+            </template>
+          </section>
+        </template>
+
+        <template data-if="roundOver">
+          <section class="forma-operation-status" aria-labelledby="round-title">
+            <div>
+              <template data-if="roundWon">
+                <div class="forma-operation-status__symbol" aria-hidden="true">▲</div>
+              </template>
+              <template data-if="roundLost">
+                <div class="forma-operation-status__symbol" aria-hidden="true">▼</div>
+              </template>
+            </div>
+            <div>
+              <h2 id="round-title"><span class="forma-status-lozenge" data-state="unknown" data-bind-data-state="roundTone"></span> <span data-text="roundMessage"></span></h2>
+            </div>
+            <div class="forma-operation-status__actions">
+              <button type="button" data-forma-variant="primary" data-event="stones:next">Next round</button>
+            </div>
+          </section>
+        </template>
+
+        <template data-if="matchOver">
+          <section class="forma-operation-status" aria-labelledby="over-title">
+            <div>
+              <template data-if="youWon">
+                <div class="forma-operation-status__symbol" aria-hidden="true">▲</div>
+              </template>
+              <template data-if="youLost">
+                <div class="forma-operation-status__symbol" aria-hidden="true">▼</div>
+              </template>
+            </div>
+            <div>
+              <h2 id="over-title"><span class="forma-status-lozenge" data-state="unknown" data-bind-data-state="overTone"></span> <span data-text="overMessage"></span></h2>
+              <p data-text="finalScore"></p>
+            </div>
+            <div class="forma-operation-status__actions">
+              <button type="button" data-forma-variant="primary" data-event="stones:again">Play again</button>
+            </div>
+          </section>
+        </template>
+
+        <div class="forma-table-region" role="region" aria-labelledby="scores-caption" tabindex="0">
+          <table class="forma-table" data-forma-narrow="stack">
+            <caption id="scores-caption">Scores</caption>
+            <thead>
+              <tr>
+                <th scope="col">Player</th>
+                <th scope="col">Last move</th>
+                <th scope="col" data-forma-align="end">Rounds won</th>
+                <th scope="col" data-forma-align="end">Points</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template data-each="players" data-key="plId">
+                <tr data-bind-aria-current="plTurn">
+                  <th scope="row" data-label="Player"><span data-text="plName"></span> <template data-if="plTurn"><span class="forma-status-lozenge">Playing now</span></template></th>
+                  <td data-label="Last move" data-text="plLastMove"></td>
+                  <td data-label="Rounds won" data-forma-align="end" data-text="plRounds"></td>
+                  <td data-label="Points" data-forma-align="end" data-text="plPoints"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+
+        <section class="forma-stack" aria-labelledby="moves-title">
+          <h2 id="moves-title">Moves</h2>
+          <ul data-bind-hidden="noMoves">
+            <template data-each="moves" data-key="mvId">
+              <li data-text="mvText"></li>
+            </template>
+          </ul>
+          <template data-if="noMoves">
+            <p>No moves yet.</p>
+          </template>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

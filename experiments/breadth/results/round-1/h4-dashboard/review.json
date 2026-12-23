@@ -1,0 +1,182 @@
+{
+  "requirements": [
+    {
+      "requirement": "Reading order: four headline numbers first, then the trend, then the table",
+      "verdict": "met",
+      "evidence": "DOM and screenshots run metric cards, then 'Requests per day', then 'Slowest endpoints', with the range and refresh controls above them."
+    },
+    {
+      "requirement": "Numbers are large, aligned, and carry their unit and their change against the previous period",
+      "verdict": "approximated silently",
+      "evidence": "Values are large with unit and change, but at 1280 '1,284,906,113' breaks mid-number onto two lines ('1,284,90 / 6,113'), making that card taller and its rows out of line with the others; NOTES.md does not mention it."
+    },
+    {
+      "requirement": "Direction of change is never shown by colour alone",
+      "verdict": "met",
+      "evidence": "Direction is the bound word in 'Direction: <strong data-text=\"direction\">' with no colour coding at all."
+    },
+    {
+      "requirement": "Status is not conveyed by colour alone",
+      "verdict": "met",
+      "evidence": "Status is the word in a neutral lozenge ('Status: good/warning/problem'); NOTES.md declares that no visual status treatment was applied."
+    },
+    {
+      "requirement": "Wide screen: the headline numbers sit in one row",
+      "verdict": "met",
+      "evidence": "ready-default-1280 shows four cards in one row; NOTES.md warns this is not guaranteed below about 67rem of container width."
+    },
+    {
+      "requirement": "Phone: the headline numbers stack or pair",
+      "verdict": "met",
+      "evidence": "The 320 screenshots show the four cards stacked in one column."
+    },
+    {
+      "requirement": "Page heading 'Service health'",
+      "verdict": "met",
+      "evidence": "<h1>Service health</h1> is present and rendered in every state."
+    },
+    {
+      "requirement": "Sentence from `period`",
+      "verdict": "met",
+      "evidence": "<p data-text=\"period\"> renders '14 to 20 December 2026' under the heading."
+    },
+    {
+      "requirement": "Time range choice '24 hours', '7 days', '30 days' with events health:range-24h, health:range-7d, health:range-30d",
+      "verdict": "met",
+      "evidence": "Three radios with those exact labels carry the three exact data-event names; NOTES.md flags uncertainty about events on inputs rather than buttons."
+    },
+    {
+      "requirement": "Current range comes from range24h / range7d / range30d and is exposed as selected",
+      "verdict": "approximated silently",
+      "evidence": "data-bind-checked uses the right keys, but with range7d true no screenshot shows any visible difference on '7 days', so the selection is not perceivable; NOTES.md does not say so."
+    },
+    {
+      "requirement": "'Refresh' action bound to health:refresh",
+      "verdict": "met",
+      "evidence": "<button data-event=\"health:refresh\">Refresh</button>."
+    },
+    {
+      "requirement": "Refresh unavailable while `loading`",
+      "verdict": "met",
+      "evidence": "data-bind-disabled=\"loading\" is set, and loading-default-1280 shows the button dimmed with a dashed border."
+    },
+    {
+      "requirement": "Sentence from `updated` says when data was last refreshed",
+      "verdict": "met",
+      "evidence": "<p class=\"forma-freshness\" data-text=\"updated\"> renders 'Updated today at 10:42'; NOTES.md notes it is an empty paragraph in loading and failed."
+    },
+    {
+      "requirement": "Headline numbers rendered from the list `metrics`",
+      "verdict": "met",
+      "evidence": "<template data-each=\"metrics\" data-key=\"id\"> renders one forma-metric-card per item."
+    },
+    {
+      "requirement": "Metric `label`",
+      "verdict": "met",
+      "evidence": "data-text=\"label\" on forma-metric-card__label."
+    },
+    {
+      "requirement": "Metric `value`",
+      "verdict": "met",
+      "evidence": "data-text=\"value\" inside forma-metric-card__value."
+    },
+    {
+      "requirement": "Metric `unit`",
+      "verdict": "met",
+      "evidence": "data-text=\"unit\" sits beside the value ('99.982 %', '412 ms')."
+    },
+    {
+      "requirement": "Metric `change`",
+      "verdict": "met",
+      "evidence": "<p data-text=\"change\"> renders e.g. '12.4% more than the previous 7 days'."
+    },
+    {
+      "requirement": "Metric `direction` as a word",
+      "verdict": "met",
+      "evidence": "'Direction: <strong data-text=\"direction\">' renders down / up / no change."
+    },
+    {
+      "requirement": "Metric `status` as a word",
+      "verdict": "met",
+      "evidence": "The lozenge renders 'Status: ' plus data-text=\"status\"; NOTES.md declares the missing mapping to lozenge states."
+    },
+    {
+      "requirement": "While `unavailable` is true, show `reason` instead of the value and change",
+      "verdict": "approximated silently",
+      "evidence": "The reason is mounted by data-if=\"unavailable\", but in the partial screenshots the data-bind-hidden blocks stay visible, leaving an orphan headline 'ms' and 'Direction: no change' above it; NOTES.md claims they are hidden."
+    },
+    {
+      "requirement": "'Requests per day' section",
+      "verdict": "met",
+      "evidence": "<h2 id=\"requests-title\">Requests per day</h2> heads its own section."
+    },
+    {
+      "requirement": "A chart of `series` using `day`, `requests` and `share`",
+      "verdict": "declared missing",
+      "evidence": "There is no chart and `share` is bound nowhere; NOTES.md says Forma 1.6.0 ships no chart, bar or meter component."
+    },
+    {
+      "requirement": "An equivalent that gives every day's exact number",
+      "verdict": "met",
+      "evidence": "A table with data-each=\"series\" lists each day with its exact requests figure."
+    },
+    {
+      "requirement": "'Slowest endpoints' table of `endpoints` with `path`, `requests`, `p95` (milliseconds), `errorRate` (percent)",
+      "verdict": "met",
+      "evidence": "The table binds path, requests, p95 and errorRate under headers 'Path', 'Requests', 'p95 (ms)', 'Error rate (%)'."
+    },
+    {
+      "requirement": "Numeric columns align",
+      "verdict": "met",
+      "evidence": "Numeric th and td carry data-forma-align=\"end\", and the 1280 screenshot shows right-aligned tabular figures."
+    },
+    {
+      "requirement": "Long paths must not widen the page",
+      "verdict": "approximated silently",
+      "evidence": "The page stays 320 wide only because forma-table-region scrolls; paths do not wrap and all three numeric columns sit off-screen at 320, which NOTES.md lists only under 'unsure', unchecked."
+    },
+    {
+      "requirement": "State `loading`: say that data is loading; do not show stale numbers as current",
+      "verdict": "met",
+      "evidence": "data-if=\"loading\" shows the spinner with 'Loading service health', and the numbers sit inside data-if=\"ready\" so none render."
+    },
+    {
+      "requirement": "State `failed`: message from `failureMessage` and 'Try again' bound to health:retry",
+      "verdict": "met",
+      "evidence": "A forma-alert with role=\"alert\" holds data-text=\"failureMessage\" and <button data-event=\"health:retry\">Try again</button>, as in the failed screenshots."
+    },
+    {
+      "requirement": "State `ready`",
+      "verdict": "met",
+      "evidence": "<template data-if=\"ready\"> wraps the metrics and both tables, as in the ready screenshots."
+    },
+    {
+      "requirement": "`partial` together with `ready`: notice from `partialMessage` above the numbers",
+      "verdict": "met",
+      "evidence": "data-if=\"partial\" inside the ready block renders the warning inline message directly above the metric grid."
+    },
+    {
+      "requirement": "A polite live region with `announcement`",
+      "verdict": "met",
+      "evidence": "<p class=\"forma-visually-hidden\" aria-live=\"polite\" data-text=\"announcement\"> sits outside all templates."
+    }
+  ],
+  "visualQuality": {
+    "score": 3,
+    "reasons": "At 1280 the four large serif values clearly lead and the tables are cleanly right-aligned, but the Requests value breaks mid-number so the card row is uneven, list bullets show beside every card, and the selected range is invisible. At 320 the cards stack and read well, but the endpoints table shows only clipped paths with every numeric column off-screen, and the trend is a plain table with no chart."
+  },
+  "defectsSeen": [
+    "Selected time range is not visually indicated in any screenshot, although range7d is true.",
+    "At 1280 the value '1,284,906,113' breaks mid-number onto two lines, making that card taller than the other three.",
+    "List bullet markers are visible to the left of every metric card at 320 and 1280.",
+    "Partial state: the unavailable latency card shows an orphan headline 'ms' with no value and still shows 'Direction: no change'.",
+    "At 320 the 'Slowest endpoints' table shows only truncated paths; Requests, p95 and Error rate are off-screen behind horizontal scroll, and the caption is clipped ('...percentile la').",
+    "At 320 the Path header row is unusually tall and empty.",
+    "At 200% text the status lozenge breaks mid-word ('Statu s: goo d', 'Stat us: prob lem').",
+    "At 200% text the 'Requests per day' figures are clipped at the right edge and need horizontal scroll.",
+    "At 200% text the Requests value breaks mid-number ('1,284, / 906,11 / 3').",
+    "Loading and failed states leave an empty 'updated' paragraph, which adds a gap.",
+    "The segmented control is a full-width grey bar with the options bunched at the left at 1280, and stacked without separators at 320.",
+    "There is no chart; the trend is a table only (declared in NOTES.md)."
+  ]
+}

@@ -106,6 +106,7 @@ export default {
     ],
     hooks: {
       "forma-priority-stack": "Wrapping flex row. Each child has basis `--forma-priority-min` and a minimum of `min(100%, --forma-priority-min)`.",
+      "role": "`role=\"list\"` on a `ul` or `ol` that carries this class: the list is a layout, so it shows no markers, margin or indent, and the role keeps its list semantics. Without the role a list keeps its markers.",
       "data-priority": "`primary` on a direct child sets flex-grow to 2, so it takes a larger share of extra space.",
       "data-density": "Density posture. relaxed = 1.5rem, standard = 1rem, compact and analytical = 0.5rem gap; overrides `--forma-priority-space`.",
       "--forma-priority-min": "Preferred and minimum width of each region. Default 18rem; 100% at 30rem viewport width and below.",

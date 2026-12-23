@@ -1,0 +1,298 @@
+{
+  "gameTitle": "Make the call",
+  "ruleLine": "Keep one, two or three free tiles that add up to the call. If you pass, the lowest free tile goes out of play. Most tiles wins and adds 1,000 points to your season total.",
+  "turnLabel": "Your turn",
+  "players": [
+    {
+      "plId": "you",
+      "plName": "Bartholomew Achterberg-Nwosu (you)",
+      "plTiles": "3",
+      "plPoints": "128,450",
+      "plTurn": true,
+      "plLastMove": "Kept 3"
+    },
+    {
+      "plId": "bram",
+      "plName": "Bram (computer)",
+      "plTiles": "4",
+      "plPoints": "96,300",
+      "plTurn": false,
+      "plLastMove": "Kept 14 and 11"
+    },
+    {
+      "plId": "odile",
+      "plName": "Odile (computer)",
+      "plTiles": "2",
+      "plPoints": "8,750",
+      "plTurn": false,
+      "plLastMove": "Passed"
+    }
+  ],
+  "inPlay": true,
+  "gameOver": false,
+  "callNumber": "21",
+  "callNote": "Make 21 with up to three tiles.",
+  "tiles": [
+    {
+      "tlId": "t1",
+      "tlName": "Tile 1",
+      "tlNumber": "1",
+      "tlState": "Out of play",
+      "tlPicked": false,
+      "tlMine": false,
+      "tlHeld": false,
+      "tlHolder": "",
+      "tlOut": true,
+      "tlBlocked": false
+    },
+    {
+      "tlId": "t2",
+      "tlName": "Tile 2",
+      "tlNumber": "2",
+      "tlState": "Held by Bram",
+      "tlPicked": false,
+      "tlMine": false,
+      "tlHeld": true,
+      "tlHolder": "Bram",
+      "tlOut": false,
+      "tlBlocked": false
+    },
+    {
+      "tlId": "t3",
+      "tlName": "Tile 3",
+      "tlNumber": "3",
+      "tlState": "Yours",
+      "tlPicked": false,
+      "tlMine": true,
+      "tlHeld": false,
+      "tlHolder": "",
+      "tlOut": false,
+      "tlBlocked": false
+    },
+    {
+      "tlId": "t4",
+      "tlName": "Tile 4",
+      "tlNumber": "4",
+      "tlState": "Picked",
+      "tlPicked": true,
+      "tlMine": false,
+      "tlHeld": false,
+      "tlHolder": "",
+      "tlOut": false,
+      "tlBlocked": false
+    },
+    {
+      "tlId": "t5",
+      "tlName": "Tile 5",
+      "tlNumber": "5",
+      "tlState": "Held by Odile",
+      "tlPicked": false,
+      "tlMine": false,
+      "tlHeld": true,
+      "tlHolder": "Odile",
+      "tlOut": false,
+      "tlBlocked": false
+    },
+    {
+      "tlId": "t6",
+      "tlName": "Tile 6",
+      "tlNumber": "6",
+      "tlState": "Picked",
+      "tlPicked": true,
+      "tlMine": false,
+      "tlHeld": false,
+      "tlHolder": "",
+      "tlOut": false,
+      "tlBlocked": false
+    },
+    {
+      "tlId": "t7",
+      "tlName": "Tile 7",
+      "tlNumber": "7",
+      "tlState": "Yours",
+      "tlPicked": false,
+      "tlMine": true,
+      "tlHeld": false,
+      "tlHolder": "",
+      "tlOut": false,
+      "tlBlocked": false
+    },
+    {
+      "tlId": "t8",
+      "tlName": "Tile 8",
+      "tlNumber": "8",
+      "tlState": "Free",
+      "tlPicked": false,
+      "tlMine": false,
+      "tlHeld": false,
+      "tlHolder": "",
+      "tlOut": false,
+      "tlBlocked": true
+    },
+    {
+      "tlId": "t9",
+      "tlName": "Tile 9",
+      "tlNumber": "9",
+      "tlState": "Held by Odile",
+      "tlPicked": false,
+      "tlMine": false,
+      "tlHeld": true,
+      "tlHolder": "Odile",
+      "tlOut": false,
+      "tlBlocked": false
+    },
+    {
+      "tlId": "t10",
+      "tlName": "Tile 10",
+      "tlNumber": "10",
+      "tlState": "Yours",
+      "tlPicked": false,
+      "tlMine": true,
+      "tlHeld": false,
+      "tlHolder": "",
+      "tlOut": false,
+      "tlBlocked": false
+    },
+    {
+      "tlId": "t11",
+      "tlName": "Tile 11",
+      "tlNumber": "11",
+      "tlState": "Held by Bram",
+      "tlPicked": false,
+      "tlMine": false,
+      "tlHeld": true,
+      "tlHolder": "Bram",
+      "tlOut": false,
+      "tlBlocked": false
+    },
+    {
+      "tlId": "t12",
+      "tlName": "Tile 12",
+      "tlNumber": "12",
+      "tlState": "Free",
+      "tlPicked": false,
+      "tlMine": false,
+      "tlHeld": false,
+      "tlHolder": "",
+      "tlOut": false,
+      "tlBlocked": true
+    },
+    {
+      "tlId": "t13",
+      "tlName": "Tile 13",
+      "tlNumber": "13",
+      "tlState": "Picked",
+      "tlPicked": true,
+      "tlMine": false,
+      "tlHeld": false,
+      "tlHolder": "",
+      "tlOut": false,
+      "tlBlocked": false
+    },
+    {
+      "tlId": "t14",
+      "tlName": "Tile 14",
+      "tlNumber": "14",
+      "tlState": "Held by Bram",
+      "tlPicked": false,
+      "tlMine": false,
+      "tlHeld": true,
+      "tlHolder": "Bram",
+      "tlOut": false,
+      "tlBlocked": false
+    },
+    {
+      "tlId": "t15",
+      "tlName": "Tile 15",
+      "tlNumber": "15",
+      "tlState": "Free",
+      "tlPicked": false,
+      "tlMine": false,
+      "tlHeld": false,
+      "tlHolder": "",
+      "tlOut": false,
+      "tlBlocked": true
+    },
+    {
+      "tlId": "t16",
+      "tlName": "Tile 16",
+      "tlNumber": "16",
+      "tlState": "Free",
+      "tlPicked": false,
+      "tlMine": false,
+      "tlHeld": false,
+      "tlHolder": "",
+      "tlOut": false,
+      "tlBlocked": true
+    },
+    {
+      "tlId": "t17",
+      "tlName": "Tile 17",
+      "tlNumber": "17",
+      "tlState": "Free",
+      "tlPicked": false,
+      "tlMine": false,
+      "tlHeld": false,
+      "tlHolder": "",
+      "tlOut": false,
+      "tlBlocked": true
+    },
+    {
+      "tlId": "t18",
+      "tlName": "Tile 18",
+      "tlNumber": "18",
+      "tlState": "Held by Bram",
+      "tlPicked": false,
+      "tlMine": false,
+      "tlHeld": true,
+      "tlHolder": "Bram",
+      "tlOut": false,
+      "tlBlocked": false
+    }
+  ],
+  "pickSummary": "Picked 13, 6 and 4, which make 23. You are 2 over 21.",
+  "pickTone": "blocked",
+  "leftLabel": "8 of 18 tiles left",
+  "leftShare": "44",
+  "yourTurn": true,
+  "keepBlocked": true,
+  "keepReason": "Your tiles make 23. Put one back.",
+  "nonePicked": false,
+  "waiting": false,
+  "waitingMessage": "",
+  "hintOn": false,
+  "hintText": "",
+  "overMessage": "",
+  "overTone": "unknown",
+  "youWon": false,
+  "youLost": false,
+  "finalScore": "",
+  "moves": [
+    {
+      "mvId": "m6",
+      "mvText": "Odile passed on a call of 40. Tile 1 is out of play."
+    },
+    {
+      "mvId": "m5",
+      "mvText": "Bram kept 14 and 11 for a call of 25."
+    },
+    {
+      "mvId": "m4",
+      "mvText": "You kept 3 for a call of 3."
+    },
+    {
+      "mvId": "m3",
+      "mvText": "Odile kept 9 and 5 for a call of 14."
+    },
+    {
+      "mvId": "m2",
+      "mvText": "Bram kept 18 and 2 for a call of 20."
+    },
+    {
+      "mvId": "m1",
+      "mvText": "You kept 10 and 7 for a call of 17."
+    }
+  ],
+  "noMoves": false,
+  "announcement": "Tile 4 picked. 2 over 21. You have three tiles, so no more can be picked."
+}

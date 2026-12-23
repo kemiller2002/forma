@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Returned parcel procedure</title>
+<link rel="stylesheet" href="assets/forma/forma-all.css">
+<link rel="stylesheet" href="assets/theme/echelon.css">
+<link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+<link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+<a class="forma-skip-link" href="#main">Skip to main content</a>
+<aside class="forma-landmark-region" aria-label="Saved state">
+  <p class="forma-landmark-region__status" role="status"><span class="forma-status-lozenge" data-forma-variant="sentence" data-bind-data-state="savedTone" data-text="savedState"></span></p>
+</aside>
+<main class="forma-workspace-shell" id="main" tabindex="-1">
+  <header class="forma-workspace-shell__landmark">
+    <div class="forma-stack">
+      <h1 data-text="caseTitle"></h1>
+      <p data-text="caseSummary"></p>
+      <div class="forma-progress">
+        <div class="forma-progress__header">
+          <span class="forma-progress__label" id="progress-label" data-text="progressLabel"></span>
+        </div>
+        <progress class="forma-progress__bar" max="100" data-bind-value="progressShare" aria-labelledby="progress-label"></progress>
+      </div>
+      <div class="forma-actions">
+        <button type="button" data-event="ret:done" data-bind-disabled="doneBlocked" aria-describedby="done-reason">Mark step as done</button>
+      </div>
+      <p id="done-reason" data-text="doneReason"></p>
+      <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+    </div>
+  </header>
+  <section class="forma-workspace-shell__primary" aria-labelledby="procedure-title">
+    <h2 id="procedure-title"><span class="forma-visually-hidden">Procedure</span></h2>
+    <ol class="forma-timeline" aria-label="Steps up to the decision">
+          <template data-each="lead" data-key="stId">
+            <li class="forma-timeline__item" data-bind-data-forma-kind="stKindKey" data-bind-data-forma-done="stDone" data-bind-aria-current="stCurrent">
+              <span class="forma-timeline__marker" aria-hidden="true"></span>
+              <div class="forma-timeline__content">
+                <div class="forma-timeline__meta"><span data-text="stNumber"></span><span data-text="stKind"></span><span class="forma-status-lozenge" data-bind-data-state="stTone" data-text="stStateWord"></span></div>
+                <h3 data-text="stTitle"></h3>
+                <p data-text="stDetail"></p>
+                <p data-text="stWho"></p>
+                <p data-text="stThen"></p>
+                <button type="button" data-event="ret:choose" data-bind-aria-pressed="stSelected" data-text="stChooseLabel"></button>
+              </div>
+            </li>
+          </template>
+    </ol>
+    <ul aria-label="Ways forward">
+      <template data-each="paths" data-key="paId">
+        <li>
+          <div class="forma-cluster">
+            <strong data-text="paLabel"></strong>
+            <span class="forma-status-lozenge" data-bind-data-state="paTone" data-text="paStateWord"></span>
+            <template data-if="deciding">
+              <button type="button" data-event="ret:path" data-bind-aria-label="paChooseLabel">Take this path</button>
+            </template>
+          </div>
+        </li>
+      </template>
+    </ul>
+    <div class="forma-fork" role="group" aria-label="Branches">
+      <ul class="forma-fork__branches">
+          <li class="forma-fork__branch">
+            <p class="forma-fork__condition"><span data-text="pathALabel"></span> <span class="forma-status-lozenge" data-bind-data-state="pathATone" data-text="pathAStateWord"></span></p>
+            <ol class="forma-timeline" data-bind-aria-label="pathALabel">
+          <template data-each="pathASteps" data-key="stId">
+            <li class="forma-timeline__item" data-bind-data-forma-kind="stKindKey" data-bind-data-forma-done="stDone" data-bind-aria-current="stCurrent">
+              <span class="forma-timeline__marker" aria-hidden="true"></span>
+              <div class="forma-timeline__content">
+                <div class="forma-timeline__meta"><span data-text="stNumber"></span><span data-text="stKind"></span><span class="forma-status-lozenge" data-bind-data-state="stTone" data-text="stStateWord"></span></div>
+                <h3 data-text="stTitle"></h3>
+                <p data-text="stDetail"></p>
+                <p data-text="stWho"></p>
+                <p data-text="stThen"></p>
+                <button type="button" data-event="ret:choose" data-bind-aria-pressed="stSelected" data-text="stChooseLabel"></button>
+              </div>
+            </li>
+          </template>
+            </ol>
+          </li>
+          <li class="forma-fork__branch">
+            <p class="forma-fork__condition"><span data-text="pathBLabel"></span> <span class="forma-status-lozenge" data-bind-data-state="pathBTone" data-text="pathBStateWord"></span></p>
+            <ol class="forma-timeline" data-bind-aria-label="pathBLabel">
+          <template data-each="pathBSteps" data-key="stId">
+            <li class="forma-timeline__item" data-bind-data-forma-kind="stKindKey" data-bind-data-forma-done="stDone" data-bind-aria-current="stCurrent">
+              <span class="forma-timeline__marker" aria-hidden="true"></span>
+              <div class="forma-timeline__content">
+                <div class="forma-timeline__meta"><span data-text="stNumber"></span><span data-text="stKind"></span><span class="forma-status-lozenge" data-bind-data-state="stTone" data-text="stStateWord"></span></div>
+                <h3 data-text="stTitle"></h3>
+                <p data-text="stDetail"></p>
+                <p data-text="stWho"></p>
+                <p data-text="stThen"></p>
+                <button type="button" data-event="ret:choose" data-bind-aria-pressed="stSelected" data-text="stChooseLabel"></button>
+              </div>
+            </li>
+          </template>
+            </ol>
+          </li>
+          <li class="forma-fork__branch">
+            <p class="forma-fork__condition"><span data-text="pathCLabel"></span> <span class="forma-status-lozenge" data-bind-data-state="pathCTone" data-text="pathCStateWord"></span></p>
+            <ol class="forma-timeline" data-bind-aria-label="pathCLabel">
+          <template data-each="pathCSteps" data-key="stId">
+            <li class="forma-timeline__item" data-bind-data-forma-kind="stKindKey" data-bind-data-forma-done="stDone" data-bind-aria-current="stCurrent">
+              <span class="forma-timeline__marker" aria-hidden="true"></span>
+              <div class="forma-timeline__content">
+                <div class="forma-timeline__meta"><span data-text="stNumber"></span><span data-text="stKind"></span><span class="forma-status-lozenge" data-bind-data-state="stTone" data-text="stStateWord"></span></div>
+                <h3 data-text="stTitle"></h3>
+                <p data-text="stDetail"></p>
+                <p data-text="stWho"></p>
+                <p data-text="stThen"></p>
+                <button type="button" data-event="ret:choose" data-bind-aria-pressed="stSelected" data-text="stChooseLabel"></button>
+              </div>
+            </li>
+          </template>
+            </ol>
+          </li>
+      </ul>
+      <p class="forma-fork__join" data-text="joinLabel"></p>
+    </div>
+    <ol class="forma-timeline" aria-label="Steps after the branches rejoin">
+          <template data-each="tail" data-key="stId">
+            <li class="forma-timeline__item" data-bind-data-forma-kind="stKindKey" data-bind-data-forma-done="stDone" data-bind-aria-current="stCurrent">
+              <span class="forma-timeline__marker" aria-hidden="true"></span>
+              <div class="forma-timeline__content">
+                <div class="forma-timeline__meta"><span data-text="stNumber"></span><span data-text="stKind"></span><span class="forma-status-lozenge" data-bind-data-state="stTone" data-text="stStateWord"></span></div>
+                <h3 data-text="stTitle"></h3>
+                <p data-text="stDetail"></p>
+                <p data-text="stWho"></p>
+                <p data-text="stThen"></p>
+                <button type="button" data-event="ret:choose" data-bind-aria-pressed="stSelected" data-text="stChooseLabel"></button>
+              </div>
+            </li>
+          </template>
+    </ol>
+  </section>
+  <aside class="forma-workspace-shell__inspector" aria-label="Step settings">
+    <template data-if="nothingChosen">
+      <p>Choose a step to see or change it.</p>
+    </template>
+    <template data-if="stepChosen">
+      <form class="forma-form" data-event="ret:save" aria-labelledby="edit-title">
+        <h2 id="edit-title" data-text="eHeading"></h2>
+        <template data-if="eLocked">
+          <p class="forma-inline-message" data-text="eLockedReason"></p>
+        </template>
+        <div class="forma-field">
+          <label class="forma-field__label" for="e-title">Title (required)</label>
+          <input type="text" id="e-title" name="title" required data-bind-value="eTitle" data-bind-disabled="eLocked" data-bind-aria-invalid="eTitleInvalid" aria-describedby="e-title-error">
+          <template data-if="eTitleInvalid">
+            <p class="forma-validation-message" id="e-title-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="eTitleError"></span></p>
+          </template>
+        </div>
+        <label class="forma-select-field">
+          <span class="forma-field__label">Kind</span>
+          <span class="forma-select">
+            <select class="forma-select__input" name="kind" data-bind-disabled="eLocked">
+              <template data-each="eKinds" data-key="ekId">
+                <option data-bind-value="ekId" data-bind-selected="ekSelected" data-text="ekLabel"></option>
+              </template>
+            </select>
+            <span class="forma-select__indicator" aria-hidden="true"></span>
+          </span>
+        </label>
+        <div class="forma-field">
+          <label class="forma-field__label" for="e-instructions">Instructions</label>
+          <textarea id="e-instructions" name="instructions" rows="4" data-bind-value="eInstructions" data-bind-disabled="eLocked"></textarea>
+        </div>
+        <label class="forma-select-field">
+          <span class="forma-field__label">Who does it</span>
+          <span class="forma-select">
+            <select class="forma-select__input" name="who" data-bind-disabled="eLocked">
+              <template data-each="eRoles" data-key="erId">
+                <option data-bind-value="erId" data-bind-selected="erSelected" data-text="erLabel"></option>
+              </template>
+            </select>
+            <span class="forma-select__indicator" aria-hidden="true"></span>
+          </span>
+        </label>
+        <template data-if="eIsWait">
+          <div class="forma-field">
+            <label class="forma-field__label" for="e-wait">Wait for</label>
+            <div class="forma-field__affix">
+              <input type="text" id="e-wait" name="wait" inputmode="numeric" data-bind-value="eWait" data-bind-disabled="eLocked" data-bind-aria-invalid="eWaitInvalid" aria-describedby="e-wait-unit e-wait-error">
+              <span class="forma-field__affix-text" id="e-wait-unit" aria-hidden="true">hours</span>
+            </div>
+            <template data-if="eWaitInvalid">
+              <p class="forma-validation-message" id="e-wait-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="eWaitError"></span></p>
+            </template>
+          </div>
+        </template>
+        <label class="forma-checkbox">
+          <input class="forma-checkbox__input" type="checkbox" name="photo" data-bind-checked="ePhoto" data-bind-disabled="eLocked">
+          <span class="forma-checkbox__box" aria-hidden="true"></span>
+          <span class="forma-checkbox__text"><span class="forma-checkbox__label">A photograph must be attached</span></span>
+        </label>
+        <template data-if="saveFailed">
+          <div class="forma-alert" data-state="blocked" role="alert">
+            <div class="forma-alert__icon" aria-hidden="true">×</div>
+            <div><p data-text="saveFailedMessage"></p></div>
+          </div>
+        </template>
+        <div class="forma-actions">
+          <button type="submit" data-forma-variant="primary" data-bind-disabled="saveBlocked" data-text="saveLabel"></button>
+          <button type="button" data-event="ret:discard" data-bind-disabled="unchanged">Discard changes</button>
+        </div>
+      </form>
+    </template>
+  </aside>
+</main>
+</body>
+</html>

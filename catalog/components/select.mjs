@@ -30,9 +30,9 @@ export default {
       description: "Time zones grouped with optgroup. An empty first option makes the unselected state explicit so the native required constraint can catch a missing choice.",
       html: `<forma-select class="forma-component-tag">
   <label class="forma-select-field">
-    <span class="forma-field__label">Reporting time zone (required)</span>
+    <span class="forma-field__label" id="select-grouped-timezone-label">Reporting time zone (required)</span>
     <span class="forma-select" data-forma-motion-weight="standard">
-      <select class="forma-select__input" name="report-timezone" required aria-describedby="select-grouped-timezone-description">
+      <select class="forma-select__input" name="report-timezone" required aria-labelledby="select-grouped-timezone-label" aria-describedby="select-grouped-timezone-description">
         <option value="">Choose a time zone</option>
         <optgroup label="Americas">
           <option value="America/New_York">New York (UTC−05:00)</option>
@@ -55,9 +55,9 @@ export default {
       description: "A retention period the current plan does not allow changing. The select is natively disabled and dimmed; the description explains why.",
       html: `<forma-select class="forma-component-tag">
   <label class="forma-select-field">
-    <span class="forma-field__label">Log retention</span>
+    <span class="forma-field__label" id="select-locked-retention-label">Log retention</span>
     <span class="forma-select">
-      <select class="forma-select__input" name="log-retention" disabled aria-describedby="select-locked-retention-description">
+      <select class="forma-select__input" name="log-retention" disabled aria-labelledby="select-locked-retention-label" aria-describedby="select-locked-retention-description">
         <option value="30" selected>30 days</option>
         <option value="90">90 days</option>
         <option value="365">1 year</option>
@@ -101,9 +101,9 @@ export default {
       },
       html: `<forma-select class="forma-component-tag">
   <label class="forma-select-field">
-    <span class="forma-field__label">Country or region</span>
+    <span class="forma-field__label" id="select-mobile-country-label">Country or region</span>
     <span class="forma-select">
-      <select class="forma-select__input" name="country" autocomplete="country" aria-describedby="select-mobile-country-description">
+      <select class="forma-select__input" name="country" autocomplete="country" aria-labelledby="select-mobile-country-label" aria-describedby="select-mobile-country-description">
         <option value="GB">United Kingdom</option>
         <option value="IE">Ireland</option>
         <option value="US">United States</option>

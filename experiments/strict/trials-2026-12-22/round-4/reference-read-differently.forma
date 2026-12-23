@@ -1,0 +1,6 @@
+<editorial-narrative lang="en" title="Decode divergence">
+<narrative-section heading="Legacy named references">
+<p title="&amp">A paragraph whose title attribute differs.</p>
+<p>Copyright &copy; and uppercase &AMP; and a numeric &#34; quote.</p>
+</narrative-section>
+</editorial-narrative>

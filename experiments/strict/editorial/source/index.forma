@@ -1,0 +1,17 @@
+<editorial-narrative lang="en" title="How the canal was drained" summary="An account in three parts." description="The draining of the lower canal, 1894.">
+<narrative-section heading="The survey">
+<p>The first survey ran for <em>six weeks</em> and is recorded in the <a href="https://example.org/survey">county ledger</a>.</p>
+<h3>Depth</h3>
+<p>Depth was taken at every lock.</p>
+<narrative-table id="depth-by-lock" caption="Depth by lock"><thead><tr><th scope="col">Lock</th><th scope="col">Depth (m)</th></tr></thead><tbody><tr><td>Upper</td><td>2.1</td></tr><tr><td>Lower</td><td>3.4</td></tr></tbody></narrative-table>
+<h3>Silt</h3>
+<ul><li>Clay at the upper lock</li><li>Gravel below it</li></ul>
+<narrative-figure src="depth.svg" alt="Depth by lock" caption="Depth by lock, in metres."></narrative-figure>
+</narrative-section>
+<narrative-figure src="lock.svg" alt="The lower lock, empty" caption="The lower lock after draining."></narrative-figure>
+<narrative-section heading="The work">
+<p>Work began in <time datetime="1894-03">March 1894</time>.</p>
+<blockquote cite="https://example.org/diary"><p>We stood on the bed of it by noon.</p></blockquote>
+</narrative-section>
+<narrative-closing><p>Sources: the 1894 survey.</p></narrative-closing>
+</editorial-narrative>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capabilities added after the round-4 holdouts</title>
+<link rel="stylesheet" href="/dist/marketing/forma-all.css">
+</head>
+<body>
+<main>
+  <div class="forma-container forma-stack">
+    <h1>Round-4 capabilities</h1>
+
+    <p id="ontime-label">On time: 50%, target 75%</p>
+    <div class="forma-meter-group" id="meter-group">
+      <meter class="forma-meter" id="meter-value" min="0" max="100" value="50" aria-labelledby="ontime-label">50%</meter>
+      <meter class="forma-meter" id="meter-target" data-forma-role="target" min="0" max="100" value="75" aria-label="Target">75%</meter>
+    </div>
+
+    <label class="forma-checkbox"><input class="forma-checkbox__input" id="mixed" type="checkbox" data-forma-mixed="true"><span class="forma-checkbox__box" id="mixed-box" aria-hidden="true"></span><span>Select all (3 of 12 selected)</span></label>
+    <label class="forma-checkbox"><input class="forma-checkbox__input" id="plain" type="checkbox"><span class="forma-checkbox__box" id="plain-box" aria-hidden="true"></span><span>Select all</span></label>
+
+    <ul class="forma-tile-row" data-forma-shape="round" data-forma-pressed="lift" role="list" aria-label="Board row">
+      <li><button type="button" class="forma-tile" id="tile-open" aria-pressed="false" aria-label="A1: empty"><span class="forma-tile__face" id="tile-open-face"></span><span class="forma-tile__label"></span></button></li>
+      <li><button type="button" class="forma-tile" id="tile-pressed" aria-pressed="true" aria-label="A2: chosen"><span class="forma-tile__face" id="tile-pressed-face">○</span><span class="forma-tile__label">Chosen</span></button></li>
+      <li><button type="button" class="forma-tile" data-forma-taken="true" disabled aria-label="A3: taken by Black"><span class="forma-tile__face" id="tile-taken-face">●</span><span class="forma-tile__label">Black</span></button></li>
+      <li><button type="button" class="forma-tile" data-forma-taken="false" disabled aria-label="A4: blocked"><span class="forma-tile__face" id="tile-blocked-face"></span><span class="forma-tile__label">Blocked</span></button></li>
+      <li><button type="button" class="forma-tile" data-forma-face="text" aria-pressed="false" aria-label="A5: worth 120"><span class="forma-tile__face" id="tile-text-face">120</span><span class="forma-tile__label"></span></button></li>
+    </ul>
+
+    <p><button type="button" id="quiet-button" data-forma-variant="quiet">View history</button> <button type="button" id="plain-button">Reserve</button></p>
+    <p>Delivery: <span class="forma-status-lozenge" id="plain-lozenge" data-forma-variant="plain" data-state="ok">On its way</span></p>
+
+    <fieldset class="forma-field">
+      <legend class="forma-field__label">Show</legend>
+      <div class="forma-segmented" id="quiet-segmented" data-forma-variant="quiet">
+        <label class="forma-segment" id="quiet-on"><input type="radio" name="show" value="all" checked><span>All tools</span></label>
+        <label class="forma-segment" id="quiet-off"><input type="radio" name="show" value="in"><span>Available</span></label>
+      </div>
+    </fieldset>
+
+    <div class="forma-fork" id="fork" role="group" aria-label="Temperature check">
+      <p class="forma-fork__from">Is the fridge above 8 °C?</p>
+      <ul class="forma-fork__branches" id="fork-branches">
+        <li class="forma-fork__branch" id="fork-branch">
+          <p class="forma-fork__condition">If yes</p>
+          <ol class="forma-timeline" id="fork-steps" aria-label="If yes">
+            <li class="forma-timeline__item"><span class="forma-timeline__marker" aria-hidden="true"></span><div class="forma-timeline__content"><h2>Move stock to the backup fridge</h2></div></li>
+            <li class="forma-timeline__item"><span class="forma-timeline__marker" aria-hidden="true"></span><div class="forma-timeline__content"><h2>Call the engineer</h2></div></li>
+          </ol>
+        </li>
+        <li class="forma-fork__branch">
+          <p class="forma-fork__condition">If no</p>
+          <div class="forma-fork__to"><p>Record the reading.</p></div>
+        </li>
+      </ul>
+      <p class="forma-fork__join" id="fork-join">Both ways continue: sign the log</p>
+    </div>
+  </div>
+</main>
+</body>
+</html>

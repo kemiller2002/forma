@@ -1,0 +1,42 @@
+{
+  "network": "Calder Valley Buses",
+  "periodLabel": "Tuesday 12 January 2027",
+  "periods": [
+    {
+      "peId": "today",
+      "peLabel": "Today",
+      "peSelected": true
+    },
+    {
+      "peId": "week",
+      "peLabel": "Last 7 days",
+      "peSelected": false
+    },
+    {
+      "peId": "four",
+      "peLabel": "Last 4 weeks",
+      "peSelected": false
+    }
+  ],
+  "loading": true,
+  "failed": false,
+  "failureMessage": "",
+  "ready": false,
+  "stale": false,
+  "staleMessage": "",
+  "updated": "",
+  "refreshing": false,
+  "kpis": [],
+  "targetLabel": "",
+  "targetShare": "",
+  "hasHours": false,
+  "noHours": false,
+  "hours": [],
+  "hasRoutes": false,
+  "noRoutes": false,
+  "routes": [],
+  "hasAlerts": false,
+  "noAlerts": false,
+  "alerts": [],
+  "announcement": ""
+}

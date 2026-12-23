@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capabilities added after the breadth holdouts</title>
+<link rel="stylesheet" href="/dist/marketing/forma-all.css">
+</head>
+<body>
+<p class="forma-mode-banner" id="mode-banner" role="status"><span class="forma-mode-banner__label" id="mode-label">Staging environment</span> <span>This copy is refreshed from production each Monday, so anything you enter here is replaced then.</span> <a href="#mode-target" id="mode-link">Open the live system</a></p>
+<main>
+  <div class="forma-container">
+    <h1>Capabilities added after the breadth holdouts</h1>
+
+    <div class="forma-table-region" id="stack-region" role="region" aria-label="Invoices" tabindex="0">
+      <table class="forma-table" id="stack-table" data-forma-narrow="stack">
+        <thead><tr>
+          <th scope="col" id="plain-header">Invoice</th>
+          <th scope="col" aria-sort="ascending" id="sort-header"><button type="button" id="sort-button">Supplier</button></th>
+          <th scope="col">Due</th>
+          <th scope="col" data-forma-align="end">Amount</th>
+          <th scope="col">Action</th>
+        </tr></thead>
+        <tbody>
+          <tr id="record-1">
+            <th scope="row" data-label="Invoice" id="cell-invoice">INV-2026-000184</th>
+            <td data-label="Supplier">Northgate Building Supplies and Timber Merchants</td>
+            <td data-label="Due">6 May 2026</td>
+            <td data-label="Amount" data-forma-align="end" id="cell-amount">£12,493.75</td>
+            <td><button type="button">Open <span class="forma-visually-hidden">invoice INV-2026-000184</span></button></td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="Invoice">INV-2026-000185</th>
+            <td data-label="Supplier">Harbour Electrical</td>
+            <td data-label="Due">9 May 2026</td>
+            <td data-label="Amount" data-forma-align="end">£310.00</td>
+            <td><button type="button">Open <span class="forma-visually-hidden">invoice INV-2026-000185</span></button></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr data-forma-row="total" id="total-row"><th scope="row" colspan="3">Total</th><td data-label="Amount" data-forma-align="end" id="total-amount">£12,803.75</td><td></td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <figure class="forma-frame" id="frame-default"><div class="forma-frame__media"><svg viewBox="0 0 16 9" role="img" aria-label="Placeholder"><rect width="16" height="9"/></svg></div></figure>
+    <figure class="forma-frame" id="frame-small" data-forma-size="small"><div class="forma-frame__media"><svg viewBox="0 0 16 9" role="img" aria-label="Placeholder"><rect width="16" height="9"/></svg></div></figure>
+    <figure class="forma-frame" id="frame-thumbnail" data-forma-size="thumbnail"><div class="forma-frame__media"><svg viewBox="0 0 16 9" role="img" aria-label="Placeholder"><rect width="16" height="9"/></svg></div></figure>
+
+    <ul class="forma-card-grid" id="aligned" data-forma-columns="3" data-forma-rows="3">
+      <li><article class="forma-card"><h2 class="forma-card__title" id="title-a">Hydrangea</h2><p id="price-a">£14.00</p><p><button type="button" id="action-a">Choose a pot size</button></p></article></li>
+      <li><article class="forma-card"><h2 class="forma-card__title" id="title-b">Climbing hydrangea for a shaded north-facing wall, three-year plant in a deep pot</h2><p id="price-b">£32.50</p><p><button type="button" id="action-b">Choose a pot size</button></p></article></li>
+      <li><article class="forma-card"><h2 class="forma-card__title">Fern</h2><p id="price-c">£8.00</p><p><button type="button" id="action-c">Choose a pot size</button></p></article></li>
+    </ul>
+    <ul class="forma-card-grid" id="unaligned" data-forma-columns="3">
+      <li><article class="forma-card"><h2 class="forma-card__title">Hydrangea</h2><p id="plain-price-a">£14.00</p></article></li>
+      <li><article class="forma-card"><h2 class="forma-card__title">Climbing hydrangea for a shaded north-facing wall, three-year plant in a deep pot</h2><p id="plain-price-b">£32.50</p></article></li>
+      <li><article class="forma-card"><h2 class="forma-card__title">Fern</h2><p>£8.00</p></article></li>
+    </ul>
+
+    <div class="forma-field" id="affix-field">
+      <label class="forma-field__label" for="amount">Amount requested, in pounds</label>
+      <div class="forma-field__affix" id="affix"><span class="forma-field__affix-text" id="affix-text" aria-hidden="true">£</span><input id="amount" name="amount" inputmode="decimal" value="2500"></div>
+    </div>
+    <div class="forma-field">
+      <label class="forma-field__label" for="lead">Lead time, in days</label>
+      <div class="forma-field__affix"><input id="lead" name="lead" inputmode="numeric" value="14"><span class="forma-field__affix-text" id="suffix-text" aria-hidden="true">days</span></div>
+    </div>
+
+    <div class="forma-table-region" role="region" aria-labelledby="daily-caption" tabindex="0">
+      <table class="forma-table">
+        <caption id="daily-caption">Daily electricity</caption>
+        <thead><tr><th scope="col">Day</th><th scope="col" data-forma-align="end">kWh</th><th scope="col">Share of the highest day</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mon 4</th><td data-forma-align="end">1,640</td><td data-forma-cell="bar"><meter class="forma-meter" id="meter-82" min="0" max="100" value="82">82%</meter></td></tr>
+          <tr><th scope="row">Wed 6</th><td data-forma-align="end">2,001</td><td data-forma-cell="bar"><meter class="forma-meter" id="meter-100" min="0" max="100" value="100">100%</meter></td></tr>
+          <tr><th scope="row">Sun 10</th><td data-forma-align="end">874</td><td data-forma-cell="bar"><meter class="forma-meter" id="meter-44" min="0" max="100" value="44">44%</meter></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="forma-tile-row" id="dice" role="list" aria-label="Dice">
+      <li><button type="button" class="forma-tile" id="die-1" aria-pressed="false" aria-label="Die 1: 4"><span class="forma-tile__face">4</span><span class="forma-tile__label"></span></button></li>
+      <li><button type="button" class="forma-tile" id="die-2" aria-pressed="true" aria-label="Die 2: 6, held"><span class="forma-tile__face">6</span><span class="forma-tile__label">Held</span></button></li>
+      <li><button type="button" class="forma-tile" aria-pressed="false" aria-label="Die 3: 2"><span class="forma-tile__face">2</span><span class="forma-tile__label"></span></button></li>
+      <li><button type="button" class="forma-tile" aria-pressed="false" aria-label="Die 4: 2"><span class="forma-tile__face">2</span><span class="forma-tile__label"></span></button></li>
+      <li><button type="button" class="forma-tile" id="die-5" aria-pressed="false" aria-label="Die 5: 5"><span class="forma-tile__face">5</span><span class="forma-tile__label"></span></button></li>
+    </ul>
+
+    <section class="forma-agenda" id="agenda" aria-labelledby="agenda-title">
+      <h2 id="agenda-title">Tuesday 12 May</h2>
+      <h3 class="forma-agenda__band" id="band-morning">Morning</h3>
+      <ol class="forma-agenda__list">
+        <li class="forma-agenda__entry" id="entry-1"><time class="forma-agenda__time" id="time-1" datetime="08:40">08:40 to 09:00</time><div class="forma-agenda__body" id="body-1"><p class="forma-agenda__title">Amara Okonkwo-Fairweather</p><p>Follow-up, room 2</p></div></li>
+        <li class="forma-agenda__entry" aria-current="true" id="entry-2"><time class="forma-agenda__time" datetime="09:00">09:00 to 09:20</time><div class="forma-agenda__body"><p class="forma-agenda__title">Leo Brandt</p><p>New patient, room 1</p></div></li>
+      </ol>
+      <h3 class="forma-agenda__band" id="band-afternoon">Afternoon</h3>
+      <ol class="forma-agenda__list">
+        <li class="forma-agenda__entry"><time class="forma-agenda__time" datetime="13:30">13:30 to 14:00</time><div class="forma-agenda__body"><p class="forma-agenda__title">Wen Li</p><p>Review, room 2</p></div></li>
+      </ol>
+    </section>
+  </div>
+<p id="mode-target">The live system opens in this window.</p>
+</main>
+</body>
+</html>

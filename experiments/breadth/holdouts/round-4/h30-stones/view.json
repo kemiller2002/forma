@@ -1,0 +1,67 @@
+{
+  "view": {
+    "gameTitle": "text",
+    "ruleLine": "text",
+    "roundLabel": "text",
+    "turnLabel": "text",
+    "players": {
+      "list": {
+        "plId": "text",
+        "plName": "text",
+        "plRounds": "text",
+        "plPoints": "text",
+        "plTurn": "boolean",
+        "plLastMove": "text"
+      }
+    },
+    "inPlay": "boolean",
+    "roundOver": "boolean",
+    "matchOver": "boolean",
+    "yourTurn": "boolean",
+    "waiting": "boolean",
+    "waitingMessage": "text",
+    "stones": {
+      "list": {
+        "snId": "text",
+        "snName": "text",
+        "snPicked": "boolean",
+        "snTaken": "boolean",
+        "snBlocked": "boolean",
+        "snTakenBy": "text"
+      }
+    },
+    "pickSummary": "text",
+    "leftLabel": "text",
+    "leftShare": "text",
+    "takeBlocked": "boolean",
+    "takeReason": "text",
+    "nonePicked": "boolean",
+    "hintOn": "boolean",
+    "hintText": "text",
+    "roundWon": "boolean",
+    "roundLost": "boolean",
+    "roundMessage": "text",
+    "roundTone": "text",
+    "youWon": "boolean",
+    "youLost": "boolean",
+    "overMessage": "text",
+    "overTone": "text",
+    "finalScore": "text",
+    "moves": {
+      "list": {
+        "mvId": "text",
+        "mvText": "text"
+      }
+    },
+    "noMoves": "boolean",
+    "announcement": "text"
+  },
+  "events": {
+    "stones:pick": {},
+    "stones:take": {},
+    "stones:clear": {},
+    "stones:hint": {},
+    "stones:next": {},
+    "stones:again": {}
+  }
+}

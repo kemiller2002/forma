@@ -1,0 +1,211 @@
+{
+  "stylesheet": "dist/marketing/forma-all.css",
+  "runs": [
+    {
+      "state": "check-not-confirmed",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Confirm in a",
+            "accurate in a",
+            "tidewayfreight.example in dd",
+            "Assessment in h3"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "check-send-failed",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "tidewayfreight.example in dd",
+            "Assessment in h3"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "check-sending",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "tidewayfreight.example in dd",
+            "Assessment in h3"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "sent",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "tidewayfreight.example. in p"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "what-errors",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "incident in a",
+            "happened in a",
+            "incident in a",
+            "happened in a",
+            "characters in a",
+            "Damage in strong",
+            "property in strong",
+            "equipment in strong"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "what-other-place",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Damage in strong",
+            "property in strong",
+            "equipment in strong"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "who-errors",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Describe in a",
+            "address, in a",
+            "example.com in a",
+            "example.com. in span"
+          ]
+        }
+      ]
+    }
+  ]
+}

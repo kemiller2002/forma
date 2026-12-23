@@ -1,0 +1,174 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: a busy week must be scannable, days are clear breaks",
+   "verdict": "approximated silently",
+   "evidence": "Day labels are serif h2 headings, but the gap above a day heading equals the gap between entries and there is no rule or extra space, so at 1280 and 320 the 14 entries read as one undivided run of boxed buttons; NOTES admits day groups are not real groups but not the weak visual break."
+  },
+  {
+   "requirement": "Design intent: start and end times line up down the page",
+   "verdict": "declared missing",
+   "evidence": "Time ranges share a left edge as one '08:30 to 09:00' string; NOTES states there is no time column and alignment is only by common left edge."
+  },
+  {
+   "requirement": "Design intent: the title is the strongest text in each entry",
+   "verdict": "met",
+   "evidence": "Title is the largest, boldest text in each entry in all screenshots (rendered as a bordered button, which NOTES declares)."
+  },
+  {
+   "requirement": "Design intent: status and conflicts are stated in words, never by colour or strike-through alone",
+   "verdict": "met",
+   "evidence": "Lozenge shows 'Confirmed'/'Tentative'/'Cancelled' text and the conflict is the sentence 'Overlaps Quarterly planning in Harbour'; still legible in forced-colors-768."
+  },
+  {
+   "requirement": "Design intent: today's week is easy to return to",
+   "verdict": "met",
+   "evidence": "'This week' button with data-event=cal:today sits between Previous and Next at the top of every state."
+  },
+  {
+   "requirement": "Design intent: form keeps From and Until together as one range, and the times together as another",
+   "verdict": "met",
+   "evidence": "Two fieldsets, 'Dates' (From/Until) and 'Time each day' (Start/End), each pair side by side at 1280 and stacked together at 320; their legends are styled differently (NOTES flags this)."
+  },
+  {
+   "requirement": "Page heading 'Room bookings'",
+   "verdict": "met",
+   "evidence": "Single h1 'Room bookings' visible in every screenshot."
+  },
+  {
+   "requirement": "Week navigation: 'Previous week' (cal:previous), 'This week' (cal:today), 'Next week' (cal:next)",
+   "verdict": "met",
+   "evidence": "Three buttons in nav aria-label='Week' with the three events; no small targets in facts.json."
+  },
+  {
+   "requirement": "The week from weekLabel",
+   "verdict": "met",
+   "evidence": "strong[data-text=weekLabel] renders '11 to 17 January 2027' / '28 December 2026 to 3 January 2027'."
+  },
+  {
+   "requirement": "The sentence weekSummary",
+   "verdict": "met",
+   "evidence": "p[data-text=weekSummary] renders '14 bookings, 1 conflict' and 'No bookings'."
+  },
+  {
+   "requirement": "While loading: say that bookings are loading",
+   "verdict": "met",
+   "evidence": "template data-if=loading renders spinner with 'Loading bookings' (added wording listed in NOTES) in loading screenshots."
+  },
+  {
+   "requirement": "While ready: the agenda from entries, in order",
+   "verdict": "met",
+   "evidence": "data-each=entries keyed by enId inside data-if=ready; 14 entries render in state order."
+  },
+  {
+   "requirement": "Entries grouped by day: day heading with enDayLabel before the first entry of each day (enNewDay)",
+   "verdict": "declared missing",
+   "evidence": "h2[data-text=enDayLabel] inside data-if=enNewDay shows five day headings in the right places, but NOTES declares the days are not real groups (heading sits in the first entry's wrapper, no list semantics)."
+  },
+  {
+   "requirement": "Each entry: enStart and enEnd as a time range",
+   "verdict": "met",
+   "evidence": "'08:30 to 09:00' rendered from two spans with an added 'to' that NOTES lists."
+  },
+  {
+   "requirement": "Each entry: enTitle",
+   "verdict": "met",
+   "evidence": "Title bound with data-text=enTitle inside h3."
+  },
+  {
+   "requirement": "Each entry: enRoom and enOrganiser",
+   "verdict": "met",
+   "evidence": "'Fen, Priya Raman' rendered from two spans; added comma listed in NOTES."
+  },
+  {
+   "requirement": "Each entry: enStatus",
+   "verdict": "met",
+   "evidence": "status-lozenge bound to enStatus shows the word; NOTES declares all three look alike."
+  },
+  {
+   "requirement": "Each entry: while enConflict, the text enConflictText",
+   "verdict": "met",
+   "evidence": "data-if=enConflict inline-message (warning, with ! glyph) appears only on Supplier call."
+  },
+  {
+   "requirement": "Each entry opens its booking (cal:open)",
+   "verdict": "met",
+   "evidence": "button[data-event=cal:open] inside the data-each item carries the title; NOTES declares the title is the control."
+  },
+  {
+   "requirement": "While weekEmpty: say 'No bookings this week.'",
+   "verdict": "met",
+   "evidence": "Exact sentence rendered in week-empty at 320 and 1280."
+  },
+  {
+   "requirement": "'Book a room': a form (cal:book)",
+   "verdict": "met",
+   "evidence": "form[data-event=cal:book] labelled by h2 'Book a room'."
+  },
+  {
+   "requirement": "'Title (required)' field bound to bookTitle",
+   "verdict": "met",
+   "evidence": "Labelled text input with data-bind-value=bookTitle; facts show book-title=Vendor demo."
+  },
+  {
+   "requirement": "'Room (required)', a choice from rooms (rmId, rmLabel) with current value bookRoom",
+   "verdict": "declared missing",
+   "evidence": "Options render from rooms, but facts.json reports room= (empty) and screenshots show 'Choose a room' in available, unavailable and range-invalid although bookRoom is 'harbour'; NOTES only flags this as an unverified ordering risk."
+  },
+  {
+   "requirement": "'Dates' group with 'From (required)' (bookFrom) and 'Until (required)' (bookUntil), both dates",
+   "verdict": "met",
+   "evidence": "fieldset legend 'Dates' with two labelled type=date inputs bound to bookFrom/bookUntil; values show in facts."
+  },
+  {
+   "requirement": "'Time each day' group with 'Start (required)' (bookStart) and 'End (required)' (bookEnd), both times",
+   "verdict": "met",
+   "evidence": "fieldset legend 'Time each day' with two labelled type=time inputs showing 10:00 and 11:30."
+  },
+  {
+   "requirement": "While rangeInvalid, the dates group is exposed as invalid and shows rangeError",
+   "verdict": "declared missing",
+   "evidence": "rangeError shows inside the fieldset and both inputs get aria-invalid (facts invalid: from, until) with a red left bar, but the group itself is not marked invalid; NOTES declares this."
+  },
+  {
+   "requirement": "'Check availability' (cal:check)",
+   "verdict": "met",
+   "evidence": "button type=button data-event=cal:check present."
+  },
+  {
+   "requirement": "While checked, the result from availabilityMessage; available vs not must differ in more than colour",
+   "verdict": "met",
+   "evidence": "Available shows a tick-in-circle mark, unavailable a cross-in-circle mark with the message; only one message renders per state and the glyphs survive forced colours, though they are very small."
+  },
+  {
+   "requirement": "'Book room' submits the form and is unavailable while cannotBook",
+   "verdict": "met",
+   "evidence": "type=submit with data-bind-disabled=cannotBook; facts list it disabled in every state except available."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "p role=status aria-live=polite data-text=announcement under the week navigation (empty in all states, leaving a blank gap)."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "All added text ('Skip to main content', 'Week', 'Agenda', 'Loading bookings', 'to', comma, arrow) is listed in NOTES; only the decorative aria-hidden '!' validation mark is unlisted."
+  }
+ ],
+ "visualQuality": {
+  "score": 2,
+  "reasons": "The form column is tidy and nothing overflows, but the agenda is a long undifferentiated run of boxed title-buttons with no time column, weak day breaks, and the status lozenge stranded at the far right on the time row at 1280. Every button looks the same, the room select shows the wrong value, and at 200% text and in forced colours the date and time values are clipped and a title breaks mid-word."
+ },
+ "defectsSeen": [
+  "available, unavailable, range-invalid (all widths): Room select displays 'Choose a room' although the state's bookRoom is 'harbour' (facts room= empty).",
+  "range-invalid and week-busy text200-320: long title button breaks mid-word ('onboardin / g flow for the partner self-service portal').",
+  "range-invalid, week-empty text200-320: date inputs clip their value under the calendar icon ('01/20/20', 'mm/dd/yy'), and the select truncates to 'Choose a ...'.",
+  "unavailable, range-invalid forced-colors-768: date values clipped to '01/11/' and '01/20', start time clipped to '10:00 AN'; From/Until labels wrap to two lines.",
+  "week-busy and all ready states at 1280: status lozenge sits far right on the time row, detached from the title and room line; entries have no separators and the gap above a day heading is no larger than between entries, so days and entries run together.",
+  "week-busy at 320: multi-line title buttons are centre-aligned and full width while one-line titles are left-aligned and shrink-wrapped, giving a ragged left column.",
+  "all states: every entry title is a heavy bordered button, identical in weight to the week navigation and form buttons; 'Book room' has no primary emphasis.",
+  "all states: 'Time each day' legend is larger, bolder and offset 2px from the 'Dates' legend, and its fieldset has no border, so the two range groups do not look like siblings.",
+  "loading at 320 and 1280: empty summary and empty live-region paragraphs leave a blank band between the week label and 'Loading bookings'."
+ ]
+}

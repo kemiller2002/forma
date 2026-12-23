@@ -1,0 +1,54 @@
+{
+  "menuOpen": false,
+  "menuClosed": true,
+  "menuLinks": [
+    {
+      "mlId": "m0",
+      "mlLabel": "Report a missed collection",
+      "mlHref": "#main",
+      "mlCurrent": true
+    },
+    {
+      "mlId": "m1",
+      "mlLabel": "Check your collection day",
+      "mlHref": "#collection-day",
+      "mlCurrent": false
+    },
+    {
+      "mlId": "m2",
+      "mlLabel": "Order a new bin",
+      "mlHref": "#order",
+      "mlCurrent": false
+    },
+    {
+      "mlId": "m3",
+      "mlLabel": "Contact us",
+      "mlHref": "#contact",
+      "mlCurrent": false
+    }
+  ],
+  "offline": false,
+  "stepLabel": "",
+  "stageFind": false,
+  "stageChoose": false,
+  "stageDone": true,
+  "postcode": "",
+  "postcodeInvalid": false,
+  "postcodeError": "",
+  "finding": false,
+  "foundSummary": "",
+  "addresses": [],
+  "bins": [],
+  "chooseInvalid": false,
+  "chooseError": "",
+  "cannotReport": true,
+  "sending": false,
+  "failed": false,
+  "failureMessage": "",
+  "phoneLabel": "01632 960 471",
+  "phoneHref": "tel:+441632960471",
+  "reference": "MB-2027-004182",
+  "confirmation": "We will collect your recycling within 2 working days.",
+  "nextCollection": "Your next scheduled recycling collection is Thursday 21 January.",
+  "announcement": ""
+}

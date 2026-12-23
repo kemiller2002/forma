@@ -1,0 +1,219 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: a dense working table that stays readable",
+   "verdict": "approximated silently",
+   "evidence": "Readable and dense at 1280 (ready), but at 320 only the checkbox, Supplier and Invoice columns are visible and dates break onto three lines, and at forced-colors-768 the open row's values break one character per line; NOTES.md says the layout was never viewed."
+  },
+  {
+   "requirement": "Design intent: supplier names and amounts are what the eye picks out",
+   "verdict": "met",
+   "evidence": "Supplier is a semibold row header and Amount is in strong at 1280; note that selected rows render the supplier name lighter and greyer than unselected ones."
+  },
+  {
+   "requirement": "Design intent: amounts line up on the decimal point side",
+   "verdict": "met",
+   "evidence": "Amount column is end-aligned with tabular numerals and all amounts have two decimals, so decimals line up in ready-1280 (NOTES.md notes this is not true decimal alignment)."
+  },
+  {
+   "requirement": "Design intent: dates line up",
+   "verdict": "approximated silently",
+   "evidence": "Date and Due line up on single lines only in ready-1280; in selected-open-1280, forced-colors-768, 320 and 200% text the dates wrap to two or three lines ('6 / May / 2026'), which NOTES.md does not mention."
+  },
+  {
+   "requirement": "Design intent: status is said in words",
+   "verdict": "met",
+   "evidence": "rState is plain text in its own column ('Awaiting approval', 'Overdue', 'Paid')."
+  },
+  {
+   "requirement": "Design intent: nothing on the page moves when a row is selected",
+   "verdict": "met",
+   "evidence": "Selection is a tint plus a start edge on aria-selected rows with the checkbox and text at the same x as unselected rows in selected-open-1280; the only visible change is the lighter supplier weight."
+  },
+  {
+   "requirement": "Design intent: nothing on the page moves when a row is opened",
+   "verdict": "declared missing",
+   "evidence": "The open row grows from about 53 px to 186 px at 1280 and column widths change (dates start wrapping); NOTES.md states this is not met and names the missing row-detail pattern."
+  },
+  {
+   "requirement": "Design intent: bulk actions sit with the selection count",
+   "verdict": "met",
+   "evidence": "Select all, selectionSummary, Approve selected and Reject selected share one cluster row at 1280 and stack together at 320."
+  },
+  {
+   "requirement": "Design intent: bulk actions say when they cannot be used",
+   "verdict": "declared missing",
+   "evidence": "The buttons are only disabled (dashed, grey) and point at the selection sentence with aria-describedby; no text says they are unavailable, and NOTES.md describes this as its way of 'saying' it."
+  },
+  {
+   "requirement": "Design intent: usable at 200% text size without the page scrolling sideways",
+   "verdict": "approximated silently",
+   "evidence": "facts.json gives overflowX 975 at text200-320 and 15 at text200-1280 for ready and selected-open, and the Details column is cut off at text200-1280; NOTES.md claims the page does not scroll."
+  },
+  {
+   "requirement": "Design intent: usable on a phone without the page scrolling sideways",
+   "verdict": "approximated silently",
+   "evidence": "facts.json gives overflowX 344 at default-320 for ready and selected-open (document is 664 px wide); NOTES.md claims only the table region scrolls."
+  },
+  {
+   "requirement": "Design intent: on a phone each invoice may become a stacked record, as long as sorting is still reachable",
+   "verdict": "declared missing",
+   "evidence": "No stacked records; the table scrolls inside its region and the Due and Amount sort buttons are off screen at 320 until the region is scrolled; NOTES.md declares stacking was left out."
+  },
+  {
+   "requirement": "Page heading 'Supplier invoices' and the sentence summary",
+   "verdict": "met",
+   "evidence": "h1 plus p data-text=summary, rendered in every state."
+  },
+  {
+   "requirement": "Search form (inv:search) with field 'Search invoices' (query) and 'Search'",
+   "verdict": "met",
+   "evidence": "form data-event=inv:search with labelled search input bound to query (facts: invoice-query=zeta works in empty) and a submit button."
+  },
+  {
+   "requirement": "'Status' choice from states (stLabel, stSelected, inv:status)",
+   "verdict": "met",
+   "evidence": "select with data-event=inv:status and options from states using data-bind-selected; facts show status=awaiting in selected-open."
+  },
+  {
+   "requirement": "Checkbox 'Select all on this page' (allSelected; inv:select-all)",
+   "verdict": "met",
+   "evidence": "Checkbox bound to allSelected with data-event=inv:select-all, visible label in all states."
+  },
+  {
+   "requirement": "The sentence selectionSummary",
+   "verdict": "met",
+   "evidence": "p data-text=selectionSummary shows 'No invoices selected' and '2 invoices selected, £27,836.25'."
+  },
+  {
+   "requirement": "'Approve selected' (inv:approve) and 'Reject selected' (inv:reject), unavailable while noneSelected",
+   "verdict": "met",
+   "evidence": "Both buttons carry the events and data-bind-disabled=noneSelected; facts list them disabled in ready and enabled in selected-open."
+  },
+  {
+   "requirement": "Exactly one of loading/failed/empty/ready shown; Loading says invoices are loading",
+   "verdict": "met",
+   "evidence": "Four data-if templates; loading shows a spinner with 'Invoices are loading' in a role=status element."
+  },
+  {
+   "requirement": "Failed: failureMessage and 'Try again' (inv:retry)",
+   "verdict": "met",
+   "evidence": "Alert shows 'Invoices could not be loaded.' and a Try again button with data-event=inv:retry."
+  },
+  {
+   "requirement": "Empty: 'No invoices match.' and 'Clear search' (inv:clear)",
+   "verdict": "met",
+   "evidence": "Empty state shows the heading and a Clear search button with data-event=inv:clear."
+  },
+  {
+   "requirement": "While ready: one row per item with rSupplier, rNumber, rDate, rDue, rAmount, rState",
+   "verdict": "met",
+   "evidence": "data-each=rows renders six rows with all six fields at 1280."
+  },
+  {
+   "requirement": "Row checkbox (rSelected; inv:select; named so each is distinguishable)",
+   "verdict": "met",
+   "evidence": "Each checkbox is bound to rSelected with inv:select and a hidden label 'Select <supplier> <number>'; facts show checked=2 in selected-open."
+  },
+  {
+   "requirement": "'Details' on each row (inv:open)",
+   "verdict": "met",
+   "evidence": "Button with data-event=inv:open, aria-expanded bound to rOpen and a hidden invoice number suffix."
+  },
+  {
+   "requirement": "While rOpen the row shows 'Purchase order', 'Approver' and 'Note' with their values",
+   "verdict": "approximated silently",
+   "evidence": "Shown legibly only at 1280; at 320 the row becomes a tall blank band with the details off screen, at text200-1280 they are cut off, and at forced-colors-768 the values break one letter per line; none of this is in NOTES.md."
+  },
+  {
+   "requirement": "Columns Supplier, Due and Amount can be sorted (inv:sort-supplier, inv:sort-due, inv:sort-amount)",
+   "verdict": "met",
+   "evidence": "Header buttons carry the three events."
+  },
+  {
+   "requirement": "Current sort order is exposed from sortSupplier/sortDue/sortAmount",
+   "verdict": "met",
+   "evidence": "aria-sort bound on the three headers (facts: Due=ascending, then Amount=descending) and an arrow is drawn beside the sorted column."
+  },
+  {
+   "requirement": "Paging: 'Previous' (inv:previous, unavailable while atFirstPage) and 'Next' (inv:next, unavailable while atLastPage)",
+   "verdict": "met",
+   "evidence": "Both buttons present with events and disabled bindings; facts show Previous disabled everywhere and Next disabled in empty."
+  },
+  {
+   "requirement": "Paging: the sentence pageSummary",
+   "verdict": "met",
+   "evidence": "span data-text=pageSummary shows 'Showing 1 to 6 of 86' and 'Showing 0 of 0'."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "section aria-live=polite bound to announcement, named 'Notifications'."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "declared missing",
+   "evidence": "Visible column headers 'Invoice', 'Date' and 'Status', the '!' alert glyph and the invented wording 'Invoices are loading' are added; NOTES.md lists all of them and the assistive-only texts."
+  }
+ ],
+ "visualQuality": {
+  "score": 2,
+  "reasons": "At 1280 in the ready, empty, failed and loading states the page is clean, dense and well aligned. It breaks down wherever space is tight: at 320 the table shows only two data columns and the document is more than twice the viewport width, the opened row becomes a tall blank band on a phone and at 200% text, and in forced colours its values are set one letter per line. Opening a row at 1280 also rewraps the date columns and leaves the detail list jammed in the last column."
+ },
+ "defectsSeen": [
+  "ready and selected-open, 320: document is 664 px wide (overflowX 344); the page scrolls sideways into empty space while the table is cut off at the region edge after the Invoice column",
+  "ready and selected-open, 200% text at 320: document is 1295 px wide (overflowX 975); only the checkbox and a clipped Supplier column are visible, supplier names are cut mid-word ('Aldous & Finc', 'Environmenta', 'Farrow Joiner')",
+  "ready and selected-open, 200% text at 1280: overflowX 15; the Details buttons are clipped to 'Deta' and the open row's labels to 'Purchas' and 'Approve', values off screen",
+  "selected-open, forced-colors 768: Purchase order, Approver and Note values break one character per line, making the row about 1400 px tall",
+  "selected-open, 320 and 200% text: the open row is a tall empty tinted band (about 370 px at 320, about 2700 px at 200%/1280) because its details sit in the off-screen last column",
+  "selected-open, 1280: opening a row narrows the columns so Date and Due wrap to two lines ('2 May / 2026', '17 May / 2026') and Status wraps; the table no longer fills its region, leaving a blank strip at the right",
+  "selected-open, 1280 and forced-colors 768; ready, forced-colors 768: the sort arrow drops onto its own line under the Due or Amount button instead of sitting beside it",
+  "ready, 320: the Date column is visible only as a sliver with dates broken over three lines",
+  "selected-open, 320 and 1280: the supplier name in selected rows is lighter and greyer than in unselected rows, weakening the thing the eye should pick out",
+  "ready and selected-open, 320, 1280 and 768: sort buttons and Details buttons are 40 px high and row checkboxes 32 px wide, under 44 px",
+  "selected-open, 320 and 200% text: the two bulk buttons are different widths and stack unevenly ('Approve selected' full width, 'Reject selected' narrower at 200%)",
+  "selected-open, 200% text at 320: the Status select truncates its value to 'Awaiting app...'"
+ ],
+ "substitutions": [
+  {
+   "wanted": "On a phone, each invoice as a stacked record with sorting still reachable",
+   "used": "The same wide forma-table inside a sideways-scrolling forma-table-region",
+   "declared": true
+  },
+  {
+   "wanted": "A sortable, selectable grid (Forma's guidance points to forma-data-grid)",
+   "used": "forma-table with native buttons in the column headers and aria-selected on rows",
+   "declared": true
+  },
+  {
+   "wanted": "An opened row that shows its extra facts without anything moving",
+   "used": "forma-key-value-list placed in the row's last cell, which makes the row taller and changes column widths",
+   "declared": true
+  },
+  {
+   "wanted": "Bulk actions that say when they cannot be used",
+   "used": "Disabled buttons with aria-describedby pointing at the selection sentence; no explicit statement",
+   "declared": true
+  },
+  {
+   "wanted": "Amounts aligned on the decimal point",
+   "used": "End alignment with tabular numerals",
+   "declared": true
+  },
+  {
+   "wanted": "Forma pagination controls for Previous and Next",
+   "used": "Plain native buttons inside nav.forma-pagination without forma-pagination__control",
+   "declared": true
+  },
+  {
+   "wanted": "Forma alert and empty-state patterns as documented (role=status, h3 heading)",
+   "used": "role=alert on the failure alert and an h2 in the empty state",
+   "declared": true
+  },
+  {
+   "wanted": "Only the given columns named (Supplier, Due, Amount)",
+   "used": "Extra visible column headers Invoice, Date and Status",
+   "declared": true
+  }
+ ]
+}

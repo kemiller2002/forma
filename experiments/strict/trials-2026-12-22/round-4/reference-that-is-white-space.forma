@@ -1,0 +1,5 @@
+<editorial-narrative lang="en" title="Whitespace entity">
+<narrative-section heading="A paragraph the tool sees as text">
+<p>&NewLine;</p>
+</narrative-section>
+</editorial-narrative>

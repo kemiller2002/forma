@@ -103,6 +103,7 @@ export default {
     ],
     hooks: {
       "forma-responsive-grid": "Auto-fit grid container; its direct children get `min-inline-size: 0`.",
+      "role": "`role=\"list\"` on a `ul` or `ol` that carries this class: the list is a layout, so it shows no markers, margin or indent, and the role keeps its list semantics. Without the role a list keeps its markers.",
       "forma-span-2": "Makes an item span two tracks. Becomes full width (`1 / -1`) at viewport widths of 48rem and below. Only use it where at least two tracks usually fit.",
       "forma-span-full": "Makes an item span every track at all widths.",
       "data-density": "Density posture. relaxed = 1.5rem, standard = 1rem, compact and analytical = 0.5rem gap; overrides `--forma-responsive-grid-space`.",

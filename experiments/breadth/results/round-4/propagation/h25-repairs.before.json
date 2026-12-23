@@ -1,0 +1,269 @@
+{
+  "stylesheet": "pinned in the trial kit",
+  "runs": [
+    {
+      "state": "all-selected-working",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": [
+            "Emergency in span.forma-status-lozenge",
+            "New in span.forma-status-lozenge",
+            "Assigned in span.forma-status-lozenge",
+            "days in span.forma-status-lozenge",
+            "overdue in span.forma-status-lozenge",
+            "Waiting in span.forma-status-lozenge",
+            "for in span.forma-status-lozenge",
+            "parts in span.forma-status-lozenge",
+            "20 in span.forma-status-lozenge",
+            "days in span.forma-status-lozenge",
+            "overdue in span.forma-status-lozenge",
+            "Emergency in span.forma-status-lozenge",
+            "Assigned in span.forma-status-lozenge",
+            "Completed in span.forma-status-lozenge",
+            "Cancelled in span.forma-status-lozenge",
+            "New in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": [
+            "Emergency in span.forma-status-lozenge",
+            "Emergency in span.forma-status-lozenge",
+            "Completed in span.forma-status-lozenge",
+            "Cancelled in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "bulk-result",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": [
+            "Dismiss in button",
+            "Emergency in span.forma-status-lozenge",
+            "New in span.forma-status-lozenge",
+            "Assigned in span.forma-status-lozenge",
+            "days in span.forma-status-lozenge",
+            "overdue in span.forma-status-lozenge",
+            "Waiting in span.forma-status-lozenge",
+            "for in span.forma-status-lozenge",
+            "parts in span.forma-status-lozenge",
+            "20 in span.forma-status-lozenge",
+            "days in span.forma-status-lozenge",
+            "overdue in span.forma-status-lozenge",
+            "Emergency in span.forma-status-lozenge",
+            "Assigned in span.forma-status-lozenge",
+            "Completed in span.forma-status-lozenge",
+            "Cancelled in span.forma-status-lozenge",
+            "New in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": [
+            "Emergency in span.forma-status-lozenge",
+            "Emergency in span.forma-status-lozenge",
+            "Completed in span.forma-status-lozenge",
+            "Cancelled in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "empty",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "failed",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "loading",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "ready",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": [
+            "Emergency in span.forma-status-lozenge",
+            "New in span.forma-status-lozenge",
+            "Assigned in span.forma-status-lozenge",
+            "days in span.forma-status-lozenge",
+            "overdue in span.forma-status-lozenge",
+            "Waiting in span.forma-status-lozenge",
+            "for in span.forma-status-lozenge",
+            "parts in span.forma-status-lozenge",
+            "20 in span.forma-status-lozenge",
+            "days in span.forma-status-lozenge",
+            "overdue in span.forma-status-lozenge",
+            "Emergency in span.forma-status-lozenge",
+            "Assigned in span.forma-status-lozenge",
+            "Completed in span.forma-status-lozenge",
+            "Cancelled in span.forma-status-lozenge",
+            "New in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": [
+            "Emergency in span.forma-status-lozenge",
+            "Emergency in span.forma-status-lozenge",
+            "Completed in span.forma-status-lozenge",
+            "Cancelled in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "selected-open",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": [
+            "Emergency in span.forma-status-lozenge",
+            "New in span.forma-status-lozenge",
+            "Assigned in span.forma-status-lozenge",
+            "days in span.forma-status-lozenge",
+            "overdue in span.forma-status-lozenge",
+            "Waiting in span.forma-status-lozenge",
+            "for in span.forma-status-lozenge",
+            "parts in span.forma-status-lozenge",
+            "20 in span.forma-status-lozenge",
+            "days in span.forma-status-lozenge",
+            "overdue in span.forma-status-lozenge",
+            "Emergency in span.forma-status-lozenge",
+            "Assigned in span.forma-status-lozenge",
+            "Completed in span.forma-status-lozenge",
+            "Cancelled in span.forma-status-lozenge",
+            "New in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": [
+            "Emergency in span.forma-status-lozenge",
+            "Emergency in span.forma-status-lozenge",
+            "Completed in span.forma-status-lozenge",
+            "Cancelled in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "intro": "Seven projects from the last four years.",
+  "filterAll": true,
+  "filterIdentity": false,
+  "filterInteriors": false,
+  "filterPrint": false,
+  "resultSummary": "Showing 7 projects",
+  "loading": false,
+  "browsing": true,
+  "noWorks": false,
+  "detailOpen": false,
+  "works": [
+    {
+      "wId": "w1",
+      "wTitle": "Harbour Ferry wayfinding",
+      "wClient": "Port of Kessel",
+      "wYear": "2026",
+      "wDiscipline": "Identity",
+      "wImage": "assets/media/landscape-1.svg",
+      "wAlt": "Blue and white signs on a ferry pier",
+      "wShape": "landscape"
+    },
+    {
+      "wId": "w2",
+      "wTitle": "Linden Hall reading room",
+      "wClient": "Linden Hall Library",
+      "wYear": "2025",
+      "wDiscipline": "Interiors",
+      "wImage": "assets/media/portrait-2.svg",
+      "wAlt": "Tall oak shelves under a skylight",
+      "wShape": "portrait"
+    },
+    {
+      "wId": "w3",
+      "wTitle": "Field Notes, issue 12",
+      "wClient": "Quarto Press",
+      "wYear": "2026",
+      "wDiscipline": "Print",
+      "wImage": "assets/media/square-3.svg",
+      "wAlt": "Magazine cover with a red moth",
+      "wShape": "square"
+    },
+    {
+      "wId": "w4",
+      "wTitle": "Saltmarsh Brewery labels",
+      "wClient": "Saltmarsh Brewing Co-operative of the Northern Estuary",
+      "wYear": "2024",
+      "wDiscipline": "Identity",
+      "wImage": "assets/media/portrait-4.svg",
+      "wAlt": "Six bottle labels in a row",
+      "wShape": "portrait"
+    },
+    {
+      "wId": "w5",
+      "wTitle": "Orchard House",
+      "wClient": "Private client",
+      "wYear": "2025",
+      "wDiscipline": "Interiors",
+      "wImage": "assets/media/landscape-5.svg",
+      "wAlt": "A long kitchen opening onto apple trees",
+      "wShape": "landscape"
+    },
+    {
+      "wId": "w6",
+      "wTitle": "Atlas of Small Rivers",
+      "wClient": "Quarto Press",
+      "wYear": "2023",
+      "wDiscipline": "Print",
+      "wImage": "assets/media/landscape-6.svg",
+      "wAlt": "An open book showing a river map",
+      "wShape": "landscape"
+    },
+    {
+      "wId": "w7",
+      "wTitle": "Tern",
+      "wClient": "Tern Cycles",
+      "wYear": "2026",
+      "wDiscipline": "Identity",
+      "wImage": "assets/media/square-7.svg",
+      "wAlt": "A bird mark stamped on a bicycle head tube",
+      "wShape": "square"
+    }
+  ],
+  "dTitle": "",
+  "dClient": "",
+  "dYear": "",
+  "dDiscipline": "",
+  "dSummary": "",
+  "dImage": "",
+  "dAlt": "",
+  "dPosition": "",
+  "dFirst": false,
+  "dLast": false,
+  "credits": [],
+  "announcement": ""
+}

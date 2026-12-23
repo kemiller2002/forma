@@ -1,0 +1,36 @@
+{
+  "schema": "forma.presentation-policy/1",
+  "profile": "forma-strict-source/1",
+  "registry": {
+    "forma": "2.0.0",
+    "sha256": "350524bf224d646640ab22065503f2ab061e89e4da369863793ef4e6f39ac95b"
+  },
+  "libraries": [
+    {
+      "href": "../../../compositions/editorial-narrative.forma",
+      "sha256": "624cacf2ab3d6a98eeab353e5661f3c6a02205bbe3977b2c4a15ee115f85ee10"
+    }
+  ],
+  "images": [
+    {
+      "href": "source/depth.svg",
+      "sha256": "2530f2f1ba1a435a23ebbb3b86668a83a36cfea45b59d97592ec605300865aa4"
+    },
+    {
+      "href": "source/lock.svg",
+      "sha256": "ab46c32edbe17024aa5ee3f06721daa4eb4faeb9730f47e2f469b7bc9df6499e"
+    }
+  ],
+  "stylesheets": [
+    {
+      "href": "../../../../dist/all.css",
+      "sha256": "ce8c882f591402f6c525511a022736519c98c2a58fb90ec3786c6f7675b368ff"
+    },
+    {
+      "href": "../../../../dist/brands/example-harbor.css",
+      "sha256": "723899f7c0c4ea846bf0b457b7e0326e25dab4749784561bd1db536c2761525e"
+    }
+  ],
+  "scripts": [],
+  "exceptions": []
+}

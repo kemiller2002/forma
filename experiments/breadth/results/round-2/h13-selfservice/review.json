@@ -1,0 +1,171 @@
+{
+ "requirements": [
+  {
+   "requirement": "Designed for a phone first; desktop gets the same thing in a comfortable centred column, not a different layout",
+   "verdict": "met",
+   "evidence": "320 and 1280 renders show the same single column, centred at about 720px wide on desktop via forma-container narrow."
+  },
+  {
+   "requirement": "One question at a time",
+   "verdict": "met",
+   "evidence": "Only one stage template renders per state (find, choose or done), matching the brief's own two-step split; step 2 holds the two choice groups the brief places there."
+  },
+  {
+   "requirement": "Every control is at least 44 by 44 CSS px",
+   "verdict": "met",
+   "evidence": "facts.json reports smallTargets empty for every state and variant; buttons, choices and nav links render about 46-50px tall."
+  },
+  {
+   "requirement": "The main action of each step is full width and comes last",
+   "verdict": "met",
+   "evidence": "Find address, Report missed collection and Report another missed collection span the column and are the last control in each stage at 320 and 1280."
+  },
+  {
+   "requirement": "Nothing depends on hover",
+   "verdict": "met",
+   "evidence": "No hover-only content or controls in the source; all states are engine-driven."
+  },
+  {
+   "requirement": "Site navigation hides behind a Menu button so the task has the whole screen",
+   "verdict": "met",
+   "evidence": "nav is inside template data-if=menuOpen and is absent in every state except menu-open."
+  },
+  {
+   "requirement": "When something goes wrong the person is told what happened, that nothing is lost, what to do next, including a way to phone",
+   "verdict": "met",
+   "evidence": "failed state shows a role=alert with failureMessage, Try again and a Call 01632 960 471 link."
+  },
+  {
+   "requirement": "Header with the name Kessel Council and a Menu button",
+   "verdict": "met",
+   "evidence": "forma-site-header shows Kessel Council and a Menu button in all screenshots."
+  },
+  {
+   "requirement": "Menu button exposes open/closed state from menuOpen/menuClosed",
+   "verdict": "met",
+   "evidence": "Two data-if copies carry aria-expanded=false and aria-expanded=true."
+  },
+  {
+   "requirement": "Closed: button sends self:menu-open; open: sends self:menu-close",
+   "verdict": "met",
+   "evidence": "data-event=self:menu-open on the menuClosed button and self:menu-close on the menuOpen button."
+  },
+  {
+   "requirement": "Open: navigation named Services shows one link per menuLinks item (mlLabel, mlHref)",
+   "verdict": "met",
+   "evidence": "nav aria-label=Services with data-each=menuLinks, links bound to mlHref and mlLabel; four links render in menu-open."
+  },
+  {
+   "requirement": "The mlCurrent link is exposed as the current page",
+   "verdict": "met",
+   "evidence": "data-bind-aria-current=mlCurrent; facts show Report a missed collection=true and it is underlined in default renders."
+  },
+  {
+   "requirement": "While offline: the given offline sentence is shown",
+   "verdict": "met",
+   "evidence": "choose-offline renders the exact sentence as a warning inline message with role=status."
+  },
+  {
+   "requirement": "Page heading Report a missed bin collection",
+   "verdict": "met",
+   "evidence": "h1 present with the exact text in every state."
+  },
+  {
+   "requirement": "Exactly one stage shown; find and choose stages show stepLabel",
+   "verdict": "met",
+   "evidence": "Each stage is its own data-if template and the first two start with p data-text=stepLabel (Step 1 of 2 / Step 2 of 2 rendered)."
+  },
+  {
+   "requirement": "stageFind: form (self:find) with Postcode field bound to postcode and help text For example KS4 7QD",
+   "verdict": "met",
+   "evidence": "form data-event=self:find, labelled input with data-bind-value=postcode (facts postcode=KS4) and description linked by aria-describedby."
+  },
+  {
+   "requirement": "While postcodeInvalid the field is exposed as invalid and shows postcodeError",
+   "verdict": "met",
+   "evidence": "aria-invalid bound; facts list postcode as invalid in find-error and the message renders under the field."
+  },
+  {
+   "requirement": "Find address button, unavailable while finding",
+   "verdict": "met",
+   "evidence": "Submit button has data-bind-disabled=finding."
+  },
+  {
+   "requirement": "Find address says it is working while finding",
+   "verdict": "declared missing",
+   "evidence": "Only aria-busy is bound (on a button that is disabled at the same time); NOTES says no visible working label was added."
+  },
+  {
+   "requirement": "stageChoose: form (self:report) with the sentence foundSummary",
+   "verdict": "met",
+   "evidence": "form data-event=self:report with p data-text=foundSummary; '5 addresses for KS4 7QD' renders."
+  },
+  {
+   "requirement": "Which address? one choice from addresses (adLabel, adSelected)",
+   "verdict": "met",
+   "evidence": "Fieldset with that legend, radios name=address bound to adSelected; 12A Saltmarsh Lane shows checked."
+  },
+  {
+   "requirement": "Which bin was missed? one choice from bins (bnLabel, bnSelected)",
+   "verdict": "met",
+   "evidence": "Fieldset with that legend, radios name=bin bound to bnSelected; Recycling shows checked (facts checked=2)."
+  },
+  {
+   "requirement": "While chooseInvalid, the message chooseError",
+   "verdict": "met",
+   "evidence": "template data-if=chooseInvalid holds a role=alert validation message with data-text=chooseError (no example state exercises it)."
+  },
+  {
+   "requirement": "Change postcode (self:back)",
+   "verdict": "met",
+   "evidence": "type=button with data-event=self:back, rendered before the main action."
+  },
+  {
+   "requirement": "Report missed collection, unavailable while cannotReport",
+   "verdict": "met",
+   "evidence": "Submit button has data-bind-disabled=cannotReport."
+  },
+  {
+   "requirement": "Report missed collection says it is working while sending",
+   "verdict": "declared missing",
+   "evidence": "Only aria-busy=sending is bound; NOTES states the visible working label was left out."
+  },
+  {
+   "requirement": "While failed (either stage): failureMessage, Try again (self:retry), link 'Call ' + phoneLabel to phoneHref",
+   "verdict": "met",
+   "evidence": "Alert sits outside the stage templates with data-text=failureMessage, a self:retry button and a.forma-button bound to phoneHref reading Call 01632 960 471."
+  },
+  {
+   "requirement": "stageDone: heading Report received, Reference + reference, confirmation and nextCollection sentences, Report another missed collection (self:restart)",
+   "verdict": "met",
+   "evidence": "done renders h2, Reference MB-2027-004182, both sentences and the self:restart button."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "p role=status aria-live=polite data-text=announcement, visually hidden (NOTES flags this choice)."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "Visible text matches the brief; the skip link, two form names, title and decorative '!' marks are all listed in NOTES.md."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "The layout is orderly and consistent at 320 and 1280, with clear selected and invalid states that survive forced colours and no horizontal overflow. It is let down by missing top spacing (the h1 and the offline message sit hard against the header rule), an oversized desktop heading that pushes the form down, main actions indistinguishable from secondary ones, and an open menu that looks unresolved. At 200% text on 320px the heading, the phone link and one address break mid-word or per character."
+ },
+ "defectsSeen": [
+  "failed, text200-320: the Call link breaks per character ('C / a / ll') and the phone number splits into '016 / 32 / 960 / 471' in two narrow columns.",
+  "failed, find-error, menu-open, text200-320: h1 breaks mid-word as 'collect / ion'.",
+  "failed, text200-320: address label breaks mid-word as 'Harbourm / aster's'.",
+  "All states, 320 and 1280 (and forced-colors-768): h1 sits flush against the header's bottom rule with no top spacing in main.",
+  "choose-offline, 320 and 1280: the offline message is jammed directly under the header rule, its icon touching the line.",
+  "menu-open, 1280: the Menu button jumps from the right edge to mid-header (x about 380) with the links to its right, so the toggle moves when activated.",
+  "menu-open, 320: nav links are right-aligned in ragged rows (one, one, then two side by side) rather than a tidy list; at text200-320 the rows have different left edges.",
+  "menu-open, forced-colors-768: every nav link has an underline, so the current page is not visually distinguishable.",
+  "failed, 320 and 1280: an over-wide gap between 'Call' and the number, and the Call link has rounded corners and smaller text than the square Try again button above it.",
+  "choose, failed, done, 320 and 1280: body and unselected choice text is thin light grey and looks faint for outdoor phone use (axe reports no violation).",
+  "All stages: the main action looks identical to the secondary button (declared in NOTES)."
+ ]
+}

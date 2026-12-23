@@ -288,6 +288,13 @@
     font-weight: 650;
   }
 
+  /* The native-validation modifier is stated here as well as with the form's rules. This layer comes after
+     forma.components, so the display above would otherwise always win and the message would never be hidden
+     where both sheets are loaded (found 2026-12-23 by rendering the sectioned form). */
+  .forma-validation-message--when-invalid { display: none; }
+  .forma-field:has(> :user-invalid) > .forma-validation-message--when-invalid,
+  .forma-field:has(> .forma-select > :user-invalid) > .forma-validation-message--when-invalid { display: flex; }
+
   .forma-validation-message__mark,
   .forma-validation-summary__icon {
     flex: 0 0 auto;
@@ -328,6 +335,10 @@
   }
 
   .forma-validation-summary a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.5rem;
+    max-inline-size: 100%;
     color: var(--forma-color-text-on-secondary-surface, #303030);
     font-weight: 700;
   }
@@ -1197,5 +1208,11 @@
     .forma-obligation {
       border-inline-start-color: CanvasText;
     }
+  }
+
+  /* Narrow tier (see the end of components.css): last in this file so it wins over the components declared here. */
+  @container forma-region (width < 20rem) {
+    .forma-validation-summary,
+    .forma-choice { grid-template-columns: minmax(0, 1fr); }
   }
 }

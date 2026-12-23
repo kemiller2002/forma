@@ -637,7 +637,33 @@
     border-radius: 0;
   }
 
+  /* Aligned rows (opt-in): every card in a row of the grid shares the same
+     inner rows, so the second child of each card starts at one height, the
+     third at another, whatever wraps above them. The value is the number of
+     direct children each card has. */
+  .forma-card-grid[data-forma-rows="2"] { --forma-card-rows: 2; }
+  .forma-card-grid[data-forma-rows="3"] { --forma-card-rows: 3; }
+  .forma-card-grid[data-forma-rows="4"] { --forma-card-rows: 4; }
+  .forma-card-grid[data-forma-rows="5"] { --forma-card-rows: 5; }
+  .forma-card-grid[data-forma-rows="6"] { --forma-card-rows: 6; }
+  @supports (grid-template-rows: subgrid) {
+    .forma-card-grid[data-forma-rows] > :is(li, .forma-card),
+    .forma-card-grid[data-forma-rows] > li > .forma-card {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span var(--forma-card-rows);
+      align-content: start;
+    }
+    .forma-card-grid[data-forma-rows] > li > .forma-card { grid-row: 1 / -1; }
+    .forma-card-grid[data-forma-rows] .forma-card > * { min-inline-size: 0; }
+  }
+
   .forma-card[data-forma-tone="elevated"] { box-shadow: var(--forma-effect-shadow-raised); }
+
+  /* A card sits on the secondary surface. Outside .forma-site, paragraphs take
+     the application foundation's secondary text colour, which is not validated
+     against that surface, so the card re-pairs them with its own tone. */
+  .forma-card :where(p) { color: var(--forma-tone-muted); }
 
   /* Card titles size by role, not heading level, so the document outline can
      use whatever level the page needs (VE LAW-COMP-004 hierarchy alignment). */
@@ -754,6 +780,18 @@
     border-block-end: var(--forma-shape-border-width) solid var(--forma-tone-rule);
   }
 
+  /* The current or selected entry: a start rule and a tint (WI-0095). */
+  .forma-index__item:is([aria-current]:not([aria-current="false"]), [aria-selected="true"]) {
+    padding-inline: var(--forma-space-4);
+    border-inline-start: 0.35rem solid var(--forma-tone-rule-strong);
+    background: var(--forma-tone-hover);
+  }
+
+  /* No entries: no rule. No markers: no marker column. */
+  .forma-index:not(:has(> .forma-index__item)) { border-block-start: 0; }
+  .forma-index:not(:has(.forma-index__marker:not(:empty))) { grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr) minmax(0, auto); }
+  .forma-index:not(:has(.forma-index__marker:not(:empty))) .forma-index__marker { display: none; }
+
   .forma-index__marker {
     margin: 0;
     color: var(--forma-tone-text);
@@ -788,6 +826,11 @@
   @container forma-index (inline-size < 56rem) {
     .forma-index__item { grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: var(--forma-space-4); }
     .forma-index__item > :not(.forma-index__marker) { grid-column: 2; }
+  }
+
+  @container forma-index (inline-size < 56rem) {
+    .forma-index__item:not(:has(> .forma-index__marker:not(:empty))) { grid-template-columns: minmax(0, 1fr); }
+    .forma-index__item:not(:has(> .forma-index__marker:not(:empty))) > * { grid-column: 1; }
   }
 
   @container forma-index (inline-size < 28rem) {

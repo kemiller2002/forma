@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing retirement</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+<div class="forma-app-shell">
+  <a class="forma-skip-link" href="#main">Skip to main content</a>
+  <a class="forma-skip-link" href="#message">Skip to message</a>
+  <main class="forma-app-shell__main" id="main" tabindex="-1">
+    <div class="forma-container forma-stack" data-forma-width="narrow">
+      <h1>Billing retirement</h1>
+
+      <template data-if="emptyConversation">
+        <section class="forma-empty-state" aria-labelledby="empty-title">
+          <p id="empty-title">Ask a question to begin.</p>
+          <div class="forma-cluster" role="group" aria-label="Suggested questions">
+            <template data-each="suggestions" data-key="sgId">
+              <button type="button" data-event="chat:suggest" data-text="sgLabel"></button>
+            </template>
+          </div>
+        </section>
+      </template>
+
+      <template data-if="hasTurns">
+        <section class="forma-conversation" aria-label="Conversation">
+          <ol class="forma-conversation__turns">
+            <template data-each="turns" data-key="tId">
+              <li class="forma-turn">
+                <p class="forma-turn__speaker"><span data-text="tAuthor"></span> <time data-text="tTime"></time></p>
+                <div class="forma-turn__content">
+                  <p data-text="tBody" data-bind-hidden="tPending"></p>
+                  <template data-if="tPending">
+                    <p class="forma-spinner" role="status">
+                      <span class="forma-spinner__indicator" aria-hidden="true"></span>
+                      <span class="forma-spinner__label" data-text="tProgress"></span>
+                    </p>
+                  </template>
+                  <template data-if="tFailed">
+                    <div class="forma-fault forma-fault--inline" data-forma-intent="inline" data-forma-severity="error" role="group" data-bind-aria-labelledby="tId">
+                      <div class="forma-fault__marker" aria-hidden="true">!</div>
+                      <div class="forma-fault__body">
+                        <p class="forma-fault__title" data-bind-id="tId"><strong data-text="tError"></strong></p>
+                      </div>
+                      <div class="forma-recovery-actions" role="group" aria-label="Recovery actions">
+                        <button type="button" data-event="chat:retry">Try again</button>
+                      </div>
+                    </div>
+                  </template>
+                </div>
+              </li>
+            </template>
+          </ol>
+        </section>
+      </template>
+
+      <template data-if="hasReferences">
+        <section class="forma-section" aria-labelledby="references-title">
+          <h2 id="references-title">Sources for the latest answer</h2>
+          <ol>
+            <template data-each="references" data-key="rfId">
+              <li data-bind-value="rfNumber"><a data-bind-href="rfHref" data-text="rfTitle"></a> <span data-text="rfSource"></span></li>
+            </template>
+          </ol>
+        </section>
+      </template>
+
+      <template data-if="working">
+        <section class="forma-operation-status" aria-labelledby="working-title">
+          <div class="forma-operation-status__symbol" aria-hidden="true">↻</div>
+          <div>
+            <h2 id="working-title">Working</h2>
+            <ol>
+              <template data-each="steps" data-key="stId">
+                <li><span data-text="stLabel"></span> <span class="forma-status-lozenge" data-text="stState"></span></li>
+              </template>
+            </ol>
+          </div>
+          <div class="forma-operation-status__actions">
+            <button type="button" data-event="chat:stop">Stop</button>
+          </div>
+        </section>
+      </template>
+
+      <template data-if="reviewNeeded">
+        <section class="forma-verification-frame" aria-labelledby="review-title">
+          <header class="forma-verification-frame__recognize">
+            <h2 id="review-title">Review needed</h2>
+            <h3 data-text="reviewTitle"></h3>
+            <p data-text="reviewSummary"></p>
+          </header>
+          <section class="forma-verification-frame__verify" aria-label="Proposed changes">
+            <dl class="forma-verification-frame__facts">
+              <template data-each="changes" data-key="chId">
+                <div><dt><code data-text="chFile"></code></dt><dd data-text="chSummary"></dd></div>
+              </template>
+            </dl>
+          </section>
+          <footer class="forma-verification-frame__act">
+            <button type="button" data-event="chat:approve">Approve</button>
+            <button type="button" data-event="chat:reject">Reject</button>
+          </footer>
+        </section>
+      </template>
+
+      <form class="forma-composer" data-event="chat:send" aria-label="Message composer">
+        <label class="forma-composer__field">
+          <span>Message</span>
+          <textarea id="message" name="message" rows="3" data-bind-value="draft"></textarea>
+        </label>
+        <div class="forma-composer__actions">
+          <fieldset data-bind-disabled="working" aria-label="Send message">
+            <button type="submit" class="forma-composer__submit" data-bind-disabled="sending">Send</button>
+          </fieldset>
+        </div>
+        <p class="forma-composer__status" role="status" aria-live="polite" data-text="announcement"></p>
+      </form>
+    </div>
+  </main>
+</div>
+</body>
+</html>

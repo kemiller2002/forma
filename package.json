@@ -1,6 +1,6 @@
 {
   "name": "@echelon-foundry/design-system",
-  "version": "1.6.0",
+  "version": "2.0.0",
   "private": false,
   "type": "module",
   "description": "Zero-component-runtime, brand-neutral HTML and CSS design system.",
@@ -44,6 +44,7 @@
   "files": [
     "dist",
     "patterns",
+    "compositions",
     "schemas/brand-manifest.schema.json",
     "docs/BRANDING.md",
     "docs/MARKETING-SITES.md",
@@ -84,7 +85,7 @@
     "runtime:build": "node tools/build-runtime.mjs",
     "theme:build": "node tools/theme-bootstrap/build.mjs",
     "test:theme": "node --test tests/theme-bootstrap.test.mjs && playwright test tests/browser/theme-bootstrap.spec.mjs --project=chromium",
-    "test:presentation": "node --test tests/presentation.test.mjs",
+    "test:presentation": "dotnet build tools/Presentation -c Release --nologo -v q && FORMA_PRESENTATION_BUILT=1 node --test tests/presentation.test.mjs tests/render-check.test.mjs tests/capability-status.test.mjs tests/presentation-extension.test.mjs tests/layout-family.test.mjs tests/strict-profile.test.mjs tests/strict-profile-pipeline.test.mjs tests/strict-profile-round7.test.mjs tests/strict-profile-round8.test.mjs tests/strict-form.test.mjs tests/differential.test.mjs",
     "test:tokens": "node --test tests/token-compiler.test.mjs tests/token-validator.test.mjs",
     "tokens:validate": "dotnet run --project tools/TokenValidator/TokenValidator.fsproj -c Release -- --self",
     "test:browser": "playwright test",
@@ -101,7 +102,7 @@
     "site:mobile": "playwright test --config=playwright.site.config.mjs",
     "pack:verify": "npm run build && npm pack --dry-run",
     "test:package": "node --test tests/package-contract.test.mjs tests/conformance-package.test.mjs",
-    "test:css": "node --test tests/brand-neutrality.test.mjs tests/breakpoints.test.mjs tests/css-source.test.mjs tests/dist-css.test.mjs tests/contrast-pairs.test.mjs tests/nontext-contrast.test.mjs tests/diagram-contract.test.mjs tests/p0-components-css.test.mjs tests/p0-components-wi0074-css.test.mjs",
+    "test:css": "node --test tests/region-queries.test.mjs tests/brand-neutrality.test.mjs tests/breakpoints.test.mjs tests/css-source.test.mjs tests/dist-css.test.mjs tests/contrast-pairs.test.mjs tests/nontext-contrast.test.mjs tests/diagram-contract.test.mjs tests/p0-components-css.test.mjs tests/p0-components-wi0074-css.test.mjs",
     "test:contrast": "node --test tests/contrast-pairs.test.mjs && playwright test tests/browser/pattern-contrast.spec.mjs --project=chromium",
     "brands:build": "dotnet run --project tools/BrandCompiler/BrandCompiler.fsproj -- brands dist/brands",
     "color:build": "node tools/color-contract/build.mjs",
@@ -115,6 +116,8 @@
     "test:figma": "node --test tests/figma-contract.test.mjs",
     "catalog:check": "node tools/catalog/validate.mjs && node tools/catalog/inventory.mjs --check",
     "catalog:inventory": "node tools/catalog/inventory.mjs",
+    "capability:status": "node tools/capability/status.mjs",
+    "capability:check": "node tools/capability/status.mjs --check",
     "workflow:test": "dotnet run --project tests/workflow/Forma.Workflow.Tests -c Release",
     "layout:probe": "dotnet run --project tests/layout/Forma.Layout.Probe -c Release --",
     "test:layout": "dotnet run --project tests/layout/Forma.Layout.Probe -c Release -- regress",
@@ -132,6 +135,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
+    "@echelon-foundry/limen": "0.9.1",
     "@playwright/test": "1.63.0"
   },
   "bin": {

@@ -1,0 +1,5 @@
+<editorial-narrative lang="en" title="T title" summary="S.">
+<narrative-section heading="H">
+<narrative-table id="t1" caption="Cap" aria-label="Other"><tbody><tr><td>b</td></tr></tbody></narrative-table>
+</narrative-section>
+</editorial-narrative>

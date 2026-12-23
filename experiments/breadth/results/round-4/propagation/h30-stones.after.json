@@ -1,0 +1,252 @@
+{
+  "stylesheet": "dist/marketing/forma-all.css",
+  "runs": [
+    {
+      "state": "match-lost",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "match-won",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "picking",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Picked in span",
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Picked in span",
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Picked in span",
+            "Stone in span",
+            "Taken in span.forma-tile__label",
+            "Stone in span",
+            "Taken in span.forma-tile__label",
+            "Marlow in span",
+            "Stone in span",
+            "Taken in span.forma-tile__label",
+            "Marlow in span",
+            "Stone in span",
+            "Taken in span.forma-tile__label",
+            "Marlow in span",
+            "Stone in span",
+            "Taken in span.forma-tile__label",
+            "Stone in span",
+            "Taken in span.forma-tile__label"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "round-lost",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "round-start",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Stone in span"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "round-won",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "waiting",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Taken in span.forma-tile__label",
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Taken in span.forma-tile__label",
+            "Stone in span",
+            "Stone in span",
+            "Stone in span",
+            "Taken in span.forma-tile__label",
+            "Stone in span",
+            "Taken in span.forma-tile__label",
+            "Stone in span",
+            "Taken in span.forma-tile__label",
+            "Marlow in span",
+            "Stone in span",
+            "Taken in span.forma-tile__label",
+            "Marlow in span",
+            "Stone in span",
+            "Taken in span.forma-tile__label",
+            "Marlow in span",
+            "Stone in span",
+            "Taken in span.forma-tile__label",
+            "Stone in span",
+            "Taken in span.forma-tile__label"
+          ]
+        }
+      ]
+    }
+  ]
+}

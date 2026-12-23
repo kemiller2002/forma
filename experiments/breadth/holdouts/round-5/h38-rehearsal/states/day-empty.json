@@ -1,0 +1,117 @@
+{
+  "dayLabel": "Sunday 17 January 2027",
+  "daySummary": "No bookings",
+  "isToday": false,
+  "rooms": [
+    {
+      "rmId": "all",
+      "rmLabel": "All rooms",
+      "rmSelected": true
+    },
+    {
+      "rmId": "1",
+      "rmLabel": "Room 1",
+      "rmSelected": false
+    },
+    {
+      "rmId": "2",
+      "rmLabel": "Room 2",
+      "rmSelected": false
+    },
+    {
+      "rmId": "3",
+      "rmLabel": "Room 3, the big room",
+      "rmSelected": false
+    },
+    {
+      "rmId": "4",
+      "rmLabel": "Room 4, drum room",
+      "rmSelected": false
+    }
+  ],
+  "notices": [],
+  "noNotices": true,
+  "loading": false,
+  "ready": true,
+  "morningLabel": "Morning",
+  "morningSummary": "Closed until 12:00",
+  "morningEmpty": true,
+  "morningEntries": [],
+  "afternoonLabel": "Afternoon",
+  "afternoonSummary": "Nothing booked",
+  "afternoonEmpty": true,
+  "afternoonEntries": [],
+  "eveningLabel": "Evening",
+  "eveningSummary": "Nothing booked",
+  "eveningEmpty": true,
+  "eveningEntries": [],
+  "booker": "",
+  "bookerInvalid": false,
+  "bookerError": "",
+  "bookRooms": [
+    {
+      "brId": "",
+      "brLabel": "Choose a room",
+      "brSelected": true,
+      "brClosed": false
+    },
+    {
+      "brId": "1",
+      "brLabel": "Room 1",
+      "brSelected": false,
+      "brClosed": false
+    },
+    {
+      "brId": "2",
+      "brLabel": "Room 2",
+      "brSelected": false,
+      "brClosed": false
+    },
+    {
+      "brId": "3",
+      "brLabel": "Room 3, the big room",
+      "brSelected": false,
+      "brClosed": true
+    },
+    {
+      "brId": "4",
+      "brLabel": "Room 4, drum room",
+      "brSelected": false,
+      "brClosed": false
+    }
+  ],
+  "roomInvalid": false,
+  "roomError": "",
+  "lengths": [
+    {
+      "lnId": "1",
+      "lnLabel": "1 hour",
+      "lnSelected": false
+    },
+    {
+      "lnId": "2",
+      "lnLabel": "2 hours",
+      "lnSelected": true
+    },
+    {
+      "lnId": "3",
+      "lnLabel": "3 hours",
+      "lnSelected": false
+    }
+  ],
+  "kit": "",
+  "searched": false,
+  "slotsSummary": "",
+  "slotsTone": "unknown",
+  "slotsFound": false,
+  "noSlots": false,
+  "slots": [],
+  "bookLabel": "Book room",
+  "cannotBook": true,
+  "cannotBookReason": "Find and choose a time first.",
+  "booking": false,
+  "booked": false,
+  "bookedMessage": "",
+  "bookedTone": "unknown",
+  "announcement": ""
+}

@@ -1,0 +1,6 @@
+<editorial-narrative lang="en" title="⁥" summary="Title, section heading, link text, alternative text and both captions below are one unassigned default-ignorable code point each.">
+<narrative-section heading="￰"><p>A link with a name of U+E0080: <a href="https://example.org/">󠂀</a>. An id of U+2065 names the table.</p>
+<narrative-table id="⁥⁥" caption="￸"><tbody><tr><td>1</td></tr></tbody></narrative-table>
+</narrative-section>
+<narrative-figure src="lock.svg" alt="󠂀￱" caption="󠿿"></narrative-figure>
+</editorial-narrative>

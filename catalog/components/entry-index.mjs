@@ -2,7 +2,7 @@ export default {
   name: "Entry index",
   category: "site",
   behavior: "Site content",
-  summary: "Ordered linked entries (research areas, products) that regroup from four columns to one by container width.",
+  summary: "A list of entries separated by rules alone, with no boxes: ordered linked entries (talks, articles, research areas, products) that regroup from four columns to one by container width.",
   owns: ["forma-index"],
   purpose: {
     description: "An entry index is an ordered list of destinations, such as research areas or products, where each row shows a marker, a heading with eyebrow, a one-sentence summary and a visible link. On wide containers the rows share four aligned columns through subgrid, so markers, titles, summaries and links line up down the page. Because four columns of different kinds cannot degrade by a minimum item size, the list regroups by its own width with container queries.",
@@ -138,9 +138,11 @@ export default {
       { name: "href", on: "a.forma-index__link", values: "URL", default: "—", description: "Destination of the entry." }
     ],
     hooks: {
+      "aria-current": "On a `.forma-index__item`: any value but `false` marks the current entry with a start rule and a tint.",
+      "aria-selected": "On a `.forma-index__item`: `true` marks a selected entry the same way.",
       "forma-index": "The `ol`. A four-column grid (5rem marker, heading, summary, link) with a strong top rule; also the `forma-index` size container for regrouping.",
       "forma-index__item": "One entry. Spans all columns and uses subgrid so rows align; separated by a bottom rule.",
-      "forma-index__marker": "Visible entry marker text in the mono label face, such as R / 01.",
+      "forma-index__marker": "Visible entry marker text in the mono label face, such as R / 01. Optional: when no entry has marker text the marker column is removed and entries start at the list's edge.",
       "forma-index__heading": "Wraps the optional eyebrow and the title.",
       "forma-index__title": "Entry title in the display face at the statement size, whatever its heading level.",
       "forma-index__summary": "One-sentence description of the entry.",

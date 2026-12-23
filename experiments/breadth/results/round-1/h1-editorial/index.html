@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Measure the layout, do not trust it | The Measure</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body class="forma-site" data-forma-layout="documentation">
+  <a class="forma-skip-link" href="#article">Skip to article</a>
+  <header class="forma-site-header" data-forma-variant="editorial">
+    <div class="forma-site-header__inner">
+      <div class="forma-site-header__identity">
+        <a class="forma-site-header__brand" href="/"><span class="forma-site-header__name">The Measure</span></a>
+      </div>
+      <nav class="forma-site-nav" aria-label="Primary">
+        <ul class="forma-site-nav__list">
+          <li><a class="forma-site-nav__link" href="/essays" aria-current="true">Essays</a></li>
+          <li><a class="forma-site-nav__link" href="/notes">Notes</a></li>
+          <li><a class="forma-site-nav__link" href="/about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="forma-site__main" id="article" tabindex="-1">
+    <section class="forma-hero" aria-labelledby="article-title">
+      <div class="forma-hero__content">
+        <p class="forma-eyebrow">Essay</p>
+        <h1 class="forma-hero__title" id="article-title">Measure the layout, do not trust it</h1>
+        <p class="forma-lead">A page that looks right on your screen has told you about one screen. Reliable interfaces come from checking geometry the way we check arithmetic.</p>
+        <p>By Imani Okafor. Published <time datetime="2026-03-14">14 March 2026</time>. 6 minute read.</p>
+      </div>
+    </section>
+    <div class="forma-doc">
+      <nav class="forma-doc__nav" aria-labelledby="contents-heading">
+        <p class="forma-eyebrow forma-doc__heading" id="contents-heading">Contents</p>
+        <ul>
+          <li><a href="#the-comfortable-lie">The comfortable lie</a></li>
+          <li><a href="#what-to-measure">What to measure</a></li>
+          <li><a href="#a-worked-example">A worked example</a></li>
+          <li><a href="#what-it-costs">What it costs</a></li>
+        </ul>
+      </nav>
+      <article class="forma-doc__content forma-prose" aria-labelledby="article-title">
+        <h2 id="the-comfortable-lie">The comfortable lie</h2>
+        <p>Most layout bugs are not mistakes in the code that was written. They are facts about a screen nobody looked at. A label that fits in English wraps in German. A card that holds three lines holds five at 200% text. The design was reviewed once, at one size, by one person.</p>
+        <p>The address https://example.org/reports/2026/quarterly/layout-reliability-and-reflow-measurements-appendix-b must not widen the page.</p>
+
+        <blockquote class="forma-statement"><p>A screenshot is an anecdote. A measurement is evidence.</p></blockquote>
+
+        <h2 id="what-to-measure">What to measure</h2>
+        <p>Start with what a reader would notice. Does anything leave the page? Is any text cut off? Can every control be reached and seen when it has focus?</p>
+        <div class="forma-table-region" role="region" aria-labelledby="checks-caption" tabindex="0">
+          <table class="forma-table">
+            <caption id="checks-caption">Checks and the width they fail at first</caption>
+            <thead>
+              <tr>
+                <th scope="col">Check</th>
+                <th scope="col">What it catches</th>
+                <th scope="col">Fails first at</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Page overflow</th>
+                <td>Content wider than the viewport</td>
+                <td>320 px</td>
+              </tr>
+              <tr>
+                <th scope="row">Clipped text</th>
+                <td>Words cut by a fixed height</td>
+                <td>200% text</td>
+              </tr>
+              <tr>
+                <th scope="row">Hidden focus</th>
+                <td>A focused control with no visible ring</td>
+                <td>Any width</td>
+              </tr>
+              <tr>
+                <th scope="row">Small targets</th>
+                <td>Controls under 24 px</td>
+                <td>390 px</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="a-worked-example">A worked example</h2>
+        <p>The probe below runs in the page and reports how far the document is wider than the viewport. Zero is the only passing answer.</p>
+        <figure class="forma-code-figure">
+          <figcaption id="listing-1-caption">Listing 1. Page overflow in one expression</figcaption>
+          <pre class="forma-code" tabindex="0" role="region" aria-labelledby="listing-1-caption"><code>const overflow = document.documentElement.scrollWidth - window.innerWidth;</code></pre>
+        </figure>
+        <figure class="forma-frame" style="--forma-frame-ratio: 8 / 3">
+          <div class="forma-frame__media"><img src="assets/article/reflow.svg" width="960" height="360" alt="The same card at 1280, 768 and 320 pixels wide: three columns, two columns, one column"></div>
+          <figcaption>Figure 1. One card grid at three widths. Nothing leaves the page at any of them.</figcaption>
+        </figure>
+
+        <h2 id="what-it-costs">What it costs</h2>
+        <p>A measurement suite for one page takes an afternoon to write and seconds to run. The alternative is finding out from a customer.</p>
+      </article>
+    </div>
+    <section class="forma-section" aria-labelledby="related-title">
+      <h2 id="related-title">Related reading</h2>
+      <ul class="forma-card-grid" data-forma-columns="3" aria-labelledby="related-title">
+        <li>
+          <article class="forma-card">
+            <h3 class="forma-card__title"><a class="forma-card__link" href="/essays/focus-you-can-see">Focus you can see</a></h3>
+            <p>Why a focus ring is a contract.</p>
+          </article>
+        </li>
+        <li>
+          <article class="forma-card">
+            <h3 class="forma-card__title"><a class="forma-card__link" href="/essays/two-hundred-percent">Two hundred percent</a></h3>
+            <p>Designing for enlarged text first.</p>
+          </article>
+        </li>
+        <li>
+          <article class="forma-card">
+            <h3 class="forma-card__title"><a class="forma-card__link" href="/notes/empty-state">The empty state is a state</a></h3>
+            <p>What to show when there is nothing to show.</p>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer class="forma-site-footer" data-forma-tone="inverse">
+    <div class="forma-site-footer__inner">
+      <div class="forma-site-footer__main">
+        <div><p>The Measure. Words about interfaces that hold up.</p></div>
+      </div>
+      <nav class="forma-site-footer__nav" aria-label="Footer">
+        <ul>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/colophon">Colophon</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

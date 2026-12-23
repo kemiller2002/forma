@@ -1,0 +1,102 @@
+{
+  "steps": [
+    {
+      "sId": "s0",
+      "sLabel": "About you",
+      "sNumber": "1",
+      "sCurrent": true,
+      "sDone": false,
+      "sStateWord": "Current"
+    },
+    {
+      "sId": "s1",
+      "sLabel": "Your project",
+      "sNumber": "2",
+      "sCurrent": false,
+      "sDone": false,
+      "sStateWord": "Not started"
+    },
+    {
+      "sId": "s2",
+      "sLabel": "Check and send",
+      "sNumber": "3",
+      "sCurrent": false,
+      "sDone": false,
+      "sStateWord": "Not started"
+    }
+  ],
+  "stepLabel": "Step 1 of 3",
+  "stepAbout": true,
+  "stepProject": false,
+  "stepCheck": false,
+  "sent": false,
+  "hasErrors": true,
+  "errorSummaryIntro": "Fix 2 answers to continue.",
+  "errors": [
+    {
+      "erId": "c",
+      "erMessage": "Charity number must be 7 digits.",
+      "erHref": "#charity-number"
+    },
+    {
+      "erId": "e",
+      "erMessage": "Enter an email address like name@example.org.",
+      "erHref": "#email"
+    }
+  ],
+  "orgName": "Saltmarsh Youth Sailing",
+  "orgNameInvalid": false,
+  "orgNameError": "",
+  "orgTypes": [
+    {
+      "otId": "",
+      "otLabel": "Choose a type",
+      "otSelected": false
+    },
+    {
+      "otId": "charity",
+      "otLabel": "Registered charity",
+      "otSelected": true
+    },
+    {
+      "otId": "cic",
+      "otLabel": "Community interest company",
+      "otSelected": false
+    },
+    {
+      "otId": "group",
+      "otLabel": "Unincorporated group",
+      "otSelected": false
+    }
+  ],
+  "orgTypeInvalid": false,
+  "orgTypeError": "",
+  "isCharity": true,
+  "charityNumber": "11842",
+  "charityNumberInvalid": true,
+  "charityNumberError": "Charity number must be 7 digits.",
+  "email": "grants@saltmarsh",
+  "emailInvalid": true,
+  "emailError": "Enter an email address like name@example.org.",
+  "title": "",
+  "titleInvalid": false,
+  "titleError": "",
+  "amount": "",
+  "amountInvalid": false,
+  "amountError": "",
+  "startDate": "",
+  "hasMatch": false,
+  "noMatch": true,
+  "matchDetail": "",
+  "summaryText": "",
+  "summaryCount": "0 of 600 characters",
+  "aboutAnswers": [],
+  "projectAnswers": [],
+  "declared": false,
+  "declaredInvalid": false,
+  "declaredError": "",
+  "sending": false,
+  "reference": "",
+  "sentMessage": "",
+  "announcement": ""
+}

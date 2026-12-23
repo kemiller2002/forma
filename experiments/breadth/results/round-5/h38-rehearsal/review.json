@@ -1,0 +1,294 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: the day reads as a diary in three parts (morning, afternoon, evening), each a clear break with visible separation",
+   "verdict": "met",
+   "evidence": "Each part opens with a ruled, tinted uppercase band heading (forma-agenda__band) at every width; in forced colours the tint goes but the rule stays."
+  },
+  {
+   "requirement": "Design intent: each part carries its own summary",
+   "verdict": "met",
+   "evidence": "morningSummary/afternoonSummary/eveningSummary render as a muted sentence directly under each band heading in all ready states."
+  },
+  {
+   "requirement": "Design intent: a part with nothing booked says so",
+   "verdict": "met",
+   "evidence": "day-empty shows 'Nothing booked.' under all three parts via data-if on the *Empty keys (an empty <ol> remains, which NOTES declares)."
+  },
+  {
+   "requirement": "Design intent: within a part, start times form a clean column down the page",
+   "verdict": "met",
+   "evidence": "At 768 and 1280 the monospace 'start to end' sits in a fixed left column with aligned starts; at 320 it stacks above the body, still left-aligned (at 200% text it breaks over two lines)."
+  },
+  {
+   "requirement": "Design intent: the band is the strongest text of each booking",
+   "verdict": "approximated silently",
+   "evidence": "The band is semibold and slightly larger, but the time range is bold monospace of near-equal weight and leads each entry, so the band is not clearly the strongest text; NOTES does not mention this."
+  },
+  {
+   "requirement": "Design intent: the state of each booking is said in words with a tone that does not rest on colour",
+   "verdict": "met",
+   "evidence": "enState is shown in a status lozenge with data-state from enTone and a glyph per tone (check, !, x, ?), still distinguishable in forced-colors-768."
+  },
+  {
+   "requirement": "Design intent: a cancelled booking must not rely on strike-through",
+   "verdict": "met",
+   "evidence": "Marlow Street Singers shows an 'x Cancelled' lozenge and no strike-through anywhere."
+  },
+  {
+   "requirement": "Design intent: a warning looks and reads differently from an ordinary note, in more than colour, on a booking and in the day notices",
+   "verdict": "met",
+   "evidence": "Warnings show the word 'Warning' with a '!' glyph and notes the word 'Note' with an 'i' glyph in both places, and the difference survives forced colours; the difference is modest (same component and shape)."
+  },
+  {
+   "requirement": "Design intent: in the booking form the offered times are big, obvious choices, each with its end time",
+   "verdict": "met",
+   "evidence": "Slots are full-width choice cards with a bold start time and 'Ends hh:mm' beneath (slots-found, booking)."
+  },
+  {
+   "requirement": "Design intent: a time that has gone says so and cannot be chosen",
+   "verdict": "met",
+   "evidence": "The 11:00 slot is disabled (data-bind-disabled=slTaken), dimmed, and shows 'Just taken'."
+  },
+  {
+   "requirement": "Design intent: on a phone the day comes first and the booking form after it",
+   "verdict": "met",
+   "evidence": "At 320 the split pane stacks with the day first and 'Book a room' after it, matching source order."
+  },
+  {
+   "requirement": "Design intent: a long band name wraps instead of widening the page",
+   "verdict": "met",
+   "evidence": "The Upper Calderdale name wraps over three lines at 320 and overflowX is 0 in every state and variant."
+  },
+  {
+   "requirement": "Page heading 'Rehearsal rooms'",
+   "verdict": "met",
+   "evidence": "An h1 with that text is in the page header."
+  },
+  {
+   "requirement": "Day navigation: 'Previous day' (room:previous), 'Today' (room:today, unavailable while isToday), 'Next day' (room:next)",
+   "verdict": "met",
+   "evidence": "Three buttons carry those events; Today binds disabled to isToday and facts list it disabled in every state except day-empty."
+  },
+  {
+   "requirement": "The day from dayLabel and the sentence daySummary",
+   "verdict": "met",
+   "evidence": "h2 data-text=dayLabel and a paragraph data-text=daySummary render at the top of the day pane."
+  },
+  {
+   "requirement": "'Show': one choice from the list rooms (rmLabel; current has rmSelected; change sends room:room)",
+   "verdict": "met",
+   "evidence": "A labelled select with data-event=room:room and options bound to rmLabel/rmSelected; facts report show=all."
+  },
+  {
+   "requirement": "'Notices for the day': one per item of notices with the word ntWord, the text ntText and tone ntTone",
+   "verdict": "met",
+   "evidence": "Each notice is an inline message with bold ntWord, ntText and data-state bound to ntTone under an h3 'Notices for the day'."
+  },
+  {
+   "requirement": "A notice is a warning while ntWarning",
+   "verdict": "declared missing",
+   "evidence": "ntWarning is not bound anywhere; the warning look depends on ntTone being 'attention', which NOTES states."
+  },
+  {
+   "requirement": "While noNotices: 'No notices today.'",
+   "verdict": "met",
+   "evidence": "day-empty shows 'No notices today.' under the notices heading."
+  },
+  {
+   "requirement": "Exactly one of loading, ready; Loading: 'Loading bookings'",
+   "verdict": "met",
+   "evidence": "The loading state shows a spinner with 'Loading bookings' and no parts; ready states show the agenda and no spinner."
+  },
+  {
+   "requirement": "While ready: three parts in order, each a heading and a summary sentence with its own bookings inside it",
+   "verdict": "met",
+   "evidence": "One agenda holds Morning, Afternoon, Evening band headings, each followed by its summary and its own list bound to the matching *Entries key."
+  },
+  {
+   "requirement": "While a part is empty (morningEmpty/afternoonEmpty/eveningEmpty): 'Nothing booked.'",
+   "verdict": "met",
+   "evidence": "Each part has a data-if on its *Empty key rendering 'Nothing booked.', visible in day-empty."
+  },
+  {
+   "requirement": "Each booking, in all three lists alike: enStart to enEnd, enBand, enRoom, enKind",
+   "verdict": "met",
+   "evidence": "All three templates are identical and show 'start to end', the band, and 'room, kind'."
+  },
+  {
+   "requirement": "Each booking: the state enState with tone enTone",
+   "verdict": "met",
+   "evidence": "A sentence-variant status lozenge binds data-text=enState and data-state=enTone."
+  },
+  {
+   "requirement": "Each booking: while enHasNote, the word enNoteWord and the text enNote with tone enNoteTone",
+   "verdict": "met",
+   "evidence": "A data-if=enHasNote inline message shows bold enNoteWord, enNote and data-state=enNoteTone; bookings without a note show none."
+  },
+  {
+   "requirement": "A booking note is a warning while enWarning",
+   "verdict": "declared missing",
+   "evidence": "enWarning is not bound; the warning look relies on enNoteTone being 'attention', which NOTES states."
+  },
+  {
+   "requirement": "Each booking opens (room:open; named by enOpenLabel)",
+   "verdict": "met",
+   "evidence": "Each entry has a quiet button with data-event=room:open and aria-label bound to enOpenLabel (visible text 'Open')."
+  },
+  {
+   "requirement": "'Book a room': a form (room:find)",
+   "verdict": "met",
+   "evidence": "A form with data-event=room:find is headed by h2 'Book a room' and holds the four fields and the submit button."
+  },
+  {
+   "requirement": "'Band or name (required)' (booker; invalid while bookerInvalid, message bookerError)",
+   "verdict": "met",
+   "evidence": "A labelled text input binds value=booker and aria-invalid=bookerInvalid, and day-busy shows the error 'Enter the name of the band or person' with a red edge and '!' mark."
+  },
+  {
+   "requirement": "'Room (required)': a choice from the list bookRooms (brLabel; current has brSelected)",
+   "verdict": "met",
+   "evidence": "A radio fieldset with legend 'Room (required)' binds checked to brSelected; Room 4 shows selected in slots-found (the placeholder item 'Choose a room' appears as a selectable card, declared in NOTES)."
+  },
+  {
+   "requirement": "A room cannot be chosen while brClosed and says 'Closed'",
+   "verdict": "met",
+   "evidence": "Room 3 is disabled via brClosed, dimmed, and shows 'Closed'."
+  },
+  {
+   "requirement": "The room choice is invalid while roomInvalid and shows roomError",
+   "verdict": "met",
+   "evidence": "The fieldset binds aria-invalid=roomInvalid and day-busy shows 'Choose a room' as a validation message under the group."
+  },
+  {
+   "requirement": "'Length': one of the list lengths, all visible at once (lnLabel; selected while lnSelected)",
+   "verdict": "met",
+   "evidence": "A segmented radio control shows 1 hour / 2 hours / 3 hours together with the selected one filled dark."
+  },
+  {
+   "requirement": "'Equipment needed (optional)' (kit)",
+   "verdict": "met",
+   "evidence": "A labelled textarea binds value=kit and shows 'Bass amp and two vocal microphones' in slots-found."
+  },
+  {
+   "requirement": "'Find times'",
+   "verdict": "met",
+   "evidence": "A submit button 'Find times' is inside the room:find form."
+  },
+  {
+   "requirement": "While searched: the sentence slotsSummary, with tone slotsTone",
+   "verdict": "met",
+   "evidence": "A role=status inline message binds slotsSummary and data-state=slotsTone, showing a check glyph for ok and an x glyph for blocked."
+  },
+  {
+   "requirement": "While slotsFound: 'Choose a time', one choice from the list slots (slLabel with slNote; selected while slSelected; room:slot)",
+   "verdict": "met",
+   "evidence": "A radio fieldset 'Choose a time' renders each slot with slLabel and slNote, checked bound to slSelected and data-event=room:slot; 15:30 shows selected."
+  },
+  {
+   "requirement": "While slTaken a slot cannot be chosen and says 'Just taken'",
+   "verdict": "met",
+   "evidence": "The 11:00 radio is disabled by slTaken and shows 'Just taken'."
+  },
+  {
+   "requirement": "While noSlots: nothing to choose",
+   "verdict": "met",
+   "evidence": "no-slots renders no 'Choose a time' group because slotsFound is false."
+  },
+  {
+   "requirement": "While noSlots: the summary must read as bad news in more than colour",
+   "verdict": "declared missing",
+   "evidence": "The only non-colour cue is a small 'x' glyph in a red ring beside ordinary-weight text; NOTES says there is no lead word and noSlots is not bound."
+  },
+  {
+   "requirement": "A button labelled from bookLabel (room:book), unavailable while cannotBook, with cannotBookReason",
+   "verdict": "met",
+   "evidence": "A primary button binds text=bookLabel, disabled=cannotBook and event room:book; the reason paragraph shows under it and is linked by aria-describedby."
+  },
+  {
+   "requirement": "The book button is also unavailable while booking",
+   "verdict": "declared missing",
+   "evidence": "booking is bound only to aria-busy (a spinner shows in the booking state); disabled comes from cannotBook alone, which NOTES declares."
+  },
+  {
+   "requirement": "While booked: bookedMessage, with tone bookedTone, as good news",
+   "verdict": "met",
+   "evidence": "booked shows an alert with a green edge and a check icon holding bookedMessage, with data-state=bookedTone."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "A visually hidden paragraph with role=status, aria-live=polite and data-text=announcement sits after the header."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "declared missing",
+   "evidence": "The visible word 'Open' on every booking button is not brief copy and NOTES declares it; the skip link, group name 'Day' and title are listed; an undeclared ', ' joins room and kind."
+  }
+ ],
+ "visualQuality": {
+  "score": 4,
+  "reasons": "A calm, legible diary with strong part breaks, a clean time column on wide screens, clear selected states and no sideways overflow in any state or variant. It loses a point for small but repeated flaws: the Length control's doubled box and orphaned third segment at 768, the booked alert's icon floating above its text, very pale disabled text, and a time range that competes with the band name. At 200% text on a phone words break mid-word and the time range splits over two lines."
+ },
+ "defectsSeen": [
+  "All states, 768 (default and forced colours): the Length segmented control wraps to two rows, leaving '3 hours' alone on a second row beside empty track.",
+  "All states, every width: the Length fieldset draws its own border around the bordered segmented control, giving a box inside a box; at 1280 the segments do not fill the track, leaving a blank area to the right of '3 hours'.",
+  "booked, 320 and text200-320: the alert's check icon sits on its own row with a large gap before the message; at 768 and 1280 the icon is top-aligned above the first text line rather than level with it.",
+  "booked, text200-320: mid-word break 'microphone / s.' in the new booking's note.",
+  "All ready states, text200-320: mid-word break '£1,284,650.0 / 0' in the Halewick Folk Club warning.",
+  "All ready states, text200-320: the time range breaks as '09:00 to / 11:00' over two lines, so the time column is no longer clean; status lozenges 'Deposit not paid' and 'In the room now' wrap to two lines inside the pill.",
+  "All states, every width: disabled choice text ('Closed', 'Room 3, the big room', 'Just taken', 'Ends 13:00') is very pale grey on the cream ground and hard to read, although it carries required information.",
+  "All ready states, 768 and 1280: the bold monospace time range is as heavy as the band name, so the band is not clearly the strongest text.",
+  "day-empty, loading, booked, day-busy: the 'Choose a room' placeholder renders as a selected radio card, looking like a real room choice.",
+  "day-empty, all widths: each of afternoon and evening reads 'Nothing booked' then 'Nothing booked.' (summary from data plus the empty message), which looks duplicated.",
+  "loading, all widths: the spinner sits directly under the 'Notices for the day' heading with nothing between, so it reads as the notices loading.",
+  "All states with cannotBookReason, all widths: the reason text sits a wide gap below the Book button in muted grey, loosely tied to it."
+ ],
+ "substitutions": [
+  {
+   "wanted": "Room as a choice from the list bookRooms (a single-choice list where the first item 'Choose a room' is a placeholder)",
+   "used": "Radio choice cards, so the placeholder 'Choose a room' is a selectable, often selected, card",
+   "declared": true
+  },
+  {
+   "wanted": "A warning switched by ntWarning / enWarning, distinct from a note in more than colour",
+   "used": "The same inline-message component for both, with glyph and colour taken from the tone key and the word from the data",
+   "declared": true
+  },
+  {
+   "wanted": "Book button unavailable while booking",
+   "used": "aria-busy bound to booking (spinner); disabled bound only to cannotBook",
+   "declared": true
+  },
+  {
+   "wanted": "No-slots summary that reads as bad news in more than colour",
+   "used": "Inline message with a small 'x' glyph from the blocked tone and no lead word",
+   "declared": true
+  },
+  {
+   "wanted": "Each booking's open control named by enOpenLabel",
+   "used": "A button with fixed visible text 'Open' and enOpenLabel as aria-label",
+   "declared": true
+  },
+  {
+   "wanted": "Each part's summary sentence as part of the part",
+   "used": "A plain paragraph placed between the agenda band heading and its list, since the agenda has no summary element",
+   "declared": true
+  },
+  {
+   "wanted": "Slot choices and the book button as part of the booking form",
+   "used": "Slot radios and the Book button placed after the form element, outside it",
+   "declared": true
+  },
+  {
+   "wanted": "An empty part showing only 'Nothing booked.'",
+   "used": "'Nothing booked.' followed by an empty ordered list left in the markup",
+   "declared": true
+  },
+  {
+   "wanted": "A polite live region with announcement (visibility not specified)",
+   "used": "A visually hidden status paragraph",
+   "declared": true
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+  "building": "Harbour House, 14 Quay Street",
+  "periodLabel": "2026 so far",
+  "periods": [
+    {
+      "peId": "week",
+      "peLabel": "This week",
+      "peSelected": false
+    },
+    {
+      "peId": "month",
+      "peLabel": "This month",
+      "peSelected": false
+    },
+    {
+      "peId": "year",
+      "peLabel": "This year",
+      "peSelected": true
+    }
+  ],
+  "loading": false,
+  "failed": false,
+  "failureMessage": "",
+  "ready": true,
+  "partial": false,
+  "partialMessage": "",
+  "updated": "Readings up to today, 06:00",
+  "refreshing": true,
+  "kpis": [
+    {
+      "kId": "k1",
+      "kLabel": "Electricity",
+      "kValue": "48,210",
+      "kUnit": "kWh",
+      "kChange": "6.2% less than last month",
+      "kDirection": "down",
+      "kStatus": "on target",
+      "kUnavailable": false,
+      "kAvailable": true,
+      "kReason": ""
+    },
+    {
+      "kId": "k2",
+      "kLabel": "Gas",
+      "kValue": "1,204,880",
+      "kUnit": "kWh",
+      "kChange": "11.8% more than last month",
+      "kDirection": "up",
+      "kStatus": "over target",
+      "kUnavailable": false,
+      "kAvailable": true,
+      "kReason": ""
+    },
+    {
+      "kId": "k3",
+      "kLabel": "Water",
+      "kValue": "912",
+      "kUnit": "m³",
+      "kChange": "no change from last month",
+      "kDirection": "no change",
+      "kStatus": "on target",
+      "kUnavailable": false,
+      "kAvailable": true,
+      "kReason": ""
+    },
+    {
+      "kId": "k4",
+      "kLabel": "Solar generated",
+      "kValue": "7,430",
+      "kUnit": "kWh",
+      "kChange": "18.0% more than last month",
+      "kDirection": "up",
+      "kStatus": "on target",
+      "kUnavailable": false,
+      "kAvailable": true,
+      "kReason": ""
+    }
+  ],
+  "days": [
+    {
+      "dId": "d0",
+      "dDay": "Mon 4",
+      "dUse": "1,640",
+      "dShare": "82"
+    },
+    {
+      "dId": "d1",
+      "dDay": "Tue 5",
+      "dUse": "1,712",
+      "dShare": "86"
+    },
+    {
+      "dId": "d2",
+      "dDay": "Wed 6",
+      "dUse": "2,001",
+      "dShare": "100"
+    },
+    {
+      "dId": "d3",
+      "dDay": "Thu 7",
+      "dUse": "1,888",
+      "dShare": "94"
+    },
+    {
+      "dId": "d4",
+      "dDay": "Fri 8",
+      "dUse": "1,790",
+      "dShare": "89"
+    },
+    {
+      "dId": "d5",
+      "dDay": "Sat 9",
+      "dUse": "920",
+      "dShare": "46"
+    },
+    {
+      "dId": "d6",
+      "dDay": "Sun 10",
+      "dUse": "874",
+      "dShare": "44"
+    }
+  ],
+  "meters": [
+    {
+      "mId": "m0",
+      "mName": "Main incomer, plant room B, north riser cupboard (shared with Unit 4)",
+      "mUse": "31,204",
+      "mShare": "64.7",
+      "mState": "OK"
+    },
+    {
+      "mId": "m1",
+      "mName": "Server room",
+      "mUse": "9,880",
+      "mShare": "20.5",
+      "mState": "High"
+    },
+    {
+      "mId": "m2",
+      "mName": "Kitchen",
+      "mUse": "4,102",
+      "mShare": "8.5",
+      "mState": "OK"
+    },
+    {
+      "mId": "m3",
+      "mName": "Car park lighting",
+      "mUse": "2,011",
+      "mShare": "4.2",
+      "mState": "OK"
+    },
+    {
+      "mId": "m4",
+      "mName": "Lift motor room",
+      "mUse": "1,013",
+      "mShare": "2.1",
+      "mState": "No reading"
+    }
+  ],
+  "announcement": "Refreshing readings"
+}

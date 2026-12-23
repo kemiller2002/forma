@@ -1,0 +1,83 @@
+{
+  "listing": true,
+  "choosing": false,
+  "query": "halloumi",
+  "milks": [
+    {
+      "mkId": "all",
+      "mkLabel": "All milks",
+      "mkSelected": false
+    },
+    {
+      "mkId": "cow",
+      "mkLabel": "Cow",
+      "mkSelected": false
+    },
+    {
+      "mkId": "goat",
+      "mkLabel": "Goat",
+      "mkSelected": false
+    },
+    {
+      "mkId": "sheep",
+      "mkLabel": "Sheep",
+      "mkSelected": true
+    },
+    {
+      "mkId": "buffalo",
+      "mkLabel": "Buffalo",
+      "mkSelected": false
+    }
+  ],
+  "resultSummary": "0 cheeses for \"halloumi\" in sheep's milk",
+  "nothingFound": true,
+  "cheeses": [],
+  "dName": "",
+  "dMaker": "",
+  "dImage": "",
+  "dAlt": "",
+  "dAbout": "",
+  "dKeep": "",
+  "cuts": [],
+  "quantity": "1",
+  "atMinimum": false,
+  "atMaximum": false,
+  "quantityNote": "",
+  "linePrice": "",
+  "cannotAdd": false,
+  "cannotAddReason": "",
+  "justAdded": false,
+  "addedMessage": "",
+  "basketSummary": "2 items in your basket",
+  "basketEmpty": false,
+  "lines": [
+    {
+      "bId": "b1",
+      "bName": "Pennerton Blue",
+      "bDetail": "Wedge, 300 g",
+      "bQuantity": "1",
+      "bEach": "£10.95 each",
+      "bPrice": "£10.95",
+      "bRemoveLabel": "Remove Pennerton Blue, Wedge, 300 g"
+    },
+    {
+      "bId": "b2",
+      "bName": "Ashby Log",
+      "bDetail": "Taster, 150 g",
+      "bQuantity": "1",
+      "bEach": "£6.15 each",
+      "bPrice": "£6.15",
+      "bRemoveLabel": "Remove Ashby Log, Taster, 150 g"
+    }
+  ],
+  "subtotal": "£17.10",
+  "delivery": "£4.50",
+  "total": "£21.60",
+  "minimumNote": "The van carries orders of £30.00 or more. Add £12.90 to reach it.",
+  "minimumTone": "attention",
+  "minimumShare": "57",
+  "minimumMet": false,
+  "checkoutBlocked": true,
+  "checkoutReason": "Your cheese comes to £17.10. Add £12.90 more before you check out.",
+  "announcement": "No cheeses match."
+}

@@ -1,0 +1,6 @@
+<editorial-narrative lang="en" title="An image nothing vouches for">
+<narrative-section heading="One"><p>Words.</p></narrative-section>
+<narrative-figure src="./x:/../../lock.svg" alt="A file outside the output directory" caption="Loaded from the parent of the output directory."></narrative-figure>
+<narrative-figure src="lock.svg?v:1" alt="Not carried" caption="A file beside the page that the build did not carry."></narrative-figure>
+<narrative-figure src="/etc/forma-absolute.svg" alt="Absolute" caption="An address with no scheme that is not a file beside the page."></narrative-figure>
+</editorial-narrative>

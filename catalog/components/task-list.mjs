@@ -109,6 +109,8 @@ export default {
       { name: "data-forma-variant", on: "the action", values: "primary", default: "absent", description: "Use on at most one action in the list, usually the first blocked item." }
     ],
     hooks: {
+      "aria-current": "On a `.forma-task-list__item`: any value but `false` marks the current one with a start border and a tint.",
+      "aria-selected": "On a `.forma-task-list__item`: `true` marks a selected one the same way as the current one.",
       "forma-task-list": "Root section; an inline-size container named `forma-task-list` that chooses the item layout.",
       "forma-task-list__items": "Unstyled native list (`ul`).",
       "forma-task-list__item": "Grid of a 2.25rem ring column and the text column; from 40rem of container width the action moves to a third column.",

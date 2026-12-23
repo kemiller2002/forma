@@ -221,5 +221,97 @@
     "title": "Make presentation validation the mandatory gate and keep composition expansion as an optional thin layer; do not start ecosystem migration",
     "type": "decision-record",
     "updated": "2026-12-21"
+  },
+  {
+    "created": "2026-12-22",
+    "derived_from": [
+      "INPUT-01aa65b5b85349fc"
+    ],
+    "id": "DF-FORMA-2026-0006",
+    "path": "research/decisions/DF-FORMA-2026-0006--strict-component-first-profile-beside-compatibility-validation.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261221T172100257Z-b76aca32": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-12-22T14:35:27.651Z",
+          "last": "2026-12-22T15:13:14.441Z",
+          "operations": [
+            "created",
+            "modified"
+          ],
+          "reason": "Owner accepted the decision in the working session on 2026-12-22; status draft to accepted"
+        }
+      }
+    },
+    "related_documents": [
+      "research/decisions/DF-FORMA-2026-0005--mandatory-presentation-validation-with-optional-composition-expansion.md",
+      "research/requirements/RQ-FORMA-2026-A005--compiler-readiness-and-presentation-enforcement.md",
+      "experiments/breadth/FCR-R125-R132-RECONCILIATION.md",
+      "docs/STRICT-PROFILE.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "presentation-enforcement",
+      "strict-profile",
+      "composition",
+      "zero-runtime"
+    ],
+    "title": "Add a strict component-first source profile beside compatibility validation; a pass of one is never a pass of the other",
+    "type": "decision-record",
+    "updated": "2026-12-22"
+  },
+  {
+    "created": "2026-12-23",
+    "derived_from": [],
+    "id": "DF-FORMA-2026-0007",
+    "path": "research/decisions/DF-FORMA-2026-0007--readiness-decision-simplify.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261221T172100257Z-b76aca32": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-12-23T12:47:38.000Z",
+          "last": "2026-12-23T12:47:38.000Z",
+          "operations": [
+            "created"
+          ],
+          "reason": "Owner stated the readiness decision in the working session on 2026-12-23"
+        }
+      }
+    },
+    "related_documents": [
+      "research/decisions/DF-FORMA-2026-0006--strict-component-first-profile-beside-compatibility-validation.md",
+      "research/requirements/RQ-FORMA-2026-A005--compiler-readiness-and-presentation-enforcement.md",
+      "docs/STRICT-PROFILE.md",
+      "experiments/strict/trials-2026-12-22/ROUND-9.md",
+      "experiments/strict/form/FINDINGS.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "presentation-enforcement",
+      "strict-profile",
+      "readiness",
+      "scope"
+    ],
+    "title": "Readiness decision under FCR-R19 is Simplify; the compiler validates supported source, enforces compositions and contracts, and writes canonical HTML",
+    "type": "decision-record",
+    "updated": "2026-12-23"
   }
 ]

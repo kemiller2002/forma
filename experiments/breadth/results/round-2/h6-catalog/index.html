@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notebooks</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+  <div class="forma-app-shell">
+    <a class="forma-skip-link" href="#main">Skip to main content</a>
+    <main class="forma-app-shell__main" id="main" tabindex="-1">
+      <h1>Notebooks</h1>
+      <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+
+      <div class="forma-split-pane">
+        <div class="forma-split-pane__primary">
+
+          <template data-if="browsing">
+            <div class="forma-stack">
+              <section class="forma-collection-toolbar" aria-label="Find notebooks">
+                <form class="forma-search forma-collection-toolbar__search" role="search" data-event="shop:search">
+                  <label class="forma-search__label" for="shop-query">Search notebooks</label>
+                  <div class="forma-search__control">
+                    <input id="shop-query" name="query" type="search" autocomplete="off" data-bind-value="query">
+                    <button type="submit">Search</button>
+                  </div>
+                </form>
+                <div class="forma-collection-toolbar__controls">
+                  <label class="forma-select-field">
+                    <span class="forma-field__label">Category</span>
+                    <span class="forma-select" data-forma-motion-weight="standard">
+                      <select class="forma-select__input" name="category" data-bind-value="category" data-event="shop:category">
+                        <template data-each="categories" data-key="catId">
+                          <option data-bind-value="catId" data-text="catLabel"></option>
+                        </template>
+                      </select>
+                      <span class="forma-select__indicator" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                  <label class="forma-select-field">
+                    <span class="forma-field__label">Sort by</span>
+                    <span class="forma-select" data-forma-motion-weight="standard">
+                      <select class="forma-select__input" name="sort" data-bind-value="sortOrder" data-event="shop:sort">
+                        <option value="popular">Most popular</option>
+                        <option value="price-asc">Price, low to high</option>
+                        <option value="newest">Newest</option>
+                      </select>
+                      <span class="forma-select__indicator" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                </div>
+                <p class="forma-collection-toolbar__count" data-text="resultCount"></p>
+              </section>
+
+              <ul class="forma-card-grid" data-forma-columns="3" aria-label="Products">
+                <template data-each="products" data-key="pId">
+                  <li>
+                    <article class="forma-card">
+                      <figure class="forma-frame" style="--forma-frame-ratio: 1 / 1">
+                        <div class="forma-frame__media"><img width="800" height="800" src="" alt="" data-bind-src="pImage" data-bind-alt="pAlt"></div>
+                      </figure>
+                      <p><strong data-text="pPrice"></strong></p>
+                      <p data-text="pRating"></p>
+                      <h2 class="forma-card__title" data-text="pName"></h2>
+                      <template data-if="pHasBadge">
+                        <p><span class="forma-badge" data-text="pBadge"></span></p>
+                      </template>
+                      <template data-if="pOut">
+                        <p><span class="forma-status-lozenge" data-state="blocked">Out of stock</span></p>
+                      </template>
+                      <div class="forma-actions">
+                        <button type="button" data-event="shop:open" data-bind-disabled="pOut">Choose options<span class="forma-visually-hidden">: <span data-text="pName"></span></span></button>
+                      </div>
+                    </article>
+                  </li>
+                </template>
+              </ul>
+
+              <template data-if="noResults">
+                <section class="forma-empty-state" aria-labelledby="no-results-title">
+                  <h2 id="no-results-title">No notebooks match your search.</h2>
+                  <button type="button" data-event="shop:clear">Clear search</button>
+                </section>
+              </template>
+            </div>
+          </template>
+
+          <template data-if="configuring">
+            <section class="forma-stack" aria-labelledby="configure-title">
+              <h2 id="configure-title" data-text="cName"></h2>
+              <div class="forma-rail">
+                <figure class="forma-frame" style="--forma-frame-ratio: 1 / 1">
+                  <div class="forma-frame__media"><img width="800" height="800" src="" alt="" data-bind-src="cImage" data-bind-alt="cAlt"></div>
+                </figure>
+                <div class="forma-stack">
+              <p><strong data-text="cPrice"></strong></p>
+              <p data-text="cDescription"></p>
+
+              <fieldset class="forma-choice-group">
+                <legend class="forma-choice-group__legend">Size</legend>
+                <template data-each="sizes" data-key="szId">
+                  <label class="forma-choice">
+                    <input type="radio" name="size" data-bind-value="szId" data-bind-checked="szSelected" data-bind-disabled="szUnavailable" data-event="shop:size">
+                    <span class="forma-choice__content">
+                      <strong data-text="szLabel"></strong>
+                      <template data-if="szUnavailable">
+                        <span>Out of stock</span>
+                      </template>
+                    </span>
+                  </label>
+                </template>
+              </fieldset>
+
+              <fieldset class="forma-choice-group">
+                <legend class="forma-choice-group__legend">Colour</legend>
+                <template data-each="colours" data-key="coId">
+                  <label class="forma-choice">
+                    <input type="radio" name="colour" data-bind-value="coId" data-bind-checked="coSelected" data-event="shop:colour">
+                    <span class="forma-choice__content">
+                      <strong data-text="coLabel"></strong>
+                    </span>
+                  </label>
+                </template>
+              </fieldset>
+
+              <fieldset class="forma-field">
+                <legend class="forma-field__label">Quantity</legend>
+                <div class="forma-cluster">
+                  <button type="button" data-event="shop:less" data-bind-disabled="quantityAtMinimum">Decrease quantity</button>
+                  <strong data-text="quantity"></strong>
+                  <button type="button" data-event="shop:more">Increase quantity</button>
+                </div>
+              </fieldset>
+
+              <template data-if="cannotAdd">
+                <p class="forma-inline-message" data-forma-status="warning" data-text="cannotAddReason"></p>
+              </template>
+              <template data-if="added">
+                <p class="forma-inline-message" data-forma-status="success" data-text="addedMessage"></p>
+              </template>
+
+              <nav class="forma-mobile-action-bar" aria-label="Product actions">
+                <button type="button" class="forma-mobile-action-bar__secondary" data-event="shop:back">Back to results</button>
+                <button type="button" class="forma-mobile-action-bar__primary" data-event="shop:add" data-bind-disabled="cannotAdd">Add to basket</button>
+              </nav>
+                </div>
+              </div>
+            </section>
+          </template>
+
+        </div>
+
+        <aside class="forma-split-pane__secondary forma-landmark-region" aria-labelledby="basket-title">
+          <div class="forma-stack">
+            <h2 id="basket-title">Basket</h2>
+            <p data-text="basketCount"></p>
+            <template data-if="basketEmpty">
+              <p>Your basket is empty.</p>
+            </template>
+            <div data-bind-hidden="basketEmpty">
+              <div class="forma-table-region" role="region" aria-labelledby="basket-title" tabindex="0">
+                <table class="forma-table" aria-labelledby="basket-title">
+                  <tbody>
+                    <template data-each="lines" data-key="lnId">
+                      <tr>
+                        <th scope="row">
+                          <span data-text="lnName"></span><br>
+                          <span data-text="lnOptions"></span><br>
+                          <span data-text="lnQuantity"></span><br>
+                          <button type="button" data-event="shop:remove">Remove<span class="forma-visually-hidden"> <span data-text="lnName"></span>, <span data-text="lnOptions"></span></span></button>
+                        </th>
+                        <td data-forma-align="end" data-text="lnPrice"></td>
+                      </tr>
+                    </template>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <th scope="row">Subtotal</th>
+                      <td data-forma-align="end" data-text="subtotal"></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Delivery</th>
+                      <td data-forma-align="end" data-text="shipping"></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Total</th>
+                      <td data-forma-align="end"><strong data-text="total"></strong></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+            <template data-if="browsing">
+              <nav class="forma-mobile-action-bar" aria-label="Basket actions">
+                <button type="button" class="forma-mobile-action-bar__primary" data-event="shop:checkout" data-bind-disabled="basketEmpty">Checkout</button>
+              </nav>
+            </template>
+            <template data-if="configuring">
+              <div class="forma-actions">
+                <button type="button" data-event="shop:checkout" data-bind-disabled="basketEmpty">Checkout</button>
+              </div>
+            </template>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

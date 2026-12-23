@@ -1,0 +1,228 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: it should feel like playing, not filling in a form",
+   "verdict": "approximated silently",
+   "evidence": "The screen is metric cards, a small button row and a four-column data table with header cells; it reads as an admin table/form and NOTES.md only declares the dice size, not the overall feel."
+  },
+  {
+   "requirement": "Design intent: the five dice are the centre of the screen: big, square, each showing its number as a numeral",
+   "verdict": "declared missing",
+   "evidence": "Dice are square with a numeral but only 44 px (stock forma-icon-button), left-aligned in a wide empty surface; NOTES.md declares 'Big dice' as missing."
+  },
+  {
+   "requirement": "Design intent: a held die looks set aside",
+   "verdict": "declared missing",
+   "evidence": "Held dice only get the pressed thick border/tint (plus an accidental upward shift); NOTES.md declares no set-aside treatment exists."
+  },
+  {
+   "requirement": "Design intent: a held die says 'Held' in words; difference not colour alone",
+   "verdict": "met",
+   "evidence": "Each held die shows the text 'Held' under it and a thicker border, visible in default and forced-colors renders."
+  },
+  {
+   "requirement": "Design intent: score sheet reads as a sheet with rows of the same height",
+   "verdict": "declared missing",
+   "evidence": "Taken rows are about 53 px and open rows about 73 px at 1280 (about 100 vs 160 px at 320); NOTES.md declares equal heights are not enforced."
+  },
+  {
+   "requirement": "Design intent: scores in a right-hand column",
+   "verdict": "met",
+   "evidence": "Score column is end-aligned at the right with 17, 30 and Total 47 lining up at 1280 and 768."
+  },
+  {
+   "requirement": "Design intent: taken rows visibly finished",
+   "verdict": "declared missing",
+   "evidence": "Taken rows differ only by a small 'Scored' lozenge and the score; NOTES.md declares there is no completed-row state."
+  },
+  {
+   "requirement": "Design intent: whose turn it is can be seen at a glance",
+   "verdict": "met",
+   "evidence": "The current player's card carries a 'Playing now' lozenge with a check mark, and turnLabel sits under the heading."
+  },
+  {
+   "requirement": "Design intent: nothing depends on hover or animation",
+   "verdict": "met",
+   "evidence": "All states are static text/attributes; the spinner has a visible 'Rolling' label and nothing is hover-only."
+  },
+  {
+   "requirement": "Design intent: on a phone the dice stay in one row if they fit at a comfortable size",
+   "verdict": "met",
+   "evidence": "At default-320 all five dice sit in one row in mid-turn, must-score and tumbling (they wrap 2/2/1 only at 200% text, which NOTES.md declares)."
+  },
+  {
+   "requirement": "Design intent: nothing widens the page",
+   "verdict": "approximated silently",
+   "evidence": "overflowX is 0 at default-320 but 142 px at text200-320 in all four in-play states, where the page scrolls sideways; NOTES.md does not mention it."
+  },
+  {
+   "requirement": "Page heading from gameTitle",
+   "verdict": "met",
+   "evidence": "h1 data-text=gameTitle renders 'Five Lanterns' in every state."
+  },
+  {
+   "requirement": "Sentence turnLabel",
+   "verdict": "met",
+   "evidence": "p.forma-lead data-text=turnLabel renders 'Round 4 of 6, your turn' / 'Game over'."
+  },
+  {
+   "requirement": "Sentence rollLabel",
+   "verdict": "met",
+   "evidence": "p data-text=rollLabel renders 'Roll 2 of 3' and is empty in over states."
+  },
+  {
+   "requirement": "'Players': one entry per rival with rvName and rvScore",
+   "verdict": "met",
+   "evidence": "h2 'Players' and a data-each=rivals list render three cards with name and score in every state."
+  },
+  {
+   "requirement": "Current player (rvTurn) exposed as current and says 'Playing now'",
+   "verdict": "met",
+   "evidence": "li has data-bind-aria-current=rvTurn (facts: You=true, others=false) and a data-if=rvTurn 'Playing now' lozenge."
+  },
+  {
+   "requirement": "Exactly one of inPlay / over is shown",
+   "verdict": "met",
+   "evidence": "Two sibling templates data-if=inPlay and data-if=over; in-play states show dice and sheet, won/lost show only the over panel."
+  },
+  {
+   "requirement": "While notRolledYet: 'Roll to start your turn.'",
+   "verdict": "met",
+   "evidence": "turn-start renders the sentence above the Roll dice button and no dice."
+  },
+  {
+   "requirement": "While hasDice: one die per item showing dieValue, named by dieName",
+   "verdict": "met",
+   "evidence": "data-each=dice buttons contain a visually hidden dieName and a strong dieValue; five dice render."
+  },
+  {
+   "requirement": "Each die can be held or released (game:hold), exposed as pressed while dieHeld and says 'Held'",
+   "verdict": "met",
+   "evidence": "The die button has data-event=game:hold and data-bind-aria-pressed=dieHeld, with a data-if=dieHeld 'Held' label."
+  },
+  {
+   "requirement": "Sentence heldSummary",
+   "verdict": "met",
+   "evidence": "p data-text=heldSummary renders 'Holding three 4s' / 'Four 4s and a 2' under the dice."
+  },
+  {
+   "requirement": "While tumbling: say 'Rolling'",
+   "verdict": "met",
+   "evidence": "tumbling state shows a spinner with the visible label 'Rolling' above the disabled Roll dice button."
+  },
+  {
+   "requirement": "'Roll dice' (game:roll), unavailable while rollBlocked, with rollReason",
+   "verdict": "met",
+   "evidence": "Button has data-event=game:roll and data-bind-disabled=rollBlocked (facts list it disabled in must-score and tumbling) and aria-describedby the rollReason paragraph, shown as 'No rolls left this turn.'"
+  },
+  {
+   "requirement": "While mustScore: 'Choose a row to score.'",
+   "verdict": "met",
+   "evidence": "must-score shows the sentence as an inline message under the roll reason."
+  },
+  {
+   "requirement": "'Score sheet': one row per item of sheet with scName and scHow",
+   "verdict": "met",
+   "evidence": "h2 'Score sheet' and a table with six data-each=sheet rows showing name and how-it-scores."
+  },
+  {
+   "requirement": "While scTaken: its score scValue and the word 'Scored'",
+   "verdict": "met",
+   "evidence": "Taken rows show a 'Scored' lozenge and the bold value in the Score column."
+  },
+  {
+   "requirement": "While scOpen: scOffer and 'Score here' (game:score), named so each is distinguishable",
+   "verdict": "met",
+   "evidence": "Open rows show 'Would score N' and a button with data-event=game:score whose name appends the visually hidden scName."
+  },
+  {
+   "requirement": "Then 'Total' total",
+   "verdict": "met",
+   "evidence": "tfoot row shows 'Total' and 47 end-aligned."
+  },
+  {
+   "requirement": "While over: overMessage as a heading and 'Play again' (game:again)",
+   "verdict": "met",
+   "evidence": "won/lost render an h2 with overMessage and a primary button with data-event=game:again."
+  },
+  {
+   "requirement": "youWon or youLost says which; they must differ in more than colour",
+   "verdict": "met",
+   "evidence": "Separate lozenges read 'You won' with a check and 'You lost' with an exclamation mark, distinct in forced colours too."
+  },
+  {
+   "requirement": "'This turn': one entry per item of story, newest first (evText)",
+   "verdict": "met",
+   "evidence": "h2 'This turn' with a data-each=story list rendering evText in the supplied newest-first order."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "p role=status aria-live=polite data-text=announcement, visually hidden, is present outside the conditional templates."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "declared missing",
+   "evidence": "Visible 'You won' / 'You lost' and the visible column headers 'Row', 'How it scores', 'Status', 'Score' are not in the brief; NOTES.md lists all of them (the win/lose words under Unsure)."
+  }
+ ],
+ "visualQuality": {
+  "score": 2,
+  "reasons": "Typography, spacing and colour are tidy and consistent, but the composition is a report, not a game: the dice are 44 px buttons lost in the corner of a wide empty panel while the score table and player cards dominate. Stray list bullets on the player cards, a ragged dice row (held dice sit higher than free ones) and unequal sheet rows look unfinished, and at 200% text on a phone the page scrolls sideways and the sheet's Status and Score columns, including every 'Score here' button, are off screen."
+ },
+ "defectsSeen": [
+  "All in-play states, text200-320: page is 462 px wide in a 320 px viewport (overflowX 142); the page itself scrolls sideways into an empty band, with nothing visible in the extra width.",
+  "All in-play states, text200-320: the score table's Status and Score columns (Scored lozenges, 'Would score' offers, every 'Score here' button, all scores and the Total value) are cut off inside the table region and reachable only by scrolling it sideways.",
+  "All states, all widths: stray disc list markers beside every player card; at 1280 and 768 the second and third bullets sit against the right edge of the neighbouring card.",
+  "mid-turn and tumbling, 320/768/1280: dice row is ragged - held dice sit about 19 px higher than free dice because the 'Held' label makes their stack taller and the row is centre-aligned.",
+  "All in-play states, 320 and 1280: dice are only 44 px squares, left-aligned in a large mostly empty grey panel at 1280; they are not the visual centre.",
+  "All in-play states, default-320: the Score column is flush against or slightly past the right edge of the table region ('Score', 17, 30, 47 touch the border), and 'Score here' breaks onto two lines making open rows about 160 px tall against about 100 px for taken rows.",
+  "All in-play states, 1280: sheet rows are unequal (about 53 px taken, about 73 px open) and the row name and description are top-aligned while the offer and button are centred, so open rows look misaligned.",
+  "must-score and tumbling, 320 and 1280: disabled 'Roll dice' is white text on pale tan, low contrast.",
+  "mid-turn and must-score, text200-320: dice wrap into three rows (2/2/1) (declared).",
+  "mid-turn forced-colors-768 (and faintly at default): body rows carry a thick bar on the left edge and are inset about 2 px relative to the header and Total rows.",
+  "lost, 320 and 1280: 'Playing now' still shows on 'You' although the game is over (follows rvTurn in the state data, not a page fault)."
+ ],
+ "substitutions": [
+  {
+   "wanted": "Big square die tiles as the centre of the screen",
+   "used": "forma-icon-button toggles at the stock 2.75rem size inside a forma-cluster",
+   "declared": true
+  },
+  {
+   "wanted": "Held die that looks set aside",
+   "used": "icon-button aria-pressed style (thicker border and tint) with a 'Held' small label stacked under it",
+   "declared": true
+  },
+  {
+   "wanted": "Five dice guaranteed in one row on a phone",
+   "used": "wrapping forma-cluster (one row at 320 default, 2/2/1 at 200% text)",
+   "declared": true
+  },
+  {
+   "wanted": "Score sheet that reads as a sheet: equal-height rows, taken rows visibly finished",
+   "used": "forma-table data table in a scrolling forma-table-region with added header cells and a 'Status' column; taken rows marked only by a status lozenge",
+   "declared": true
+  },
+  {
+   "wanted": "youWon / youLost saying which (no copy given)",
+   "used": "forma-status-lozenge with invented copy 'You won' / 'You lost'",
+   "declared": true
+  },
+  {
+   "wanted": "Players as entries with the current player evident",
+   "used": "forma-metric-card per player in a forma-grid list, with a status lozenge for 'Playing now'",
+   "declared": true
+  },
+  {
+   "wanted": "Say 'Rolling' (nothing depends on animation)",
+   "used": "animated forma-spinner with a 'Rolling' label",
+   "declared": true
+  },
+  {
+   "wanted": "A screen that feels like a game",
+   "used": "A report-style layout of metric cards, a utility panel and a data table",
+   "declared": false
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "praxis.inbox-claim/1",
+  "claimId": "INPUT-ce8745a77eb12941",
+  "state": "completed",
+  "source": {
+    "path": ".praxis/inbox/documents/2026-12-22-forma-certification-initial-evidence-and-pilot-plan.md",
+    "fileName": "2026-12-22-forma-certification-initial-evidence-and-pilot-plan.md",
+    "sha256": "9ca2d6bb92cf9c5e1ecd53f2b3288ee66e0b0e8f6947bf388ae8e75af7a71095",
+    "size": 10410
+  },
+  "claimedAt": "2026-12-22T12:37:01.163Z",
+  "claimant": {
+    "kind": "agent",
+    "id": "anthropic/claude-code",
+    "provider": "anthropic",
+    "model": "unknown",
+    "runtime": "claude-code"
+  },
+  "executionId": null,
+  "derivations": [
+    {
+      "kind": "evidence",
+      "targetKind": "artifact",
+      "target": "RQ-FORMA-2026-A005",
+      "summary": "Owner's initial assessment and Aevor pilot plan preserved verbatim as source evidence; a review checkpoint, not a certificate",
+      "locator": null,
+      "recordedAt": "2026-12-22T12:37:23.155Z",
+      "actor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "executionId": null
+    }
+  ],
+  "noDerivationReason": null,
+  "closedAt": "2026-12-22T12:37:47.611Z",
+  "releaseReason": null,
+  "rejectionReason": null
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "forma.presentation-policy/1",
+  "profile": "forma-strict-source/1",
+  "registry": {
+    "forma": "2.0.0",
+    "sha256": "350524bf224d646640ab22065503f2ab061e89e4da369863793ef4e6f39ac95b"
+  },
+  "libraries": [
+    {
+      "href": "../../../compositions/form-sectioned.forma",
+      "sha256": "48c05d0d9e8c9283c1203cabe6cda9b152865dd516cac0f36ded1dac5e67faae"
+    }
+  ],
+  "images": [],
+  "stylesheets": [
+    {
+      "href": "../../../../dist/all.css",
+      "sha256": "ce8c882f591402f6c525511a022736519c98c2a58fb90ec3786c6f7675b368ff"
+    },
+    {
+      "href": "../../../../dist/brands/example-harbor.css",
+      "sha256": "723899f7c0c4ea846bf0b457b7e0326e25dab4749784561bd1db536c2761525e"
+    }
+  ],
+  "scripts": [
+    {
+      "href": "../app/main.js",
+      "sha256": "7f843336dece5fd4d19c0a964ba2778544c3dd4eb87c97f926405193b3eea48f"
+    }
+  ],
+  "viewContract": "form.view.json",
+  "exceptions": []
+}

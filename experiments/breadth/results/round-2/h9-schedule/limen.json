@@ -1,0 +1,943 @@
+{
+  "engine": "stand-in transport returning the state file as the projection",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "textScale": "200% is the root font size doubled",
+  "runs": [
+    {
+      "state": "available",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=Vendor demo",
+              "room=",
+              "from=2027-01-18",
+              "until=2027-01-20",
+              "start=10:00",
+              "end=11:30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=Vendor demo",
+              "room=",
+              "from=2027-01-18",
+              "until=2027-01-20",
+              "start=10:00",
+              "end=11:30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=Vendor demo",
+              "room=",
+              "from=2027-01-18",
+              "until=2027-01-20",
+              "start=10:00",
+              "end=11:30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=Vendor demo",
+              "room=",
+              "from=2027-01-18",
+              "until=2027-01-20",
+              "start=10:00",
+              "end=11:30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=Vendor demo",
+              "room=",
+              "from=2027-01-18",
+              "until=2027-01-20",
+              "start=10:00",
+              "end=11:30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "loading",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=",
+              "room=",
+              "from=",
+              "until=",
+              "start=",
+              "end="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=",
+              "room=",
+              "from=",
+              "until=",
+              "start=",
+              "end="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=",
+              "room=",
+              "from=",
+              "until=",
+              "start=",
+              "end="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=",
+              "room=",
+              "from=",
+              "until=",
+              "start=",
+              "end="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=",
+              "room=",
+              "from=",
+              "until=",
+              "start=",
+              "end="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "range-invalid",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=Vendor demo",
+              "room=",
+              "from=2027-01-20",
+              "until=2027-01-18",
+              "start=10:00",
+              "end=11:30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [
+              "from",
+              "until"
+            ],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=Vendor demo",
+              "room=",
+              "from=2027-01-20",
+              "until=2027-01-18",
+              "start=10:00",
+              "end=11:30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [
+              "from",
+              "until"
+            ],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=Vendor demo",
+              "room=",
+              "from=2027-01-20",
+              "until=2027-01-18",
+              "start=10:00",
+              "end=11:30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [
+              "from",
+              "until"
+            ],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=Vendor demo",
+              "room=",
+              "from=2027-01-20",
+              "until=2027-01-18",
+              "start=10:00",
+              "end=11:30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [
+              "from",
+              "until"
+            ],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=Vendor demo",
+              "room=",
+              "from=2027-01-20",
+              "until=2027-01-18",
+              "start=10:00",
+              "end=11:30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [
+              "from",
+              "until"
+            ],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "unavailable",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=Vendor demo",
+              "room=",
+              "from=2027-01-11",
+              "until=2027-01-13",
+              "start=10:00",
+              "end=11:30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=Vendor demo",
+              "room=",
+              "from=2027-01-11",
+              "until=2027-01-13",
+              "start=10:00",
+              "end=11:30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=Vendor demo",
+              "room=",
+              "from=2027-01-11",
+              "until=2027-01-13",
+              "start=10:00",
+              "end=11:30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=Vendor demo",
+              "room=",
+              "from=2027-01-11",
+              "until=2027-01-13",
+              "start=10:00",
+              "end=11:30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=Vendor demo",
+              "room=",
+              "from=2027-01-11",
+              "until=2027-01-13",
+              "start=10:00",
+              "end=11:30"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "week-busy",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=",
+              "room=",
+              "from=",
+              "until=",
+              "start=",
+              "end="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=",
+              "room=",
+              "from=",
+              "until=",
+              "start=",
+              "end="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=",
+              "room=",
+              "from=",
+              "until=",
+              "start=",
+              "end="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=",
+              "room=",
+              "from=",
+              "until=",
+              "start=",
+              "end="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=",
+              "room=",
+              "from=",
+              "until=",
+              "start=",
+              "end="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "week-empty",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=",
+              "room=",
+              "from=",
+              "until=",
+              "start=",
+              "end="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=",
+              "room=",
+              "from=",
+              "until=",
+              "start=",
+              "end="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=",
+              "room=",
+              "from=",
+              "until=",
+              "start=",
+              "end="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=",
+              "room=",
+              "from=",
+              "until=",
+              "start=",
+              "end="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "book-title=",
+              "room=",
+              "from=",
+              "until=",
+              "start=",
+              "end="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Book room"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}

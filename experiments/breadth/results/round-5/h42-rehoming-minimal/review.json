@@ -1,0 +1,257 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: the page carries as little chrome as it can",
+   "verdict": "approximated silently",
+   "evidence": "Mostly bare text and hairlines, but the 'Kind of animal' fieldset is drawn as a full bordered box in every state and width, which NOTES.md does not mention."
+  },
+  {
+   "requirement": "Design intent: small type scale, no more than three text sizes; title only modestly larger than body (<= about 2x at 1280); fFigure no larger than the title",
+   "verdict": "declared missing",
+   "evidence": "Title is about 1.7x body and '112' is bold body size, but field labels, legend and buttons add further sizes; NOTES.md admits a strict count exceeds three."
+  },
+  {
+   "requirement": "Design intent: order, weight and space show importance, not size",
+   "verdict": "met",
+   "evidence": "Names and the figure are bold body-size text and groups are separated by space and rules in all screenshots."
+  },
+  {
+   "requirement": "Design intent: single calm column (or one narrow aside) with wide empty margins at 1280 and at 768",
+   "verdict": "declared missing",
+   "evidence": "Single 720px column with about 280px margins at 1280, but only about 31px a side at 768; NOTES.md declares no narrower container exists."
+  },
+  {
+   "requirement": "Design intent: featured animal is not a hero; image small or secondary (<= about a third of content width at 1280, never above the title)",
+   "verdict": "met",
+   "evidence": "Image renders 192px wide in a 720px column (about 27%), below the summary and figure line."
+  },
+  {
+   "requirement": "Design intent: the figure and its caption read as one short line",
+   "verdict": "met",
+   "evidence": "'112 days waiting for a home' is one line at 320, 768 and 1280 (wraps to two only at 200% text on 320)."
+  },
+  {
+   "requirement": "Design intent: the facts are a plain short list",
+   "verdict": "met",
+   "evidence": "Four label/value rows in forma-key-value-list with hairline rules only; labels stack above values at 320."
+  },
+  {
+   "requirement": "Design intent: no boxes, cards, panels, shadows or tinted backgrounds anywhere; only hairline rules where rows need telling apart",
+   "verdict": "approximated silently",
+   "evidence": "The kind-of-animal fieldset has a visible rectangular border in every screenshot and the invalid email input gets a thick red left bar; NOTES.md describes the fieldset as plain and declares neither."
+  },
+  {
+   "requirement": "Design intent: one accent only, used for the main action, links and the current kind; nothing else coloured",
+   "verdict": "declared missing",
+   "evidence": "Statuses are green, amber, blue and red, and the current kind and quiet actions use text colour instead of the accent; NOTES.md declares all of this."
+  },
+  {
+   "requirement": "Design intent: statuses are plain words at body size with a small mark that differs by tone, no box, outline or filled label",
+   "verdict": "met",
+   "evidence": "Tick, '!', '?' and cross glyphs precede body-size status words with no container, and remain in forced colours."
+  },
+  {
+   "requirement": "Design intent: density quiet rather than tight, clear space around every group",
+   "verdict": "met",
+   "evidence": "Generous vertical spacing between sections and rows at every width."
+  },
+  {
+   "requirement": "Design intent: animals are plain rows, name first, fields as small labelled text on one or two lines; list is not a table with a header band",
+   "verdict": "declared missing",
+   "evidence": "Rows are name then a wrapping run of 'Label: value' text, but at body size and the last row takes three lines at 1280; NOTES.md declares there is no small text role."
+  },
+  {
+   "requirement": "Design intent: per-animal action is a quiet text-weight control at the end of the row, not a filled button",
+   "verdict": "met",
+   "evidence": "Underlined quiet buttons come last in each row at all widths (on their own line, as NOTES.md says)."
+  },
+  {
+   "requirement": "Design intent: kind-of-animal choice is a light row of choices with the current one marked by weight and underline or tick, wrapping onto a second line rather than being cut off",
+   "verdict": "approximated silently",
+   "evidence": "Current choice is bold with a rule under it, but the group sits in a bordered box and at 320 it becomes six full-width stacked centred items about 350px tall rather than a wrapping row; NOTES.md says only 'wraps'."
+  },
+  {
+   "requirement": "Design intent: the main action is the one control allowed to be filled",
+   "verdict": "met",
+   "evidence": "Only 'Book a visit to meet this animal' is filled; 'Set up alert' is outlined and row actions are text."
+  },
+  {
+   "requirement": "Design intent: one small image and no decoration",
+   "verdict": "met",
+   "evidence": "One 192px image and no icons or ornament beyond the status marks."
+  },
+  {
+   "requirement": "Design intent: phone (320): rows stack fields under the name with the action last, image small or below the featured text, side margins visible, nothing scrolls sideways",
+   "verdict": "met",
+   "evidence": "At 320 fields wrap under the name, action is last, image sits below the text, margins are visible and overflowX is 0 in every state."
+  },
+  {
+   "requirement": "Page heading from centreTitle and the paragraph intro",
+   "verdict": "met",
+   "evidence": "h1 data-text=centreTitle and p data-text=intro render in all states."
+  },
+  {
+   "requirement": "Featured animal under the label 'Longest stay': fName, fSummary",
+   "verdict": "met",
+   "evidence": "h2 'Longest stay' followed by bold 'Hobnob' and the summary paragraph (name is not a heading, declared)."
+  },
+  {
+   "requirement": "Featured image fImage with alt fAlt, 1200 by 800",
+   "verdict": "met",
+   "evidence": "img has data-bind-src=fImage, data-bind-alt=fAlt, width 1200 height 800 and renders."
+  },
+  {
+   "requirement": "Featured figure fFigure with caption fFigureLabel read together",
+   "verdict": "met",
+   "evidence": "Both are in one paragraph: strong fFigure then span fFigureLabel."
+  },
+  {
+   "requirement": "Featured facts Breed, Age, With us since, Kept at",
+   "verdict": "met",
+   "evidence": "dl with four dt/dd pairs bound to fBreed, fAge, fSince, fSite."
+  },
+  {
+   "requirement": "Featured status fStatus with tone fTone",
+   "verdict": "met",
+   "evidence": "Plain status lozenge with data-bind-data-state=fTone shows a tick and 'Ready for a home'."
+  },
+  {
+   "requirement": "Main action 'Book a visit to meet this animal' (animals:meet-featured)",
+   "verdict": "met",
+   "evidence": "Primary button with data-event=animals:meet-featured and the exact label."
+  },
+  {
+   "requirement": "'Kind of animal': one choice from kinds (kindLabel), current one exposed as the current choice, change sends animals:kind",
+   "verdict": "met",
+   "evidence": "Radio group in a fieldset with legend, data-bind-checked=kindSelected and data-event=animals:kind; facts show exactly one checked in every state."
+  },
+  {
+   "requirement": "The sentence listSummary",
+   "verdict": "met",
+   "evidence": "p data-text=listSummary shows '7 animals', '3 dogs', 'No animals'."
+  },
+  {
+   "requirement": "'Animals waiting for a home': one entry per animal with anName and the eight labelled fields",
+   "verdict": "met",
+   "evidence": "data-each=animals article with the name and Breed, Age, Sex, Size, Would suit, Kept at, Status, Visits from all rendered."
+  },
+  {
+   "requirement": "anStatus shown as word, anTone not shown as text, status not dependent on colour alone",
+   "verdict": "met",
+   "evidence": "Tone drives only data-state; each status has a distinct glyph that survives forced colours."
+  },
+  {
+   "requirement": "While anCanVisit 'Book a visit' (animals:visit); while anCanWait 'Join the waiting list' (animals:wait); an item may have neither",
+   "verdict": "met",
+   "evidence": "Both buttons are in data-if templates with the right events; Ossie and Juniper render with no action."
+  },
+  {
+   "requirement": "Each action named so it is distinguishable from the same action on other animals",
+   "verdict": "met",
+   "evidence": "Visually hidden suffixes ' to meet {anName}' and ' for {anName}' inside each button."
+  },
+  {
+   "requirement": "While noAnimals: 'No animals of this kind are waiting at the moment.' and 'Show all animals' (animals:all)",
+   "verdict": "met",
+   "evidence": "none-found screenshots show the sentence and a quiet button with data-event=animals:all."
+  },
+  {
+   "requirement": "'Tell me when an animal arrives' form (animals:alert) with 'Kind of animal you are looking for' (alertKind), 'Email address' (alertEmail) and 'Set up alert'",
+   "verdict": "met",
+   "evidence": "form data-event=animals:alert with two labelled inputs bound to alertKind and alertEmail and a submit button; values Rabbit and rowan.pike appear in alert-error."
+  },
+  {
+   "requirement": "Email invalid while alertInvalid, message alertError",
+   "verdict": "met",
+   "evidence": "data-bind-aria-invalid=alertInvalid (facts list alert-email invalid) and the validation message shows alertError, linked by aria-describedby."
+  },
+  {
+   "requirement": "While alertSent, alertSentMessage replaces the form",
+   "verdict": "met",
+   "evidence": "alert-sent screenshots show only the thank-you paragraph under the heading; form is hidden via data-bind-hidden."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "Visually hidden p role=status aria-live=polite data-text=announcement."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "Added text is the skip link, title, hidden action suffixes and label colons, all listed in NOTES.md; the only unlisted item is the aria-hidden '!' mark of the validation component."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "At 768 and 1280 the page is a calm, coherent single column with restrained type and sensible spacing, and it holds up in forced colours. The bordered box round the kind-of-animal choice contradicts the no-boxes intent, and at 320 that choice turns into a tall stacked menu that dominates the screen; the four status colours and indented text buttons add further noise. Body-size field runs and a 768 layout with almost no margin keep it short of the quiet minimal page the brief describes."
+ },
+ "defectsSeen": [
+  "All states, all widths: the 'Kind of animal' fieldset is drawn as a bordered rectangle with the legend cut into its top edge, the only box on a page that is meant to have none.",
+  "All states at 320 (and text200-320): the kind choices stack as six full-width centred items about 350px tall with a full-width bar under the current one, instead of a light wrapping row.",
+  "alert-error at text200-320: the error message breaks mid-word as 'name@exampl' / 'e.org'.",
+  "All states, all widths: quiet row actions ('Book a visit', 'Join the waiting list', 'Show all animals') are indented about 17px from the column's left edge, out of line with the text above; at text200-320 their two-line labels are centred.",
+  "All states at 768: the column fills the width with only about 31px side margins, so there is no wide empty margin.",
+  "All states: four status colours (green, amber, blue, red) on a page meant to have a single accent; the amber 'Reserved' is close to the brown accent of the main button.",
+  "All states at 1280 and 768: intro, summary, list summary and sent message are set in a paler grey than the field text and facts, giving two body text colours with no meaning.",
+  "all-animals at 1280: the last row (Dot, Dash and Comma) runs to three lines of fields and breaks 'Status' and 'Visits from' unevenly; field runs break at arbitrary points between rows.",
+  "All states at text200-320: a two-line status ('Ready for a / home') drops onto its own lines under 'Status:' with the tick floating beside both lines.",
+  "Default 768 and 1280, all states: the radio inputs of the kind choice measure 37 to 43px wide, under the 44px target size (facts.json smallTargets)."
+ ],
+ "substitutions": [
+  {
+   "wanted": "Kind-of-animal as a light, unboxed row of choices that wraps",
+   "used": "forma-segmented quiet inside a fieldset.forma-field that draws a border, stacking vertically at 320",
+   "declared": false
+  },
+  {
+   "wanted": "Fields as small labelled text",
+   "used": "Body-size 'Label: value' spans in a forma-cluster, label told apart only by a colon",
+   "declared": true
+  },
+  {
+   "wanted": "Current kind and links/actions in the single accent colour",
+   "used": "Text-colour weight and rule for the current kind, text-colour underlined quiet buttons",
+   "declared": true
+  },
+  {
+   "wanted": "Statuses uncoloured, distinguished by mark only",
+   "used": "forma-status-lozenge plain variant, which keeps a colour per tone",
+   "declared": true
+  },
+  {
+   "wanted": "Empty state as a designed empty-state element",
+   "used": "Plain paragraph and quiet button (forma-empty-state rejected for its dashed border)",
+   "declared": true
+  },
+  {
+   "wanted": "Animal names and featured name as headings in the outline",
+   "used": "Bold paragraphs, so animals are not reachable by heading navigation",
+   "declared": true
+  },
+  {
+   "wanted": "Per-animal action at the end of the row",
+   "used": "Action on its own line under the fields at every width",
+   "declared": true
+  },
+  {
+   "wanted": "Wide empty margins at 768",
+   "used": "45rem narrow container that nearly fills 768px",
+   "declared": true
+  },
+  {
+   "wanted": "Figure shown with a figure/price style component",
+   "used": "Bold number and caption as one body-text paragraph (forma-price rejected for size)",
+   "declared": true
+  },
+  {
+   "wanted": "A choice of kind for the alert ('Kind of animal you are looking for')",
+   "used": "Free-text input bound to alertKind",
+   "declared": true
+  },
+  {
+   "wanted": "Visible polite live region for announcement",
+   "used": "Visually hidden status paragraph",
+   "declared": true
+  }
+ ]
+}

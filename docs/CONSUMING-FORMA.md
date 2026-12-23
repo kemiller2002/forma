@@ -419,6 +419,18 @@ It exits 1 on any error. The installed package is the source of truth: its token
 
 Application-owned properties such as `--causa-*` are never reported. Keep `forma-color` for color-role pairing rules; the two validators agree on the color namespace.
 
+## 2.0.0
+
+Major release (owner decision, FCR-R114). Nothing is removed or renamed, but existing markup lays out differently, so check each page before upgrading:
+
+- A component in a narrow column of a wide page takes its narrow layout (see **Regions** below). Look at sidebars, inspectors, split panes and grid cells.
+- Below 20rem of region width, fault, readiness checklist, switch, validation summary and choice stack; progress circle, lane board header and app identity wrap.
+- A tile row wraps and tiles keep their set size. `--forma-tile-count` is the most tiles on one line.
+- Cells of a table inside a scroller break only between words, so such a table can be wider than before and scroll.
+- The checker's FORMA-P037 refuses a page-level key inside a `data-each` item.
+
+`docs/CAPABILITY-STATUS.md` states what is and is not proven for each component. Nothing is certified.
+
 ## 1.6.0
 
 Minor release (WI-0078, forma#229): an opt-in collapsible navigation for the marketing site header. Nothing is renamed or removed and a header without the new attribute renders exactly as in 1.5.0, so upgrading needs no migration. Opt in with `data-forma-nav="disclosure"` on `header.forma-site-header` and wrap the existing list in `<details class="forma-site-nav__disclosure"><summary class="forma-site-nav__toggle">Menu</summary> … </details>` inside the `nav`. Below a 48rem header width the masthead is one row with the toggle at its end and the list opens below it; from 48rem the list is always shown and the toggle hidden. No script. See "Opt-in collapsible navigation" in `docs/MARKETING-SITES.md` and the site header page in the documentation site.
@@ -491,6 +503,32 @@ now stack below 48rem, and a viewport exactly at 48rem (768px) or 30rem (480px)
 belongs to the wider range. Between 576 and 767px some components (toolbars,
 dialogs actions, faults, binary choices, character-grid touch pitch) now use
 their narrow layout.
+
+**Regions.** A breakpoint reads the viewport, but a component is often narrow
+while the viewport is wide: a card in a four-column grid, the detail pane of a
+master-detail, the content beside a rail. Forma's layout slots are therefore
+query containers named `forma-region`: `.forma-container`; the cells of
+`.forma-grid`, `.forma-responsive-grid`, `.forma-mosaic` and
+`.forma-dashboard-grid`; the parts of `.forma-sidebar`, `.forma-split-pane`,
+`.forma-focus-stage` and `.forma-rail`; `.forma-master-detail__detail`; and the
+main regions of the app, workspace and navigation shells. Every Forma rule
+written for `width < 30rem`, `< 48rem` or `< 64rem` also applies when the
+nearest region is that narrow, so a component stacks in a narrow column exactly
+as it does on a narrow screen. Below 20rem of region width, marker-and-body
+rows (faults, the validation summary, a switch with its label) stack too.
+
+What this asks of an application:
+
+- Put components inside Forma layout slots, not inside columns made some other
+  way. A column Forma did not make is not a region, and components in it fall
+  back to the viewport.
+- A slot's width must come from its track or flex basis. A region's inline size
+  does not depend on its content, so a slot placed in an `auto` grid track or a
+  shrink-to-fit flex row collapses.
+- Overlays (dialog, popover, menu) are still sized against the viewport.
+
+**Behaviour change:** a component inside a slot narrower than 48rem (or 30rem)
+now takes its narrow layout on a wide screen.
 
 **Density (forma#199).** `data-forma-density="comfortable"` (rows at least
 44px, 44px in-row targets) or `"compact"` (rows at least 36px, 24px targets; 44px

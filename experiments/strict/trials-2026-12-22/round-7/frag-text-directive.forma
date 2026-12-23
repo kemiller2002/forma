@@ -1,0 +1,8 @@
+<editorial-narrative lang="en" title="A fragment link that lands elsewhere">
+<narrative-section heading="Two places" id="x"><p>This section has the id x.</p>
+<p id="x:~:text=lock">This paragraph has the id the link names in full.</p>
+<p><a href="#x:~:text=lock">To the paragraph (the tool matched its id exactly)</a></p>
+<p id="solo:~:text=lock">Second target; no element has the id solo.</p>
+<p><a href="#solo:~:text=lock">To the second target</a></p>
+<p id="y:~:">Third target.</p><p><a href="#y:~:">To the third target</a></p>
+</narrative-section></editorial-narrative>

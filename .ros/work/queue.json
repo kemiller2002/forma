@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "echelon-design-system",
-  "nextSeq": 88,
+  "nextSeq": 96,
   "items": [
     {
       "id": "WI-0001",
@@ -2113,10 +2113,178 @@
       "description": null,
       "tags": [],
       "priority": "high",
-      "status": "captured",
+      "status": "ready",
       "attachments": [],
       "createdAt": "2026-12-21T13:35:12.000Z",
-      "updatedAt": "2026-12-21T13:35:12.000Z",
+      "updatedAt": "2026-12-21T14:40:58.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0088",
+      "title": "forma-presentation check aborts with exit 134 when the input file does not exist",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-12-21T14:56:35.000Z",
+      "updatedAt": "2026-12-21T16:11:57.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0089",
+      "title": "Static projection harness ignores data-bind-checked, -value, -hidden and -aria-sort and resolves row text from root scope",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-12-21T14:56:36.000Z",
+      "updatedAt": "2026-12-21T14:56:36.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0090",
+      "title": "Admin data grid page overflows by 24 px at 200% text at 1280 px (holdout H2)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-12-21T14:56:36.000Z",
+      "updatedAt": "2026-12-21T14:56:36.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0091",
+      "title": "Validator refuses data-forma-variant=primary on a native button although Forma CSS defines it (FORMA-P011 false positive)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-12-21T15:59:35.000Z",
+      "updatedAt": "2026-12-21T16:12:01.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0092",
+      "title": "Select with data-each options shows the wrong data-bind-value under Limen 0.9.1 (holdouts H6, H9, H10)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-12-21T15:59:35.000Z",
+      "updatedAt": "2026-12-21T16:12:05.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0093",
+      "title": "Muted paragraph text in forma-card on the card-grid surface fails WCAG AA contrast (holdout H6)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-12-21T15:59:36.000Z",
+      "updatedAt": "2026-12-21T16:12:09.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0094",
+      "title": "Five Forma defects confirmed in holdout round 3: hidden attribute overridden, visually hidden text widens the page inside scrolling regions, list bullets on layout lists, container without gutter, figures breaking mid-number",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-12-21T16:31:52.000Z",
+      "updatedAt": "2026-12-21T16:55:30.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0095",
+      "title": "Add the components holdout rounds 1 to 3 found missing (chart, stacked-record table, input affix, aligned card rows, timetable bands, drawn fork, toggle tile, frame size, step states, lozenge tones, row detail, total row, entry list, figures utility) and retest on fresh briefs",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "ready",
+      "attachments": [],
+      "createdAt": "2026-12-21T16:31:52.000Z",
+      "updatedAt": "2026-12-21T17:20:58.000Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",

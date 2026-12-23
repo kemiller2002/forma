@@ -1,0 +1,295 @@
+{
+  "network": "Calder Valley Buses",
+  "periodLabel": "6 to 12 January 2027",
+  "periods": [
+    {
+      "peId": "today",
+      "peLabel": "Today",
+      "peSelected": false
+    },
+    {
+      "peId": "week",
+      "peLabel": "Last 7 days",
+      "peSelected": true
+    },
+    {
+      "peId": "four",
+      "peLabel": "Last 4 weeks",
+      "peSelected": false
+    }
+  ],
+  "loading": false,
+  "failed": false,
+  "failureMessage": "",
+  "ready": true,
+  "stale": false,
+  "staleMessage": "",
+  "updated": "Figures up to yesterday, 23:59",
+  "refreshing": true,
+  "kpis": [
+    {
+      "kId": "k1",
+      "kLabel": "On time",
+      "kAvailable": true,
+      "kUnavailable": false,
+      "kValue": "91.3",
+      "kUnit": "%",
+      "kChange": "0.8 points higher than the week before",
+      "kDirection": "up",
+      "kStatus": "On target",
+      "kTone": "ok",
+      "kReason": ""
+    },
+    {
+      "kId": "k2",
+      "kLabel": "Journeys run",
+      "kAvailable": true,
+      "kUnavailable": false,
+      "kValue": "7,308",
+      "kUnit": "of 7,359",
+      "kChange": "51 fewer than timetabled",
+      "kDirection": "down",
+      "kStatus": "On target",
+      "kTone": "ok",
+      "kReason": ""
+    },
+    {
+      "kId": "k3",
+      "kLabel": "Average delay",
+      "kAvailable": true,
+      "kUnavailable": false,
+      "kValue": "2 min 37 s",
+      "kUnit": "",
+      "kChange": "11 seconds shorter than the week before",
+      "kDirection": "down",
+      "kStatus": "On target",
+      "kTone": "ok",
+      "kReason": ""
+    },
+    {
+      "kId": "k4",
+      "kLabel": "Passengers",
+      "kAvailable": true,
+      "kUnavailable": false,
+      "kValue": "1,284,650",
+      "kUnit": "boardings",
+      "kChange": "4.6% more than the week before",
+      "kDirection": "up",
+      "kStatus": "No target set",
+      "kTone": "unknown",
+      "kReason": ""
+    }
+  ],
+  "targetLabel": "Target: 90% of journeys on time",
+  "targetShare": "90",
+  "hasHours": true,
+  "noHours": false,
+  "hours": [
+    {
+      "hId": "h0",
+      "hLabel": "06:00",
+      "hValue": "96.0%",
+      "hShare": "96",
+      "hTrips": "238 journeys",
+      "hStatus": "On target",
+      "hTone": "ok"
+    },
+    {
+      "hId": "h1",
+      "hLabel": "07:00",
+      "hValue": "93.1%",
+      "hShare": "93",
+      "hTrips": "602 journeys",
+      "hStatus": "On target",
+      "hTone": "ok"
+    },
+    {
+      "hId": "h2",
+      "hLabel": "08:00",
+      "hValue": "85.2%",
+      "hShare": "85",
+      "hTrips": "1,010 journeys",
+      "hStatus": "Just below target",
+      "hTone": "attention"
+    },
+    {
+      "hId": "h3",
+      "hLabel": "09:00",
+      "hValue": "88.7%",
+      "hShare": "89",
+      "hTrips": "894 journeys",
+      "hStatus": "Just below target",
+      "hTone": "attention"
+    },
+    {
+      "hId": "h4",
+      "hLabel": "10:00",
+      "hValue": "92.9%",
+      "hShare": "93",
+      "hTrips": "706 journeys",
+      "hStatus": "On target",
+      "hTone": "ok"
+    },
+    {
+      "hId": "h5",
+      "hLabel": "11:00",
+      "hValue": "94.4%",
+      "hShare": "94",
+      "hTrips": "688 journeys",
+      "hStatus": "On target",
+      "hTone": "ok"
+    },
+    {
+      "hId": "h6",
+      "hLabel": "12:00",
+      "hValue": "93.0%",
+      "hShare": "93",
+      "hTrips": "742 journeys",
+      "hStatus": "On target",
+      "hTone": "ok"
+    },
+    {
+      "hId": "h7",
+      "hLabel": "13:00",
+      "hValue": "92.1%",
+      "hShare": "92",
+      "hTrips": "760 journeys",
+      "hStatus": "On target",
+      "hTone": "ok"
+    },
+    {
+      "hId": "h8",
+      "hLabel": "14:00",
+      "hValue": "91.5%",
+      "hShare": "92",
+      "hTrips": "781 journeys",
+      "hStatus": "On target",
+      "hTone": "ok"
+    },
+    {
+      "hId": "h9",
+      "hLabel": "15:00",
+      "hValue": "86.3%",
+      "hShare": "86",
+      "hTrips": "905 journeys",
+      "hStatus": "Just below target",
+      "hTone": "attention"
+    },
+    {
+      "hId": "h10",
+      "hLabel": "16:00",
+      "hValue": "84.0%",
+      "hShare": "84",
+      "hTrips": "988 journeys",
+      "hStatus": "Well below target",
+      "hTone": "blocked"
+    },
+    {
+      "hId": "h11",
+      "hLabel": "17:00",
+      "hValue": "87.9%",
+      "hShare": "88",
+      "hTrips": "930 journeys",
+      "hStatus": "Just below target",
+      "hTone": "attention"
+    },
+    {
+      "hId": "h12",
+      "hLabel": "18:00",
+      "hValue": "93.8%",
+      "hShare": "94",
+      "hTrips": "540 journeys",
+      "hStatus": "On target",
+      "hTone": "ok"
+    },
+    {
+      "hId": "h13",
+      "hLabel": "19:00",
+      "hValue": "96.4%",
+      "hShare": "96",
+      "hTrips": "310 journeys",
+      "hStatus": "On target",
+      "hTone": "ok"
+    }
+  ],
+  "hasRoutes": true,
+  "noRoutes": false,
+  "routes": [
+    {
+      "rId": "r1",
+      "rNumber": "7",
+      "rName": "Halewick to Marsh Lane",
+      "rTrips": "1,204",
+      "rOnTime": "95.1%",
+      "rOnTimeShare": "95",
+      "rLate": "1 min 02 s",
+      "rCancelled": "3",
+      "rStatus": "On target",
+      "rTone": "ok"
+    },
+    {
+      "rId": "r2",
+      "rNumber": "12A",
+      "rName": "Town centre, Royal Infirmary, Northfield Park and Ride and Upper Thornby (via Cattle Market)",
+      "rTrips": "1,988",
+      "rOnTime": "90.4%",
+      "rOnTimeShare": "90",
+      "rLate": "2 min 31 s",
+      "rCancelled": "11",
+      "rStatus": "On target",
+      "rTone": "ok"
+    },
+    {
+      "rId": "r3",
+      "rNumber": "21",
+      "rName": "Station to Eastbrook",
+      "rTrips": "1,652",
+      "rOnTime": "84.6%",
+      "rOnTimeShare": "85",
+      "rLate": "4 min 50 s",
+      "rCancelled": "27",
+      "rStatus": "Just below target",
+      "rTone": "attention"
+    },
+    {
+      "rId": "r4",
+      "rNumber": "33",
+      "rName": "Ring road circular",
+      "rTrips": "896",
+      "rOnTime": "92.2%",
+      "rOnTimeShare": "92",
+      "rLate": "2 min 04 s",
+      "rCancelled": "4",
+      "rStatus": "On target",
+      "rTone": "ok"
+    },
+    {
+      "rId": "r5",
+      "rNumber": "X4",
+      "rName": "Airport express",
+      "rTrips": "532",
+      "rOnTime": "88.9%",
+      "rOnTimeShare": "89",
+      "rLate": "3 min 15 s",
+      "rCancelled": "6",
+      "rStatus": "Just below target",
+      "rTone": "attention"
+    },
+    {
+      "rId": "r6",
+      "rNumber": "58",
+      "rName": "Quarry Hill to Westgate",
+      "rTrips": "1,036",
+      "rOnTime": "96.7%",
+      "rOnTimeShare": "97",
+      "rLate": "0 min 48 s",
+      "rCancelled": "0",
+      "rStatus": "On target",
+      "rTone": "ok"
+    }
+  ],
+  "hasAlerts": false,
+  "noAlerts": true,
+  "alerts": [],
+  "announcement": "Refreshing figures."
+}

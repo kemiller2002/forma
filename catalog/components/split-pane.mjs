@@ -117,7 +117,7 @@ export default {
       "data-forma-collapsed": "On a resizable pane, pins the primary track to `--forma-split-min`, overriding any inline size. The application toggles it and keeps separator values in sync.",
       "data-forma-motion-weight": "Presentation-only perceived mass for resize settling: light, standard (default) or heavy. Has no effect on a fixed split, which does not animate.",
       "--forma-split-primary": "Primary track. Default `minmax(0, 2fr)`.",
-      "--forma-split-secondary": "Secondary track. Default `minmax(16rem, 1fr)`.",
+      "--forma-split-secondary": "Secondary track. Default `minmax(16rem, 1fr)`, capped at the pane's own width.",
       "--forma-split-space": "Gap between regions. Default the 1.5rem spacing token.",
       "--forma-split-size": "Resizable only: the application's authoritative primary size. Default `60%`.",
       "--forma-split-min": "Resizable only: smallest legal primary size. Default `16rem`.",
@@ -147,6 +147,7 @@ export default {
   },
   responsive: [
     "Wide: `var(--forma-split-primary) var(--forma-split-secondary)`; the secondary region never drops below 16rem until the breakpoint.",
+    "A pane that is not resizable measures its own width: under 36rem the two regions stack, so it also stacks inside a narrow column and at 200% text.",
     "At 48rem and below: `grid-template-columns: minmax(0, 1fr)` stacks both regions.",
     "Direct children set `min-inline-size: 0`; wide tables or code inside a region need their own [[bounded-overflow]] container.",
     "The breakpoint is viewport-based. A split nested in a narrow column on a wide screen stays side by side, so choose [[switcher]] for container-driven reflow."

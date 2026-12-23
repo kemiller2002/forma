@@ -1,0 +1,44 @@
+{
+  "schema": "forma.build-manifest/1",
+  "profile": "forma-strict-source/1",
+  "compiler": "0.1.0",
+  "forma": "2.0.0",
+  "registrySha256": "350524bf224d646640ab22065503f2ab061e89e4da369863793ef4e6f39ac95b",
+  "policySha256": "ab443c2282003cf7721f16c03d9dc57e62be0b6af94d1c095e23dadf870c9a1c",
+  "libraries": [
+    {
+      "path": "../../../compositions/editorial-narrative.forma",
+      "sha256": "624cacf2ab3d6a98eeab353e5661f3c6a02205bbe3977b2c4a15ee115f85ee10"
+    }
+  ],
+  "sources": [
+    {
+      "path": "source/index.forma",
+      "sha256": "12edd2b70b0f1e411c396c755a45a51b2e742bec63210f0a0475557525443a68"
+    },
+    {
+      "path": "source/harbor.forma",
+      "sha256": "30f6813bc1d560f5e6591bbd8c0e13f031437f0a99a9346623c1fbe6077e5866"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "index.html",
+      "sha256": "ce42d2f78283cb291e4b5225304acf1c501d2e6b6536bab3b68706135b24042d"
+    },
+    {
+      "path": "harbor.html",
+      "sha256": "f2654135ed642767aaf7e9541accdb8f49d79f505cd089492e35a34bcd98f04e"
+    }
+  ],
+  "assets": [
+    {
+      "path": "depth.svg",
+      "sha256": "2530f2f1ba1a435a23ebbb3b86668a83a36cfea45b59d97592ec605300865aa4"
+    },
+    {
+      "path": "lock.svg",
+      "sha256": "ab46c32edbe17024aa5ee3f06721daa4eb4faeb9730f47e2f469b7bc9df6499e"
+    }
+  ]
+}

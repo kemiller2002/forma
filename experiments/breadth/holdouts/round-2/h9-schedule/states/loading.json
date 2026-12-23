@@ -1,0 +1,39 @@
+{
+  "weekLabel": "11 to 17 January 2027",
+  "weekSummary": "",
+  "loading": true,
+  "ready": false,
+  "weekEmpty": false,
+  "entries": [],
+  "rooms": [
+    {
+      "rmId": "",
+      "rmLabel": "Choose a room"
+    },
+    {
+      "rmId": "fen",
+      "rmLabel": "Fen (4 people)"
+    },
+    {
+      "rmId": "harbour",
+      "rmLabel": "Harbour (12 people)"
+    },
+    {
+      "rmId": "lantern",
+      "rmLabel": "Lantern (8 people, video)"
+    }
+  ],
+  "bookTitle": "",
+  "bookRoom": "",
+  "bookFrom": "",
+  "bookUntil": "",
+  "bookStart": "",
+  "bookEnd": "",
+  "rangeInvalid": false,
+  "rangeError": "",
+  "checked": false,
+  "available": false,
+  "availabilityMessage": "",
+  "cannotBook": true,
+  "announcement": ""
+}

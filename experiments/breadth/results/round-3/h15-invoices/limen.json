@@ -1,0 +1,864 @@
+{
+  "engine": "stand-in transport returning the state file as the projection",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "textScale": "200% is the root font size doubled",
+  "runs": [
+    {
+      "state": "empty",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=zeta works",
+              "status=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=zeta works",
+              "status=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=zeta works",
+              "status=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=zeta works",
+              "status=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=zeta works",
+              "status=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous",
+              "Next"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "failed",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=",
+              "status=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=",
+              "status=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=",
+              "status=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=",
+              "status=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=",
+              "status=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "loading",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=",
+              "status=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=",
+              "status=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=",
+              "status=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=",
+              "status=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=",
+              "status=all"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "ready",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 344,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=",
+              "status=all"
+            ],
+            "ariaSort": [
+              "Supplier=none",
+              "Due=ascending",
+              "Amount=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous"
+            ],
+            "smallTargets": [
+              "button \"Supplier\" 91x40",
+              "button \"Due\" 61x40",
+              "button \"Amount\" 88x40",
+              "input \"\" 32x44",
+              "button \"Details: AF-20931\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: BW/7715/26\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: CE-1188\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: D-55102\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: EPH-0447\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: FJ-3090\" 82x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=",
+              "status=all"
+            ],
+            "ariaSort": [
+              "Supplier=none",
+              "Due=ascending",
+              "Amount=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous"
+            ],
+            "smallTargets": [
+              "button \"Supplier\" 91x40",
+              "button \"Due\" 61x40",
+              "button \"Amount\" 88x40",
+              "input \"\" 32x44",
+              "button \"Details: AF-20931\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: BW/7715/26\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: CE-1188\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: D-55102\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: EPH-0447\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: FJ-3090\" 82x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 975,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=",
+              "status=all"
+            ],
+            "ariaSort": [
+              "Supplier=none",
+              "Due=ascending",
+              "Amount=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 15,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=",
+              "status=all"
+            ],
+            "ariaSort": [
+              "Supplier=none",
+              "Due=ascending",
+              "Amount=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "invoice-query=",
+              "status=all"
+            ],
+            "ariaSort": [
+              "Supplier=none",
+              "Due=ascending",
+              "Amount=none"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Approve selected",
+              "Reject selected",
+              "Previous"
+            ],
+            "smallTargets": [
+              "button \"Supplier\" 91x40",
+              "button \"Due\" 61x40",
+              "button \"Amount\" 88x40",
+              "input \"\" 32x44",
+              "button \"Details: AF-20931\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: BW/7715/26\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: CE-1188\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: D-55102\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: EPH-0447\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: FJ-3090\" 82x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "selected-open",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 344,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "invoice-query=",
+              "status=awaiting"
+            ],
+            "ariaSort": [
+              "Supplier=none",
+              "Due=none",
+              "Amount=descending"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Previous"
+            ],
+            "smallTargets": [
+              "button \"Supplier\" 91x40",
+              "button \"Due\" 61x40",
+              "button \"Amount\" 88x40",
+              "input \"\" 32x44",
+              "button \"Details: AF-20931\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: BW/7715/26\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: CE-1188\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: D-55102\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: EPH-0447\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: FJ-3090\" 82x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "invoice-query=",
+              "status=awaiting"
+            ],
+            "ariaSort": [
+              "Supplier=none",
+              "Due=none",
+              "Amount=descending"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Previous"
+            ],
+            "smallTargets": [
+              "button \"Supplier\" 91x40",
+              "button \"Due\" 61x40",
+              "button \"Amount\" 88x40",
+              "input \"\" 32x44",
+              "button \"Details: AF-20931\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: BW/7715/26\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: CE-1188\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: D-55102\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: EPH-0447\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: FJ-3090\" 82x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 975,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "invoice-query=",
+              "status=awaiting"
+            ],
+            "ariaSort": [
+              "Supplier=none",
+              "Due=none",
+              "Amount=descending"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Previous"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 15,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "invoice-query=",
+              "status=awaiting"
+            ],
+            "ariaSort": [
+              "Supplier=none",
+              "Due=none",
+              "Amount=descending"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Previous"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 2,
+            "values": [
+              "invoice-query=",
+              "status=awaiting"
+            ],
+            "ariaSort": [
+              "Supplier=none",
+              "Due=none",
+              "Amount=descending"
+            ],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [
+              "Previous"
+            ],
+            "smallTargets": [
+              "button \"Supplier\" 91x40",
+              "button \"Due\" 61x40",
+              "button \"Amount\" 88x40",
+              "input \"\" 32x44",
+              "button \"Details: AF-20931\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: BW/7715/26\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: CE-1188\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: D-55102\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: EPH-0447\" 82x40",
+              "input \"\" 32x44",
+              "button \"Details: FJ-3090\" 82x40"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}

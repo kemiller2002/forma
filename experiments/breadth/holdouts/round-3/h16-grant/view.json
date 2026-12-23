@@ -1,0 +1,91 @@
+{
+  "view": {
+    "steps": {
+      "list": {
+        "sId": "text",
+        "sLabel": "text",
+        "sNumber": "text",
+        "sCurrent": "boolean",
+        "sDone": "boolean",
+        "sStateWord": "text"
+      }
+    },
+    "stepLabel": "text",
+    "stepAbout": "boolean",
+    "stepProject": "boolean",
+    "stepCheck": "boolean",
+    "sent": "boolean",
+    "hasErrors": "boolean",
+    "errorSummaryIntro": "text",
+    "errors": {
+      "list": {
+        "erId": "text",
+        "erMessage": "text",
+        "erHref": "text"
+      }
+    },
+    "orgName": "text",
+    "orgNameInvalid": "boolean",
+    "orgNameError": "text",
+    "orgTypes": {
+      "list": {
+        "otId": "text",
+        "otLabel": "text",
+        "otSelected": "boolean"
+      }
+    },
+    "orgTypeInvalid": "boolean",
+    "orgTypeError": "text",
+    "isCharity": "boolean",
+    "charityNumber": "text",
+    "charityNumberInvalid": "boolean",
+    "charityNumberError": "text",
+    "email": "text",
+    "emailInvalid": "boolean",
+    "emailError": "text",
+    "title": "text",
+    "titleInvalid": "boolean",
+    "titleError": "text",
+    "amount": "text",
+    "amountInvalid": "boolean",
+    "amountError": "text",
+    "startDate": "text",
+    "hasMatch": "boolean",
+    "noMatch": "boolean",
+    "matchDetail": "text",
+    "summaryText": "text",
+    "summaryCount": "text",
+    "aboutAnswers": {
+      "list": {
+        "anId": "text",
+        "anLabel": "text",
+        "anValue": "text"
+      }
+    },
+    "projectAnswers": {
+      "list": {
+        "anId": "text",
+        "anLabel": "text",
+        "anValue": "text"
+      }
+    },
+    "declared": "boolean",
+    "declaredInvalid": "boolean",
+    "declaredError": "text",
+    "sending": "boolean",
+    "reference": "text",
+    "sentMessage": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "grant:about": {},
+    "grant:type": {},
+    "grant:project": {},
+    "grant:match": {},
+    "grant:back": {},
+    "grant:send": {},
+    "grant:edit-about": {},
+    "grant:edit-project": {},
+    "grant:restart": {}
+  }
+}

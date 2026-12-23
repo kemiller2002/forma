@@ -1,0 +1,75 @@
+{
+  "view": {
+    "district": "text",
+    "periodLabel": "text",
+    "periods": {
+      "list": {
+        "peId": "text",
+        "peLabel": "text",
+        "peSelected": "boolean"
+      }
+    },
+    "refreshLabel": "text",
+    "refreshing": "boolean",
+    "updated": "text",
+    "loading": "boolean",
+    "failed": "boolean",
+    "failureMessage": "text",
+    "empty": "boolean",
+    "ready": "boolean",
+    "stale": "boolean",
+    "staleMessage": "text",
+    "staleTone": "text",
+    "kpis": {
+      "list": {
+        "kId": "text",
+        "kLabel": "text",
+        "kValue": "text",
+        "kUnit": "text",
+        "kChange": "text",
+        "kDirection": "text",
+        "kStatus": "text",
+        "kTone": "text",
+        "kReason": "text",
+        "kAvailable": "boolean",
+        "kUnavailable": "boolean"
+      }
+    },
+    "seriesHeading": "text",
+    "targetLabel": "text",
+    "targetShare": "text",
+    "points": {
+      "list": {
+        "ptId": "text",
+        "ptLabel": "text",
+        "ptValue": "text",
+        "ptShare": "text",
+        "ptWeight": "text",
+        "ptStatus": "text",
+        "ptTone": "text"
+      }
+    },
+    "materials": {
+      "list": {
+        "mId": "text",
+        "mName": "text",
+        "mWeight": "text",
+        "mShareText": "text",
+        "mShare": "text",
+        "mChange": "text",
+        "mDirection": "text",
+        "mStatus": "text",
+        "mTone": "text"
+      }
+    },
+    "totalWeight": "text",
+    "totalShareText": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "rec:period": {},
+    "rec:refresh": {},
+    "rec:retry": {},
+    "rec:last-month": {}
+  }
+}

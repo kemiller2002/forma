@@ -1,0 +1,148 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: the workflow reads as a connected flow, with order, connections and the two branches visible",
+   "verdict": "declared missing",
+   "evidence": "A single vertical timeline rail shows order only; the yes/no and approved/rejected branches are not drawn, and NOTES.md says so (no data-driven branch layout)."
+  },
+  {
+   "requirement": "Design intent: every connection is also stated in words on the step (ndNext)",
+   "verdict": "met",
+   "evidence": "A <p data-text=\"ndNext\"> under each card renders e.g. 'If yes: step 3. If no: step 4' in every state with nodes."
+  },
+  {
+   "requirement": "Design intent: the kind of each step is distinguishable without colour",
+   "verdict": "met",
+   "evidence": "Kind is printed as text ('1 Trigger', '2 Condition', '7 End') on each card; NOTES.md declares there is no per-kind shape or icon."
+  },
+  {
+   "requirement": "Design intent: the selected step is obvious",
+   "verdict": "met",
+   "evidence": "Step 3 has a filled radio, tinted background and accent border at 320 and 1280, and a solid highlight block in forced-colors-768."
+  },
+  {
+   "requirement": "Design intent: editing commands sit together as one toolbar and say when they are unavailable",
+   "verdict": "met",
+   "evidence": "Six buttons in one role=toolbar row; facts list the expected disabled sets per state and disabled buttons render dashed and greyed."
+  },
+  {
+   "requirement": "Design intent: wide screens show the flow and inspector together; on a phone the inspector follows the flow",
+   "verdict": "met",
+   "evidence": "At 1280 the inspector is a right rail beside the flow; at 320 and 768 'Step settings' comes after step 7."
+  },
+  {
+   "requirement": "Page heading from workflowName",
+   "verdict": "met",
+   "evidence": "<h1 data-text=\"workflowName\"> renders 'Expense approval' in all states."
+  },
+  {
+   "requirement": "The sentence saveState",
+   "verdict": "met",
+   "evidence": "<p data-text=\"saveState\"> renders 'All changes saved' / 'Unsaved changes'."
+  },
+  {
+   "requirement": "The sentence problemSummary, needing attention in more than colour while hasProblems",
+   "verdict": "met",
+   "evidence": "In the invalid state '1 problem' renders as a warning inline-message with a circled '!' mark; the plain copy is hidden via data-bind-hidden."
+  },
+  {
+   "requirement": "Publish (flow:publish), unavailable while cannotPublish, with the reason from publishReason",
+   "verdict": "met",
+   "evidence": "Button has data-event=flow:publish and data-bind-disabled=cannotPublish; facts show it disabled in empty-flow, invalid and selected-dirty with the reason text beside or below it."
+  },
+  {
+   "requirement": "Toolbar named 'Edit workflow' with Add step, Move up, Move down, Delete step, Undo, Redo and their events and unavailable keys",
+   "verdict": "met",
+   "evidence": "role=toolbar labelled by the 'Edit workflow' h2; each button carries the right flow:* event and cannot* disabled binding."
+  },
+  {
+   "requirement": "While hasNodes: the flow, one step per item in order with ndNumber, ndKind, ndTitle, ndSummary, ndNext",
+   "verdict": "met",
+   "evidence": "An <ol> inside template data-if=hasNodes with data-each=nodes renders seven steps with all five fields in order at default sizes."
+  },
+  {
+   "requirement": "Choosing a step selects it (flow:select)",
+   "verdict": "met",
+   "evidence": "Each step is a radio card with data-event=flow:select and value bound to ndId."
+  },
+  {
+   "requirement": "The step with ndSelected true is exposed as the current one",
+   "verdict": "met",
+   "evidence": "li has data-bind-aria-current=ndSelected; facts show step 3 =true and the others =false (NOTES.md mentions the true/false rendering)."
+  },
+  {
+   "requirement": "While ndInvalid the step shows ndProblem",
+   "verdict": "met",
+   "evidence": "Invalid state shows '! This step has no name.' under step 3 at 320, 1280 and forced colours."
+  },
+  {
+   "requirement": "While empty: 'This workflow has no steps.' and 'Add the first step' (flow:add)",
+   "verdict": "met",
+   "evidence": "Empty-flow screenshots show the dashed empty-state with that heading and button, which carries data-event=flow:add."
+  },
+  {
+   "requirement": "While noSelection: 'Select a step to edit it.'",
+   "verdict": "met",
+   "evidence": "Clean and empty-flow states show the sentence in the rail (1280) or below the flow (320)."
+  },
+  {
+   "requirement": "While hasSelection: inspector 'Step settings' as a form (flow:save)",
+   "verdict": "met",
+   "evidence": "<form data-event=\"flow:save\"> with h2 'Step settings' renders in selected, selected-dirty and invalid."
+  },
+  {
+   "requirement": "'Step name (required)' (sName), exposed as invalid with sNameError while sNameInvalid",
+   "verdict": "met",
+   "evidence": "Input bound to sName with data-bind-aria-invalid; facts list step-name as invalid in the invalid state and 'Enter a step name.' is shown with a red edge and '!' mark."
+  },
+  {
+   "requirement": "'Kind', a choice from kinds (kdId, kdLabel) with current value sKind",
+   "verdict": "approximated silently",
+   "evidence": "The select and options are bound correctly but facts report step-kind=Trigger and every screenshot shows 'Trigger' while sKind is 'Action'; NOTES.md does not mention it."
+  },
+  {
+   "requirement": "'Assigned to' (sAssignee)",
+   "verdict": "met",
+   "evidence": "Text input bound to sAssignee shows 'Finance director'."
+  },
+  {
+   "requirement": "'Wait at most' (sWait), a number with the unit 'hours'",
+   "verdict": "declared missing",
+   "evidence": "type=number input shows 48/24, but 'hours' is a small description line above the input rather than a unit on the field; NOTES.md says Forma has no unit affix."
+  },
+  {
+   "requirement": "A switch or checkbox 'Notify the requester' (sNotify)",
+   "verdict": "met",
+   "evidence": "Checkbox role=switch bound to sNotify renders on; facts count it as checked."
+  },
+  {
+   "requirement": "'Save step' and 'Discard changes' (flow:discard), both unavailable while clean",
+   "verdict": "met",
+   "evidence": "Submit button and a flow:discard button both bind disabled to clean; facts list both disabled in the selected state and enabled in selected-dirty."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "section aria-live=polite labelled 'Announcements' holds <p data-text=\"announcement\">."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "The only extra strings (Skip to main content, Announcements, Workflow steps, Step inspector, title) are assistive names and all are listed in NOTES.md."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "At default sizes the page is tidy, aligned and legible, with a clear selected card and sensible toolbar wrapping at 320. But the flow is a plain rail of boxed cards inside boxed timeline items with empty markers and no visible branching, the inspector shows the wrong Kind and clips the step name, and at 200% text on 320 px the step cards collapse to one character per line, making the flow unreadable."
+ },
+ "defectsSeen": [
+  "invalid and selected, text200-320: step card text (number, kind, title, summary) collapses to one character per line with mid-word breaks; page grows to about 20,000 px tall and the flow is unreadable.",
+  "selected, selected-dirty, invalid at all widths: Kind select displays 'Trigger' although the state's sKind is 'Action' (facts: step-kind=Trigger).",
+  "selected and selected-dirty, default-1280: Step name value 'Ask the finance director to approve' is clipped in the 17rem rail ('...to ap').",
+  "invalid, default-320 and default-1280: the selected step with an empty title shows only '3 Action' and summary, so the card is shorter and has no title line; no placeholder.",
+  "all states with nodes, 320 and 1280: timeline markers are empty circles identical for every step, so the rail does not mark the selected step or the branch points; box-within-box nesting wastes width at 320.",
+  "empty-flow, invalid, selected-dirty, default-320 and 1280: disabled Publish is white text on a pale tan fill with low contrast; ndNext and summary text are light grey on the cream background.",
+  "empty-flow and selected-dirty, default-320: the publish reason wraps onto its own lines below the Publish button, detached from it.",
+  "selected, text200-320: step name input clips its value ('Ask the finance')."
+ ]
+}

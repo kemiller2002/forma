@@ -32,7 +32,7 @@
           <div class="forma-field">
             <label class="forma-field__label" for="sign-in-email">Email address (required)</label>
             <span class="forma-field__description" id="sign-in-email-description">We send a one-time sign-in link to this address.</span>
-            <input type="email" id="sign-in-email" name="email" required autocomplete="email" inputmode="email" aria-describedby="sign-in-email-description sign-in-email-error">
+            <input type="email" id="sign-in-email" name="email" data-event="signin:email" required autocomplete="email" inputmode="email" aria-describedby="sign-in-email-description sign-in-email-error">
             <p class="forma-validation-message forma-validation-message--when-invalid" id="sign-in-email-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>Enter an email address such as name@example.org.</p>
           </div>
           <div class="forma-actions"><button type="submit" data-bind-disabled="signInPending">Send sign-in link</button></div>

@@ -1,0 +1,77 @@
+{
+  "view": {
+    "stepDetails": "boolean",
+    "stepEquipment": "boolean",
+    "stepReview": "boolean",
+    "submitted": "boolean",
+    "name": "text",
+    "email": "text",
+    "department": "text",
+    "phone": "text",
+    "item": "text",
+    "from": "text",
+    "until": "text",
+    "delivery": "boolean",
+    "building": "text",
+    "room": "text",
+    "submitting": "boolean",
+    "hasErrors": "boolean",
+    "reference": "text",
+    "confirmation": "text",
+    "announcement": "text",
+    "steps": {
+      "list": {
+        "id": "text",
+        "label": "text",
+        "current": "boolean",
+        "done": "boolean"
+      }
+    },
+    "departments": {
+      "list": {
+        "id": "text",
+        "label": "text"
+      }
+    },
+    "review": {
+      "list": {
+        "id": "text",
+        "label": "text",
+        "value": "text"
+      }
+    },
+    "errors": {
+      "list": {
+        "id": "text",
+        "message": "text",
+        "href": "url"
+      }
+    },
+    "nameError": "text",
+    "nameInvalid": "boolean",
+    "emailError": "text",
+    "emailInvalid": "boolean",
+    "departmentError": "text",
+    "departmentInvalid": "boolean",
+    "itemError": "text",
+    "itemInvalid": "boolean",
+    "fromError": "text",
+    "fromInvalid": "boolean",
+    "untilError": "text",
+    "untilInvalid": "boolean",
+    "buildingError": "text",
+    "buildingInvalid": "boolean",
+    "confirmError": "text",
+    "confirmInvalid": "boolean"
+  },
+  "events": {
+    "loan:details": {},
+    "loan:equipment": {},
+    "loan:method": {},
+    "loan:back": {},
+    "loan:edit-details": {},
+    "loan:edit-equipment": {},
+    "loan:submit": {},
+    "loan:restart": {}
+  }
+}

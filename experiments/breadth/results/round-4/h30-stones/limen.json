@@ -1,0 +1,1078 @@
+{
+  "engine": "stand-in transport returning the state file as the projection",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "textScale": "200% is the root font size doubled",
+  "runs": [
+    {
+      "state": "match-lost",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "match-won",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "picking",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=true",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Stone 1",
+              "Stone 2",
+              "Stone 4",
+              "Stone 5",
+              "Stone 7",
+              "Stone 8",
+              "Stone 10 Taken by you",
+              "Stone 11 Taken by Marlow",
+              "Stone 12 Taken by Marlow",
+              "Stone 13 Taken by Marlow",
+              "Stone 14 Taken by you",
+              "Stone 15 Taken by you"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=true",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Stone 1",
+              "Stone 2",
+              "Stone 4",
+              "Stone 5",
+              "Stone 7",
+              "Stone 8",
+              "Stone 10 Taken by you",
+              "Stone 11 Taken by Marlow",
+              "Stone 12 Taken by Marlow",
+              "Stone 13 Taken by Marlow",
+              "Stone 14 Taken by you",
+              "Stone 15 Taken by you"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=true",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Stone 1",
+              "Stone 2",
+              "Stone 4",
+              "Stone 5",
+              "Stone 7",
+              "Stone 8",
+              "Stone 10 Taken by you",
+              "Stone 11 Taken by Marlow",
+              "Stone 12 Taken by Marlow",
+              "Stone 13 Taken by Marlow",
+              "Stone 14 Taken by you",
+              "Stone 15 Taken by you"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=true",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Stone 1",
+              "Stone 2",
+              "Stone 4",
+              "Stone 5",
+              "Stone 7",
+              "Stone 8",
+              "Stone 10 Taken by you",
+              "Stone 11 Taken by Marlow",
+              "Stone 12 Taken by Marlow",
+              "Stone 13 Taken by Marlow",
+              "Stone 14 Taken by you",
+              "Stone 15 Taken by you"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=true",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Stone 1",
+              "Stone 2",
+              "Stone 4",
+              "Stone 5",
+              "Stone 7",
+              "Stone 8",
+              "Stone 10 Taken by you",
+              "Stone 11 Taken by Marlow",
+              "Stone 12 Taken by Marlow",
+              "Stone 13 Taken by Marlow",
+              "Stone 14 Taken by you",
+              "Stone 15 Taken by you"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "round-lost",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) Playing now\n=true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) Playing now\n=true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) Playing now\n=true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) Playing now\n=true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) Playing now\n=true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "round-start",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=true",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Take stones",
+              "Put all back"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=true",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Take stones",
+              "Put all back"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=true",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Take stones",
+              "Put all back"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=true",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Take stones",
+              "Put all back"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=true",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Take stones",
+              "Put all back"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "round-won",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=true",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=true",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=true",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=true",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=true",
+              "Marlow (computer) \n           =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "waiting",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) Playing now\n=true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Stone 1",
+              "Stone 2",
+              "Stone 3 Taken by you",
+              "Stone 4",
+              "Stone 5",
+              "Stone 6 Taken by you",
+              "Stone 7",
+              "Stone 8",
+              "Stone 9 Taken by you",
+              "Stone 10 Taken by you",
+              "Stone 11 Taken by Marlow",
+              "Stone 12 Taken by Marlow",
+              "Stone 13 Taken by Marlow",
+              "Stone 14 Taken by you",
+              "Stone 15 Taken by you"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) Playing now\n=true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Stone 1",
+              "Stone 2",
+              "Stone 3 Taken by you",
+              "Stone 4",
+              "Stone 5",
+              "Stone 6 Taken by you",
+              "Stone 7",
+              "Stone 8",
+              "Stone 9 Taken by you",
+              "Stone 10 Taken by you",
+              "Stone 11 Taken by Marlow",
+              "Stone 12 Taken by Marlow",
+              "Stone 13 Taken by Marlow",
+              "Stone 14 Taken by you",
+              "Stone 15 Taken by you"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) Playing now\n=true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Stone 1",
+              "Stone 2",
+              "Stone 3 Taken by you",
+              "Stone 4",
+              "Stone 5",
+              "Stone 6 Taken by you",
+              "Stone 7",
+              "Stone 8",
+              "Stone 9 Taken by you",
+              "Stone 10 Taken by you",
+              "Stone 11 Taken by Marlow",
+              "Stone 12 Taken by Marlow",
+              "Stone 13 Taken by Marlow",
+              "Stone 14 Taken by you",
+              "Stone 15 Taken by you"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) Playing now\n=true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Stone 1",
+              "Stone 2",
+              "Stone 3 Taken by you",
+              "Stone 4",
+              "Stone 5",
+              "Stone 6 Taken by you",
+              "Stone 7",
+              "Stone 8",
+              "Stone 9 Taken by you",
+              "Stone 10 Taken by you",
+              "Stone 11 Taken by Marlow",
+              "Stone 12 Taken by Marlow",
+              "Stone 13 Taken by Marlow",
+              "Stone 14 Taken by you",
+              "Stone 15 Taken by you"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Persephone Okonkwo-Hadjigeorgi=false",
+              "Marlow (computer) Playing now\n=true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Stone 1",
+              "Stone 2",
+              "Stone 3 Taken by you",
+              "Stone 4",
+              "Stone 5",
+              "Stone 6 Taken by you",
+              "Stone 7",
+              "Stone 8",
+              "Stone 9 Taken by you",
+              "Stone 10 Taken by you",
+              "Stone 11 Taken by Marlow",
+              "Stone 12 Taken by Marlow",
+              "Stone 13 Taken by Marlow",
+              "Stone 14 Taken by you",
+              "Stone 15 Taken by you"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}

@@ -37,10 +37,10 @@ export default {
       html: `<forma-checkbox class="forma-component-tag">
   <form class="forma-stack" action="/signup" method="post">
     <label class="forma-checkbox">
-      <input class="forma-checkbox__input" type="checkbox" name="accept-terms" value="yes" required aria-describedby="checkbox-terms-consent-description">
+      <input class="forma-checkbox__input" type="checkbox" name="accept-terms" value="yes" required aria-labelledby="checkbox-terms-consent-label" aria-describedby="checkbox-terms-consent-description">
       <span class="forma-checkbox__box" aria-hidden="true"></span>
       <span class="forma-checkbox__text">
-        <span class="forma-checkbox__label">I agree to the data processing terms (required)</span>
+        <span class="forma-checkbox__label" id="checkbox-terms-consent-label">I agree to the data processing terms (required)</span>
         <span class="forma-checkbox__description" id="checkbox-terms-consent-description">You can read the terms at example.com/dpa before continuing.</span>
       </span>
     </label>
@@ -66,10 +66,10 @@ export default {
       <span class="forma-checkbox__text"><span class="forma-checkbox__label">Attachments</span></span>
     </label>
     <label class="forma-checkbox">
-      <input class="forma-checkbox__input" type="checkbox" name="export-include" value="audit" disabled aria-describedby="checkbox-export-audit-description">
+      <input class="forma-checkbox__input" type="checkbox" name="export-include" value="audit" disabled aria-labelledby="checkbox-export-audit-label" aria-describedby="checkbox-export-audit-description">
       <span class="forma-checkbox__box" aria-hidden="true"></span>
       <span class="forma-checkbox__text">
-        <span class="forma-checkbox__label">Audit history</span>
+        <span class="forma-checkbox__label" id="checkbox-export-audit-label">Audit history</span>
         <span class="forma-checkbox__description" id="checkbox-export-audit-description">Only workspace owners can export audit history.</span>
       </span>
     </label>
@@ -137,6 +137,7 @@ export default {
     ],
     hooks: {
       "forma-checkbox": "Root label element: an inline grid of box and text that makes the whole row the hit target, at least 44px tall.",
+      "data-forma-mixed": "On the input: present with any value but `false` draws the partly selected state, a dash in a filled box, for a \"select all\" that stands for some of its rows. Takes a true/false value directly. The input's `indeterminate` property draws the same and also tells assistive technology; set it where the application can, and say the count in the label either way.",
       "forma-checkbox__input": "The native checkbox, transparent and stretched over the row.",
       "forma-checkbox__box": "Decorative 1.25rem box; its ::after draws the check mark. Mark it aria-hidden=\"true\".",
       "forma-checkbox__text": "Label and description column that shrinks and wraps.",

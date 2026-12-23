@@ -160,6 +160,8 @@ export default {
       { name: "type", on: "button", values: "button", default: "—", description: "Actions are native buttons that the application wires to its own handlers." }
     ],
     hooks: {
+      "aria-current": "On the item: any value but `false` marks the current one with a start border and a tint.",
+      "aria-selected": "On the item: `true` marks a selected one the same way as the current one.",
       "forma-feed-item": "The item root, usually an `article`. Two-column grid; one column below 30rem.",
       "forma-feed-item__primary": "Start column: source line and title. Margins on its `h2` and `p` are removed.",
       "forma-feed-item__meta": "End column: status and time in a wrapping row, end-aligned (start-aligned on phones).",

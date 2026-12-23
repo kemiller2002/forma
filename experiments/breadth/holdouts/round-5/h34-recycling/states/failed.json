@@ -1,0 +1,41 @@
+{
+  "district": "Wrenfield District Council",
+  "periodLabel": "14 September to 13 December 2026",
+  "periods": [
+    {
+      "peId": "4w",
+      "peLabel": "Last 4 weeks",
+      "peSelected": false
+    },
+    {
+      "peId": "13w",
+      "peLabel": "Last 13 weeks",
+      "peSelected": true
+    },
+    {
+      "peId": "12m",
+      "peLabel": "Last 12 months",
+      "peSelected": false
+    }
+  ],
+  "refreshLabel": "Refresh figures",
+  "refreshing": false,
+  "updated": "Last tried today at 09:12",
+  "loading": false,
+  "failed": true,
+  "failureMessage": "The figures could not be loaded. The depot weighbridge service did not answer.",
+  "empty": false,
+  "ready": false,
+  "stale": false,
+  "staleMessage": "",
+  "staleTone": "unknown",
+  "kpis": [],
+  "seriesHeading": "Recycling rate by week",
+  "targetLabel": "Target: 55% of household waste recycled",
+  "targetShare": "55",
+  "points": [],
+  "materials": [],
+  "totalWeight": "",
+  "totalShareText": "",
+  "announcement": "The figures could not be loaded."
+}

@@ -1,0 +1,5 @@
+<editorial-narrative lang="en" title="T" summary="S">
+<narrative-section heading="H">
+<p id="t1">Unrelated paragraph</p><narrative-table id="t&#49;" caption="Cap"><tr><td>a</td></tr></narrative-table>
+</narrative-section>
+</editorial-narrative>

@@ -1,0 +1,113 @@
+{
+  "view": {
+    "steps": {
+      "list": {
+        "sId": "text",
+        "sNumber": "text",
+        "sLabel": "text",
+        "sCurrent": "boolean",
+        "sDone": "boolean",
+        "sStateWord": "text",
+        "sTone": "text"
+      }
+    },
+    "stepLabel": "text",
+    "stepWhat": "boolean",
+    "stepWho": "boolean",
+    "stepCheck": "boolean",
+    "sent": "boolean",
+    "hasErrors": "boolean",
+    "errorSummaryIntro": "text",
+    "errors": {
+      "list": {
+        "erId": "text",
+        "erMessage": "text",
+        "erHref": "text"
+      }
+    },
+    "when": "text",
+    "whenInvalid": "boolean",
+    "whenError": "text",
+    "places": {
+      "list": {
+        "plId": "text",
+        "plLabel": "text",
+        "plSelected": "boolean"
+      }
+    },
+    "placeInvalid": "boolean",
+    "placeError": "text",
+    "placeOther": "boolean",
+    "placeDetail": "text",
+    "placeDetailInvalid": "boolean",
+    "placeDetailError": "text",
+    "kinds": {
+      "list": {
+        "kdId": "text",
+        "kdLabel": "text",
+        "kdHint": "text",
+        "kdSelected": "boolean"
+      }
+    },
+    "kindInvalid": "boolean",
+    "kindError": "text",
+    "account": "text",
+    "accountCount": "text",
+    "accountInvalid": "boolean",
+    "accountError": "text",
+    "hurt": "boolean",
+    "notHurt": "boolean",
+    "hurtInvalid": "boolean",
+    "hurtError": "text",
+    "injuredName": "text",
+    "injuredNameInvalid": "boolean",
+    "injuredNameError": "text",
+    "injury": "text",
+    "injuryInvalid": "boolean",
+    "injuryError": "text",
+    "reporter": "text",
+    "reporterInvalid": "boolean",
+    "reporterError": "text",
+    "email": "text",
+    "emailInvalid": "boolean",
+    "emailError": "text",
+    "whatAnswers": {
+      "list": {
+        "anId": "text",
+        "anLabel": "text",
+        "anValue": "text"
+      }
+    },
+    "whoAnswers": {
+      "list": {
+        "anId": "text",
+        "anLabel": "text",
+        "anValue": "text"
+      }
+    },
+    "ratingWord": "text",
+    "ratingTone": "text",
+    "ratingNote": "text",
+    "declared": "boolean",
+    "declaredInvalid": "boolean",
+    "declaredError": "text",
+    "sending": "boolean",
+    "sendFailed": "boolean",
+    "sendFailedMessage": "text",
+    "reference": "text",
+    "sentMessage": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "report:what": {},
+    "report:place": {},
+    "report:kind": {},
+    "report:who": {},
+    "report:hurt": {},
+    "report:back": {},
+    "report:send": {},
+    "report:edit-what": {},
+    "report:edit-who": {},
+    "report:restart": {}
+  }
+}

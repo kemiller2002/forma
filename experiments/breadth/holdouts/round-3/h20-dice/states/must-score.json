@@ -1,0 +1,146 @@
+{
+  "gameTitle": "Five Lanterns",
+  "turnLabel": "Round 4 of 6, your turn",
+  "rollLabel": "Roll 3 of 3",
+  "inPlay": true,
+  "over": false,
+  "youWon": false,
+  "youLost": false,
+  "overMessage": "",
+  "notRolledYet": false,
+  "hasDice": true,
+  "tumbling": false,
+  "dice": [
+    {
+      "dieId": "d1",
+      "dieValue": "4",
+      "dieHeld": true,
+      "dieFree": false,
+      "dieName": "Die 1"
+    },
+    {
+      "dieId": "d2",
+      "dieValue": "4",
+      "dieHeld": true,
+      "dieFree": false,
+      "dieName": "Die 2"
+    },
+    {
+      "dieId": "d3",
+      "dieValue": "4",
+      "dieHeld": true,
+      "dieFree": false,
+      "dieName": "Die 3"
+    },
+    {
+      "dieId": "d4",
+      "dieValue": "2",
+      "dieHeld": true,
+      "dieFree": false,
+      "dieName": "Die 4"
+    },
+    {
+      "dieId": "d5",
+      "dieValue": "4",
+      "dieHeld": true,
+      "dieFree": false,
+      "dieName": "Die 5"
+    }
+  ],
+  "heldSummary": "Four 4s and a 2",
+  "rollBlocked": true,
+  "rollReason": "No rolls left this turn.",
+  "mustScore": true,
+  "sheet": [
+    {
+      "scId": "sc1",
+      "scName": "Three alike",
+      "scHow": "Sum of all five dice",
+      "scValue": "17",
+      "scTaken": true,
+      "scOpen": false,
+      "scOffer": ""
+    },
+    {
+      "scId": "sc2",
+      "scName": "Four alike",
+      "scHow": "Sum of all five dice",
+      "scValue": "",
+      "scTaken": false,
+      "scOpen": true,
+      "scOffer": "Would score 18"
+    },
+    {
+      "scId": "sc3",
+      "scName": "Short run",
+      "scHow": "Four numbers in a row: 30",
+      "scValue": "30",
+      "scTaken": true,
+      "scOpen": false,
+      "scOffer": ""
+    },
+    {
+      "scId": "sc4",
+      "scName": "Long run",
+      "scHow": "Five numbers in a row: 40",
+      "scValue": "",
+      "scTaken": false,
+      "scOpen": true,
+      "scOffer": "Would score 0"
+    },
+    {
+      "scId": "sc5",
+      "scName": "Full crew",
+      "scHow": "Three alike and a pair: 25",
+      "scValue": "",
+      "scTaken": false,
+      "scOpen": true,
+      "scOffer": "Would score 0"
+    },
+    {
+      "scId": "sc6",
+      "scName": "Any dice",
+      "scHow": "Sum of all five dice",
+      "scValue": "",
+      "scTaken": false,
+      "scOpen": true,
+      "scOffer": "Would score 18"
+    }
+  ],
+  "total": "47",
+  "rivals": [
+    {
+      "rvId": "r0",
+      "rvName": "You",
+      "rvScore": "47",
+      "rvTurn": true
+    },
+    {
+      "rvId": "r1",
+      "rvName": "Marguerite",
+      "rvScore": "52",
+      "rvTurn": false
+    },
+    {
+      "rvId": "r2",
+      "rvName": "Tobias Quillfeather-Oyelaran",
+      "rvScore": "39",
+      "rvTurn": false
+    }
+  ],
+  "story": [
+    {
+      "evId": "3",
+      "evText": "You held three 4s."
+    },
+    {
+      "evId": "2",
+      "evText": "You rolled 4, 4, 1, 6, 4."
+    },
+    {
+      "evId": "1",
+      "evText": "Marguerite scored 25 for Full crew."
+    }
+  ],
+  "announcement": ""
+}

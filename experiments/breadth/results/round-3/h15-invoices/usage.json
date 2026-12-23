@@ -1,0 +1,48 @@
+{
+  "bytes": 7236,
+  "elements": 111,
+  "blocks": {
+    "forma-alert": 2,
+    "forma-app-shell": 3,
+    "forma-checkbox": 10,
+    "forma-cluster": 1,
+    "forma-collection-toolbar": 3,
+    "forma-empty-state": 1,
+    "forma-field": 1,
+    "forma-key-value-list": 1,
+    "forma-pagination": 2,
+    "forma-search": 3,
+    "forma-select": 3,
+    "forma-select-field": 1,
+    "forma-skip-link": 1,
+    "forma-spinner": 3,
+    "forma-stack": 1,
+    "forma-table": 1,
+    "forma-table-region": 1,
+    "forma-visually-hidden": 5
+  },
+  "unregisteredClasses": {},
+  "formaAttributes": {
+    "data-forma-align": 2,
+    "data-forma-brand": 1,
+    "data-forma-density": 1,
+    "data-forma-type": 1
+  },
+  "inlineStyles": [],
+  "styleElements": 0,
+  "scriptElements": 0,
+  "limen": {
+    "data-bind-aria-expanded": 1,
+    "data-bind-aria-selected": 1,
+    "data-bind-aria-sort": 3,
+    "data-bind-checked": 2,
+    "data-bind-disabled": 4,
+    "data-bind-selected": 1,
+    "data-bind-value": 3,
+    "data-each": 2,
+    "data-event": 14,
+    "data-if": 5,
+    "data-key": 2,
+    "data-text": 18
+  }
+}

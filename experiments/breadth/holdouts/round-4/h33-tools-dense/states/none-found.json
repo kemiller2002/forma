@@ -1,0 +1,51 @@
+{
+  "libraryTitle": "Pennybrook Tool Library",
+  "intro": "Borrow the tool instead of buying it. Members can take up to three tools at a time from either site, free apart from a returnable deposit.",
+  "fName": "Carpet and upholstery cleaner",
+  "fMake": "Orrin WashPro 3",
+  "fLoan": "2 days",
+  "fDeposit": "£20",
+  "fKeptAt": "Station Road counter",
+  "fSummary": "Our tool of the month. Given by a member in September, it lifts a hall, stairs and landing in an afternoon. Cleaning fluid is sold at the counter.",
+  "fStatus": "Available",
+  "fTone": "ok",
+  "fImage": "assets/media/featured.svg",
+  "fAlt": "An upright carpet cleaner standing on a half-cleaned stair carpet",
+  "categories": [
+    {
+      "catId": "all",
+      "catLabel": "All categories",
+      "catSelected": false
+    },
+    {
+      "catId": "garden",
+      "catLabel": "Garden",
+      "catSelected": false
+    },
+    {
+      "catId": "woodwork",
+      "catLabel": "Woodwork",
+      "catSelected": false
+    },
+    {
+      "catId": "decorating",
+      "catLabel": "Decorating",
+      "catSelected": false
+    },
+    {
+      "catId": "cycle",
+      "catLabel": "Cycle repair",
+      "catSelected": true
+    }
+  ],
+  "listSummary": "0 tools in Cycle repair",
+  "noTools": true,
+  "tools": [],
+  "reqTool": "",
+  "reqEmail": "",
+  "reqInvalid": false,
+  "reqError": "",
+  "requested": false,
+  "requestedMessage": "",
+  "announcement": "No tools in Cycle repair."
+}

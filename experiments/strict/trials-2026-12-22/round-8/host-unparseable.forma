@@ -1,0 +1,10 @@
+<editorial-narrative lang="en" title="Hosts no browser parses">
+<narrative-section heading="Links">
+<p><a href="https://aא.example/">Latin and Hebrew letters in one label</a></p>
+<p><a href="https://x٣.example/">an Arabic-Indic digit after a Latin letter</a></p>
+<p><a href="https://a.c٣/">the same in the last label</a></p>
+<p><a href="https://ﷺ.example/">U+FDFA, a letter that IDNA maps to words with spaces</a></p>
+<p><a href="https://ｘｎ--a.example/">fullwidth xn-- with a broken tail</a></p>
+<p><a href="https://١۱.example/">two kinds of Arabic digits</a></p>
+</narrative-section>
+</editorial-narrative>

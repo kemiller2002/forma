@@ -1,0 +1,248 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: the procedure reads as one connected path that forks, not a pile of boxes; order is visible",
+   "verdict": "met",
+   "evidence": "forma-timeline joins nine numbered step cards with a rail and markers at 320, 768 and 1280, and the fork is drawn in the decision card; the rail is not visible at text200-320, where markers float above separate cards."
+  },
+  {
+   "requirement": "Design intent: at the decision the three ways forward are visible as three ways, each carrying its answer",
+   "verdict": "met",
+   "evidence": "chosen-decision 1280 shows a forma-fork with three connected boxes ('Under 2 hours: step 4', '2 to 4 hours: step 5', 'Over 4 hours, or not known: step 7'); at 320 they stack as a three-item tree."
+  },
+  {
+   "requirement": "Design intent: steps on one of those ways look like they belong to it",
+   "verdict": "declared missing",
+   "evidence": "Steps 4 to 7 are ordinary cards on the same single rail with only a bold 'Path: ...' line; NOTES.md says this was not done."
+  },
+  {
+   "requirement": "Design intent: the ways visibly rejoin",
+   "verdict": "declared missing",
+   "evidence": "Nothing is drawn where the branches meet at step 8; NOTES.md names the missing rejoin capability."
+  },
+  {
+   "requirement": "Design intent: every connection is also written on its step",
+   "verdict": "met",
+   "evidence": "Each card shows 'Next: step N' or 'No next step', and the decision shows its three answer-to-step texts."
+  },
+  {
+   "requirement": "Design intent: the kind of each step is told apart without colour",
+   "verdict": "declared missing",
+   "evidence": "Kind appears only as a very small monospace word in the card's top corner and all markers are identical circles; NOTES.md says marker shapes were left out and kind is text only."
+  },
+  {
+   "requirement": "Design intent: the chosen step is obvious to the eye",
+   "verdict": "met",
+   "evidence": "The chosen card gets a thick accent start border, a dark outline and a filled marker (step 3 in chosen-decision, step 7 in broken), and it survives in forced colours."
+  },
+  {
+   "requirement": "Design intent: a step with a problem is plain in more than colour",
+   "verdict": "met",
+   "evidence": "Broken steps 3 and 7 carry a bordered lozenge with a cross glyph and the problem sentence, still legible in forced-colors-768."
+  },
+  {
+   "requirement": "Design intent: the editing commands are one toolbar",
+   "verdict": "met",
+   "evidence": "Seven buttons sit in one role=toolbar row labelled 'Edit steps' (wrapping to three rows at 320); the missing arrow-key movement is declared."
+  },
+  {
+   "requirement": "Design intent: the saved state is always in view",
+   "verdict": "declared missing",
+   "evidence": "The saved-state lozenge sits in a band at the top of the page and stickiness cannot be seen in full-page captures; NOTES.md admits it may scroll away on a phone."
+  },
+  {
+   "requirement": "Design intent: on a phone at 200% text size, step text still wraps as whole words",
+   "verdict": "met",
+   "evidence": "text200-320 for chosen-decision and broken show titles, details and path labels breaking only between words, and overflowX is 0."
+  },
+  {
+   "requirement": "Page heading from procName",
+   "verdict": "met",
+   "evidence": "h1 bound to procName renders 'Fridge above 8°C' and 'Untitled procedure'."
+  },
+  {
+   "requirement": "Sentence savedState with tone savedTone",
+   "verdict": "met",
+   "evidence": "Sentence lozenge with data-state bound to savedTone shows tick/green, '!'/amber, '?'/blue and cross/red across the states."
+  },
+  {
+   "requirement": "Sentence issueSummary with tone issueTone, needing attention in more than colour while hasIssues",
+   "verdict": "met",
+   "evidence": "In broken the summary is a red-bordered lozenge with a cross glyph, and the glyph and border remain in forced colours."
+  },
+  {
+   "requirement": "'Publish procedure' (proc:publish), unavailable while publishBlocked, with publishReason",
+   "verdict": "met",
+   "evidence": "Primary button has data-event proc:publish and data-bind-disabled publishBlocked, facts list it disabled in the blocked states, and the reason paragraph is linked by aria-describedby."
+  },
+  {
+   "requirement": "Toolbar named 'Edit steps' with Add step, Move earlier, Move later, Duplicate step, Delete step, Undo, Redo and their events and blocked keys",
+   "verdict": "met",
+   "evidence": "All seven buttons carry the right proc: events and disabled bindings, and the disabled sets in facts.json match each state."
+  },
+  {
+   "requirement": "While hasSteps: one step per item in order with stNumber, stKind, stTitle, stDetail, stWho",
+   "verdict": "met",
+   "evidence": "Nine cards render in order with number, kind, title, detail and who in every state that has steps."
+  },
+  {
+   "requirement": "While stOnPath the step shows stPathLabel",
+   "verdict": "met",
+   "evidence": "Steps 4 to 7 show bold 'Path: under 2 hours', 'Path: 2 to 4 hours' and 'Path: over 4 hours, or not known' (sitting on a branch is judged in the design-intent row)."
+  },
+  {
+   "requirement": "stThen, or while stBranches the ways forward stPathA, stPathB and, while stHasThird, stPathC",
+   "verdict": "met",
+   "evidence": "Normal steps show stThen; the decision shows three fork boxes in chosen-decision and two in broken where stHasThird is false."
+  },
+  {
+   "requirement": "Choosing a step sends proc:choose; the stSelected one is exposed as current and looks chosen",
+   "verdict": "met",
+   "evidence": "The title button has data-event proc:choose and data-bind-aria-current stSelected, and facts show aria-current=true only on the selected step."
+  },
+  {
+   "requirement": "While stBroken the step shows stProblem",
+   "verdict": "met",
+   "evidence": "Broken shows 'The answer \"Over 4 hours, or not known\" does not lead to a step.' on step 3 and 'No step leads here.' on step 7."
+  },
+  {
+   "requirement": "While noSteps: 'This procedure has no steps yet.' and 'Add the first step' (proc:add)",
+   "verdict": "met",
+   "evidence": "no-steps renders a dashed empty-state box with that heading and a button bound to proc:add."
+  },
+  {
+   "requirement": "While nothingChosen: 'Choose a step to change it.'",
+   "verdict": "met",
+   "evidence": "The sentence appears in the settings pane in idle and no-steps."
+  },
+  {
+   "requirement": "While stepChosen: a form (proc:save) headed eHeading",
+   "verdict": "met",
+   "evidence": "form has data-event proc:save and an h2 bound to eHeading ('Step 3 settings', 'Step 6 settings', 'Step 7 settings')."
+  },
+  {
+   "requirement": "'Title (required)' (eTitle; invalid while eTitleInvalid, message eTitleError)",
+   "verdict": "met",
+   "evidence": "Labelled text input bound to eTitle; chosen-changed-invalid shows a red start border, a '!' mark and 'Enter a title for this step.', and facts list step-title as invalid."
+  },
+  {
+   "requirement": "'Kind', a choice from eKinds (ekLabel, ekSelected)",
+   "verdict": "met",
+   "evidence": "A select with options from eKinds using data-bind-selected shows Decision, Wait or Action correctly."
+  },
+  {
+   "requirement": "'Instructions' (eInstructions), multi-line",
+   "verdict": "met",
+   "evidence": "A four-row textarea bound to eInstructions shows the instruction text."
+  },
+  {
+   "requirement": "'Who does it', from eRoles (erLabel, erSelected)",
+   "verdict": "met",
+   "evidence": "A select from eRoles shows 'Shift supervisor' or 'Head chef' as selected."
+  },
+  {
+   "requirement": "Only while eIsWait: 'Wait for' (eWait), a number followed by 'minutes' (invalid while eWaitInvalid, message eWaitError)",
+   "verdict": "met",
+   "evidence": "The field appears only for the Wait step with a 'minutes' affix, and the invalid state shows the mark and 'Enter a whole number of minutes from 1 to 480.'; it is a text input with inputmode numeric, as NOTES.md says."
+  },
+  {
+   "requirement": "Only while eIsDecision: 'Answers', one line per ePaths item (epAnswer, then epTarget) with a distinguishable 'Remove answer' (proc:remove-path), and 'Add answer' (proc:add-path) unavailable while pathsFull",
+   "verdict": "met",
+   "evidence": "chosen-decision shows three answer rows each with a Remove answer button carrying a hidden ': <answer>' suffix, and Add answer is disabled; the button drops under its text and the rows have bullets."
+  },
+  {
+   "requirement": "Checkbox 'A manager must sign this step off' (eSignOff)",
+   "verdict": "met",
+   "evidence": "forma-checkbox bound to eSignOff is checked in broken and chosen-changed-invalid and unchecked elsewhere, matching facts."
+  },
+  {
+   "requirement": "'Save step' and 'Discard changes' (proc:discard), both unavailable while unchanged",
+   "verdict": "met",
+   "evidence": "Both buttons bind disabled to unchanged and are listed disabled in broken and chosen-decision; Discard carries proc:discard and Save submits the form."
+  },
+  {
+   "requirement": "While saving, 'Save step' is unavailable and says 'Saving'",
+   "verdict": "declared missing",
+   "evidence": "In saving the button still reads 'Save step' with a spinner at full colour and only aria-disabled, with a separate 'Saving' text beside it; NOTES.md declares both gaps."
+  },
+  {
+   "requirement": "While saveFailed: saveFailedMessage as an error",
+   "verdict": "met",
+   "evidence": "save-failed shows a '!' validation message with role=alert above the form buttons."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "A paragraph with role=status and aria-live=polite is bound to announcement and shows 'Saving step 6.' and 'Step 6 was not saved.'"
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "All visible text comes from the brief or the state data; the added names (Skip to main content, Saved state, Steps, Ways forward, Step settings, the hidden remove suffix and the title) are listed in NOTES.md."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "The page is orderly and consistent at 1280 and 768: a clear rail of step cards, a readable fork and a clean form with good invalid and failed states. It has no page gutter at any width, so headings, buttons, markers and fields sit hard against the viewport edges, and the procedure still looks like a flat list of similar cards because branches and the rejoin are not drawn. At 200% text on a phone the rail vanishes and cards lose their padding, and the answers list shows bullets with misplaced buttons."
+ },
+ "defectsSeen": [
+  "All states, 320/768/1280: no page gutter; heading, lozenges, buttons and timeline markers touch the left viewport edge and the form fields and step cards touch the right edge.",
+  "chosen-decision and broken, text200-320: the timeline rail is gone and each marker floats alone above its card, so steps no longer look connected; card padding collapses and the number and kind text touch the card edges.",
+  "broken, text200-320: the issue-summary lozenge and the step 3 problem lozenge wrap to four or five lines inside a pill outline, and the first and last lines ('2 problems', '7', 'The answer', 'step.') touch or cross the rounded border.",
+  "chosen-decision, 320/768/1280: the Answers list shows default bullet markers, and each 'Remove answer' button drops onto its own line under the text with uneven spacing before the next bullet.",
+  "saving, 320 and 1280: 'Save step' keeps full primary colour with a spinner and does not look unavailable; at 320 the 'Saving' text falls onto a separate line under the buttons.",
+  "All states with steps, 320 and text200-320: multi-line step titles are centred inside a bordered button box while all other card text is left-aligned.",
+  "All states with steps, 320/1280: the kind label is very small monospace text in the card corner and is the only cue to step kind; step detail text is pale grey on the beige ground.",
+  "idle and chosen-decision, 1280: empty publishReason and announcement paragraphs leave a blank gap between 'Publish procedure' and the toolbar; the decision card also has an empty stThen gap above the fork.",
+  "chosen-decision and broken, 320 and forced-colors-768: the title input cuts off its value ('How long has the food been abo', 'Throw the food away and recor').",
+  "All chosen states, 320: the settings form comes after all nine steps, far from the chosen step.",
+  "No horizontal overflow: overflowX is 0 in every state and variant, so nothing scrolls sideways."
+ ],
+ "substitutions": [
+  {
+   "wanted": "Steps on a branch grouped so they look like they belong to their way, with the ways visibly rejoining",
+   "used": "One flat forma-timeline with a bold 'Path: ...' text line on branch steps and a forma-fork of answer boxes inside the decision card",
+   "declared": true
+  },
+  {
+   "wanted": "Step kind told apart by a non-colour visual cue",
+   "used": "The kind word alone as small text in the timeline meta row, with identical markers",
+   "declared": true
+  },
+  {
+   "wanted": "'Save step' unavailable and labelled 'Saving' while saving",
+   "used": "Unchanged 'Save step' label with aria-busy spinner and aria-disabled, plus a separate 'Saving' status text",
+   "declared": true
+  },
+  {
+   "wanted": "One toolbar for the editing commands",
+   "used": "forma-command-group with role=toolbar on its button row and no arrow-key movement",
+   "declared": true
+  },
+  {
+   "wanted": "Saved state always in view",
+   "used": "A forma-landmark-region band at the top of the page that may not stay in view on a phone",
+   "declared": true
+  },
+  {
+   "wanted": "'Wait for' as a number field followed by 'minutes'",
+   "used": "A text input with inputmode=numeric and a visible 'minutes' affix",
+   "declared": true
+  },
+  {
+   "wanted": "Answers as one line per answer with its Remove answer control",
+   "used": "A bulleted list of static text in a forma-cluster where the button wraps under the text",
+   "declared": false
+  },
+  {
+   "wanted": "A step that can be chosen",
+   "used": "Only the step title is a button, inside the card's h3, with aria-current on both the list item and the button",
+   "declared": true
+  },
+  {
+   "wanted": "A polite live region",
+   "used": "A visible paragraph with role=status under the publish reason",
+   "declared": true
+  }
+ ]
+}

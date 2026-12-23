@@ -1,0 +1,42 @@
+{
+  "summary": "0 invoices match",
+  "query": "zeta works",
+  "states": [
+    {
+      "stId": "all",
+      "stLabel": "All",
+      "stSelected": true
+    },
+    {
+      "stId": "awaiting",
+      "stLabel": "Awaiting approval",
+      "stSelected": false
+    },
+    {
+      "stId": "overdue",
+      "stLabel": "Overdue",
+      "stSelected": false
+    },
+    {
+      "stId": "disputed",
+      "stLabel": "Disputed",
+      "stSelected": false
+    }
+  ],
+  "noneSelected": true,
+  "selectionSummary": "No invoices selected",
+  "allSelected": false,
+  "sortSupplier": "none",
+  "sortDue": "ascending",
+  "sortAmount": "none",
+  "loading": false,
+  "failed": false,
+  "failureMessage": "",
+  "empty": true,
+  "ready": false,
+  "rows": [],
+  "pageSummary": "Showing 0 of 0",
+  "atFirstPage": true,
+  "atLastPage": true,
+  "announcement": ""
+}

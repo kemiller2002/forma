@@ -1,0 +1,95 @@
+{
+  "network": "Calder Valley Buses",
+  "periodLabel": "Friday 25 December 2026",
+  "periods": [
+    {
+      "peId": "today",
+      "peLabel": "Today",
+      "peSelected": true
+    },
+    {
+      "peId": "week",
+      "peLabel": "Last 7 days",
+      "peSelected": false
+    },
+    {
+      "peId": "four",
+      "peLabel": "Last 4 weeks",
+      "peSelected": false
+    }
+  ],
+  "loading": false,
+  "failed": false,
+  "failureMessage": "",
+  "ready": true,
+  "stale": false,
+  "staleMessage": "",
+  "updated": "Figures up to today, 16:00",
+  "refreshing": false,
+  "kpis": [
+    {
+      "kId": "k1",
+      "kLabel": "On time",
+      "kAvailable": false,
+      "kUnavailable": true,
+      "kValue": "",
+      "kUnit": "",
+      "kChange": "",
+      "kDirection": "",
+      "kStatus": "",
+      "kTone": "unknown",
+      "kReason": "No journeys were timetabled."
+    },
+    {
+      "kId": "k2",
+      "kLabel": "Journeys run",
+      "kAvailable": true,
+      "kUnavailable": false,
+      "kValue": "0",
+      "kUnit": "of 0",
+      "kChange": "",
+      "kDirection": "no change",
+      "kStatus": "No target set",
+      "kTone": "unknown",
+      "kReason": ""
+    },
+    {
+      "kId": "k3",
+      "kLabel": "Average delay",
+      "kAvailable": false,
+      "kUnavailable": true,
+      "kValue": "",
+      "kUnit": "",
+      "kChange": "",
+      "kDirection": "",
+      "kStatus": "",
+      "kTone": "unknown",
+      "kReason": "No journeys were timetabled."
+    },
+    {
+      "kId": "k4",
+      "kLabel": "Passengers",
+      "kAvailable": true,
+      "kUnavailable": false,
+      "kValue": "0",
+      "kUnit": "boardings",
+      "kChange": "",
+      "kDirection": "no change",
+      "kStatus": "No target set",
+      "kTone": "unknown",
+      "kReason": ""
+    }
+  ],
+  "targetLabel": "Target: 90% of journeys on time",
+  "targetShare": "90",
+  "hasHours": false,
+  "noHours": true,
+  "hours": [],
+  "hasRoutes": false,
+  "noRoutes": true,
+  "routes": [],
+  "hasAlerts": false,
+  "noAlerts": true,
+  "alerts": [],
+  "announcement": ""
+}

@@ -1,0 +1,46 @@
+{
+  "workflowName": "Expense approval",
+  "saveState": "All changes saved",
+  "problemSummary": "No problems",
+  "hasProblems": false,
+  "cannotPublish": true,
+  "publishReason": "Add at least one step before publishing.",
+  "empty": true,
+  "hasNodes": false,
+  "nodes": [],
+  "cannotMoveUp": true,
+  "cannotMoveDown": true,
+  "cannotDelete": true,
+  "cannotUndo": true,
+  "cannotRedo": true,
+  "hasSelection": false,
+  "noSelection": true,
+  "kinds": [
+    {
+      "kdId": "Trigger",
+      "kdLabel": "Trigger"
+    },
+    {
+      "kdId": "Condition",
+      "kdLabel": "Condition"
+    },
+    {
+      "kdId": "Action",
+      "kdLabel": "Action"
+    },
+    {
+      "kdId": "End",
+      "kdLabel": "End"
+    }
+  ],
+  "sName": "",
+  "sKind": "",
+  "sAssignee": "",
+  "sWait": "",
+  "sNotify": false,
+  "sNameInvalid": false,
+  "sNameError": "",
+  "dirty": false,
+  "clean": true,
+  "announcement": ""
+}

@@ -113,6 +113,7 @@ export default {
     ],
     hooks: {
       "forma-grid": "Auto-fit grid of equal columns sized by a minimum track width.",
+      "role": "`role=\"list\"` on a `ul` or `ol` that carries this class: the list is a layout, so it shows no markers, margin or indent, and the role keeps its list semantics. Without the role a list keeps its markers.",
       "data-density": "Density posture on the grid. relaxed = 1.5rem, standard = 1rem, compact and analytical = 0.5rem gap. Overrides `--forma-grid-gap`.",
       "--forma-grid-min": "Minimum track width before a column is dropped. Default 16rem. Clamped to 100% of the container.",
       "--forma-grid-gap": "Gap between rows and columns. Default `--forma-primitive-spacing-4` (1rem)."

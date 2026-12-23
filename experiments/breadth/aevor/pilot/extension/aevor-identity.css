@@ -1,0 +1,15 @@
+/* Aevor identity: the wordmark, emblem and print-style rules of Aevor Virtual.
+   Copied from src/kernel/aevor.css at aevor-virtual 4807a28 (the rules for these nine classes only),
+   with Aevor's own spacing and size tokens written as their values so the sheet stands alone.
+   It styles only the classes its manifest declares and reads Forma's colour and font tokens. */
+.aevor-wordmark { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding-block: 1.5rem; color: var(--forma-color-text-heading); text-align: center; }
+.aevor-wordmark__name { font-family: var(--forma-primitive-font-family-display); font-size: 2.25rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; line-height: 1; }
+.aevor-wordmark__sub { font-size: 0.875rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--forma-color-accent-primary); }
+.aevor-rule { inline-size: 100%; block-size: 7px; border-block: 1px solid var(--forma-color-accent-primary); position: relative; }
+.aevor-rule::after { content: ""; position: absolute; inset-inline: 0; inset-block-start: 1px; border-block-start: 1px solid var(--forma-color-accent-primary); }
+.aevor-emblem { inline-size: 2.25rem; block-size: 2.25rem; color: var(--forma-color-accent-primary); flex: none; }
+.aevor-wordmark .aevor-emblem { inline-size: 4rem; block-size: 4rem; }
+.aevor-emblem--pack { object-fit: contain; }
+.aevor-frame { inline-size: 100%; block-size: 1rem; object-fit: fill; display: block; }
+.aevor-art { inline-size: 100%; max-block-size: 7.5rem; object-fit: contain; display: block; }
+.aevor-slot { display: contents; }

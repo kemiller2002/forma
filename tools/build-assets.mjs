@@ -1,11 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { buildIcons } from "./icons/build.mjs";
+import { withRegionQueries } from "./region-queries.mjs";
 
 fs.mkdirSync("dist/patterns", { recursive: true });
 
+// Every plain viewport-width block gains a twin that reads the enclosing layout region (tools/region-queries.mjs).
 for (const file of ["foundations.css", "components.css", "assessment.css", "skins.css"]) {
-  fs.copyFileSync(path.join("src/styles", file), path.join("dist", file));
+  fs.writeFileSync(path.join("dist", file), withRegionQueries(fs.readFileSync(path.join("src/styles", file), "utf8")));
 }
 
 for (const file of fs.readdirSync("patterns")) {
@@ -13,6 +15,11 @@ for (const file of fs.readdirSync("patterns")) {
     fs.copyFileSync(path.join("patterns", file), path.join("dist/patterns", file));
   }
 }
+// Variants: further canonical markup for a component whose one pattern cannot show every declared form.
+fs.mkdirSync("dist/patterns/variants", { recursive: true });
+fs.readdirSync("patterns/variants")
+  .filter(file => file.endsWith(".html"))
+  .forEach(file => fs.copyFileSync(path.join("patterns/variants", file), path.join("dist/patterns/variants", file)));
 
 // Icons are compiled as static SVG and HTML assets; CSS is authored in components.css.
 buildIcons();

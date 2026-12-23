@@ -3,3 +3,19 @@
   <span class="forma-field__description" id="text-field-email-description">We send sign-in links to this address.</span>
   <input id="text-field-email" name="email" type="email" autocomplete="email" aria-describedby="text-field-email-description" required>
 </div>
+
+<!-- Affix: a prefix or suffix joined to the control. The label names the unit; the affix text is hidden from assistive technology. -->
+<div class="forma-field">
+  <label class="forma-field__label" for="text-field-amount">Amount requested, in pounds</label>
+  <div class="forma-field__affix">
+    <span class="forma-field__affix-text" aria-hidden="true">£</span>
+    <input id="text-field-amount" name="amount" inputmode="decimal">
+  </div>
+</div>
+<div class="forma-field">
+  <label class="forma-field__label" for="text-field-lead">Lead time, in days</label>
+  <div class="forma-field__affix">
+    <input id="text-field-lead" name="lead" inputmode="numeric">
+    <span class="forma-field__affix-text" aria-hidden="true">days</span>
+  </div>
+</div>

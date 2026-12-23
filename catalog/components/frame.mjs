@@ -98,8 +98,12 @@ export default {
       { name: "aria-label", on: "list wrapper", values: "string", default: "—", description: "Names a grid of framed images." }
     ],
     hooks: {
+      "aria-current": "On the frame, or on the link or button that directly contains it: any value but `false` draws a 3px outline around the media.",
+      "aria-selected": "On the frame or its direct parent: `true` draws the same outline.",
+      "aria-pressed": "On a button that directly contains the frame: `true` draws the same outline.",
       "forma-frame": "Figure wrapper with zero margin. Declares the ratio variable.",
       "forma-frame__media": "Box with `aspect-ratio: var(--forma-frame-ratio)` and hidden overflow.",
+      "data-forma-size": "Width of the frame: `thumbnail` (5rem), `small` (12rem) or `medium` (20rem), never wider than its column. Without it the frame fills its column. The ratio still comes from `--forma-frame-ratio`.",
       "--forma-frame-ratio": "Aspect ratio of the media box. Default 16 / 9."
     },
     keyboard: [],

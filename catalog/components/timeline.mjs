@@ -137,6 +137,9 @@ export default {
       { name: "datetime", on: "time", values: "ISO date-time", default: "—", description: "Machine-readable event time; the visible text can be relative or abbreviated." }
     ],
     hooks: {
+      "aria-current": "On a `.forma-timeline__item`: any value but `false` marks the current step with a heavier marker and a start border on its content.",
+      "data-forma-kind": "On a `.forma-timeline__item`: the kind of step, shown by the marker's shape. `decision` is a diamond, `wait` a dashed circle, `milestone` a solid square, `check` a hollow square, `start` a filled circle, `end` a double ring; no value is a task, a circle. Letter case does not matter, so a display word such as `Decision` works. Name the kind in the text as well.",
+      "data-forma-done": "On a `.forma-timeline__item`: present with any value but `false` marks a finished step with a filled marker and a tick. Takes a true/false value directly.",
       "forma-timeline": "The ordered list; list styling removed.",
       "forma-timeline__item": "One event: a marker column and a content column, with the connecting rail drawn from `::before` on every item except the last.",
       "forma-timeline__marker": "Decorative hollow circle aligned with the event's first line.",
@@ -168,7 +171,7 @@ export default {
     ]
   },
   responsive: [
-    "No breakpoints: the fixed marker column plus flexible content column works from 320px up.",
+    "The fixed marker column plus flexible content column works from 320px up. A timeline narrower than 20rem of its own width (a narrow column, or 200% text on a phone) keeps the rail with a smaller marker and a tighter gap, and drops the content's box for a top rule, so the text has nearly the whole width.",
     "The meta line wraps; the content block has `min-inline-size: 0`, so long text wraps rather than widening the list.",
     "Grouping by day or period is application markup, for example a heading before each list."
   ],

@@ -95,6 +95,7 @@ export default {
       { name: "data-forma-motion-weight", on: ".forma-segmented", values: "light | standard | heavy", default: "light", description: "Perceived mass of the travelling indicator." }
     ],
     hooks: {
+      "data-forma-variant": "`quiet` on the track: no border or fill; the options are plain text and the chosen one is bold with a rule under it. A light single-choice control for a minimal page.",
       "forma-segmented": "The track: an inline flex row with a functional border, secondary surface and a 2px inner gap. Also the anchor scope and host of the travelling indicator (`::before`).",
       "forma-segment": "One option: a label containing the radio and a text span. At least 44px tall; filled with the inverse surface when its radio is checked.",
       "data-forma-motion-weight": "Presentation-only perceived mass for the selection indicator: light (default for this control), standard or heavy. Never encodes importance or preference."

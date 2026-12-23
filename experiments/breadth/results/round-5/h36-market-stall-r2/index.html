@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply for a market pitch</title>
+<link rel="stylesheet" href="assets/forma/forma-all.css">
+<link rel="stylesheet" href="assets/theme/echelon.css">
+<link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+<link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+<div class="forma-app-shell">
+<a class="forma-skip-link" href="#main">Skip to main content</a><main class="forma-app-shell__main" id="main" tabindex="-1">
+<div class="forma-stack">
+  <h1>Apply for a market pitch</h1>
+  <p data-text="marketLine"></p>
+
+  <section class="forma-wizard" aria-label="Your application">
+    <header class="forma-wizard__header">
+      <div><span class="forma-wizard__position" data-text="stepLabel"></span></div>
+    </header>
+    <ol class="forma-wizard__steps" data-forma-narrow="list" aria-label="Application steps">
+      <template data-each="steps" data-key="sId">
+        <li data-bind-data-forma-done="sDone" data-bind-aria-current="sCurrent">
+          <span data-text="sNumber"></span>
+          <div><span data-text="sLabel"></span> <span class="forma-status-lozenge" data-forma-variant="plain" data-bind-data-state="sTone" data-text="sStateWord"></span></div>
+        </li>
+      </template>
+    </ol>
+    <div class="forma-wizard__body forma-stack">
+
+      <template data-if="hasErrors">
+          <div class="forma-validation-summary" role="alert" tabindex="-1" aria-labelledby="error-summary-title">
+            <div class="forma-validation-summary__icon" aria-hidden="true">!</div>
+            <div>
+              <h2 class="forma-validation-summary__title" id="error-summary-title">There is a problem</h2>
+              <p data-text="errorSummaryIntro"></p>
+              <ul class="forma-validation-summary__list">
+                <template data-each="errors" data-key="erId">
+                  <li><a data-bind-href="erHref" data-text="erMessage"></a></li>
+                </template>
+              </ul>
+            </div>
+          </div>
+      </template>
+
+      <template data-if="stepYou">
+        <form class="forma-form" novalidate aria-labelledby="you-title" data-event="stall:you">
+          <h2 id="you-title">About you</h2>
+          <div class="forma-field">
+            <label class="forma-field__label" for="fullName">Full name (required)</label>
+            <input type="text" id="fullName" name="fullName" required autocomplete="name" data-bind-value="fullName" data-bind-aria-invalid="fullNameInvalid" aria-describedby="fullName-error">
+            <template data-if="fullNameInvalid"><p class="forma-validation-message" id="fullName-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="fullNameError"></span></p></template>
+          </div>
+          <div class="forma-field">
+            <label class="forma-field__label" for="email">Email (required)</label>
+            <input type="email" id="email" name="email" required autocomplete="email" data-bind-value="email" data-bind-aria-invalid="emailInvalid" aria-describedby="email-error">
+            <template data-if="emailInvalid"><p class="forma-validation-message" id="email-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="emailError"></span></p></template>
+          </div>
+          <div class="forma-field">
+            <label class="forma-field__label" for="phone">Phone (optional)</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" data-bind-value="phone">
+          </div>
+          <div class="forma-actions"><button type="submit" data-forma-variant="primary">Continue</button></div>
+        </form>
+      </template>
+
+      <template data-if="stepGoods">
+        <form class="forma-form" novalidate aria-labelledby="goods-title" data-event="stall:goods">
+          <h2 id="goods-title">What you sell</h2>
+            <fieldset class="forma-choice-group" id="goods" tabindex="-1" data-bind-aria-invalid="goodsInvalid" aria-describedby="goods-error">
+              <legend class="forma-choice-group__legend">What will you sell? (required)</legend>
+              <template data-each="goods" data-key="gdId">
+                <label class="forma-choice">
+                  <input type="radio" name="kind" required data-bind-value="gdId" data-bind-checked="gdSelected" data-event="stall:kind">
+                  <span class="forma-choice__content">
+                    <strong data-text="gdLabel"></strong>
+                    <span data-text="gdHint"></span>
+                  </span>
+                </label>
+              </template>
+              <template data-if="goodsInvalid"><p class="forma-validation-message" id="goods-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="goodsError"></span></p></template>
+            </fieldset>
+          <template data-if="sellsFood">
+            <div class="forma-field">
+            <label class="forma-field__label" for="hygiene">Food business registration number (required)</label>
+            <input type="text" id="hygiene" name="hygiene" required data-bind-value="hygiene" data-bind-aria-invalid="hygieneInvalid" aria-describedby="hygiene-error">
+            <template data-if="hygieneInvalid"><p class="forma-validation-message" id="hygiene-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="hygieneError"></span></p></template>
+          </div>
+          </template>
+            <fieldset class="forma-binary-choice" id="power" tabindex="-1" data-bind-aria-invalid="powerInvalid" aria-describedby="power-error">
+              <legend class="forma-binary-choice__legend">Do you need electricity? (required)</legend>
+              <div class="forma-binary-choice__options">
+                <label class="forma-binary-option">
+                  <input type="radio" name="power" value="yes" required data-bind-checked="power" data-event="stall:power">
+                  <span>Yes</span>
+                </label>
+                <label class="forma-binary-option">
+                  <input type="radio" name="power" value="no" data-bind-checked="noPower" data-event="stall:power">
+                  <span>No</span>
+                </label>
+              </div>
+              <template data-if="powerInvalid"><p class="forma-validation-message" id="power-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="powerError"></span></p></template>
+            </fieldset>
+          <template data-if="power">
+            <div class="forma-field">
+              <label class="forma-field__label" for="load">Total load (required)</label>
+              <div class="forma-field__affix">
+                <input type="text" inputmode="numeric" id="load" name="load" required data-bind-value="load" data-bind-aria-invalid="loadInvalid" aria-describedby="load-unit load-error">
+                <span class="forma-field__affix-text" id="load-unit" aria-hidden="true">watts</span>
+              </div>
+              <template data-if="loadInvalid"><p class="forma-validation-message" id="load-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="loadError"></span></p></template>
+            </div>
+          </template>
+          <div class="forma-actions"><button type="button" data-event="stall:back">Back</button><button type="submit" data-forma-variant="primary">Continue</button></div>
+        </form>
+      </template>
+
+      <template data-if="stepPitch">
+        <form class="forma-form" novalidate aria-labelledby="pitch-title" data-event="stall:pitch">
+          <h2 id="pitch-title">Your pitch</h2>
+          <div class="forma-field">
+            <label class="forma-field__label" for="size">Pitch size (required)</label>
+            <span class="forma-select">
+              <select class="forma-select__input" id="size" name="size" required data-bind-aria-invalid="sizeInvalid" aria-describedby="size-error">
+                <template data-each="sizes" data-key="szId">
+                  <option data-bind-value="szId" data-bind-selected="szSelected" data-text="szLabel"></option>
+                </template>
+              </select>
+              <span class="forma-select__indicator" aria-hidden="true"></span>
+            </span>
+            <template data-if="sizeInvalid"><p class="forma-validation-message" id="size-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="sizeError"></span></p></template>
+          </div>
+            <fieldset class="forma-binary-choice" id="vehicle" tabindex="-1" data-bind-aria-invalid="vehicleInvalid" aria-describedby="vehicle-error">
+              <legend class="forma-binary-choice__legend">Will you bring a vehicle onto the square? (required)</legend>
+              <div class="forma-binary-choice__options">
+                <label class="forma-binary-option">
+                  <input type="radio" name="vehicle" value="yes" required data-bind-checked="vehicle" data-event="stall:vehicle">
+                  <span>Yes</span>
+                </label>
+                <label class="forma-binary-option">
+                  <input type="radio" name="vehicle" value="no" data-bind-checked="noVehicle" data-event="stall:vehicle">
+                  <span>No</span>
+                </label>
+              </div>
+              <template data-if="vehicleInvalid"><p class="forma-validation-message" id="vehicle-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="vehicleError"></span></p></template>
+            </fieldset>
+          <template data-if="vehicle">
+            <div class="forma-field">
+              <label class="forma-field__label" for="vehicleDetail">Vehicle and registration (required)</label>
+              <textarea id="vehicleDetail" name="vehicleDetail" rows="4" required data-bind-value="vehicleDetail" data-bind-aria-invalid="vehicleDetailInvalid" aria-describedby="vehicleDetail-error"></textarea>
+              <template data-if="vehicleDetailInvalid"><p class="forma-validation-message" id="vehicleDetail-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="vehicleDetailError"></span></p></template>
+            </div>
+          </template>
+          <div class="forma-actions"><button type="button" data-event="stall:back">Back</button><button type="submit" data-forma-variant="primary">Continue</button></div>
+        </form>
+      </template>
+
+      <template data-if="stepCheck">
+        <form class="forma-form" novalidate aria-labelledby="check-title" data-event="stall:send" data-bind-aria-busy="sending">
+          <h2 id="check-title">Check and send</h2>
+          <section class="forma-stack" aria-labelledby="check-you-title">
+            <h3 id="check-you-title">About you</h3>
+              <dl class="forma-key-value-list">
+                <template data-each="youAnswers" data-key="anId">
+                  <div><dt data-text="anLabel"></dt><dd data-text="anValue"></dd></div>
+                </template>
+              </dl>
+            <div class="forma-actions"><button type="button" data-event="stall:edit-you">Change about you</button></div>
+          </section>
+          <section class="forma-stack" aria-labelledby="check-goods-title">
+            <h3 id="check-goods-title">What you sell</h3>
+              <dl class="forma-key-value-list">
+                <template data-each="goodsAnswers" data-key="anId">
+                  <div><dt data-text="anLabel"></dt><dd data-text="anValue"></dd></div>
+                </template>
+              </dl>
+            <div class="forma-actions"><button type="button" data-event="stall:edit-goods">Change what you sell</button></div>
+          </section>
+          <section class="forma-stack" aria-labelledby="check-pitch-title">
+            <h3 id="check-pitch-title">Your pitch</h3>
+              <dl class="forma-key-value-list">
+                <template data-each="pitchAnswers" data-key="anId">
+                  <div><dt data-text="anLabel"></dt><dd data-text="anValue"></dd></div>
+                </template>
+              </dl>
+            <div class="forma-actions"><button type="button" data-event="stall:edit-pitch">Change your pitch</button></div>
+          </section>
+            <section class="forma-surface forma-stack" aria-labelledby="first-look-title">
+              <h3 id="first-look-title">Our first look</h3>
+              <p><span class="forma-status-lozenge" data-bind-data-state="checkTone" data-text="checkWord"></span></p>
+              <p data-text="checkNote"></p>
+                <p class="forma-price" data-forma-size="large"><span class="forma-price__unit">Fee for the season</span> <span class="forma-price__amount" data-text="fee"></span></p>
+            </section>
+          <div>
+              <label class="forma-checkbox">
+                <input class="forma-checkbox__input" type="checkbox" id="declared" name="declared" required data-bind-checked="declared" data-bind-aria-invalid="declaredInvalid" aria-describedby="declared-error">
+                <span class="forma-checkbox__box" aria-hidden="true"></span>
+                <span class="forma-checkbox__text">
+                  <span class="forma-checkbox__label">These answers are true, and I hold public liability insurance.</span>
+                </span>
+              </label>
+            <template data-if="declaredInvalid"><p class="forma-validation-message" id="declared-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="declaredError"></span></p></template>
+          </div>
+          <template data-if="sendFailed">
+            <p class="forma-validation-message" role="alert"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="sendFailedMessage"></span></p>
+          </template>
+          <div class="forma-actions"><button type="button" data-event="stall:back">Back</button><button type="submit" data-forma-variant="primary" data-text="sendLabel" data-bind-disabled="sending"></button></div>
+        </form>
+      </template>
+
+      <template data-if="sent">
+        <section class="forma-stack" aria-labelledby="sent-title">
+          <h2 id="sent-title">Application sent</h2>
+            <dl class="forma-key-value-list">
+              <div><dt>Reference</dt><dd data-text="reference"></dd></div>
+            </dl>
+          <p data-text="sentMessage"></p>
+          <div class="forma-actions"><button type="button" data-event="stall:restart">Start another application</button></div>
+        </section>
+      </template>
+
+    </div>
+  </section>
+
+  <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make the call</title>
+<link rel="stylesheet" href="assets/forma/forma-all.css">
+<link rel="stylesheet" href="assets/theme/echelon.css">
+<link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+<link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+<div class="forma-app-shell">
+  <a class="forma-skip-link" href="#main">Skip to main content</a>
+  <main class="forma-app-shell__main" id="main" tabindex="-1">
+    <div class="forma-stack">
+    <h1 data-text="gameTitle"></h1>
+    <p data-text="ruleLine"></p>
+    <p><strong data-text="turnLabel"></strong></p>
+
+    <template data-if="gameOver">
+      <section class="forma-stack" aria-labelledby="over-title">
+        <div class="forma-alert" role="status" data-bind-data-state="overTone">
+          <template data-if="youWon"><div class="forma-alert__icon" aria-hidden="true">✓</div></template>
+          <template data-if="youLost"><div class="forma-alert__icon" aria-hidden="true">×</div></template>
+          <div>
+            <h2 class="forma-alert__title" id="over-title" data-text="overMessage"></h2>
+            <p data-text="finalScore"></p>
+          </div>
+          <button type="button" data-forma-variant="primary" data-event="call:again">Play again</button>
+        </div>
+      <ul class="forma-tile-row" data-forma-size="large" data-forma-pressed="lift" role="list" aria-label="Tiles">
+        <template data-each="tiles" data-key="tlId">
+          <li><button type="button" class="forma-tile" data-forma-face="text" data-bind-data-forma-taken="tlHeld" disabled><span class="forma-visually-hidden" data-text="tlName"></span><span class="forma-tile__face" data-text="tlNumber"></span><span class="forma-tile__label" data-text="tlState"></span></button></li>
+        </template>
+      </ul>
+      </section>
+    </template>
+
+    <template data-if="inPlay">
+      <section class="forma-stack" aria-labelledby="call-title">
+        <article class="forma-metric-card">
+          <div class="forma-metric-card__label"><h2 id="call-title">The call</h2></div>
+          <div class="forma-metric-card__value" data-text="callNumber"></div>
+          <div class="forma-metric-card__context" data-text="callNote"></div>
+        </article>
+      <ul class="forma-tile-row" data-forma-size="large" data-forma-pressed="lift" role="list" aria-label="Tiles">
+        <template data-each="tiles" data-key="tlId">
+          <li>
+            <template data-if="tlMine">
+              <button type="button" class="forma-tile" data-forma-face="text" disabled><span class="forma-visually-hidden" data-text="tlName"></span><span class="forma-tile__face" data-text="tlNumber"></span><span class="forma-tile__label" data-text="tlState"></span></button>
+            </template>
+            <template data-if="tlHeld">
+              <button type="button" class="forma-tile" data-forma-face="text" data-forma-taken="true" disabled><span class="forma-visually-hidden" data-text="tlName"></span><span class="forma-tile__face" data-text="tlNumber"></span><span class="forma-tile__label" data-text="tlState"></span></button>
+            </template>
+            <template data-if="tlOut">
+              <button type="button" class="forma-tile" data-forma-face="text" disabled><span class="forma-visually-hidden" data-text="tlName"></span><span class="forma-tile__face" data-text="tlNumber"></span><span class="forma-tile__label" data-text="tlState"></span></button>
+            </template>
+            <div data-bind-hidden="tlMine"><div data-bind-hidden="tlHeld">
+              <button type="button" class="forma-tile" data-forma-face="text" data-event="call:pick" data-bind-aria-pressed="tlPicked" data-bind-disabled="tlBlocked" data-bind-hidden="tlOut"><span class="forma-visually-hidden" data-text="tlName"></span><span class="forma-tile__face" data-text="tlNumber"></span><span class="forma-tile__label" data-text="tlState"></span></button>
+            </div></div>
+          </li>
+        </template>
+      </ul>
+        <p><span class="forma-status-lozenge" data-forma-variant="sentence" data-bind-data-state="pickTone" data-text="pickSummary"></span></p>
+        <p id="left-label">Tiles left: <span data-text="leftLabel"></span></p>
+        <meter class="forma-meter" min="0" max="100" data-bind-value="leftShare" aria-labelledby="left-label" data-text="leftLabel"></meter>
+        <template data-if="yourTurn">
+          <div class="forma-stack">
+            <div class="forma-actions">
+              <button type="button" data-forma-variant="primary" data-event="call:keep" data-bind-disabled="keepBlocked" aria-describedby="keep-reason">Keep tiles</button>
+              <button type="button" data-event="call:clear" data-bind-disabled="nonePicked">Put all back</button>
+              <button type="button" data-event="call:pass">Pass</button>
+            </div>
+            <p id="keep-reason" data-text="keepReason"></p>
+          </div>
+        </template>
+        <template data-if="waiting">
+          <p data-text="waitingMessage"></p>
+        </template>
+        <div class="forma-actions">
+          <button type="button" data-event="call:hint" data-bind-aria-pressed="hintOn">Hint</button>
+        </div>
+        <template data-if="hintOn">
+          <p data-text="hintText"></p>
+        </template>
+      </section>
+    </template>
+
+    <section class="forma-section" aria-labelledby="scores-title">
+      <h2 id="scores-title">Scores</h2>
+      <div class="forma-table-region" role="region" aria-labelledby="scores-title" tabindex="0">
+        <table class="forma-table">
+          <thead>
+            <tr>
+              <th scope="col">Player</th>
+              <th scope="col" data-forma-align="end">Tiles held</th>
+              <th scope="col" data-forma-align="end">Points</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template data-each="players" data-key="plId">
+              <tr data-bind-aria-current="plTurn">
+                <th scope="row"><span data-text="plName"></span>
+                  <template data-if="plTurn"><span class="forma-status-lozenge" data-forma-variant="sentence" data-state="ok">Playing now</span></template>
+                  <small data-text="plLastMove"></small></th>
+                <td data-forma-align="end" data-forma-cell="keep" data-text="plTiles"></td>
+                <td data-forma-align="end" data-forma-cell="keep" data-text="plPoints"></td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="forma-section" aria-labelledby="moves-title">
+      <h2 id="moves-title">Moves</h2>
+      <template data-if="noMoves"><p>No moves yet.</p></template>
+      <ul aria-labelledby="moves-title">
+        <template data-each="moves" data-key="mvId"><li data-text="mvText"></li></template>
+      </ul>
+    </section>
+
+    <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+    </div>
+  </main>
+</div>
+</body>
+</html>

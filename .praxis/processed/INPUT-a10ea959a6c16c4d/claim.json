@@ -1,0 +1,42 @@
+{
+  "schema": "praxis.inbox-claim/1",
+  "claimId": "INPUT-a10ea959a6c16c4d",
+  "state": "completed",
+  "source": {
+    "path": ".praxis/inbox/documents/2026-12-19-VE-DBC-certification-taxonomy.md",
+    "fileName": "2026-12-19-VE-DBC-certification-taxonomy.md",
+    "sha256": "299196937927fb7d0cfaec43c2de714cabd8d5b1c7d31e7e3f6c35405660daa3",
+    "size": 4711
+  },
+  "claimedAt": "2026-12-22T12:37:02.037Z",
+  "claimant": {
+    "kind": "agent",
+    "id": "anthropic/claude-code",
+    "provider": "anthropic",
+    "model": "unknown",
+    "runtime": "claude-code"
+  },
+  "executionId": null,
+  "derivations": [
+    {
+      "kind": "question",
+      "targetKind": "path",
+      "target": "experiments/breadth/FCR-R117-R124-RECONCILIATION.md",
+      "summary": "VE-DBC-FORMA-1..5 recorded as open questions with proposed answers; reading (c) of representable approved by owner; nothing sent to Visual Engineering",
+      "locator": null,
+      "recordedAt": "2026-12-22T12:37:24.215Z",
+      "actor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "executionId": null
+    }
+  ],
+  "noDerivationReason": null,
+  "closedAt": "2026-12-22T12:37:48.533Z",
+  "releaseReason": null,
+  "rejectionReason": null
+}

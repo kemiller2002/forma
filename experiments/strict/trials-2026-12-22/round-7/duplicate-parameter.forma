@@ -1,0 +1,4 @@
+<editorial-narrative lang="en" title="First title" title="Second title">
+<narrative-section heading="First heading" heading="Second heading" id="first" id="second"><p>As HTML the first of two attributes counts. <a href="#first">first</a></p></narrative-section>
+<narrative-figure src="lock.svg" src="depth.svg" alt="first alt" alt="second alt" caption="c"></narrative-figure>
+</editorial-narrative>

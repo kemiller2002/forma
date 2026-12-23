@@ -1,0 +1,99 @@
+{
+  "documentTitle": "Master services agreement, draft 4",
+  "pageLabel": "Page 6 of 6",
+  "pageNumber": "6",
+  "firstPage": false,
+  "lastPage": true,
+  "zoomLabel": "200%",
+  "zoomAtMinimum": false,
+  "zoomAtMaximum": true,
+  "pageLoading": false,
+  "pageFailed": false,
+  "pageFailedMessage": "",
+  "pageReady": true,
+  "pageImage": "assets/media/page-6.svg",
+  "pageAlt": "Page 6: signatures",
+  "pages": [
+    {
+      "pgId": "pg1",
+      "pgNumber": "1",
+      "pgThumb": "assets/media/thumb-1.svg",
+      "pgAlt": "Page 1",
+      "pgCurrent": false,
+      "pgComments": "No comments"
+    },
+    {
+      "pgId": "pg2",
+      "pgNumber": "2",
+      "pgThumb": "assets/media/thumb-2.svg",
+      "pgAlt": "Page 2",
+      "pgCurrent": false,
+      "pgComments": "1 comment"
+    },
+    {
+      "pgId": "pg3",
+      "pgNumber": "3",
+      "pgThumb": "assets/media/thumb-3.svg",
+      "pgAlt": "Page 3",
+      "pgCurrent": false,
+      "pgComments": "3 comments"
+    },
+    {
+      "pgId": "pg4",
+      "pgNumber": "4",
+      "pgThumb": "assets/media/thumb-4.svg",
+      "pgAlt": "Page 4",
+      "pgCurrent": false,
+      "pgComments": "No comments"
+    },
+    {
+      "pgId": "pg5",
+      "pgNumber": "5",
+      "pgThumb": "assets/media/thumb-5.svg",
+      "pgAlt": "Page 5",
+      "pgCurrent": false,
+      "pgComments": "No comments"
+    },
+    {
+      "pgId": "pg6",
+      "pgNumber": "6",
+      "pgThumb": "assets/media/thumb-6.svg",
+      "pgAlt": "Page 6",
+      "pgCurrent": true,
+      "pgComments": "2 comments"
+    }
+  ],
+  "showResolved": true,
+  "commentSummary": "2 comments on this page, none open",
+  "noComments": false,
+  "annotations": [
+    {
+      "anId": "a1",
+      "anNumber": "1",
+      "anAuthor": "Dana Whitfield",
+      "anTime": "Monday, 11:20",
+      "anQuote": "Signed for and on behalf of the Customer",
+      "anBody": "Name the signatory.",
+      "anResolved": true,
+      "anOpen": false,
+      "anSelected": false
+    },
+    {
+      "anId": "a2",
+      "anNumber": "2",
+      "anAuthor": "Legal review",
+      "anTime": "Monday, 15:02",
+      "anQuote": "Witnessed by",
+      "anBody": "Not needed for this agreement.",
+      "anResolved": true,
+      "anOpen": false,
+      "anSelected": false
+    }
+  ],
+  "commentDraft": "",
+  "commentInvalid": false,
+  "commentError": "",
+  "cannotApprove": false,
+  "approveReason": "",
+  "announcement": ""
+}

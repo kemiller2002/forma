@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="example-orchard" data-forma-type="dense">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tool library catalogue</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/brand/example-orchard.css">
+</head>
+<body>
+    <div class="forma-app-shell" data-forma-density="compact">
+      <a class="forma-skip-link" href="#main">Skip to main content</a>
+      <header class="forma-app-shell__header">
+        <h1 data-text="libraryTitle"></h1>
+        <p data-text="intro"></p>
+      </header>
+      <main class="forma-app-shell__main" id="main" tabindex="-1">
+      <div class="forma-stack" data-density="compact">
+        <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+
+        <section class="forma-surface" aria-labelledby="featured-title" style="--forma-surface-space: 0.75rem">
+          <div class="forma-grid" data-density="compact" style="--forma-grid-min: 18rem">
+            <div class="forma-stack" data-density="compact">
+              <div class="forma-cluster">
+                  <figure class="forma-frame" data-forma-size="thumbnail" style="--forma-frame-ratio: 3 / 2">
+                    <div class="forma-frame__media"><img data-bind-src="fImage" data-bind-alt="fAlt" alt="" width="1200" height="800"></div>
+                  </figure>
+                <h2 id="featured-title" data-text="fName"></h2>
+              </div>
+              <p data-text="fSummary"></p>
+            </div>
+              <dl class="forma-key-value-list">
+                <div><dt>Make</dt><dd data-text="fMake"></dd></div>
+                <div><dt>Loan</dt><dd data-text="fLoan"></dd></div>
+                <div><dt>Deposit</dt><dd data-text="fDeposit"></dd></div>
+                <div><dt>Kept at</dt><dd data-text="fKeptAt"></dd></div>
+              </dl>
+            <div class="forma-cluster">
+              <span class="forma-status-lozenge" data-bind-data-state="fTone" data-text="fStatus"></span>
+              <button type="button" data-forma-variant="primary" data-event="tools:reserve-featured">Reserve this tool</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="forma-stack" data-density="compact" aria-labelledby="tools-title">
+          <h2 id="tools-title">Tools to borrow</h2>
+            <section class="forma-collection-toolbar" aria-label="Tool list controls">
+              <div class="forma-collection-toolbar__controls">
+                <label class="forma-collection-toolbar__view">Category
+                  <select name="category" data-event="tools:category">
+                    <template data-each="categories" data-key="catId">
+                      <option data-bind-value="catId" data-bind-selected="catSelected" data-text="catLabel"></option>
+                    </template>
+                  </select>
+                </label>
+              </div>
+              <p class="forma-collection-toolbar__count" role="status" data-text="listSummary"></p>
+            </section>
+
+            <div class="forma-table-region" role="region" aria-labelledby="tools-title" tabindex="0" data-bind-hidden="noTools">
+              <table class="forma-table" data-forma-narrow="stack">
+                <caption class="forma-visually-hidden">Tools to borrow</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Make</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Kept at</th>
+                    <th scope="col">Loan</th>
+                    <th scope="col">Deposit</th>
+                    <th scope="col">Condition</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Next free</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template data-each="tools" data-key="tlId">
+                    <tr>
+                      <th scope="row" data-label="Name" data-text="tlName"></th>
+                      <td data-label="Make" data-text="tlMake"></td>
+                      <td data-label="Category" data-text="tlCategory"></td>
+                      <td data-label="Kept at" data-text="tlKeptAt"></td>
+                      <td data-label="Loan" data-text="tlLoan"></td>
+                      <td data-label="Deposit" data-text="tlDeposit"></td>
+                      <td data-label="Condition" data-text="tlCondition"></td>
+                      <td data-label="Status"><span class="forma-status-lozenge" data-bind-data-state="tlTone" data-text="tlStatus"></span></td>
+                      <td data-label="Next free" data-text="tlNextFree"></td>
+                      <td data-label="Action">
+                        <template data-if="tlCanReserve">
+                          <button type="button" data-event="tools:reserve">Reserve <span class="forma-visually-hidden" data-text="tlName"></span></button>
+                        </template>
+                        <template data-if="tlCanQueue">
+                          <button type="button" data-event="tools:queue">Join the queue <span class="forma-visually-hidden" data-text="tlName"></span></button>
+                        </template>
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+
+          <template data-if="noTools">
+              <section class="forma-empty-state" aria-labelledby="no-tools-title">
+                <h3 id="no-tools-title">No tools in this category.</h3>
+                <button type="button" data-event="tools:all">Show all tools</button>
+              </section>
+          </template>
+        </section>
+
+        <section class="forma-stack" data-density="compact" aria-labelledby="request-title">
+          <h2 id="request-title">Ask for a tool we do not have</h2>
+            <form class="forma-form" aria-labelledby="request-title" data-event="tools:request" data-bind-hidden="requested" novalidate>
+              <div class="forma-form-row">
+                <div class="forma-field">
+                  <label class="forma-field__label" for="req-tool">Tool you need</label>
+                  <input id="req-tool" name="tool" type="text" data-bind-value="reqTool">
+                </div>
+                <div class="forma-field">
+                  <label class="forma-field__label" for="req-email">Email address</label>
+                  <input id="req-email" name="email" type="email" autocomplete="email" data-bind-value="reqEmail" data-bind-aria-invalid="reqInvalid" aria-describedby="req-email-error">
+                  <template data-if="reqInvalid">
+                    <p class="forma-validation-message" id="req-email-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="reqError"></span></p>
+                  </template>
+                </div>
+              </div>
+              <div class="forma-actions"><button type="submit">Send request</button></div>
+            </form>
+          <template data-if="requested">
+            <p data-text="requestedMessage"></p>
+          </template>
+        </section>
+
+      </div>
+      </main>
+    </div>
+</body>
+</html>

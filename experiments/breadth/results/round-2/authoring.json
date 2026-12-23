@@ -1,0 +1,14 @@
+{
+  "source": "agent runtime, as reported at completion; input, output and cached tokens and cost are not exposed",
+  "runs": {
+    "h5-gallery": { "tokens": 163992, "toolUses": 38, "seconds": 251 },
+    "h6-catalog": { "tokens": 177812, "toolUses": 36, "seconds": 338 },
+    "h7-conversation": { "tokens": 133226, "toolUses": 31, "seconds": 214 },
+    "h8-workspace": { "tokens": 149082, "toolUses": 29, "seconds": 267 },
+    "h9-schedule": { "tokens": 141875, "toolUses": 19, "seconds": 190 },
+    "h10-workflow": { "tokens": 164569, "toolUses": 26, "seconds": 230 },
+    "h11-review": { "tokens": 173578, "toolUses": 38, "seconds": 356 },
+    "h12-game": { "tokens": 109337, "toolUses": 12, "seconds": 121 },
+    "h13-selfservice": { "tokens": 118530, "toolUses": 16, "seconds": 138 }
+  }
+}

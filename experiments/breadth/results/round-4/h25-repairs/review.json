@@ -1,0 +1,296 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: a dense working table that stays readable",
+   "verdict": "approximated silently",
+   "evidence": "At 1280 the compact table is dense, but Reference wraps onto two lines ('RR-' / '20418') and lozenge words break mid-word ('Emergen/cy', 'Complete/d', 'Cancelle/d'); at 768 State lozenges render one letter per line; NOTES claims lozenges do not wrap."
+  },
+  {
+   "requirement": "Design intent: the address and the fault are what the eye picks out",
+   "verdict": "met",
+   "evidence": "Address and Fault are th scope=row and render in heavier, darker type than the other cells at 320 and 1280."
+  },
+  {
+   "requirement": "Design intent: dates line up",
+   "verdict": "met",
+   "evidence": "Reported and Target date sit in their own left-aligned columns at 1280 and under one value column in the stacked record at 320; (at 768 the target date wraps over three lines)."
+  },
+  {
+   "requirement": "Design intent: the estimated cost in an opened row lines up on the right",
+   "verdict": "met",
+   "evidence": "dd data-forma-align=end puts £12,480.00, £180.00 and £0.00 flush with the right edge of the detail panel at 320, 768 and 1280."
+  },
+  {
+   "requirement": "Design intent: priority and state are said in words, with a tone that never rests on colour alone",
+   "verdict": "met",
+   "evidence": "Status lozenges show the word plus a glyph (x, !, ?, tick) and an edge bar, and the glyphs survive in forced-colors-768."
+  },
+  {
+   "requirement": "Design intent: an overdue request stands out",
+   "verdict": "met",
+   "evidence": "An attention lozenge with '!' and '8 days overdue' / '20 days overdue' appears under the target date in every ready state; nothing else marks the row."
+  },
+  {
+   "requirement": "Design intent: nothing moves when a row is selected or opened",
+   "verdict": "approximated silently",
+   "evidence": "Columns keep their positions, but selecting rows makes the completeReason paragraph appear on its own line and pushes the table down 68px (table top 366px in ready vs 434px in selected-open at 1280); NOTES does not mention this."
+  },
+  {
+   "requirement": "Design intent: an opened row belongs to its row",
+   "verdict": "met",
+   "evidence": "The detail row sits directly under its row inside the same tbody with the same shaded background and accent edge (selected-open, bulk-result)."
+  },
+  {
+   "requirement": "Design intent: bulk actions sit with the selection count and say why when they cannot be used",
+   "verdict": "approximated silently",
+   "evidence": "Actions share a cluster with the count, and completeReason is shown, but when nothing is selected or while working the disabled Assign selected / Mark as complete give no reason (ready, empty, all-selected-working); the contract only supplies completeReason and NOTES does not flag the gap."
+  },
+  {
+   "requirement": "Design intent: a bulk action's result appears above the table, not over it",
+   "verdict": "met",
+   "evidence": "The alert is in normal flow between the bulk actions and the table in bulk-result at 320 and 1280."
+  },
+  {
+   "requirement": "Design intent: no sideways scrolling on a phone",
+   "verdict": "met",
+   "evidence": "overflowX is 0 in every state at default-320 and text200-320 and the screenshots show no cut-off content."
+  },
+  {
+   "requirement": "Design intent: on a phone each request may become a stacked record, as long as sorting is still reachable",
+   "verdict": "met",
+   "evidence": "data-forma-narrow=stack renders labelled records at 320 and the Address, Reported and Priority sort buttons stay visible above the records with the direction arrow."
+  },
+  {
+   "requirement": "Design intent: long addresses wrap",
+   "verdict": "met",
+   "evidence": "'Flat 14, Elderfield Court (sheltered housing), 102 to 118 Upper Station Road North' wraps over 3 lines at 1280 and 5 lines at 320 without overflow."
+  },
+  {
+   "requirement": "Page heading 'Repair requests' and the sentence summary",
+   "verdict": "met",
+   "evidence": "h1 plus p data-text=summary; renders '1,263 open requests, 38 overdue'."
+  },
+  {
+   "requirement": "Search form (rep:search) with field 'Search by address or reference' (query) and 'Search'",
+   "verdict": "met",
+   "evidence": "form role=search data-event=rep:search, labelled input bound to query (empty state shows 'Brindel Close'), submit button 'Search'."
+  },
+  {
+   "requirement": "'Status' choice from statuses (stLabel, stSelected, rep:status)",
+   "verdict": "met",
+   "evidence": "select with data-event=rep:status and options from data-each=statuses binding selected to stSelected; facts show status=parts in the empty state."
+  },
+  {
+   "requirement": "Checkbox 'Only overdue' (overdueOnly; rep:overdue)",
+   "verdict": "met",
+   "evidence": "Checkbox bound to overdueOnly with rep:overdue; shown checked in the empty state."
+  },
+  {
+   "requirement": "Checkbox 'Select all on this page' (allSelected; rep:select-all)",
+   "verdict": "met",
+   "evidence": "Checkbox bound to allSelected with rep:select-all; checked in all-selected-working."
+  },
+  {
+   "requirement": "'Select all' shown as partly selected while someSelected",
+   "verdict": "declared missing",
+   "evidence": "Checkbox is plain unchecked with 3 or 2 rows selected; NOTES says Forma has no mixed presentation and someSelected is unused."
+  },
+  {
+   "requirement": "The sentence selectionSummary",
+   "verdict": "met",
+   "evidence": "p data-text=selectionSummary beside the checkbox ('3 selected', 'None selected')."
+  },
+  {
+   "requirement": "'Assign to' choice from teams (tmLabel, tmSelected, rep:team)",
+   "verdict": "met",
+   "evidence": "Labelled select with rep:team and options bound to tmSelected; facts show team=plumb / elec / contract."
+  },
+  {
+   "requirement": "'Assign selected' (rep:assign), unavailable while assignBlocked",
+   "verdict": "met",
+   "evidence": "Button with rep:assign and data-bind-disabled=assignBlocked; disabled in ready, enabled in selected-open."
+  },
+  {
+   "requirement": "'Mark as complete' (rep:complete), unavailable while completeBlocked, with completeReason",
+   "verdict": "met",
+   "evidence": "Button disabled in selected-open with the reason sentence rendered below the cluster and linked by aria-describedby."
+  },
+  {
+   "requirement": "All bulk controls unavailable while noneSelected",
+   "verdict": "approximated silently",
+   "evidence": "Only the team select binds noneSelected; the two buttons bind only their own blocked flags, so the rule holds in the example states but is not bound - NOTES declares this under 'Unsure', not as left out."
+  },
+  {
+   "requirement": "While working: say 'Working'",
+   "verdict": "met",
+   "evidence": "Spinner with label 'Working' and role=status appears beside the buttons in all-selected-working."
+  },
+  {
+   "requirement": "While hasResult: a notice with resultMessage",
+   "verdict": "met",
+   "evidence": "forma-alert with the message renders above the table in bulk-result."
+  },
+  {
+   "requirement": "Result notice tone is resultTone (ok, attention, blocked, unknown)",
+   "verdict": "declared missing",
+   "evidence": "data-tone is bound but renders the same for every tone, with no glyph or word; NOTES says Forma does not style data-tone on the alert."
+  },
+  {
+   "requirement": "'Dismiss' (rep:dismiss) on the notice",
+   "verdict": "met",
+   "evidence": "Button with rep:dismiss inside the alert; it is stretched to about 585px wide at 1280 and breaks as 'Dism/iss' at 768."
+  },
+  {
+   "requirement": "Loading: say that requests are loading",
+   "verdict": "met",
+   "evidence": "Spinner with 'Loading requests' (role=status) in the loading state; NOTES declares the chosen wording."
+  },
+  {
+   "requirement": "Failed: failureMessage and 'Try again' (rep:retry)",
+   "verdict": "met",
+   "evidence": "Alert role=alert with the message and a Try again button bound to rep:retry."
+  },
+  {
+   "requirement": "Empty: 'No requests match.' and 'Clear search and filters' (rep:clear)",
+   "verdict": "met",
+   "evidence": "Empty state with that heading and a button bound to rep:clear."
+  },
+  {
+   "requirement": "While ready: one row per item of rows",
+   "verdict": "met",
+   "evidence": "template data-each=rows data-key=rId; seven rows render in every ready state."
+  },
+  {
+   "requirement": "Row checkbox to select it (rSelected; rep:select; named so each is distinguishable)",
+   "verdict": "met",
+   "evidence": "Checkbox bound to rSelected with rep:select and hidden name 'Select <reference>'; checked counts in facts match the states; no axe violations."
+  },
+  {
+   "requirement": "Row shows Reference, Address, Fault, Reported",
+   "verdict": "met",
+   "evidence": "Four labelled cells bound to rRef, rAddress, rFault, rReported, with column headers at 1280 and data-label at 320."
+  },
+  {
+   "requirement": "'Target date' rTarget, with rOverdueText while rOverdue",
+   "verdict": "met",
+   "evidence": "Date plus an attention lozenge under data-if=rOverdue; at 320 the lozenge drops under the label column instead of the value column."
+  },
+  {
+   "requirement": "'Priority' rPriority with tone rPriorityTone",
+   "verdict": "met",
+   "evidence": "Lozenge with data-state bound to rPriorityTone; Emergency, Urgent and Routine get distinct glyphs and colours."
+  },
+  {
+   "requirement": "'State' rState with tone rTone",
+   "verdict": "met",
+   "evidence": "Lozenge with data-state bound to rTone."
+  },
+  {
+   "requirement": "'Details' (rep:open), exposed as expanded while rOpen",
+   "verdict": "met",
+   "evidence": "Button with rep:open and data-bind-aria-expanded=rOpen, named 'Details, <reference>'."
+  },
+  {
+   "requirement": "Opened row shows Tenant, Assigned to, Access, Estimated cost, Note",
+   "verdict": "met",
+   "evidence": "Key-value list under data-if=rOpen renders all five in selected-open and bulk-result (empty values stay as blank rows)."
+  },
+  {
+   "requirement": "Columns Address, Reported and Priority sort (rep:sort-address, rep:sort-reported, rep:sort-priority)",
+   "verdict": "met",
+   "evidence": "Each of the three headers holds a button with the matching event."
+  },
+  {
+   "requirement": "Current sort order from sortAddress / sortReported / sortPriority is exposed",
+   "verdict": "met",
+   "evidence": "aria-sort bound on each th; facts list the values and an arrow is drawn beside or under the active header."
+  },
+  {
+   "requirement": "Paging: 'Previous' (rep:previous, unavailable while atFirstPage)",
+   "verdict": "met",
+   "evidence": "Button bound to atFirstPage; disabled in ready, enabled in all-selected-working."
+  },
+  {
+   "requirement": "Paging: 'Next' (rep:next, unavailable while atLastPage)",
+   "verdict": "met",
+   "evidence": "Button bound to atLastPage; disabled in empty, failed and loading."
+  },
+  {
+   "requirement": "Paging: the sentence pageSummary",
+   "verdict": "met",
+   "evidence": "span data-text=pageSummary ('Showing 1 to 7 of 1,263'), rendered small and pale."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "Visually hidden p with role=status aria-live=polite bound to announcement."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "Visible text is the brief's copy or view data; the added naming texts and the 'Loading requests' wording are all listed in NOTES."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "At 1280 and 320 the page is orderly and legible, with clear emphasis on address and fault, good lozenges and a well-attached detail panel. It is let down by mid-word breaks in lozenges and wrapped references at 1280, a ragged patchy sort header on the phone, and a badly broken 768 forced-colours table where lozenge text runs one letter per line and the Details button is clipped."
+ },
+ "defectsSeen": [
+  "forced-colors-768, all ready states: State lozenges ('Assigned', 'Waiting for parts', 'Completed', 'Cancelled') and the overdue lozenges are squeezed so the text runs one letter per line, making rows up to 200px tall.",
+  "forced-colors-768, all ready states: the Details button is cut off at the right edge of the table ('Detail'); the table is 769px inside a narrower scroll region, so the last column is clipped rather than the page scrolling.",
+  "forced-colors-768, bulk-result: the Dismiss button breaks mid-word as 'Dism' / 'iss'.",
+  "default-1280, all ready states: lozenge words break mid-word - 'Emergen/cy', 'Complete/d', 'Cancelle/d' - and 'Waiting for parts' and '20 days overdue' wrap inside the lozenge.",
+  "default-1280, all ready states: every Reference wraps onto two lines at the hyphen ('RR-' / '20418') while the Address column has spare width.",
+  "default-1280: the sort arrow sits below the 'Reported' and 'Priority' buttons but beside 'Address', so the header row height and arrow position change with the sorted column.",
+  "default-1280, bulk-result: the Dismiss button is stretched to roughly 585px wide and does not reach the right edge, out of scale with the other buttons.",
+  "default-1280, selected-open: the Mark as complete reason drops to its own full-width line under the cluster, detached from the button, and shifts the table down by 68px compared with ready.",
+  "default-320 and text200-320, all ready states: the stacked sort header shows uneven grey patches behind the Address / Reported / Priority buttons, which wrap onto two or three ragged lines.",
+  "default-320, selected-open and bulk-result: the overdue lozenge sits under the 'Target date' label column instead of under the date value, breaking the label/value alignment.",
+  "default-320, all-selected-working: the selected team is truncated in the select ('Hollin & Marsh Roofing (contr...'); at text200-320 selected-open it is cut to 'Plumbing ...'.",
+  "default-320 and default-1280: the partly selected state of 'Select all on this page' is invisible (plain empty box with 2 or 3 rows selected).",
+  "default-320, all states: Previous and Next are pushed to opposite edges with the page summary centred beneath in very small pale text; in failed and loading the nav shows two disabled buttons and nothing else.",
+  "default-1280 and forced-colors-768: row checkboxes measure 32x44, under 44px wide (facts smallTargets)."
+ ],
+ "substitutions": [
+  {
+   "wanted": "Select all shown as partly selected while someSelected",
+   "used": "Plain unchecked checkbox; selectionSummary is the only cue",
+   "declared": true
+  },
+  {
+   "wanted": "Result notice whose tone is resultTone",
+   "used": "Alert with data-tone bound but one appearance for all tones, no icon",
+   "declared": true
+  },
+  {
+   "wanted": "Pagination component controls",
+   "used": "Plain native buttons inside the pagination nav (pagination control is link-only)",
+   "declared": true
+  },
+  {
+   "wanted": "One table body with a row and its detail row per request",
+   "used": "One tbody per request so data-each has a single root",
+   "declared": true
+  },
+  {
+   "wanted": "Assign selected and Mark as complete unavailable while noneSelected",
+   "used": "Buttons bound only to assignBlocked / completeBlocked; noneSelected bound on the team select alone",
+   "declared": true
+  },
+  {
+   "wanted": "Address and Fault as ordinary cells that the eye picks out",
+   "used": "Both marked up as row headers (th scope=row) to get heavier weight",
+   "declared": true
+  },
+  {
+   "wanted": "Bulk actions say why when they cannot be used",
+   "used": "Reason only for Mark as complete (the one reason key in the contract); nothing for Assign selected or the none-selected case",
+   "declared": false
+  },
+  {
+   "wanted": "Loading sentence",
+   "used": "Spinner with author wording 'Loading requests'",
+   "declared": true
+  }
+ ]
+}

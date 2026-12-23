@@ -1,0 +1,226 @@
+{
+  "label": "loading",
+  "source": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//index.html",
+  "projection": "static projection by harness; not the Limen runtime",
+  "state": {
+    "period": "14 to 20 December 2026",
+    "range24h": false,
+    "range7d": true,
+    "range30d": false,
+    "loading": true,
+    "updated": "",
+    "failed": false,
+    "failureMessage": "",
+    "ready": false,
+    "partial": false,
+    "partialMessage": "",
+    "announcement": "Loading service health",
+    "metrics": [],
+    "series": [],
+    "endpoints": []
+  },
+  "browser": "chromium 158.0.8127.88",
+  "modes": {
+    "default-320": {
+      "overflowX": 0,
+      "clipped": [
+        "Loading service health"
+      ],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            24,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            24,
+            209.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            24,
+            255.4,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "default-1280": {
+      "overflowX": 0,
+      "clipped": [
+        "Loading service health"
+      ],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            64,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            158.5,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            235.3,
+            163.4,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "text200-320": {
+      "overflowX": 0,
+      "clipped": [
+        "Loading service health"
+      ],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            24,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            24,
+            253.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            24,
+            343.4,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "text200-1280": {
+      "overflowX": 0,
+      "clipped": [
+        "Loading service health"
+      ],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            64,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            158.5,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            235.3,
+            163.4,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "forced-colors-768": {
+      "overflowX": 0,
+      "clipped": [
+        "Loading service health"
+      ],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            24,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            118.5,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            195.3,
+            163.4,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "keyboard": [
+    {
+      "name": "Skip to main content",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": false
+    },
+    {
+      "name": "input",
+      "tag": "input",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    }
+  ]
+}

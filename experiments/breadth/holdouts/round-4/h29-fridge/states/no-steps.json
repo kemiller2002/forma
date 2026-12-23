@@ -1,0 +1,103 @@
+{
+  "procName": "Untitled procedure",
+  "savedState": "Not saved yet",
+  "savedTone": "unknown",
+  "issueSummary": "Nothing to check yet",
+  "issueTone": "unknown",
+  "hasIssues": false,
+  "publishBlocked": true,
+  "publishReason": "Add at least a start and an end step.",
+  "noSteps": true,
+  "hasSteps": false,
+  "steps": [],
+  "earlierBlocked": true,
+  "laterBlocked": true,
+  "copyBlocked": true,
+  "deleteBlocked": true,
+  "undoBlocked": true,
+  "redoBlocked": true,
+  "nothingChosen": true,
+  "stepChosen": false,
+  "eHeading": "",
+  "eTitle": "",
+  "eTitleInvalid": false,
+  "eTitleError": "",
+  "eKinds": [
+    {
+      "ekId": "Start",
+      "ekLabel": "Start",
+      "ekSelected": false
+    },
+    {
+      "ekId": "Action",
+      "ekLabel": "Action",
+      "ekSelected": false
+    },
+    {
+      "ekId": "Check",
+      "ekLabel": "Check",
+      "ekSelected": false
+    },
+    {
+      "ekId": "Decision",
+      "ekLabel": "Decision",
+      "ekSelected": false
+    },
+    {
+      "ekId": "Wait",
+      "ekLabel": "Wait",
+      "ekSelected": false
+    },
+    {
+      "ekId": "End",
+      "ekLabel": "End",
+      "ekSelected": false
+    }
+  ],
+  "eInstructions": "",
+  "eRoles": [
+    {
+      "erId": "",
+      "erLabel": "Choose who does it",
+      "erSelected": true
+    },
+    {
+      "erId": "any",
+      "erLabel": "Anyone on shift",
+      "erSelected": false
+    },
+    {
+      "erId": "handler",
+      "erLabel": "Any food handler",
+      "erSelected": false
+    },
+    {
+      "erId": "super",
+      "erLabel": "Shift supervisor",
+      "erSelected": false
+    },
+    {
+      "erId": "chef",
+      "erLabel": "Head chef",
+      "erSelected": false
+    },
+    {
+      "erId": "manager",
+      "erLabel": "Manager",
+      "erSelected": false
+    }
+  ],
+  "eIsWait": false,
+  "eWait": "",
+  "eWaitInvalid": false,
+  "eWaitError": "",
+  "eIsDecision": false,
+  "ePaths": [],
+  "pathsFull": false,
+  "eSignOff": false,
+  "unchanged": true,
+  "saving": false,
+  "saveFailed": false,
+  "saveFailedMessage": "",
+  "announcement": ""
+}

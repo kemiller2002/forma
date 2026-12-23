@@ -1,0 +1,96 @@
+{
+  "sharedPrimitives": [
+    "Warm off-white page ground with near-black ink and a single rust/terracotta accent",
+    "Serif display face for page and section titles; geometric sans for body, labels and buttons; monospace for references, times and state tags",
+    "Square-cornered 1px outlined buttons, filled rust primary button (pale tan when not yet available), dashed outline for disabled controls",
+    "Square outlined text fields and selects with chevron, label above; red left bar plus circled-exclamation message for field errors",
+    "Status vocabulary: green tick / amber exclamation / red cross / blue question mark, as pills (h37, h38, h40) or left-barred mono tags (h35, h39)",
+    "Circled i / ! icons for notes and warnings",
+    "Thin rust progress bar on a pale track (h37, h39, h40)",
+    "Pale grey-beige tint for table headers, section bands, selected rows and card grounds",
+    "Search field with attached Search button (h35, h37)",
+    "Label/value definition rows used when a table or record collapses (h35 at 320, h37 basket)",
+    "Grey secondary helper sentence under the title and under the main action",
+    "Roughly 8 px based spacing and 1px hairline rules between sections"
+  ],
+  "compositions": [
+    {
+      "page": "h34",
+      "composition": "Did not render: a left-aligned serif title, a 'Period' label, an empty select and an empty square button in the top-left corner, then a blank page; no columns, no blocks, no dominant element.",
+      "suitsItsKind": "Cannot be judged; nothing of a dashboard (figures, charts, tiles) is present."
+    },
+    {
+      "page": "h35",
+      "composition": "Plain title plus count line, a ruled full-width filter bar (search, category, checkbox), a bulk-action row (select all, move to, move, dispose), then one full-width eight-column table with per-row Details buttons that dominates, and pagination bottom-left; single column at about 1180 px, no side rail.",
+      "suitsItsKind": "Suits a records table: the table is given the whole width and filters and bulk actions sit directly above it, though the stack of two control bands before the data is the stock admin arrangement."
+    },
+    {
+      "page": "h36",
+      "composition": "A single centred narrow column (about 720 px) with title and subtitle above one bordered card that holds step heading, a horizontal four-step progress strip, an error summary, two fields and Back/Continue at the bottom left; the card and its error summary dominate.",
+      "suitsItsKind": "Suits a multi-step form well: narrow measure, one question group at a time, progress and error summary in the right places; it is the one layout no other page reuses."
+    },
+    {
+      "page": "h37",
+      "composition": "Title top-left, then two columns about 2:1: left has search and a milk filter above a two-up grid of illustrated product cards on a tinted panel, right is a basket rail of line items, totals, a delivery threshold bar and the checkout button at the foot; product images dominate.",
+      "suitsItsKind": "Suits a small shop: browse on the left with the basket always visible is a real shopping composition, though the basket is rendered as generic label/value record rows rather than as a receipt."
+    },
+    {
+      "page": "h38",
+      "composition": "Title top-left, then two columns about 2:1: left has the date, day navigation, a room filter and notices above an agenda list of bookings grouped under Morning/Afternoon/Evening bands, right is a 'Book a room' form rail ending in Find times and Book room; the long booking list dominates.",
+      "suitsItsKind": "Partly generic: the day is shown as a filtered list with a form beside it rather than as a rooms-by-time grid, so room clashes and free slots, the point of a schedule, cannot be seen at a glance."
+    },
+    {
+      "page": "h39",
+      "composition": "A full-width header band (saved pill, title, summary, progress bar, Mark step as done), then an indented vertical flow of numbered step cards on a rail that splits into three parallel branch columns and rejoins, with a 'Step settings' form rail on the right ending in Save/Discard; the flow diagram dominates.",
+      "suitsItsKind": "The flow itself suits a branching procedure (rail, three-way split, rejoin, path taken marked) and is purpose-made; the surrounding page is the same list-plus-right-form shell as h37 and h38."
+    },
+    {
+      "page": "h40",
+      "composition": "Single full-width left-aligned stack: title and rules text, a bordered 'call' box with a large numeral, a five-across grid of square number tiles occupying the left 40 percent, a status pill, a progress bar, an action row (Keep tiles, Put all back, Pass, Hint), then a full-width scores table and a moves list; the call numeral and tile grid dominate.",
+      "suitsItsKind": "Half suits: the tile board and big call number are game-specific, but they are laid out as a document read top to bottom with the board pinned left, most of the width empty and the scores pushed below the fold, rather than as a playing surface with scores beside it."
+    }
+  ],
+  "skeletons": [
+    {
+      "name": "List with right action rail",
+      "pages": ["h37", "h38", "h39"],
+      "description": "Left-aligned title, a wide left column (about two thirds) holding filters or status and then a long repeating list of items, and a narrower right rail headed by a serif section title that holds a form or summary and ends with the filled primary button and a grey helper sentence; at 320 px the rail drops beneath the list. The left block differs in kind (card grid, banded agenda, branching flow) but the page frame is the same."
+    },
+    {
+      "name": "Full-width stacked column",
+      "pages": ["h35", "h40"],
+      "description": "Left-aligned title and grey summary line, bands of controls or status, then one dominant widget and trailing sections all stacked in a single full-width column with no rail. The shared part is loose: the dominant widget is a data table in h35 and a tile board in h40."
+    },
+    {
+      "name": "Centred single card",
+      "pages": ["h36"],
+      "description": "Narrow centred measure, title above one bordered card containing progress, error summary, fields and the actions."
+    },
+    {
+      "name": "Unrendered",
+      "pages": ["h34"],
+      "description": "No composition to classify; only a title and two empty controls rendered."
+    }
+  ],
+  "rating": "a few shared skeletons",
+  "reasons": "Three of the six pages that rendered (h37, h38, h39) use the same frame of title, wide list column and right-hand form rail ending in the primary button, so a shop, a schedule and a procedure editor read as one page type with different lists poured in. Against that, the dominant block is purpose-made in most pages: the branching flow in h39, the tile board in h40, the centred wizard card in h36 and the full-width table in h35 are not interchangeable, so this is not one skeleton. The weakest fits are h38, which shows a day schedule as a filtered list rather than a time-by-room grid, and h40, which lays a game out as a top-to-bottom document. The dashboard (h34) rendered nothing, so the page kind most likely to show a distinct composition could not be assessed, and outer page margins differ arbitrarily between pages (0, 16, 51 and 128 px).",
+  "defectsSeen": [
+    "h34 at 1280 and 320: page is effectively empty; only the title, a 'Period' label, a select with no value and an empty square button with no label render; no dashboard content at all",
+    "h35 at 1280: an info icon is half hidden behind the top edge of the table, under the 'Choose a store' select",
+    "h35 at 1280: table header mixes plain text headings with boxed sort buttons at different heights, and the sort arrow sits on its own line beneath 'Found on', making the header row tall and uneven",
+    "h35 at 320: the sort buttons wrap and 'Keep until' hangs out of the grey header band over the first record; the same clipped info icon is visible; each record's checkbox has no visible label",
+    "h36 at 1280: progress strip items are unevenly spaced and collide; 'Done' for step 2 touches the step 3 circle",
+    "h37 at 1280: the tinted product panel is L-shaped, with a notch where the fourth card would be",
+    "h37 at 1280 and 320: basket lines are label/value rows where 'Price' is repeated as the label for subtotal, delivery and total, and 'Each' reads '£10.95 each'; the multi-line delivery notice is squeezed into a pill shape with its icon jammed against the left edge",
+    "h37, h38, h39, h40 at both widths: the primary button in its not-yet-available state is white text on pale tan, low in contrast and easy to mistake for an enabled button",
+    "h38 at 1280: the 'Length' segmented control does not fill its track, leaving an empty grey strip to the right inside a fieldset that is itself narrower than the other fields; the 'Book a room' heading is not aligned with either left-column heading; the rail ends at 1100 px leaving the right column blank for the remaining half of the page",
+    "h39 at 1280: the page has no outer padding; the saved pill, title, summary and progress bar are flush against the left edge and the settings rail runs to the right edge with its note text touching it, while the step flow is indented about 240 px leaving a void on the left",
+    "h39 at 1280 and 320: every step card has a button whose visible text repeats the whole step title ('Choose step 3, Open the parcel and compare...'), which looks like an accessible name shown as the label",
+    "h39 at 1280 and 320: the three branch outcomes are shown twice in a row, as a bulleted list with tags and again as column headings with the same tags",
+    "h39 at 1280: the third branch column is out of step with the other two (step 11 starts lower than steps 6 and 8) and the markers for steps 8 and 11 look like broken or partly drawn glyphs; there is no connector between step 4 and the branch split",
+    "h39 at 320: no side padding at all; in the branch section the 'Not needed' tags, card edges and the heading 'Repack and put back into stock' run to or past the right edge of the screen",
+    "h40 at 1280: tile captions collide with the row beneath; 'Out of play' is cut through by the top of tile 6 and 'Free' under tile 8 is struck by the tile border; the picked tiles 6 and 13 sit higher than their neighbours",
+    "h40 at 1280: the tile grid uses about 530 px of a 1250 px column while the call box, progress bar and scores table span the full width; large unexplained gaps precede 'Scores' and 'Moves'",
+    "h40 at 320: the wrapped caption 'Out of play' runs into tile 6"
+  ]
+}

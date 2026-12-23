@@ -1,0 +1,9 @@
+<editorial-narrative lang="en" title="The main account" summary="One part.">
+<narrative-section heading="Only section">
+<p>Body text.</p>
+</narrative-section>
+</editorial-narrative>
+<narrative-figure src="rail.svg" alt="A related-content rail" caption="This figure sits outside the article."></narrative-figure>
+<narrative-section heading="A whole section outside the article">
+<p>This section is a sibling of the document, not inside main.</p>
+</narrative-section>

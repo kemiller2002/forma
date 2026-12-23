@@ -1,0 +1,86 @@
+{
+  "view": {
+    "browsing": "boolean",
+    "configuring": "boolean",
+    "query": "text",
+    "category": "text",
+    "sortOrder": "text",
+    "resultCount": "text",
+    "noResults": "boolean",
+    "categories": {
+      "list": {
+        "catId": "text",
+        "catLabel": "text"
+      }
+    },
+    "products": {
+      "list": {
+        "pId": "text",
+        "pName": "text",
+        "pPrice": "text",
+        "pImage": "text",
+        "pAlt": "text",
+        "pRating": "text",
+        "pHasBadge": "boolean",
+        "pBadge": "text",
+        "pOut": "boolean"
+      }
+    },
+    "cName": "text",
+    "cPrice": "text",
+    "cDescription": "text",
+    "cImage": "text",
+    "cAlt": "text",
+    "sizes": {
+      "list": {
+        "szId": "text",
+        "szLabel": "text",
+        "szSelected": "boolean",
+        "szUnavailable": "boolean"
+      }
+    },
+    "colours": {
+      "list": {
+        "coId": "text",
+        "coLabel": "text",
+        "coSelected": "boolean"
+      }
+    },
+    "quantity": "text",
+    "quantityAtMinimum": "boolean",
+    "cannotAdd": "boolean",
+    "cannotAddReason": "text",
+    "added": "boolean",
+    "addedMessage": "text",
+    "basketEmpty": "boolean",
+    "basketCount": "text",
+    "lines": {
+      "list": {
+        "lnId": "text",
+        "lnName": "text",
+        "lnOptions": "text",
+        "lnQuantity": "text",
+        "lnPrice": "text"
+      }
+    },
+    "subtotal": "text",
+    "shipping": "text",
+    "total": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "shop:search": {},
+    "shop:category": {},
+    "shop:sort": {},
+    "shop:open": {},
+    "shop:clear": {},
+    "shop:size": {},
+    "shop:colour": {},
+    "shop:less": {},
+    "shop:more": {},
+    "shop:add": {},
+    "shop:back": {},
+    "shop:remove": {},
+    "shop:checkout": {}
+  }
+}

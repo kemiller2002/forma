@@ -1,0 +1,190 @@
+{
+  "stylesheet": "pinned in the trial kit",
+  "runs": [
+    {
+      "state": "catalogue",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": [
+            "Available in span.forma-status-lozenge",
+            "One in span.forma-status-lozenge",
+            "left in span.forma-status-lozenge",
+            "On in span.forma-status-lozenge",
+            "loan in span.forma-status-lozenge",
+            "Available in span.forma-status-lozenge",
+            "Being in span.forma-status-lozenge",
+            "checked in span.forma-status-lozenge",
+            "On in span.forma-status-lozenge",
+            "loan in span.forma-status-lozenge",
+            "Available in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": [
+            "Available in span.forma-status-lozenge",
+            "Available in span.forma-status-lozenge",
+            "Available in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "filtered",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": [
+            "Available in span.forma-status-lozenge",
+            "Available in span.forma-status-lozenge",
+            "On in span.forma-status-lozenge",
+            "loan in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": [
+            "Available in span.forma-status-lozenge",
+            "Available in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "none-found",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 60,
+          "split": []
+        }
+      ]
+    },
+    {
+      "state": "request-error",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": [
+            "Available in span.forma-status-lozenge",
+            "One in span.forma-status-lozenge",
+            "left in span.forma-status-lozenge",
+            "On in span.forma-status-lozenge",
+            "loan in span.forma-status-lozenge",
+            "Available in span.forma-status-lozenge",
+            "Being in span.forma-status-lozenge",
+            "checked in span.forma-status-lozenge",
+            "On in span.forma-status-lozenge",
+            "loan in span.forma-status-lozenge",
+            "Available in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": [
+            "Available in span.forma-status-lozenge",
+            "Available in span.forma-status-lozenge",
+            "Available in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "example.org in span"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "requested",
+      "results": [
+        {
+          "variant": "default-320",
+          "overflowX": 0,
+          "split": []
+        },
+        {
+          "variant": "default-768",
+          "overflowX": 0,
+          "split": [
+            "Available in span.forma-status-lozenge",
+            "One in span.forma-status-lozenge",
+            "left in span.forma-status-lozenge",
+            "On in span.forma-status-lozenge",
+            "loan in span.forma-status-lozenge",
+            "Available in span.forma-status-lozenge",
+            "Being in span.forma-status-lozenge",
+            "checked in span.forma-status-lozenge",
+            "On in span.forma-status-lozenge",
+            "loan in span.forma-status-lozenge",
+            "Available in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "default-1280",
+          "overflowX": 0,
+          "split": [
+            "Available in span.forma-status-lozenge",
+            "Available in span.forma-status-lozenge",
+            "Available in span.forma-status-lozenge"
+          ]
+        },
+        {
+          "variant": "text200-320",
+          "overflowX": 0,
+          "split": [
+            "example.org in p"
+          ]
+        }
+      ]
+    }
+  ]
+}

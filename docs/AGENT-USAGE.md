@@ -267,6 +267,10 @@ Every Forma component must have a usable 320 CSS px presentation. Agents must:
 
 Read `requirements/MOBILE-COMPONENT-CONTRACT.md` before adding or modifying a component.
 
+A component must also hold up where pages really put it: in a column narrower than the viewport, and at 200% text. `tests/conformance/catalog-squeeze.spec.mjs` renders every catalog example in a 320 px and a 240 px grid cell on a wide viewport, on a 320 px screen at 200% text and on a wide screen at 200% text, and fails on a split word that fits its column, content past the column, or cut-off text. `tests/conformance/squeeze-baseline.json` lists the passes each component is known to fail; it may only shrink. Write a component's narrow layout as a `@media (width < 30rem | 48rem | 64rem)` block: the build adds the matching `@container forma-region` rule, so the same layout applies in a narrow slot. Do not style what is inside one of the component's own region slots from such a block; set a custom property on the slot and read it inside (see the master-detail back link).
+
+For an engine-driven page, run the rendered gate as well as the checker: `node tools/render-check/render-check.mjs <page-dir> --limen <limen-dist>` runs the page under the Limen kernel for every file in `states/` at five viewports and fails on a kernel diagnostic, sideways scrolling, a split word or cut-off text. The checker reads vocabulary; only the rendered gate sees a page that goes blank.
+
 ## Visual Engineering verification
 
 Before claiming consequential UI complete, apply `requirements/VISUAL-ENGINEERING-VERIFICATION.md`.

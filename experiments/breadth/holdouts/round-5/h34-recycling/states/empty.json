@@ -1,0 +1,41 @@
+{
+  "district": "Wrenfield District Council",
+  "periodLabel": "21 December 2026 to 17 January 2027",
+  "periods": [
+    {
+      "peId": "4w",
+      "peLabel": "Last 4 weeks",
+      "peSelected": true
+    },
+    {
+      "peId": "13w",
+      "peLabel": "Last 13 weeks",
+      "peSelected": false
+    },
+    {
+      "peId": "12m",
+      "peLabel": "Last 12 months",
+      "peSelected": false
+    }
+  ],
+  "refreshLabel": "Refresh figures",
+  "refreshing": false,
+  "updated": "Figures up to Monday 21 December 2026, 07:30",
+  "loading": false,
+  "failed": false,
+  "failureMessage": "",
+  "empty": true,
+  "ready": false,
+  "stale": false,
+  "staleMessage": "",
+  "staleTone": "unknown",
+  "kpis": [],
+  "seriesHeading": "Recycling rate by week",
+  "targetLabel": "Target: 55% of household waste recycled",
+  "targetShare": "55",
+  "points": [],
+  "materials": [],
+  "totalWeight": "",
+  "totalShareText": "",
+  "announcement": "No collections were recorded in this period."
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defects found in holdout round 3</title>
+<link rel="stylesheet" href="/dist/marketing/forma-all.css">
+</head>
+<body>
+<main>
+  <div class="forma-container" data-forma-width="narrow">
+    <h1 id="heading">Application for a community grant</h1>
+
+    <form id="hidden-form" class="forma-form" hidden><p>Hidden form</p></form>
+    <ol id="hidden-index" class="forma-index" hidden><li>Hidden index</li></ol>
+    <div id="hidden-stack" class="forma-stack" hidden>Hidden stack</div>
+    <div id="hidden-grid" class="forma-grid" hidden>Hidden grid</div>
+    <div id="until-found" class="forma-stack" hidden="until-found">Found by search</div>
+
+    <ul id="totals" class="forma-grid" role="list">
+      <li id="total-item">
+        <article class="forma-metric-card">
+          <h2 class="forma-metric-card__label">Electricity this year</h2>
+          <p class="forma-metric-card__value" id="figure">1,204,880 kWh</p>
+        </article>
+      </li>
+      <li><article class="forma-metric-card"><h2 class="forma-metric-card__label">Gas</h2><p class="forma-metric-card__value">48,210</p></article></li>
+    </ul>
+    <ul id="plain-list" class="forma-stack"><li>A list without the role keeps its markers</li></ul>
+
+    <div class="forma-table-region" id="region" role="region" aria-label="Invoices" tabindex="0">
+      <table class="forma-table">
+        <thead><tr><th scope="col">Supplier</th><th scope="col">Reference</th><th scope="col">Note</th><th scope="col">Total</th><th scope="col">Action</th></tr></thead>
+        <tbody><tr>
+          <td>Northgate Building Supplies and Timber Merchants</td>
+          <td>INV-2026-000184-NORTHGATE-TIMBER</td>
+          <td>Delivered to the side entrance on the second attempt</td>
+          <td id="amount-cell"><strong class="forma-critical-value" id="amount">£12,493.75</strong></td>
+          <td><button type="button">Open <span class="forma-visually-hidden">invoice INV-2026-000184</span></button></td>
+        </tr></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>

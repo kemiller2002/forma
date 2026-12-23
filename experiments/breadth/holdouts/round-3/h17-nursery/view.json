@@ -1,0 +1,82 @@
+{
+  "view": {
+    "listing": "boolean",
+    "choosing": "boolean",
+    "query": "text",
+    "lights": {
+      "list": {
+        "liId": "text",
+        "liLabel": "text",
+        "liSelected": "boolean"
+      }
+    },
+    "resultSummary": "text",
+    "nothingFound": "boolean",
+    "plants": {
+      "list": {
+        "pId": "text",
+        "pName": "text",
+        "pLatin": "text",
+        "pPrice": "text",
+        "pLight": "text",
+        "pImage": "text",
+        "pAlt": "text",
+        "pTagged": "boolean",
+        "pTag": "text",
+        "pSoldOut": "boolean",
+        "pInStock": "boolean"
+      }
+    },
+    "cName": "text",
+    "cLatin": "text",
+    "cImage": "text",
+    "cAlt": "text",
+    "cAbout": "text",
+    "cCare": "text",
+    "sizes": {
+      "list": {
+        "zId": "text",
+        "zLabel": "text",
+        "zPrice": "text",
+        "zSelected": "boolean",
+        "zSoldOut": "boolean"
+      }
+    },
+    "quantity": "text",
+    "atMinimum": "boolean",
+    "linePrice": "text",
+    "cannotAdd": "boolean",
+    "cannotAddReason": "text",
+    "justAdded": "boolean",
+    "addedMessage": "text",
+    "basketEmpty": "boolean",
+    "basketSummary": "text",
+    "lines": {
+      "list": {
+        "bId": "text",
+        "bName": "text",
+        "bDetail": "text",
+        "bQuantity": "text",
+        "bPrice": "text"
+      }
+    },
+    "subtotal": "text",
+    "delivery": "text",
+    "total": "text",
+    "deliveryNote": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "plants:search": {},
+    "plants:light": {},
+    "plants:open": {},
+    "plants:clear": {},
+    "plants:size": {},
+    "plants:fewer": {},
+    "plants:more": {},
+    "plants:add": {},
+    "plants:back": {},
+    "plants:remove": {},
+    "plants:checkout": {}
+  }
+}

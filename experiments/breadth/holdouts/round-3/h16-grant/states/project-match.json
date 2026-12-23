@@ -1,0 +1,91 @@
+{
+  "steps": [
+    {
+      "sId": "s0",
+      "sLabel": "About you",
+      "sNumber": "1",
+      "sCurrent": false,
+      "sDone": true,
+      "sStateWord": "Done"
+    },
+    {
+      "sId": "s1",
+      "sLabel": "Your project",
+      "sNumber": "2",
+      "sCurrent": true,
+      "sDone": false,
+      "sStateWord": "Current"
+    },
+    {
+      "sId": "s2",
+      "sLabel": "Check and send",
+      "sNumber": "3",
+      "sCurrent": false,
+      "sDone": false,
+      "sStateWord": "Not started"
+    }
+  ],
+  "stepLabel": "Step 2 of 3",
+  "stepAbout": false,
+  "stepProject": true,
+  "stepCheck": false,
+  "sent": false,
+  "hasErrors": false,
+  "errorSummaryIntro": "",
+  "errors": [],
+  "orgName": "Saltmarsh Youth Sailing",
+  "orgNameInvalid": false,
+  "orgNameError": "",
+  "orgTypes": [
+    {
+      "otId": "",
+      "otLabel": "Choose a type",
+      "otSelected": false
+    },
+    {
+      "otId": "charity",
+      "otLabel": "Registered charity",
+      "otSelected": true
+    },
+    {
+      "otId": "cic",
+      "otLabel": "Community interest company",
+      "otSelected": false
+    },
+    {
+      "otId": "group",
+      "otLabel": "Unincorporated group",
+      "otSelected": false
+    }
+  ],
+  "orgTypeInvalid": false,
+  "orgTypeError": "",
+  "isCharity": true,
+  "charityNumber": "1184220",
+  "charityNumberInvalid": false,
+  "charityNumberError": "",
+  "email": "grants@saltmarshsailing.example",
+  "emailInvalid": false,
+  "emailError": "",
+  "title": "Two accessible dinghies",
+  "titleInvalid": false,
+  "titleError": "",
+  "amount": "8500",
+  "amountInvalid": false,
+  "amountError": "",
+  "startDate": "2026-09-01",
+  "hasMatch": true,
+  "noMatch": false,
+  "matchDetail": "£2,000 from members",
+  "summaryText": "We will buy two stable dinghies with adapted seating so that young people with limited mobility can sail every week.",
+  "summaryCount": "119 of 600 characters",
+  "aboutAnswers": [],
+  "projectAnswers": [],
+  "declared": false,
+  "declaredInvalid": false,
+  "declaredError": "",
+  "sending": false,
+  "reference": "",
+  "sentMessage": "",
+  "announcement": ""
+}

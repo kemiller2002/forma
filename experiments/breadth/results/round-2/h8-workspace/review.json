@@ -1,0 +1,170 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: dense but calm, queue scannable in one pass (severity, title, age)",
+   "verdict": "met",
+   "evidence": "Compact three-column table shows severity word, ref+title and age per row at 1280 and 320; calm single-accent palette, though age wraps ('12 / min') at 320."
+  },
+  {
+   "requirement": "Design intent: on a wide screen queue and inspector sit side by side and both stay visible",
+   "verdict": "met",
+   "evidence": "forma-split-pane renders queue left and inspector right at 1280 in selected, confirming and selected-alert screenshots."
+  },
+  {
+   "requirement": "Design intent: on a phone only one shows at a time (queue when nothing selected, inspector when something is)",
+   "verdict": "declared missing",
+   "evidence": "At 320 the selected states show the full queue then the inspector stacked below it; NOTES 'Left out' says Forma cannot hide by viewport."
+  },
+  {
+   "requirement": "Design intent: severity is never colour alone",
+   "verdict": "met",
+   "evidence": "Severity is always the word (bold text in queue, text in a neutral lozenge in inspector); no colour coding is used at all."
+  },
+  {
+   "requirement": "Design intent: destructive or final actions ask for confirmation in place",
+   "verdict": "met",
+   "evidence": "Confirming state renders the 'Resolve this incident?' form inline directly under the action buttons, no modal."
+  },
+  {
+   "requirement": "Design intent: service-wide alert is impossible to miss but does not push the work off the screen",
+   "verdict": "met",
+   "evidence": "Alert is a bordered full-width banner with role=alert at the top; at 1280 it costs ~90px and at 320 ~235px with the queue still starting in the first screen (it is not sticky, and at text200-320 it takes most of the first screen)."
+  },
+  {
+   "requirement": "Page heading 'Incidents'",
+   "verdict": "met",
+   "evidence": "<h1>Incidents</h1> visible in every screenshot."
+  },
+  {
+   "requirement": "While alertActive: alert with alertMessage and 'Acknowledge' (ops:ack)",
+   "verdict": "met",
+   "evidence": "template data-if=alertActive holds data-text=alertMessage and a button with data-event=ops:ack; rendered only in selected-alert."
+  },
+  {
+   "requirement": "Three queue views Open/Mine/Resolved with events ops:tab-open, ops:tab-mine, ops:tab-resolved",
+   "verdict": "met",
+   "evidence": "Three buttons carry the three events and labels."
+  },
+  {
+   "requirement": "Each view shows its count (countOpen, countMine, countResolved)",
+   "verdict": "met",
+   "evidence": "Spans bound to the three count keys render 'Open 5', 'Mine 1/0', 'Resolved 38'."
+  },
+  {
+   "requirement": "Current view comes from tabOpen/tabMine/tabResolved and is exposed as current",
+   "verdict": "met",
+   "evidence": "data-bind-aria-current (plus aria-selected) on each tab; facts show 'Open 5=true', and the tab is visibly underlined, including in forced colours and on Mine in empty-queue."
+  },
+  {
+   "requirement": "Queue: one entry per incident with iRef, iTitle, iService, iSeverity, iAge, iOwner",
+   "verdict": "met",
+   "evidence": "data-each=incidents row binds all six fields; five rows render with all values."
+  },
+  {
+   "requirement": "Queue entry shows 'New' while iUnread",
+   "verdict": "met",
+   "evidence": "template data-if=iUnread with a 'New' badge; visible on INC-4412 in none-selected."
+  },
+  {
+   "requirement": "Choosing an entry sends ops:select",
+   "verdict": "met",
+   "evidence": "The row-header link carries data-event=ops:select inside the data-each item."
+  },
+  {
+   "requirement": "Entry with iSelected is exposed as the current one",
+   "verdict": "met",
+   "evidence": "tr data-bind-aria-current=iSelected; facts show Critical row =true, and it has a tint and start edge (blue edge in forced colours)."
+  },
+  {
+   "requirement": "While queueEmpty: 'No incidents here.'",
+   "verdict": "met",
+   "evidence": "template data-if=queueEmpty paragraph renders in empty-queue and the table region is hidden."
+  },
+  {
+   "requirement": "While noSelection: 'Select an incident to see its details.' on wide screens only",
+   "verdict": "declared missing",
+   "evidence": "The sentence also appears at 320 in none-selected and empty-queue; NOTES says it appears at every width."
+  },
+  {
+   "requirement": "Inspector while hasSelection, with 'Back to queue' (ops:back)",
+   "verdict": "met",
+   "evidence": "template data-if=hasSelection; a.forma-button href=#queue data-event=ops:back (shown at all widths, noted)."
+  },
+  {
+   "requirement": "Inspector shows dRef and heading dTitle",
+   "verdict": "met",
+   "evidence": "forma-identifier bound to dRef above an h2 bound to dTitle."
+  },
+  {
+   "requirement": "Inspector facts: Severity, Service, Started, Owner with their values",
+   "verdict": "met",
+   "evidence": "dl with the four dt labels and dd bound to dSeverity, dService, dStarted, dOwner."
+  },
+  {
+   "requirement": "Inspector paragraph dSummary",
+   "verdict": "met",
+   "evidence": "<p data-text=dSummary> renders below the facts."
+  },
+  {
+   "requirement": "'Timeline', one entry per item (tlTime, tlWho, tlText), oldest first",
+   "verdict": "met",
+   "evidence": "h3 'Timeline' and an ol with data-each=timeline binding the three fields; renders 09:41, 09:44, 09:52 in order."
+  },
+  {
+   "requirement": "Action 'Assign to me' (ops:assign), unavailable while dMine",
+   "verdict": "met",
+   "evidence": "Button has data-event=ops:assign and data-bind-disabled=dMine; facts list it disabled in confirming, where it shows dashed and dimmed."
+  },
+  {
+   "requirement": "Actions 'Escalate' (ops:escalate) and 'Resolve' (ops:resolve)",
+   "verdict": "met",
+   "evidence": "Both buttons present with the named events."
+  },
+  {
+   "requirement": "While confirmingResolve: confirmation 'Resolve this incident?' with a form (ops:resolve-confirm)",
+   "verdict": "met",
+   "evidence": "template data-if=confirmingResolve holds an h3 and a form with data-event=ops:resolve-confirm."
+  },
+  {
+   "requirement": "Multi-line field 'Resolution note (required)' bound to resolveNote",
+   "verdict": "met",
+   "evidence": "Labelled textarea with data-bind-value=resolveNote; facts report value 'resolve-note='."
+  },
+  {
+   "requirement": "While resolveNoteInvalid the field is exposed as invalid and shows resolveNoteError",
+   "verdict": "met",
+   "evidence": "data-bind-aria-invalid on the textarea (facts invalid: resolve-note) and a validation message 'Enter a resolution note.' tied by aria-describedby."
+  },
+  {
+   "requirement": "'Resolve incident' submit and 'Cancel' (ops:resolve-cancel)",
+   "verdict": "met",
+   "evidence": "type=submit button inside the form and a Cancel button with data-event=ops:resolve-cancel; the submit has only default emphasis, which NOTES declares."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "Visually hidden p role=status aria-live=polite data-text=announcement."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "All visible text is brief copy or bound data; added AT names, the decorative '!' marks and the '\u00b7' separator are all listed in NOTES (the lozenge's dot comes from the component)."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "At 1280 the page is orderly and calm with a clear current row and tab, but the inspector is a loose stack of boxed pieces with washed-out grey body text and no severity emphasis, so Critical and Low look the same. At 320 it is a long scroll with the inspector under the whole queue, and at 200% text the queue and tabs are cut off at the right edge. Forced colours hold up well."
+ },
+ "defectsSeen": [
+  "confirming and selected-alert, text200-320: queue row text is clipped at the right edge of the table region (INC refs, 'Checkou', 'Unassigne', 'notification', 'night', 'documen' cut off) and needs sideways scrolling inside the region",
+  "confirming and selected-alert, text200-320: the tab list is cut off after 'Mine 1'; the 'Resolved' tab is off screen",
+  "selected-alert, text200-320: mid-word break in the button label 'Acknowle / dge'",
+  "selected, confirming, selected-alert, none-selected at 320 (and confirming, selected-alert at forced-colors-768): age wraps to two lines ('12 / min', '48 / min')",
+  "selected, confirming, selected-alert at 320: inspector starts about 640px down, below the entire queue, so the selected incident's details are off the first screen",
+  "selected-alert at 320: alert takes about 235px with a full-width Acknowledge button, pushing the queue down; at text200-320 it fills most of the first screen",
+  "all selected states at 1280 and 320: dSummary paragraph, timeline text and the 'Select an incident...' / 'No incidents here.' lines are pale grey on beige, noticeably low contrast against the rest",
+  "none-selected at 1280: 'New' badge sits off the title baseline and makes the first row taller than the others; at 320 it drops onto its own line between title and service",
+  "all states with rows at 1280: select links are only 19px tall (facts smallTargets), under 44px",
+  "selected at 1280 and forced-colors-768: inspector title breaks at the hyphen as 'eu- / west' inside a heavy boxed header that is wider than it needs"
+ ]
+}

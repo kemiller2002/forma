@@ -1,0 +1,215 @@
+{
+ "requirements": [
+  {
+   "requirement": "Intent: the four headline figures are read first, then the recycling rate over time, then the materials",
+   "verdict": "met",
+   "evidence": "Source and every ready/stale/year screenshot order is KPI cards, then the series section, then 'What was collected'."
+  },
+  {
+   "requirement": "Intent: each headline figure is a large number with its unit, how it compares with the period before, and a verdict against target",
+   "verdict": "met",
+   "evidence": "Each forma-metric-card shows kValue in large serif type, kUnit on the next line, kChange, kDirection and a kStatus lozenge (ready/year 320 and 1280)."
+  },
+  {
+   "requirement": "Intent: verdict and up/down direction are said in words, never by colour or an arrow alone; colour follows the tone key",
+   "verdict": "met",
+   "evidence": "kStatus/ptStatus/mStatus are text in lozenges with data-state bound to kTone/ptTone/mTone, direction words 'up'/'down'/'no change' are printed, and in forced-colors-768 all remain readable."
+  },
+  {
+   "requirement": "Intent: a long number never breaks across lines",
+   "verdict": "met",
+   "evidence": "No number is split in any screenshot (splitWords lists only 'weighbridge'); weights use data-forma-cell=keep, though at text200-320 that makes the total overflow its record and get clipped instead."
+  },
+  {
+   "requirement": "Intent: the rate over time is a chart that can be read at a glance",
+   "verdict": "declared missing",
+   "evidence": "It is a table with one horizontal forma-meter per row, not a time-series chart; NOTES says Forma has no chart component and bars in time order were used."
+  },
+  {
+   "requirement": "Intent: the chart shows where the target sits",
+   "verdict": "declared missing",
+   "evidence": "Only a single tick in a separate first table row marks 55%, with no line across the bars; NOTES declares the per-bar target could not be bound."
+  },
+  {
+   "requirement": "Intent: the chart has an equivalent giving each point's exact figure",
+   "verdict": "met",
+   "evidence": "The same table lists ptLabel, ptValue, ptWeight and ptStatus as text for every point (13 rows ready, 12 rows year)."
+  },
+  {
+   "requirement": "Intent: in the materials table numbers line up on the right",
+   "verdict": "met",
+   "evidence": "At 1280 and 768 Collected, Share and Change are end-aligned (data-forma-align=end); in the stacked 320 layout they sit left in the value column, which is the stack pattern."
+  },
+  {
+   "requirement": "Intent: each material's share of all waste is also drawn as a bar",
+   "verdict": "met",
+   "evidence": "A forma-meter bound to mShare is drawn under each mShareText (e.g. 27.0%, 44.0% visibly proportional at 1280 and 320)."
+  },
+  {
+   "requirement": "Intent: the 'All waste' row reads as a total",
+   "verdict": "met",
+   "evidence": "tfoot row with data-forma-row=total renders bold under a heavier rule at 1280 and bold at 320."
+  },
+  {
+   "requirement": "Intent: a long material name wraps without widening the page",
+   "verdict": "met",
+   "evidence": "'Mixed dry recycling (paper, card, ...)' wraps to 2 lines at 1280 and 6 at 320 with overflowX 0 in every variant."
+  },
+  {
+   "requirement": "Intent: on a wide screen the headline figures sit in one row",
+   "verdict": "met",
+   "evidence": "Four cards in one row at default-1280 in ready, stale and year-refreshing (3+1 at 768, 2+2 at text200-1280)."
+  },
+  {
+   "requirement": "Intent: on a phone the headline figures stack and nothing scrolls sideways",
+   "verdict": "met",
+   "evidence": "Cards are one per row at 320 and facts.json overflowX is 0 for every state and variant."
+  },
+  {
+   "requirement": "Page heading 'Recycling', district from district, period from periodLabel",
+   "verdict": "met",
+   "evidence": "h1 'Recycling' followed by data-text district and periodLabel paragraphs, shown in all states."
+  },
+  {
+   "requirement": "'Period': one choice from periods (peLabel, peSelected, sends rec:period)",
+   "verdict": "met",
+   "evidence": "Labelled forma-select with data-event=rec:period and options from data-each periods with data-bind-selected=peSelected; facts values show 13w/4w/12m selected correctly."
+  },
+  {
+   "requirement": "Button labelled from refreshLabel (rec:refresh), unavailable while refreshing",
+   "verdict": "met",
+   "evidence": "Button has data-text=refreshLabel, data-event=rec:refresh, data-bind-disabled=refreshing; year-refreshing shows a dashed disabled 'Refreshing' button and facts lists it as disabled."
+  },
+  {
+   "requirement": "The sentence updated",
+   "verdict": "met",
+   "evidence": "data-text=updated paragraph under the button ('Figures up to Sunday 13 December 2026, 18:05'; empty in loading)."
+  },
+  {
+   "requirement": "Loading: 'Loading figures'",
+   "verdict": "met",
+   "evidence": "template data-if=loading renders a forma-spinner with the label 'Loading figures' (loading 320 and 1280)."
+  },
+  {
+   "requirement": "Failed: failureMessage and 'Try again' (rec:retry)",
+   "verdict": "met",
+   "evidence": "forma-alert in blocked state shows the message and a 'Try again' button with data-event=rec:retry (failed 320 and 1280)."
+  },
+  {
+   "requirement": "Empty: 'No collections were recorded in this period.' and 'Show last month' (rec:last-month)",
+   "verdict": "met",
+   "evidence": "forma-empty-state shows exactly that sentence and a button with data-event=rec:last-month (empty 320 and 1280)."
+  },
+  {
+   "requirement": "While stale: a notice with staleMessage, tone staleTone, above the headline figures",
+   "verdict": "met",
+   "evidence": "forma-alert with data-bind-data-state=staleTone and staleMessage sits above the cards with an amber edge in stale 320/1280; the fixed '!' icon is noted in NOTES."
+  },
+  {
+   "requirement": "Headline figures, one per kpis item: kLabel; while kAvailable kValue with kUnit, kChange, kDirection and kStatus toned by kTone",
+   "verdict": "met",
+   "evidence": "All five fields are bound inside template data-if=kAvailable and render in ready, stale and year cards."
+  },
+  {
+   "requirement": "While kUnavailable: kReason in their place",
+   "verdict": "met",
+   "evidence": "'Loads turned away' card shows only the label and 'The sorting plant has not sent its figures for this period.' in ready/stale."
+  },
+  {
+   "requirement": "Every tone key is one of ok, attention, blocked, unknown",
+   "verdict": "met",
+   "evidence": "Tones are passed straight to data-state on lozenges and the alert; green/amber/red/blue treatments with distinct icons appear for the four keys."
+  },
+  {
+   "requirement": "A section headed from seriesHeading with the sentence targetLabel",
+   "verdict": "met",
+   "evidence": "h2 bound to seriesHeading ('Recycling rate by week/month'); targetLabel is shown, but as the row header of the first table row rather than a sentence under the heading."
+  },
+  {
+   "requirement": "A chart of the list points (ptLabel, ptValue, ptShare, ptWeight, ptStatus with ptTone) with the target drawn at targetShare",
+   "verdict": "declared missing",
+   "evidence": "Points are table rows with a meter bound to ptShare and a single target-role meter bound to targetShare in its own row; NOTES declares both the missing chart and the once-only target marker."
+  },
+  {
+   "requirement": "An equivalent with every point's exact figures",
+   "verdict": "met",
+   "evidence": "The table cells give ptValue, ptWeight and ptStatus per point; the unweighed week shows blank rate, 'Not weighed' and 'No data'."
+  },
+  {
+   "requirement": "'What was collected': table of materials with columns Material, Collected, Share of all waste (text plus bar), Change (mChange with mDirection) and Status (mStatus, tone mTone)",
+   "verdict": "met",
+   "evidence": "h2 'What was collected' and a forma-table with exactly those five headers and bindings, six rows rendered in ready/stale/year."
+  },
+  {
+   "requirement": "A last row 'All waste' with totalWeight and totalShareText",
+   "verdict": "met",
+   "evidence": "tfoot row 'All waste 9,412.6 tonnes 100.0%' (38,206.4 tonnes in year) at 1280 and 320."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "<p class=forma-visually-hidden aria-live=polite data-text=announcement> is always in the DOM outside the state templates."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "declared missing",
+   "evidence": "Visible text was added: rate-table headers 'Period', 'Recycling rate', 'Rate chart', 'Weight', 'Status' and the stacked label 'Target', plus aria-label 'Headline figures'; all are listed in NOTES but the headers are visible copy, not assistive-only names."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "At 1280 the page is tidy and legible: four even cards, two aligned tables, clear toned statuses with icons and words. It is plain rather than designed as a dashboard: the 'chart' is a column of near-identical bars whose target is one detached tick, the cards put unit, change and direction on separate pale lines, and at 768 the bar column hogs width while weights and statuses wrap. On a phone each table row becomes a five-line record so the page runs to about 7,500 px, and at 200% text the total weight is clipped."
+ },
+ "defectsSeen": [
+  "text200-320, ready/stale/year-refreshing: the 'All waste' total weight is cut off at the right edge of its record ('9,412.6 tonne', '38,206.4 tonn'); no-wrap weight cells are wider than the value column, and overflowX is still 0 because the table region clips it.",
+  "text200-320, ready/stale: material weights '2,541.4 tonnes', '1,129.5 tonnes' and '4,141.6 tonnes' run through the record's right padding and touch or cross its border.",
+  "text200-320, stale and failed: 'weighbridge' breaks mid-word as 'weighbridg / e' inside the alert (facts.json splitWords).",
+  "text200-320, all states: the selected period is truncated to 'Last 13 ...' / 'Last 4 w...' in the select.",
+  "320, 768-at-200% and text200 stacked layouts, ready/stale/year: the target record reads 'Target' / 'Target: 55% of household waste recycled' (label duplicated) followed by a lone tick under 'Rate chart' with no track, detached from the bars it refers to.",
+  "1280 and 768, ready/stale/year: the target is a small tick in its own row above the bars; no line carries it down through the rows, so whether a bar passes 55% cannot be judged at a glance.",
+  "ready/stale, all widths: the 9 Nov row shows an empty bar track that reads as 0% (rate cell blank; stacked layout drops the 'Recycling rate' line).",
+  "768, ready/stale/year: weights wrap as '742.0 / tonnes' and statuses wrap to two or three lines ('Well / below / target') with the icon floating at mid-height, while the Rate chart column takes about a third of the table.",
+  "768 and 1280, ready/stale: headline cards have unequal heights (third card taller at 768, the unavailable fourth card much shorter at 1280), so bottoms do not align; at 768 the fourth card sits alone on a second row.",
+  "1280 and 320, ready (Garden waste) and year (Glass; 'Waste collected' card): 'no change' is printed twice, once as the change and once as the direction.",
+  "1280, ready/year materials table: Change cells wrap to three right-aligned lines ('270.7 tonnes / more / up') and Status wraps to two ('Just below / plan').",
+  "All ready-type states: change text and the direction word in the cards are pale grey and much weaker than the rest of the card, so the direction word is easy to miss.",
+  "320 default, ready/stale/year: each point and material becomes a five- or six-line record, making the page 7,300 to 7,700 px tall and the trend impossible to see without long scrolling."
+ ],
+ "substitutions": [
+  {
+   "wanted": "A chart of the recycling rate over time, readable at a glance",
+   "used": "A forma-table with one horizontal forma-meter bar per period row",
+   "declared": true
+  },
+  {
+   "wanted": "The target drawn on the chart at targetShare",
+   "used": "A single target-role meter tick in a separate first table row, labelled with targetLabel",
+   "declared": true
+  },
+  {
+   "wanted": "A chart plus a separate equivalent with exact figures",
+   "used": "One table that serves as both chart and equivalent",
+   "declared": true
+  },
+  {
+   "wanted": "The sentence targetLabel in the series section",
+   "used": "targetLabel as a row header (colspan 2) inside the table, labelled 'Target' when stacked",
+   "declared": true
+  },
+  {
+   "wanted": "A materials table with numbers lined up on the right at every width",
+   "used": "Stacked label/value records on narrow screens and at 200% text, with numbers left-aligned in the value column",
+   "declared": false
+  },
+  {
+   "wanted": "Headline number with its unit",
+   "used": "Unit on its own line below the number in the metric card's context slot (e.g. '56.0' then '%')",
+   "declared": false
+  },
+  {
+   "wanted": "Change with the direction word",
+   "used": "Direction word on a separate line under the change text, in cards and in the Change column",
+   "declared": true
+  }
+ ]
+}

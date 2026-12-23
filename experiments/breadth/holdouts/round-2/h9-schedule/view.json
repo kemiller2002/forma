@@ -1,0 +1,51 @@
+{
+  "view": {
+    "weekLabel": "text",
+    "weekSummary": "text",
+    "loading": "boolean",
+    "ready": "boolean",
+    "weekEmpty": "boolean",
+    "entries": {
+      "list": {
+        "enId": "text",
+        "enNewDay": "boolean",
+        "enDayLabel": "text",
+        "enStart": "text",
+        "enEnd": "text",
+        "enTitle": "text",
+        "enRoom": "text",
+        "enOrganiser": "text",
+        "enStatus": "text",
+        "enConflict": "boolean",
+        "enConflictText": "text"
+      }
+    },
+    "rooms": {
+      "list": {
+        "rmId": "text",
+        "rmLabel": "text"
+      }
+    },
+    "bookTitle": "text",
+    "bookRoom": "text",
+    "bookFrom": "text",
+    "bookUntil": "text",
+    "bookStart": "text",
+    "bookEnd": "text",
+    "rangeInvalid": "boolean",
+    "rangeError": "text",
+    "checked": "boolean",
+    "available": "boolean",
+    "availabilityMessage": "text",
+    "cannotBook": "boolean",
+    "announcement": "text"
+  },
+  "events": {
+    "cal:previous": {},
+    "cal:today": {},
+    "cal:next": {},
+    "cal:open": {},
+    "cal:book": {},
+    "cal:check": {}
+  }
+}

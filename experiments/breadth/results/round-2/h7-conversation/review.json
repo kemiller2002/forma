@@ -1,0 +1,115 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: it reads as a conversation; who said what is obvious without relying on colour or side",
+   "verdict": "met",
+   "evidence": "Every turn carries a visible author label and time (YOU 10:02 / ASSISTANT 10:03) in all states and widths, though the label is small and both speakers look identical otherwise."
+  },
+  {
+   "requirement": "Design intent: the newest turn and the composer are what the eye lands on",
+   "verdict": "declared missing",
+   "evidence": "Newest turn has no emphasis (NOTES: no 'latest turn' treatment); only the dark Send button draws the eye."
+  },
+  {
+   "requirement": "Design intent: the composer stays within reach",
+   "verdict": "declared missing",
+   "evidence": "Composer is a normal in-flow form at the page end and scrolls away (review-320 is ~1930 px tall); NOTES says Forma has no sticky composer."
+  },
+  {
+   "requirement": "Design intent: long links and code never widen the page",
+   "verdict": "met",
+   "evidence": "facts.json overflowX is 0 in all 30 state/variant runs; the URL and file paths wrap inside their boxes."
+  },
+  {
+   "requirement": "Design intent: when the assistant is working the person can see what it is doing and can stop it",
+   "verdict": "met",
+   "evidence": "working screenshots show the spinner with 'Reading partner-export', the Working panel with four steps and state words, and a Stop button."
+  },
+  {
+   "requirement": "Design intent: a proposed change is unmistakably a decision waiting for the person, not another message",
+   "verdict": "declared missing",
+   "evidence": "Review block is a separate frame with 'Review needed' heading and Approve/Reject, but it is the same plain bordered box as the conversation and Approve has no emphasis, which NOTES declares."
+  },
+  {
+   "requirement": "Page heading 'Billing retirement'",
+   "verdict": "met",
+   "evidence": "h1 present and rendered in every screenshot."
+  },
+  {
+   "requirement": "While emptyConversation: 'Ask a question to begin.' and one button per suggestion (sgLabel; chat:suggest)",
+   "verdict": "met",
+   "evidence": "template data-if=emptyConversation with data-each=suggestions buttons carrying data-event=chat:suggest; three buttons render in empty state."
+  },
+  {
+   "requirement": "While hasTurns: one entry per turn, oldest first, showing tAuthor, tTime, tBody",
+   "verdict": "met",
+   "evidence": "ol of forma-turn items bound to tAuthor/tTime/tBody; 2 or 4 turns render in order."
+  },
+  {
+   "requirement": "tFromUser marks the person's turns",
+   "verdict": "declared missing",
+   "evidence": "tFromUser is not bound anywhere; NOTES says the speaker attribute could not be driven from a boolean."
+  },
+  {
+   "requirement": "While tPending: show tProgress in place of the body",
+   "verdict": "met",
+   "evidence": "Body paragraph has data-bind-hidden=tPending and a spinner shows tProgress; working state renders 'Reading partner-export' only."
+  },
+  {
+   "requirement": "While tFailed: show tError and 'Try again' (chat:retry)",
+   "verdict": "met",
+   "evidence": "Fault block in data-if=tFailed shows tError and a button with data-event=chat:retry; rendered in failed state."
+  },
+  {
+   "requirement": "While hasReferences: 'Sources for the latest answer', numbered list with rfNumber, rfTitle linked to rfHref, rfSource",
+   "verdict": "met",
+   "evidence": "h2 plus ol with li value bound to rfNumber, anchor bound to rfHref/rfTitle and rfSource span; three numbered linked rows render."
+  },
+  {
+   "requirement": "While working: 'Working', one entry per step with stLabel and stState word, and 'Stop' (chat:stop)",
+   "verdict": "met",
+   "evidence": "operation-status section renders four steps with done/running/waiting lozenges and a Stop button with data-event=chat:stop."
+  },
+  {
+   "requirement": "While reviewNeeded: 'Review needed', reviewTitle, reviewSummary, one entry per change (chFile, chSummary), 'Approve' (chat:approve), 'Reject' (chat:reject)",
+   "verdict": "met",
+   "evidence": "All parts bound and rendered in review state with both events on buttons."
+  },
+  {
+   "requirement": "Composer: form (chat:send) with multi-line field labelled 'Message' (draft) and 'Send'",
+   "verdict": "met",
+   "evidence": "form data-event=chat:send wraps a labelled textarea bound to draft and a submit button; facts show the draft value in failed and sending."
+  },
+  {
+   "requirement": "While sending or working, 'Send' is unavailable",
+   "verdict": "met",
+   "evidence": "facts.json lists Send as disabled in every sending and working variant and not in other states; done with a button binding plus a disabling fieldset."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "p role=status aria-live=polite data-text=announcement is always in the DOM; 'The assistant is working.' renders in working state."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "declared missing",
+   "evidence": "Visible decorative glyphs were added (a boxed circular-arrow symbol in Working and an exclamation marker in the fault) which are not naming text, but NOTES lists them along with all aria-labels, skip links and title."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "Clean, legible and overflow-free at every width, with clear working and failure blocks. But hierarchy is flat: every block is the same bordered box, the newest turn and the review decision get no emphasis, turn text is pale, and the stray fieldset border and uneven Sources spacing look unfinished. At 200% text the fault text collapses into mid-word fragments."
+ },
+ "defectsSeen": [
+  "failed, text200-320: error message breaks mid-word one fragment per line ('expor/t', 'datab/ase', 'respo/nd') in a very narrow column beside the fault marker",
+  "all states, all widths: a stray grey native fieldset border boxes the Send button, offset from the textarea's left edge",
+  "review, 1280 and forced-colors-768: file paths break mid-token ('billing.test/.ts', 'endpoints.produc/tion.yaml'); at 320 'endpoints.production./yaml'",
+  "all states with turns, 320 and text200-320: the URL in the assistant turn breaks mid-word ('exam/ple', 'runboo/ks', 'de/pendency')",
+  "empty, 1280: suggestion buttons are left-aligned while 'Ask a question to begin.' is centred, with large empty padding above and below",
+  "answered and sending, 320 and 1280: Sources section has very large gaps above and below compared with the tight spacing between other blocks, and is unframed unlike everything else",
+  "working, 320 and text200-320: state lozenges drop to their own line or sit mid-sentence after wrapped step text; the boxed arrow symbol sits alone above the heading and the list is indented further than the heading",
+  "all states with turns, default: turn body text is a pale grey noticeably lower in contrast than source, review and composer text; speaker labels are very small",
+  "failed, 320 and 1280: extra blank space above the fault from an empty body paragraph",
+  "review, 320: a divider rule follows the last change with empty space before the action row; Approve and Reject look identical"
+ ]
+}

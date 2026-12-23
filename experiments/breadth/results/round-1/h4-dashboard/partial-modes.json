@@ -1,0 +1,445 @@
+{
+  "label": "partial",
+  "source": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h4-dashboard//index.html",
+  "projection": "static projection by harness; not the Limen runtime",
+  "state": {
+    "period": "14 to 20 December 2026",
+    "range24h": false,
+    "range7d": true,
+    "range30d": false,
+    "loading": false,
+    "updated": "Updated today at 10:42",
+    "failed": false,
+    "failureMessage": "",
+    "ready": true,
+    "partial": true,
+    "partialMessage": "Some numbers are missing. The tracing pipeline is 90 minutes behind.",
+    "announcement": "",
+    "metrics": [
+      {
+        "id": "k1",
+        "label": "Availability",
+        "value": "99.982",
+        "unit": "%",
+        "change": "0.004 points lower than the previous 7 days",
+        "direction": "down",
+        "status": "good",
+        "unavailable": false,
+        "reason": ""
+      },
+      {
+        "id": "k2",
+        "label": "Requests",
+        "value": "1,284,906,113",
+        "unit": "",
+        "change": "12.4% more than the previous 7 days",
+        "direction": "up",
+        "status": "good",
+        "unavailable": false,
+        "reason": ""
+      },
+      {
+        "id": "k3",
+        "label": "95th percentile latency",
+        "value": "",
+        "unit": "ms",
+        "change": "",
+        "direction": "no change",
+        "status": "warning",
+        "unavailable": true,
+        "reason": "Latency data is delayed. Last value 412 ms at 09:10."
+      },
+      {
+        "id": "k4",
+        "label": "Error rate",
+        "value": "0.61",
+        "unit": "%",
+        "change": "no change from the previous 7 days",
+        "direction": "no change",
+        "status": "problem",
+        "unavailable": false,
+        "reason": ""
+      }
+    ],
+    "series": [
+      {
+        "id": "d0",
+        "day": "Mon 14 Dec",
+        "requests": "171,204,388",
+        "share": "80"
+      },
+      {
+        "id": "d1",
+        "day": "Tue 15 Dec",
+        "requests": "183,990,127",
+        "share": "86"
+      },
+      {
+        "id": "d2",
+        "day": "Wed 16 Dec",
+        "requests": "190,455,019",
+        "share": "89"
+      },
+      {
+        "id": "d3",
+        "day": "Thu 17 Dec",
+        "requests": "201,876,540",
+        "share": "94"
+      },
+      {
+        "id": "d4",
+        "day": "Fri 18 Dec",
+        "requests": "214,302,911",
+        "share": "100"
+      },
+      {
+        "id": "d5",
+        "day": "Sat 19 Dec",
+        "requests": "160,112,874",
+        "share": "75"
+      },
+      {
+        "id": "d6",
+        "day": "Sun 20 Dec",
+        "requests": "162,964,254",
+        "share": "76"
+      }
+    ],
+    "endpoints": [
+      {
+        "id": "e0",
+        "path": "/api/v2/organizations/{organizationId}/workspaces/{workspaceId}/reports/export",
+        "requests": "48,112",
+        "p95": "2,940",
+        "errorRate": "1.82"
+      },
+      {
+        "id": "e1",
+        "path": "/api/v2/search",
+        "requests": "9,406,551",
+        "p95": "1,207",
+        "errorRate": "0.44"
+      },
+      {
+        "id": "e2",
+        "path": "/api/v2/organizations/{organizationId}/members",
+        "requests": "2,118,030",
+        "p95": "866",
+        "errorRate": "0.09"
+      },
+      {
+        "id": "e3",
+        "path": "/api/v2/billing/invoices/{invoiceId}/line-items",
+        "requests": "311,904",
+        "p95": "745",
+        "errorRate": "2.31"
+      },
+      {
+        "id": "e4",
+        "path": "/healthz",
+        "requests": "60,480",
+        "p95": "12",
+        "errorRate": "0.00"
+      }
+    ]
+  },
+  "browser": "chromium 158.0.8127.88",
+  "modes": {
+    "default-320": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [
+        "table:Slowest endpoints by 95th percentile lat",
+        "caption:Slowest endpoints by 95th percentile lat",
+        "thead:Path Requests p95 (ms) Error rate (%)",
+        "tr:Path Requests p95 (ms) Error rate (%)",
+        "th:Path",
+        "th:Requests",
+        "th:p95 (ms)",
+        "th:Error rate (%)",
+        "tbody:/api/v2/organizations/{organizationId}/w",
+        "tr:/api/v2/organizations/{organizationId}/w",
+        "th:/api/v2/organizations/{organizationId}/w",
+        "td:48,112",
+        "td:2,940",
+        "td:1.82",
+        "tr:/api/v2/search 9,406,551 1,207 0.44",
+        "th:/api/v2/search",
+        "td:9,406,551",
+        "td:1,207",
+        "td:0.44",
+        "tr:/api/v2/organizations/{organizationId}/m"
+      ],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            24,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            24,
+            209.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            24,
+            255.4,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "default-1280": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            64,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            158.5,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            235.3,
+            163.4,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "text200-320": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [
+        "table:Slowest endpoints by 95th percentile lat",
+        "caption:Slowest endpoints by 95th percentile lat",
+        "thead:Path Requests p95 (ms) Error rate (%)",
+        "tr:Path Requests p95 (ms) Error rate (%)",
+        "th:Path",
+        "th:Requests",
+        "th:p95 (ms)",
+        "th:Error rate (%)",
+        "tbody:/api/v2/organizations/{organizationId}/w",
+        "tr:/api/v2/organizations/{organizationId}/w",
+        "th:/api/v2/organizations/{organizationId}/w",
+        "td:48,112",
+        "td:2,940",
+        "td:1.82",
+        "tr:/api/v2/search 9,406,551 1,207 0.44",
+        "th:/api/v2/search",
+        "td:9,406,551",
+        "td:1,207",
+        "td:0.44",
+        "tr:/api/v2/organizations/{organizationId}/m"
+      ],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            24,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            24,
+            253.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            24,
+            343.4,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "text200-1280": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [
+        "table:Slowest endpoints by 95th percentile lat",
+        "caption:Slowest endpoints by 95th percentile lat",
+        "thead:Path Requests p95 (ms) Error rate (%)",
+        "tr:Path Requests p95 (ms) Error rate (%)",
+        "th:Path",
+        "th:Requests",
+        "th:p95 (ms)",
+        "th:Error rate (%)",
+        "tbody:/api/v2/organizations/{organizationId}/w",
+        "tr:/api/v2/organizations/{organizationId}/w",
+        "th:/api/v2/organizations/{organizationId}/w",
+        "td:48,112",
+        "td:2,940",
+        "td:1.82",
+        "tr:/api/v2/search 9,406,551 1,207 0.44",
+        "th:/api/v2/search",
+        "td:9,406,551",
+        "td:1,207",
+        "td:0.44",
+        "tr:/api/v2/organizations/{organizationId}/m"
+      ],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            36,
+            304.9,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            223.1,
+            304.9,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            374.6,
+            304.9,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "forced-colors-768": {
+      "overflowX": 0,
+      "clipped": [],
+      "offscreen": [
+        "table:Slowest endpoints by 95th percentile lat",
+        "caption:Slowest endpoints by 95th percentile lat",
+        "thead:Path Requests p95 (ms) Error rate (%)",
+        "tr:Path Requests p95 (ms) Error rate (%)",
+        "th:p95 (ms)",
+        "th:Error rate (%)",
+        "tbody:/api/v2/organizations/{organizationId}/w",
+        "tr:/api/v2/organizations/{organizationId}/w",
+        "td:2,940",
+        "td:1.82",
+        "tr:/api/v2/search 9,406,551 1,207 0.44",
+        "td:1,207",
+        "td:0.44",
+        "tr:/api/v2/organizations/{organizationId}/m",
+        "td:866",
+        "td:0.09",
+        "tr:/api/v2/billing/invoices/{invoiceId}/lin",
+        "td:745",
+        "td:2.31",
+        "tr:/healthz 60,480 12 0.00"
+      ],
+      "lowContrast": [],
+      "smallTargets": [
+        {
+          "name": "",
+          "box": [
+            24,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            118.5,
+            163.4,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "",
+          "box": [
+            195.3,
+            163.4,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "keyboard": [
+    {
+      "name": "Skip to main content",
+      "tag": "a",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": false
+    },
+    {
+      "name": "input",
+      "tag": "input",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Refresh",
+      "tag": "button",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Requests for each day Day Requests Mon 1",
+      "tag": "div",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    },
+    {
+      "name": "Slowest endpoints by 95th percentile lat",
+      "tag": "div",
+      "indicator": true,
+      "outline": "3px solid",
+      "inViewport": true
+    }
+  ]
+}

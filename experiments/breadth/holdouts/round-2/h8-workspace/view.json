@@ -1,0 +1,62 @@
+{
+  "view": {
+    "alertActive": "boolean",
+    "alertMessage": "text",
+    "tabOpen": "boolean",
+    "tabMine": "boolean",
+    "tabResolved": "boolean",
+    "countOpen": "text",
+    "countMine": "text",
+    "countResolved": "text",
+    "queueEmpty": "boolean",
+    "incidents": {
+      "list": {
+        "iId": "text",
+        "iRef": "text",
+        "iTitle": "text",
+        "iService": "text",
+        "iSeverity": "text",
+        "iAge": "text",
+        "iOwner": "text",
+        "iSelected": "boolean",
+        "iUnread": "boolean"
+      }
+    },
+    "hasSelection": "boolean",
+    "noSelection": "boolean",
+    "dRef": "text",
+    "dTitle": "text",
+    "dSeverity": "text",
+    "dService": "text",
+    "dStarted": "text",
+    "dOwner": "text",
+    "dSummary": "text",
+    "dMine": "boolean",
+    "timeline": {
+      "list": {
+        "tlId": "text",
+        "tlTime": "text",
+        "tlWho": "text",
+        "tlText": "text"
+      }
+    },
+    "confirmingResolve": "boolean",
+    "resolveNote": "text",
+    "resolveNoteInvalid": "boolean",
+    "resolveNoteError": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "ops:ack": {},
+    "ops:tab-open": {},
+    "ops:tab-mine": {},
+    "ops:tab-resolved": {},
+    "ops:select": {},
+    "ops:back": {},
+    "ops:assign": {},
+    "ops:escalate": {},
+    "ops:resolve": {},
+    "ops:resolve-confirm": {},
+    "ops:resolve-cancel": {}
+  }
+}

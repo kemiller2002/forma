@@ -1,0 +1,268 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: one step at a time",
+   "verdict": "met",
+   "evidence": "Each step form sits in its own template data-if (stepYou/stepGoods/stepPitch/stepCheck/sent) and every screenshot shows exactly one step body."
+  },
+  {
+   "requirement": "Design intent: the person always knows which step they are on, which are done and which are to do, in words as well as by look",
+   "verdict": "met",
+   "evidence": "Step list shows a tick/filled/outlined marker plus the words Done, Current step, Needs fixing or To do, and 'Step n of 4', in all states at 320 and 1280."
+  },
+  {
+   "requirement": "Design intent: labels sit above their fields and say (required) or (optional) in words",
+   "verdict": "met",
+   "evidence": "All labels and legends render above their controls with '(required)' or '(optional)' in the text (you-errors, goods-conditional, pitch-errors screenshots)."
+  },
+  {
+   "requirement": "Design intent: a question that depends on an earlier answer appears directly under that answer",
+   "verdict": "met",
+   "evidence": "hygiene template follows the goods fieldset, load follows the power fieldset and vehicleDetail follows the vehicle fieldset; goods-conditional shows both conditional fields directly below their parent question."
+  },
+  {
+   "requirement": "Design intent: wrong answers give a summary at the top of the step, each problem a link to its field, and each field shows its own message",
+   "verdict": "met",
+   "evidence": "Validation summary is the first item in the wizard body with links bound to erHref, and each invalid field shows its message below it (you-errors, pitch-errors, check-not-confirmed)."
+  },
+  {
+   "requirement": "Design intent: on the check step questions and answers line up in two columns on a wide screen and stack on a phone",
+   "verdict": "met",
+   "evidence": "key-value-list shows two aligned columns at 768 and 1280 and stacked label/value at 320."
+  },
+  {
+   "requirement": "Design intent: a long answer wraps",
+   "verdict": "met",
+   "evidence": "The long 'What you sell' answer wraps to two lines at 1280 and four at 320 with overflowX 0."
+  },
+  {
+   "requirement": "Design intent: the first look and the fee stand apart",
+   "verdict": "met",
+   "evidence": "'Our first look', the note and the fee sit in a tinted forma-surface panel (bordered in forced colours), fee in large bold type."
+  },
+  {
+   "requirement": "Design intent: the fee never breaks across lines",
+   "verdict": "met",
+   "evidence": "'£10,920.00' is on one line in every check screenshot including text200-320, and is not in splitWords."
+  },
+  {
+   "requirement": "Page heading 'Apply for a market pitch' and the sentence marketLine",
+   "verdict": "met",
+   "evidence": "h1 plus p data-text=marketLine, both rendered at the top of every state."
+  },
+  {
+   "requirement": "Progress from steps: sNumber, sLabel and state word sStateWord with tone sTone",
+   "verdict": "met",
+   "evidence": "li per step with sNumber, sLabel and a plain status-lozenge bound to sTone; tones render green/amber/red/blue with distinct glyphs."
+  },
+  {
+   "requirement": "Progress: exactly one of sDone, sCurrent, sTodo per step is reflected",
+   "verdict": "declared missing",
+   "evidence": "sDone and sCurrent are bound; sTodo is not bound and NOTES says so (to-do is the default look and the state word says it)."
+  },
+  {
+   "requirement": "Progress: the current step is exposed as current",
+   "verdict": "met",
+   "evidence": "data-bind-aria-current=sCurrent; facts show aria-current=true only on the current step, and none true in the sent state."
+  },
+  {
+   "requirement": "The sentence stepLabel",
+   "verdict": "met",
+   "evidence": "forma-wizard__position shows 'Step 4 of 4' / 'All 4 steps done'."
+  },
+  {
+   "requirement": "Exactly one of stepYou, stepGoods, stepPitch, stepCheck, sent shown",
+   "verdict": "met",
+   "evidence": "Five sibling template data-if blocks, one per key; templatesLeft is 0 and one body renders per state."
+  },
+  {
+   "requirement": "While hasErrors: error summary headed 'There is a problem' with errorSummaryIntro and one link per errors item (erMessage to erHref)",
+   "verdict": "met",
+   "evidence": "validation-summary in template data-if=hasErrors with h2, intro and data-each=errors links bound to erHref; rendered in the three error states and absent elsewhere."
+  },
+  {
+   "requirement": "Each field or group with an Invalid key is exposed as invalid while true and shows its Error message",
+   "verdict": "met",
+   "evidence": "aria-invalid bound on all ten controls/groups and messages in data-if templates; facts list invalid fullName, email, size, vehicle, declared in the right states."
+  },
+  {
+   "requirement": "A field's id is its key name; group ids are goods, power and vehicle",
+   "verdict": "met",
+   "evidence": "ids fullName, email, phone, hygiene, load, size, vehicleDetail, declared, and fieldsets goods, power, vehicle (focusable with tabindex=-1)."
+  },
+  {
+   "requirement": "About you form (stall:you): Full name (required), Email (required), Phone (optional), Continue",
+   "verdict": "met",
+   "evidence": "form data-event=stall:you with three labelled inputs bound by value and a submit button 'Continue'."
+  },
+  {
+   "requirement": "What you sell form (stall:goods) with 'What will you sell? (required)', one of the list goods, all visible at once (gdLabel, gdHint, selected while gdSelected, stall:kind)",
+   "verdict": "met",
+   "evidence": "choice-group of five radio cards all visible, label and hint shown, checked bound to gdSelected, data-event=stall:kind on each radio."
+  },
+  {
+   "requirement": "Only while sellsFood: 'Food business registration number (required)' (hygiene)",
+   "verdict": "met",
+   "evidence": "Field inside template data-if=sellsFood; shown with value WRN/FB/2024/00317 in goods-conditional."
+  },
+  {
+   "requirement": "'Do you need electricity? (required)': Yes (power) or No (noPower), sending stall:power",
+   "verdict": "met",
+   "evidence": "binary-choice radios bound to power/noPower with data-event=stall:power; Yes shown selected."
+  },
+  {
+   "requirement": "Only while power: 'Total load (required)' (load), a number followed by 'watts'",
+   "verdict": "met",
+   "evidence": "Field in template data-if=power with a 'watts' affix after the input; the input is type=text with inputmode=numeric rather than a number input."
+  },
+  {
+   "requirement": "What you sell actions: Back (stall:back), Continue",
+   "verdict": "met",
+   "evidence": "button type=button data-event=stall:back and a primary submit 'Continue'."
+  },
+  {
+   "requirement": "Your pitch form (stall:pitch): 'Pitch size (required)', a choice from sizes (szLabel, szSelected, invalid while sizeInvalid, message sizeError)",
+   "verdict": "met",
+   "evidence": "select with options from data-each=sizes using data-bind-selected, aria-invalid bound, message below; shown invalid with red edge in pitch-errors."
+  },
+  {
+   "requirement": "'Will you bring a vehicle onto the square? (required)': Yes (vehicle) or No (noVehicle), sending stall:vehicle",
+   "verdict": "met",
+   "evidence": "binary-choice radios bound to vehicle/noVehicle with data-event=stall:vehicle and group message shown in pitch-errors."
+  },
+  {
+   "requirement": "Only while vehicle: 'Vehicle and registration (required)' (vehicleDetail), multi-line",
+   "verdict": "met",
+   "evidence": "textarea rows=4 inside template data-if=vehicle, directly after the vehicle group (not rendered in any supplied step state)."
+  },
+  {
+   "requirement": "Your pitch actions: Back, Continue",
+   "verdict": "met",
+   "evidence": "Back with stall:back and primary submit Continue, rendered in pitch-errors."
+  },
+  {
+   "requirement": "Check and send form (stall:send): answers from youAnswers with 'Change about you' (stall:edit-you)",
+   "verdict": "met",
+   "evidence": "dl from data-each=youAnswers and a button with data-event=stall:edit-you."
+  },
+  {
+   "requirement": "Answers from goodsAnswers with 'Change what you sell' (stall:edit-goods)",
+   "verdict": "met",
+   "evidence": "dl from goodsAnswers and button with stall:edit-goods."
+  },
+  {
+   "requirement": "Answers from pitchAnswers with 'Change your pitch' (stall:edit-pitch)",
+   "verdict": "met",
+   "evidence": "dl from pitchAnswers and button with stall:edit-pitch."
+  },
+  {
+   "requirement": "'Our first look': checkWord (tone checkTone), checkNote",
+   "verdict": "met",
+   "evidence": "h3, status-lozenge bound to checkTone showing 'Waiting list likely' in the attention tone, and the note paragraph."
+  },
+  {
+   "requirement": "'Fee for the season' fee",
+   "verdict": "met",
+   "evidence": "forma-price with the label then the amount £10,920.00 in large type."
+  },
+  {
+   "requirement": "Required checkbox 'These answers are true, and I hold public liability insurance.' (declared)",
+   "verdict": "met",
+   "evidence": "forma-checkbox with required, id=declared, checked bound to declared; checked count 1 in sending/send-failed and 0 in not-confirmed."
+  },
+  {
+   "requirement": "While sendFailed, sendFailedMessage as an error",
+   "verdict": "met",
+   "evidence": "validation-message with role=alert in template data-if=sendFailed, rendered with an alert mark above the buttons; NOTES explains why alert/inline-message were not used."
+  },
+  {
+   "requirement": "'Back' and a button labelled from sendLabel, unavailable while sending",
+   "verdict": "met",
+   "evidence": "Back with stall:back; submit with data-text=sendLabel and data-bind-disabled=sending; facts show 'Sending' disabled and it renders faded."
+  },
+  {
+   "requirement": "While sent: heading 'Application sent', 'Reference' reference, sentMessage, and 'Start another application' (stall:restart)",
+   "verdict": "met",
+   "evidence": "All four present in the sent state; the button carries data-event=stall:restart."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "Visually hidden p with role=status aria-live=polite data-text=announcement, outside the conditional templates."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "approximated silently",
+   "evidence": "Visible h3 headings 'About you', 'What you sell' and 'Your pitch' are added above the three answer groups on the check step and NOTES does not list them; the skip link and two aria-labels are listed."
+  }
+ ],
+ "visualQuality": {
+  "score": 4,
+  "reasons": "At 320, 768 and 1280 the page is clean and orderly: clear step rail, well-separated answer groups, a distinct first-look panel and consistent buttons, and forced colours keeps every selected and current state visible. It loses a point for cramped step labels, a full-width error summary and reference list beside width-capped forms at 1280, weak error styling for the send-failed and group messages, and heavy mid-word breaking at 200% text on 320."
+ },
+ "defectsSeen": [
+  "you-errors default-320: the error summary link breaks mid-word, 'name@example.co' / 'm' (splitWords: example.com in a).",
+  "goods-conditional text200-320: every choice card label and hint breaks mid-word ('vege/tabl/es', 'Pack/ed', 'Craf/ts', 'Som/ethi/ng'), and the Continue button breaks as 'Continu/e'.",
+  "goods-conditional text200-320: the Total load value is clipped to '540' beside the watts affix and the registration number input shows only 'WRN/FB/2'.",
+  "check-not-confirmed text200-320: error summary heading and link break mid-word ('proble/m', 'conf/irm', 'ans/wer/s', 'insu/ranc/e'), the lozenge breaks as 'Waitin/g list', the email and registration number break mid-token, and 'Send applicati/on' breaks in the button.",
+  "pitch-errors and you-errors text200-320: summary heading, intro and links break mid-word (per splitWords), Continue button also split.",
+  "All states, all widths: the step label and its state word have almost no gap ('Check and send× Needs fixing', 'Your pitch? To do'); at 768 'What you sell ✓ Done' touches the next step's marker and two of the four steps wrap to two lines while two do not.",
+  "Error states default-1280: the error summary spans the full container (about 1205 px) while the form below is capped at about 1025 px, so right edges do not line up; in sent default-1280 the Reference list also runs full width, unlike the check-step lists.",
+  "check-send-failed, all widths: the send-failed error is small bold body-coloured text with a circled mark and no error colour or border, so it reads as weaker than the error summary used elsewhere.",
+  "pitch-errors and check-not-confirmed: the invalid vehicle group and the invalid declaration checkbox carry no invalid cue on the control itself (only the message below), unlike text fields and the select which get a red edge.",
+  "Error-summary links are 26 px tall at 768 and 1280 (smallTargets), below the 44 px target size.",
+  "Tone glyphs for attention and to-do ('!' and '?') before 'Current step' and 'To do' read oddly, as if the current step had a warning."
+ ],
+ "substitutions": [
+  {
+   "wanted": "Progress reflecting sDone, sCurrent and sTodo",
+   "used": "Wizard step rail binding sDone and sCurrent only; to-do is the unbound default",
+   "declared": true
+  },
+  {
+   "wanted": "Wizard progress shown with the component's progress bar and step-title header",
+   "used": "Header holds only stepLabel; no progress bar; step titles are h2s inside each form",
+   "declared": true
+  },
+  {
+   "wanted": "Step buttons in the wizard's actions footer",
+   "used": "forma-actions inside each form",
+   "declared": true
+  },
+  {
+   "wanted": "sendFailedMessage as an error (alert or inline message)",
+   "used": "validation-message paragraph with role=alert",
+   "declared": true
+  },
+  {
+   "wanted": "Select in the forma-select-field wrapping-label pattern",
+   "used": "forma-select inside a forma-field with a separate label above and error below",
+   "declared": true
+  },
+  {
+   "wanted": "Price with its unit after the amount",
+   "used": "'Fee for the season' in forma-price__unit placed before the amount",
+   "declared": true
+  },
+  {
+   "wanted": "Groups and checkbox shown as invalid",
+   "used": "aria-invalid on fieldsets and checkbox with no visual invalid cue, message only",
+   "declared": true
+  },
+  {
+   "wanted": "Total load as a number",
+   "used": "Text input with inputmode=numeric and a 'watts' affix",
+   "declared": false
+  },
+  {
+   "wanted": "Check step answer groups identified only by their Change buttons",
+   "used": "Each group in a section with an added visible h3 heading (About you, What you sell, Your pitch)",
+   "declared": false
+  },
+  {
+   "wanted": "Reference shown beside the word 'Reference'",
+   "used": "One-row key-value-list",
+   "declared": true
+  }
+ ]
+}

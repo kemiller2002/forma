@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defects found by the round-4 holdouts</title>
+<link rel="stylesheet" href="/dist/marketing/forma-all.css">
+</head>
+<body>
+<main>
+  <div class="forma-container forma-stack">
+    <h1>Round-4 defects</h1>
+
+    <div class="forma-table-region" role="region" aria-label="Repairs" tabindex="0">
+      <table class="forma-table" id="squeeze-table">
+        <caption id="squeeze-caption">Scores</caption>
+        <thead><tr><th scope="col">Reference</th><th scope="col">Address and fault reported by the tenant</th><th scope="col" id="squeeze-head">Priority</th><th scope="col">On time</th></tr></thead>
+        <tbody>
+          <tr><td id="squeeze-ref" data-forma-cell="keep">RR-20418</td><td>14 Larkspur Court, kitchen tap will not turn off and water is pooling under the sink unit</td><td><span class="forma-status-lozenge" data-state="blocked" id="squeeze-lozenge">Emergency</span></td><td id="squeeze-figure">94.8%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="forma-table-region" role="region" aria-label="Routes" tabindex="0">
+      <table class="forma-table" data-forma-narrow="stack" id="stack-table">
+        <thead><tr><th scope="col">Route</th><th scope="col">On time</th><th scope="col">Note</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-label="Route">14 Harbour</th><td data-label="On time" id="stack-figure">94.8%</td><td data-label="Note" id="stack-empty"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="forma-table-region" role="region" aria-label="Tools" tabindex="0">
+      <table class="forma-table" data-forma-narrow="stack-early" id="early-table">
+        <thead><tr><th scope="col">Tool</th><th scope="col">Category</th><th scope="col">Condition</th><th scope="col">Deposit</th><th scope="col">Status</th><th scope="col">Due back</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-label="Tool" id="early-cell">Long-reach hedge trimmer</th><td data-label="Category">Garden</td><td data-label="Condition">Good</td><td data-label="Deposit">£20.00</td><td data-label="Status">Out</td><td data-label="Due back">12 March</td><td data-label="Action"><button class="forma-button" type="button">Reserve</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="forma-collection-toolbar" aria-label="Tool list controls">
+      <div class="forma-collection-toolbar__controls" id="toolbar-controls">
+        <label>Category
+          <select name="category" id="toolbar-select"><option>Everything in the library, all categories together</option><option>Garden</option></select>
+        </label>
+      </div>
+    </section>
+
+    <ol class="forma-wizard__steps" id="wiz" aria-label="Claim steps" data-forma-narrow="list">
+      <li data-forma-done="true" id="wiz-1"><span id="wiz-1-mark">1</span>About you</li>
+      <li data-forma-done="false" aria-current="step" id="wiz-2"><span id="wiz-2-mark">2</span>What happened</li>
+      <li id="wiz-3"><span id="wiz-3-mark">3</span>Evidence</li>
+      <li id="wiz-4"><span>4</span>Payment</li>
+      <li id="wiz-5"><span>5</span>Check and send</li>
+    </ol>
+
+    <ol class="forma-wizard__steps" id="wiz-default" aria-label="Default steps">
+      <li data-state="complete" id="wizd-1"><span>1</span>Details</li>
+      <li data-state="current" aria-current="step" id="wizd-2"><span>2</span>Review</li>
+      <li id="wizd-3"><span>3</span>Send</li>
+    </ol>
+
+    <ol class="forma-timeline" id="tl" aria-label="Procedure">
+      <li class="forma-timeline__item" data-forma-done="true" id="tl-done"><span class="forma-timeline__marker" id="tl-done-mark" aria-hidden="true"></span><div class="forma-timeline__content" id="tl-done-content"><h3>Open the log</h3></div></li>
+      <li class="forma-timeline__item" data-forma-kind="Decision" id="tl-decision"><span class="forma-timeline__marker" id="tl-decision-mark" aria-hidden="true"></span><div class="forma-timeline__content"><h3>Is it above eight degrees?</h3></div></li>
+      <li class="forma-timeline__item" data-forma-kind="check"><span class="forma-timeline__marker" id="tl-check-mark" aria-hidden="true"></span><div class="forma-timeline__content"><h3>Read the thermometer</h3></div></li>
+      <li class="forma-timeline__item"><span class="forma-timeline__marker" id="tl-task-mark" aria-hidden="true"></span><div class="forma-timeline__content"><h3>Sign the log</h3></div></li>
+    </ol>
+
+    <ol class="forma-index" id="index-plain">
+      <li class="forma-index__item" id="index-plain-item"><div class="forma-index__heading" id="index-plain-heading"><h3 class="forma-index__title">Hedge trimmer</h3></div><p class="forma-index__summary">Long reach, petrol.</p><a class="forma-index__link" href="#hedge">Reserve</a></li>
+    </ol>
+    <ol class="forma-index" id="index-empty"></ol>
+
+    <div class="forma-alert" data-state="ok" id="alert-ok" role="status"><div class="forma-alert__icon" aria-hidden="true">✓</div><div><h2 class="forma-alert__title">Saved</h2><p>Three repairs assigned.</p></div></div>
+    <div class="forma-alert" data-state="blocked" id="alert-blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">Not saved</h2><p>Two repairs are closed.</p></div></div>
+    <p class="forma-inline-message" data-state="attention" id="note-attention"><span class="forma-inline-message__label">Balance due:</span> £12 unpaid.</p>
+
+    <div class="forma-progress" data-forma-done="true" id="progress-done">
+      <div class="forma-progress__header"><span class="forma-progress__label" id="progress-done-label">Free delivery</span><span class="forma-progress__value">Reached</span></div>
+      <progress class="forma-progress__bar" id="progress-done-bar" value="40" max="40" aria-labelledby="progress-done-label">100%</progress>
+    </div>
+    <div class="forma-progress" data-forma-done="false">
+      <div class="forma-progress__header"><span class="forma-progress__label" id="progress-open-label">Free delivery</span><span class="forma-progress__value">£12 to go</span></div>
+      <progress class="forma-progress__bar" id="progress-open-bar" value="28" max="40" aria-labelledby="progress-open-label">70%</progress>
+    </div>
+
+    <div class="forma-validation-summary" role="alert" tabindex="-1" aria-labelledby="summary-title">
+      <div class="forma-validation-summary__icon" aria-hidden="true">!</div>
+      <div>
+        <h2 class="forma-validation-summary__title" id="summary-title">There is a problem</h2>
+        <ul class="forma-validation-summary__list"><li><a href="#toolbar-select" id="summary-link">Choose a category before you search the whole library</a></li></ul>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

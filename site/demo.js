@@ -121,12 +121,13 @@ const moveItem = (control, label, direction, announce) => {
   announce(`moved ${quote(label)} ${direction} to position ${items.indexOf(item) + 1} of ${items.length}. Nothing was saved.`);
 };
 
-// The item a remove or dismiss control belongs to: its nearest list item or
-// row, else its nearest ancestor repeated beside a sibling of the same kind
+// The item a remove or dismiss control belongs to: its nearest list item,
+// row or rule clause (a clause can be the only one in its group, beside a
+// nested group, and is still the item), else its nearest ancestor repeated beside a sibling of the same kind
 // (a rule clause, a filter chip), else the whole example (a notification).
 const sameKind = (a, b) => a.tagName === b.tagName && a.className === b.className;
 const removableItem = (control, root) => {
-  const listed = control.closest("li, tr, [role=row]");
+  const listed = control.closest("li, tr, [role=row], .forma-rule-clause");
   if (listed && root.contains(listed)) return listed;
   for (let node = control.parentElement; node && node !== root; node = node.parentElement) {
     if ([...node.parentElement.children].some(sibling => sibling !== node && sameKind(sibling, node))) return node;

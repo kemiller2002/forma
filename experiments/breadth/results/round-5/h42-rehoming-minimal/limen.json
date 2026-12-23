@@ -1,0 +1,911 @@
+{
+  "engine": "stand-in transport returning the state file as the projection",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "textScale": "200% is the root font size doubled",
+  "runs": [
+    {
+      "state": "alert-error",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span 536px"
+            ],
+            "checked": 1,
+            "values": [
+              "alert-kind=Rabbit",
+              "alert-email=rowan.pike"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [
+              "alert-email"
+            ],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=Rabbit",
+              "alert-email=rowan.pike"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [
+              "alert-email"
+            ],
+            "disabled": [],
+            "smallTargets": [
+              "input \"\" 41x44",
+              "input \"\" 37x44",
+              "input \"\" 40x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=Rabbit",
+              "alert-email=rowan.pike"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [
+              "alert-email"
+            ],
+            "disabled": [],
+            "smallTargets": [
+              "input \"\" 41x44",
+              "input \"\" 37x44",
+              "input \"\" 40x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span 1072px",
+              "span 90px",
+              "span 76px"
+            ],
+            "checked": 1,
+            "values": [
+              "alert-kind=Rabbit",
+              "alert-email=rowan.pike"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [
+              "alert-email"
+            ],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [
+              "example.org in span"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span 1072px"
+            ],
+            "checked": 1,
+            "values": [
+              "alert-kind=Rabbit",
+              "alert-email=rowan.pike"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [
+              "alert-email"
+            ],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=Rabbit",
+              "alert-email=rowan.pike"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [
+              "alert-email"
+            ],
+            "disabled": [],
+            "smallTargets": [
+              "input \"\" 41x44",
+              "input \"\" 37x44",
+              "input \"\" 40x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "alert-sent",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span 536px"
+            ],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "input \"\" 41x44",
+              "input \"\" 37x44",
+              "input \"\" 40x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "input \"\" 41x44",
+              "input \"\" 37x44",
+              "input \"\" 40x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span 1072px",
+              "span 90px",
+              "span 76px"
+            ],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span 1072px"
+            ],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "input \"\" 41x44",
+              "input \"\" 37x44",
+              "input \"\" 40x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "all-animals",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span 536px"
+            ],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "input \"\" 41x44",
+              "input \"\" 37x44",
+              "input \"\" 40x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "input \"\" 41x44",
+              "input \"\" 37x44",
+              "input \"\" 40x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span 1072px",
+              "span 90px",
+              "span 76px"
+            ],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span 1072px"
+            ],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "input \"\" 41x44",
+              "input \"\" 37x44",
+              "input \"\" 40x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "dogs-only",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "input \"\" 43x44",
+              "input \"\" 37x44",
+              "input \"\" 40x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "input \"\" 43x44",
+              "input \"\" 37x44",
+              "input \"\" 40x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [
+              "span 90px",
+              "span 76px"
+            ],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "input \"\" 43x44",
+              "input \"\" 37x44",
+              "input \"\" 40x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "none-found",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "input \"\" 41x44",
+              "input \"\" 37x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "input \"\" 41x44",
+              "input \"\" 37x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "alert-kind=",
+              "alert-email="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [
+              "input \"\" 41x44",
+              "input \"\" 37x44"
+            ],
+            "splitWords": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}

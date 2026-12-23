@@ -11,7 +11,7 @@ work="$(mktemp -d)"
 tool="dotnet run --project tools/Presentation -c Release --"
 
 node tools/presentation-registry/hooks.mjs "$work/hooks.json"
-$tool registry --hooks "$work/hooks.json" --patterns patterns --patterns examples/marketing-site --out "$exp/registry/presentation-registry.json"
+$tool registry --hooks "$work/hooks.json" --patterns patterns --patterns patterns/variants --patterns examples/marketing-site --layouts contracts/layouts --out "$exp/registry/presentation-registry.json"
 
 for dir in canonical out; do
   sh "$exp/harness/install-assets.sh" dist "$theme" "$exp/fixtures/f1/$dir/assets" >/dev/null
@@ -36,3 +36,5 @@ $tool compile "$exp/fixtures/route/source/index.forma" --lib "$exp/compositions/
 $tool check "$exp/fixtures/f1/canonical/index.html" --registry "$exp/registry/presentation-registry.json" --policy "$exp/fixtures/f1/policy.json"
 $tool check "$exp/fixtures/f2/canonical/index.html" --registry "$exp/registry/presentation-registry.json" --policy "$exp/fixtures/f2/policy.json"
 $tool compile "$pilot/source/index.forma" --lib "$exp/compositions/application.forma" --registry "$exp/registry/presentation-registry.json" --policy "$pilot/policy.json" --out "$pilot/out"
+node experiments/strict/editorial/repin.mjs
+node experiments/strict/form/repin.mjs

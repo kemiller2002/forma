@@ -1,0 +1,1112 @@
+{
+  "engine": "stand-in transport returning the state file as the projection",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "textScale": "200% is the root font size doubled",
+  "runs": [
+    {
+      "state": "check-not-confirmed",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =true"
+            ],
+            "invalid": [
+              "declared"
+            ],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =true"
+            ],
+            "invalid": [
+              "declared"
+            ],
+            "disabled": [],
+            "smallTargets": [
+              "a \"Confirm that this report is ac\" 273x22"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =true"
+            ],
+            "invalid": [
+              "declared"
+            ],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =true"
+            ],
+            "invalid": [
+              "declared"
+            ],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =true"
+            ],
+            "invalid": [
+              "declared"
+            ],
+            "disabled": [],
+            "smallTargets": [
+              "a \"Confirm that this report is ac\" 273x22"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "check-send-failed",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "check-sending",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Send report Sending"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Send report Sending"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Send report Sending"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Send report Sending"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Send report Sending"
+            ],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "sent",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "what-errors",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "when=32/01/2027",
+              "place=",
+              "account=Pallet of bottled water slipped from the forks while being lowered from bay C14, level 3. Two cases split and the corner of the pallet struck Dariusz on the left foot. He was wearing safety boots. The floor was wet from an earlier spill that had been coned off but not mopped. Pallet of bottled water slipped from the forks while being lowered from bay C14, level 3. Two cases split and the corner of the pallet struck Dariusz on the left foot. He was wearing safety boots. The floor was wet from an earlier spill that had been coned off but not mopped. (pasted several more times)"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =true",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [
+              "when",
+              "place",
+              "kind",
+              "account"
+            ],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "when=32/01/2027",
+              "place=",
+              "account=Pallet of bottled water slipped from the forks while being lowered from bay C14, level 3. Two cases split and the corner of the pallet struck Dariusz on the left foot. He was wearing safety boots. The floor was wet from an earlier spill that had been coned off but not mopped. Pallet of bottled water slipped from the forks while being lowered from bay C14, level 3. Two cases split and the corner of the pallet struck Dariusz on the left foot. He was wearing safety boots. The floor was wet from an earlier spill that had been coned off but not mopped. (pasted several more times)"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =true",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [
+              "when",
+              "place",
+              "kind",
+              "account"
+            ],
+            "disabled": [],
+            "smallTargets": [
+              "a \"Enter a real date for the inci\" 247x22",
+              "a \"Choose where it happened\" 207x22",
+              "a \"Choose the type of incident\" 214x22",
+              "a \"What happened must be 2,000 ch\" 391x22"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "when=32/01/2027",
+              "place=",
+              "account=Pallet of bottled water slipped from the forks while being lowered from bay C14, level 3. Two cases split and the corner of the pallet struck Dariusz on the left foot. He was wearing safety boots. The floor was wet from an earlier spill that had been coned off but not mopped. Pallet of bottled water slipped from the forks while being lowered from bay C14, level 3. Two cases split and the corner of the pallet struck Dariusz on the left foot. He was wearing safety boots. The floor was wet from an earlier spill that had been coned off but not mopped. (pasted several more times)"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =true",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [
+              "when",
+              "place",
+              "kind",
+              "account"
+            ],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "when=32/01/2027",
+              "place=",
+              "account=Pallet of bottled water slipped from the forks while being lowered from bay C14, level 3. Two cases split and the corner of the pallet struck Dariusz on the left foot. He was wearing safety boots. The floor was wet from an earlier spill that had been coned off but not mopped. Pallet of bottled water slipped from the forks while being lowered from bay C14, level 3. Two cases split and the corner of the pallet struck Dariusz on the left foot. He was wearing safety boots. The floor was wet from an earlier spill that had been coned off but not mopped. (pasted several more times)"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =true",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [
+              "when",
+              "place",
+              "kind",
+              "account"
+            ],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "when=32/01/2027",
+              "place=",
+              "account=Pallet of bottled water slipped from the forks while being lowered from bay C14, level 3. Two cases split and the corner of the pallet struck Dariusz on the left foot. He was wearing safety boots. The floor was wet from an earlier spill that had been coned off but not mopped. Pallet of bottled water slipped from the forks while being lowered from bay C14, level 3. Two cases split and the corner of the pallet struck Dariusz on the left foot. He was wearing safety boots. The floor was wet from an earlier spill that had been coned off but not mopped. (pasted several more times)"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =true",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [
+              "when",
+              "place",
+              "kind",
+              "account"
+            ],
+            "disabled": [],
+            "smallTargets": [
+              "a \"Enter a real date for the inci\" 247x22",
+              "a \"Choose where it happened\" 207x22",
+              "a \"Choose the type of incident\" 214x22",
+              "a \"What happened must be 2,000 ch\" 391x22"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "what-other-place",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "when=12 January 2027",
+              "place=other",
+              "placeDetail=Customer's yard at Fenwick Agricultural Supplies, Drovers Lane, while unloading",
+              "account="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =true",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "when=12 January 2027",
+              "place=other",
+              "placeDetail=Customer's yard at Fenwick Agricultural Supplies, Drovers Lane, while unloading",
+              "account="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =true",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "when=12 January 2027",
+              "place=other",
+              "placeDetail=Customer's yard at Fenwick Agricultural Supplies, Drovers Lane, while unloading",
+              "account="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =true",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "when=12 January 2027",
+              "place=other",
+              "placeDetail=Customer's yard at Fenwick Agricultural Supplies, Drovers Lane, while unloading",
+              "account="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =true",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 0,
+            "values": [
+              "when=12 January 2027",
+              "place=other",
+              "placeDetail=Customer's yard at Fenwick Agricultural Supplies, Drovers Lane, while unloading",
+              "account="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =true",
+              "2 Who was involved\n           =false",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "who-errors",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "injuredName=",
+              "injury=",
+              "reporter=Marguerite Castellanos-Brathwaite",
+              "email=marguerite.castellanos"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =true",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [
+              "injuredName",
+              "injury",
+              "email"
+            ],
+            "disabled": [],
+            "smallTargets": [
+              "a \"Describe the injury\" 146x22"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "injuredName=",
+              "injury=",
+              "reporter=Marguerite Castellanos-Brathwaite",
+              "email=marguerite.castellanos"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =true",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [
+              "injuredName",
+              "injury",
+              "email"
+            ],
+            "disabled": [],
+            "smallTargets": [
+              "a \"Enter the injured person's ful\" 273x22",
+              "a \"Describe the injury\" 146x22",
+              "a \"Enter a work email address, li\" 405x22"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "injuredName=",
+              "injury=",
+              "reporter=Marguerite Castellanos-Brathwaite",
+              "email=marguerite.castellanos"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =true",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [
+              "injuredName",
+              "injury",
+              "email"
+            ],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "injuredName=",
+              "injury=",
+              "reporter=Marguerite Castellanos-Brathwaite",
+              "email=marguerite.castellanos"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =true",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [
+              "injuredName",
+              "injury",
+              "email"
+            ],
+            "disabled": [],
+            "smallTargets": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "forced-colors-768",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "overflowCause": [],
+            "checked": 1,
+            "values": [
+              "injuredName=",
+              "injury=",
+              "reporter=Marguerite Castellanos-Brathwaite",
+              "email=marguerite.castellanos"
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "1 What happened\n              =false",
+              "2 Who was involved\n           =true",
+              "3 Check and send\n             =false"
+            ],
+            "invalid": [
+              "injuredName",
+              "injury",
+              "email"
+            ],
+            "disabled": [],
+            "smallTargets": [
+              "a \"Enter the injured person's ful\" 273x22",
+              "a \"Describe the injury\" 146x22",
+              "a \"Enter a work email address, li\" 405x22"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "view": {
+    "building": "text",
+    "periodLabel": "text",
+    "periods": {
+      "list": {
+        "peId": "text",
+        "peLabel": "text",
+        "peSelected": "boolean"
+      }
+    },
+    "loading": "boolean",
+    "failed": "boolean",
+    "failureMessage": "text",
+    "ready": "boolean",
+    "partial": "boolean",
+    "partialMessage": "text",
+    "updated": "text",
+    "refreshing": "boolean",
+    "kpis": {
+      "list": {
+        "kId": "text",
+        "kLabel": "text",
+        "kValue": "text",
+        "kUnit": "text",
+        "kChange": "text",
+        "kDirection": "text",
+        "kStatus": "text",
+        "kUnavailable": "boolean",
+        "kAvailable": "boolean",
+        "kReason": "text"
+      }
+    },
+    "days": {
+      "list": {
+        "dId": "text",
+        "dDay": "text",
+        "dUse": "text",
+        "dShare": "text"
+      }
+    },
+    "meters": {
+      "list": {
+        "mId": "text",
+        "mName": "text",
+        "mUse": "text",
+        "mShare": "text",
+        "mState": "text"
+      }
+    },
+    "announcement": "text"
+  },
+  "events": {
+    "energy:period": {},
+    "energy:refresh": {},
+    "energy:retry": {}
+  }
+}

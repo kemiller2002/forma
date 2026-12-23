@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report an incident</title>
+<link rel="stylesheet" href="assets/forma/forma-all.css">
+<link rel="stylesheet" href="assets/theme/echelon.css">
+<link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+<link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+<a class="forma-skip-link" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1">
+<div class="forma-container" data-forma-width="narrow">
+<div class="forma-stack">
+  <h1>Report an incident</h1>
+
+  <section class="forma-stack" aria-label="Progress">
+    <p data-text="stepLabel"></p>
+      <ol class="forma-timeline" aria-label="Steps">
+        <template data-each="steps" data-key="sId">
+          <li class="forma-timeline__item" data-bind-aria-current="sCurrent">
+            <div class="forma-timeline__marker" aria-hidden="true"></div>
+            <div class="forma-timeline__content">
+              <p><strong><span data-text="sNumber"></span> <span data-text="sLabel"></span></strong></p>
+              <div class="forma-timeline__meta"><span class="forma-status-lozenge" data-bind-data-state="sTone" data-text="sStateWord"></span></div>
+            </div>
+          </li>
+        </template>
+      </ol>
+  </section>
+
+  <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+
+  <template data-if="stepWhat">
+      <form class="forma-form" novalidate data-event="report:what" aria-labelledby="what-title">
+        <template data-if="hasErrors">
+          <div class="forma-validation-summary" role="alert" tabindex="-1" aria-labelledby="what-problem-title">
+            <div class="forma-validation-summary__icon" aria-hidden="true">!</div>
+            <div>
+              <h2 class="forma-validation-summary__title" id="what-problem-title">There is a problem</h2>
+              <p data-text="errorSummaryIntro"></p>
+              <ul class="forma-validation-summary__list">
+                <template data-each="errors" data-key="erId">
+                  <li><a data-bind-href="erHref" data-text="erMessage"></a></li>
+                </template>
+              </ul>
+            </div>
+          </div>
+        </template>
+        <h2 id="what-title">What happened</h2>
+
+        <div class="forma-field">
+          <label class="forma-field__label" for="when">Date of the incident (required)</label>
+          <input id="when" name="when" type="text" autocomplete="off" required data-bind-value="when" data-bind-aria-invalid="whenInvalid" aria-describedby="when-error">
+          <template data-if="whenInvalid">
+            <p class="forma-validation-message" id="when-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="whenError"></span></p>
+          </template>
+        </div>
+
+        <div class="forma-field">
+          <label class="forma-field__label" for="place">Where it happened (required)</label>
+          <span class="forma-select" data-forma-motion-weight="standard">
+            <select class="forma-select__input" id="place" name="place" required data-event="report:place" data-bind-aria-invalid="placeInvalid" aria-describedby="place-error">
+              <template data-each="places" data-key="plId">
+                <option data-bind-value="plId" data-bind-selected="plSelected" data-text="plLabel"></option>
+              </template>
+            </select>
+            <span class="forma-select__indicator" aria-hidden="true"></span>
+          </span>
+          <template data-if="placeInvalid">
+            <p class="forma-validation-message" id="place-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="placeError"></span></p>
+          </template>
+        </div>
+
+        <template data-if="placeOther">
+          <div class="forma-field">
+            <label class="forma-field__label" for="placeDetail">Describe the place (required)</label>
+            <input id="placeDetail" name="placeDetail" type="text" autocomplete="off" required data-bind-value="placeDetail" data-bind-aria-invalid="placeDetailInvalid" aria-describedby="placeDetail-error">
+            <template data-if="placeDetailInvalid">
+              <p class="forma-validation-message" id="placeDetail-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="placeDetailError"></span></p>
+            </template>
+          </div>
+        </template>
+
+        <fieldset class="forma-choice-group" id="kind" role="radiogroup" tabindex="-1" aria-required="true" data-bind-aria-invalid="kindInvalid" aria-describedby="kind-error">
+          <legend class="forma-choice-group__legend">Type of incident (required)</legend>
+          <template data-each="kinds" data-key="kdId">
+            <label class="forma-choice">
+              <input type="radio" name="kind" data-bind-value="kdId" data-bind-checked="kdSelected" data-event="report:kind">
+              <span class="forma-choice__content">
+                <strong data-text="kdLabel"></strong>
+                <span data-text="kdHint"></span>
+              </span>
+            </label>
+          </template>
+          <template data-if="kindInvalid">
+            <p class="forma-validation-message" id="kind-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="kindError"></span></p>
+          </template>
+        </fieldset>
+
+        <div class="forma-field">
+          <label class="forma-field__label" for="account">What happened (required)</label>
+          <span class="forma-field__description" id="account-count" data-text="accountCount"></span>
+          <textarea id="account" name="account" rows="8" required data-bind-value="account" data-bind-aria-invalid="accountInvalid" aria-describedby="account-count account-error"></textarea>
+          <template data-if="accountInvalid">
+            <p class="forma-validation-message" id="account-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="accountError"></span></p>
+          </template>
+        </div>
+
+        <div class="forma-actions">
+          <button type="submit" data-forma-variant="primary">Continue</button>
+        </div>
+      </form>
+  </template>
+
+  <template data-if="stepWho">
+      <form class="forma-form" novalidate data-event="report:who" aria-labelledby="who-title">
+        <template data-if="hasErrors">
+          <div class="forma-validation-summary" role="alert" tabindex="-1" aria-labelledby="who-problem-title">
+            <div class="forma-validation-summary__icon" aria-hidden="true">!</div>
+            <div>
+              <h2 class="forma-validation-summary__title" id="who-problem-title">There is a problem</h2>
+              <p data-text="errorSummaryIntro"></p>
+              <ul class="forma-validation-summary__list">
+                <template data-each="errors" data-key="erId">
+                  <li><a data-bind-href="erHref" data-text="erMessage"></a></li>
+                </template>
+              </ul>
+            </div>
+          </div>
+        </template>
+        <h2 id="who-title">Who was involved</h2>
+
+        <fieldset class="forma-binary-choice" id="hurt" role="radiogroup" tabindex="-1" aria-required="true" data-bind-aria-invalid="hurtInvalid" aria-describedby="hurt-error">
+          <legend class="forma-binary-choice__legend">Was anyone hurt? (required)</legend>
+          <div class="forma-binary-choice__options">
+            <label class="forma-binary-option">
+              <input type="radio" name="hurt" value="yes" data-bind-checked="hurt" data-event="report:hurt">
+              <span>Yes</span>
+            </label>
+            <label class="forma-binary-option">
+              <input type="radio" name="hurt" value="no" data-bind-checked="notHurt" data-event="report:hurt">
+              <span>No</span>
+            </label>
+          </div>
+          <template data-if="hurtInvalid">
+            <p class="forma-validation-message" id="hurt-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="hurtError"></span></p>
+          </template>
+        </fieldset>
+
+        <template data-if="hurt">
+          <fieldset class="forma-field">
+            <legend class="forma-field__label">The injured person</legend>
+            <div class="forma-form-row">
+              <div class="forma-field">
+                <label class="forma-field__label" for="injuredName">Full name (required)</label>
+                <input id="injuredName" name="injuredName" type="text" autocomplete="off" required data-bind-value="injuredName" data-bind-aria-invalid="injuredNameInvalid" aria-describedby="injuredName-error">
+                <template data-if="injuredNameInvalid">
+                  <p class="forma-validation-message" id="injuredName-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="injuredNameError"></span></p>
+                </template>
+              </div>
+              <div class="forma-field">
+                <label class="forma-field__label" for="injury">The injury (required)</label>
+                <input id="injury" name="injury" type="text" autocomplete="off" required data-bind-value="injury" data-bind-aria-invalid="injuryInvalid" aria-describedby="injury-error">
+                <template data-if="injuryInvalid">
+                  <p class="forma-validation-message" id="injury-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="injuryError"></span></p>
+                </template>
+              </div>
+            </div>
+          </fieldset>
+        </template>
+
+        <div class="forma-field">
+          <label class="forma-field__label" for="reporter">Your name (required)</label>
+          <input id="reporter" name="reporter" type="text" autocomplete="name" required data-bind-value="reporter" data-bind-aria-invalid="reporterInvalid" aria-describedby="reporter-error">
+          <template data-if="reporterInvalid">
+            <p class="forma-validation-message" id="reporter-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="reporterError"></span></p>
+          </template>
+        </div>
+
+        <div class="forma-field">
+          <label class="forma-field__label" for="email">Work email (required)</label>
+          <input id="email" name="email" type="email" autocomplete="email" required data-bind-value="email" data-bind-aria-invalid="emailInvalid" aria-describedby="email-error">
+          <template data-if="emailInvalid">
+            <p class="forma-validation-message" id="email-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="emailError"></span></p>
+          </template>
+        </div>
+
+        <div class="forma-actions">
+          <button type="button" data-event="report:back">Back</button>
+          <button type="submit" data-forma-variant="primary">Continue</button>
+        </div>
+      </form>
+  </template>
+
+  <template data-if="stepCheck">
+      <form class="forma-form" novalidate data-event="report:send" aria-labelledby="check-title">
+        <template data-if="hasErrors">
+          <div class="forma-validation-summary" role="alert" tabindex="-1" aria-labelledby="check-problem-title">
+            <div class="forma-validation-summary__icon" aria-hidden="true">!</div>
+            <div>
+              <h2 class="forma-validation-summary__title" id="check-problem-title">There is a problem</h2>
+              <p data-text="errorSummaryIntro"></p>
+              <ul class="forma-validation-summary__list">
+                <template data-each="errors" data-key="erId">
+                  <li><a data-bind-href="erHref" data-text="erMessage"></a></li>
+                </template>
+              </ul>
+            </div>
+          </div>
+        </template>
+        <h2 id="check-title">Check and send</h2>
+
+        <section class="forma-stack" aria-labelledby="check-what-title">
+          <h3 id="check-what-title">What happened</h3>
+          <dl class="forma-key-value-list">
+            <template data-each="whatAnswers" data-key="anId">
+              <div><dt data-text="anLabel"></dt><dd data-text="anValue"></dd></div>
+            </template>
+          </dl>
+          <div class="forma-actions">
+            <button type="button" data-event="report:edit-what">Change what happened</button>
+          </div>
+        </section>
+
+        <section class="forma-stack" aria-labelledby="check-who-title">
+          <h3 id="check-who-title">Who was involved</h3>
+          <dl class="forma-key-value-list">
+            <template data-each="whoAnswers" data-key="anId">
+              <div><dt data-text="anLabel"></dt><dd data-text="anValue"></dd></div>
+            </template>
+          </dl>
+          <div class="forma-actions">
+            <button type="button" data-event="report:edit-who">Change who was involved</button>
+          </div>
+        </section>
+
+        <section class="forma-surface" data-forma-surface="sunken" aria-labelledby="assessment-title">
+          <h3 id="assessment-title">Assessment</h3>
+          <p><span class="forma-status-lozenge" data-forma-variant="sentence" data-bind-data-state="ratingTone" data-text="ratingWord"></span></p>
+          <p data-text="ratingNote"></p>
+        </section>
+
+        <div class="forma-field">
+          <label class="forma-checkbox" data-forma-motion-weight="standard">
+            <input class="forma-checkbox__input" type="checkbox" id="declared" name="declared" value="yes" required data-bind-checked="declared" data-bind-aria-invalid="declaredInvalid" aria-describedby="declared-error">
+            <span class="forma-checkbox__box" aria-hidden="true"></span>
+            <span class="forma-checkbox__text">
+              <span class="forma-checkbox__label">I confirm this report is accurate.</span>
+            </span>
+          </label>
+          <template data-if="declaredInvalid">
+            <p class="forma-validation-message" id="declared-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="declaredError"></span></p>
+          </template>
+        </div>
+
+        <template data-if="sendFailed">
+          <div class="forma-alert" role="alert">
+            <div class="forma-alert__icon" aria-hidden="true">!</div>
+            <div>
+              <p data-text="sendFailedMessage"></p>
+            </div>
+          </div>
+        </template>
+
+        <div class="forma-actions">
+          <button type="button" data-event="report:back">Back</button>
+          <button type="submit" data-forma-variant="primary" data-bind-disabled="sending">Send report<template data-if="sending"><span> Sending</span></template></button>
+        </div>
+      </form>
+  </template>
+
+  <template data-if="sent">
+    <section class="forma-stack" aria-labelledby="sent-title">
+      <h2 id="sent-title">Report sent</h2>
+      <dl class="forma-key-value-list">
+        <div><dt>Reference</dt><dd><span class="forma-identifier" data-text="reference"></span></dd></div>
+      </dl>
+      <p data-text="sentMessage"></p>
+      <div class="forma-actions">
+        <button type="button" data-event="report:restart">Report another incident</button>
+      </div>
+    </section>
+  </template>
+</div>
+</div>
+</main>
+</body>
+</html>

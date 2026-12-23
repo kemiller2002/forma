@@ -1,0 +1,218 @@
+{
+ "requirements": [
+  {
+   "requirement": "Day reads as a timetable: start times form a clean column down the page",
+   "verdict": "met",
+   "evidence": "Start times sit in the first table column in bold tabular type at 320 and 1280; the column only breaks down at 200% text/320 where '08:40' splits as '08:4 / 0'."
+  },
+  {
+   "requirement": "Each appointment's patient is its strongest text",
+   "verdict": "approximated silently",
+   "evidence": "Patient is a normal-size medium-weight label inside a bordered button while the start time (forma-critical-value) is the heaviest text in the row and the group heading is larger; NOTES.md does not mention this."
+  },
+  {
+   "requirement": "'Morning' and 'Afternoon' are clear breaks with visible separation, not just a heading in the flow",
+   "verdict": "declared missing",
+   "evidence": "They are h3 rows inside the table with a rule beneath only; 'Afternoon' follows the 11:00 note with no gap, band or rule above, and NOTES.md says no stronger band exists in Forma."
+  },
+  {
+   "requirement": "Appointment state is said in words",
+   "verdict": "met",
+   "evidence": "Each row shows apState text ('Arrived', 'Booked', 'Did not attend', 'Cancelled') in a status lozenge."
+  },
+  {
+   "requirement": "A cancelled appointment must not rely on strike-through",
+   "verdict": "met",
+   "evidence": "D. Whitlock 15:10 shows the word 'Cancelled' with no strike-through anywhere (though it is otherwise visually identical to booked rows, declared as missing tone)."
+  },
+  {
+   "requirement": "Notes such as a clash stand out",
+   "verdict": "met",
+   "evidence": "apNote renders as a warning forma-inline-message with an amber '!' mark and darker text than the grey kind/room lines, though small and with the lead word omitted (declared)."
+  },
+  {
+   "requirement": "'Earliest date' and 'Latest date' are one group",
+   "verdict": "met",
+   "evidence": "Both date inputs are inside one fieldset.forma-date-range with legend 'Between', drawn as one bordered box."
+  },
+  {
+   "requirement": "Offered slots are big, obvious choices",
+   "verdict": "met",
+   "evidence": "Slots are full-width bordered forma-choice cards with bold labels and a filled, tinted selected card (slots-found 320 and 1280)."
+  },
+  {
+   "requirement": "Page heading 'Appointments'",
+   "verdict": "met",
+   "evidence": "h1 'Appointments' is first in main."
+  },
+  {
+   "requirement": "Day navigation: 'Previous day' (clinic:previous), 'Today' (clinic:today, unavailable while isToday), 'Next day' (clinic:next)",
+   "verdict": "met",
+   "evidence": "Three buttons carry the three events; facts.json lists 'Today' disabled in isToday states and not in day-empty."
+  },
+  {
+   "requirement": "The day from dayLabel and the sentence daySummary",
+   "verdict": "met",
+   "evidence": "h2 data-text=dayLabel and p data-text=daySummary render 'Tuesday 12 May 2026' / '9 appointments, 1 clash'."
+  },
+  {
+   "requirement": "'Clinician': one choice from clinicians (clLabel, clSelected current, change sends clinic:clinician)",
+   "verdict": "met",
+   "evidence": "Labelled select with data-each options bound to clSelected and data-event clinic:clinician; facts show clinician=osei in day-empty."
+  },
+  {
+   "requirement": "Exactly one of loading/ready; loading says that appointments are loading",
+   "verdict": "met",
+   "evidence": "Loading state shows a spinner with 'Loading appointments' (role=status) and no table."
+  },
+  {
+   "requirement": "While ready: one entry per appointment in order, with the heading apGroup before the first entry of each part of the day",
+   "verdict": "met",
+   "evidence": "Nine rows render in order with 'Morning' before 08:40 and 'Afternoon' before 13:30 via the apNewGroup template."
+  },
+  {
+   "requirement": "Each entry shows apStart to apEnd, apPatient, apKind, apRoom, apState and, while apHasNote, apNote",
+   "verdict": "met",
+   "evidence": "All six fields are bound per row and the two notes appear only on the 09:20 and 11:00 rows."
+  },
+  {
+   "requirement": "Each entry opens (clinic:open)",
+   "verdict": "met",
+   "evidence": "A button with data-event clinic:open carries the patient name in every row (only the name, not the whole entry, is the target)."
+  },
+  {
+   "requirement": "While dayEmpty: 'No appointments on this day.'",
+   "verdict": "met",
+   "evidence": "day-empty shows the sentence; the empty table region still renders beneath it as a stray rule (declared)."
+  },
+  {
+   "requirement": "'Find a slot': a form (clinic:find) with 'Patient (required)' (patient)",
+   "verdict": "met",
+   "evidence": "form data-event clinic:find, h2 'Find a slot', labelled text input bound to patient (H. Tanaka in facts)."
+  },
+  {
+   "requirement": "'Appointment type (required)': a choice from kinds (kdId, kdLabel, kdSelected)",
+   "verdict": "met",
+   "evidence": "Select with data-each kinds and data-bind-selected kdSelected; facts show kind=review."
+  },
+  {
+   "requirement": "Group 'Between' with 'Earliest date (required)' (earliest) and 'Latest date (required)' (latest)",
+   "verdict": "met",
+   "evidence": "Fieldset legend 'Between' with two labelled date inputs bound to earliest and latest; values match the states."
+  },
+  {
+   "requirement": "While windowInvalid the group is exposed as invalid and shows windowError",
+   "verdict": "declared missing",
+   "evidence": "windowError shows inside the fieldset with a '!' mark and both inputs are aria-invalid with a red edge, but the group itself is not exposed as invalid, which NOTES.md states."
+  },
+  {
+   "requirement": "'Find slots'",
+   "verdict": "met",
+   "evidence": "Submit button 'Find slots' inside the form."
+  },
+  {
+   "requirement": "While searched: the sentence slotsSummary",
+   "verdict": "declared missing",
+   "evidence": "Summary shows in slots-found and no-slots, but it is rendered only under slotsFound or noSlots rather than under searched alone, as NOTES.md admits."
+  },
+  {
+   "requirement": "While slotsFound: 'Choose a slot', one choice from slots (slLabel; selected while slSelected; slTaken cannot be chosen and says 'Just taken'; clinic:slot)",
+   "verdict": "met",
+   "evidence": "Radio group with legend 'Choose a slot'; facts show 1 checked, the 15:20 slot is disabled, dimmed and says 'Just taken', each radio has clinic:slot."
+  },
+  {
+   "requirement": "While noSlots: nothing to choose, and the summary reads as bad news in more than colour",
+   "verdict": "met",
+   "evidence": "no-slots shows no choice group and the summary is a danger inline message with a circled x mark, also visible in forced colours by shape."
+  },
+  {
+   "requirement": "'Book appointment' (clinic:book) is unavailable while cannotBook",
+   "verdict": "met",
+   "evidence": "Primary button with clinic:book and data-bind-disabled cannotBook; disabled in every state except slots-found per facts.json."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "p role=status aria-live=polite data-text=announcement sits under the h1."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "Added text is limited to 'Skip to main content', aria-label 'Day', 'Loading appointments' and decorative aria-hidden marks, all listed in NOTES.md."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "At default sizes the page is tidy and legible, with a clear time column, a sensible two-pane desktop layout and good slot cards. The timetable itself is weak: no rules between appointments, part-of-day headings that barely separate, every state lozenge identical in tiny mono type, and the patient shown as a row of look-alike boxed buttons. At 200% text on 320 px it breaks badly, with times split mid-value and the table's second column cut off."
+ },
+ "defectsSeen": [
+  "All states with appointments, text200-320: the table is wider than its scroll region, so patient names, kind, room, state lozenges and notes are cut off at the right edge ('R. Oka', 'Blood te', 'Booke') and need sideways scrolling inside the region (page overflowX is 0).",
+  "All states with appointments, text200-320: start time breaks mid-value ('08:4' / '0 to' / '08:55'), destroying the time column.",
+  "All states, text200-320: h1 breaks mid-word ('Appointm' / 'ents'); slot label breaks mid-word ('Wednesd' / 'ay 20 May, 11:00') in slots-found.",
+  "slots-found, no-slots, window-invalid, text200-320: date input values are clipped ('05/18/202', '05/20/20') and selects truncate to 'All clinicia...' and 'Review (2...'.",
+  "All states with appointments, 320 and 1280: no rule between appointments and no gap or rule above 'Afternoon'; the 11:00 clash note runs straight into the Afternoon heading, so the part-of-day break is weak.",
+  "All states with appointments, 320 and 1280: all four states look identical (same small mono lozenge with a dot); Cancelled and Did not attend do not stand apart from Booked except by reading.",
+  "day-empty, 320 and 1280: a stray heavy horizontal rule under 'No appointments on this day.' from the empty table region.",
+  "slots-found and window-invalid, forced-colors-768: the table region has a thick black bar down its left edge only, an unexplained asymmetric border.",
+  "All states with appointments, default-320: the time cell stacks to three lines ('08:40' / 'to' / '08:55') and the long patient button wraps to a centred two-line box, unlike the other left-aligned names.",
+  "day-busy, day-empty, loading, no-slots, window-invalid, 320 and 1280: disabled 'Book appointment' is pale text on a faded tan fill and reads as low contrast.",
+  "1280, all states: at desktop 'Earliest date (required)' and 'Latest date (required)' each wrap to two lines in the rail."
+ ],
+ "substitutions": [
+  {
+   "wanted": "A timetable with visibly separated Morning and Afternoon parts",
+   "used": "One forma-table with a tbody per appointment and a full-width h3 row with a rule beneath as the part-of-day heading; no rules between appointments",
+   "declared": true
+  },
+  {
+   "wanted": "Timetable entries (no component named)",
+   "used": "A two-column data table with no thead or column headers, patient cell as row header",
+   "declared": true
+  },
+  {
+   "wanted": "Each entry opens",
+   "used": "Only the patient name is a button (clinic:open) inside the row header cell; the entry as a whole is not the target",
+   "declared": false
+  },
+  {
+   "wanted": "Patient as the strongest text of each appointment",
+   "used": "Patient as a default-weight bordered button, with the start time in forma-critical-value as the heaviest text",
+   "declared": false
+  },
+  {
+   "wanted": "Appointment states that read distinctly",
+   "used": "forma-status-lozenge with no data-state tone, identical for all four states",
+   "declared": true
+  },
+  {
+   "wanted": "Notes that stand out",
+   "used": "forma-inline-message warning without its documented lead word",
+   "declared": true
+  },
+  {
+   "wanted": "Date group exposed as invalid",
+   "used": "aria-invalid on each date input, fieldset only described by the error message",
+   "declared": true
+  },
+  {
+   "wanted": "slotsSummary shown while searched",
+   "used": "Two copies of the summary, plain under slotsFound and danger inline message under noSlots",
+   "declared": true
+  },
+  {
+   "wanted": "A polite live region",
+   "used": "A visible, normally empty paragraph with role=status under the h1",
+   "declared": true
+  },
+  {
+   "wanted": "Page layout using documented Forma inputs",
+   "used": "forma-app-shell with rail widened by inline --forma-app-shell-rail-size: 26rem, which the author could not find documented",
+   "declared": true
+  },
+  {
+   "wanted": "Date range as two fields in a group",
+   "used": "forma-date-range pattern with a visible decorative arrow between the fields and presets removed",
+   "declared": true
+  }
+ ]
+}

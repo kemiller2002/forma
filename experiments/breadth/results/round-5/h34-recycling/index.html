@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recycling</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+  <div class="forma-app-shell">
+    <a class="forma-skip-link" href="#main">Skip to main content</a>
+    <main class="forma-app-shell__main" id="main" tabindex="-1">
+      <div class="forma-stack">
+        <header>
+          <h1>Recycling</h1>
+          <p data-text="district"></p>
+          <p data-text="periodLabel"></p>
+        </header>
+
+        <div class="forma-cluster" role="group" aria-label="Figures shown">
+          <label class="forma-select-field">
+            <span class="forma-field__label">Period</span>
+            <span class="forma-select">
+              <select class="forma-select__input" name="period" data-event="rec:period">
+                <template data-each="periods" data-key="peId">
+                  <option data-bind-value="peId" data-bind-selected="peSelected" data-text="peLabel"></option>
+                </template>
+              </select>
+              <span class="forma-select__indicator" aria-hidden="true"></span>
+            </span>
+          </label>
+          <button type="button" data-event="rec:refresh" data-bind-disabled="refreshing" data-text="refreshLabel"></button>
+        </div>
+        <p data-text="updated"></p>
+
+        <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+
+        <template data-if="loading">
+          <p class="forma-spinner" role="status">
+            <span class="forma-spinner__indicator" aria-hidden="true"></span>
+            <span class="forma-spinner__label">Loading figures</span>
+          </p>
+        </template>
+
+        <template data-if="failed">
+          <div class="forma-alert" data-state="blocked" role="alert">
+            <div><p data-text="failureMessage"></p></div>
+            <button type="button" data-event="rec:retry">Try again</button>
+          </div>
+        </template>
+
+        <template data-if="empty">
+          <section class="forma-empty-state" aria-labelledby="empty-title">
+            <h2 id="empty-title">No collections were recorded in this period.</h2>
+            <button type="button" data-event="rec:last-month">Show last month</button>
+          </section>
+        </template>
+
+        <template data-if="ready">
+          <div class="forma-stack">
+            <template data-if="stale">
+              <div class="forma-alert" role="status" data-bind-data-state="staleTone">
+                <div><p data-text="staleMessage"></p></div>
+              </div>
+            </template>
+
+            <section aria-label="Headline figures">
+              <ul class="forma-grid" role="list">
+                <template data-each="kpis" data-key="kId">
+                  <li>
+                    <article class="forma-metric-card">
+                      <div class="forma-metric-card__label" data-text="kLabel"></div>
+                      <template data-if="kAvailable">
+                        <div class="forma-metric-card__value"><span data-text="kValue"></span> <span data-text="kUnit"></span></div>
+                      </template>
+                      <template data-if="kAvailable">
+                        <p><strong data-text="kDirection"></strong> <span data-text="kChange"></span></p>
+                      </template>
+                      <template data-if="kAvailable">
+                        <div class="forma-metric-card__context"><span class="forma-status-lozenge" data-bind-data-state="kTone" data-text="kStatus"></span></div>
+                      </template>
+                      <template data-if="kUnavailable">
+                        <p data-text="kReason"></p>
+                      </template>
+                    </article>
+                  </li>
+                </template>
+              </ul>
+            </section>
+
+            <section class="forma-stack" aria-labelledby="series-title">
+              <h2 id="series-title" data-text="seriesHeading"></h2>
+              <div class="forma-table-region" role="region" aria-labelledby="series-title" tabindex="0">
+                <table class="forma-table" data-forma-narrow="stack">
+                  <caption data-text="targetLabel"></caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Period</th>
+                      <th scope="col" data-forma-align="end">Recycling rate</th>
+                      <th scope="col">Rate against target</th>
+                      <th scope="col" data-forma-align="end">Weight</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <template data-each="points" data-key="ptId">
+                      <tr>
+                        <th scope="row" data-label="Period" data-forma-cell="keep" data-text="ptLabel"></th>
+                        <td data-label="Recycling rate" data-forma-align="end" data-forma-cell="keep" data-text="ptValue"></td>
+                        <td data-label="Rate against target" data-forma-cell="bar">
+                          <div class="forma-meter-group">
+                            <meter class="forma-meter" min="0" max="100" aria-label="Recycling rate" data-bind-value="ptShare" data-text="ptValue"></meter>
+                            <meter class="forma-meter" data-forma-role="target" min="0" max="100" aria-label="Target" data-bind-value="targetShare"></meter>
+                          </div>
+                        </td>
+                        <td data-label="Weight" data-forma-align="end" data-forma-cell="keep" data-text="ptWeight"></td>
+                        <td data-label="Status"><span class="forma-status-lozenge" data-bind-data-state="ptTone" data-text="ptStatus"></span></td>
+                      </tr>
+                    </template>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="forma-stack" aria-labelledby="materials-title">
+              <h2 id="materials-title">What was collected</h2>
+              <div class="forma-table-region" role="region" aria-labelledby="materials-title" tabindex="0">
+                <table class="forma-table" data-forma-narrow="stack">
+                  <thead>
+                    <tr>
+                      <th scope="col">Material</th>
+                      <th scope="col" data-forma-align="end">Collected</th>
+                      <th scope="col" colspan="2">Share of all waste</th>
+                      <th scope="col">Change</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <template data-each="materials" data-key="mId">
+                      <tr>
+                        <th scope="row" data-label="Material" data-text="mName"></th>
+                        <td data-label="Collected" data-forma-align="end" data-forma-cell="keep" data-text="mWeight"></td>
+                        <td data-label="Share of all waste" data-forma-align="end" data-forma-cell="keep" data-text="mShareText"></td>
+                        <td data-label="Share of all waste" data-forma-cell="bar"><meter class="forma-meter" min="0" max="100" aria-label="Share of all waste" data-bind-value="mShare" data-text="mShareText"></meter></td>
+                        <td data-label="Change"><span data-text="mChange"></span> <span data-text="mDirection"></span></td>
+                        <td data-label="Status"><span class="forma-status-lozenge" data-bind-data-state="mTone" data-text="mStatus"></span></td>
+                      </tr>
+                    </template>
+                  </tbody>
+                  <tfoot>
+                    <tr data-forma-row="total">
+                      <th scope="row" data-label="Material">All waste</th>
+                      <td data-label="Collected" data-forma-align="end" data-forma-cell="keep" data-text="totalWeight"></td>
+                      <td data-label="Share of all waste" data-forma-align="end" data-forma-cell="keep" data-text="totalShareText"></td>
+                      <td colspan="3"></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </section>
+          </div>
+        </template>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

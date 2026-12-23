@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selected work</title>
+  <link rel="stylesheet" href="assets/forma/forma-all.css">
+  <link rel="stylesheet" href="assets/theme/echelon.css">
+  <link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+  <link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body class="forma-site">
+  <a class="forma-skip-link" href="#main">Skip to main content</a>
+
+  <main class="forma-site__main" id="main" tabindex="-1">
+    <section class="forma-section forma-stack">
+      <header class="forma-section-heading">
+        <div class="forma-section-heading__text">
+          <h1>Selected work</h1>
+          <p class="forma-lead" data-text="intro"></p>
+        </div>
+      </header>
+        <fieldset class="forma-field">
+        <legend class="forma-field__label">Discipline</legend>
+        <div class="forma-cluster">
+          <label class="forma-chip"><input class="forma-chip__input" type="radio" name="discipline" value="all" data-bind-checked="filterAll" data-event="gallery:filter-all"><span class="forma-chip__label">All</span></label>
+          <label class="forma-chip"><input class="forma-chip__input" type="radio" name="discipline" value="identity" data-bind-checked="filterIdentity" data-event="gallery:filter-identity"><span class="forma-chip__label">Identity</span></label>
+          <label class="forma-chip"><input class="forma-chip__input" type="radio" name="discipline" value="interiors" data-bind-checked="filterInteriors" data-event="gallery:filter-interiors"><span class="forma-chip__label">Interiors</span></label>
+          <label class="forma-chip"><input class="forma-chip__input" type="radio" name="discipline" value="print" data-bind-checked="filterPrint" data-event="gallery:filter-print"><span class="forma-chip__label">Print</span></label>
+        </div>
+      </fieldset>
+
+      <p data-text="resultSummary"></p>
+
+      <p class="forma-visually-hidden" role="status" aria-live="polite" data-text="announcement"></p>
+
+      <template data-if="loading">
+          <p class="forma-spinner" role="status">
+            <span class="forma-spinner__indicator" aria-hidden="true"></span>
+            <span class="forma-spinner__label">Loading work</span>
+          </p>
+      </template>
+
+      <template data-if="browsing">
+        <div class="forma-stack">
+            <section class="forma-responsive-grid" style="--forma-responsive-grid-min: 22rem">
+              <template data-each="works" data-key="wId">
+                <article class="forma-card">
+                  <img data-bind-src="wImage" data-bind-alt="wAlt" alt="">
+                  <p class="forma-eyebrow" data-text="wDiscipline"></p>
+                  <h2 class="forma-card__title"><a class="forma-card__link" href="#main" data-event="gallery:open" data-text="wTitle"></a></h2>
+                  <p data-text="wClient"></p>
+                  <p data-text="wYear"></p>
+                </article>
+              </template>
+            </section>
+
+          <template data-if="noWorks">
+              <section class="forma-empty-state" aria-labelledby="no-works">
+                <p id="no-works">No work in this discipline yet.</p>
+                <button type="button" data-event="gallery:filter-all">Show all work</button>
+              </section>
+          </template>
+        </div>
+      </template>
+
+      <template data-if="detailOpen">
+        <article class="forma-stack" aria-labelledby="detail-title">
+          <h2 id="detail-title" data-text="dTitle"></h2>
+          <div>
+            <img data-bind-src="dImage" data-bind-alt="dAlt" alt="">
+          </div>
+            <dl class="forma-key-value-list">
+              <div><dt>Client</dt><dd data-text="dClient"></dd></div>
+              <div><dt>Year</dt><dd data-text="dYear"></dd></div>
+              <div><dt>Discipline</dt><dd data-text="dDiscipline"></dd></div>
+            </dl>
+          <p data-text="dSummary"></p>
+          <h3>Credits</h3>
+            <dl class="forma-key-value-list">
+              <template data-each="credits" data-key="crId">
+                <div><dt data-text="crRole"></dt><dd data-text="crName"></dd></div>
+              </template>
+            </dl>
+          <nav aria-label="Projects">
+            <div class="forma-stack">
+            <p data-text="dPosition"></p>
+            <div class="forma-actions">
+              <button type="button" data-event="gallery:previous" data-bind-disabled="dFirst">Previous project</button>
+              <button type="button" data-event="gallery:next" data-bind-disabled="dLast">Next project</button>
+              <button type="button" data-event="gallery:close">Back to all work</button>
+            </div>
+            </div>
+          </nav>
+        </article>
+      </template>
+    </section>
+  </main>
+</body>
+</html>

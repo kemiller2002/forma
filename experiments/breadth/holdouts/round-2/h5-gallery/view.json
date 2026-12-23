@@ -1,0 +1,54 @@
+{
+  "view": {
+    "intro": "text",
+    "filterAll": "boolean",
+    "filterIdentity": "boolean",
+    "filterInteriors": "boolean",
+    "filterPrint": "boolean",
+    "resultSummary": "text",
+    "loading": "boolean",
+    "browsing": "boolean",
+    "noWorks": "boolean",
+    "detailOpen": "boolean",
+    "works": {
+      "list": {
+        "wId": "text",
+        "wTitle": "text",
+        "wClient": "text",
+        "wYear": "text",
+        "wDiscipline": "text",
+        "wImage": "text",
+        "wAlt": "text",
+        "wShape": "text"
+      }
+    },
+    "dTitle": "text",
+    "dClient": "text",
+    "dYear": "text",
+    "dDiscipline": "text",
+    "dSummary": "text",
+    "dImage": "text",
+    "dAlt": "text",
+    "dPosition": "text",
+    "dFirst": "boolean",
+    "dLast": "boolean",
+    "credits": {
+      "list": {
+        "crId": "text",
+        "crRole": "text",
+        "crName": "text"
+      }
+    },
+    "announcement": "text"
+  },
+  "events": {
+    "gallery:filter-all": {},
+    "gallery:filter-identity": {},
+    "gallery:filter-interiors": {},
+    "gallery:filter-print": {},
+    "gallery:open": {},
+    "gallery:previous": {},
+    "gallery:next": {},
+    "gallery:close": {}
+  }
+}

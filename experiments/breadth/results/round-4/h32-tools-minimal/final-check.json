@@ -1,0 +1,60 @@
+{
+  "schema": "forma.diagnostics/1",
+  "tool": "forma-presentation 0.1.0",
+  "errors": 0,
+  "warnings": 3,
+  "diagnostics": [
+    {
+      "id": "FORMA-P012",
+      "severity": "warning",
+      "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout4/h32-tools-minimal//index.html",
+      "line": 71,
+      "column": 11,
+      "path": "html \u003E body \u003E main#main \u003E div.forma-container \u003E section.forma-section \u003E div.forma-stack \u003E ul.forma-stack",
+      "contract": "presentation-registry/forma@1.6.0#forma-stack",
+      "message": "\u0027forma-stack\u0027 is on \u003Cul\u003E; canonical patterns use it on \u003Carticle\u003E, \u003Caside\u003E, \u003Cdiv\u003E, \u003Csection\u003E.",
+      "fix": "Check that the native semantics still match the pattern.",
+      "alternatives": [],
+      "examples": [
+        "patterns/character-grid-workflow.html",
+        "patterns/focus-stage.html",
+        "patterns/identifier.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P012",
+      "severity": "warning",
+      "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout4/h32-tools-minimal//index.html",
+      "line": 79,
+      "column": 19,
+      "path": "html \u003E body \u003E main#main \u003E div.forma-container \u003E section.forma-section \u003E div.forma-stack \u003E ul.forma-stack \u003E template \u003E li \u003E article.forma-feed-item \u003E ul.forma-cluster",
+      "contract": "presentation-registry/forma@1.6.0#forma-cluster",
+      "message": "\u0027forma-cluster\u0027 is on \u003Cul\u003E; canonical patterns use it on \u003Cdiv\u003E.",
+      "fix": "Check that the native semantics still match the pattern.",
+      "alternatives": [],
+      "examples": [
+        "patterns/attention-path.html",
+        "patterns/avatar.html",
+        "patterns/button-stepper.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P012",
+      "severity": "warning",
+      "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout4/h32-tools-minimal//index.html",
+      "line": 79,
+      "column": 19,
+      "path": "html \u003E body \u003E main#main \u003E div.forma-container \u003E section.forma-section \u003E div.forma-stack \u003E ul.forma-stack \u003E template \u003E li \u003E article.forma-feed-item \u003E ul.forma-cluster",
+      "contract": "presentation-registry/forma@1.6.0#forma-feed-item__summary",
+      "message": "\u0027forma-feed-item__summary\u0027 is on \u003Cul\u003E; canonical patterns use it on \u003Cp\u003E.",
+      "fix": "Check that the native semantics still match the pattern.",
+      "alternatives": [],
+      "examples": [
+        "patterns/feed-item.html"
+      ],
+      "via": []
+    }
+  ]
+}

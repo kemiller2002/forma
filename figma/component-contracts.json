@@ -41,6 +41,16 @@
       }
     },
     {
+      "id": "agenda",
+      "figmaName": "Forma / Agenda",
+      "source": "patterns/agenda.html",
+      "codeConnect": {
+        "id": "Forma/agenda",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
       "id": "alert",
       "figmaName": "Forma / Alert",
       "source": "patterns/alert.html",
@@ -166,6 +176,16 @@
       "source": "patterns/breadcrumbs.html",
       "codeConnect": {
         "id": "Forma/breadcrumbs",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
+      "id": "button-stepper",
+      "figmaName": "Forma / Button Stepper",
+      "source": "patterns/button-stepper.html",
+      "codeConnect": {
+        "id": "Forma/button-stepper",
         "nodeUrl": null,
         "status": "requires-published-figma-component"
       }
@@ -731,6 +751,16 @@
       }
     },
     {
+      "id": "fork",
+      "figmaName": "Forma / Fork",
+      "source": "patterns/fork.html",
+      "codeConnect": {
+        "id": "Forma/fork",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
       "id": "form",
       "figmaName": "Forma / Form",
       "source": "patterns/form.html",
@@ -971,6 +1001,16 @@
       }
     },
     {
+      "id": "meter",
+      "figmaName": "Forma / Meter",
+      "source": "patterns/meter.html",
+      "codeConnect": {
+        "id": "Forma/meter",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
       "id": "metric-card",
       "figmaName": "Forma / Metric Card",
       "source": "patterns/metric-card.html",
@@ -1146,6 +1186,16 @@
       "source": "patterns/preview-surface.html",
       "codeConnect": {
         "id": "Forma/preview-surface",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
+      "id": "price",
+      "figmaName": "Forma / Price",
+      "source": "patterns/price.html",
+      "codeConnect": {
+        "id": "Forma/price",
         "nodeUrl": null,
         "status": "requires-published-figma-component"
       }
@@ -1791,6 +1841,16 @@
       }
     },
     {
+      "id": "toggle-tile",
+      "figmaName": "Forma / Toggle Tile",
+      "source": "patterns/toggle-tile.html",
+      "codeConnect": {
+        "id": "Forma/toggle-tile",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
       "id": "tooltip",
       "figmaName": "Forma / Tooltip",
       "source": "patterns/tooltip.html",
@@ -1876,6 +1936,16 @@
       "source": "patterns/workspace-shell.html",
       "codeConnect": {
         "id": "Forma/workspace-shell",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
+      "id": "mode-banner",
+      "figmaName": "Forma / Mode Banner",
+      "source": "patterns/mode-banner.html",
+      "codeConnect": {
+        "id": "Forma/mode-banner",
         "nodeUrl": null,
         "status": "requires-published-figma-component"
       }

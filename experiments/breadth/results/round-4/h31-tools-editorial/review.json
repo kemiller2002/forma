@@ -1,0 +1,235 @@
+{
+ "requirements": [
+  {
+   "requirement": "Reads like a magazine page, not a catalogue screen",
+   "verdict": "met",
+   "evidence": "Display serif title, lead, large feature image and a ruled reading list with no cards or table in every state at 1280 and 320."
+  },
+  {
+   "requirement": "Library title in large display type, clearly the largest text, at least 3x body size at 1280",
+   "verdict": "met",
+   "evidence": "At 1280 the h1 renders at roughly 100px against 16px body and is larger than the featured name."
+  },
+  {
+   "requirement": "intro follows as a lead paragraph visibly larger than body",
+   "verdict": "met",
+   "evidence": "intro uses forma-lead and renders about 20px directly under the title, larger than list body text."
+  },
+  {
+   "requirement": "At least four distinct text sizes from title to field labels",
+   "verdict": "met",
+   "evidence": "Title, featured name, section h2, lead, entry h3, body and small labels are all visibly different sizes."
+  },
+  {
+   "requirement": "Tool of the month is the dominant thing on the first screen at 1280",
+   "verdict": "declared missing",
+   "evidence": "The two-line title pushes the feature to about 430px down so the image runs to about 930px and is partly below a normal fold; NOTES.md states this."
+  },
+  {
+   "requirement": "Featured image at least half the content width at 1280",
+   "verdict": "met",
+   "evidence": "Image measures about 746px of a roughly 1180px content width (about 63%) in catalogue default-1280."
+  },
+  {
+   "requirement": "Featured name is the second largest text on the page",
+   "verdict": "met",
+   "evidence": "fName h2 is clearly larger than 'Tools to borrow' and smaller only than the title."
+  },
+  {
+   "requirement": "fSummary set as a standfirst",
+   "verdict": "met",
+   "evidence": "fSummary is a forma-lead paragraph directly under the featured name, larger than body."
+  },
+  {
+   "requirement": "Featured facts as a short quiet line or list beside or under it",
+   "verdict": "met",
+   "evidence": "Make/Loan/Deposit/Kept at are a small key-value list with hairline rules under the standfirst."
+  },
+  {
+   "requirement": "The single main action is the only strongly filled control in that area",
+   "verdict": "met",
+   "evidence": "'Reserve this tool' is the only filled button on the page; all others are outlined."
+  },
+  {
+   "requirement": "Density generous: more space between sections than default, text column not full width at 1280",
+   "verdict": "met",
+   "evidence": "Sections are separated by large gaps and the list and form column is about 700px wide at 1280."
+  },
+  {
+   "requirement": "Tools are a reading list in one main column, each led by its name as a heading, fields as running or lightly labelled text, separated only by a thin rule",
+   "verdict": "met",
+   "evidence": "Each entry is an h3 followed by wrapped label/value runs with a hairline rule between entries, though labels are bold rather than light."
+  },
+  {
+   "requirement": "No entry in a box, card or tinted panel; the list is not a table",
+   "verdict": "met",
+   "evidence": "Entries are plain li.forma-index__item with no background or border other than the dividing rule."
+  },
+  {
+   "requirement": "Status is a word in the text with a small mark, not a large coloured block",
+   "verdict": "met",
+   "evidence": "Status is a small outlined pill holding a glyph and the word, inline with the other fields."
+  },
+  {
+   "requirement": "Imagery: one large image, uncropped in meaning, nothing laid over it",
+   "verdict": "met",
+   "evidence": "One 3:2 frame matching the 1200x800 image with no overlay; the 'Carpet cleaner' text is part of the image file."
+  },
+  {
+   "requirement": "Category choice and request form are quiet and unboxed; form sits at the end like a closing note",
+   "verdict": "met",
+   "evidence": "Select and form have no panel or tint and the form is the last section in a narrow column."
+  },
+  {
+   "requirement": "Phone 320: one column",
+   "verdict": "met",
+   "evidence": "All default-320 screenshots are a single column."
+  },
+  {
+   "requirement": "Phone 320: title still clearly the largest text and wraps without overflow",
+   "verdict": "met",
+   "evidence": "Title wraps to two lines at whole words and is larger than the featured name; overflowX is 0."
+  },
+  {
+   "requirement": "Phone 320: image runs the full content width above the featured text",
+   "verdict": "met",
+   "evidence": "Image spans the content width and precedes the featured name in every default-320 screenshot."
+  },
+  {
+   "requirement": "Phone 320: rules between entries remain",
+   "verdict": "met",
+   "evidence": "Hairline rules separate all entries at 320."
+  },
+  {
+   "requirement": "Phone 320: nothing scrolls sideways",
+   "verdict": "met",
+   "evidence": "overflowX is 0 in every state and variant in facts.json."
+  },
+  {
+   "requirement": "Page heading from libraryTitle and paragraph intro",
+   "verdict": "met",
+   "evidence": "h1 data-text=libraryTitle and p data-text=intro both render."
+  },
+  {
+   "requirement": "Featured: fName, fSummary, image with fAlt at 1200x800, facts Make/Loan/Deposit/Kept at",
+   "verdict": "met",
+   "evidence": "All are bound and rendered; img has width 1200 height 800 and data-bind-alt."
+  },
+  {
+   "requirement": "Featured status fStatus with tone fTone",
+   "verdict": "met",
+   "evidence": "Lozenge bound to fStatus with data-state from fTone shows 'Available' with a tick."
+  },
+  {
+   "requirement": "Featured main action 'Reserve this tool' sending tools:reserve-featured",
+   "verdict": "met",
+   "evidence": "Primary button carries data-event=tools:reserve-featured."
+  },
+  {
+   "requirement": "'Category' single choice from categories, current exposed as current choice, change sends tools:category",
+   "verdict": "met",
+   "evidence": "Labelled select with options bound to catSelected and data-event=tools:category; facts show category=garden and category=cycle in those states."
+  },
+  {
+   "requirement": "Sentence listSummary shown",
+   "verdict": "met",
+   "evidence": "'7 tools', '3 tools in Garden' and '0 tools in Cycle repair' render beside or under the select."
+  },
+  {
+   "requirement": "'Tools to borrow': one entry per tool with name and the eight labelled fields",
+   "verdict": "met",
+   "evidence": "All seven entries show Make, Category, Kept at, Loan, Deposit, Condition, Status and Next free."
+  },
+  {
+   "requirement": "Status does not depend on colour alone; tlTone not shown as text",
+   "verdict": "met",
+   "evidence": "Each tone has a different glyph (tick, !, x, ?) still visible in forced-colors, and the tone word never appears."
+  },
+  {
+   "requirement": "'Reserve' while tlCanReserve, 'Join the queue' while tlCanQueue, possibly neither",
+   "verdict": "met",
+   "evidence": "Buttons are in data-if templates with the right events; the sander entry shows no button."
+  },
+  {
+   "requirement": "Each tool action named distinguishably",
+   "verdict": "met",
+   "evidence": "Each button contains the tool name as visually hidden text."
+  },
+  {
+   "requirement": "While noTools: 'No tools in this category.' and 'Show all tools' (tools:all)",
+   "verdict": "met",
+   "evidence": "none-found screenshots show the sentence and an outlined button with data-event=tools:all."
+  },
+  {
+   "requirement": "Request form (tools:request) with 'Tool you need', 'Email address' (invalid while reqInvalid, message reqError) and 'Send request'",
+   "verdict": "met",
+   "evidence": "request-error shows both values, the email marked invalid (facts invalid=[request-email]) with the message beneath."
+  },
+  {
+   "requirement": "While requested, requestedMessage replaces the form",
+   "verdict": "met",
+   "evidence": "requested screenshots show only the thank-you paragraph under the heading."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "Visually hidden p with role=status aria-live=polite bound to announcement."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "Only additions are the skip link, document title and hidden tool names in buttons, all listed in NOTES.md."
+  }
+ ],
+ "visualQuality": {
+  "score": 4,
+  "reasons": "Strong editorial hierarchy: a very large serif title, lead, dominant image and a quiet ruled reading list, consistent across all five states and clean in forced colours. It loses a point for alignment: list entries at 1280 are indented by an empty marker column so they line up with neither the heading nor the form, the category select sits flush on a heavy rule, and the empty-state sentence is jammed under that rule. At 200% text on a phone the two serif headings break mid-word."
+ },
+ "defectsSeen": [
+  "All states, text200-320: title breaks mid-word ('Penny/brook', 'Librar/y') and featured name breaks 'upholste/ry'.",
+  "All states, text200-320: category select value is truncated with an ellipsis ('All cate...', 'Cycle re...').",
+  "catalogue, filtered, request-error, requested at 1280 and forced-colors-768: list entries are indented about 70px by the empty index marker column, so entry text aligns with neither 'Tools to borrow', the category control nor the form below.",
+  "All states, 320 and 1280: the category select and listSummary sit directly on the list's heavy dark top rule with no gap, and listSummary floats above the select's baseline at 1280.",
+  "none-found, 320, 1280 and forced-colors-768: the stray top rule of the empty list remains and 'No tools in this category.' touches it with no space above.",
+  "All states at 1280: the featured text column is about 270px taller than the image, leaving a blank block under the image, and the first screen is mostly title with the feature cut by the fold.",
+  "All states at 1280: everything below the feature is a left-aligned 700px column with the right 40% of the page empty.",
+  "request-error, text200-320: the validation message breaks the example address mid-word ('name@exampl/e.org')."
+ ],
+ "substitutions": [
+  {
+   "wanted": "Entry fields as labelled fields (a description list of label and value)",
+   "used": "Bold label and value spans in a forma-cluster, not a dl",
+   "declared": true
+  },
+  {
+   "wanted": "forma-index pattern with marker column and index title",
+   "used": "forma-index without marker (column left empty, indenting entries) and plain h3 names",
+   "declared": true
+  },
+  {
+   "wanted": "Tool of the month dominant on the first 1280 screen",
+   "used": "Two-line 100px title above the feature, pushing the image partly below the fold",
+   "declared": true
+  },
+  {
+   "wanted": "Status as a word in the text with a small mark",
+   "used": "forma-status-lozenge sentence variant, which renders as a small outlined pill around glyph and word",
+   "declared": false
+  },
+  {
+   "wanted": "Featured facts as a short quiet line or list",
+   "used": "forma-key-value-list with a ruled row per fact (table-like rows)",
+   "declared": false
+  },
+  {
+   "wanted": "Visible or unspecified live region",
+   "used": "Visually hidden status paragraph",
+   "declared": true
+  },
+  {
+   "wanted": "Empty state replacing the list",
+   "used": "Empty list still rendered with its top rule above the empty-state text",
+   "declared": true
+  }
+ ]
+}

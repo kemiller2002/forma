@@ -1,0 +1,48 @@
+{
+  "browsing": true,
+  "configuring": false,
+  "query": "leather folio",
+  "category": "all",
+  "sortOrder": "popular",
+  "resultCount": "0 products",
+  "noResults": true,
+  "categories": [
+    {
+      "catId": "all",
+      "catLabel": "All notebooks"
+    },
+    {
+      "catId": "field",
+      "catLabel": "Field"
+    },
+    {
+      "catId": "desk",
+      "catLabel": "Desk"
+    },
+    {
+      "catId": "sketch",
+      "catLabel": "Sketch"
+    }
+  ],
+  "products": [],
+  "cName": "",
+  "cPrice": "",
+  "cDescription": "",
+  "cImage": "",
+  "cAlt": "",
+  "sizes": [],
+  "colours": [],
+  "quantity": "1",
+  "quantityAtMinimum": true,
+  "cannotAdd": false,
+  "cannotAddReason": "",
+  "added": false,
+  "addedMessage": "",
+  "basketEmpty": true,
+  "basketCount": "0 items",
+  "lines": [],
+  "subtotal": "£0.00",
+  "shipping": "£0.00",
+  "total": "£0.00",
+  "announcement": ""
+}

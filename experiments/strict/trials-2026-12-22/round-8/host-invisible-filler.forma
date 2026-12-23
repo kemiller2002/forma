@@ -1,0 +1,10 @@
+<editorial-narrative lang="en" title="Fillers in a host">
+<narrative-section heading="Links">
+<p><a href="https://exㅤample.com/">written with U+3164 inside the name</a></p>
+<p><a href="https://ㅤ192.ㅤ168.ㅤ1.ㅤ1/admin">an IP address, which the grammar refuses when written plainly</a></p>
+<p><a href="https://ᅟ127.ᅟ1/">loopback</a></p>
+<p><a href="https://ｘｎ--80ak6aa92e.com/">fullwidth xn--</a></p>
+<p><a href="https://ſex.com/">long s</a></p>
+<narrative-figure src="https://ㅤ127.ㅤ1/pixel.png" alt="A remote image" caption="Loaded from 127.0.0.1 in Chromium and Firefox."></narrative-figure>
+</narrative-section>
+</editorial-narrative>

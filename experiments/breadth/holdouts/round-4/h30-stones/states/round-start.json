@@ -1,0 +1,172 @@
+{
+  "gameTitle": "Last stone",
+  "ruleLine": "Take one, two or three stones. Whoever takes the last stone loses the round.",
+  "roundLabel": "Round 1",
+  "turnLabel": "Your turn",
+  "players": [
+    {
+      "plId": "you",
+      "plName": "Persephone Okonkwo-Hadjigeorgiou",
+      "plRounds": "0",
+      "plPoints": "0",
+      "plTurn": true,
+      "plLastMove": ""
+    },
+    {
+      "plId": "cpu",
+      "plName": "Marlow (computer)",
+      "plRounds": "0",
+      "plPoints": "0",
+      "plTurn": false,
+      "plLastMove": ""
+    }
+  ],
+  "inPlay": true,
+  "roundOver": false,
+  "matchOver": false,
+  "yourTurn": true,
+  "waiting": false,
+  "waitingMessage": "",
+  "stones": [
+    {
+      "snId": "s1",
+      "snName": "Stone 1",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": false,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s2",
+      "snName": "Stone 2",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": false,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s3",
+      "snName": "Stone 3",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": false,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s4",
+      "snName": "Stone 4",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": false,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s5",
+      "snName": "Stone 5",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": false,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s6",
+      "snName": "Stone 6",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": false,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s7",
+      "snName": "Stone 7",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": false,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s8",
+      "snName": "Stone 8",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": false,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s9",
+      "snName": "Stone 9",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": false,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s10",
+      "snName": "Stone 10",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": false,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s11",
+      "snName": "Stone 11",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": false,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s12",
+      "snName": "Stone 12",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": false,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s13",
+      "snName": "Stone 13",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": false,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s14",
+      "snName": "Stone 14",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": false,
+      "snTakenBy": ""
+    },
+    {
+      "snId": "s15",
+      "snName": "Stone 15",
+      "snPicked": false,
+      "snTaken": false,
+      "snBlocked": false,
+      "snTakenBy": ""
+    }
+  ],
+  "pickSummary": "Nothing picked yet.",
+  "leftLabel": "15 of 15",
+  "leftShare": "100",
+  "takeBlocked": true,
+  "takeReason": "Pick one, two or three stones first.",
+  "nonePicked": true,
+  "hintOn": false,
+  "hintText": "",
+  "roundWon": false,
+  "roundLost": false,
+  "roundMessage": "",
+  "roundTone": "unknown",
+  "youWon": false,
+  "youLost": false,
+  "overMessage": "",
+  "overTone": "unknown",
+  "finalScore": "",
+  "moves": [],
+  "noMoves": true,
+  "announcement": ""
+}

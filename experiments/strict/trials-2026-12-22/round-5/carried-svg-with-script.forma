@@ -1,0 +1,6 @@
+<editorial-narrative title="Canal report" summary="A short account." description="Report.">
+<narrative-section heading="Overview">
+<p>See the <a href="evil.svg">supporting diagram</a> for detail.</p>
+<narrative-figure src="evil.svg" alt="diagram" caption="A diagram."></narrative-figure>
+</narrative-section>
+</editorial-narrative>

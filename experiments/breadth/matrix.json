@@ -1,0 +1,168 @@
+{
+  "schema": "forma.coverage-matrix/1",
+  "version": "0.6.0",
+  "updated": "2026-12-21",
+  "statuses": [
+    "not tested",
+    "tested",
+    "passed",
+    "partly passed",
+    "passed with gaps",
+    "failed",
+    "blocked",
+    "deferred"
+  ],
+  "rule": "Only 'passed' counts as proven for an archetype. Every other status is not proven (FCR-R50).",
+  "archetypes": [
+    {
+      "id": "marketing-landing",
+      "archetype": "Marketing/landing",
+      "representativeTest": "Branded cinematic hero, navigation, feature sections and CTA",
+      "status": "partly passed",
+      "scope": "Full Forma Studio landing page generated with 0 errors and no local CSS (FCR-001 real route). Static; one brand; no media, layering or cinematic hero tested.",
+      "evidence": "experiments/FCR-001/REPORT.md",
+      "workItem": "WI-0080"
+    },
+    {
+      "id": "editorial-content",
+      "archetype": "Editorial/content",
+      "representativeTest": "Long-form article with images, code, contents and cross-links",
+      "status": "passed",
+      "scope": "Holdout H1, round 1: one unseen article composed under the validation gate; all core requirements met, 0 axe violations, no overflow. Static page, n=1, Chromium. Prose breakout and sticky contents below 64rem declared missing.",
+      "evidence": "experiments/breadth/results/round-1/REPORT.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "portfolio-gallery",
+      "archetype": "Portfolio/gallery",
+      "representativeTest": "Gallery with mixed aspect ratios and detail view",
+      "status": "passed",
+      "scope": "Holdout H5, round 2: gallery with filter, mixed image shapes and detail view; all core requirements met under Limen. Composed grid and screen-fitted image declared missing. n=1, Chromium, stand-in engine.",
+      "evidence": "experiments/breadth/results/round-2/REPORT.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "commerce-catalog",
+      "archetype": "Commerce/catalog",
+      "representativeTest": "Product discovery, configurable detail and cart summary",
+      "status": "failed",
+      "scope": "Holdout H37, round 5 (fourth brief; H27 passed with gaps): 35 of 39 met; the page scrolls sideways at 200% text on a phone because a no-wrap price is wider than its card; basket money loses its right-hand column when the table stacks (approximated silently).",
+      "evidence": "experiments/breadth/results/round-5/REPORT.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "dashboard-analytics",
+      "archetype": "Dashboard/analytics",
+      "representativeTest": "KPI overview, chart, table, time and filter context",
+      "status": "failed",
+      "scope": "Holdout H34, round 5 (fourth brief): the gate passed the page with 0 errors but the ready states render blank under Limen, because a page-level key is bound inside a repeated item and the checker does not check key scope. A second-model replica of the same brief passed with gaps (27 of 31 met). No chart (declared).",
+      "evidence": "experiments/breadth/results/round-5/REPORT.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "administrative-data",
+      "archetype": "Administrative/data-heavy",
+      "representativeTest": "Searchable, sortable collection with inline detail and bulk selection",
+      "status": "passed with gaps",
+      "scope": "Holdout H35, round 5 (fourth brief; H2, H15 and H25 failed): 32 of 37 met, nothing approximated silently, no overflow, 0 axe violations, 300 rows rendered. Declared missing: exposed partly selected state, alert icon by tone, a reason for every blocked action, usable 300-row list on a phone. A second-model replica of the same brief failed (4 approximated silently), so the result is not stable.",
+      "evidence": "experiments/breadth/results/round-5/REPORT.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "forms-assessment",
+      "archetype": "Forms/assessment",
+      "representativeTest": "Multi-step form with conditional fields and validation",
+      "status": "failed",
+      "scope": "Holdout H36, round 5 (fourth brief; H26 passed with gaps): 37 of 38 met, but an email address in an error-summary link breaks mid-word at 320 px at default text size (a round-4 defect seen again). A repeat by the same model failed the same way.",
+      "evidence": "experiments/breadth/results/round-5/REPORT.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "conversational-agent",
+      "archetype": "Conversational/agent",
+      "representativeTest": "HelixNote-style conversation with composer, references, review and progress",
+      "status": "passed",
+      "scope": "Holdout H7, round 2: generic conversation with sources, progress, review and composer; all core requirements met. Sticky composer and distinct review block declared missing. Not HelixNote: FCR-003/004 not started.",
+      "evidence": "experiments/breadth/results/round-2/REPORT.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "operational-workspace",
+      "archetype": "Operational workspace",
+      "representativeTest": "Master-detail triage queue with inspector, actions and alerts",
+      "status": "passed",
+      "scope": "Holdout H8, round 2: incident queue with inspector, alert and in-place confirmation; all core requirements met. One pane at a time on a phone declared missing.",
+      "evidence": "experiments/breadth/results/round-2/REPORT.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "scheduling-calendar",
+      "archetype": "Scheduling/calendar",
+      "representativeTest": "Agenda and date-range selection with dense events",
+      "status": "failed",
+      "scope": "Holdout H38, round 5 (fourth brief; H28 passed with gaps): 39 of 45 met, no overflow; one requirement approximated silently (the band is not the strongest text of an entry). Declared missing: warning flag binding, a button unavailable while busy, bad news in more than a glyph.",
+      "evidence": "experiments/breadth/results/round-5/REPORT.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "workflow-diagram-editor",
+      "archetype": "Workflow/diagram/editor",
+      "representativeTest": "Connected workflow with inspector and semantic editing controls",
+      "status": "failed",
+      "scope": "Holdout H39, round 5 (fourth brief; H29 passed with gaps): 34 of 41 met; the \"Take this path\" buttons never render because a page-level key sits inside a repeated item (gate passed it). Procedure column squeezed to 100 to 175 px at 768 px and at 200% text; no page margin. A second-model replica failed on the same key.",
+      "evidence": "experiments/breadth/results/round-5/REPORT.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "media-document-review",
+      "archetype": "Media/document review",
+      "representativeTest": "Document or image preview with annotations and navigation",
+      "status": "passed with gaps",
+      "scope": "Holdout H11, round 2: all functions present; no visible state for the current thumbnail or selected comment; no markers on the page image.",
+      "evidence": "experiments/breadth/results/round-2/REPORT.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "game-specialized",
+      "archetype": "Game/specialized interaction",
+      "representativeTest": "Aevor Virtual card hand, encounter, resources and dice result",
+      "status": "failed",
+      "scope": "Holdout H40, round 5 (fourth brief; H12, H20 and H30 failed): 32 of 38 met; two approximated silently (tiles are about 50 px with 13 px numbers on a phone; the page reads as a document, not a game). The checker refused the documented tile-count property. Held, yours and turned-over tile looks declared missing. Not Aevor Virtual: FCR-005 not started.",
+      "evidence": "experiments/breadth/results/round-5/REPORT.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "mobile-self-service",
+      "archetype": "Mobile-first/self-service",
+      "representativeTest": "Phone-first task flow with menu, touch interaction and recovery",
+      "status": "passed with gaps",
+      "scope": "Holdout H13, round 2: phone-first flow with menu and recovery; working states are aria-busy only with no visible words.",
+      "evidence": "experiments/breadth/results/round-2/REPORT.md",
+      "workItem": "WI-0087"
+    },
+    {
+      "id": "settings-identity",
+      "archetype": "Settings/identity",
+      "representativeTest": "Account preferences, settings rows, access status, confirmation and recovery",
+      "status": "partly passed",
+      "scope": "HelixNote sign-in, session check and start-up states generated and rendered under Limen with a stand-in engine (FCR-002). Preferences, toggles, destructive confirmation and recovery not tested.",
+      "evidence": "experiments/FCR-002/REPORT.md",
+      "workItem": "WI-0086"
+    },
+    {
+      "id": "print-report",
+      "archetype": "Print/report (independent Folio gate)",
+      "representativeTest": "Signal report with contents, metrics, multipage table, chart and running header",
+      "status": "deferred",
+      "scope": "FCR-006. Separate gate; a result here is not a web result.",
+      "evidence": null,
+      "workItem": null
+    }
+  ],
+  "visualDiversity": {
+    "requirement": "FCR-R49",
+    "status": "not shown",
+    "scope": "Holdouts H41 to H43, round 5: one brief in three directions and three brands. Pairs substantially different on 3, 7 and 4 of 7 dimensions (4 needed); direction match 4, 3, 5. H41 passed with gaps; H42 and H43 failed as holdouts. The reviewer still judges them three visibly different designs. Round 4 was partly shown.",
+    "evidence": "experiments/breadth/results/round-5/REPORT.md"
+  }
+}

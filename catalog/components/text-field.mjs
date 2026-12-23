@@ -166,6 +166,8 @@ export default {
     hooks: {
       "forma-field": "Root grid for one field: label, optional description, control and optional validation message stacked with a 0.5rem gap.",
       "forma-field__label": "Visible label text (0.9375rem, weight 650). Put it on the `label` element itself.",
+      "forma-field__affix": "A `div` that joins a prefix or suffix to the control inside one border: put it between the label and any error, holding the control and one or two affix texts.",
+      "forma-field__affix-text": "The prefix or suffix text (a currency sign, a unit). It is tinted and does not shrink. Mark it `aria-hidden` and name the unit in the label.",
       "forma-field__description": "Supporting guidance in secondary text color at 0.8125rem; referenced by aria-describedby."
     },
     keyboard: [

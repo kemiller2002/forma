@@ -160,6 +160,7 @@ export default {
       { name: "type", on: "buttons", values: "submit | button", default: "submit inside a form", description: "Only the continuation action submits; input-method buttons must be type=\"button\"." }
     ],
     hooks: {
+      "data-forma-sticky": "On the composer, `end` keeps it at the bottom edge of its scrolling area while the content above scrolls.",
       "forma-composer": "Root bordered surface. Use a `form` when the composer submits natively.",
       "forma-composer__context": "Kicker, heading and help text block.",
       "forma-composer__field": "The label that wraps the textarea; the textarea is full width, 8rem minimum and vertically resizable.",

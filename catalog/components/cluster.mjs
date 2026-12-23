@@ -127,6 +127,7 @@ export default {
     ],
     hooks: {
       "forma-cluster": "Wrapping flex row with centered cross-axis alignment and one gap for items and lines.",
+      "role": "`role=\"list\"` on a `ul` or `ol` that carries this class: the list is a layout, so it shows no markers, margin or indent, and the role keeps its list semantics. Without the role a list keeps its markers.",
       "--forma-cluster-space": "Gap between items and between wrapped lines. Default `--forma-primitive-spacing-3` (0.75rem). This is the effective gap.",
       "--forma-cluster-gap": "Foundation-layer gap variable. The component layer sets the gap from `--forma-cluster-space`, so setting this alone has no visible effect."
     },

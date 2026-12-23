@@ -1,0 +1,118 @@
+{
+  "stepDetails": false,
+  "stepEquipment": false,
+  "stepReview": true,
+  "submitted": false,
+  "name": "Priya Raman",
+  "email": "priya.raman@northwind.example",
+  "department": "fin",
+  "phone": "",
+  "item": "Camera kit",
+  "from": "2027-01-11",
+  "until": "2027-01-15",
+  "delivery": true,
+  "building": "Harbour Exchange Building, East Wing Annex",
+  "room": "4.117b",
+  "submitting": false,
+  "hasErrors": false,
+  "reference": "",
+  "confirmation": "",
+  "announcement": "",
+  "steps": [
+    {
+      "id": "s1",
+      "label": "Your details",
+      "current": false,
+      "done": true
+    },
+    {
+      "id": "s2",
+      "label": "Equipment",
+      "current": false,
+      "done": true
+    },
+    {
+      "id": "s3",
+      "label": "Review",
+      "current": true,
+      "done": false
+    }
+  ],
+  "departments": [
+    {
+      "id": "eng",
+      "label": "Engineering"
+    },
+    {
+      "id": "ops",
+      "label": "Operations"
+    },
+    {
+      "id": "fin",
+      "label": "Finance and procurement"
+    },
+    {
+      "id": "ppl",
+      "label": "People"
+    }
+  ],
+  "review": [
+    {
+      "id": "r0",
+      "label": "Full name",
+      "value": "Priya Raman"
+    },
+    {
+      "id": "r1",
+      "label": "Work email",
+      "value": "priya.raman@northwind.example"
+    },
+    {
+      "id": "r2",
+      "label": "Department",
+      "value": "Finance and procurement"
+    },
+    {
+      "id": "r3",
+      "label": "Phone",
+      "value": "Not given"
+    },
+    {
+      "id": "r4",
+      "label": "Equipment",
+      "value": "Camera kit"
+    },
+    {
+      "id": "r5",
+      "label": "Loan dates",
+      "value": "11 January 2027 to 15 January 2027"
+    },
+    {
+      "id": "r6",
+      "label": "How you will get it",
+      "value": "Deliver to me"
+    },
+    {
+      "id": "r7",
+      "label": "Delivery address",
+      "value": "Harbour Exchange Building, East Wing Annex, Room 4.117b"
+    }
+  ],
+  "errors": [],
+  "nameError": "",
+  "nameInvalid": false,
+  "emailError": "",
+  "emailInvalid": false,
+  "departmentError": "",
+  "departmentInvalid": false,
+  "itemError": "",
+  "itemInvalid": false,
+  "fromError": "",
+  "fromInvalid": false,
+  "untilError": "",
+  "untilInvalid": false,
+  "buildingError": "",
+  "buildingInvalid": false,
+  "confirmError": "",
+  "confirmInvalid": false
+}

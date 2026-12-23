@@ -1,0 +1,44 @@
+  <template data-if="mock"><p class="forma-mode-banner" id="mock-banner" role="status" data-text="mockText"></p></template>
+
+  <!-- Announcements: polite, whole, and muted when the participant says so (AV-056). -->
+  <p class="forma-visually-hidden" id="announcer" role="status" aria-live="polite" aria-atomic="true" data-text="announcement"></p>
+
+  <!-- Before WebAssembly starts (AV-087). Plain HTML: it needs no engine. -->
+  <div class="forma-startup" id="loading" data-forma-state="starting" aria-busy="true" data-bind-hidden="booted">
+    <span class="forma-app-identity" data-forma-size="64">
+      <span class="forma-app-identity__mark"><svg aria-hidden="true" focusable="false"><use href="#aevor-emblem"/></svg></span>
+      <span class="forma-app-identity__name">Aevor Virtual</span>
+    </span>
+    <div class="forma-startup__status" role="status">
+      <p class="forma-spinner">
+        <span class="forma-spinner__indicator" aria-hidden="true"></span>
+        <span class="forma-spinner__label">Setting up the table…</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="forma-startup" id="load-failed" data-forma-state="failed" hidden>
+    <span class="forma-app-identity" data-forma-size="64">
+      <span class="forma-app-identity__mark"><svg aria-hidden="true" focusable="false"><use href="#aevor-emblem"/></svg></span>
+    </span>
+    <div class="forma-startup__problem" role="alert">
+      <h1 class="forma-startup__problem-title">The table did not open</h1>
+      <p id="load-failed-room-line" hidden>Your room: <strong id="load-failed-room"></strong></p>
+      <p>Aevor could not start in this browser. Your room is still there. Try again, and if it keeps failing, check your connection or try another browser.</p>
+      <button type="button" data-forma-variant="primary" data-forma-action="reload" id="load-retry">Try again</button>
+    </div>
+  </div>
+
+  <template data-if="hasOperationalFault">
+    <div class="forma-container" data-forma-width="narrow">
+      <section class="forma-fault" id="fault" role="alert" data-forma-intent="inline" data-forma-severity="error" aria-labelledby="fault-title" aria-describedby="fault-message">
+        <div class="forma-fault__marker" aria-hidden="true">!</div>
+        <div class="forma-fault__body">
+          <p class="forma-fault__severity">Error</p>
+          <p class="forma-fault__title" id="fault-title"><strong data-text="operationalFaultTitle"></strong></p>
+          <p class="forma-fault__message" id="fault-message" data-text="operationalFaultMessage"></p>
+          <p class="forma-fault-reference">Reference <code data-text="operationalFaultReference"></code></p>
+        </div>
+      </section>
+    </div>
+  </template>

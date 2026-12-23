@@ -31,7 +31,8 @@ export default {
     actions: [
       { role: "button", name: "Save changes", expect: { announce: "Demo 1: “Save changes” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
       { role: "button", name: "Cancel", expect: { announce: "Demo 2: “Cancel” activated. The consuming application performs this action; this page sent nothing and saved nothing." } },
-      { role: "link", name: "Read the help article", expect: { announce: "Demo 3: “Read the help article” links to a placeholder destination (#button-help) that does not exist on this site, so it was not followed." } }
+      { role: "link", name: "Read the help article", expect: { announce: "Demo 3: “Read the help article” links to a placeholder destination (#button-help) that does not exist on this site, so it was not followed." } },
+      { role: "link", name: "View history", expect: { announce: "Demo 4: “View history” links to a placeholder destination (#history) that does not exist on this site, so it was not followed." } }
     ]
   },
   examples: [
@@ -177,14 +178,14 @@ export default {
       { name: "aria-disabled", on: "button or a.forma-button inside .forma-site", values: "true", default: "absent", description: "Marks an unavailable action that must stay focusable (for example to expose its reason). It does not block activation; the application must ignore it." },
       { name: "aria-busy", on: "button or a.forma-button", values: "true", default: "absent", description: "Marks an action whose work is in flight. Forma draws a busy ring before the label (static under reduced motion) and removes hover and press feedback. Pair it with `aria-disabled=\"true\"` and ignore repeated activation in the application; Forma cannot block a keyboard submission." },
       { name: "aria-describedby", on: "button", values: "id", default: "—", description: "Links a visible explanation, such as why an aria-disabled action is unavailable." },
-      { name: "data-forma-variant", on: "button or a.forma-button", values: "primary | destructive", default: "absent (outlined)", description: "`primary` fills the button with accent.primary and surface.primary text; use it for at most one action per view. `destructive` draws a 2px status.danger outline and label; hover adds an inner rule. Inside `.forma-site` the marketing primary treatment applies instead; the destructive variant is an application-layer treatment." },
+      { name: "data-forma-variant", on: "button or a.forma-button", values: "primary | destructive | quiet", default: "absent (outlined)", description: "`quiet` is a text-weight action: no border or fill at rest, an underlined label, a border on hover; same target size and focus ring. `primary` fills the button with accent.primary and surface.primary text; use it for at most one action per view. `destructive` draws a 2px status.danger outline and label; hover adds an inner rule. Inside `.forma-site` the marketing primary treatment applies instead; the destructive variant is an application-layer treatment." },
       { name: "aria-hidden", on: "decorative glyph span", values: "true", default: "—", description: "Hides a decorative icon or glyph so the visually hidden text is the whole accessible name." }
     ],
     hooks: {
       "aria-busy": "Pending selector: `:where(button, .forma-button)[aria-busy=\"true\"]` draws the busy ring (::before) and removes hover and press feedback.",
       "forma-button": "Applies the native button treatment to a non-button element, normally a link. Inside `.forma-site` it becomes the marketing button (inline-flex, tone-aware colors, brand radius).",
       "forma-actions": "Wrapping flex row for related actions with a consistent gap. Global (not limited to `.forma-site`), although it ships in the marketing stylesheet.",
-      "data-forma-variant": "`:where(button, .forma-button)[data-forma-variant=\"primary\"]` fills with accent.primary (accent.hover on hover, with an inner rule) and surface.primary text; `[data-forma-variant=\"destructive\"]` has a 2px status.danger outline and label on surface.primary; hover adds a 1px inner rule and keeps the pair. Both keep their colours with `aria-busy` and `disabled`, and use a 3px solid or double ButtonText border in forced colours. Inside `.forma-site` the marketing primary (action tone) wins.",
+      "data-forma-variant": "`[data-forma-variant=\"quiet\"]` removes the border and fill at rest and underlines the label, for a secondary action on a page that keeps its controls in the background. `:where(button, .forma-button)[data-forma-variant=\"primary\"]` fills with accent.primary (accent.hover on hover, with an inner rule) and surface.primary text; `[data-forma-variant=\"destructive\"]` has a 2px status.danger outline and label on surface.primary; hover adds a 1px inner rule and keeps the pair. Both keep their colours with `aria-busy` and `disabled`, and use a 3px solid or double ButtonText border in forced colours. Inside `.forma-site` the marketing primary (action tone) wins.",
       "aria-disabled": "Marketing only (`.forma-site .forma-button[aria-disabled=\"true\"]`, also `:disabled`): dashed border, secondary surface and a not-allowed cursor."
     },
     keyboard: [

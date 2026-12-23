@@ -1,0 +1,165 @@
+{
+  "marketLine": "Castle Square Saturday Market, season from 6 March 2027",
+  "steps": [
+    {
+      "sId": "s1",
+      "sNumber": "1",
+      "sLabel": "About you",
+      "sDone": false,
+      "sCurrent": true,
+      "sTodo": false,
+      "sStateWord": "Needs fixing",
+      "sTone": "blocked"
+    },
+    {
+      "sId": "s2",
+      "sNumber": "2",
+      "sLabel": "What you sell",
+      "sDone": false,
+      "sCurrent": false,
+      "sTodo": true,
+      "sStateWord": "To do",
+      "sTone": "unknown"
+    },
+    {
+      "sId": "s3",
+      "sNumber": "3",
+      "sLabel": "Your pitch",
+      "sDone": false,
+      "sCurrent": false,
+      "sTodo": true,
+      "sStateWord": "To do",
+      "sTone": "unknown"
+    },
+    {
+      "sId": "s4",
+      "sNumber": "4",
+      "sLabel": "Check and send",
+      "sDone": false,
+      "sCurrent": false,
+      "sTodo": true,
+      "sStateWord": "To do",
+      "sTone": "unknown"
+    }
+  ],
+  "stepLabel": "Step 1 of 4",
+  "stepYou": true,
+  "stepGoods": false,
+  "stepPitch": false,
+  "stepCheck": false,
+  "sent": false,
+  "hasErrors": true,
+  "errorSummaryIntro": "Fix 2 answers before you continue.",
+  "errors": [
+    {
+      "erId": "e1",
+      "erMessage": "Enter your full name",
+      "erHref": "#fullName"
+    },
+    {
+      "erId": "e2",
+      "erMessage": "Enter an email address with an @ sign, like name@example.com",
+      "erHref": "#email"
+    }
+  ],
+  "fullName": "",
+  "fullNameInvalid": true,
+  "fullNameError": "Enter your full name",
+  "email": "seun.threepotskitchen",
+  "emailInvalid": true,
+  "emailError": "Enter an email address with an @ sign, like name@example.com",
+  "phone": "07700 900 418",
+  "goods": [
+    {
+      "gdId": "produce",
+      "gdLabel": "Fruit, vegetables or plants",
+      "gdHint": "Grown by you or bought in.",
+      "gdSelected": false
+    },
+    {
+      "gdId": "food",
+      "gdLabel": "Hot or cold food to eat now",
+      "gdHint": "You must be registered as a food business with your council.",
+      "gdSelected": false
+    },
+    {
+      "gdId": "packed",
+      "gdLabel": "Packed food and drink",
+      "gdHint": "Bread, cheese, preserves, bottled drinks and the like.",
+      "gdSelected": false
+    },
+    {
+      "gdId": "craft",
+      "gdLabel": "Crafts and handmade goods",
+      "gdHint": "Things you make yourself.",
+      "gdSelected": false
+    },
+    {
+      "gdId": "other",
+      "gdLabel": "Something else",
+      "gdHint": "Second-hand goods, books, clothing, household goods.",
+      "gdSelected": false
+    }
+  ],
+  "goodsInvalid": false,
+  "goodsError": "",
+  "sellsFood": false,
+  "hygiene": "",
+  "hygieneInvalid": false,
+  "hygieneError": "",
+  "power": false,
+  "noPower": false,
+  "powerInvalid": false,
+  "powerError": "",
+  "load": "",
+  "loadInvalid": false,
+  "loadError": "",
+  "sizes": [
+    {
+      "szId": "",
+      "szLabel": "Choose a size",
+      "szSelected": true
+    },
+    {
+      "szId": "3",
+      "szLabel": "3 metres wide, £70 a week",
+      "szSelected": false
+    },
+    {
+      "szId": "6",
+      "szLabel": "6 metres wide, £125 a week",
+      "szSelected": false
+    },
+    {
+      "szId": "9",
+      "szLabel": "9 metres wide, £210 a week",
+      "szSelected": false
+    }
+  ],
+  "sizeInvalid": false,
+  "sizeError": "",
+  "vehicle": false,
+  "noVehicle": false,
+  "vehicleInvalid": false,
+  "vehicleError": "",
+  "vehicleDetail": "",
+  "vehicleDetailInvalid": false,
+  "vehicleDetailError": "",
+  "youAnswers": [],
+  "goodsAnswers": [],
+  "pitchAnswers": [],
+  "checkWord": "",
+  "checkTone": "unknown",
+  "checkNote": "",
+  "fee": "",
+  "declared": false,
+  "declaredInvalid": false,
+  "declaredError": "",
+  "sending": false,
+  "sendLabel": "Send application",
+  "sendFailed": false,
+  "sendFailedMessage": "",
+  "reference": "",
+  "sentMessage": "",
+  "announcement": "There is a problem. Fix 2 answers before you continue."
+}

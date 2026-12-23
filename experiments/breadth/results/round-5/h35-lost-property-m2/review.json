@@ -1,0 +1,247 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: a dense working table that stays readable",
+   "verdict": "approximated silently",
+   "evidence": "At 1280 it is a readable nine-column table, but data-forma-narrow=\"stack-early\" turns it into tall stacked records already at 768 (about 550 px per item, lozenges stretched full width), which the brief allows only on a phone and NOTES.md does not flag."
+  },
+  {
+   "requirement": "Design intent: the item and where it was found are what the eye picks out",
+   "verdict": "met",
+   "evidence": "rItem is a bold row header and rWhere is in <strong>; both read as the heaviest text at 320 and 1280."
+  },
+  {
+   "requirement": "Design intent: dates line up",
+   "verdict": "approximated silently",
+   "evidence": "Found on has data-forma-cell=\"keep\" and stays on one line, but Keep until has none and at 1280 wraps in some rows (\"15 Jan / 2027\", \"18 Dec / 2026\") and not others (\"9 Dec 2026\"), so that column is ragged; not mentioned in NOTES.md."
+  },
+  {
+   "requirement": "Design intent: the estimated value in an opened row lines up on the right",
+   "verdict": "met",
+   "evidence": "dd data-forma-align=\"end\" puts £12,480.00 at the right edge of the detail panel at 320, 768 and 1280."
+  },
+  {
+   "requirement": "Design intent: state said in words, with a tone that never rests on colour alone",
+   "verdict": "met",
+   "evidence": "Status lozenges carry the rState words plus a symbol (?, !, tick, x) and still read in forced-colors-768."
+  },
+  {
+   "requirement": "Design intent: an item past its keep-until date stands out",
+   "verdict": "met",
+   "evidence": "Due rows show a red 'x 12 days past' lozenge under the date as well as the 'Past keep-until date' state lozenge."
+  },
+  {
+   "requirement": "Design intent: nothing moves when a row is selected or opened",
+   "verdict": "approximated silently",
+   "evidence": "Columns keep their positions when a row opens (ready vs selected-open at 1280), but selecting rows fills the unreserved disposeReason paragraph and pushes the table down about 26 px at 1280 and about 77 px at 320; NOTES.md does not mention it."
+  },
+  {
+   "requirement": "Design intent: an opened row belongs to its row",
+   "verdict": "met",
+   "evidence": "The detail tr sits in the same tbody directly under its row, tinted with an accent bar on the left, at every width."
+  },
+  {
+   "requirement": "Design intent: bulk actions sit with the selection count and say why when they cannot be used",
+   "verdict": "met",
+   "evidence": "Selection sentence, Move to, Move selected and Mark for disposal share one section and disposeReason is shown beneath and linked by aria-describedby."
+  },
+  {
+   "requirement": "Design intent: a bulk action's result appears above the table, not over it",
+   "verdict": "met",
+   "evidence": "The alert is in normal flow between the bulk actions and the table in bulk-result at 320, 768 and 1280."
+  },
+  {
+   "requirement": "Design intent: no sideways scrolling on a phone; items may stack as long as sorting is still reachable",
+   "verdict": "met",
+   "evidence": "overflowX is 0 in every state and variant, and the stacked layout keeps the Item, Found on and Keep until sort buttons with the direction arrow."
+  },
+  {
+   "requirement": "Design intent: long item names wrap",
+   "verdict": "met",
+   "evidence": "The 'Child's cuddly rabbit...' name wraps over five lines at 1280 and inside the record at 320 with no clipping."
+  },
+  {
+   "requirement": "Design intent: a list of 300 items stays usable",
+   "verdict": "declared missing",
+   "evidence": "Large state renders all 300 rows in one page (170,858 px tall at 320) with no sticky header or bulk actions; NOTES.md says the bulk actions are not sticky and relies on paging."
+  },
+  {
+   "requirement": "Page heading \"Lost property\" and the sentence summary",
+   "verdict": "met",
+   "evidence": "h1 plus p data-text=\"summary\" render in all states."
+  },
+  {
+   "requirement": "Search form (lost:search) with field \"Search by item or reference\" (query) and \"Search\"",
+   "verdict": "met",
+   "evidence": "form role=search data-event=\"lost:search\", labelled input bound to query (shows 'trombone' in empty) and a submit button."
+  },
+  {
+   "requirement": "\"Category\" choice from categories (caLabel, caSelected, lost:category)",
+   "verdict": "met",
+   "evidence": "select with data-each options bound by data-bind-selected; facts show category=phones in the empty state."
+  },
+  {
+   "requirement": "Checkbox \"Only items past their keep-until date\" (dueOnly, lost:due)",
+   "verdict": "met",
+   "evidence": "Checkbox bound to dueOnly with lost:due; shown checked in the empty state."
+  },
+  {
+   "requirement": "Checkbox \"Select all on this page\" (allSelected, partly selected while someSelected, lost:select-all)",
+   "verdict": "declared missing",
+   "evidence": "Checked and dash states draw at default settings, but NOTES.md declares mixed is visual only (not exposed to assistive technology); in forced colours mixed and checked are both a solid black square."
+  },
+  {
+   "requirement": "The sentence selectionSummary",
+   "verdict": "met",
+   "evidence": "p#selection-summary renders '3 of 8 items selected' beside the select-all checkbox."
+  },
+  {
+   "requirement": "\"Move to\" choice from stores (soLabel, soSelected, lost:store) with \"Move selected\" (lost:move), unavailable while moveBlocked",
+   "verdict": "met",
+   "evidence": "Select and button present with the bindings; Move selected is disabled in every moveBlocked state and enabled in selected-open."
+  },
+  {
+   "requirement": "\"Mark for disposal\" (lost:dispose), unavailable while disposeBlocked, with disposeReason",
+   "verdict": "met",
+   "evidence": "Button bound to disposeBlocked, reason paragraph shown below and referenced by aria-describedby."
+  },
+  {
+   "requirement": "All bulk controls unavailable while noneSelected",
+   "verdict": "approximated silently",
+   "evidence": "Only the Move to select is bound to noneSelected; the two buttons depend on moveBlocked/disposeBlocked alone, which happen to be true in every example state, and NOTES.md does not say so."
+  },
+  {
+   "requirement": "While working: the sentence workingMessage",
+   "verdict": "met",
+   "evidence": "Spinner with role=status shows 'Moving 8 items to Shelf store B' in all-selected-working."
+  },
+  {
+   "requirement": "While hasResult: a notice with resultMessage, tone resultTone, and \"Dismiss\" (lost:dismiss)",
+   "verdict": "declared missing",
+   "evidence": "Alert with double left bar and '!' symbol and a Dismiss button renders for attention; NOTES.md declares that tone 'unknown' has no symbol, and the empty icon slot shows as a stray bordered square."
+  },
+  {
+   "requirement": "Loading: \"Loading items\"",
+   "verdict": "met",
+   "evidence": "Spinner and 'Loading items' shown at 320 and 1280."
+  },
+  {
+   "requirement": "Failed: failureMessage and \"Try again\" (lost:retry)",
+   "verdict": "met",
+   "evidence": "Empty-state box shows the message and a Try again button with lost:retry."
+  },
+  {
+   "requirement": "Empty: \"No items match.\" and \"Clear search and filters\" (lost:clear)",
+   "verdict": "met",
+   "evidence": "Empty-state box shows both at 320 and 1280."
+  },
+  {
+   "requirement": "While ready: one row per item with a select checkbox (rSelected, lost:select, named by rSelectLabel)",
+   "verdict": "met",
+   "evidence": "Per-row checkbox bound to rSelected with a visually hidden rSelectLabel; checked counts in facts match the states (hit area 32x44 at 1280)."
+  },
+  {
+   "requirement": "Row shows Reference, Item, Category, Found, Found on, Keep until (with rDueText while rDue)",
+   "verdict": "met",
+   "evidence": "All six cells present with data-label for the stacked layout, and rDueText appears only on due rows."
+  },
+  {
+   "requirement": "Row shows State rState with tone rTone",
+   "verdict": "met",
+   "evidence": "Sentence lozenge with data-bind-data-state=\"rTone\" shows four distinct tones with symbols."
+  },
+  {
+   "requirement": "\"Details\" button (lost:open, named by rDetailsLabel), exposed as expanded while rOpen",
+   "verdict": "met",
+   "evidence": "Button has data-bind-aria-label, data-bind-aria-expanded=\"rOpen\" and lost:open."
+  },
+  {
+   "requirement": "Opened row shows Description, Handed in by, Stored in, Estimated value, Owner contact",
+   "verdict": "met",
+   "evidence": "All five label/value pairs render in the detail panel of LP-20385."
+  },
+  {
+   "requirement": "Columns Item, Found on, Keep until sort (lost:sort-*), current order exposed",
+   "verdict": "met",
+   "evidence": "Header buttons carry the events and th has data-bind-aria-sort; facts report e.g. 'Found on=descending' and an arrow is drawn."
+  },
+  {
+   "requirement": "Paging: Previous (atFirstPage), Next (atLastPage) and pageSummary",
+   "verdict": "met",
+   "evidence": "nav with both buttons bound to disabled and the summary; Previous disabled on page 1, both disabled in large."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "Visually hidden p role=status aria-live=polite data-text=\"announcement\"."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "The only added texts (skip link, three region names, caption, hidden 'Select' and 'Details' headers) are all listed in NOTES.md."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "The 1280 table is clean, well spaced and scannable, with clear lozenges and a tidy detail panel. It loses marks for the stray empty box in the result notice, the ragged Keep until column, a sort-header strip that only half covers the stacked header, and for collapsing to very tall stacked records already at 768. At 200% text on 320 px the notice text and Dismiss button break mid-word."
+ },
+ "defectsSeen": [
+  "bulk-result, 320/768/1280 and forced-colors-768: an empty bordered square (the empty forma-alert__icon) is drawn at the start of the result notice; at 320 it sits alone on its own line above the message.",
+  "bulk-result, text200-320: mid-word breaks 'supervis/or' in the result message and 'Dismis/s' in the Dismiss button (facts splitWords); the message is squeezed into a column about 120 px wide.",
+  "selected-open and all-selected-working, forced-colors-768: checked row checkboxes and the partly-selected 'Select all' box are all solid black squares with no tick or dash visible, so mixed and checked cannot be told apart.",
+  "ready/selected-open/all-selected-working/large, 1280: Keep until dates wrap to two lines in some rows ('15 Jan / 2027', '18 Dec / 2026') and not in others, so the date column does not line up.",
+  "all states with rows, 1280: the sort arrow drops below the 'Found on' / 'Keep until' button instead of beside it, and 'Keep until' (and 'Found on' in bulk-result) wraps inside its button.",
+  "all states with rows, 320/768 and text200: in the stacked layout the grey header strip only covers the sort buttons and ends in a ragged stepped edge part-way across the table.",
+  "all states with rows, 768: stacked records stretch each status lozenge to a full-width pill several hundred px long for a two-word label, and the Category field sits higher than the search field in the toolbar.",
+  "ready -> selected-open, 320 and 1280: the table jumps down (about 77 px at 320, 26 px at 1280) when a selection makes the disposal reason appear.",
+  "large, 320: the page is 170,858 px tall with the bulk actions and sort controls only at the top.",
+  "all states with rows, 1280: row checkbox hit areas are 32x44 px, under the 44 px target width (facts smallTargets)."
+ ],
+ "substitutions": [
+  {
+   "wanted": "A dense table that may become stacked records on a phone",
+   "used": "forma-table with data-forma-narrow=\"stack-early\", which also stacks at 768 px",
+   "declared": false
+  },
+  {
+   "wanted": "Bulk buttons unavailable while noneSelected",
+   "used": "Buttons bound only to moveBlocked / disposeBlocked; noneSelected bound on the Move to select only",
+   "declared": false
+  },
+  {
+   "wanted": "Select-all checkbox exposed as partly selected",
+   "used": "data-forma-mixed drawing only, with the selection sentence linked by aria-describedby",
+   "declared": true
+  },
+  {
+   "wanted": "A visible state for selected rows",
+   "used": "The row's checkbox only, no row highlight",
+   "declared": true
+  },
+  {
+   "wanted": "Result notice with a tone for each of ok, attention, blocked, unknown",
+   "used": "forma-alert wrapping a forma-inline-message with an empty icon slot; no symbol for unknown",
+   "declared": true
+  },
+  {
+   "wanted": "Pagination controls styled as Forma pagination controls",
+   "used": "Unclassed native buttons inside forma-pagination",
+   "declared": true
+  },
+  {
+   "wanted": "One table body with a detail row under the opened row",
+   "used": "One tbody per item holding the row and its detail row",
+   "declared": true
+  },
+  {
+   "wanted": "A failure message with Try again",
+   "used": "forma-empty-state (dashed box) for both the failed and the empty state",
+   "declared": true
+  },
+  {
+   "wanted": "A 300-item list that stays usable (controls in reach)",
+   "used": "Plain long page, bulk actions and header not sticky",
+   "declared": true
+  }
+ ]
+}

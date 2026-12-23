@@ -1,0 +1,147 @@
+{
+  "steps": [
+    {
+      "sId": "s1",
+      "sNumber": "1",
+      "sLabel": "What happened",
+      "sCurrent": true,
+      "sDone": false,
+      "sStateWord": "In progress",
+      "sTone": "attention"
+    },
+    {
+      "sId": "s2",
+      "sNumber": "2",
+      "sLabel": "Who was involved",
+      "sCurrent": false,
+      "sDone": false,
+      "sStateWord": "Not started",
+      "sTone": "unknown"
+    },
+    {
+      "sId": "s3",
+      "sNumber": "3",
+      "sLabel": "Check and send",
+      "sCurrent": false,
+      "sDone": false,
+      "sStateWord": "Not started",
+      "sTone": "unknown"
+    }
+  ],
+  "stepLabel": "Step 1 of 3",
+  "stepWhat": true,
+  "stepWho": false,
+  "stepCheck": false,
+  "sent": false,
+  "hasErrors": false,
+  "errorSummaryIntro": "",
+  "errors": [],
+  "when": "12 January 2027",
+  "whenInvalid": false,
+  "whenError": "",
+  "places": [
+    {
+      "plId": "",
+      "plLabel": "Choose a place",
+      "plSelected": false
+    },
+    {
+      "plId": "warehouse",
+      "plLabel": "Warehouse floor",
+      "plSelected": false
+    },
+    {
+      "plId": "dock",
+      "plLabel": "Loading dock",
+      "plSelected": false
+    },
+    {
+      "plId": "office",
+      "plLabel": "Offices",
+      "plSelected": false
+    },
+    {
+      "plId": "canteen",
+      "plLabel": "Canteen and kitchen",
+      "plSelected": false
+    },
+    {
+      "plId": "yard",
+      "plLabel": "Yard and car park",
+      "plSelected": false
+    },
+    {
+      "plId": "other",
+      "plLabel": "Somewhere else",
+      "plSelected": true
+    }
+  ],
+  "placeInvalid": false,
+  "placeError": "",
+  "placeOther": true,
+  "placeDetail": "Customer's yard at Fenwick Agricultural Supplies, Drovers Lane, while unloading",
+  "placeDetailInvalid": false,
+  "placeDetailError": "",
+  "kinds": [
+    {
+      "kdId": "injury",
+      "kdLabel": "Injury",
+      "kdHint": "Someone was hurt, however slightly.",
+      "kdSelected": false
+    },
+    {
+      "kdId": "near",
+      "kdLabel": "Near miss",
+      "kdHint": "Nobody was hurt, but someone could have been.",
+      "kdSelected": false
+    },
+    {
+      "kdId": "damage",
+      "kdLabel": "Damage to property or equipment",
+      "kdHint": "Including vehicles, racking and stock.",
+      "kdSelected": false
+    },
+    {
+      "kdId": "ill",
+      "kdLabel": "Work-related ill health",
+      "kdHint": "For example a rash, breathing trouble or strain that built up over time.",
+      "kdSelected": false
+    }
+  ],
+  "kindInvalid": false,
+  "kindError": "",
+  "account": "",
+  "accountCount": "You have 2,000 characters remaining",
+  "accountInvalid": false,
+  "accountError": "",
+  "hurt": false,
+  "notHurt": false,
+  "hurtInvalid": false,
+  "hurtError": "",
+  "injuredName": "",
+  "injuredNameInvalid": false,
+  "injuredNameError": "",
+  "injury": "",
+  "injuryInvalid": false,
+  "injuryError": "",
+  "reporter": "",
+  "reporterInvalid": false,
+  "reporterError": "",
+  "email": "",
+  "emailInvalid": false,
+  "emailError": "",
+  "whatAnswers": [],
+  "whoAnswers": [],
+  "ratingWord": "",
+  "ratingTone": "unknown",
+  "ratingNote": "",
+  "declared": false,
+  "declaredInvalid": false,
+  "declaredError": "",
+  "sending": false,
+  "sendFailed": false,
+  "sendFailedMessage": "",
+  "reference": "",
+  "sentMessage": "",
+  "announcement": ""
+}

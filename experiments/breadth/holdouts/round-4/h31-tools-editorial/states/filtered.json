@@ -1,0 +1,97 @@
+{
+  "libraryTitle": "Pennybrook Tool Library",
+  "intro": "Borrow the tool instead of buying it. Members can take up to three tools at a time from either site, free apart from a returnable deposit.",
+  "fName": "Carpet and upholstery cleaner",
+  "fMake": "Orrin WashPro 3",
+  "fLoan": "2 days",
+  "fDeposit": "£20",
+  "fKeptAt": "Station Road counter",
+  "fSummary": "Our tool of the month. Given by a member in September, it lifts a hall, stairs and landing in an afternoon. Cleaning fluid is sold at the counter.",
+  "fStatus": "Available",
+  "fTone": "ok",
+  "fImage": "assets/media/featured.svg",
+  "fAlt": "An upright carpet cleaner standing on a half-cleaned stair carpet",
+  "categories": [
+    {
+      "catId": "all",
+      "catLabel": "All categories",
+      "catSelected": false
+    },
+    {
+      "catId": "garden",
+      "catLabel": "Garden",
+      "catSelected": true
+    },
+    {
+      "catId": "woodwork",
+      "catLabel": "Woodwork",
+      "catSelected": false
+    },
+    {
+      "catId": "decorating",
+      "catLabel": "Decorating",
+      "catSelected": false
+    },
+    {
+      "catId": "cycle",
+      "catLabel": "Cycle repair",
+      "catSelected": false
+    }
+  ],
+  "listSummary": "3 tools in Garden",
+  "noTools": false,
+  "tools": [
+    {
+      "tlId": "tl1",
+      "tlName": "Extending pole pruner with saw head and rope-pull lopper, 2.4 to 4 metres",
+      "tlMake": "Brackenridge PP40",
+      "tlCategory": "Garden",
+      "tlKeptAt": "Mill Lane shed",
+      "tlLoan": "7 days",
+      "tlDeposit": "£10",
+      "tlCondition": "Good; new blade fitted in March",
+      "tlStatus": "Available",
+      "tlTone": "ok",
+      "tlNextFree": "Today",
+      "tlCanReserve": true,
+      "tlCanQueue": false
+    },
+    {
+      "tlId": "tl4",
+      "tlName": "Long-handled lawn edger",
+      "tlMake": "Brackenridge E1",
+      "tlCategory": "Garden",
+      "tlKeptAt": "Mill Lane shed",
+      "tlLoan": "14 days",
+      "tlDeposit": "No deposit",
+      "tlCondition": "Good",
+      "tlStatus": "Available",
+      "tlTone": "ok",
+      "tlNextFree": "Today",
+      "tlCanReserve": true,
+      "tlCanQueue": false
+    },
+    {
+      "tlId": "tl6",
+      "tlName": "Petrol hedge trimmer",
+      "tlMake": "Orrin H60",
+      "tlCategory": "Garden",
+      "tlKeptAt": "Mill Lane shed",
+      "tlLoan": "3 days",
+      "tlDeposit": "£25",
+      "tlCondition": "Good; serviced in September",
+      "tlStatus": "On loan",
+      "tlTone": "blocked",
+      "tlNextFree": "Monday 19 October",
+      "tlCanReserve": false,
+      "tlCanQueue": true
+    }
+  ],
+  "reqTool": "",
+  "reqEmail": "",
+  "reqInvalid": false,
+  "reqError": "",
+  "requested": false,
+  "requestedMessage": "",
+  "announcement": "Showing 3 tools in Garden."
+}

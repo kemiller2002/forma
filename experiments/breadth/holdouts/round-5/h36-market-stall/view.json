@@ -1,0 +1,125 @@
+{
+  "view": {
+    "marketLine": "text",
+    "steps": {
+      "list": {
+        "sId": "text",
+        "sNumber": "text",
+        "sLabel": "text",
+        "sDone": "boolean",
+        "sCurrent": "boolean",
+        "sTodo": "boolean",
+        "sStateWord": "text",
+        "sTone": "text"
+      }
+    },
+    "stepLabel": "text",
+    "stepYou": "boolean",
+    "stepGoods": "boolean",
+    "stepPitch": "boolean",
+    "stepCheck": "boolean",
+    "sent": "boolean",
+    "hasErrors": "boolean",
+    "errorSummaryIntro": "text",
+    "errors": {
+      "list": {
+        "erId": "text",
+        "erMessage": "text",
+        "erHref": "text"
+      }
+    },
+    "fullName": "text",
+    "fullNameInvalid": "boolean",
+    "fullNameError": "text",
+    "email": "text",
+    "emailInvalid": "boolean",
+    "emailError": "text",
+    "phone": "text",
+    "goods": {
+      "list": {
+        "gdId": "text",
+        "gdLabel": "text",
+        "gdHint": "text",
+        "gdSelected": "boolean"
+      }
+    },
+    "goodsInvalid": "boolean",
+    "goodsError": "text",
+    "sellsFood": "boolean",
+    "hygiene": "text",
+    "hygieneInvalid": "boolean",
+    "hygieneError": "text",
+    "power": "boolean",
+    "noPower": "boolean",
+    "powerInvalid": "boolean",
+    "powerError": "text",
+    "load": "text",
+    "loadInvalid": "boolean",
+    "loadError": "text",
+    "sizes": {
+      "list": {
+        "szId": "text",
+        "szLabel": "text",
+        "szSelected": "boolean"
+      }
+    },
+    "sizeInvalid": "boolean",
+    "sizeError": "text",
+    "vehicle": "boolean",
+    "noVehicle": "boolean",
+    "vehicleInvalid": "boolean",
+    "vehicleError": "text",
+    "vehicleDetail": "text",
+    "vehicleDetailInvalid": "boolean",
+    "vehicleDetailError": "text",
+    "youAnswers": {
+      "list": {
+        "anId": "text",
+        "anLabel": "text",
+        "anValue": "text"
+      }
+    },
+    "goodsAnswers": {
+      "list": {
+        "anId": "text",
+        "anLabel": "text",
+        "anValue": "text"
+      }
+    },
+    "pitchAnswers": {
+      "list": {
+        "anId": "text",
+        "anLabel": "text",
+        "anValue": "text"
+      }
+    },
+    "checkWord": "text",
+    "checkTone": "text",
+    "checkNote": "text",
+    "fee": "text",
+    "declared": "boolean",
+    "declaredInvalid": "boolean",
+    "declaredError": "text",
+    "sending": "boolean",
+    "sendLabel": "text",
+    "sendFailed": "boolean",
+    "sendFailedMessage": "text",
+    "reference": "text",
+    "sentMessage": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "stall:you": {},
+    "stall:goods": {},
+    "stall:kind": {},
+    "stall:power": {},
+    "stall:back": {},
+    "stall:pitch": {},
+    "stall:vehicle": {},
+    "stall:send": {},
+    "stall:edit-you": {},
+    "stall:edit-goods": {},
+    "stall:edit-pitch": {},
+    "stall:restart": {}
+  }
+}

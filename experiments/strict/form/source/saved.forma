@@ -1,0 +1,18 @@
+<form-sectioned title="Délai de réponse et coordonnées de l'établissement" event="settings:save" lang="fr" brand="example-harbor">
+  <form-alert when-from="refused" title="Non enregistré" text-from="message"></form-alert>
+  <form-section id="etablissement" heading="Établissement">
+    <form-field id="raison" event="settings:raison" label="Raison sociale telle qu'elle figure au registre du commerce et des sociétés" name="raison" autocomplete="organization" error="Indiquez la raison sociale." required></form-field>
+    <form-field id="telephone" event="settings:telephone" label="Téléphone" name="telephone" type="tel" autocomplete="tel" description="Numéro auquel le service peut vous joindre pendant les heures d'ouverture, indicatif compris."></form-field>
+    <form-select id="pays" event="settings:pays" label="Pays" name="pays" error="Choisissez le pays dans lequel l'établissement est immatriculé." required>
+      <option value="">Choisir…</option>
+      <option value="fr">France</option>
+      <option value="be">Belgique</option>
+      <option value="cd">République démocratique du Congo</option>
+    </form-select>
+    <form-checkbox id="accord" event="settings:accord" label="J'accepte d'être contacté au sujet de cette demande" name="accord"></form-checkbox>
+  </form-section>
+  <form-actions>
+    <form-submit pending-from="saving" label="Enregistrer les modifications"></form-submit>
+    <form-cancel label="Annuler et revenir aux paramètres" href="index.html"></form-cancel>
+  </form-actions>
+</form-sectioned>

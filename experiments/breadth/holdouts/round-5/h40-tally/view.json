@@ -1,0 +1,68 @@
+{
+  "view": {
+    "gameTitle": "text",
+    "ruleLine": "text",
+    "turnLabel": "text",
+    "players": {
+      "list": {
+        "plId": "text",
+        "plName": "text",
+        "plTiles": "text",
+        "plPoints": "text",
+        "plTurn": "boolean",
+        "plLastMove": "text"
+      }
+    },
+    "inPlay": "boolean",
+    "gameOver": "boolean",
+    "callNumber": "text",
+    "callNote": "text",
+    "tiles": {
+      "list": {
+        "tlId": "text",
+        "tlName": "text",
+        "tlNumber": "text",
+        "tlState": "text",
+        "tlPicked": "boolean",
+        "tlMine": "boolean",
+        "tlHeld": "boolean",
+        "tlHolder": "text",
+        "tlOut": "boolean",
+        "tlBlocked": "boolean"
+      }
+    },
+    "pickSummary": "text",
+    "pickTone": "text",
+    "leftLabel": "text",
+    "leftShare": "text",
+    "yourTurn": "boolean",
+    "keepBlocked": "boolean",
+    "keepReason": "text",
+    "nonePicked": "boolean",
+    "waiting": "boolean",
+    "waitingMessage": "text",
+    "hintOn": "boolean",
+    "hintText": "text",
+    "overMessage": "text",
+    "overTone": "text",
+    "youWon": "boolean",
+    "youLost": "boolean",
+    "finalScore": "text",
+    "moves": {
+      "list": {
+        "mvId": "text",
+        "mvText": "text"
+      }
+    },
+    "noMoves": "boolean",
+    "announcement": "text"
+  },
+  "events": {
+    "call:pick": {},
+    "call:keep": {},
+    "call:clear": {},
+    "call:pass": {},
+    "call:hint": {},
+    "call:again": {}
+  }
+}

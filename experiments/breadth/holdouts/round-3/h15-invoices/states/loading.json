@@ -1,0 +1,42 @@
+{
+  "summary": "86 invoices, £412,880.15 outstanding",
+  "query": "",
+  "states": [
+    {
+      "stId": "all",
+      "stLabel": "All",
+      "stSelected": true
+    },
+    {
+      "stId": "awaiting",
+      "stLabel": "Awaiting approval",
+      "stSelected": false
+    },
+    {
+      "stId": "overdue",
+      "stLabel": "Overdue",
+      "stSelected": false
+    },
+    {
+      "stId": "disputed",
+      "stLabel": "Disputed",
+      "stSelected": false
+    }
+  ],
+  "noneSelected": true,
+  "selectionSummary": "No invoices selected",
+  "allSelected": false,
+  "sortSupplier": "none",
+  "sortDue": "ascending",
+  "sortAmount": "none",
+  "loading": true,
+  "failed": false,
+  "failureMessage": "",
+  "empty": false,
+  "ready": false,
+  "rows": [],
+  "pageSummary": "",
+  "atFirstPage": true,
+  "atLastPage": false,
+  "announcement": ""
+}

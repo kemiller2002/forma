@@ -1,14 +1,14 @@
 {
   "schema": "forma.presentation-registry/1",
-  "forma": "1.6.0",
+  "forma": "2.0.0",
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "e5914746df10e1e5815d2fad78d9f726efc8a31f2a1b9e5219bfc03ef3207f5f"
+      "sha256": "ce8c882f591402f6c525511a022736519c98c2a58fb90ec3786c6f7675b368ff"
     },
     {
       "path": "dist/marketing.css",
-      "sha256": "fe587e302e6f47f32f70f501df2857c29bc1009de64b8bd38a01afd0f335ecbc"
+      "sha256": "0f0f03c5a1591772b25f7e0a6afce301b6fcbb4cbcfcf7b0b3f0c758598f0c61"
     }
   ],
   "classes": {
@@ -56,6 +56,83 @@
       ],
       "patterns": [
         "active-filter-summary.html"
+      ]
+    },
+    "forma-agenda": {
+      "kind": "root",
+      "root": "forma-agenda",
+      "source": "css",
+      "tags": [
+        "section"
+      ],
+      "patterns": [
+        "agenda.html"
+      ]
+    },
+    "forma-agenda__band": {
+      "kind": "element",
+      "root": "forma-agenda",
+      "source": "css",
+      "tags": [
+        "h3"
+      ],
+      "patterns": [
+        "agenda.html"
+      ]
+    },
+    "forma-agenda__body": {
+      "kind": "element",
+      "root": "forma-agenda",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "agenda.html"
+      ]
+    },
+    "forma-agenda__entry": {
+      "kind": "element",
+      "root": "forma-agenda",
+      "source": "css",
+      "tags": [
+        "li"
+      ],
+      "patterns": [
+        "agenda.html"
+      ]
+    },
+    "forma-agenda__list": {
+      "kind": "element",
+      "root": "forma-agenda",
+      "source": "css",
+      "tags": [
+        "ol"
+      ],
+      "patterns": [
+        "agenda.html"
+      ]
+    },
+    "forma-agenda__time": {
+      "kind": "element",
+      "root": "forma-agenda",
+      "source": "css",
+      "tags": [
+        "time"
+      ],
+      "patterns": [
+        "agenda.html"
+      ]
+    },
+    "forma-agenda__title": {
+      "kind": "element",
+      "root": "forma-agenda",
+      "source": "css",
+      "tags": [
+        "p"
+      ],
+      "patterns": [
+        "agenda.html"
       ]
     },
     "forma-alert": {
@@ -160,6 +237,7 @@
       ],
       "patterns": [
         "app-identity.html",
+        "startup-address-state.html",
         "startup.html"
       ]
     },
@@ -179,6 +257,7 @@
       ],
       "patterns": [
         "app-identity.html",
+        "startup-address-state.html",
         "startup.html"
       ]
     },
@@ -198,6 +277,7 @@
       ],
       "patterns": [
         "app-identity.html",
+        "startup-address-state.html",
         "startup.html"
       ]
     },
@@ -687,6 +767,17 @@
         "button.html",
         "cta.html",
         "docs.html"
+      ]
+    },
+    "forma-button-stepper": {
+      "kind": "root",
+      "root": "forma-button-stepper",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "button-stepper.html"
       ]
     },
     "forma-callout": {
@@ -1202,7 +1293,7 @@
       "patterns": [
         "attention-path.html",
         "avatar.html",
-        "cluster.html"
+        "button-stepper.html"
       ]
     },
     "forma-code": {
@@ -2724,6 +2815,28 @@
         "form.html"
       ]
     },
+    "forma-field__affix": {
+      "kind": "element",
+      "root": "forma-field",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "text-field.html"
+      ]
+    },
+    "forma-field__affix-text": {
+      "kind": "element",
+      "root": "forma-field",
+      "source": "css",
+      "tags": [
+        "span"
+      ],
+      "patterns": [
+        "text-field.html"
+      ]
+    },
     "forma-field__description": {
       "kind": "element",
       "root": "forma-field",
@@ -2885,6 +2998,83 @@
       ],
       "patterns": [
         "focus-stage.html"
+      ]
+    },
+    "forma-fork": {
+      "kind": "root",
+      "root": "forma-fork",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "fork.html"
+      ]
+    },
+    "forma-fork__branch": {
+      "kind": "element",
+      "root": "forma-fork",
+      "source": "css",
+      "tags": [
+        "li"
+      ],
+      "patterns": [
+        "fork.html"
+      ]
+    },
+    "forma-fork__branches": {
+      "kind": "element",
+      "root": "forma-fork",
+      "source": "css",
+      "tags": [
+        "ul"
+      ],
+      "patterns": [
+        "fork.html"
+      ]
+    },
+    "forma-fork__condition": {
+      "kind": "element",
+      "root": "forma-fork",
+      "source": "css",
+      "tags": [
+        "p"
+      ],
+      "patterns": [
+        "fork.html"
+      ]
+    },
+    "forma-fork__from": {
+      "kind": "element",
+      "root": "forma-fork",
+      "source": "css",
+      "tags": [
+        "p"
+      ],
+      "patterns": [
+        "fork.html"
+      ]
+    },
+    "forma-fork__join": {
+      "kind": "element",
+      "root": "forma-fork",
+      "source": "css",
+      "tags": [
+        "p"
+      ],
+      "patterns": [
+        "fork.html"
+      ]
+    },
+    "forma-fork__to": {
+      "kind": "element",
+      "root": "forma-fork",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "fork.html"
       ]
     },
     "forma-form": {
@@ -3366,6 +3556,17 @@
         "master-detail.html"
       ]
     },
+    "forma-master-detail__back": {
+      "kind": "element",
+      "root": "forma-master-detail",
+      "source": "css",
+      "tags": [
+        "a"
+      ],
+      "patterns": [
+        "master-detail.html"
+      ]
+    },
     "forma-master-detail__detail": {
       "kind": "element",
       "root": "forma-master-detail",
@@ -3476,6 +3677,28 @@
         "menu.html"
       ]
     },
+    "forma-meter": {
+      "kind": "root",
+      "root": "forma-meter",
+      "source": "css",
+      "tags": [
+        "meter"
+      ],
+      "patterns": [
+        "meter.html"
+      ]
+    },
+    "forma-meter-group": {
+      "kind": "root",
+      "root": "forma-meter-group",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "meter.html"
+      ]
+    },
     "forma-metric-card": {
       "kind": "root",
       "root": "forma-metric-card",
@@ -3558,6 +3781,28 @@
       ],
       "patterns": [
         "mobile-action-bar.html"
+      ]
+    },
+    "forma-mode-banner": {
+      "kind": "root",
+      "root": "forma-mode-banner",
+      "source": "css",
+      "tags": [
+        "p"
+      ],
+      "patterns": [
+        "mode-banner.html"
+      ]
+    },
+    "forma-mode-banner__label": {
+      "kind": "element",
+      "root": "forma-mode-banner",
+      "source": "css",
+      "tags": [
+        "span"
+      ],
+      "patterns": [
+        "mode-banner.html"
       ]
     },
     "forma-mosaic": {
@@ -4128,6 +4373,50 @@
       ],
       "patterns": [
         "preview-surface.html"
+      ]
+    },
+    "forma-price": {
+      "kind": "root",
+      "root": "forma-price",
+      "source": "css",
+      "tags": [
+        "p"
+      ],
+      "patterns": [
+        "price.html"
+      ]
+    },
+    "forma-price__amount": {
+      "kind": "element",
+      "root": "forma-price",
+      "source": "css",
+      "tags": [
+        "span"
+      ],
+      "patterns": [
+        "price.html"
+      ]
+    },
+    "forma-price__unit": {
+      "kind": "element",
+      "root": "forma-price",
+      "source": "css",
+      "tags": [
+        "span"
+      ],
+      "patterns": [
+        "price.html"
+      ]
+    },
+    "forma-price__was": {
+      "kind": "element",
+      "root": "forma-price",
+      "source": "css",
+      "tags": [
+        "del"
+      ],
+      "patterns": [
+        "price.html"
       ]
     },
     "forma-priority-stack": {
@@ -5841,6 +6130,7 @@
         "div"
       ],
       "patterns": [
+        "startup-address-state.html",
         "startup.html"
       ]
     },
@@ -5863,6 +6153,7 @@
         "div"
       ],
       "patterns": [
+        "startup-address-state.html",
         "startup.html"
       ]
     },
@@ -5874,6 +6165,7 @@
         "p"
       ],
       "patterns": [
+        "startup-address-state.html",
         "startup.html"
       ]
     },
@@ -6216,12 +6508,25 @@
         "table"
       ],
       "patterns": [
-        "data-table.html"
+        "data-table.html",
+        "meter.html"
       ]
     },
     "forma-table-region": {
       "kind": "root",
       "root": "forma-table-region",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "data-table.html",
+        "meter.html"
+      ]
+    },
+    "forma-table__detail": {
+      "kind": "element",
+      "root": "forma-table",
       "source": "css",
       "tags": [
         "div"
@@ -6262,6 +6567,13 @@
       "patterns": [
         "tabs.html"
       ]
+    },
+    "forma-tabular-figures": {
+      "kind": "root",
+      "root": "forma-tabular-figures",
+      "source": "css",
+      "tags": [],
+      "patterns": []
     },
     "forma-task-list": {
       "kind": "root",
@@ -6391,6 +6703,50 @@
         "theme-choice.html"
       ]
     },
+    "forma-tile": {
+      "kind": "root",
+      "root": "forma-tile",
+      "source": "css",
+      "tags": [
+        "button"
+      ],
+      "patterns": [
+        "toggle-tile.html"
+      ]
+    },
+    "forma-tile-row": {
+      "kind": "root",
+      "root": "forma-tile-row",
+      "source": "css",
+      "tags": [
+        "ul"
+      ],
+      "patterns": [
+        "toggle-tile.html"
+      ]
+    },
+    "forma-tile__face": {
+      "kind": "element",
+      "root": "forma-tile",
+      "source": "css",
+      "tags": [
+        "span"
+      ],
+      "patterns": [
+        "toggle-tile.html"
+      ]
+    },
+    "forma-tile__label": {
+      "kind": "element",
+      "root": "forma-tile",
+      "source": "css",
+      "tags": [
+        "span"
+      ],
+      "patterns": [
+        "toggle-tile.html"
+      ]
+    },
     "forma-timeline": {
       "kind": "root",
       "root": "forma-timeline",
@@ -6399,6 +6755,7 @@
         "ol"
       ],
       "patterns": [
+        "fork.html",
         "timeline.html"
       ]
     },
@@ -6410,6 +6767,7 @@
         "div"
       ],
       "patterns": [
+        "fork.html",
         "timeline.html"
       ]
     },
@@ -6421,6 +6779,7 @@
         "li"
       ],
       "patterns": [
+        "fork.html",
         "timeline.html"
       ]
     },
@@ -6429,9 +6788,11 @@
       "root": "forma-timeline",
       "source": "css",
       "tags": [
-        "div"
+        "div",
+        "span"
       ],
       "patterns": [
+        "fork.html",
         "timeline.html"
       ]
     },
@@ -6771,7 +7132,7 @@
       "patterns": [
         "command-palette.html",
         "data-grid.html",
-        "icon-button.html"
+        "data-table.html"
       ]
     },
     "forma-wizard": {
@@ -6945,7 +7306,8 @@
       "source": "pattern",
       "on": {
         "*": [
-          "copy-reference"
+          "copy-reference",
+          "reload"
         ],
         "forma-character-grid": [
           "clear",
@@ -7013,6 +7375,23 @@
           "decision",
           "evidence",
           "note"
+        ]
+      }
+    },
+    "data-forma-cell": {
+      "source": "css",
+      "on": {
+        "*": [
+          "bar",
+          "keep"
+        ],
+        "\u003Ctd\u003E": [
+          "bar",
+          "keep"
+        ],
+        "\u003Cth\u003E": [
+          "bar",
+          "keep"
         ]
       }
     },
@@ -7366,6 +7745,21 @@
         ]
       }
     },
+    "data-forma-done": {
+      "source": "css",
+      "on": {
+        "*": [
+          "false",
+          "true"
+        ],
+        "forma-progress": [
+          "true"
+        ],
+        "forma-timeline": [
+          "true"
+        ]
+      }
+    },
     "data-forma-drop": {
       "source": "css",
       "on": {
@@ -7405,9 +7799,18 @@
         ]
       }
     },
+    "data-forma-face": {
+      "source": "css",
+      "on": {
+        "forma-tile": [
+          "text"
+        ]
+      }
+    },
     "data-forma-fill": {
       "source": "css",
       "on": {
+        "*": [],
         "forma-container": [
           "viewport"
         ]
@@ -7534,6 +7937,22 @@
         ],
         "forma-toast": [
           "notification"
+        ]
+      }
+    },
+    "data-forma-kind": {
+      "source": "css",
+      "on": {
+        "forma-timeline": [
+          "Check",
+          "End",
+          "Start",
+          "check",
+          "decision",
+          "end",
+          "milestone",
+          "start",
+          "wait"
         ]
       }
     },
@@ -7684,6 +8103,7 @@
           "98",
           "99"
         ],
+        "\u003Cth\u003E": [],
         "forma-character-grid": [
           "1",
           "10",
@@ -7749,6 +8169,17 @@
         ],
         "forma-split-pane": [
           "resizing"
+        ]
+      }
+    },
+    "data-forma-mixed": {
+      "source": "css",
+      "on": {
+        "*": [
+          "false"
+        ],
+        "forma-checkbox": [
+          "true"
         ]
       }
     },
@@ -7884,9 +8315,22 @@
     "data-forma-narrow": {
       "source": "css",
       "on": {
+        "*": [
+          "list"
+        ],
         "forma-character-grid": [
           "contained",
           "reflow"
+        ],
+        "forma-master-detail": [
+          "single"
+        ],
+        "forma-table": [
+          "stack",
+          "stack-early"
+        ],
+        "forma-wizard": [
+          "list"
         ]
       }
     },
@@ -7903,6 +8347,14 @@
       "on": {
         "forma-rule-group": [
           "and"
+        ]
+      }
+    },
+    "data-forma-pressed": {
+      "source": "css",
+      "on": {
+        "forma-tile-row": [
+          "lift"
         ]
       }
     },
@@ -7927,6 +8379,7 @@
     "data-forma-resizable": {
       "source": "css",
       "on": {
+        "*": [],
         "forma-split-pane": [
           ""
         ]
@@ -8005,6 +8458,14 @@
         ]
       }
     },
+    "data-forma-role": {
+      "source": "css",
+      "on": {
+        "forma-meter": [
+          "target"
+        ]
+      }
+    },
     "data-forma-row": {
       "source": "css",
       "on": {
@@ -8060,7 +8521,13 @@
           "6",
           "7",
           "8",
-          "9"
+          "9",
+          "detail",
+          "total"
+        ],
+        "\u003Ctr\u003E": [
+          "detail",
+          "total"
         ],
         "forma-character-grid": [
           "1",
@@ -8091,6 +8558,13 @@
     "data-forma-rows": {
       "source": "css",
       "on": {
+        "forma-card-grid": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
         "forma-character-grid": [
           "1",
           "10",
@@ -8161,6 +8635,9 @@
           "error",
           "warning"
         ],
+        "\u003Cli\u003E": [
+          "critical"
+        ],
         "forma-alert": [
           "critical"
         ],
@@ -8210,6 +8687,12 @@
           "ellipse",
           "pill",
           "rounded"
+        ],
+        "forma-tile": [
+          "round"
+        ],
+        "forma-tile-row": [
+          "round"
         ]
       }
     },
@@ -8241,7 +8724,18 @@
           "large",
           "small"
         ],
+        "forma-frame": [
+          "medium",
+          "small",
+          "thumbnail"
+        ],
+        "forma-price": [
+          "large"
+        ],
         "forma-progress-circle": [
+          "large"
+        ],
+        "forma-tile-row": [
           "large"
         ]
       }
@@ -8346,6 +8840,14 @@
         ]
       }
     },
+    "data-forma-sticky": {
+      "source": "css",
+      "on": {
+        "forma-composer": [
+          "end"
+        ]
+      }
+    },
     "data-forma-striped": {
       "source": "css",
       "on": {
@@ -8359,6 +8861,18 @@
           "chrome",
           "raised",
           "sunken"
+        ]
+      }
+    },
+    "data-forma-taken": {
+      "source": "css",
+      "on": {
+        "*": [
+          "false"
+        ],
+        "forma-tile": [
+          "false",
+          "true"
         ]
       }
     },
@@ -8384,6 +8898,10 @@
           "paper-ink",
           "split-complementary",
           "warm-earth"
+        ],
+        "\u003Chtml\u003E": [
+          "dark",
+          "light"
         ]
       }
     },
@@ -8426,6 +8944,11 @@
           "accessible",
           "application",
           "dense"
+        ],
+        "\u003Chtml\u003E": [
+          "accessible",
+          "application",
+          "dense"
         ]
       }
     },
@@ -8452,9 +8975,18 @@
     "data-forma-variant": {
       "source": "css",
       "on": {
+        "\u003Cbutton\u003E": [
+          "destructive",
+          "primary",
+          "quiet"
+        ],
         "forma-button": [
           "destructive",
-          "primary"
+          "primary",
+          "quiet"
+        ],
+        "forma-segmented": [
+          "quiet"
         ],
         "forma-site-header": [
           "editorial"
@@ -8463,6 +8995,7 @@
           "action"
         ],
         "forma-status-lozenge": [
+          "plain",
           "sentence"
         ],
         "forma-task-list": [
@@ -8475,6 +9008,17 @@
       "on": {
         "forma-critical-value": [
           "true"
+        ]
+      }
+    },
+    "data-forma-view": {
+      "source": "css",
+      "on": {
+        "*": [
+          "detail"
+        ],
+        "forma-master-detail": [
+          "detail"
         ]
       }
     },
@@ -8513,6 +9057,9 @@
     ],
     "--forma-callout-rule": [
       "forma-callout"
+    ],
+    "--forma-card-rows": [
+      "forma-card"
     ],
     "--forma-card-rule": [
       "forma-card"
@@ -8627,6 +9174,9 @@
     "--forma-icon-size": [
       "forma-icon"
     ],
+    "--forma-master-detail-back": [
+      "forma-master-detail"
+    ],
     "--forma-mosaic-space": [
       "forma-mosaic"
     ],
@@ -8722,6 +9272,358 @@
     ],
     "--forma-switcher-threshold": [
       "forma-switcher"
+    ],
+    "--forma-tile-size": [
+      "forma-tile"
     ]
-  }
+  },
+  "layouts": [
+    {
+      "schema": "forma.layout-family/1",
+      "id": "LAY-EDITORIAL-NARRATIVE",
+      "version": "1",
+      "status": "experimental",
+      "statusNote": "A contract exists and its static rules are enforced. It has no qualification record (FCR-R121), so it is not certified.",
+      "catalog": {
+        "family": "LAY-EDITORIAL-NARRATIVE",
+        "specimen": "catalog/specimens/LAY-EDITORIAL-NARRATIVE.html"
+      },
+      "scope": "One long-form document read from top to bottom: a title, a sequence of headed sections, and figures that belong to the narrative. A bounded article, not a site: navigation, comments, related-content rails and side-by-side supporting columns are outside it (the last is LAY-ASYMMETRIC-EDITORIAL).",
+      "models": [
+        "page",
+        "stack"
+      ],
+      "claim": {
+        "attribute": "data-layout-id",
+        "versionAttribute": "data-layout-version"
+      },
+      "root": {
+        "elements": [
+          "main",
+          "article"
+        ],
+        "classes": [
+          "forma-measure",
+          "forma-stack"
+        ]
+      },
+      "regions": [
+        {
+          "name": "title",
+          "elements": [
+            "header"
+          ],
+          "min": 1,
+          "max": 1,
+          "position": "first",
+          "contains": [
+            {
+              "element": "h1",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "description": "The document\u0027s title and an optional summary."
+        },
+        {
+          "name": "section",
+          "elements": [
+            "section"
+          ],
+          "min": 1,
+          "firstHeading": "h2",
+          "description": "A headed part of the narrative. Its first heading is an h2."
+        },
+        {
+          "name": "figure",
+          "elements": [
+            "figure"
+          ],
+          "min": 0,
+          "description": "A figure between sections, with its caption."
+        },
+        {
+          "name": "closing",
+          "elements": [
+            "footer"
+          ],
+          "min": 0,
+          "max": 1,
+          "position": "last",
+          "description": "Sources, notes or a byline after the last section."
+        }
+      ],
+      "otherChildren": "refuse",
+      "headings": {
+        "single": "h1",
+        "noSkippedLevels": true
+      },
+      "ownership": [
+        {
+          "element": "figure",
+          "requiresChild": "figcaption"
+        },
+        {
+          "element": "figcaption",
+          "requiresParent": "figure"
+        }
+      ],
+      "refuseInside": [
+        "main",
+        "[data-layout-id]"
+      ],
+      "variants": [],
+      "limits": [
+        "One document per claim. A second main, or another layout claim inside it, is refused.",
+        "Supporting material beside the narrative is not this family.",
+        "No behaviour: nothing in this contract concerns application state, which stays with Limen and the engine.",
+        "Print is Folio\u0027s qualification, not this contract\u0027s."
+      ],
+      "invariants": [
+        {
+          "id": "EN-S1",
+          "kind": "static",
+          "statement": "The root is a main or an article carrying forma-measure and forma-stack.",
+          "enforcedBy": "FORMA-P061"
+        },
+        {
+          "id": "EN-S2",
+          "kind": "static",
+          "statement": "A title region comes first and holds exactly one h1; the root holds no other h1.",
+          "enforcedBy": "FORMA-P062, FORMA-P064"
+        },
+        {
+          "id": "EN-S3",
+          "kind": "static",
+          "statement": "At least one section follows, each opening with an h2; heading levels are not skipped.",
+          "enforcedBy": "FORMA-P062, FORMA-P064"
+        },
+        {
+          "id": "EN-S4",
+          "kind": "static",
+          "statement": "Every child of the root is a title, a section, a figure or a closing region.",
+          "enforcedBy": "FORMA-P063"
+        },
+        {
+          "id": "EN-S5",
+          "kind": "static",
+          "statement": "Every figure has a caption and every caption is in a figure.",
+          "enforcedBy": "FORMA-P065"
+        },
+        {
+          "id": "EN-S6",
+          "kind": "static",
+          "statement": "No second main and no other layout claim sits inside the document.",
+          "enforcedBy": "FORMA-P066"
+        },
+        {
+          "id": "EN-R1",
+          "kind": "rendered",
+          "statement": "Source order, reading order and focus order are the same at every width.",
+          "enforcedBy": "not yet enforced"
+        },
+        {
+          "id": "EN-R2",
+          "kind": "rendered",
+          "statement": "Lines of body text stay within a reading measure at 1280 px and nothing scrolls sideways at 320, 390 and 768 px or at 200% text.",
+          "enforcedBy": "render-check: sideways scroll, past the viewport (measure not yet enforced)"
+        },
+        {
+          "id": "EN-R3",
+          "kind": "rendered",
+          "statement": "Media stays inside the measure; no text is cut off, split mid-word or overlapped.",
+          "enforcedBy": "render-check: cut-off text, split word (overlap not yet enforced)"
+        },
+        {
+          "id": "EN-R4",
+          "kind": "rendered",
+          "statement": "Text meets WCAG 1.4.3 contrast.",
+          "enforcedBy": "render-check: low contrast"
+        }
+      ],
+      "qualification": null,
+      "requalifyWhen": [
+        "this contract changes",
+        "Forma\u0027s major version changes",
+        "a component named in the root or regions changes its markup"
+      ]
+    },
+    {
+      "schema": "forma.layout-family/1",
+      "id": "LAY-FORM-SECTIONED",
+      "version": "1",
+      "status": "experimental",
+      "statusNote": "A contract exists and its static rules are enforced. It has no qualification record (FCR-R121), so it is not certified.",
+      "catalog": {
+        "family": "LAY-FORM-SECTIONED",
+        "specimen": "catalog/specimens/LAY-FORM-SECTIONED.html"
+      },
+      "scope": "One form on one page, read and filled from top to bottom: a title, headed sections of labelled fields, and one group of actions after the last section. Wizards, inline editing, filters and forms beside other content are outside it.",
+      "models": [
+        "page",
+        "stack",
+        "grid"
+      ],
+      "claim": {
+        "attribute": "data-layout-id",
+        "versionAttribute": "data-layout-version"
+      },
+      "root": {
+        "elements": [
+          "main",
+          "div"
+        ],
+        "classes": [
+          "forma-measure",
+          "forma-stack"
+        ]
+      },
+      "regions": [
+        {
+          "name": "title",
+          "elements": [
+            "header"
+          ],
+          "min": 1,
+          "max": 1,
+          "position": "first",
+          "contains": [
+            {
+              "element": "h1",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "description": "The form\u0027s title and an optional summary."
+        },
+        {
+          "name": "form",
+          "elements": [
+            "form"
+          ],
+          "min": 1,
+          "max": 1,
+          "position": "last",
+          "description": "The one form.",
+          "otherChildren": "refuse",
+          "regions": [
+            {
+              "name": "message",
+              "elements": [
+                "template"
+              ],
+              "min": 0,
+              "max": 2,
+              "position": "first",
+              "description": "What the application says of the form as a whole, mounted by the application above the first section: that it was refused, or that it was saved."
+            },
+            {
+              "name": "section",
+              "elements": [
+                "section"
+              ],
+              "min": 1,
+              "firstHeading": "h2",
+              "description": "A headed group of fields. Its first heading is an h2."
+            },
+            {
+              "name": "actions",
+              "elements": [
+                "div"
+              ],
+              "min": 1,
+              "max": 1,
+              "position": "last",
+              "contains": [
+                {
+                  "element": "button",
+                  "min": 1
+                }
+              ],
+              "description": "The form\u0027s actions, after the last section. At least one is a button."
+            }
+          ]
+        }
+      ],
+      "otherChildren": "refuse",
+      "headings": {
+        "single": "h1",
+        "noSkippedLevels": true
+      },
+      "ownership": [],
+      "refuseInside": [
+        "main",
+        "[data-layout-id]"
+      ],
+      "variants": [],
+      "limits": [
+        "One form per claim.",
+        "Label and control ownership is every page\u0027s rule (FORMA-P021), not this contract\u0027s.",
+        "No behaviour of its own: the form and every control name an event, and what is pending or refused is projected by the application through Limen.",
+        "A field\u0027s own message belongs to the field, not to a region of the form."
+      ],
+      "invariants": [
+        {
+          "id": "FS-S1",
+          "kind": "static",
+          "statement": "The root is a main or a div carrying forma-measure and forma-stack.",
+          "enforcedBy": "FORMA-P061"
+        },
+        {
+          "id": "FS-S2",
+          "kind": "static",
+          "statement": "A title region comes first and holds exactly one h1; the root holds no other h1.",
+          "enforcedBy": "FORMA-P062, FORMA-P064"
+        },
+        {
+          "id": "FS-S3",
+          "kind": "static",
+          "statement": "Exactly one form follows the title, and nothing else is a child of the root.",
+          "enforcedBy": "FORMA-P062, FORMA-P063"
+        },
+        {
+          "id": "FS-S4",
+          "kind": "static",
+          "statement": "The form\u0027s children are sections, each opening with an h2, and then one group of actions holding a button; nothing else.",
+          "enforcedBy": "FORMA-P062, FORMA-P063, FORMA-P064"
+        },
+        {
+          "id": "FS-S5",
+          "kind": "static",
+          "statement": "No second main and no other layout claim sits inside the form page.",
+          "enforcedBy": "FORMA-P066"
+        },
+        {
+          "id": "FS-R1",
+          "kind": "rendered",
+          "statement": "Every control has a visible label that names it, and a label sits above or beside its own control and no other.",
+          "enforcedBy": "tests/browser/strict-form.spec.mjs: accessible names, label position"
+        },
+        {
+          "id": "FS-R2",
+          "kind": "rendered",
+          "statement": "Fields are one column at every width up to the measure; nothing scrolls sideways at 320, 390, 768 and 1280 px.",
+          "enforcedBy": "tests/browser/strict-form.spec.mjs: sideways scroll, control within column"
+        },
+        {
+          "id": "FS-R3",
+          "kind": "rendered",
+          "statement": "Source order, reading order and focus order are the same.",
+          "enforcedBy": "tests/browser/strict-form.spec.mjs: tab order against source order"
+        },
+        {
+          "id": "FS-R4",
+          "kind": "rendered",
+          "statement": "The primary action is distinguishable from the secondary without colour alone.",
+          "enforcedBy": "not yet enforced"
+        }
+      ],
+      "qualification": null,
+      "requalifyWhen": [
+        "this contract changes",
+        "Forma\u0027s major version changes",
+        "a component named in the root or regions changes its markup"
+      ]
+    }
+  ]
 }

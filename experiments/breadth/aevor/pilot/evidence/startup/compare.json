@@ -1,0 +1,3872 @@
+[
+ {
+  "label": "baseline",
+  "view": "320",
+  "screen": "landing",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 830,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 254,
+    "h": 44
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 248,
+    "h": 38
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 254,
+    "h": 50
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 254,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320",
+  "screen": "landing-error",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 890,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 254,
+    "h": 44
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 248,
+    "h": 38
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 254,
+    "h": 50
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 254,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320",
+  "screen": "create",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 414,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 68,
+    "h": 68
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 254,
+    "h": 50
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 254,
+    "h": 50
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 254,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [
+   "\"Back\" (38px) split in a.aevor-button, 288px available"
+  ],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320",
+  "screen": "create-error",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 474,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 68,
+    "h": 68
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 254,
+    "h": 50
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 254,
+    "h": 50
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 254,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [
+   "\"Back\" (38px) split in a.aevor-button, 288px available"
+  ],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320",
+  "screen": "join",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 516,
+  "headings": [
+   "H1 Join Rehearsal table"
+  ],
+  "controls": [
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 254,
+    "h": 50
+   },
+   {
+    "name": "Take a seat",
+    "tag": "BUTTON",
+    "w": 254,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "claimSeat@join-seat-form",
+   "joinName@join-name"
+  ],
+  "ids": [
+   "join-name",
+   "join-seat-form",
+   "join-title",
+   "take-seat"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320",
+  "screen": "problem",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 217,
+  "headings": [
+   "H1 That address is not a table"
+  ],
+  "controls": [
+   {
+    "name": "Go to the start",
+    "tag": "A",
+    "w": 146,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "problem-title"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320",
+  "screen": "loading",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 720,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320",
+  "screen": "start-failed",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 720,
+  "headings": [
+   "H1 The table did not open"
+  ],
+  "controls": [
+   {
+    "name": "Try again",
+    "tag": "BUTTON",
+    "w": 108,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "load-failed-room",
+   "load-failed-room-line",
+   "load-retry"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320",
+  "screen": "fault-stand-in",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 149,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "390",
+  "screen": "landing",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 749,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 324,
+    "h": 44
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 302,
+    "h": 38
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 324,
+    "h": 50
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 324,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "390",
+  "screen": "landing-error",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 809,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 324,
+    "h": 44
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 302,
+    "h": 38
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 324,
+    "h": 50
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 324,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "390",
+  "screen": "create",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 370,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 74,
+    "h": 44
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 324,
+    "h": 50
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 324,
+    "h": 50
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 324,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "390",
+  "screen": "create-error",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 430,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 74,
+    "h": 44
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 324,
+    "h": 50
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 324,
+    "h": 50
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 324,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "390",
+  "screen": "join",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 459,
+  "headings": [
+   "H1 Join Rehearsal table"
+  ],
+  "controls": [
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 324,
+    "h": 50
+   },
+   {
+    "name": "Take a seat",
+    "tag": "BUTTON",
+    "w": 324,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "claimSeat@join-seat-form",
+   "joinName@join-name"
+  ],
+  "ids": [
+   "join-name",
+   "join-seat-form",
+   "join-title",
+   "take-seat"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "390",
+  "screen": "problem",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 193,
+  "headings": [
+   "H1 That address is not a table"
+  ],
+  "controls": [
+   {
+    "name": "Go to the start",
+    "tag": "A",
+    "w": 146,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "problem-title"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "390",
+  "screen": "loading",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 720,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "390",
+  "screen": "start-failed",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 720,
+  "headings": [
+   "H1 The table did not open"
+  ],
+  "controls": [
+   {
+    "name": "Try again",
+    "tag": "BUTTON",
+    "w": 108,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "load-failed-room",
+   "load-failed-room-line",
+   "load-retry"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "390",
+  "screen": "fault-stand-in",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 125,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "768",
+  "screen": "landing",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 680,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 670,
+    "h": 44
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 202,
+    "h": 17
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 670,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "768",
+  "screen": "landing-error",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 716,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 670,
+    "h": 44
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 202,
+    "h": 17
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 670,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "768",
+  "screen": "create",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 370,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 74,
+    "h": 44
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 670,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "768",
+  "screen": "create-error",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 406,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 74,
+    "h": 44
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 670,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "768",
+  "screen": "join",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 438,
+  "headings": [
+   "H1 Join Rehearsal table"
+  ],
+  "controls": [
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Take a seat",
+    "tag": "BUTTON",
+    "w": 670,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "claimSeat@join-seat-form",
+   "joinName@join-name"
+  ],
+  "ids": [
+   "join-name",
+   "join-seat-form",
+   "join-title",
+   "take-seat"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "768",
+  "screen": "problem",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 136,
+  "headings": [
+   "H1 That address is not a table"
+  ],
+  "controls": [
+   {
+    "name": "Go to the start",
+    "tag": "A",
+    "w": 146,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "problem-title"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "768",
+  "screen": "loading",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 720,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "768",
+  "screen": "start-failed",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 720,
+  "headings": [
+   "H1 The table did not open"
+  ],
+  "controls": [
+   {
+    "name": "Try again",
+    "tag": "BUTTON",
+    "w": 108,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "load-failed-room",
+   "load-failed-room-line",
+   "load-retry"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "768",
+  "screen": "fault-stand-in",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 101,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "1280",
+  "screen": "landing",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 680,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 670,
+    "h": 44
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 202,
+    "h": 17
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 670,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "1280",
+  "screen": "landing-error",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 716,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 670,
+    "h": 44
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 202,
+    "h": 17
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 670,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "1280",
+  "screen": "create",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 370,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 74,
+    "h": 44
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 670,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "1280",
+  "screen": "create-error",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 406,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 74,
+    "h": 44
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 670,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "1280",
+  "screen": "join",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 438,
+  "headings": [
+   "H1 Join Rehearsal table"
+  ],
+  "controls": [
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Take a seat",
+    "tag": "BUTTON",
+    "w": 670,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "claimSeat@join-seat-form",
+   "joinName@join-name"
+  ],
+  "ids": [
+   "join-name",
+   "join-seat-form",
+   "join-title",
+   "take-seat"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "1280",
+  "screen": "problem",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 136,
+  "headings": [
+   "H1 That address is not a table"
+  ],
+  "controls": [
+   {
+    "name": "Go to the start",
+    "tag": "A",
+    "w": 146,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "problem-title"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "1280",
+  "screen": "loading",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 720,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "1280",
+  "screen": "start-failed",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 720,
+  "headings": [
+   "H1 The table did not open"
+  ],
+  "controls": [
+   {
+    "name": "Try again",
+    "tag": "BUTTON",
+    "w": 108,
+    "h": 44
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "load-failed-room",
+   "load-failed-room-line",
+   "load-retry"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "1280",
+  "screen": "fault-stand-in",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 101,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320-200",
+  "screen": "landing",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 2659,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 190,
+    "h": 132
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 167,
+    "h": 118
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 190,
+    "h": 98
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 190,
+    "h": 132
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320-200",
+  "screen": "landing-error",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 2923,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 190,
+    "h": 132
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 167,
+    "h": 118
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 190,
+    "h": 98
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 190,
+    "h": 132
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320-200",
+  "screen": "create",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 1760,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 88,
+    "h": 228
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 190,
+    "h": 98
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 190,
+    "h": 98
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 190,
+    "h": 180
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [
+   "\"Create\" (120px) split in h1, 256px available",
+   "\"room\" (99px) split in h1, 256px available",
+   "\"You\" (50px) split in p, 256px available",
+   "\"game\" (74px) split in p, 256px available",
+   "\"master.\" (97px) split in p, 256px available",
+   "\"Back\" (76px) split in a.aevor-button, 256px available"
+  ],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320-200",
+  "screen": "create-error",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 2024,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 88,
+    "h": 228
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 190,
+    "h": 98
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 190,
+    "h": 98
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 190,
+    "h": 180
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [
+   "\"Create\" (120px) split in h1, 256px available",
+   "\"room\" (99px) split in h1, 256px available",
+   "\"You\" (50px) split in p, 256px available",
+   "\"game\" (74px) split in p, 256px available",
+   "\"master.\" (97px) split in p, 256px available",
+   "\"Back\" (76px) split in a.aevor-button, 256px available"
+  ],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320-200",
+  "screen": "join",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 1649,
+  "headings": [
+   "H1 Join Rehearsal table"
+  ],
+  "controls": [
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 190,
+    "h": 98
+   },
+   {
+    "name": "Take a seat",
+    "tag": "BUTTON",
+    "w": 190,
+    "h": 132
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "claimSeat@join-seat-form",
+   "joinName@join-name"
+  ],
+  "ids": [
+   "join-name",
+   "join-seat-form",
+   "join-title",
+   "take-seat"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320-200",
+  "screen": "problem",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 851,
+  "headings": [
+   "H1 That address is not a table"
+  ],
+  "controls": [
+   {
+    "name": "Go to the start",
+    "tag": "A",
+    "w": 190,
+    "h": 180
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "problem-title"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320-200",
+  "screen": "loading",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": true,
+  "height": 720,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [],
+  "split": [],
+  "escapes": [
+   "div.aevor-loading__bar reaches 64px past the frame"
+  ],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320-200",
+  "screen": "start-failed",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 1170,
+  "headings": [
+   "H1 The table did not open"
+  ],
+  "controls": [
+   {
+    "name": "Try again",
+    "tag": "BUTTON",
+    "w": 212,
+    "h": 88
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "load-failed-room",
+   "load-failed-room-line",
+   "load-retry"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "baseline",
+  "view": "320-200",
+  "screen": "fault-stand-in",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 628,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320",
+  "screen": "landing",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 911,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 143,
+    "h": 47
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 194,
+    "h": 44
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 230,
+    "h": 50
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 125,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320",
+  "screen": "landing-error",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 972,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 143,
+    "h": 47
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 194,
+    "h": 44
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 230,
+    "h": 50
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 125,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320",
+  "screen": "create",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 499,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 73,
+    "h": 47
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 230,
+    "h": 50
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 230,
+    "h": 50
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 160,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320",
+  "screen": "create-error",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 567,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 73,
+    "h": 47
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 230,
+    "h": 50
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 230,
+    "h": 50
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 160,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320",
+  "screen": "join",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 550,
+  "headings": [
+   "H1 Join Rehearsal table"
+  ],
+  "controls": [
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 230,
+    "h": 50
+   },
+   {
+    "name": "Take a seat",
+    "tag": "BUTTON",
+    "w": 122,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "claimSeat@join-seat-form",
+   "joinName@join-name"
+  ],
+  "ids": [
+   "join-name",
+   "join-name-hint",
+   "join-seat-form",
+   "join-title",
+   "take-seat"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320",
+  "screen": "problem",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 276,
+  "headings": [
+   "H1 That address is not a table"
+  ],
+  "controls": [
+   {
+    "name": "Go to the start",
+    "tag": "A",
+    "w": 145,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "problem-title"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320",
+  "screen": "loading",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 900,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320",
+  "screen": "start-failed",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 900,
+  "headings": [
+   "H1 The table did not open"
+  ],
+  "controls": [
+   {
+    "name": "Try again",
+    "tag": "BUTTON",
+    "w": 107,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "load-failed-room",
+   "load-failed-room-line",
+   "load-retry"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320",
+  "screen": "fault-stand-in",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 228,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "fault-message",
+   "fault-title"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "390",
+  "screen": "landing",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 866,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 143,
+    "h": 47
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 270,
+    "h": 44
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 276,
+    "h": 50
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 125,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "390",
+  "screen": "landing-error",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 924,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 143,
+    "h": 47
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 270,
+    "h": 44
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 276,
+    "h": 50
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 125,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "390",
+  "screen": "create",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 475,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 73,
+    "h": 47
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 276,
+    "h": 50
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 276,
+    "h": 50
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 160,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "390",
+  "screen": "create-error",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 541,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 73,
+    "h": 47
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 276,
+    "h": 50
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 276,
+    "h": 50
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 160,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "390",
+  "screen": "join",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 523,
+  "headings": [
+   "H1 Join Rehearsal table"
+  ],
+  "controls": [
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 276,
+    "h": 50
+   },
+   {
+    "name": "Take a seat",
+    "tag": "BUTTON",
+    "w": 122,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "claimSeat@join-seat-form",
+   "joinName@join-name"
+  ],
+  "ids": [
+   "join-name",
+   "join-name-hint",
+   "join-seat-form",
+   "join-title",
+   "take-seat"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "390",
+  "screen": "problem",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 252,
+  "headings": [
+   "H1 That address is not a table"
+  ],
+  "controls": [
+   {
+    "name": "Go to the start",
+    "tag": "A",
+    "w": 145,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "problem-title"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "390",
+  "screen": "loading",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 900,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "390",
+  "screen": "start-failed",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 900,
+  "headings": [
+   "H1 The table did not open"
+  ],
+  "controls": [
+   {
+    "name": "Try again",
+    "tag": "BUTTON",
+    "w": 107,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "load-failed-room",
+   "load-failed-room-line",
+   "load-retry"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "390",
+  "screen": "fault-stand-in",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 164,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "fault-message",
+   "fault-title"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "768",
+  "screen": "landing",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 758,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 143,
+    "h": 47
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 231,
+    "h": 20
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 625,
+    "h": 50
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 125,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "768",
+  "screen": "landing-error",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 795,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 143,
+    "h": 47
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 231,
+    "h": 20
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 625,
+    "h": 50
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 125,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "768",
+  "screen": "create",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 398,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 73,
+    "h": 47
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 625,
+    "h": 50
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 625,
+    "h": 50
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 160,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "768",
+  "screen": "create-error",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 443,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 73,
+    "h": 47
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 625,
+    "h": 50
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 625,
+    "h": 50
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 160,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "768",
+  "screen": "join",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 468,
+  "headings": [
+   "H1 Join Rehearsal table"
+  ],
+  "controls": [
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 625,
+    "h": 50
+   },
+   {
+    "name": "Take a seat",
+    "tag": "BUTTON",
+    "w": 122,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "claimSeat@join-seat-form",
+   "joinName@join-name"
+  ],
+  "ids": [
+   "join-name",
+   "join-name-hint",
+   "join-seat-form",
+   "join-title",
+   "take-seat"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "768",
+  "screen": "problem",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 253,
+  "headings": [
+   "H1 That address is not a table"
+  ],
+  "controls": [
+   {
+    "name": "Go to the start",
+    "tag": "A",
+    "w": 145,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "problem-title"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "768",
+  "screen": "loading",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 900,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "768",
+  "screen": "start-failed",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 900,
+  "headings": [
+   "H1 The table did not open"
+  ],
+  "controls": [
+   {
+    "name": "Try again",
+    "tag": "BUTTON",
+    "w": 107,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "load-failed-room",
+   "load-failed-room-line",
+   "load-retry"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "768",
+  "screen": "fault-stand-in",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 140,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "fault-message",
+   "fault-title"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "1280",
+  "screen": "landing",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 758,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 143,
+    "h": 47
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 231,
+    "h": 20
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 125,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "1280",
+  "screen": "landing-error",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 795,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 143,
+    "h": 47
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 231,
+    "h": 20
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 125,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "1280",
+  "screen": "create",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 398,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 73,
+    "h": 47
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 160,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "1280",
+  "screen": "create-error",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 443,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 73,
+    "h": 47
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 160,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "1280",
+  "screen": "join",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 468,
+  "headings": [
+   "H1 Join Rehearsal table"
+  ],
+  "controls": [
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 670,
+    "h": 50
+   },
+   {
+    "name": "Take a seat",
+    "tag": "BUTTON",
+    "w": 122,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "claimSeat@join-seat-form",
+   "joinName@join-name"
+  ],
+  "ids": [
+   "join-name",
+   "join-name-hint",
+   "join-seat-form",
+   "join-title",
+   "take-seat"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "1280",
+  "screen": "problem",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 290,
+  "headings": [
+   "H1 That address is not a table"
+  ],
+  "controls": [
+   {
+    "name": "Go to the start",
+    "tag": "A",
+    "w": 145,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "problem-title"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "1280",
+  "screen": "loading",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 900,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "1280",
+  "screen": "start-failed",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 900,
+  "headings": [
+   "H1 The table did not open"
+  ],
+  "controls": [
+   {
+    "name": "Try again",
+    "tag": "BUTTON",
+    "w": 107,
+    "h": 47
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "load-failed-room",
+   "load-failed-room-line",
+   "load-retry"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "1280",
+  "screen": "fault-stand-in",
+  "rootFont": 16,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 140,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "fault-message",
+   "fault-title"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320-200",
+  "screen": "landing",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 2981,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 166,
+    "h": 188
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 161,
+    "h": 135
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 166,
+    "h": 98
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 166,
+    "h": 140
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320-200",
+  "screen": "landing-error",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 3254,
+  "headings": [
+   "H1 Aevor Virtual",
+   "H2 Run a table",
+   "H2 Join a table"
+  ],
+  "controls": [
+   {
+    "name": "Create a room",
+    "tag": "A",
+    "w": 166,
+    "h": 188
+   },
+   {
+    "name": "Practice at a table of your own",
+    "tag": "A",
+    "w": 161,
+    "h": 135
+   },
+   {
+    "name": "Room code from your invitation",
+    "tag": "INPUT",
+    "w": 166,
+    "h": 98
+   },
+   {
+    "name": "Join a room",
+    "tag": "BUTTON",
+    "w": 166,
+    "h": 140
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "joinCode@join-code",
+   "openJoin@join-form"
+  ],
+  "ids": [
+   "create-link",
+   "join-code",
+   "join-form",
+   "landing-title",
+   "practice-link",
+   "route-create",
+   "route-join"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320-200",
+  "screen": "create",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 1297,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 143,
+    "h": 92
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 170,
+    "h": 98
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 170,
+    "h": 98
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 170,
+    "h": 188
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320-200",
+  "screen": "create-error",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 1620,
+  "headings": [
+   "H1 Create a room"
+  ],
+  "controls": [
+   {
+    "name": "Back",
+    "tag": "A",
+    "w": 143,
+    "h": 92
+   },
+   {
+    "name": "Session name",
+    "tag": "INPUT",
+    "w": 170,
+    "h": 98
+   },
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 170,
+    "h": 98
+   },
+   {
+    "name": "Create the room",
+    "tag": "BUTTON",
+    "w": 170,
+    "h": 188
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "createRoom@create-form",
+   "gmName@gm-name",
+   "sessionName@session-name"
+  ],
+  "ids": [
+   "create-form",
+   "create-submit",
+   "create-title",
+   "gm-name",
+   "gm-name-hint",
+   "session-name"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320-200",
+  "screen": "join",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 1631,
+  "headings": [
+   "H1 Join Rehearsal table"
+  ],
+  "controls": [
+   {
+    "name": "Your display name",
+    "tag": "INPUT",
+    "w": 166,
+    "h": 98
+   },
+   {
+    "name": "Take a seat",
+    "tag": "BUTTON",
+    "w": 166,
+    "h": 140
+   }
+  ],
+  "smallTargets": [],
+  "events": [
+   "claimSeat@join-seat-form",
+   "joinName@join-name"
+  ],
+  "ids": [
+   "join-name",
+   "join-name-hint",
+   "join-seat-form",
+   "join-title",
+   "take-seat"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320-200",
+  "screen": "problem",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 1182,
+  "headings": [
+   "H1 That address is not a table"
+  ],
+  "controls": [
+   {
+    "name": "Go to the start",
+    "tag": "A",
+    "w": 140,
+    "h": 236
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "problem-title"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320-200",
+  "screen": "loading",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 900,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320-200",
+  "screen": "start-failed",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 1598,
+  "headings": [
+   "H1 The table did not open"
+  ],
+  "controls": [
+   {
+    "name": "Try again",
+    "tag": "BUTTON",
+    "w": 187,
+    "h": 140
+   }
+  ],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "load-failed-room",
+   "load-failed-room-line",
+   "load-retry"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ },
+ {
+  "label": "candidate",
+  "view": "320-200",
+  "screen": "fault-stand-in",
+  "rootFont": 32,
+  "errors": [],
+  "axe": [],
+  "sidewaysScroll": false,
+  "height": 702,
+  "headings": [],
+  "controls": [],
+  "smallTargets": [],
+  "events": [],
+  "ids": [
+   "fault-message",
+   "fault-title"
+  ],
+  "split": [],
+  "escapes": [],
+  "clipped": [],
+  "contrast": [],
+  "movingUnderReducedMotion": []
+ }
+]

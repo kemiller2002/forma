@@ -1,0 +1,22 @@
+{
+  "summary": "",
+  "query": "",
+  "status": "All",
+  "noSelection": true,
+  "selectionSummary": "No members selected",
+  "allSelected": false,
+  "sortName": "ascending",
+  "sortRole": "none",
+  "sortStatus": "none",
+  "sortActive": "none",
+  "pageSummary": "",
+  "firstPage": true,
+  "lastPage": true,
+  "loading": true,
+  "failed": false,
+  "failureMessage": "",
+  "empty": false,
+  "ready": false,
+  "announcement": "",
+  "members": []
+}

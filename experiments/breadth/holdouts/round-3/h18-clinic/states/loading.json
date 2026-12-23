@@ -1,0 +1,60 @@
+{
+  "dayLabel": "Tuesday 12 May 2026",
+  "daySummary": "",
+  "isToday": true,
+  "clinicians": [
+    {
+      "clId": "all",
+      "clLabel": "All clinicians",
+      "clSelected": true
+    },
+    {
+      "clId": "patel",
+      "clLabel": "Dr Patel",
+      "clSelected": false
+    },
+    {
+      "clId": "osei",
+      "clLabel": "Nurse Osei",
+      "clSelected": false
+    }
+  ],
+  "loading": true,
+  "ready": false,
+  "dayEmpty": false,
+  "appointments": [],
+  "patient": "",
+  "kinds": [
+    {
+      "kdId": "",
+      "kdLabel": "Choose a type",
+      "kdSelected": true
+    },
+    {
+      "kdId": "review",
+      "kdLabel": "Review (20 minutes)",
+      "kdSelected": false
+    },
+    {
+      "kdId": "blood",
+      "kdLabel": "Blood test (15 minutes)",
+      "kdSelected": false
+    },
+    {
+      "kdId": "new",
+      "kdLabel": "New patient (40 minutes)",
+      "kdSelected": false
+    }
+  ],
+  "earliest": "",
+  "latest": "",
+  "windowInvalid": false,
+  "windowError": "",
+  "searched": false,
+  "slotsFound": false,
+  "noSlots": false,
+  "slotsSummary": "",
+  "slots": [],
+  "cannotBook": true,
+  "announcement": ""
+}

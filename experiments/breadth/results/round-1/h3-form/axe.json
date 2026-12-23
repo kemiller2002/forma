@@ -1,0 +1,62 @@
+[
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//states/details-clean.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//states/details-clean.json",
+    "width": 1280,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//states/details-errors.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//states/details-errors.json",
+    "width": 1280,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//states/equipment-delivery.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//states/equipment-delivery.json",
+    "width": 1280,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//states/review-submitting.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//states/review-submitting.json",
+    "width": 1280,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//states/review.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//states/review.json",
+    "width": 1280,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//states/submitted.json",
+    "width": 320,
+    "violations": []
+  },
+  {
+    "file": "/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//index.html@/tmp/claude-0/s/439161133636/scratchpad/holdout/h3-form//states/submitted.json",
+    "width": 1280,
+    "violations": []
+  }
+]

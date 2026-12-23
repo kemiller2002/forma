@@ -53,6 +53,32 @@
     text-underline-offset: 0.18em;
   }
 
+  /* The hidden attribute always hides. A component's own display value
+     (grid, flex) would otherwise override the browser's rule for it, and a
+     form, list or layout bound to a hidden state would stay on screen.
+     hidden="until-found" keeps its own behaviour. */
+  [hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+
+  /* A list that is only a layout carries role="list" and shows no markers.
+     The role keeps the list semantics that removing the markers drops in
+     some browsers. */
+  :where(ul, ol):where(.forma-stack, .forma-cluster, .forma-grid, .forma-responsive-grid, .forma-priority-stack, .forma-mosaic, .forma-switcher)[role="list"] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A scrolling region is the containing block of what it holds. Without
+     this, absolutely positioned content inside it (visually hidden text in a
+     table cell) is laid out against the page and widens the page by the
+     region's scrollable width. Zero specificity: a component that positions
+     itself keeps its own value. */
+  :where(
+    .forma-table-region, .forma-bounded-overflow, .forma-data-grid, .forma-comparison-grid, .forma-lane-board,
+    .forma-tabs__list, .forma-master-detail__master, .forma-flyout__body, .forma-code, .forma-doc__aside,
+    .forma-semantic-differential__scale, .forma-spatial-canvas__viewport, .forma-character-grid__viewport, .forma-diagram__viewport
+  ) { position: relative; }
+
   :where(button, input, select, textarea) {
     max-inline-size: 100%;
     font: inherit;
@@ -309,6 +335,10 @@
     max-inline-size: 100%;
   }
 
+  /* A native control is never wider than its container: a select otherwise
+     takes the width of its longest option (round-4 holdout H33). */
+  :where(select, input, textarea) { max-inline-size: 100%; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       scroll-behavior: auto !important;
@@ -432,6 +462,20 @@
     padding: var(--forma-density-cell-block) var(--forma-density-cell-inline);
     vertical-align: middle;
   }
+  /*
+   * Regions. A layout slot is a query container named forma-region, so a component placed in it can respond to
+   * the column it actually has and not to the viewport. Every `@media (width < N)` block in Forma's component
+   * styles has a generated `@container forma-region (width < N)` twin (tools/region-queries.mjs), so a component
+   * in a narrow cell of a wide page stacks exactly as it does on a narrow screen. A slot's own inline size never
+   * depends on its content: each of these gets its width from a track or a flex basis.
+   * A rule inside a twin is judged against the nearest region. A component whose own slot is a region must
+   * therefore not style what is inside that slot from a width rule: it sets a custom property on the slot (which
+   * is judged against the outer region, like the component itself) and the inner element reads it. See the
+   * master-detail back link.
+   */
+  :where(.forma-grid, .forma-responsive-grid, .forma-mosaic, .forma-dashboard-grid, .forma-sidebar, .forma-split-pane, .forma-focus-stage, .forma-rail) > :where(:not(.forma-component-tag)),
+  :where(.forma-grid, .forma-responsive-grid, .forma-mosaic, .forma-dashboard-grid, .forma-sidebar, .forma-split-pane, .forma-focus-stage, .forma-rail) > :where(.forma-component-tag) > *,
+  :where(.forma-app-shell__main, .forma-workspace-shell__primary, .forma-workspace-shell__inspector, .forma-navigation-shell__content, .forma-master-detail__detail, .forma-container) { container: forma-region / inline-size; }
   @media (width < 48rem) { .forma-rail, .forma-rail[data-side="end"], .forma-focus-stage { grid-template-columns: minmax(0, 1fr); } .forma-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); } .forma-span-2 { grid-column: 1 / -1; } }
   @media (width < 30rem) { .forma-mosaic { grid-template-columns: minmax(0, 1fr); } .forma-mosaic > [data-span="2"], .forma-mosaic > [data-span="full"] { grid-column: auto; } .forma-responsive-grid { --forma-responsive-grid-min: 100%; } .forma-priority-stack { --forma-priority-min: 100%; } }
 

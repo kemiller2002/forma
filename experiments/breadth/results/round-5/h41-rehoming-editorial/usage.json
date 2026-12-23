@@ -1,0 +1,55 @@
+{
+  "bytes": 6753,
+  "elements": 108,
+  "blocks": {
+    "forma-actions": 4,
+    "forma-eyebrow": 1,
+    "forma-field": 6,
+    "forma-form": 1,
+    "forma-frame": 2,
+    "forma-index": 6,
+    "forma-key-value-list": 1,
+    "forma-lead": 2,
+    "forma-measure": 1,
+    "forma-metric-card": 3,
+    "forma-prose": 2,
+    "forma-rail": 1,
+    "forma-section": 5,
+    "forma-segment": 1,
+    "forma-segmented": 1,
+    "forma-sidebar": 3,
+    "forma-site": 2,
+    "forma-skip-link": 1,
+    "forma-stack": 2,
+    "forma-status-lozenge": 2,
+    "forma-validation-message": 2,
+    "forma-visually-hidden": 3
+  },
+  "unregisteredClasses": {},
+  "formaAttributes": {
+    "data-forma-brand": 1,
+    "data-forma-theme": 1,
+    "data-forma-variant": 4
+  },
+  "inlineStyles": [
+    "--forma-rail-space: var(--forma-primitive-spacing-7)",
+    "--forma-sidebar-space: var(--forma-primitive-spacing-7)",
+    "--forma-frame-ratio: 3 / 2"
+  ],
+  "styleElements": 0,
+  "scriptElements": 0,
+  "limen": {
+    "data-bind-alt": 1,
+    "data-bind-aria-invalid": 1,
+    "data-bind-checked": 1,
+    "data-bind-data-state": 2,
+    "data-bind-hidden": 1,
+    "data-bind-src": 1,
+    "data-bind-value": 3,
+    "data-each": 2,
+    "data-event": 6,
+    "data-if": 5,
+    "data-key": 2,
+    "data-text": 27
+  }
+}

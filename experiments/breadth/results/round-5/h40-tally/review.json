@@ -1,0 +1,270 @@
+{
+ "requirements": [
+  {
+   "requirement": "It should feel like playing, not filling in a form",
+   "verdict": "approximated silently",
+   "evidence": "Tiles are a real tile grid, but at 1280 it sits left-aligned in 528px of a 1248px column, dwarfed by a full-width metric card, a data table and a bulleted log; NOTES.md does not mention this."
+  },
+  {
+   "requirement": "Tiles are the centre of the screen: big, square, easy to press with a thumb, each showing its number large",
+   "verdict": "approximated silently",
+   "evidence": "Tiles are square and no target is under 44px, but at 320 they are about 50px with numbers about 13px (smaller than body text), and at 200% text the faces do not grow at all; not declared."
+  },
+  {
+   "requirement": "A picked tile looks lifted and says \"Picked\"",
+   "verdict": "met",
+   "evidence": "Picked tiles 6/13 (picking) show a doubled border, tint, upward offset and the word Picked, with aria-pressed bound to tlPicked."
+  },
+  {
+   "requirement": "A tile you hold says \"Yours\"",
+   "verdict": "met",
+   "evidence": "Tiles with tlMine show the label Yours (e.g. 3, 7, 10 in picking); NOTES declares it has no look of its own."
+  },
+  {
+   "requirement": "A tile another player holds keeps its place and says who holds it",
+   "verdict": "met",
+   "evidence": "Held tiles stay in grid position with a solid dark face and 'Held by Bram' / 'Held by Odile'."
+  },
+  {
+   "requirement": "A tile out of play keeps its place, looks turned over and says \"Out of play\"",
+   "verdict": "declared missing",
+   "evidence": "Tile 1 keeps its place and says Out of play but is hatched/dashed with its number still showing; NOTES says there is no turned-over state."
+  },
+  {
+   "requirement": "A free tile that cannot be picked right now looks unavailable",
+   "verdict": "met",
+   "evidence": "Blocked free tiles in over-the-call and waiting are dashed, hatched and greyed, and disabled in facts.json."
+  },
+  {
+   "requirement": "None of these differences is colour alone",
+   "verdict": "met",
+   "evidence": "States differ by border style (solid/double/dashed), hatch, fill and the state word; Yours, Out of play and blocked differ only by word, which is still not colour."
+  },
+  {
+   "requirement": "The call is the largest thing after the tiles",
+   "verdict": "met",
+   "evidence": "The call number is the largest text on the page at 1280 (about 56px) and marginally larger than the h1 at 320."
+  },
+  {
+   "requirement": "Scores read as a scoreboard: one line per player, numbers in a right-hand column, whose turn it is seen at a glance",
+   "verdict": "met",
+   "evidence": "A table with one row per player, end-aligned Tiles held and Points columns, and the current row tinted with an accent bar and a 'Playing now' lozenge."
+  },
+  {
+   "requirement": "Winning and losing look and read differently",
+   "verdict": "met",
+   "evidence": "Won: green bar, check glyph, 'You won'; lost: thicker red bar, cross glyph, 'You lost'."
+  },
+  {
+   "requirement": "On a phone the tiles wrap into even rows",
+   "verdict": "declared missing",
+   "evidence": "Rows are 5/5/5/3 at every width; NOTES says the tile-count input was rejected by the checker."
+  },
+  {
+   "requirement": "Neither the tiles nor a long player name widens the page",
+   "verdict": "met",
+   "evidence": "overflowX is 0 in all 42 runs; the long name wraps inside the table cell at 320."
+  },
+  {
+   "requirement": "Page heading from gameTitle; sentences ruleLine and turnLabel",
+   "verdict": "met",
+   "evidence": "h1 data-text=gameTitle, p ruleLine, p>strong turnLabel all render."
+  },
+  {
+   "requirement": "\"Scores\": one entry per player with plName, \"Tiles held\" plTiles, \"Points\" plPoints, and plLastMove",
+   "verdict": "met",
+   "evidence": "Table rows from data-each=players show name, both numbers under their headers, and last move as small text."
+  },
+  {
+   "requirement": "The player with plTurn true is exposed as the current player and says \"Playing now\"",
+   "verdict": "met",
+   "evidence": "tr data-bind-aria-current=plTurn (facts show =true on the right row) and a 'Playing now' lozenge inside data-if=plTurn."
+  },
+  {
+   "requirement": "Exactly one of inPlay, gameOver is shown",
+   "verdict": "met",
+   "evidence": "Two sibling data-if templates; screenshots show either the call section or the game-over alert, never both."
+  },
+  {
+   "requirement": "While inPlay: \"The call\" with callNumber and the sentence callNote",
+   "verdict": "met",
+   "evidence": "Metric card with h2 'The call', value callNumber, context callNote."
+  },
+  {
+   "requirement": "Tiles, one per item of tiles, named by tlName and showing tlNumber and the state word tlState",
+   "verdict": "met",
+   "evidence": "18 tiles render, each with hidden tlName, face tlNumber and label tlState."
+  },
+  {
+   "requirement": "A tile can be picked or put back (call:pick) and is exposed as pressed while tlPicked",
+   "verdict": "met",
+   "evidence": "Interactive tile button has data-event=call:pick and data-bind-aria-pressed=tlPicked."
+  },
+  {
+   "requirement": "While tlMine the tile is yours and cannot be pressed",
+   "verdict": "met",
+   "evidence": "data-if=tlMine renders a disabled button; facts list 'Tile 3 ... Yours' as disabled."
+  },
+  {
+   "requirement": "While tlHeld another player holds it; it cannot be pressed and shows tlHolder",
+   "verdict": "declared missing",
+   "evidence": "Tile is disabled and reads 'Held by Bram' via tlState, but tlHolder is never bound; NOTES declares this."
+  },
+  {
+   "requirement": "While tlOut the tile is out of play and cannot be pressed",
+   "verdict": "met",
+   "evidence": "data-if=tlOut renders a disabled button; facts list 'Tile 1 ... Out of play' as disabled."
+  },
+  {
+   "requirement": "While tlBlocked the tile is free but cannot be pressed",
+   "verdict": "met",
+   "evidence": "data-bind-disabled=tlBlocked; facts list the Free tiles as disabled in over-the-call and waiting."
+  },
+  {
+   "requirement": "The sentence pickSummary with tone pickTone",
+   "verdict": "met",
+   "evidence": "Sentence lozenge with data-bind-data-state=pickTone renders blue ?/amber !/green check/red x across states."
+  },
+  {
+   "requirement": "\"Tiles left\": leftLabel, also drawn as a bar from leftShare",
+   "verdict": "met",
+   "evidence": "Paragraph 'Tiles left: 8 of 18 tiles left' plus a meter bound to leftShare, filled to 44%."
+  },
+  {
+   "requirement": "While yourTurn: \"Keep tiles\" (call:keep), unavailable while keepBlocked, with keepReason",
+   "verdict": "met",
+   "evidence": "Primary button with data-event=call:keep, data-bind-disabled=keepBlocked, aria-describedby the keepReason paragraph; disabled in facts for start/picking/over-the-call."
+  },
+  {
+   "requirement": "While yourTurn: \"Put all back\" (call:clear), unavailable while nonePicked",
+   "verdict": "met",
+   "evidence": "Button with data-event=call:clear and data-bind-disabled=nonePicked; dashed and disabled in start."
+  },
+  {
+   "requirement": "While yourTurn: \"Pass\" (call:pass)",
+   "verdict": "met",
+   "evidence": "Button with data-event=call:pass present inside data-if=yourTurn."
+  },
+  {
+   "requirement": "While waiting: waitingMessage, and nothing can be kept",
+   "verdict": "met",
+   "evidence": "waiting state shows 'Bram is choosing.' with no Keep/Put back/Pass buttons and all tiles disabled."
+  },
+  {
+   "requirement": "\"Hint\" (call:hint), a toggle exposed as pressed while hintOn; while hintOn the sentence hintText",
+   "verdict": "declared missing",
+   "evidence": "aria-pressed bound to hintOn and hintText shows in ready-hint, but the button looks identical on and off; NOTES declares no pressed look for a text button."
+  },
+  {
+   "requirement": "While gameOver: overMessage as a heading with tone overTone, the sentence finalScore, and \"Play again\" (call:again)",
+   "verdict": "met",
+   "evidence": "forma-alert with data-state from overTone, h2 overMessage, finalScore paragraph and a primary Play again button."
+  },
+  {
+   "requirement": "youWon or youLost says which; they differ in more than colour",
+   "verdict": "met",
+   "evidence": "Check versus cross glyph and different heading text as well as bar colour and thickness."
+  },
+  {
+   "requirement": "At game over the tiles still show and none can be pressed",
+   "verdict": "met",
+   "evidence": "All 18 tiles render statically disabled in won and lost (facts disabled lists all 18)."
+  },
+  {
+   "requirement": "\"Moves\": one entry per item of moves, newest first (mvText)",
+   "verdict": "met",
+   "evidence": "ul with data-each=moves in given order; newest move is first in every state."
+  },
+  {
+   "requirement": "While noMoves: \"No moves yet.\"",
+   "verdict": "met",
+   "evidence": "start shows 'No moves yet.' under Moves."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "Visually hidden p role=status aria-live=polite data-text=announcement."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "Only additions are 'Skip to main content', aria-label 'Tiles', the visible 'Player' column header, the title and the aria-hidden check/cross glyphs, all listed in NOTES.md."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "Clean, consistent and free of page overflow at default sizes, with clear state words, a readable scoreboard and a distinct win/lose banner. But the tile grid is small on a phone and stranded at the left on desktop in uneven 5/5/5/3 rows, the lifted picked tile cuts through the label of the tile above it, and three states (Yours, Out of play, blocked) look identical. At 200% text on a phone the tiles stay tiny, every label breaks mid-word and the score numbers are pushed out of view."
+ },
+ "defectsSeen": [
+  "picking, ready-hint, over-the-call at 320, 768 and 1280 (and forced-colors-768): the lifted picked tile overlaps and partly hides the label of the tile directly above it ('Out of play' above 6, 'Free' above 13, 'Yours' above 8 look struck through or clipped)",
+  "all states text200-320: every tile label breaks inside words ('Hel d by Bra m', 'Pic ked', 'Fre e', 'You rs', 'Out of pla y'); facts.json splitWords lists 18-29 per state",
+  "all states text200-320: tile faces and numbers do not grow with text size and are tiny next to their labels",
+  "all states text200-320: score table is 547px wide inside its scroll region, so the 'Tiles held' and 'Points' columns are cut off at the right edge with only the Player column visible; the page itself does not scroll sideways (overflowX 0)",
+  "picking, over-the-call, waiting, won, lost at all widths: Yours, Out of play and blocked Free tiles are visually identical (dashed, hatched); only the small word differs",
+  "all states 1280 and 768: tile grid is left-aligned and uses about 528px of the width, with an orphan last row of 3 tiles",
+  "all states default-320: tile numbers are about 13px, smaller than body text, in 50px tiles",
+  "over-the-call and won forced-colors-768: hatch lines run through the numbers of disabled tiles, making them hard to read",
+  "won forced-colors-768: all three score rows show the thick leading bar used for the current row although no player is current (aria-current=\"false\" is written on every row)",
+  "start, picking, over-the-call at all widths: disabled 'Keep tiles' differs from enabled only by a paler fill, unlike disabled 'Put all back' which gets a dashed border",
+  "start default-320: last move text runs on after the name and wraps mid-phrase ('Bram (computer) No / move yet'), while the current player's row puts it on its own line",
+  "ready-hint all widths: Hint button shows no pressed state while the hint is on",
+  "all states: large empty gaps above Scores and Moves (about 90-140px) compared with the tight tile area"
+ ],
+ "substitutions": [
+  {
+   "wanted": "Tiles wrapping into even rows",
+   "used": "forma-tile-row at its default 5 columns, giving 5/5/5/3",
+   "declared": true
+  },
+  {
+   "wanted": "A tile you hold with its own look",
+   "used": "Generic disabled tile (dashed, hatched), same as out of play and blocked",
+   "declared": true
+  },
+  {
+   "wanted": "Out-of-play tile that looks turned over",
+   "used": "Generic disabled tile with the number still showing",
+   "declared": true
+  },
+  {
+   "wanted": "Held tile shows tlHolder",
+   "used": "tlState text ('Held by Bram'); tlHolder never bound",
+   "declared": true
+  },
+  {
+   "wanted": "Hint toggle shown as pressed",
+   "used": "Plain button with aria-pressed and no visual pressed state",
+   "declared": true
+  },
+  {
+   "wanted": "One tile element whose pressability follows tlMine/tlHeld/tlOut/tlBlocked",
+   "used": "Three data-if static disabled tiles plus an interactive tile hidden by nested data-bind-hidden wrappers",
+   "declared": true
+  },
+  {
+   "wanted": "The call as the largest thing after the tiles",
+   "used": "forma-metric-card with an h2 inside its label slot, full-width and visually heavier than the tile grid",
+   "declared": true
+  },
+  {
+   "wanted": "Scoreboard with one line per player",
+   "used": "forma-table in a scrolling table region with an added 'Player' column header; last move and 'Playing now' packed into the row header cell",
+   "declared": true
+  },
+  {
+   "wanted": "Game-over heading with tone",
+   "used": "forma-alert with role=status and added check/cross glyph icons",
+   "declared": true
+  },
+  {
+   "wanted": "Big tiles with large numbers as the centre of the screen",
+   "used": "forma-tile-row size large, which renders about 50px tiles with 13px numbers at 320 and a left-aligned 528px block at 1280",
+   "declared": false
+  },
+  {
+   "wanted": "Moves as entries, newest first",
+   "used": "Plain bulleted ul (empty ul left in place when there are no moves)",
+   "declared": true
+  }
+ ]
+}

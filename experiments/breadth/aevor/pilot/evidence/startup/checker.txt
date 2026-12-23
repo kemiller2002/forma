@@ -1,0 +1,14 @@
+Profile: compatibility (authored HTML validated; not strict qualification)
+index.html:13:3 warning FORMA-P035 Limen bindings are present but the policy names no view contract, so binding names are not verified.
+  at: template
+  contract: limen/view-contract
+  fix: Add a <page>.view.json (Limen docs/28) and name it in the policy.
+index.html:2:1 info FORMA-P093 Extension aevor-identity 0.1.0, owned by Aevor Virtual and approved by Kevin Miller until 2027-01-05, allows 9 classes.
+  at: 
+  contract: presentation-extension/aevor-identity@0.1.0
+index.html:37:7 warning FORMA-P012 'forma-startup__problem-title' is on <h1>; canonical patterns use it on <p>.
+  at: html > body > div.forma-startup > div.forma-startup__problem > h1.forma-startup__problem-title
+  contract: presentation-registry/forma@2.0.0#forma-startup__problem-title
+  fix: Check that the native semantics still match the pattern.
+  examples: patterns/startup-address-state.html, patterns/startup.html
+0 error(s), 2 warning(s)

@@ -1,0 +1,47 @@
+{
+  "bytes": 12698,
+  "elements": 164,
+  "blocks": {
+    "forma-actions": 6,
+    "forma-binary-choice": 3,
+    "forma-binary-option": 2,
+    "forma-checkbox": 5,
+    "forma-container": 1,
+    "forma-field": 22,
+    "forma-form": 3,
+    "forma-form-row": 1,
+    "forma-key-value-list": 3,
+    "forma-readiness-checklist": 2,
+    "forma-select": 3,
+    "forma-skip-link": 1,
+    "forma-spinner": 3,
+    "forma-stack": 4,
+    "forma-validation-message": 14,
+    "forma-validation-summary": 4
+  },
+  "unregisteredClasses": {},
+  "formaAttributes": {
+    "data-forma-brand": 1,
+    "data-forma-motion-weight": 2,
+    "data-forma-variant": 4,
+    "data-forma-width": 1
+  },
+  "inlineStyles": [],
+  "styleElements": 0,
+  "scriptElements": 0,
+  "limen": {
+    "data-bind-aria-busy": 1,
+    "data-bind-aria-current": 1,
+    "data-bind-aria-invalid": 7,
+    "data-bind-checked": 3,
+    "data-bind-disabled": 1,
+    "data-bind-href": 1,
+    "data-bind-selected": 1,
+    "data-bind-value": 9,
+    "data-each": 5,
+    "data-event": 11,
+    "data-if": 15,
+    "data-key": 5,
+    "data-text": 22
+  }
+}

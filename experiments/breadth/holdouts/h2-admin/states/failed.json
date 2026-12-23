@@ -1,0 +1,22 @@
+{
+  "summary": "",
+  "query": "",
+  "status": "All",
+  "noSelection": true,
+  "selectionSummary": "No members selected",
+  "allSelected": false,
+  "sortName": "ascending",
+  "sortRole": "none",
+  "sortStatus": "none",
+  "sortActive": "none",
+  "pageSummary": "",
+  "firstPage": true,
+  "lastPage": true,
+  "loading": false,
+  "failed": true,
+  "failureMessage": "Members could not be loaded. The directory service did not answer.",
+  "empty": false,
+  "ready": false,
+  "announcement": "",
+  "members": []
+}

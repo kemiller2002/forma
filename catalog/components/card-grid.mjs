@@ -115,6 +115,8 @@ export default {
       "forma-card-grid": "Unstyled list laid out as an auto-fit grid. Draws the top and inline-start rules; each card draws its end and bottom rules.",
       "data-forma-columns": "Column cap on the grid: `2`, `3`, `4` or `5`. Without it the cap is 12. `5` also lowers the card minimum to 12rem. The minimum card width still decides when columns drop.",
       "--forma-card-columns": "Column cap computed from `data-forma-columns` (default 12). Prefer the attribute over setting this directly.",
+      "data-forma-rows": "Aligned rows: `2` to `6`, the number of direct children every card has. Cards in one row of the grid then share their inner rows, so a price or an action sits at the same height on every card when a title above it wraps. Uses subgrid; without support the cards lay out as before.",
+      "--forma-card-rows": "Row count computed from `data-forma-rows`. Prefer the attribute over setting this directly.",
       "--forma-card-rule": "Color of the grid's shared hairline rules. Default the tone's rule color.",
       "forma-card": "Card article. Positioned so a card link can stretch over it; defaults to the surface tone and a full border when standalone.",
       "data-forma-tone": "Tone of a card: `surface` (default), `page`, `elevated` (adds a raised shadow) or `inverse`.",

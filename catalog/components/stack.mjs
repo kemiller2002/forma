@@ -151,6 +151,7 @@ export default {
     ],
     hooks: {
       "forma-stack": "Vertical flex column. Removes block margins from direct children and spaces them with a gap plus a leading margin on every child after the first.",
+      "role": "`role=\"list\"` on a `ul` or `ol` that carries this class: the list is a layout, so it shows no markers, margin or indent, and the role keeps its list semantics. Without the role a list keeps its markers.",
       "data-density": "Density posture on the stack element. relaxed = 1.5rem, standard = 1rem, compact and analytical = 0.5rem gap (spacing primitives, so skins rescale them).",
       "--forma-stack-gap": "Foundation-layer gap between children. Default `--forma-primitive-spacing-4` (1rem). Ignored when `data-density` is set.",
       "--forma-stack-space": "Component-layer margin inserted before each child after the first. Default `--forma-primitive-spacing-4` (1rem). It adds to the gap, so the visible space between children is gap plus this value."

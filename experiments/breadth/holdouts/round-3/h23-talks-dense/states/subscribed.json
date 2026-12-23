@@ -1,0 +1,122 @@
+{
+  "seriesTitle": "Estuary Lectures, summer 2026",
+  "intro": "Six free public talks about the river, the coast and the people who work on them. Booking opens four weeks before each talk.",
+  "fTitle": "What the tide tables leave out",
+  "fSpeaker": "Dr Amara Nwosu",
+  "fRole": "Coastal historian, Kessel Maritime Institute",
+  "fWhen": "Thursday 4 June, 18:30",
+  "fPlace": "Lecture theatre 1",
+  "fSummary": "Two centuries of harbour records show how far predictions drift from the water people actually saw, and why the gap is growing.",
+  "fImage": "assets/media/featured.svg",
+  "fAlt": "A tide gauge on a harbour wall at low water",
+  "themes": [
+    {
+      "thId": "all",
+      "thLabel": "All themes",
+      "thSelected": true
+    },
+    {
+      "thId": "coast",
+      "thLabel": "Coast",
+      "thSelected": false
+    },
+    {
+      "thId": "history",
+      "thLabel": "History",
+      "thSelected": false
+    },
+    {
+      "thId": "wildlife",
+      "thLabel": "Wildlife",
+      "thSelected": false
+    }
+  ],
+  "listSummary": "6 talks",
+  "noTalks": false,
+  "talks": [
+    {
+      "tkId": "tk1",
+      "tkTitle": "What the tide tables leave out",
+      "tkSpeaker": "Dr Amara Nwosu",
+      "tkDate": "Thursday 4 June",
+      "tkTime": "18:30",
+      "tkPlace": "Lecture theatre 1",
+      "tkTheme": "Coast",
+      "tkSummary": "Two centuries of harbour records show how far predictions drift from the water people actually saw.",
+      "tkSeats": "41 seats left",
+      "tkFull": false,
+      "tkOpen": true
+    },
+    {
+      "tkId": "tk2",
+      "tkTitle": "Salt, timber and the making of a working quay",
+      "tkSpeaker": "Prof. Henrik Aaltonen-Ramsbottom",
+      "tkDate": "Thursday 11 June",
+      "tkTime": "18:30",
+      "tkPlace": "Lecture theatre 1",
+      "tkTheme": "History",
+      "tkSummary": "How a medieval salt trade shaped the street plan the town still uses.",
+      "tkSeats": "Full",
+      "tkFull": true,
+      "tkOpen": false
+    },
+    {
+      "tkId": "tk3",
+      "tkTitle": "Counting eels",
+      "tkSpeaker": "Leila Haddad",
+      "tkDate": "Tuesday 16 June",
+      "tkTime": "12:45",
+      "tkPlace": "Seminar room B",
+      "tkTheme": "Wildlife",
+      "tkSummary": "A lunchtime talk on the volunteers who count glass eels at the sluice every spring.",
+      "tkSeats": "8 seats left",
+      "tkFull": false,
+      "tkOpen": true
+    },
+    {
+      "tkId": "tk4",
+      "tkTitle": "Flood maps for people who are not hydrologists",
+      "tkSpeaker": "Dr Samuel Brandt",
+      "tkDate": "Thursday 18 June",
+      "tkTime": "18:30",
+      "tkPlace": "Lecture theatre 1",
+      "tkTheme": "Coast",
+      "tkSummary": "Reading the new flood maps: what the colours mean, and what they cannot tell you about your street.",
+      "tkSeats": "120 seats left",
+      "tkFull": false,
+      "tkOpen": true
+    },
+    {
+      "tkId": "tk5",
+      "tkTitle": "The lightship crews",
+      "tkSpeaker": "Moira Castellan",
+      "tkDate": "Thursday 25 June",
+      "tkTime": "18:30",
+      "tkPlace": "Museum gallery",
+      "tkTheme": "History",
+      "tkSummary": "Letters and logbooks from the last crews of the estuary lightship.",
+      "tkSeats": "23 seats left",
+      "tkFull": false,
+      "tkOpen": true
+    },
+    {
+      "tkId": "tk6",
+      "tkTitle": "Seagrass is coming back",
+      "tkSpeaker": "Dr Wen Li",
+      "tkDate": "Tuesday 30 June",
+      "tkTime": "12:45",
+      "tkPlace": "Seminar room B",
+      "tkTheme": "Wildlife",
+      "tkSummary": "Ten years of replanting in the lower estuary, and what has returned with it.",
+      "tkSeats": "Full",
+      "tkFull": true,
+      "tkOpen": false
+    }
+  ],
+  "subEmail": "",
+  "subInvalid": false,
+  "subError": "",
+  "subscribed": true,
+  "subscribedMessage": "Thank you. We will send the programme to amara@kessel.example.",
+  "announcement": "Subscribed"
+}

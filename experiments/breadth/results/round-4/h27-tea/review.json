@@ -1,0 +1,270 @@
+{
+ "requirements": [
+  {
+   "requirement": "Intent: on every card picture, name, origin, price and stock line sit in the same place, so a row lines up even with a two-line name",
+   "verdict": "met",
+   "evidence": "At 1280 and forced-colors-768 the three-line 'Dragon well...' name leaves origin, type, price, lozenge and button on shared baselines across the row (forma-card-grid rows=6)."
+  },
+  {
+   "requirement": "Intent: prices are easy to pick out",
+   "verdict": "met",
+   "evidence": "Card, pack, line and total prices use forma-price and render bold and larger than surrounding text in every screenshot."
+  },
+  {
+   "requirement": "Intent: stock is said in words; tone never rests on colour alone",
+   "verdict": "met",
+   "evidence": "Status lozenges show the tStock words plus a tick/!/x/? glyph and outline, still distinguishable in forced-colors-768."
+  },
+  {
+   "requirement": "Intent: each pack size shows its price and its price per 100 g so sizes can be compared",
+   "verdict": "met",
+   "evidence": "Each choice shows label, bold pkPrice and pkRate ('£28.00 per 100 g') on one line, though the rate is very small grey text."
+  },
+  {
+   "requirement": "Intent: basket beside the teas on a wide screen, after them on a phone, never covering anything",
+   "verdict": "met",
+   "evidence": "At 1280 the basket is a right-hand rail; at 320 and 768 it follows the main content with no overlay."
+  },
+  {
+   "requirement": "Intent: in the basket the money lines up in a column on the right",
+   "verdict": "declared missing",
+   "evidence": "Line prices, subtotal, delivery and total are right-aligned to one edge at 1280, but at 320 with the large basket the price column is clipped ('£1,104.0', '£94.5') inside an internally scrolling table, which NOTES mentions as the table region scrolling inside itself."
+  },
+  {
+   "requirement": "Intent: a discount reads as money off",
+   "verdict": "met",
+   "evidence": "The discount row shows 'Discount (WINTER10, 10% off)' with '−£3.30' in the money column between subtotal and delivery."
+  },
+  {
+   "requirement": "Intent: the total is clearly the strongest line",
+   "verdict": "met",
+   "evidence": "Total row has a heavier rule, bold label and a large bold amount in every basket screenshot."
+  },
+  {
+   "requirement": "Intent: a very large total does not break or push the page wider",
+   "verdict": "met",
+   "evidence": "'£1,317.50' stays on one line at 320 and overflowX is 0 in all variants; at text200-320 the amount is cut off behind the table region's inner scroll instead."
+  },
+  {
+   "requirement": "Intent: progress towards free delivery is a bar with its sentence",
+   "verdict": "met",
+   "evidence": "forma-progress shows deliveryNote above a bar at 0, about 74% and full, with aria-labelledby to the sentence."
+  },
+  {
+   "requirement": "Intent: each view has one visibly main action",
+   "verdict": "met",
+   "evidence": "Listing shows only 'Go to checkout' filled; choosing shows only 'Add to basket' filled with checkout demoted to a plain button via two data-if templates."
+  },
+  {
+   "requirement": "Page heading 'Teas'",
+   "verdict": "met",
+   "evidence": "h1 'Teas' at top of main in every state."
+  },
+  {
+   "requirement": "Exactly one of listing/choosing shown; basket shows in both",
+   "verdict": "met",
+   "evidence": "Two top-level data-if templates in main and an always-present aside; screenshots show basket in listing and choosing states."
+  },
+  {
+   "requirement": "Listing: search form (tea:search) with 'Search teas' (query) and 'Search'",
+   "verdict": "met",
+   "evidence": "form.forma-search data-event=tea:search, labelled input bound to query (facts: tea-query=matcha latte powder), submit 'Search'."
+  },
+  {
+   "requirement": "Listing: 'Type', one choice from types (tyLabel, tySelected, tea:type)",
+   "verdict": "met",
+   "evidence": "Labelled select with data-event=tea:type and options bound via data-bind-selected; facts show type=herbal/green selected."
+  },
+  {
+   "requirement": "Listing: sentence resultSummary",
+   "verdict": "met",
+   "evidence": "'6 teas' / '2 teas' / '0 teas' paragraph under the Type select."
+  },
+  {
+   "requirement": "Listing: one card per tea with image (tImage, tAlt, 800x600), tName, tOrigin, tType, tPrice",
+   "verdict": "met",
+   "evidence": "data-each=teas cards with img width=800 height=600 bound to src/alt, h2 name, origin, type and price all visible."
+  },
+  {
+   "requirement": "Listing: tag with tTag only while tTagged",
+   "verdict": "met",
+   "evidence": "Badge inside data-if=tTagged; only 'Best seller' and 'New harvest' cards show a tag."
+  },
+  {
+   "requirement": "Listing: stock line tStock with tone tStockTone (ok, attention, blocked, unknown)",
+   "verdict": "met",
+   "evidence": "forma-status-lozenge with data-bind-data-state=tStockTone renders four distinct tones/glyphs."
+  },
+  {
+   "requirement": "Listing: 'Choose pack' (tea:open) while tCanChoose, named so each is distinguishable",
+   "verdict": "met",
+   "evidence": "Button inside data-if=tCanChoose with visually hidden ', {tName}' suffix; axe reports no violations."
+  },
+  {
+   "requirement": "Listing: no action while tSoldOut",
+   "verdict": "met",
+   "evidence": "Smoked black and Blue mountain oolong cards show no button."
+  },
+  {
+   "requirement": "Listing: while nothingFound, 'No teas match.' and 'Show all teas' (tea:clear)",
+   "verdict": "met",
+   "evidence": "forma-empty-state with the heading and button data-event=tea:clear in the nothing-found screenshots."
+  },
+  {
+   "requirement": "Choosing: heading cName, cOrigin, image (cImage, cAlt), paragraph cAbout, 'How to brew' cBrew",
+   "verdict": "met",
+   "evidence": "h2 name, origin, framed image, about paragraph, h3 'How to brew' and brew text all render."
+  },
+  {
+   "requirement": "Choosing: 'Pack size' one choice from packs (pkLabel, pkPrice, pkRate), selected while pkSelected, tea:pack",
+   "verdict": "met",
+   "evidence": "Fieldset of radios with data-bind-checked and data-event=tea:pack; facts show checked=1 and the selected card is highlighted."
+  },
+  {
+   "requirement": "Choosing: sold-out pack cannot be chosen and says 'Sold out'",
+   "verdict": "met",
+   "evidence": "Radio has data-bind-disabled=pkSoldOut and a 'Sold out' line; 500 g caddy renders dimmed with the text."
+  },
+  {
+   "requirement": "Choosing: 'Quantity' with 'Fewer' (tea:fewer, unavailable while atMinimum), number quantity, 'More' (tea:more, unavailable while atMaximum)",
+   "verdict": "declared missing",
+   "evidence": "Stepper buttons carry the events and disabled bindings (facts: '−' or '+' disabled) but show − and + glyphs with Fewer/More only as aria-labels, which NOTES declares."
+  },
+  {
+   "requirement": "Choosing: sentence quantityNote",
+   "verdict": "met",
+   "evidence": "'3 packs left in this size.' paragraph under the stepper."
+  },
+  {
+   "requirement": "Choosing: the price for this choice linePrice",
+   "verdict": "met",
+   "evidence": "Large forma-price '£14.00' / '£94.50' under the quantity note."
+  },
+  {
+   "requirement": "Choosing: 'Add to basket' (tea:add), unavailable while cannotAdd, with cannotAddReason",
+   "verdict": "met",
+   "evidence": "Primary button with data-bind-disabled=cannotAdd (facts: disabled in choosing-blocked) and reason paragraph linked by aria-describedby."
+  },
+  {
+   "requirement": "Choosing: addedMessage while justAdded",
+   "verdict": "met",
+   "evidence": "Success inline message '3 × Dragon well, 125 g tin added to your basket.' in choosing-added."
+  },
+  {
+   "requirement": "Choosing: 'Back to teas' (tea:back)",
+   "verdict": "met",
+   "evidence": "Plain button data-event=tea:back beside Add to basket."
+  },
+  {
+   "requirement": "Basket: heading 'Basket' and sentence basketSummary",
+   "verdict": "met",
+   "evidence": "h2 'Basket' with '4 items in your basket' / 'Your basket is empty.'"
+  },
+  {
+   "requirement": "Basket: unless basketEmpty, one line per item: bName, bDetail, 'Quantity' bQuantity, bEach, bPrice",
+   "verdict": "met",
+   "evidence": "Table rows from data-each=lines with name/detail/each in the row header, a visible 'Quantity' column and right-aligned price; hidden when basketEmpty."
+  },
+  {
+   "requirement": "Basket: 'Remove' (tea:remove) named so each is distinguishable",
+   "verdict": "met",
+   "evidence": "Button data-event=tea:remove with visually hidden ', {bName}, {bDetail}'."
+  },
+  {
+   "requirement": "Basket: form (tea:code) with 'Discount code' (code) and 'Apply'; invalid while codeInvalid and shows codeError",
+   "verdict": "met",
+   "evidence": "Form data-event=tea:code; facts show discount-code invalid in the rejected state and the screenshot shows the red edge and error message."
+  },
+  {
+   "requirement": "Basket: 'Subtotal' subtotal; discountLabel with discount while hasDiscount; 'Delivery' delivery; 'Total' total",
+   "verdict": "met",
+   "evidence": "Totals table rows render in that order with the discount row only in discount states; the whole table is hidden while basketEmpty (values are empty strings), declared in NOTES."
+  },
+  {
+   "requirement": "Basket: sentence deliveryNote with a bar filled to deliveryShare",
+   "verdict": "met",
+   "evidence": "progress max=100 bound to deliveryShare renders empty, ~74% and full."
+  },
+  {
+   "requirement": "Basket: while deliveryFree the bar is full and reads as achieved",
+   "verdict": "declared missing",
+   "evidence": "Bar is full but has no distinct achieved treatment; NOTES names the missing complete state of forma-progress."
+  },
+  {
+   "requirement": "Basket: 'Go to checkout' (tea:checkout), unavailable while basketEmpty",
+   "verdict": "met",
+   "evidence": "Button data-event=tea:checkout with data-bind-disabled=basketEmpty; facts list it disabled in both empty-basket states."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "Visually hidden p role=status aria-live=polite data-text=announcement at the end of the shell."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "All visible text is brief copy or state data; added AT-only texts (skip link, list label, hidden suffixes, captions, hidden column headers, title) are listed in NOTES."
+  }
+ ],
+ "visualQuality": {
+  "score": 4,
+  "reasons": "Default renders at 320 and 1280 are clean, well aligned and consistent, with clear price and total hierarchy and one obvious main action. The basket is the weak part: a header band containing only 'Quantity', tight price-to-lozenge spacing on cards, and at 320 with long content or at 200% text the tables scroll inside themselves so the money column is cut off."
+ },
+ "defectsSeen": [
+  "large-basket-code-rejected, 320: basket line prices clipped at the right edge of the table region ('£1,104.0', '£94.5', '£114.0', '£5.0'); table is 309px in a narrower internally scrolling region.",
+  "choosing-added and large-basket-code-rejected, text200-320: basket lines and totals tables scroll inside themselves; Quantity header shows only 'Q/C', quantities, line prices, 'Free' and the Total amount ('£94.', '£1,3') are cut off.",
+  "large-basket-code-rejected, text200-320: mid-word break 'Chamomil / e flowers' in the card title.",
+  "nothing-found, 320 and 1280: the empty card list still renders as a stray thin horizontal band/rule above the empty state.",
+  "choosing-blocked, forced-colors-768: the per-100 g rate in the selected sold-out pack is near-invisible dim text on the highlight fill.",
+  "All choosing states, default: pack rate ('£28.00 per 100 g') is very small light-grey text; on the disabled 500 g caddy price, rate and 'Sold out' are low contrast.",
+  "All basket states: table header band shows only the word 'Quantity' with blank cells either side, which reads as misaligned.",
+  "listing-empty-basket and choosing, 320/1280: the only main action in the listing view ('Go to checkout') is disabled and faded, so no action looks primary."
+ ],
+ "substitutions": [
+  {
+   "wanted": "Quantity control with visible 'Fewer' and 'More'",
+   "used": "forma-button-stepper with − and + glyphs; Fewer/More as aria-labels",
+   "declared": true
+  },
+  {
+   "wanted": "Delivery bar that reads as achieved while deliveryFree",
+   "used": "Plain full forma-progress bar with the sentence, no achieved state",
+   "declared": true
+  },
+  {
+   "wanted": "Basket lines with money in a right-hand column that holds at all widths",
+   "used": "forma-table in a forma-table-region that scrolls inside itself when narrow, clipping the price column",
+   "declared": true
+  },
+  {
+   "wanted": "Basket line showing bName, bDetail, Quantity, bEach, bPrice, Remove",
+   "used": "Three-column table: name/detail/each/Remove stacked in the row header cell with <br>, quantity and price columns, two visually hidden column headers",
+   "declared": true
+  },
+  {
+   "wanted": "Subtotal, Delivery, Total shown in the basket (only the lines are conditional on basketEmpty)",
+   "used": "Whole totals table hidden while basketEmpty",
+   "declared": true
+  },
+  {
+   "wanted": "One 'Go to checkout' button",
+   "used": "Two buttons in data-if=listing / data-if=choosing templates, primary only while listing",
+   "declared": true
+  },
+  {
+   "wanted": "resultSummary as the search result sentence",
+   "used": "Plain paragraph after the Type select rather than forma-search__status; search clear button omitted",
+   "declared": true
+  },
+  {
+   "wanted": "Empty state and success message as Forma patterns (symbol, paragraph, lead word)",
+   "used": "Empty state with heading and button only; inline message without lead label",
+   "declared": true
+  },
+  {
+   "wanted": "Card list absent when no teas match",
+   "used": "Empty forma-card-grid list still rendered above the empty state",
+   "declared": false
+  }
+ ]
+}

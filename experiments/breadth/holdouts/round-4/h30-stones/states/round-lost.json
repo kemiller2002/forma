@@ -1,0 +1,80 @@
+{
+  "gameTitle": "Last stone",
+  "ruleLine": "Take one, two or three stones. Whoever takes the last stone loses the round.",
+  "roundLabel": "Round 4",
+  "turnLabel": "Round over",
+  "players": [
+    {
+      "plId": "you",
+      "plName": "Persephone Okonkwo-Hadjigeorgiou",
+      "plRounds": "2",
+      "plPoints": "9,870",
+      "plTurn": false,
+      "plLastMove": "Took the last stone"
+    },
+    {
+      "plId": "cpu",
+      "plName": "Marlow (computer)",
+      "plRounds": "1",
+      "plPoints": "6,400",
+      "plTurn": true,
+      "plLastMove": "Took 2"
+    }
+  ],
+  "inPlay": false,
+  "roundOver": true,
+  "matchOver": false,
+  "yourTurn": false,
+  "waiting": false,
+  "waitingMessage": "",
+  "stones": [],
+  "pickSummary": "",
+  "leftLabel": "0 of 15",
+  "leftShare": "0",
+  "takeBlocked": true,
+  "takeReason": "",
+  "nonePicked": true,
+  "hintOn": false,
+  "hintText": "",
+  "roundWon": false,
+  "roundLost": true,
+  "roundMessage": "You took the last stone. Marlow wins round 4.",
+  "roundTone": "blocked",
+  "youWon": false,
+  "youLost": false,
+  "overMessage": "",
+  "overTone": "unknown",
+  "finalScore": "",
+  "moves": [
+    {
+      "mvId": "m9",
+      "mvText": "You took 1 stone. None left."
+    },
+    {
+      "mvId": "m8",
+      "mvText": "Marlow took 2 stones. 1 left."
+    },
+    {
+      "mvId": "m7",
+      "mvText": "You took 3 stones. 3 left."
+    },
+    {
+      "mvId": "m6",
+      "mvText": "Marlow took 3 stones. 6 left."
+    },
+    {
+      "mvId": "m5",
+      "mvText": "You took 2 stones. 9 left."
+    },
+    {
+      "mvId": "m4",
+      "mvText": "Marlow took 1 stone. 11 left."
+    },
+    {
+      "mvId": "m3",
+      "mvText": "You took 3 stones. 12 left."
+    }
+  ],
+  "noMoves": false,
+  "announcement": "Round over. Marlow wins round 4."
+}

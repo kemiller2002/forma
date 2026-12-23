@@ -25,6 +25,7 @@ const root = path.resolve(process.env.FORMA_DIST_ROOT ?? process.cwd());
 const resolve = (file) => path.join(root, file);
 const read = (file) => fs.readFileSync(resolve(file), "utf8");
 
+import { withRegionQueries } from "../tools/region-queries.mjs";
 import { knownType, normalize, parseCss, typeSelectors } from "./support/css.mjs";
 
 function cssFiles(directory) {
@@ -57,16 +58,19 @@ function compositions() {
   return map;
 }
 
+// A source under src/styles is emitted with a region twin after every viewport-width block (tools/region-queries.mjs).
+const emitted = (source) => (source.startsWith("src/styles/") ? withRegionQueries(read(source)) : read(source));
+
 function selectorsOf(file, map, seen = new Set()) {
   if (seen.has(file)) throw new Error(`circular composition through ${file}`);
   if (map.has(file) && file.startsWith("dist/") && !fs.existsSync(resolve(file))) throw new Error(`${file} was not built`);
   const sources = map.get(file);
   if (!sources || !file.startsWith("dist/") || sources.every((source) => source === file)) {
-    return parseCss(read(file)).rules.map((rule) => rule.selector);
+    return parseCss(emitted(file)).rules.map((rule) => rule.selector);
   }
   return sources.flatMap((source) => map.has(source)
     ? selectorsOf(source, map, new Set([...seen, file]))
-    : parseCss(read(source)).rules.map((rule) => rule.selector));
+    : parseCss(emitted(source)).rules.map((rule) => rule.selector));
 }
 
 test("the build emitted stylesheets to audit", () => {
@@ -96,7 +100,7 @@ test("every composed output contains exactly its sources' selectors, in order", 
     if (!fs.existsSync(resolve(output))) {
       assert.fail(`${output} is declared by the build but was not emitted`);
     }
-    const expected = sources.flatMap((source) => map.has(source) ? selectorsOf(source, map) : parseCss(read(source)).rules.map((rule) => rule.selector));
+    const expected = sources.flatMap((source) => map.has(source) ? selectorsOf(source, map) : parseCss(emitted(source)).rules.map((rule) => rule.selector));
     const actual = parseCss(read(output)).rules.map((rule) => rule.selector);
     const missing = expected.filter((selector, index) => actual[index] !== selector).slice(0, 5);
     assert.equal(actual.length, expected.length, `${output} has ${actual.length} style rules; its sources have ${expected.length}. First differences: ${missing.join(" | ")}`);

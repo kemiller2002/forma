@@ -14,7 +14,7 @@
         <th scope="row">INV-1042</th>
         <td>Northwind Traders</td>
         <td>Overdue</td>
-        <td data-forma-align="end">1,240.00</td>
+        <td data-forma-align="end" data-forma-cell="keep">1,240.00</td>
       </tr>
       <tr aria-current="true">
         <th scope="row">INV-1041</th>
@@ -27,6 +27,72 @@
         <td>Fabrikam Inc</td>
         <td>Draft</td>
         <td data-forma-align="end">312.00</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Stacked records and a total row (opt-in). When the region is narrower than
+     40rem each row becomes a record and each cell shows its data-label. -->
+<div class="forma-table-region" role="region" aria-labelledby="data-table-stack-caption" tabindex="0">
+  <table class="forma-table" data-forma-narrow="stack">
+    <caption id="data-table-stack-caption">Basket</caption>
+    <thead>
+      <tr>
+        <th scope="col">Item</th>
+        <th scope="col">Quantity</th>
+        <th scope="col" data-forma-align="end">Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" data-label="Item">Field notebook, ruled</th>
+        <td data-label="Quantity">2</td>
+        <td data-label="Price" data-forma-align="end">£18.00</td>
+      </tr>
+      <tr>
+        <th scope="row" data-label="Item">Pencil set</th>
+        <td data-label="Quantity">1</td>
+        <td data-label="Price" data-forma-align="end">£6.50</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr data-forma-row="total">
+        <th scope="row" colspan="2">Total</th>
+        <td data-label="Price" data-forma-align="end">£24.50</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+
+<!-- Row detail: a detail row follows its row. Show and hide it with hidden; the columns do not move. -->
+<div class="forma-table-region" role="region" aria-labelledby="table-detail-caption" tabindex="0">
+  <table class="forma-table">
+    <caption id="table-detail-caption">Invoices</caption>
+    <thead>
+      <tr><th scope="col">Supplier</th><th scope="col" data-forma-align="end">Amount</th><th scope="col"><span class="forma-visually-hidden">Details</span></th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Aldous &amp; Finch</th>
+        <td data-forma-align="end">£1,240.00</td>
+        <td><button type="button" aria-expanded="true" aria-controls="table-detail-1">Details<span class="forma-visually-hidden">, Aldous &amp; Finch</span></button></td>
+      </tr>
+      <tr data-forma-row="detail" id="table-detail-1">
+        <td colspan="3"><div class="forma-table__detail"><p>Received 3 March. Awaiting a second approver because the amount is over £1,000.</p></div></td>
+      </tr>
+      <tr>
+        <th scope="row">Farrow Joinery</th>
+        <td data-forma-align="end">£310.00</td>
+        <td><button type="button" aria-expanded="false" aria-controls="table-detail-2">Details<span class="forma-visually-hidden">, Farrow Joinery</span></button></td>
+      </tr>
+      <tr data-forma-row="detail" id="table-detail-2" hidden>
+        <td colspan="3"><div class="forma-table__detail"><p>Paid 1 March.</p></div></td>
+      </tr>
+      <tr>
+        <th scope="row">Environmental Services</th>
+        <td data-forma-align="end">£88.40</td>
+        <td></td>
       </tr>
     </tbody>
   </table>

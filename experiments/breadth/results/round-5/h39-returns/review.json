@@ -1,0 +1,283 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: the procedure reads as one connected path that forks and comes back together; order is visible",
+   "verdict": "declared missing",
+   "evidence": "Order is clear from numbers and rails, but the path is not one connected line: the decision's timeline ends, a bulleted list intervenes, and the fork stem starts from nothing; NOTES item 5 declares the missing fork origin."
+  },
+  {
+   "requirement": "Design intent: at the decision the ways forward are visibly separate, each carrying its answer and its own steps",
+   "verdict": "met",
+   "evidence": "At 1280 three side-by-side fork branches each carry their label, state lozenge and own timeline (all states); at 320 and 768 they stack as separately headed groups."
+  },
+  {
+   "requirement": "Design intent: the ways forward visibly rejoin at the step after",
+   "verdict": "met",
+   "evidence": "A boxed joinLabel 'All three paths continue at step 12' with a stem sits between the branches and step 12 in every state, though only a single centre stem leads into it."
+  },
+  {
+   "requirement": "Design intent: the path taken is plain and the others read as set aside, in more than colour",
+   "verdict": "declared missing",
+   "evidence": "On-path/finished renders show taken and untaken branches with identical rails, boxes and text weight, differing only in lozenge word and mark; NOTES item 2 says the taken/not-taken flags are unbound."
+  },
+  {
+   "requirement": "Design intent: every connection is also written on its step",
+   "verdict": "met",
+   "evidence": "Each step renders stThen ('Next: step 2', 'Three ways forward: steps 5, 7 or 10', 'No next step')."
+  },
+  {
+   "requirement": "Design intent: the seven kinds of step are told apart without colour",
+   "verdict": "met",
+   "evidence": "Every step carries its kind word and five kinds have distinct marker shapes; Action and Message share a circle (NOTES item 4) and a done Decision shows the same tick square as a done Check, so the word is what carries it."
+  },
+  {
+   "requirement": "Design intent: finished steps, the current step and steps to come are told apart in words and by look",
+   "verdict": "met",
+   "evidence": "Done has a filled tick marker and 'Done' lozenge, current has a thick side bar, border and 'Now'/'Overdue' lozenge, to-do has a hollow marker and 'To do'; skipped steps look like to-do (NOTES item 3)."
+  },
+  {
+   "requirement": "Design intent: the step chosen for editing is obvious and not confused with the current one",
+   "verdict": "declared missing",
+   "evidence": "In on-path (step 10 chosen, step 8 current) the chosen step has no visible mark at any width while step 8 keeps the bar; NOTES item 1 declares it."
+  },
+  {
+   "requirement": "Design intent: the saved state is always in view",
+   "verdict": "declared missing",
+   "evidence": "The saved-state lozenge is at the top of the page and at 320 it scrolls away over a 6,000px page; NOTES item 6 declares no stickiness below 48rem (stickiness above that cannot be seen in full-page captures)."
+  },
+  {
+   "requirement": "Design intent: on a phone the paths stack, step text wraps as whole words, and nothing scrolls sideways",
+   "verdict": "met",
+   "evidence": "default-320 in all seven states has overflowX 0 and no split words, with branches stacked; only at text200-320 does 'Photograph' break inside a button."
+  },
+  {
+   "requirement": "Page heading from caseTitle",
+   "verdict": "met",
+   "evidence": "h1 bound to caseTitle renders 'Return RT-20418' in every state."
+  },
+  {
+   "requirement": "The sentence caseSummary",
+   "verdict": "met",
+   "evidence": "Paragraph bound to caseSummary renders under the heading."
+  },
+  {
+   "requirement": "The sentence progressLabel with a bar filled to progressShare (0 to 100)",
+   "verdict": "met",
+   "evidence": "Native progress with max 100 bound to progressShare and labelled by progressLabel; bar shows about 8%, 23%, 56% and 100% across states."
+  },
+  {
+   "requirement": "The sentence savedState with tone savedTone",
+   "verdict": "met",
+   "evidence": "Sentence lozenge bound to savedTone shows tick/!/x/? marks with green, amber, red and blue outlines across states."
+  },
+  {
+   "requirement": "The procedure in order: lead steps ending in the decision, ways forward, three branches, joinLabel, tail",
+   "verdict": "met",
+   "evidence": "Source and screenshots show lead timeline, paths list, fork with three branches, join box, tail timeline in that order."
+  },
+  {
+   "requirement": "Ways forward, one per item of paths: answer paLabel and word paStateWord with tone paTone (paTaken, paNotTaken)",
+   "verdict": "met",
+   "evidence": "A list from paths shows each label in bold with a toned lozenge; paTaken/paNotTaken are unbound (declared in NOTES item 2) and the list shows stray default bullets."
+  },
+  {
+   "requirement": "Only while deciding: a button 'Take this path' (ret:path; named by paChooseLabel) on each way forward",
+   "verdict": "approximated silently",
+   "evidence": "The markup has the button with ret:path and aria-label from paChooseLabel inside a data-if='deciding' nested in the paths loop, but the deciding screenshots at 320, 768 and 1280 show no button at all; NOTES only says the author was unsure whether it resolves, not that it is missing."
+  },
+  {
+   "requirement": "Three branches, each headed pathXLabel with pathXStateWord (tone pathXTone) and holding its own steps",
+   "verdict": "met",
+   "evidence": "Each fork branch has a condition line with label and toned lozenge and its own timeline from pathASteps/pathBSteps/pathCSteps."
+  },
+  {
+   "requirement": "pathXTaken or pathXNotTaken says which branch was taken, neither while undecided",
+   "verdict": "declared missing",
+   "evidence": "No element binds pathATaken/pathANotTaken etc.; only the state word differs, as NOTES item 2 states."
+  },
+  {
+   "requirement": "The sentence joinLabel where the branches rejoin",
+   "verdict": "met",
+   "evidence": "forma-fork__join bound to joinLabel renders as a box below the branches."
+  },
+  {
+   "requirement": "The steps of tail after the join",
+   "verdict": "met",
+   "evidence": "Steps 12 and 13 render in a timeline after the join box."
+  },
+  {
+   "requirement": "Every step shows stNumber, the kind stKind (stKindKey), stTitle, stDetail, stWho and the connection stThen",
+   "verdict": "met",
+   "evidence": "All five step templates bind these six fields and data-forma-kind to stKindKey; all 13 steps show them."
+  },
+  {
+   "requirement": "Every step shows the state word stStateWord with tone stTone",
+   "verdict": "met",
+   "evidence": "Lozenge bound to stTone/stStateWord shows Done, Now, Overdue, To do, Not needed with distinct marks."
+  },
+  {
+   "requirement": "Exactly one of stDone, stCurrent, stTodo, stSkipped is true, and the current one is exposed as the current step",
+   "verdict": "met",
+   "evidence": "facts.json ariaCurrent is true on exactly the current step in each state (none in finished); it is 'true' rather than 'step', and stTodo/stSkipped are unbound (both noted)."
+  },
+  {
+   "requirement": "Choosing a step (ret:choose; named by stChooseLabel) sets stSelected; that step is exposed as pressed",
+   "verdict": "met",
+   "evidence": "Each step has a button with data-event ret:choose, text from stChooseLabel and aria-pressed bound to stSelected."
+  },
+  {
+   "requirement": "The chosen step looks chosen",
+   "verdict": "declared missing",
+   "evidence": "No visual difference on the chosen step or its button in any state; NOTES item 1."
+  },
+  {
+   "requirement": "'Mark step as done' (ret:done), unavailable while doneBlocked, with doneReason",
+   "verdict": "met",
+   "evidence": "Button has ret:done and disabled bound to doneBlocked, is listed disabled in five states, and doneReason renders beneath it and is its description."
+  },
+  {
+   "requirement": "While nothingChosen: 'Choose a step to see or change it.'",
+   "verdict": "met",
+   "evidence": "Early state shows exactly that sentence in the settings panel and no form."
+  },
+  {
+   "requirement": "While stepChosen: a form (ret:save) headed eHeading",
+   "verdict": "met",
+   "evidence": "Form with data-event ret:save and h2 bound to eHeading renders 'Step 8 settings' etc."
+  },
+  {
+   "requirement": "While eLocked: the sentence eLockedReason, and no field can be changed",
+   "verdict": "met",
+   "evidence": "Finished and on-path show the reason as an inline message and all five controls render disabled with dashed borders."
+  },
+  {
+   "requirement": "'Title (required)' (eTitle; invalid while eTitleInvalid, message eTitleError)",
+   "verdict": "met",
+   "evidence": "Labelled text input bound to eTitle; in changed-invalid it is aria-invalid with a red edge and 'Enter a title for the step'."
+  },
+  {
+   "requirement": "'Kind', a choice from eKinds (ekLabel, current has ekSelected)",
+   "verdict": "met",
+   "evidence": "Select with options from eKinds and data-bind-selected; facts show kind=wait, decision, check, message as expected."
+  },
+  {
+   "requirement": "'Instructions' (eInstructions), multi-line",
+   "verdict": "met",
+   "evidence": "Textarea of 4 rows bound to eInstructions with the value shown."
+  },
+  {
+   "requirement": "'Who does it', from eRoles (erLabel, erSelected)",
+   "verdict": "met",
+   "evidence": "Select from eRoles with data-bind-selected; facts show who=care, lead, bench."
+  },
+  {
+   "requirement": "Only while eIsWait: 'Wait for' (eWait), a number followed by 'hours' (invalid while eWaitInvalid, message eWaitError)",
+   "verdict": "met",
+   "evidence": "Shown only in the step 8 states, with an 'hours' affix; changed-invalid marks it invalid with 'Enter a whole number of hours from 1 to 720' (it is a text input with numeric inputmode, not a number input)."
+  },
+  {
+   "requirement": "A checkbox 'A photograph must be attached' (ePhoto)",
+   "verdict": "met",
+   "evidence": "Forma checkbox bound to ePhoto; checked count is 1 in finished and on-path and 0 elsewhere."
+  },
+  {
+   "requirement": "A button labelled from saveLabel, unavailable while saveBlocked",
+   "verdict": "met",
+   "evidence": "Submit button text bound to saveLabel shows 'Save step' or 'Saving' and is disabled in every saveBlocked state."
+  },
+  {
+   "requirement": "'Discard changes' (ret:discard), unavailable while unchanged",
+   "verdict": "met",
+   "evidence": "Button with ret:discard is disabled in deciding, finished and on-path and enabled in changed-invalid, saving and save-failed."
+  },
+  {
+   "requirement": "While saveFailed: saveFailedMessage as an error",
+   "verdict": "met",
+   "evidence": "Save-failed shows a blocked alert with role=alert, a cross mark and the message above the buttons."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "Visually hidden paragraph with role=status and aria-live=polite bound to announcement."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "Visible text is all from the brief or the data; the skip link, landmark and list labels, hidden 'Procedure' heading, document title and decorative '!' and 'x' marks are all listed in NOTES."
+  }
+ ],
+ "visualQuality": {
+  "score": 2,
+  "reasons": "At 1280 and 320 default the page is legible and the fork reads tolerably, but there is no page margin at all, a dead 240px gutter left of the procedure, repeated long 'Choose step...' buttons that double every step's height, and a bulleted list wedged between the decision and the fork. At 768 the procedure is squeezed into a 175px column beside empty space, and at 200% text on 1280 it collapses to a letter-per-line strip 46,000px tall. Chosen step, taken path and skipped steps have no look of their own."
+ },
+ "defectsSeen": [
+  "deciding, 320/768/1280: no 'Take this path' buttons are rendered on the ways-forward list, so the decision cannot be made from the page",
+  "all states, text200-1280: the procedure column collapses to roughly 80-100px beside the settings panel; headings, lozenges ('Don/e') and buttons break inside words down to one letter per line (40 split words in facts.json) and the page is about 46,000px tall",
+  "all states, 768: procedure column is about 175px wide with an empty gutter of about 240px to its left; step titles run 8 lines, choose buttons up to 10 lines, page about 6,700px tall",
+  "all states, all widths: no outer page margin; saved-state lozenge, heading, summary, progress bar and 'Mark step as done' sit flush against the left viewport edge and the settings form fields flush against the right edge",
+  "all states, 1280: header content starts at x=0 while the procedure starts about 240px in, leaving a dead left gutter and misaligned columns",
+  "on-path and finished, 1280 and 768: the locked-reason sentence runs to the very right edge of the viewport ('...not taken, so it' touching the edge)",
+  "all states, 320: branch steps run to the right viewport edge with no padding ('Repack and put back into stock' and the state lozenges touch the edge) and lead step cards have no visible right border or padding",
+  "all states, all widths: stray default list bullets on the ways-forward list; at 768 and text200-320 each lozenge drops under its label, and in deciding-320 only the 'Damaged or used' lozenge wraps",
+  "on-path, all widths: the chosen step 10 has no visible selected state while current step 8 carries the only highlight, so the step being edited looks like step 8",
+  "on-path/saving/changed-invalid/save-failed/finished, all widths: taken and untaken branches and skipped steps look the same as to-do ones apart from the lozenge word",
+  "states after the decision, all widths: the done Decision step 4 shows the same tick square as Check steps, losing its diamond; done steps inside branches show only a tiny dot",
+  "all states, 1280 and 320: the current Wait step's marker in the branch is a small broken glyph sitting on the rail, hard to read as a shape",
+  "all states, 1280: in each step's meta row the kind word floats alone in the middle of the card in small faint monospace, detached from the number and the state",
+  "all states, 320 and 1280: the join box is not centred on the branches at 320 (pushed to the left edge, overlapping the start of the tail rail) and only one centre stem enters it, so the branch rails do not visibly lead into it",
+  "all states, text200-320: 'Photograph' breaks mid-word in the step 7 choose button; in changed-invalid the 'Who does it' select truncates to 'Customer c...'",
+  "all states, all widths: step detail, who and connection text is light grey on cream and reads faint; the disabled 'Save step' is white on pale brown"
+ ],
+ "substitutions": [
+  {
+   "wanted": "The decision as the origin of the fork, so the path runs unbroken from the decision into the branches",
+   "used": "The decision is the last item of a separate timeline; the fork has no 'from' box and its stem starts under an unrelated list",
+   "declared": true
+  },
+  {
+   "wanted": "Ways forward presented as part of the path at the decision, each carrying its answer",
+   "used": "A plain bulleted list of the three answers with lozenges between the decision and the fork, repeating the labels that head the branches",
+   "declared": true
+  },
+  {
+   "wanted": "A chosen step that looks chosen, distinct from the current step",
+   "used": "aria-pressed on a text button with no visual change",
+   "declared": true
+  },
+  {
+   "wanted": "Taken path plain and untaken paths set aside in more than colour (pathXTaken/pathXNotTaken, paTaken/paNotTaken)",
+   "used": "State words in lozenges only; the flags are unbound",
+   "declared": true
+  },
+  {
+   "wanted": "Skipped steps distinguishable (stSkipped)",
+   "used": "Same look as to-do steps, with the 'Not needed' word only",
+   "declared": true
+  },
+  {
+   "wanted": "Seven kinds with their own marks",
+   "used": "Five marker shapes; Action and Message share a plain circle and rely on the kind word",
+   "declared": true
+  },
+  {
+   "wanted": "Saved state always in view",
+   "used": "A band at the top of the page that is sticky only above 48rem",
+   "declared": true
+  },
+  {
+   "wanted": "Current step exposed as the current step",
+   "used": "aria-current='true' from the boolean rather than 'step'",
+   "declared": true
+  },
+  {
+   "wanted": "'Wait for' as a number followed by 'hours'",
+   "used": "A text input with inputmode numeric and an aria-hidden 'hours' affix",
+   "declared": false
+  },
+  {
+   "wanted": "A step that is chosen through a control named by stChooseLabel",
+   "used": "A separate full-width button inside every step showing the whole stChooseLabel as visible text, repeating the step title",
+   "declared": true
+  }
+ ]
+}

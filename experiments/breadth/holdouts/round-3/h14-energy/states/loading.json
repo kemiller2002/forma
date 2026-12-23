@@ -1,0 +1,33 @@
+{
+  "building": "Harbour House, 14 Quay Street",
+  "periodLabel": "May 2026",
+  "periods": [
+    {
+      "peId": "week",
+      "peLabel": "This week",
+      "peSelected": false
+    },
+    {
+      "peId": "month",
+      "peLabel": "This month",
+      "peSelected": true
+    },
+    {
+      "peId": "year",
+      "peLabel": "This year",
+      "peSelected": false
+    }
+  ],
+  "loading": true,
+  "failed": false,
+  "failureMessage": "",
+  "ready": false,
+  "partial": false,
+  "partialMessage": "",
+  "updated": "",
+  "refreshing": false,
+  "kpis": [],
+  "days": [],
+  "meters": [],
+  "announcement": ""
+}

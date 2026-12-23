@@ -1,0 +1,60 @@
+{
+  "view": {
+    "summary": "text",
+    "query": "text",
+    "states": {
+      "list": {
+        "stId": "text",
+        "stLabel": "text",
+        "stSelected": "boolean"
+      }
+    },
+    "noneSelected": "boolean",
+    "selectionSummary": "text",
+    "allSelected": "boolean",
+    "sortSupplier": "text",
+    "sortDue": "text",
+    "sortAmount": "text",
+    "loading": "boolean",
+    "failed": "boolean",
+    "failureMessage": "text",
+    "empty": "boolean",
+    "ready": "boolean",
+    "rows": {
+      "list": {
+        "rId": "text",
+        "rSupplier": "text",
+        "rNumber": "text",
+        "rDate": "text",
+        "rDue": "text",
+        "rAmount": "text",
+        "rState": "text",
+        "rSelected": "boolean",
+        "rOpen": "boolean",
+        "rPurchaseOrder": "text",
+        "rApprover": "text",
+        "rNote": "text"
+      }
+    },
+    "pageSummary": "text",
+    "atFirstPage": "boolean",
+    "atLastPage": "boolean",
+    "announcement": "text"
+  },
+  "events": {
+    "inv:search": {},
+    "inv:status": {},
+    "inv:select-all": {},
+    "inv:approve": {},
+    "inv:reject": {},
+    "inv:retry": {},
+    "inv:clear": {},
+    "inv:select": {},
+    "inv:open": {},
+    "inv:sort-supplier": {},
+    "inv:sort-due": {},
+    "inv:sort-amount": {},
+    "inv:previous": {},
+    "inv:next": {}
+  }
+}

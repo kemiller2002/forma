@@ -1,0 +1,499 @@
+{
+  "schema": "forma.layout-family-models/1",
+  "status": "proposed",
+  "note": "Each catalog family mapped to the layout models it uses, primary first. Made by one author from each family's composition list in catalog/layouts.json; not reviewed by Visual Engineering and not verified against the specimens (FCR-R118, VE-DBC-FORMA-4). 'contracts' lists the versions that have a family contract; an empty list means the family has none and cannot be claimed.",
+  "families": [
+    {
+      "id": "LAY-FORM-SECTIONED",
+      "models": [
+        "page",
+        "stack",
+        "grid"
+      ],
+      "catalogComposition": [
+        "measure",
+        "stack",
+        "cluster"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-ANALYTICAL-DASHBOARD",
+      "models": [
+        "grid",
+        "stack",
+        "repeater"
+      ],
+      "catalogComposition": [
+        "dashboard-grid",
+        "stack",
+        "cluster",
+        "measure"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-MASTER-DETAIL",
+      "models": [
+        "split",
+        "repeater",
+        "stack"
+      ],
+      "catalogComposition": [
+        "master-detail",
+        "stack",
+        "cluster"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-EDITORIAL-NARRATIVE",
+      "models": [
+        "page",
+        "stack"
+      ],
+      "catalogComposition": [
+        "measure",
+        "stack",
+        "frame"
+      ],
+      "contracts": [
+        "1"
+      ]
+    },
+    {
+      "id": "LAY-COMMAND-WORKSPACE",
+      "models": [
+        "dock",
+        "stack",
+        "repeater"
+      ],
+      "catalogComposition": [
+        "sidebar",
+        "stack",
+        "cluster",
+        "work-queue",
+        "operation-status",
+        "landmark-region"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-INSPECTOR-WORKSPACE",
+      "models": [
+        "split",
+        "dock",
+        "stack"
+      ],
+      "catalogComposition": [
+        "sidebar",
+        "preview-surface",
+        "stack",
+        "cluster",
+        "split-pane"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-COMPARISON",
+      "models": [
+        "grid",
+        "stack"
+      ],
+      "catalogComposition": [
+        "stack",
+        "cluster",
+        "measure",
+        "comparison-grid"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-DENSE-OPERATIONS",
+      "models": [
+        "grid",
+        "repeater",
+        "dock"
+      ],
+      "catalogComposition": [
+        "data-grid",
+        "work-queue",
+        "sidebar",
+        "cluster"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-PROGRESSIVE-DISCLOSURE",
+      "models": [
+        "stack",
+        "page"
+      ],
+      "catalogComposition": [
+        "stack",
+        "disclosure",
+        "wizard",
+        "measure"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-COMMAND-RIBBON",
+      "models": [
+        "dock",
+        "flow",
+        "stack"
+      ],
+      "catalogComposition": [
+        "stack",
+        "cluster",
+        "landmark-region",
+        "command-group",
+        "overflow-command-disclosure",
+        "measure"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-ASYMMETRIC-EDITORIAL",
+      "models": [
+        "page",
+        "split",
+        "stack"
+      ],
+      "catalogComposition": [
+        "measure",
+        "stack",
+        "frame",
+        "switcher"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-MULTI-REGION-WORKSPACE",
+      "models": [
+        "dock",
+        "split",
+        "stack"
+      ],
+      "catalogComposition": [
+        "workspace-shell",
+        "landmark-region",
+        "stack",
+        "cluster"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-ADAPTIVE-NAVIGATION",
+      "models": [
+        "dock",
+        "stack"
+      ],
+      "catalogComposition": [
+        "navigation-shell",
+        "stack"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-SPATIAL-CANVAS",
+      "models": [
+        "canvas",
+        "flow"
+      ],
+      "catalogComposition": [
+        "spatial-canvas",
+        "cluster"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-TIMELINE-SEQUENCE",
+      "models": [
+        "stack",
+        "repeater"
+      ],
+      "catalogComposition": [
+        "timeline",
+        "stack",
+        "cluster"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-BOARD",
+      "models": [
+        "flow",
+        "repeater",
+        "stack"
+      ],
+      "catalogComposition": [
+        "lane-board",
+        "stack",
+        "cluster"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-SEARCH-RESULTS",
+      "models": [
+        "split",
+        "repeater",
+        "stack",
+        "flow"
+      ],
+      "catalogComposition": [
+        "search",
+        "active-filter-summary",
+        "stack",
+        "cluster",
+        "sidebar",
+        "status-lozenge"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-INBOX-FEED",
+      "models": [
+        "repeater",
+        "stack"
+      ],
+      "catalogComposition": [
+        "stack",
+        "cluster",
+        "work-queue",
+        "feed-item"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-STICKY-ACTION-FRAME",
+      "models": [
+        "dock",
+        "stack",
+        "page"
+      ],
+      "catalogComposition": [
+        "stack",
+        "measure",
+        "landmark-region",
+        "mobile-action-bar"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-FOCAL-OVERLAY",
+      "models": [
+        "overlay",
+        "stack"
+      ],
+      "catalogComposition": [
+        "flyout",
+        "dialog",
+        "stack"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-IMMERSIVE-PREVIEW",
+      "models": [
+        "split",
+        "stack"
+      ],
+      "catalogComposition": [
+        "focus-stage",
+        "preview-surface",
+        "tabs",
+        "stack",
+        "cluster"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-KNOWLEDGE-GRAPH",
+      "models": [
+        "canvas",
+        "repeater",
+        "flow"
+      ],
+      "catalogComposition": [
+        "spatial-canvas",
+        "scope-trail",
+        "relationship-index",
+        "path-summary",
+        "evidence-relationship",
+        "cluster"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-SEMANTIC-ZOOM",
+      "models": [
+        "canvas",
+        "dock"
+      ],
+      "catalogComposition": [
+        "spatial-canvas",
+        "scope-trail",
+        "relationship-index",
+        "landmark-region"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-EVIDENCE-PATH",
+      "models": [
+        "stack",
+        "repeater"
+      ],
+      "catalogComposition": [
+        "stack",
+        "provenance-trail",
+        "evidence-relationship",
+        "status-lozenge"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-MULTI-HIERARCHY-TRIAGE",
+      "models": [
+        "stack",
+        "repeater"
+      ],
+      "catalogComposition": [
+        "priority-stack",
+        "work-queue",
+        "status-lozenge",
+        "obligation-panel"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-RECURSIVE-OUTLINE",
+      "models": [
+        "stack",
+        "repeater"
+      ],
+      "catalogComposition": [
+        "hierarchy-tree",
+        "scope-trail",
+        "stack",
+        "disclosure"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-LIVE-OPERATIONS",
+      "models": [
+        "grid",
+        "repeater",
+        "stack"
+      ],
+      "catalogComposition": [
+        "dashboard-grid",
+        "operation-status",
+        "fault-banner",
+        "timeline",
+        "freshness"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-BIDIRECTIONAL-COMPARISON",
+      "models": [
+        "grid"
+      ],
+      "catalogComposition": [
+        "comparison-grid"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-HUMAN-AGENT-HANDOFF",
+      "models": [
+        "dock",
+        "stack"
+      ],
+      "catalogComposition": [
+        "workspace-shell",
+        "handoff-summary",
+        "provenance-trail",
+        "obligation-panel",
+        "operation-status"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-TERMINAL-CHARACTER-GRID",
+      "models": [
+        "grid",
+        "stack"
+      ],
+      "catalogComposition": [
+        "character-grid",
+        "character-grid-field",
+        "character-grid-keys",
+        "character-grid-status",
+        "character-grid-selection",
+        "stack"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-MARKETING-PAGE",
+      "models": [
+        "page",
+        "stack",
+        "grid",
+        "repeater"
+      ],
+      "catalogComposition": [
+        "marketing-shell",
+        "site-header",
+        "hero",
+        "section-heading",
+        "card-grid",
+        "facts",
+        "entry-index",
+        "cta",
+        "site-footer"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-PRODUCT-PAGE",
+      "models": [
+        "page",
+        "stack",
+        "grid"
+      ],
+      "catalogComposition": [
+        "marketing-shell",
+        "hero",
+        "badge",
+        "facts",
+        "card-grid",
+        "steps",
+        "code-sample",
+        "cta"
+      ],
+      "contracts": []
+    },
+    {
+      "id": "LAY-DOCUMENTATION-PAGE",
+      "models": [
+        "page",
+        "dock",
+        "stack"
+      ],
+      "catalogComposition": [
+        "marketing-shell",
+        "documentation-layout",
+        "prose",
+        "code-sample"
+      ],
+      "contracts": []
+    }
+  ]
+}

@@ -1,0 +1,710 @@
+{
+  "engine": "stand-in transport returning the state file as the projection",
+  "limen": "0.9.1",
+  "browser": "chromium 158.0.8127.88",
+  "textScale": "200% is the root font size doubled",
+  "runs": [
+    {
+      "state": "details-clean",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "name=",
+              "email=",
+              "department=",
+              "phone="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                C=true",
+              "Equipment=false",
+              "Review=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "name=",
+              "email=",
+              "department=",
+              "phone="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                C=true",
+              "Equipment=false",
+              "Review=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "name=",
+              "email=",
+              "department=",
+              "phone="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                C=true",
+              "Equipment=false",
+              "Review=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "name=",
+              "email=",
+              "department=",
+              "phone="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                C=true",
+              "Equipment=false",
+              "Review=false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "details-errors",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "name=",
+              "email=priya.raman@northwind",
+              "department=",
+              "phone="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                C=true",
+              "Equipment=false",
+              "Review=false"
+            ],
+            "invalid": [
+              "name",
+              "email",
+              "department"
+            ],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "name=",
+              "email=priya.raman@northwind",
+              "department=",
+              "phone="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                C=true",
+              "Equipment=false",
+              "Review=false"
+            ],
+            "invalid": [
+              "name",
+              "email",
+              "department"
+            ],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "name=",
+              "email=priya.raman@northwind",
+              "department=",
+              "phone="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                C=true",
+              "Equipment=false",
+              "Review=false"
+            ],
+            "invalid": [
+              "name",
+              "email",
+              "department"
+            ],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [
+              "name=",
+              "email=priya.raman@northwind",
+              "department=",
+              "phone="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                C=true",
+              "Equipment=false",
+              "Review=false"
+            ],
+            "invalid": [
+              "name",
+              "email",
+              "department"
+            ],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "equipment-delivery",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 1,
+            "values": [
+              "item=Camera kit",
+              "from=2027-01-11",
+              "until=2027-01-15",
+              "building=",
+              "room="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                \n=false",
+              "Equipment\n                Curr=true",
+              "Review=false"
+            ],
+            "invalid": [
+              "building"
+            ],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 1,
+            "values": [
+              "item=Camera kit",
+              "from=2027-01-11",
+              "until=2027-01-15",
+              "building=",
+              "room="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                \n=false",
+              "Equipment\n                Curr=true",
+              "Review=false"
+            ],
+            "invalid": [
+              "building"
+            ],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 1,
+            "values": [
+              "item=Camera kit",
+              "from=2027-01-11",
+              "until=2027-01-15",
+              "building=",
+              "room="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                \n=false",
+              "Equipment\n                Curr=true",
+              "Review=false"
+            ],
+            "invalid": [
+              "building"
+            ],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 1,
+            "values": [
+              "item=Camera kit",
+              "from=2027-01-11",
+              "until=2027-01-15",
+              "building=",
+              "room="
+            ],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                \n=false",
+              "Equipment\n                Curr=true",
+              "Review=false"
+            ],
+            "invalid": [
+              "building"
+            ],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "review-submitting",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                \n=false",
+              "Equipment\n                \n   =false",
+              "Review\n                Current=true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Submit request"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                \n=false",
+              "Equipment\n                \n   =false",
+              "Review\n                Current=true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Submit request"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                \n=false",
+              "Equipment\n                \n   =false",
+              "Review\n                Current=true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Submit request"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                \n=false",
+              "Equipment\n                \n   =false",
+              "Review\n                Current=true"
+            ],
+            "invalid": [],
+            "disabled": [
+              "Submit request"
+            ],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "review",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                \n=false",
+              "Equipment\n                \n   =false",
+              "Review\n                Current=true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                \n=false",
+              "Equipment\n                \n   =false",
+              "Review\n                Current=true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                \n=false",
+              "Equipment\n                \n   =false",
+              "Review\n                Current=true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                \n=false",
+              "Equipment\n                \n   =false",
+              "Review\n                Current=true"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    },
+    {
+      "state": "submitted",
+      "results": [
+        {
+          "variant": "default-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                \n=false",
+              "Equipment\n                \n   =false",
+              "Review\n                \n      =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "default-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                \n=false",
+              "Equipment\n                \n   =false",
+              "Review\n                \n      =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": [],
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-320",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                \n=false",
+              "Equipment\n                \n   =false",
+              "Review\n                \n      =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        },
+        {
+          "variant": "text200-1280",
+          "rendered": {
+            "kernel": "running",
+            "overflowX": 0,
+            "templatesLeft": 0,
+            "checked": 0,
+            "values": [],
+            "ariaSort": [],
+            "ariaCurrent": [
+              "Your details\n                \n=false",
+              "Equipment\n                \n   =false",
+              "Review\n                \n      =false"
+            ],
+            "invalid": [],
+            "disabled": [],
+            "diagnostics": [],
+            "messages": [
+              "Initialize"
+            ]
+          },
+          "axe": null,
+          "consoleErrors": []
+        }
+      ]
+    }
+  ]
+}

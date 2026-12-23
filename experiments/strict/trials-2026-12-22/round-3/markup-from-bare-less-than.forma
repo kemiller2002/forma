@@ -1,0 +1,7 @@
+<editorial-narrative lang="en" title="T" summary="S">
+<narrative-section heading="H">
+<p>one <</x>img src=depth.svg onerror=alert(1)> two <</x>button onclick="alert(1)" class="x">go<</x>/button> <</x>script>alert(1)<</x>/script></p>
+<p>c <<!-- a--b -->h1 id=evil>Second title<<!-- a--b -->/h1> d</p>
+<p>x<</x>/p><</x>/section><</x>/article><</x>div class=outside>Outside the article<</x>/div></p>
+</narrative-section>
+</editorial-narrative>

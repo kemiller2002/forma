@@ -1,0 +1,110 @@
+{
+  "documentTitle": "Master services agreement, draft 4",
+  "pageLabel": "Page 3 of 6",
+  "pageNumber": "3",
+  "firstPage": false,
+  "lastPage": false,
+  "zoomLabel": "100%",
+  "zoomAtMinimum": false,
+  "zoomAtMaximum": false,
+  "pageLoading": false,
+  "pageFailed": false,
+  "pageFailedMessage": "",
+  "pageReady": true,
+  "pageImage": "assets/media/page-3.svg",
+  "pageAlt": "Page 3: clauses 4 to 6, delivery, liability and governing law",
+  "pages": [
+    {
+      "pgId": "pg1",
+      "pgNumber": "1",
+      "pgThumb": "assets/media/thumb-1.svg",
+      "pgAlt": "Page 1",
+      "pgCurrent": false,
+      "pgComments": "No comments"
+    },
+    {
+      "pgId": "pg2",
+      "pgNumber": "2",
+      "pgThumb": "assets/media/thumb-2.svg",
+      "pgAlt": "Page 2",
+      "pgCurrent": false,
+      "pgComments": "1 comment"
+    },
+    {
+      "pgId": "pg3",
+      "pgNumber": "3",
+      "pgThumb": "assets/media/thumb-3.svg",
+      "pgAlt": "Page 3",
+      "pgCurrent": true,
+      "pgComments": "3 comments"
+    },
+    {
+      "pgId": "pg4",
+      "pgNumber": "4",
+      "pgThumb": "assets/media/thumb-4.svg",
+      "pgAlt": "Page 4",
+      "pgCurrent": false,
+      "pgComments": "No comments"
+    },
+    {
+      "pgId": "pg5",
+      "pgNumber": "5",
+      "pgThumb": "assets/media/thumb-5.svg",
+      "pgAlt": "Page 5",
+      "pgCurrent": false,
+      "pgComments": "No comments"
+    },
+    {
+      "pgId": "pg6",
+      "pgNumber": "6",
+      "pgThumb": "assets/media/thumb-6.svg",
+      "pgAlt": "Page 6",
+      "pgCurrent": false,
+      "pgComments": "2 comments"
+    }
+  ],
+  "showResolved": true,
+  "commentSummary": "3 comments on this page, 2 open",
+  "noComments": false,
+  "annotations": [
+    {
+      "anId": "a1",
+      "anNumber": "1",
+      "anAuthor": "Dana Whitfield",
+      "anTime": "Yesterday, 16:12",
+      "anQuote": "The Supplier shall deliver within thirty (30) days",
+      "anBody": "Thirty days from signature or from the purchase order? Clause 2.1 says purchase order.",
+      "anResolved": false,
+      "anOpen": true,
+      "anSelected": true
+    },
+    {
+      "anId": "a2",
+      "anNumber": "2",
+      "anAuthor": "Rahul Subramaniam",
+      "anTime": "Today, 09:05",
+      "anQuote": "liability shall not exceed the fees paid in the preceding twelve months",
+      "anBody": "Legal asked for twenty-four months in the last three contracts.",
+      "anResolved": false,
+      "anOpen": true,
+      "anSelected": false
+    },
+    {
+      "anId": "a3",
+      "anNumber": "3",
+      "anAuthor": "Dana Whitfield",
+      "anTime": "Today, 09:40",
+      "anQuote": "governed by the laws of England and Wales",
+      "anBody": "Agreed.",
+      "anResolved": true,
+      "anOpen": false,
+      "anSelected": false
+    }
+  ],
+  "commentDraft": "",
+  "commentInvalid": true,
+  "commentError": "Enter a comment.",
+  "cannotApprove": true,
+  "approveReason": "3 comments are still open in this document.",
+  "announcement": ""
+}

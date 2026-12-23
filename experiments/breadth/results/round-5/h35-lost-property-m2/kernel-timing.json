@@ -1,0 +1,48 @@
+[
+ {
+  "state": "ready",
+  "results": [
+   {
+    "width": 320,
+    "projectMs": 9,
+    "layoutMs": 15,
+    "elements": 249
+   },
+   {
+    "width": 768,
+    "projectMs": 8,
+    "layoutMs": 14,
+    "elements": 249
+   },
+   {
+    "width": 1280,
+    "projectMs": 8,
+    "layoutMs": 11,
+    "elements": 249
+   }
+  ]
+ },
+ {
+  "state": "large",
+  "results": [
+   {
+    "width": 320,
+    "projectMs": 70,
+    "layoutMs": 285,
+    "elements": 6200
+   },
+   {
+    "width": 768,
+    "projectMs": 73,
+    "layoutMs": 252,
+    "elements": 6200
+   },
+   {
+    "width": 1280,
+    "projectMs": 76,
+    "layoutMs": 166,
+    "elements": 6200
+   }
+  ]
+ }
+]

@@ -130,6 +130,33 @@ export default {
 </forma-startup>`
     },
     {
+      id: "address-carries-state",
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "button", name: "Try again", expect: { announce: "Demo 1: “Try again” activated. The consuming application performs this action; this page sent nothing and saved nothing." } }
+        ]
+      },
+      title: "Failed start when the address carries state",
+      description: "A link with an empty `href` reloads the page but drops everything after `#`, so an application that keeps its place there (a room, a record, a route) would send the person somewhere else. Such an application uses a button marked `data-forma-action=\"reload\"` instead, and its start-up script, the same script that revealed this failure, reloads the page on it with the address intact.",
+      html: `<forma-startup class="forma-component-tag">
+  <div class="forma-startup" data-forma-extent="region" data-forma-state="failed">
+    <span class="forma-app-identity" data-forma-size="64">
+      <span class="forma-app-identity__mark">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M6 0h20a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6Zm10 8-8 14h16Z"/></svg>
+      </span>
+      <span class="forma-app-identity__name">Northwind Ledger</span>
+    </span>
+    <div class="forma-startup__problem" role="alert">
+      <p class="forma-startup__problem-title">Northwind Ledger could not start.</p>
+      <p>Your place, the March ledger, is kept. Try again.</p>
+      <button type="button" data-forma-action="reload">Try again</button>
+    </div>
+  </div>
+</forma-startup>`
+    },
+    {
       id: "mobile-start",
       interaction: { kind: "static", reasons: ["application-revealed"] },
       title: "Phone start-up",
@@ -170,7 +197,8 @@ export default {
       { name: "data-forma-state", on: ".forma-startup", values: "starting | slow | failed | timed-out", default: "starting", description: "Set by the host page's loader. slow shows the slow-start note at once; failed and timed-out replace the status with the problem region." },
       { name: "data-forma-extent", on: ".forma-startup", values: "region", default: "absent (fills the viewport)", description: "Sizes the screen to a 16rem region instead of the full viewport, for an embedded application or a documentation preview." },
       { name: "role", on: ".forma-startup__status", values: "status", default: "—", description: "Polite live region that holds the activity sentence and the slow-start note." },
-      { name: "role", on: ".forma-startup__problem", values: "alert", default: "—", description: "Announces the failure or timeout when the host writes or reveals it." }
+      { name: "role", on: ".forma-startup__problem", values: "alert", default: "—", description: "Announces the failure or timeout when the host writes or reveals it." },
+      { name: "data-forma-action", on: "button in .forma-startup__problem", values: "reload", default: "—", description: "Marks the recovery button of an application whose address carries state after #. The host's start-up script reloads the page on it; a reload link with an empty href would drop that part of the address." }
     ],
     hooks: {
       "forma-startup": "Root: a centered single column filling the viewport (or a region) on the primary surface.",

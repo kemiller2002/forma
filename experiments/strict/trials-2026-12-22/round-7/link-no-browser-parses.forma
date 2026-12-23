@@ -1,0 +1,17 @@
+<editorial-narrative lang="en" title="Links no browser can follow">
+<narrative-section heading="Addresses"><ul>
+<li><a href="https://1.2.3.4.5/">five-part number</a></li>
+<li><a href="https://256.1.1.1/">octet too large</a></li>
+<li><a href="https://x.0/">last label a number</a></li>
+<li><a href="https://foo.09/">last label 09</a></li>
+<li><a href="https://exa mple.org/">space in the host</a></li>
+<li><a href="https://example.org: 80/">space before the port</a></li>
+<li><a href="https://a‍b.example/">zero-width joiner in the host</a></li>
+<li><a href="https://‮example.org/">bidi override in the host</a></li>
+<li><a href="https://­/">host of one soft hyphen</a></li>
+<li><a href="https://[::1]x/">text after an IPv6 literal</a></li>
+<li><a href="https://xn--a/">bad punycode</a></li>
+<li><a href="https://a�b.example/">U+FFFD in the host</a></li>
+<li><a href="mailto:">mailto with nothing</a></li>
+<li><a href="tel:">tel with nothing</a></li>
+</ul></narrative-section></editorial-narrative>

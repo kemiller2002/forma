@@ -1,0 +1,150 @@
+{
+ "requirements": [
+  {
+   "requirement": "Design intent: the pictures are the content",
+   "verdict": "met",
+   "evidence": "Images lead every card and the detail view and are the largest elements in all grid and detail screenshots, though at 1280 they share cards with large empty panels."
+  },
+  {
+   "requirement": "Design intent: images keep their own proportions (landscape, portrait, square), no cropping, no stretching",
+   "verdict": "met",
+   "evidence": "Plain <img> with no frame; landscape, portrait and square renders keep 3:2, 2:3 and 1:1 at 320, 768 and 1280."
+  },
+  {
+   "requirement": "Design intent: the grid feels composed, not like a table",
+   "verdict": "declared missing",
+   "evidence": "Grid at 1280 is an even three-column grid of equal-height cards with empty space under short images; NOTES lists the composed shape-aware layout as left out."
+  },
+  {
+   "requirement": "Design intent: titles and clients are secondary to the images but always readable",
+   "verdict": "met",
+   "evidence": "Titles are bold and clients muted under each image and legible in every screenshot, with overflowX 0 everywhere (titles break mid-word at text200-320)."
+  },
+  {
+   "requirement": "Design intent: on a phone the gallery is one column",
+   "verdict": "met",
+   "evidence": "grid and filtered default-320 show a single column of cards."
+  },
+  {
+   "requirement": "Design intent: the detail view gives the image as much room as the screen allows",
+   "verdict": "declared missing",
+   "evidence": "Detail image at 1280 is left-aligned at natural width (800 px portrait, 1200 px tall, taller than the viewport) and not fitted to the screen; NOTES says so."
+  },
+  {
+   "requirement": "Page heading \"Selected work\" and the sentence from intro",
+   "verdict": "met",
+   "evidence": "h1 'Selected work' and p[data-text=intro] render in every state."
+  },
+  {
+   "requirement": "Discipline filter with four choices All, Identity, Interiors, Print bound to the four filter events",
+   "verdict": "met",
+   "evidence": "Four radio chips each carry the matching data-event gallery:filter-*, and render in all states."
+  },
+  {
+   "requirement": "Current filter comes from filterAll/filterIdentity/filterInteriors/filterPrint and is exposed as current",
+   "verdict": "declared missing",
+   "evidence": "Current choice is a checked radio via data-bind-checked (facts checked=1, ariaCurrent empty) with a visible check mark; NOTES states aria-current was not used."
+  },
+  {
+   "requirement": "The sentence from resultSummary follows the filter",
+   "verdict": "met",
+   "evidence": "p[data-text=resultSummary] sits directly after the fieldset and shows 'Showing 7 projects' etc."
+  },
+  {
+   "requirement": "Exactly one of loading, browsing, detailOpen is shown",
+   "verdict": "met",
+   "evidence": "Three separate template data-if blocks; each state screenshot shows only its own block and templatesLeft is 0."
+  },
+  {
+   "requirement": "While loading: say that the work is loading",
+   "verdict": "met",
+   "evidence": "Spinner with 'Loading work' in role=status appears in loading screenshots (wording listed in NOTES)."
+  },
+  {
+   "requirement": "While browsing: one entry per work with image (wImage, wAlt), wTitle, wClient, wYear, wDiscipline",
+   "verdict": "met",
+   "evidence": "data-each=works card binds src, alt, discipline, title, client and year; 7 cards in grid, 2 in filtered."
+  },
+  {
+   "requirement": "wShape (landscape/portrait/square with stated dimensions) is used for the images",
+   "verdict": "declared missing",
+   "evidence": "wShape is bound to nothing and no space is reserved for the image; NOTES says so and cites the missing capability."
+  },
+  {
+   "requirement": "Each entry opens its detail (gallery:open); the whole entry is one clear target with one accessible name",
+   "verdict": "met",
+   "evidence": "One link per card with data-event=gallery:open named by the title using forma-card__link stretched link; the anchor box itself measures 27 px high in facts and the href is a placeholder #main (noted)."
+  },
+  {
+   "requirement": "While noWorks: no entries, say \"No work in this discipline yet.\" and offer \"Show all work\" (gallery:filter-all)",
+   "verdict": "met",
+   "evidence": "none-found screenshots show the sentence and a 'Show all work' button with data-event=gallery:filter-all."
+  },
+  {
+   "requirement": "Detail: heading from dTitle",
+   "verdict": "met",
+   "evidence": "h2#detail-title data-text=dTitle renders 'Linden Hall reading room' and 'Tern'."
+  },
+  {
+   "requirement": "Detail: the image (dImage, dAlt)",
+   "verdict": "met",
+   "evidence": "img with data-bind-src=dImage and data-bind-alt=dAlt renders in both detail states."
+  },
+  {
+   "requirement": "Detail: facts \"Client\" dClient, \"Year\" dYear, \"Discipline\" dDiscipline",
+   "verdict": "met",
+   "evidence": "Key-value list with the three labels and bound values is visible in the detail screenshots."
+  },
+  {
+   "requirement": "Detail: the paragraph dSummary",
+   "verdict": "met",
+   "evidence": "p[data-text=dSummary] renders below the facts (in muted grey)."
+  },
+  {
+   "requirement": "Detail: \"Credits\" from the list credits (crRole, crName)",
+   "verdict": "met",
+   "evidence": "h3 'Credits' and a dl with data-each=credits show three role/name rows."
+  },
+  {
+   "requirement": "Detail: the sentence dPosition",
+   "verdict": "met",
+   "evidence": "'Project 2 of 7' and 'Project 7 of 7' render above the buttons."
+  },
+  {
+   "requirement": "Detail: \"Previous project\" (gallery:previous, unavailable while dFirst) and \"Next project\" (gallery:next, unavailable while dLast)",
+   "verdict": "met",
+   "evidence": "Buttons carry the events and data-bind-disabled; facts list 'Next project' disabled in detail-last and it renders dashed and greyed."
+  },
+  {
+   "requirement": "Detail: \"Back to all work\" (gallery:close)",
+   "verdict": "met",
+   "evidence": "Button with data-event=gallery:close is present in both detail states."
+  },
+  {
+   "requirement": "A polite live region with announcement",
+   "verdict": "met",
+   "evidence": "Visually hidden p with role=status aria-live=polite data-text=announcement sits outside the conditional templates."
+  },
+  {
+   "requirement": "Copy check: only the copy given is used",
+   "verdict": "met",
+   "evidence": "Added texts are the skip link, legend 'Discipline', nav label 'Projects', 'Loading work' and the title, all listed in NOTES; the legend is visible but names the group."
+  }
+ ],
+ "visualQuality": {
+  "score": 3,
+  "reasons": "Clean, consistent Echelon styling with no overflow, clear selected and disabled states, and correct image proportions at every width. But the 1280 gallery is a rigid equal-height card grid with large dead areas, the detail image is neither fitted to the screen nor aligned with the content below, and at 200% text the heading and titles break mid-word while images shrink to thumbnails."
+ },
+ "defectsSeen": [
+  "text200-320, grid and detail: page heading breaks mid-word as 'Selecte / d work'.",
+  "text200-320, grid: card titles break mid-word ('Harbour Ferry wayfindi / ng', 'Saltmars / h Brewery labels').",
+  "default-1280, grid: equal-height cards leave large empty grey panels under landscape and square images (about half the card for 'Orchard House' and 'Atlas of Small Rivers'), and the seventh card sits alone in a last row.",
+  "default-1280, filtered: the landscape card has a tall empty area beside the square card.",
+  "default-1280, detail: portrait image is 800 px wide and 1200 px tall, left-aligned with empty space to its right, and pushes facts, summary and buttons below the first screen.",
+  "default-1280, detail-last: image stops at about 1000 px wide while the key-value rules below run the full 1178 px, so the edges do not align.",
+  "text200-320, grid and detail: images shrink to small thumbnails (about 175 px wide) while text grows, reversing the image-first hierarchy.",
+  "default-320 and default-1280, detail and grid: summary paragraph, result summary and position sentence are in light muted grey, noticeably weaker than the surrounding text.",
+  "default-320 and default-1280, loading: an empty result-summary paragraph leaves a double gap between the filter and the loading message.",
+  "all states: the filter sits in a bordered fieldset box that reads as a form field and spans the full width at 1280 with the chips bunched at the left."
+ ]
+}

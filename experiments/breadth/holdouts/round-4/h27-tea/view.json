@@ -1,0 +1,97 @@
+{
+  "view": {
+    "listing": "boolean",
+    "choosing": "boolean",
+    "query": "text",
+    "types": {
+      "list": {
+        "tyId": "text",
+        "tyLabel": "text",
+        "tySelected": "boolean"
+      }
+    },
+    "resultSummary": "text",
+    "nothingFound": "boolean",
+    "teas": {
+      "list": {
+        "tId": "text",
+        "tName": "text",
+        "tOrigin": "text",
+        "tPrice": "text",
+        "tType": "text",
+        "tImage": "text",
+        "tAlt": "text",
+        "tTagged": "boolean",
+        "tTag": "text",
+        "tStock": "text",
+        "tStockTone": "text",
+        "tCanChoose": "boolean",
+        "tSoldOut": "boolean"
+      }
+    },
+    "cName": "text",
+    "cOrigin": "text",
+    "cImage": "text",
+    "cAlt": "text",
+    "cAbout": "text",
+    "cBrew": "text",
+    "packs": {
+      "list": {
+        "pkId": "text",
+        "pkLabel": "text",
+        "pkPrice": "text",
+        "pkRate": "text",
+        "pkSelected": "boolean",
+        "pkSoldOut": "boolean"
+      }
+    },
+    "quantity": "text",
+    "atMinimum": "boolean",
+    "atMaximum": "boolean",
+    "quantityNote": "text",
+    "linePrice": "text",
+    "cannotAdd": "boolean",
+    "cannotAddReason": "text",
+    "justAdded": "boolean",
+    "addedMessage": "text",
+    "basketEmpty": "boolean",
+    "basketSummary": "text",
+    "lines": {
+      "list": {
+        "bId": "text",
+        "bName": "text",
+        "bDetail": "text",
+        "bQuantity": "text",
+        "bEach": "text",
+        "bPrice": "text"
+      }
+    },
+    "code": "text",
+    "codeInvalid": "boolean",
+    "codeError": "text",
+    "hasDiscount": "boolean",
+    "discountLabel": "text",
+    "discount": "text",
+    "subtotal": "text",
+    "delivery": "text",
+    "total": "text",
+    "deliveryNote": "text",
+    "deliveryShare": "text",
+    "deliveryFree": "boolean",
+    "announcement": "text"
+  },
+  "events": {
+    "tea:search": {},
+    "tea:type": {},
+    "tea:open": {},
+    "tea:clear": {},
+    "tea:pack": {},
+    "tea:fewer": {},
+    "tea:more": {},
+    "tea:add": {},
+    "tea:back": {},
+    "tea:remove": {},
+    "tea:code": {},
+    "tea:checkout": {}
+  }
+}

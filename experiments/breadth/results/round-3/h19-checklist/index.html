@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-forma-brand="echelon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist builder</title>
+<link rel="stylesheet" href="assets/forma/forma-all.css">
+<link rel="stylesheet" href="assets/theme/echelon.css">
+<link rel="stylesheet" href="assets/theme/echelon-fonts.css">
+<link rel="stylesheet" href="assets/theme/echelon-app.css">
+</head>
+<body>
+<a class="forma-skip-link" href="#steps">Skip to the steps</a>
+<div class="forma-container">
+<main class="forma-workspace-shell">
+  <header class="forma-workspace-shell__landmark">
+    <h1 data-text="flowName"></h1>
+    <p data-text="savedState"></p>
+    <p data-text="issueSummary" data-bind-hidden="hasIssues"></p>
+    <template data-if="hasIssues">
+      <p class="forma-validation-message"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="issueSummary"></span></p>
+    </template>
+    <div class="forma-actions">
+      <button type="button" data-forma-variant="primary" data-event="list:publish" data-bind-disabled="publishBlocked" aria-describedby="publish-reason">Publish checklist</button>
+    </div>
+    <p id="publish-reason" data-text="publishReason"></p>
+    <p role="status" aria-live="polite" data-text="announcement"></p>
+  </header>
+
+  <section class="forma-workspace-shell__primary" id="steps" tabindex="-1" aria-label="Steps">
+    <section class="forma-command-group" aria-labelledby="edit-steps-title">
+      <h2 class="forma-command-group__label" id="edit-steps-title">Edit steps</h2>
+      <div class="forma-command-group__commands" role="toolbar" aria-labelledby="edit-steps-title">
+        <button type="button" data-event="list:add">Add step</button>
+        <button type="button" data-event="list:up" data-bind-disabled="upBlocked">Move up</button>
+        <button type="button" data-event="list:down" data-bind-disabled="downBlocked">Move down</button>
+        <button type="button" data-forma-variant="destructive" data-event="list:remove" data-bind-disabled="removeBlocked">Remove step</button>
+        <button type="button" data-event="list:undo" data-bind-disabled="undoBlocked">Undo</button>
+        <button type="button" data-event="list:redo" data-bind-disabled="redoBlocked">Redo</button>
+      </div>
+    </section>
+
+    <template data-if="hasSteps">
+      <fieldset class="forma-choice-group">
+        <legend class="forma-choice-group__legend"><span class="forma-visually-hidden">Steps, in order</span></legend>
+        <ol class="forma-timeline">
+          <template data-each="tasks" data-key="tId">
+            <li class="forma-timeline__item" data-bind-aria-current="tSelected">
+              <div class="forma-timeline__marker" aria-hidden="true"></div>
+              <div class="forma-timeline__content">
+                <label class="forma-choice">
+                  <input type="radio" name="chosen-step" data-bind-value="tId" data-bind-checked="tSelected" data-event="list:choose">
+                  <span class="forma-choice__content">
+                    <strong data-text="tNumber"></strong>
+                    <span data-text="tKind"></span>
+                    <strong data-text="tTitle"></strong>
+                    <span data-text="tDetail"></span>
+                  </span>
+                </label>
+                <p data-text="tThen" data-bind-hidden="tBranches"></p>
+                <template data-if="tBranches">
+                  <ul class="forma-badge-list">
+                    <li><span class="forma-badge" data-text="tYes"></span></li>
+                    <li><span class="forma-badge" data-text="tNo"></span></li>
+                  </ul>
+                </template>
+                <template data-if="tBroken">
+                  <p class="forma-validation-message"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="tProblem"></span></p>
+                </template>
+              </div>
+            </li>
+          </template>
+        </ol>
+      </fieldset>
+    </template>
+
+    <template data-if="noSteps">
+      <section class="forma-empty-state" aria-labelledby="no-steps-title">
+        <h2 id="no-steps-title">This checklist has no steps yet.</h2>
+        <button type="button" data-event="list:add">Add the first step</button>
+      </section>
+    </template>
+  </section>
+
+  <aside class="forma-workspace-shell__inspector" aria-label="Step settings">
+    <template data-if="nothingChosen">
+      <p>Choose a step to change it.</p>
+    </template>
+    <template data-if="stepChosen">
+      <form class="forma-form" data-event="list:save" aria-labelledby="settings-title" novalidate>
+        <h2 id="settings-title">Step settings</h2>
+        <div class="forma-field">
+          <label class="forma-field__label" for="step-title">Title (required)</label>
+          <input type="text" id="step-title" name="title" required autocomplete="off" data-bind-value="eTitle" data-bind-aria-invalid="eTitleInvalid" aria-describedby="step-title-error">
+          <template data-if="eTitleInvalid">
+            <p class="forma-validation-message" id="step-title-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="eTitleError"></span></p>
+          </template>
+        </div>
+        <label class="forma-select-field">
+          <span class="forma-field__label">Kind</span>
+          <span class="forma-select">
+            <select class="forma-select__input" name="kind">
+              <template data-each="eKinds" data-key="ekId">
+                <option data-bind-value="ekId" data-bind-selected="ekSelected" data-text="ekLabel"></option>
+              </template>
+            </select>
+            <span class="forma-select__indicator" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="forma-select-field">
+          <span class="forma-field__label">Owner</span>
+          <span class="forma-select">
+            <select class="forma-select__input" name="owner">
+              <template data-each="eOwners" data-key="eoId">
+                <option data-bind-value="eoId" data-bind-selected="eoSelected" data-text="eoLabel"></option>
+              </template>
+            </select>
+            <span class="forma-select__indicator" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="forma-numeric-stepper">
+          <span class="forma-numeric-stepper__label">Due</span>
+          <input type="number" name="due" min="0" step="1" inputmode="numeric" data-bind-value="eDue">
+          <span class="forma-field__description">days before the start date</span>
+        </label>
+        <label class="forma-checkbox">
+          <input class="forma-checkbox__input" type="checkbox" name="remind" data-bind-checked="eRemind">
+          <span class="forma-checkbox__box" aria-hidden="true"></span>
+          <span class="forma-checkbox__text">
+            <span class="forma-checkbox__label">Send a reminder the day before</span>
+          </span>
+        </label>
+        <div class="forma-actions">
+          <button type="submit" data-forma-variant="primary" data-bind-disabled="unchanged">Save step</button>
+          <button type="button" data-event="list:discard" data-bind-disabled="unchanged">Discard changes</button>
+        </div>
+      </form>
+    </template>
+  </aside>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+{
+  "listing": true,
+  "choosing": false,
+  "query": "",
+  "lights": [
+    {
+      "liId": "any",
+      "liLabel": "Any light",
+      "liSelected": false
+    },
+    {
+      "liId": "sun",
+      "liLabel": "Full sun",
+      "liSelected": false
+    },
+    {
+      "liId": "part",
+      "liLabel": "Part shade",
+      "liSelected": false
+    },
+    {
+      "liId": "shade",
+      "liLabel": "Shade",
+      "liSelected": true
+    }
+  ],
+  "resultSummary": "2 plants for shade",
+  "nothingFound": false,
+  "plants": [
+    {
+      "pId": "p3",
+      "pName": "Climbing hydrangea for a north-facing wall",
+      "pLatin": "Hydrangea anomala subsp. petiolaris",
+      "pPrice": "from £19.00",
+      "pLight": "Shade",
+      "pImage": "assets/media/plant-3.svg",
+      "pAlt": "Climbing hydrangea for a north-facing wall",
+      "pTagged": true,
+      "pTag": "Staff pick",
+      "pSoldOut": false,
+      "pInStock": true
+    },
+    {
+      "pId": "p5",
+      "pName": "Hart's-tongue fern",
+      "pLatin": "Asplenium scolopendrium",
+      "pPrice": "from £9.75",
+      "pLight": "Shade",
+      "pImage": "assets/media/plant-5.svg",
+      "pAlt": "Hart's-tongue fern",
+      "pTagged": false,
+      "pTag": "",
+      "pSoldOut": false,
+      "pInStock": true
+    }
+  ],
+  "cName": "",
+  "cLatin": "",
+  "cImage": "",
+  "cAlt": "",
+  "cAbout": "",
+  "cCare": "",
+  "sizes": [],
+  "quantity": "1",
+  "atMinimum": true,
+  "linePrice": "",
+  "cannotAdd": false,
+  "cannotAddReason": "",
+  "justAdded": false,
+  "addedMessage": "",
+  "basketEmpty": false,
+  "basketSummary": "4 plants in your basket",
+  "lines": [
+    {
+      "bId": "b1",
+      "bName": "Japanese maple",
+      "bDetail": "5 litre pot",
+      "bQuantity": "1",
+      "bPrice": "£58.00"
+    },
+    {
+      "bId": "b2",
+      "bName": "Hart's-tongue fern",
+      "bDetail": "9 cm pot",
+      "bQuantity": "3",
+      "bPrice": "£29.25"
+    }
+  ],
+  "subtotal": "£87.25",
+  "delivery": "£6.50",
+  "total": "£93.75",
+  "deliveryNote": "Free delivery on orders over £100.",
+  "announcement": ""
+}

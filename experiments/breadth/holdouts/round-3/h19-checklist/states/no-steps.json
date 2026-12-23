@@ -1,0 +1,69 @@
+{
+  "flowName": "New starter checklist",
+  "savedState": "All changes saved",
+  "issueSummary": "No problems found",
+  "hasIssues": false,
+  "publishBlocked": true,
+  "publishReason": "Add a step first.",
+  "noSteps": true,
+  "hasSteps": false,
+  "tasks": [],
+  "upBlocked": true,
+  "downBlocked": true,
+  "removeBlocked": true,
+  "undoBlocked": true,
+  "redoBlocked": true,
+  "nothingChosen": true,
+  "stepChosen": false,
+  "eTitle": "",
+  "eTitleInvalid": false,
+  "eTitleError": "",
+  "eKinds": [
+    {
+      "ekId": "Start",
+      "ekLabel": "Start",
+      "ekSelected": false
+    },
+    {
+      "ekId": "Task",
+      "ekLabel": "Task",
+      "ekSelected": false
+    },
+    {
+      "ekId": "Decision",
+      "ekLabel": "Decision",
+      "ekSelected": false
+    },
+    {
+      "ekId": "Finish",
+      "ekLabel": "Finish",
+      "ekSelected": false
+    }
+  ],
+  "eOwners": [
+    {
+      "eoId": "",
+      "eoLabel": "Choose an owner",
+      "eoSelected": true
+    },
+    {
+      "eoId": "hr",
+      "eoLabel": "HR",
+      "eoSelected": false
+    },
+    {
+      "eoId": "it",
+      "eoLabel": "IT",
+      "eoSelected": false
+    },
+    {
+      "eoId": "fac",
+      "eoLabel": "Facilities",
+      "eoSelected": false
+    }
+  ],
+  "eDue": "",
+  "eRemind": false,
+  "unchanged": true,
+  "announcement": ""
+}

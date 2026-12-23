@@ -1,0 +1,96 @@
+{
+  "view": {
+    "procName": "text",
+    "savedState": "text",
+    "savedTone": "text",
+    "issueSummary": "text",
+    "issueTone": "text",
+    "hasIssues": "boolean",
+    "publishBlocked": "boolean",
+    "publishReason": "text",
+    "noSteps": "boolean",
+    "hasSteps": "boolean",
+    "steps": {
+      "list": {
+        "stId": "text",
+        "stNumber": "text",
+        "stKind": "text",
+        "stTitle": "text",
+        "stDetail": "text",
+        "stWho": "text",
+        "stOnPath": "boolean",
+        "stPathLabel": "text",
+        "stThen": "text",
+        "stBranches": "boolean",
+        "stPathA": "text",
+        "stPathB": "text",
+        "stHasThird": "boolean",
+        "stPathC": "text",
+        "stSelected": "boolean",
+        "stBroken": "boolean",
+        "stProblem": "text"
+      }
+    },
+    "earlierBlocked": "boolean",
+    "laterBlocked": "boolean",
+    "copyBlocked": "boolean",
+    "deleteBlocked": "boolean",
+    "undoBlocked": "boolean",
+    "redoBlocked": "boolean",
+    "nothingChosen": "boolean",
+    "stepChosen": "boolean",
+    "eHeading": "text",
+    "eTitle": "text",
+    "eTitleInvalid": "boolean",
+    "eTitleError": "text",
+    "eKinds": {
+      "list": {
+        "ekId": "text",
+        "ekLabel": "text",
+        "ekSelected": "boolean"
+      }
+    },
+    "eInstructions": "text",
+    "eRoles": {
+      "list": {
+        "erId": "text",
+        "erLabel": "text",
+        "erSelected": "boolean"
+      }
+    },
+    "eIsWait": "boolean",
+    "eWait": "text",
+    "eWaitInvalid": "boolean",
+    "eWaitError": "text",
+    "eIsDecision": "boolean",
+    "ePaths": {
+      "list": {
+        "epId": "text",
+        "epAnswer": "text",
+        "epTarget": "text"
+      }
+    },
+    "pathsFull": "boolean",
+    "eSignOff": "boolean",
+    "unchanged": "boolean",
+    "saving": "boolean",
+    "saveFailed": "boolean",
+    "saveFailedMessage": "text",
+    "announcement": "text"
+  },
+  "events": {
+    "proc:publish": {},
+    "proc:add": {},
+    "proc:earlier": {},
+    "proc:later": {},
+    "proc:copy": {},
+    "proc:delete": {},
+    "proc:undo": {},
+    "proc:redo": {},
+    "proc:choose": {},
+    "proc:save": {},
+    "proc:discard": {},
+    "proc:add-path": {},
+    "proc:remove-path": {}
+  }
+}

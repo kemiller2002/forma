@@ -22,6 +22,16 @@ const css = sources.map(read).join("\n");
 const globalAttributes = [...css.matchAll(/(?<![\w\])-])\[(data-forma-[a-z0-9-]+)(?:[~|^$*]?=["']?([^"'\]]+)["']?)?\]/g)]
   .map(match => ({ root: "*", name: match[1], values: match[2] ? [match[2]] : [] }));
 
+// Attribute selectors on a native element type, written as tag[attr] or as a tag inside a :where()/:is() list
+// (for example :where(button, .forma-button)[data-forma-variant="primary"]), are legal on that element with no
+// Forma class: root "<tag>".
+const attributePattern = String.raw`\[(data-forma-[a-z0-9-]+)(?:[~|^$*]?=["']?([^"'\]]+)["']?)?\]`;
+const tagUse = (tag, match) => ({ root: `<${tag}>`, name: match.at(-2), values: match.at(-1) ? [match.at(-1)] : [] });
+const listedTags = [...css.matchAll(new RegExp(String.raw`:(?:where|is)\(([^()]*)\)` + attributePattern, "g"))]
+  .flatMap(match => match[1].split(",").map(item => item.trim()).filter(item => /^[a-z][a-z0-9]*$/.test(item)).map(tag => tagUse(tag, match)));
+const bareTags = [...css.matchAll(new RegExp(String.raw`(?<![\w.#:-])([a-z][a-z0-9]*)` + attributePattern, "g"))].map(match => tagUse(match[1], match));
+const elementAttributes = [...listedTags, ...bareTags];
+
 const properties = [...index.byRoot.values()].flatMap(entry =>
   entry.customProperties.map(property => ({ root: entry.root, name: property.name })));
 
@@ -30,7 +40,7 @@ const document = {
   forma: JSON.parse(read("package.json")).version,
   sources: sources.map(file => ({ path: file, sha256: digest(read(file)) })),
   classes: [...index.classes].sort(),
-  attributes: [...attributes, ...globalAttributes],
+  attributes: [...attributes, ...globalAttributes, ...elementAttributes],
   properties
 };
 

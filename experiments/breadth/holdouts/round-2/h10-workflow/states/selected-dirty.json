@@ -1,0 +1,124 @@
+{
+  "workflowName": "Expense approval",
+  "saveState": "Unsaved changes",
+  "problemSummary": "No problems",
+  "hasProblems": false,
+  "cannotPublish": true,
+  "publishReason": "Save or discard your changes before publishing.",
+  "empty": false,
+  "hasNodes": true,
+  "nodes": [
+    {
+      "ndId": "n1",
+      "ndNumber": "1",
+      "ndKind": "Trigger",
+      "ndTitle": "Expense submitted",
+      "ndSummary": "Starts when an employee submits an expense claim.",
+      "ndNext": "Then: step 2",
+      "ndSelected": false,
+      "ndInvalid": false,
+      "ndProblem": ""
+    },
+    {
+      "ndId": "n2",
+      "ndNumber": "2",
+      "ndKind": "Condition",
+      "ndTitle": "Amount over £500?",
+      "ndSummary": "Compares the claim total with the approval limit.",
+      "ndNext": "If yes: step 3. If no: step 4",
+      "ndSelected": false,
+      "ndInvalid": false,
+      "ndProblem": ""
+    },
+    {
+      "ndId": "n3",
+      "ndNumber": "3",
+      "ndKind": "Action",
+      "ndTitle": "Ask the finance director to approve",
+      "ndSummary": "Assigned to the finance director. Waits at most 48 hours.",
+      "ndNext": "Then: step 4",
+      "ndSelected": true,
+      "ndInvalid": false,
+      "ndProblem": ""
+    },
+    {
+      "ndId": "n4",
+      "ndNumber": "4",
+      "ndKind": "Action",
+      "ndTitle": "Ask the line manager to approve",
+      "ndSummary": "Assigned to the claimant's line manager. Waits at most 72 hours.",
+      "ndNext": "If approved: step 5. If rejected: step 6",
+      "ndSelected": false,
+      "ndInvalid": false,
+      "ndProblem": ""
+    },
+    {
+      "ndId": "n5",
+      "ndNumber": "5",
+      "ndKind": "Action",
+      "ndTitle": "Schedule payment in the next weekly payroll run and notify the claimant",
+      "ndSummary": "Adds the claim to payroll.",
+      "ndNext": "Then: step 7",
+      "ndSelected": false,
+      "ndInvalid": false,
+      "ndProblem": ""
+    },
+    {
+      "ndId": "n6",
+      "ndNumber": "6",
+      "ndKind": "Action",
+      "ndTitle": "Return to claimant",
+      "ndSummary": "Sends the claim back with the approver's note.",
+      "ndNext": "Then: step 7",
+      "ndSelected": false,
+      "ndInvalid": false,
+      "ndProblem": ""
+    },
+    {
+      "ndId": "n7",
+      "ndNumber": "7",
+      "ndKind": "End",
+      "ndTitle": "Finished",
+      "ndSummary": "The workflow ends.",
+      "ndNext": "No next step",
+      "ndSelected": false,
+      "ndInvalid": false,
+      "ndProblem": ""
+    }
+  ],
+  "cannotMoveUp": false,
+  "cannotMoveDown": false,
+  "cannotDelete": false,
+  "cannotUndo": false,
+  "cannotRedo": true,
+  "hasSelection": true,
+  "noSelection": false,
+  "kinds": [
+    {
+      "kdId": "Trigger",
+      "kdLabel": "Trigger"
+    },
+    {
+      "kdId": "Condition",
+      "kdLabel": "Condition"
+    },
+    {
+      "kdId": "Action",
+      "kdLabel": "Action"
+    },
+    {
+      "kdId": "End",
+      "kdLabel": "End"
+    }
+  ],
+  "sName": "Ask the finance director to approve",
+  "sKind": "Action",
+  "sAssignee": "Finance director",
+  "sWait": "24",
+  "sNotify": true,
+  "sNameInvalid": false,
+  "sNameError": "",
+  "dirty": true,
+  "clean": false,
+  "announcement": ""
+}

@@ -1,0 +1,85 @@
+{
+  "view": {
+    "network": "text",
+    "periodLabel": "text",
+    "periods": {
+      "list": {
+        "peId": "text",
+        "peLabel": "text",
+        "peSelected": "boolean"
+      }
+    },
+    "loading": "boolean",
+    "failed": "boolean",
+    "failureMessage": "text",
+    "ready": "boolean",
+    "stale": "boolean",
+    "staleMessage": "text",
+    "updated": "text",
+    "refreshing": "boolean",
+    "kpis": {
+      "list": {
+        "kId": "text",
+        "kLabel": "text",
+        "kAvailable": "boolean",
+        "kUnavailable": "boolean",
+        "kValue": "text",
+        "kUnit": "text",
+        "kChange": "text",
+        "kDirection": "text",
+        "kStatus": "text",
+        "kTone": "text",
+        "kReason": "text"
+      }
+    },
+    "targetLabel": "text",
+    "targetShare": "text",
+    "hasHours": "boolean",
+    "noHours": "boolean",
+    "hours": {
+      "list": {
+        "hId": "text",
+        "hLabel": "text",
+        "hValue": "text",
+        "hShare": "text",
+        "hTrips": "text",
+        "hStatus": "text",
+        "hTone": "text"
+      }
+    },
+    "hasRoutes": "boolean",
+    "noRoutes": "boolean",
+    "routes": {
+      "list": {
+        "rId": "text",
+        "rNumber": "text",
+        "rName": "text",
+        "rTrips": "text",
+        "rOnTime": "text",
+        "rOnTimeShare": "text",
+        "rLate": "text",
+        "rCancelled": "text",
+        "rStatus": "text",
+        "rTone": "text"
+      }
+    },
+    "hasAlerts": "boolean",
+    "noAlerts": "boolean",
+    "alerts": {
+      "list": {
+        "aId": "text",
+        "aTitle": "text",
+        "aDetail": "text",
+        "aSince": "text",
+        "aStatus": "text",
+        "aTone": "text"
+      }
+    },
+    "announcement": "text"
+  },
+  "events": {
+    "bus:period": {},
+    "bus:refresh": {},
+    "bus:retry": {}
+  }
+}

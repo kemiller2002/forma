@@ -1,0 +1,22 @@
+  <template data-if="screenJoin">
+    <main id="screen-join" aria-labelledby="join-title">
+    <div class="forma-container forma-stack" data-forma-width="narrow">
+      <div class="aevor-wordmark">
+        <template data-if="noPackLogo"><span class="aevor-slot"><svg class="aevor-emblem" aria-hidden="true" focusable="false"><use href="#aevor-emblem"/></svg></span></template><template data-if="hasPackLogo"><img class="aevor-emblem aevor-emblem--pack" alt="" src="data:," data-bind-src="packLogo"></template>
+        <p class="aevor-wordmark__name">Aevor Virtual</p>
+      </div>
+      <template data-if="noPackFrame"><div class="aevor-rule" aria-hidden="true"></div></template><template data-if="hasPackFrame"><img class="aevor-frame" alt="" src="data:," data-bind-src="packFrame"></template>
+      <h1 id="join-title">Join <span data-text="joinRoomName"></span></h1>
+      <section class="forma-surface" aria-labelledby="join-title"><form class="forma-form" id="join-seat-form" data-event="claimSeat" novalidate>
+        <div class="forma-field">
+          <label class="forma-field__label" for="join-name">Your display name</label>
+          <span class="forma-field__description" id="join-name-hint">If another player uses the same name, a number is added so you can tell you apart.</span>
+          <input id="join-name" type="text" autocomplete="nickname" aria-describedby="join-name-hint" data-on="input" data-event="joinName" data-bind-value="joinNameValue">
+        </div>
+        <template data-if="admissionClosedJoin"><p class="forma-inline-message" data-forma-status="danger"><span class="forma-inline-message__label">Closed:</span> The game master has closed admission. Ask them to reopen it.</p></template>
+        <template data-if="hasProblem"><p class="forma-inline-message" data-forma-status="danger" role="alert"><span class="forma-inline-message__label">Problem:</span> <span data-text="problem"></span></p></template>
+        <div class="forma-cluster"><button type="submit" data-forma-variant="primary" id="take-seat">Take a seat</button></div>
+      </form></section>
+    </div>
+    </main>
+  </template>
