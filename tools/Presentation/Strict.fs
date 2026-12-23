@@ -239,14 +239,24 @@ let private addressFault (image: bool) (raw: string) : string option =
             | Globalization.UnicodeCategory.OtherLetter | Globalization.UnicodeCategory.LowercaseLetter | Globalization.UnicodeCategory.UppercaseLetter
             | Globalization.UnicodeCategory.DecimalDigitNumber -> false
             | _ -> r.Value > 0x7E || r.Value < 0x21 || r.Value = int '\\' || r.Value = int '"' || r.Value = int '<' || r.Value = int '>' || r.Value = int '`' || r.Value = int '^' || r.Value = int '{' || r.Value = int '}' || r.Value = int '|')
-    let label = "[\\p{L}\\p{Nd}]([\\p{L}\\p{Nd}-]*[\\p{L}\\p{Nd}])?"
-    let host = sprintf "((?!xn--)%s\\.)*(?!xn--)\\p{L}([\\p{L}\\p{Nd}-]*[\\p{L}\\p{Nd}])?" label
-    let web = Text.RegularExpressions.Regex.IsMatch(value, sprintf "^https?://%s(:[0-9]{1,5})?([/?#].*)?$" host, Text.RegularExpressions.RegexOptions.IgnoreCase)
+    // A host is ASCII: letters, digits and hyphens, the last label a name. A host in another script is written
+    // in its ASCII form, which is checked to be one: of 1,553 hosts accepted as "letters", 66 were ones no
+    // browser parses (eighth round).
+    let hostOf = Text.RegularExpressions.Regex.Match(value, "^https?://([A-Za-z0-9.-]+)(:[0-9]{1,5})?([/?#].*)?$", Text.RegularExpressions.RegexOptions.IgnoreCase)
+    let sound (label: string) =
+        Text.RegularExpressions.Regex.IsMatch(label, "^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?$")
+        // No encoded form either: whether `xn--…` names a host is decided by rules (mapping, direction) this
+        // compiler does not hold, and `xn--a` passed a round trip here and parses in no browser.
+        && not (label.StartsWith("xn--", StringComparison.OrdinalIgnoreCase))
+    let web =
+        hostOf.Success
+        && (let labels = hostOf.Groups.[1].Value.Split '.' in labels |> Array.forall sound && Char.IsAsciiLetter (Array.last labels).[0] && hostOf.Groups.[1].Value.Length <= 253)
     let mail = Text.RegularExpressions.Regex.IsMatch(value, "^mailto:[^@?#/:]+@[^@?#/:]+(\\?.*)?$", Text.RegularExpressions.RegexOptions.IgnoreCase)
     let phone = Text.RegularExpressions.Regex.IsMatch(value, "^tel:\\+?[0-9][0-9().-]*$", Text.RegularExpressions.RegexOptions.IgnoreCase)
     let first = match value.IndexOfAny [| '/'; '?'; '#' |] with | -1 -> value | i -> value.Substring(0, i)
     let relative = not (first.Contains ':') && not (value.StartsWith "/")
-    if odd then Some "holds a space, a control, or a character that is not part of an address"
+    if odd then Some "holds a space, a control, or a character that is not part of an address (percent-encode it)"
+    elif value.StartsWith "/" then Some "begins with '/', a path from the site's root, which the build cannot vouch for; write a relative path"
     elif value.Contains ":~:" then Some "holds ':~:', which a browser reads as a directive, not as part of the address"
     elif relative || web then None
     elif image then Some "is not a file beside the page or a plain https address, so no browser can show it as an image"

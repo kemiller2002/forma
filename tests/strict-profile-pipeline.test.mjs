@@ -218,7 +218,7 @@ test("a reference is decoded only as every browser decodes it, and an ordinary a
   assert.deepEqual(refused([
     ["an item with no end tag", "FORMA-S001", /<li> is still open/, inSection("<ul><li>a<li>b</ul>")],
     ["a paragraph with no end tag", "FORMA-S001", /<p> is/, inSection("<p>one<p>two</p>")],
-    ["an end tag with an attribute", "FORMA-S001", /end tag holds more than its name/, inSection('<p>Terms: <em>none</em title="a>b"> apply.</p>')],
+    ["an end tag with an attribute", "FORMA-S001", /not followed by a plain name/, inSection('<p>Terms: <em>none</em title="a>b"> apply.</p>')],
     ["a tag name with a Kelvin sign", "FORMA-S001", /outside ASCII/, inSection("<bloc\u212Aquote><p>q</p></bloc\u212Aquote>")]
   ]), []);
   assert.match(page(inSection("<p>&#000000000065;</p>")), /<p>A<\/p>/);
@@ -246,9 +246,16 @@ test("a carried SVG is static drawing and nothing else, however the rest is spel
     ["a link out of the image", "FORMA-P047", /reference to another file/, svg(`<svg ${ns}><a href="https://example.org/"><rect/></a></svg>`)],
     ["two addresses on one element", "FORMA-P047", /two addresses/, svg(`<svg ${ns} xmlns:xlink="http://www.w3.org/1999/xlink"><g id="a"/><use xlink:href="#a" href="#a"/></svg>`)],
     ["an id a browser would look up differently", "FORMA-P047", /not plain/, svg(`<svg ${ns}><g id="#a0"/></svg>`)],
-    ["shapes that multiply", "FORMA-P047", /multiply/, svg(`<svg ${ns}><g id="a0"><rect/></g>${Array.from({ length: 9 }, (_, i) => `<g id="a${i + 1}">${`<use href="#a${i}"/>`.repeat(10)}</g>`).join("")}<use href="#a9"/></svg>`)],
-    ["markers that multiply", "FORMA-P047", /multiply/, svg(`<svg ${ns}><marker id="m0"><rect/></marker>${Array.from({ length: 9 }, (_, i) => `<marker id="m${i + 1}">${`<path marker-start="url(#m${i})"/>`.repeat(10)}</marker>`).join("")}<path marker-start="url(#m9)"/></svg>`)],
-    ["a marker inside a marker", "FORMA-P047", /multiply/, svg(`<svg ${ns}><marker id="m0"><rect/></marker><marker id="m1"><path d="M0 0 L1 1 L2 2" marker-mid="url(#m0)"/></marker><path d="M0 0 L1 1 L2 2" marker-mid="url(#m1)"/></svg>`)],
+    ["shapes that multiply", "FORMA-P047", /100,000 shapes/, svg(`<svg ${ns}><g id="a0"><rect/></g>${Array.from({ length: 9 }, (_, i) => `<g id="a${i + 1}">${`<use href="#a${i}"/>`.repeat(10)}</g>`).join("")}<use href="#a9"/></svg>`)],
+    ["markers that multiply", "FORMA-P047", /100,000 shapes/, svg(`<svg ${ns}><marker id="m0"><rect/></marker>${Array.from({ length: 9 }, (_, i) => `<marker id="m${i + 1}">${`<path marker-start="url(#m${i})"/>`.repeat(10)}</marker>`).join("")}<path marker-start="url(#m9)"/></svg>`)],
+    ["a marker inside a marker", "FORMA-P047", /100,000 shapes/, svg(`<svg ${ns}><marker id="m0"><rect/></marker><marker id="m1"><path d="M0 0 L1 1 L2 2" marker-mid="url(#m0)"/></marker><path d="M0 0 L1 1 L2 2" marker-mid="url(#m1)"/></svg>`)],
+    // Eighth round.
+    ["a fetch hidden between two strings that look like a comment", "FORMA-P047", /./, svg(`<svg ${ns}><style>svg{font-family:'/*';background:url(http://example.org/x);font-variant:'*/'}</style></svg>`)],
+    ["a path hidden in a comment inside url()", "FORMA-P047", /./, svg(`<svg ${ns}><rect id="a"/><style>svg{background:url(/*/../../../x.png*/#a)}</style></svg>`)],
+    ["a marker inside a marker by way of a style sheet", "FORMA-P047", /100,000 shapes/, svg(`<svg ${ns}><style>.c1{marker-mid:url(#m1)}.c0{marker-mid:url(#m0)}</style><marker id="m0"><rect/></marker><marker id="m1"><path class="c0" d="M0 0 L1 1 L2 2"/></marker><path class="c1" d="M0 0 L1 1 L2 2"/></svg>`)],
+    ["forty convolutions over six hundred shapes", "FORMA-P047", /100,000 shapes/, svg(`<svg ${ns}><filter id="f">${'<feConvolveMatrix order="9" kernelMatrix="1"/>'.repeat(40)}</filter>${'<rect filter="url(#f)"/>'.repeat(600)}</svg>`)],
+    ["a hundred million octaves", "FORMA-P047", /octaves/, svg(`<svg ${ns}><filter id="f"><feTurbulence numOctaves="100000000"/></filter><rect filter="url(#f)"/></svg>`)],
+    ["a condition the compiler cannot judge", "FORMA-P047", /condition/, svg(`<svg ${ns}><g requiredExtensions="http://example.org/x"><rect/></g></svg>`)],
     ["an AVIF that opens with markup", "FORMA-P047", /kind of image/, withImage("x.avif", "<h1>ftyp</h1><script>alert(1)</script>")],
     ["a JPEG by two bytes only", "FORMA-P047", /kind of image/, withImage("x.jpg", Buffer.from([0xff, 0xd8, 0x23, 0x21, 0x2f]))]
   ]), []);
@@ -256,6 +263,9 @@ test("a carried SVG is static drawing and nothing else, however the rest is spel
   // output is the compiler's own writing of the drawing.
   const carried = body => { const built = compile(svg(body)); assert.equal(built.code, 0, built.text); return readFileSync(path.join(built.dir, "out/drawn.svg"), "utf8"); };
   const hidden = carried(`<!-- note --><?xpacket begin?><!DOCTYPE svg SYSTEM "a>b" [<!ATTLIST svg onload CDATA "alert(1)">]><svg ${ns} xmlns:h="http://www.w3.org/1999/xhtml" xmlns:u="urn:x" data-name="Image (1)"><u:script>alert(1)</u:script><script xmlns="urn:x">alert(1)</script><h:meta http-equiv="refresh" content="0;url=https://example.org/"/><a href="#x" ping="https://example.org/" target="_blank"><rect id="x" width="1" height="1"/></a></svg>`);
+  // What decides whether and how a shape is drawn is kept, not dropped (eighth round).
+  assert.equal(carried(`<svg ${ns}><g systemLanguage="zz"><rect/></g><mask id="m" mask-type="alpha"/><text xml:space="preserve">a  b</text><style media="print">rect{fill:red}</style></svg>`),
+    `<svg ${ns}><g systemLanguage="zz"><rect /></g><mask id="m" mask-type="alpha" /><text xml:space="preserve">a  b</text><style media="print">rect{fill:red}</style></svg>\n`);
   assert.equal(hidden, `<svg ${ns}><a href="#x"><rect id="x" width="1" height="1" /></a></svg>\n`);
   // An ordinary export: a doctype, metadata from another vocabulary, gradients, quoted url(#…), text that
   // only mentions scripts and handlers, an embedded raster.
@@ -275,7 +285,7 @@ test("a pipeline that reads the exit code never sees success for a build that wa
   assert.equal(raw("verify", "--manifest", "out/forma.build.json").status, 3);
   const audited = raw("verify", "--manifest", "out/forma.build.json", "--audit");
   assert.equal(audited.status, 2, "--audit must not turn a refused build into a success");
-  assert.match(audited.stderr, /--audit applies to check only/);
+  assert.match(audited.stderr, /does not take '--audit'/);
   assert.equal(raw("compile", "index.forma", "--out", "out2", "--audit").status, 2);
   ["", "not json", "[]", '{"sources":[{"path":"index.forma","sha256":5}]}'].forEach(text => {
     writeFileSync(path.join(built.dir, "out/forma.build.json"), text);

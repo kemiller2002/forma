@@ -70,8 +70,17 @@ let private assetElements (policy: Policy) (nodes: Node list) : Node list =
     map nodes
 
 let private loadLibraries (paths: string list) : Library * Diagnostic list =
-    let loaded = paths |> List.map (fun path -> loadLibrary path (Files.readText path))
+    // A library is bounded as a source is: nested 100,000 deep it never answered, and twenty-two compositions
+    // each using the next twice asked for four gigabytes (eighth round).
+    let bounded (path: string) = let text = Files.readText path in if nesting text > 512 then failwithf "Library '%s' nests elements more than 512 deep." path else text
+    let loaded = paths |> List.map (fun path -> loadLibrary path (bounded path))
     let compositions = loaded |> List.collect fst
+    let rec tags (nodes: Node list) : string list = nodes |> List.collect (function Element e -> e.Tag :: tags e.Children | _ -> [])
+    let uses = compositions |> List.map (fun c -> c.Name, tags c.Body) |> Map.ofList
+    let limit = 100000L
+    let grown (sizes: Map<string, int64>) = uses |> Map.map (fun _ used -> used |> List.fold (fun sum tag -> min (limit + 1L) (sum + 1L + (Map.tryFind tag sizes |> Option.defaultValue 0L))) 0L)
+    let sizes = List.fold (fun sizes _ -> grown sizes) (uses |> Map.map (fun _ _ -> 0L)) [ 1..17 ]
+    if sizes |> Map.exists (fun _ size -> size > limit) || grown sizes <> sizes then failwith "A composition library expands to more than 100,000 elements, or uses compositions more than sixteen deep."
     let duplicates =
         compositions
         |> List.groupBy (fun c -> c.Name)
@@ -188,6 +197,9 @@ let private runCompile (args: Args) : int =
     | Some(ctx, _), Some outDir when isStrict ctx && Directory.Exists outDir && not (File.Exists(Path.Combine(outDir, "forma.build.json"))) && not (Seq.isEmpty (Directory.EnumerateFileSystemEntries outDir)) ->
         eprintfn "--out names a directory that holds files and no build manifest; a strict build will not replace it."
         2
+    | Some _, Some outDir when (let under = Path.GetFullPath(outDir).TrimEnd('/') + "/" in args.Positional @ many args "--lib" @ (one args "--policy" |> Option.toList) @ (one args "--registry" |> Option.toList) |> List.exists (fun input -> (Path.GetFullPath input).StartsWith under)) ->
+        eprintfn "--out names a directory that holds an input of this build; the output would replace it."
+        2
     | Some(ctx, pins), Some outDir ->
         let clock = Stopwatch.StartNew()
         let libraries, governance = governedLibraries ctx args []
@@ -221,6 +233,12 @@ let private runCompile (args: Args) : int =
             // again if the build cannot finish.
             let staging = Path.GetFullPath(outDir).TrimEnd('/', '\\') + ".staging-" + Guid.NewGuid().ToString "N"
             Directory.CreateDirectory staging |> ignore
+            // Ended by a signal, the build takes its unfinished directory with it.
+            let ended (signal: Runtime.InteropServices.PosixSignal) =
+                Runtime.InteropServices.PosixSignalRegistration.Create(signal, fun _ -> (try (if Directory.Exists staging then Directory.Delete(staging, true)) with _ -> ()); exit 130)
+            use _term = ended Runtime.InteropServices.PosixSignal.SIGTERM
+            use _int = ended Runtime.InteropServices.PosixSignal.SIGINT
+            use _hup = ended Runtime.InteropServices.PosixSignal.SIGHUP
             try
              let outputs = compiled |> List.map (fun (source, (html, _)) -> source, outputName source, html)
              outputs |> List.iter (fun (_, name, html) -> File.WriteAllText(Path.Combine(staging, name), html))
@@ -329,20 +347,30 @@ let private runVerify (args: Args) : int =
                                     carried |> List.map fst |> Set.ofList
                                     ctx.Policy.Stylesheets @ ctx.Policy.Scripts |> List.map (fun a -> a.Href) |> Set.ofList
                                     set [ relative (Path.GetFullPath manifestPath) ] ]
-                Directory.GetFiles(outDir, "*", SearchOption.AllDirectories)
-                |> Array.sort |> List.ofArray
+                let all = Files.entries outDir
+                let holds (directory: string) = known |> Set.exists (fun name -> name.StartsWith(relative directory + "/"))
+                // A directory is there only to hold something of the build; an entry that cannot be opened
+                // under its listed name hides whatever lies below it.
+                (all |> List.filter (fun path -> (Directory.Exists path && not (Files.isLink path) && not (holds path)) || (not (Directory.Exists path) && not (Files.isLink path) && not (Files.plain path)))
+                 |> List.map (fun path -> finding "FORMA-P043" Error (origin path) "" "forma.build-manifest/1" "This entry is a directory that holds nothing of the build, or cannot be read under its name." "Remove it."))
+                @ (all |> List.filter Files.plain
                 |> List.filter (fun path -> not (known.Contains(relative path)) && not (pageExtensions.Contains((Path.GetExtension(path: string) |> string).ToLowerInvariant())))
-                |> List.map (fun path -> finding "FORMA-P043" Error (origin path) "" "forma.build-manifest/1" "This file was not written or carried by the build, and the policy does not pin it." "Remove it, or have a page show it so the build carries it.")
+                |> List.map (fun path -> finding "FORMA-P043" Error (origin path) "" "forma.build-manifest/1" "This file was not written or carried by the build, and the policy does not pin it." "Remove it, or have a page show it so the build carries it."))
         // A manifest that names no page proves nothing about the directory it sits in.
         // A link in the output is whatever its target holds tomorrow; verified today, it vouches for nothing.
         let links =
-            Files.entries outDir |> List.filter Files.isLink
+            outDir :: Files.entries outDir |> List.filter Files.isLink
             |> List.map (fun path -> finding "FORMA-P043" Error (origin path) "" "forma.build-manifest/1" "This entry is a link, so what the directory serves can change without the directory changing." "Put the file itself in the output.")
         // The manifest is the one this build writes, byte for byte: extra keys, a second entry for a name,
         // another schema or library list all passed while only the entries looked for were read (seventh round).
         let exact =
             let wanted = writeJson (manifestJson ctx libraryPaths (Directory.GetCurrentDirectory()) (carried |> List.distinctBy fst) pages) + "\n"
-            if not rebuilt.IsEmpty || not libraryTamper.IsEmpty || pages.Length <> (entries "sources").Length then []
+            let sources = entries "sources" |> List.map fst
+            // Named as the build names it, and listing each source once: under another name the directory
+            // held no manifest a deployment would look for, and a source listed 8,000 times passed.
+            if Path.GetFileName manifestPath <> "forma.build.json" || (sources |> List.map outputName |> List.distinct).Length <> sources.Length then [ tamper manifestPath "The manifest is not named forma.build.json, or lists two sources for one page." "Verify the manifest the build wrote, unaltered." ]
+            // Warnings do not excuse the check: with a library that drew one, any manifest passed.
+            elif hasErrors rebuilt || not libraryTamper.IsEmpty || pages.Length <> (entries "sources").Length then []
             elif Files.readBytes manifestPath <> Text.Encoding.UTF8.GetBytes wanted then [ tamper manifestPath "The manifest is not the one this build writes." "Verify the manifest the build wrote, unaltered." ]
             else []
         let empty =
@@ -359,7 +387,7 @@ let main argv =
     match List.ofArray argv with
     | command :: rest ->
         let args = parseArgs rest { Positional = []; Options = Map.empty }
-        match misuse args with
+        match misuse command args with
         | Some problem -> eprintfn "%s" problem; 2
         | None ->
         // --audit reports without failing, for the compatibility check alone. On compile or verify it would

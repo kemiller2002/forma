@@ -218,9 +218,14 @@ let recovered (file: string) (source: string) : (string * Origin) list =
     let step (stack: (string * int) list, found: (string * Origin) list, last: int) (token: Token) =
         match token with
         | Start(name, _, selfClosing, offset) ->
+            // The reader ends an open item when the next one opens, as a browser does; the surplus `</li>` then
+            // closed the list around it here and was ignored there (eighth round). Each has its own end tag.
+            let found =
+                match stack, Map.tryFind name impliedEnd with
+                | (top, _) :: _, Some group when group.Contains top -> (sprintf "<%s> opens while <%s> is still open." name top, at offset) :: found
+                | _ -> found
             if voids.Contains name then stack, found, offset
-            elif selfClosing && not (name.Contains '-') then stack, (sprintf "<%s/> is written as if it closed itself, and a browser reads it as left open." name, at offset) :: found, offset
-            elif selfClosing then stack, found, offset
+            elif selfClosing then stack, (sprintf "<%s/> is written as if it closed itself, and a browser reads it as left open." name, at offset) :: found, offset
             else (name, offset) :: stack, found, offset
         | End name ->
             match stack |> List.tryFindIndex (fun (open', _) -> open' = name) with
@@ -235,7 +240,7 @@ let recovered (file: string) (source: string) : (string * Origin) list =
     // end, through a quoted `>`, and this reader stopped at the first; and a name is ASCII (seventh round).
     let tags =
         System.Text.RegularExpressions.Regex.Matches(source, "</(?![A-Za-z][A-Za-z0-9-]*[ \\t\\n\\r\\f]*>)|</?[A-Za-z][A-Za-z0-9-]*[^\\x00-\\x7F]")
-        |> Seq.map (fun m -> "An end tag holds more than its name, or a tag name holds a character outside ASCII.", at m.Index) |> List.ofSeq
+        |> Seq.map (fun m -> "'</' here is not followed by a plain name and '>' (write &lt;/ if the characters are meant), or a tag name holds a character outside ASCII.", at m.Index) |> List.ofSeq
     List.rev found @ unclosed @ tags
 
 /// Pure. How deep the source's elements nest, counted from its tags alone, in one pass.

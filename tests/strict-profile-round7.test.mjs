@@ -58,6 +58,9 @@ test("the tool refuses what it cannot read to the end, and says so with an exit 
   writeFileSync(path.join(dir, "notes/keep.txt"), "mine");
   assert.equal(raw(dir, "compile", "index.forma", "--out", "notes").status, 2);
   assert.equal(readFileSync(path.join(dir, "notes/keep.txt"), "utf8"), "mine");
+  // A source is UTF-8; anything else is refused, not read leniently.
+  writeFileSync(path.join(dir, "latin.forma"), Buffer.from(SOURCE.replace("The survey", "Caf\u00e9"), "latin1"));
+  assert.equal(raw(dir, "compile", "latin.forma", "--out", "out3").status, 2);
   spawnSync("mkfifo", [path.join(dir, "pipe.forma")]);
   const piped = spawnSync("dotnet", [dll, "compile", "pipe.forma", "--registry", registry, "--policy", "policy.json", "--out", "out2"], { cwd: dir, encoding: "utf8", timeout: 20000 });
   assert.equal(piped.status, 2, `a pipe as a source: ${piped.error ?? piped.stderr}`);
@@ -86,6 +89,12 @@ test("an address is written plainly or refused, and a name is something a reader
     ["a host of numbers no browser parses", "FORMA-P008", /named host/, link("https://1.2.3.4.5/")],
     ["an invisible character in a host", "FORMA-P008", /not part of an address/, link("https://a\u200db.example/")],
     ["a space in a host", "FORMA-P008", /./, link("https://exa mple.org/")],
+    ["a host in two scripts no browser parses", "FORMA-P008", /./, link("https://a\u05d0.com/")],
+    ["a host that claims an ASCII form and has none", "FORMA-P008", /./, link("https://xn--a/")],
+    ["a host in its encoded form", "FORMA-P008", /./, link("https://xn--bcher-kva.example/")],
+    ["a path from the site's root", "FORMA-P008", /relative path/, link("/about")],
+    ["an item opened inside an open item", "FORMA-S001", /<li> opens while <li> is still open/, inSection("<ul><li>a<ul><li>b<li>c</li></li><li>d</li></ul></li></ul>")],
+    ["a composition written as if it closed itself", "FORMA-S001", /closed itself/, { source: replace("</narrative-figure>", "")(SOURCE).replace(/(<narrative-figure[^>]*)>/, "$1/>") }],
     ["mail to nobody", "FORMA-P008", /./, link("mailto:")],
     ["a telephone with no number", "FORMA-P008", /./, link("tel:")],
     ["a fragment a browser cuts", "FORMA-P008", /directive/, inSection('<p id="x">a</p><p><a href="#x:~:text=lock">go</a></p>')],
@@ -93,6 +102,6 @@ test("an address is written plainly or refused, and a name is something a reader
     ["a parameter written twice", "FORMA-S003", /written twice/, { source: replace('heading="The survey"', 'heading="The survey" heading="Other"')(SOURCE) }],
     ["a label beside a reference to one", "FORMA-C003", /only the reference would be read/, { source: replace('heading="The survey"', 'heading="The survey" aria-labelledby="n" aria-label="Other"')(SOURCE) }]
   ]), []);
-  [link("https://example.org/a/b?c=1&amp;d=2#e"), link("https://b\u00fccher.example/"), link("mailto:a@example.org"), link("tel:+15551234"), link("notes.html")]
+  [link("https://example.org/a/b?c=1&amp;d=2#e"), link("mailto:a@example.org"), link("tel:+15551234"), link("notes.html")]
     .forEach((options, index) => { const result = compile(options); assert.equal(result.code, 0, `case ${index}: ${result.text}`); });
 });

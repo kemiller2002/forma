@@ -44,7 +44,8 @@ let flags = set [ "--json"; "--audit" ]
 let rec parseArgs (args: string list) (acc: Args) : Args =
     match args with
     | [] -> { acc with Positional = List.rev acc.Positional }
-    | flag :: rest when flags.Contains flag -> parseArgs rest { acc with Options = acc.Options.Add(flag, []) }
+    | flag :: rest when flags.Contains flag -> parseArgs rest { acc with Options = acc.Options.Add(flag, "" :: (Map.tryFind flag acc.Options |> Option.defaultValue [])) }
+    | [ name ] when name.StartsWith "--" -> parseArgs [] { acc with Options = acc.Options.Add(name, Map.tryFind name acc.Options |> Option.defaultValue []) }
     | name :: value :: rest when name.StartsWith "--" ->
         let existing = Map.tryFind name acc.Options |> Option.defaultValue []
         parseArgs rest { acc with Options = acc.Options.Add(name, existing @ [ value ]) }
@@ -56,10 +57,20 @@ let private repeatable = set [ "--lib"; "--patterns"; "--layouts" ]
 /// What is wrong with the options as given, if anything. An option the tool does not know was dropped
 /// without a word, the first of a repeated one was taken, and `--profile Strict` or `--profile=strict`
 /// read as no profile at all, so a pipeline could believe it had asked for strict (seventh round).
-let misuse (args: Args) : string option =
+let private trusting = set [ "--registry"; "--policy"; "--registry-sha256"; "--policy-sha256"; "--asset-root"; "--lib"; "--profile"; "--json" ]
+/// What each command reads. An option that belongs to another command was accepted and ignored, as an
+/// unknown one had been (eighth round).
+let private reads =
+    Map.ofList [ "check", trusting.Add "--audit"; "compile", trusting.Add "--out"; "verify", trusting.Add "--manifest"; "probe", trusting
+                 "registry", set [ "--hooks"; "--patterns"; "--layouts"; "--out"; "--json" ]
+                 "describe", set [ "--registry"; "--json" ]; "find", set [ "--registry"; "--guide"; "--json" ] ]
+
+let misuse (command: string) (args: Args) : string option =
     args.Options |> Map.toList
     |> List.tryPick (fun (name, values) ->
         if not (valued.Contains name || flags.Contains name) then Some(sprintf "Unknown option '%s'." name)
+        elif Map.tryFind command reads |> Option.exists (fun known -> not (known.Contains name)) then Some(sprintf "'%s' does not take '%s'." command name)
+        elif values.IsEmpty then Some(sprintf "'%s' needs a value." name)
         elif values.Length > 1 && not (repeatable.Contains name) then Some(sprintf "'%s' was given %d times." name values.Length)
         elif name = "--profile" && values <> [ "strict" ] then Some(sprintf "The only profile that can be required is 'strict', not '%s'." (String.concat " " values))
         else None)

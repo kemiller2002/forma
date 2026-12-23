@@ -11,8 +11,20 @@ let readable (path: string) : bool =
     let info = FileInfo path
     not info.Exists || info.Length > 0L
 
+/// Text inputs are UTF-8 and nothing else. Read leniently, a Latin-1 source lost its accents without a word,
+/// and a UTF-32 one was read as text no browser would see in those bytes (eighth round).
 let readText (path: string) : string =
-    if readable path then File.ReadAllText path else failwithf "'%s' is empty or is not a regular file." path
+    if not (readable path) then failwithf "'%s' is empty or is not a regular file." path
+    elif (FileInfo path).Exists && (FileInfo path).Length > 33554432L then failwithf "'%s' is larger than 32 MB." path
+    else
+        let bytes = File.ReadAllBytes path
+        let marked (mark: byte list) = bytes.Length >= mark.Length && (mark |> List.mapi (fun i b -> bytes.[i] = b) |> List.forall id)
+        if marked [ 0xFFuy; 0xFEuy ] || marked [ 0xFEuy; 0xFFuy ] || marked [ 0uy; 0uy; 0xFEuy; 0xFFuy ] then failwithf "'%s' is not UTF-8." path
+        else
+            let text = (try Some((System.Text.UTF8Encoding(false, true)).GetString bytes) with _ -> None)
+            match text with
+            | Some text -> text.TrimStart '\uFEFF'
+            | None -> failwithf "'%s' is not UTF-8." path
 
 let readBytes (path: string) : byte[] =
     if readable path then File.ReadAllBytes path else [||]
@@ -27,3 +39,8 @@ let rec entries (root: string) : string list =
     |> Array.sort
     |> List.ofArray
     |> List.collect (fun entry -> if Directory.Exists entry && not (isLink entry) then entry :: entries entry else [ entry ])
+
+/// Whether an entry is something a build can have put there: a file under a name that can be read back. A
+/// directory whose name is not UTF-8 is listed and cannot be opened, so nothing below it was ever looked at
+/// (eighth round).
+let plain (entry: string) : bool = File.Exists entry && not (entry.Contains '\uFFFD')

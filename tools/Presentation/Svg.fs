@@ -39,19 +39,28 @@ flood-color flood-opacity lighting-color color-interpolation-filters fill fill-o
 stroke-dasharray stroke-dashoffset stroke-opacity opacity color display visibility overflow clip-path clip-rule mask filter marker-start marker-mid marker-end
 font-family font-size font-weight font-style font-variant font-stretch text-anchor dominant-baseline alignment-baseline baseline-shift letter-spacing word-spacing
 text-decoration writing-mode direction unicode-bidi shape-rendering text-rendering image-rendering color-interpolation color-rendering paint-order vector-effect
-stop-color stop-opacity mix-blend-mode isolation"""
+stop-color stop-opacity mix-blend-mode isolation
+marker font-kerning font-feature-settings font-variant-ligatures text-decoration-line text-decoration-color text-decoration-style
+systemLanguage mask-type transform-origin transform-box font-size-adjust white-space path glyph-orientation-vertical media"""
+
+/// Attributes that decide whether something is drawn at all, by a test this compiler cannot make. Left out,
+/// a hidden shape would show (eighth round); so a file that uses one is refused.
+let private conditional = words "requiredExtensions requiredFeatures"
 
 let private words' = words "id class lang role aria-label aria-hidden"
 let private functions = words "rgb rgba hsl hsla url translate translatex translatey rotate scale scalex scaley matrix skewx skewy"
+/// Matches found in time proportional to the text: backtracking, a run of 80,000 letters in one attribute
+/// took twenty seconds (eighth round).
+let private scan (pattern: string) (text: string) = Regex.Matches(text, pattern, RegexOptions.NonBacktracking)
 let private plainId = Regex "^[A-Za-z0-9_.:-]+$"
 let private localUrl = Regex("url\\(\\s*['\"]?#([A-Za-z0-9_.:-]+)['\"]?\\s*\\)")
 
 /// What is wrong with a value as this module's CSS subset, if anything: plain characters, listed functions,
 /// and `url()` only to an id in the same file. No escape, no at-rule, nothing that names another file.
 let private valueFault (value: string) : string option =
-    if not (Regex.IsMatch(value, "^[A-Za-z0-9 \\t\\r\\n#.,%()'\"!+/_:;-]*$")) then Some "a character outside plain CSS values"
+    if not (Regex.IsMatch(value, "^[\\p{L}\\p{Nd} \\t\\r\\n#.,%()'\"!+/_:;-]*$")) then Some "a character outside plain CSS values"
     else
-        Regex.Matches(value, "([A-Za-z-]+)\\s*\\(") |> Seq.map (fun m -> m.Groups.[1].Value.ToLowerInvariant()) |> Seq.tryFind (fun name -> not (functions.Contains name))
+        scan "([A-Za-z-]+)\\s*\\(" (value) |> Seq.map (fun m -> m.Groups.[1].Value.ToLowerInvariant()) |> Seq.tryFind (fun name -> not (functions.Contains name))
         |> Option.map (sprintf "the function '%s', which is not one a carried image may use")
         |> Option.orElse (if Regex.Matches(value, "url\\s*\\(", RegexOptions.IgnoreCase).Count <> (localUrl.Matches value).Count then Some "a reference to another file" else None)
 
@@ -60,10 +69,13 @@ let private declarationsFault (text: string) : string option =
     |> Array.tryPick (fun d -> if Regex.IsMatch(d, "^[A-Za-z-]+\\s*:[^:]*$") then valueFault d else Some "a style declaration this compiler does not read")
 
 let private sheetFault (text: string) : string option =
-    let bare = Regex.Replace(text, "/\\*.*?\\*/", " ", RegexOptions.Singleline)
+    // No comments: taken out before the sheet was judged, `'/*'` in one string and `'*/'` in another hid
+    // everything between them from this rule and from no browser (eighth round). The character class of a
+    // rule's body has no `*`, so a comment anywhere is refused with the rest.
+    let bare = text
     let rule = "\\s*[A-Za-z0-9 \\t\\r\\n.#,>*:_+~-]+\\{([^{}]*)\\}"
-    if not (Regex.IsMatch(bare, "^(" + rule + ")*\\s*$")) then Some "a style sheet beyond plain rules (an at-rule, an escape or an unfinished comment)"
-    else Regex.Matches(bare, rule) |> Seq.tryPick (fun m -> declarationsFault m.Groups.[1].Value)
+    if not (Regex.IsMatch(bare, "^(" + rule + ")*\\s*$", RegexOptions.NonBacktracking)) then Some "a style sheet beyond plain rules (an at-rule, an escape or an unfinished comment)"
+    else scan rule bare |> Seq.tryPick (fun m -> declarationsFault m.Groups.[1].Value)
 
 let private fail (reason: string) : Result<'a, string> = Error("is an SVG that holds " + reason)
 
@@ -77,6 +89,9 @@ let private attribute (owner: string) (a: XAttribute) : Result<XAttribute option
         let embedded = owner = "image" && Regex.IsMatch(a.Value, "^data:image/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=\\s]*$")
         if embedded || (a.Value.StartsWith "#" && plainId.IsMatch(a.Value.Substring 1)) then Ok(Some(XAttribute(XName.Get "href", a.Value)))
         else fail "a reference to another file, or to an id that is not plain"
+    elif ns = "" && conditional.Contains name then fail (sprintf "'%s', a condition this compiler cannot judge" name)
+    elif a.Name = XNamespace.Xml + "space" && (a.Value = "preserve" || a.Value = "default") then Ok(Some(XAttribute(XNamespace.Xml + "space", a.Value)))
+    elif ns = "" && name = "numOctaves" && (match Int32.TryParse a.Value with | true, n -> n > 8 | _ -> true) then fail "more than eight octaves of turbulence"
     elif ns <> "" || not (attributes.Contains name) then Ok None
     elif name = "id" && not (plainId.IsMatch a.Value) then fail (sprintf "the id '%s', which is not plain" a.Value)
     elif words'.Contains name then Ok(Some(XAttribute(XName.Get name, a.Value)))
@@ -113,37 +128,55 @@ let rec private element (e: XElement) : Result<XElement option, string> =
             | Error why, _ | _, Error why -> Error why
 
 /// What a browser would have to draw once every reference is followed: <use>, and markers, patterns, masks,
-/// clips and filters, which multiply the same way. Ids are plain, so they resolve here as they do there.
+/// clips and filters, which multiply the same way. Ids are plain, so they resolve here as they do there. A
+/// reference made from a style sheet counts for every element any part of its selector could name.
 let private heavy (root: XElement) : bool =
     let byId = root.DescendantsAndSelf() |> Seq.choose (fun e -> e.Attribute(XName.Get "id") |> Option.ofObj |> Option.map (fun a -> a.Value, e)) |> Seq.distinctBy fst |> Map.ofSeq
-    let references (e: XElement) =
-        e.Attributes() |> List.ofSeq
-        |> List.collect (fun a ->
-            if a.Name.LocalName = "href" && a.Value.StartsWith "#" then [ a.Value.Substring 1 ]
-            else localUrl.Matches a.Value |> Seq.map (fun m -> m.Groups.[1].Value) |> List.ofSeq)
+    let idsIn (value: string) = localUrl.Matches value |> Seq.map (fun m -> m.Groups.[1].Value) |> List.ofSeq
+    let fromSheets =
+        root.Descendants(svgNs + "style") |> List.ofSeq
+        |> List.collect (fun s -> scan "([^{}]+)\\{([^{}]*)\\}" (s.Value) |> Seq.map (fun m -> m.Groups.[1].Value, idsIn m.Groups.[2].Value) |> List.ofSeq)
+        |> List.filter (fun (_, ids) -> not ids.IsEmpty)
+        |> List.map (fun (selector, ids) -> scan "[.#]?[A-Za-z0-9_-]+|\\*" (selector) |> Seq.map (fun m -> m.Value) |> Set.ofSeq, ids)
+    let named (e: XElement) =
+        let value (name: string) = e.Attribute(XName.Get name) |> Option.ofObj |> Option.map (fun a -> a.Value) |> Option.defaultValue ""
+        Set.ofList ([ "*"; e.Name.LocalName; "#" + value "id" ] @ ((value "class").Split([| ' '; '\t'; '\n' |], StringSplitOptions.RemoveEmptyEntries) |> Array.map (fun c -> "." + c) |> List.ofArray))
+    /// Each reference with how many times it is drawn: a marker at every vertex of its path.
+    let references (e: XElement) : (string * int64) list =
+        let vertices = lazy (e.Attributes() |> Seq.filter (fun a -> a.Name.LocalName = "d" || a.Name.LocalName = "points") |> Seq.sumBy (fun a -> int64 ((scan "[0-9.]+" (a.Value)).Count)) |> fun n -> max 1L (n / 2L))
+        let times (name: string) = if name.StartsWith "marker" then vertices.Value else 1L
+        (e.Attributes() |> List.ofSeq
+         |> List.collect (fun a ->
+            if a.Name.LocalName = "href" && a.Value.StartsWith "#" then [ a.Value.Substring 1, 1L ]
+            elif a.Name.LocalName = "style" then scan "([A-Za-z-]+)\\s*:([^;]*)" (a.Value) |> Seq.collect (fun m -> idsIn m.Groups.[2].Value |> List.map (fun id -> id, times m.Groups.[1].Value)) |> List.ofSeq
+            else idsIn a.Value |> List.map (fun id -> id, times a.Name.LocalName)))
+        @ (let names = named e in fromSheets |> List.filter (fun (tokens, _) -> not (Set.intersect tokens names).IsEmpty) |> List.collect (fun (_, ids) -> ids |> List.map (fun id -> id, vertices.Value)))
     let limit = 100000L
+    /// A filter costs its region once for each primitive, and a convolution once more for each cell.
+    let filterCost (f: XElement) =
+        f.Elements() |> Seq.sumBy (fun p ->
+            let order = p.Attribute(XName.Get "order") |> Option.ofObj |> Option.map (fun a -> scan "[0-9]+" (a.Value) |> Seq.map (fun m -> (try int64 m.Value with _ -> limit)) |> Seq.fold (fun acc n -> acc * max 1L n) 1L |> fun n -> if (scan "[0-9]+" (a.Value)).Count = 1 then n * n else n) |> Option.defaultValue 1L
+            100L * min limit order)
     let rec weigh (seen: Set<string>) (e: XElement) : int64 =
         e.DescendantsAndSelf()
         |> Seq.fold (fun total d ->
             if total > limit then total
             else
                 references d
-                |> List.fold (fun sum id ->
+                |> List.fold (fun sum (id, times) ->
                     match Map.tryFind id byId with
                     | _ when sum > limit -> sum
                     | Some _ when seen.Contains id -> limit + 1L
-                    // A filtered shape costs its whole filter region, not one shape.
-                    | Some t -> sum + (if t.Name.LocalName = "filter" then 100L else 0L) + weigh (seen.Add id) t
+                    | Some t when t.Name.LocalName = "filter" -> sum + filterCost t
+                    | Some t -> sum + min (limit + 1L) (times * weigh (seen.Add id) t)
                     | None -> sum) (total + 1L)) 0L
     // A marker is drawn at every vertex of a path and a pattern at every tile, so one inside another
     // multiplies by more than the references counted above: thirty vertices, seven levels (seventh round).
     let repeating (e: XElement) = e.Name.LocalName = "marker" || e.Name.LocalName = "pattern"
     let nested =
         root.Descendants() |> Seq.filter repeating
-        |> Seq.exists (fun outer -> outer.Descendants() |> Seq.exists (fun d -> references d |> List.exists (fun id -> Map.tryFind id byId |> Option.exists repeating)))
-    if nested then true else
-    let sheets = root.Descendants(svgNs + "style") |> Seq.exists (fun s -> s.Value.Contains "url(")
-    weigh Set.empty root + (if sheets then 100L * int64 (Seq.length (root.Descendants())) else 0L) > limit
+        |> Seq.exists (fun outer -> outer.Descendants() |> Seq.exists (fun d -> references d |> List.exists (fun (id, _) -> Map.tryFind id byId |> Option.exists repeating)))
+    nested || weigh Set.empty root > limit
 
 /// The image the build carries in place of these bytes, or why it carries none.
 let rewrite (bytes: byte[]) : Result<byte[], string> =
@@ -160,7 +193,7 @@ let rewrite (bytes: byte[]) : Result<byte[], string> =
             element root
             |> Result.bind (fun written ->
                 match written with
-                | Some image when heavy image -> Error "is an SVG whose references multiply into more than 100,000 shapes"
+                | Some image when heavy image -> Error "is an SVG whose shapes and references come to more than 100,000 shapes"
                 | Some image -> Ok(UTF8Encoding(false).GetBytes(image.ToString SaveOptions.DisableFormatting + "\n"))
                 | None -> Error "is not an SVG image")
         | _ -> Error "is not an SVG image: its outermost element is not <svg> in the SVG namespace"
