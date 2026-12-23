@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "b3ea6d75551f55009d3f2c41",
-        "recordedAt": "2026-12-23T13:08:30.000Z",
+        "id": "1bf3dc476d57bd3867f28192",
+        "recordedAt": "2026-12-23T15:32:37.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "0322ccd7214b7cf893d8b1ad729bd063e54c6596",
+        "commit": "f704dd8104feb1f1f85d01d2dd0ebe4c53191e16",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "0322ccd7214b7cf893d8b1ad729bd063e54c6596",
-        "summary": "Readiness decision recorded as Simplify (DF-FORMA-2026-0007, owner's words). Sectioned form gained field messages and a submission outcome through the library; three Forma defects found by rendering and fixed (when-invalid cascade, select message, layout first/last for several members). Checker suite 111 pass, package 29, conformance 1036 pass locally, form browser specs pass in three engines.",
-        "nextAction": "Bounded consumer qualification pilots under the remaining gates; owner to pick the first consumer.",
+        "remoteCommit": "f704dd8104feb1f1f85d01d2dd0ebe4c53191e16",
+        "summary": "PR 234 merged; Forma 2.0.0 GitHub release published automatically; npm publish of 2.0.0 failed with a 404 on PUT (credentials). Forma Studio pilot FCR-003 baseline recorded: 57/105/68 findings on site, editor, export under the 2.0.0 compatibility profile.",
+        "nextAction": "Owner fixes npm publishing; then write Studio's policy and view contract and move the marketing site to the generated route.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
