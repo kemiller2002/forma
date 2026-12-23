@@ -92,6 +92,17 @@ test("Limen's view-contract check passes the compiled form, and its contract par
     const html = readFileSync(path.join(root, `experiments/strict/form/out/${name}.html`), "utf8");
     assert.deepEqual(checkPage(`${name}.html`, html, parsed.contract), []);
   });
+  // The earlier application fixtures, whose sign-in field once had no event and whose contracts used kinds
+  // Limen does not define.
+  [["experiments/FCR-001/fixtures/f2/signin.view.json", "experiments/FCR-001/fixtures/f2/out/index.html"],
+   ["experiments/FCR-001/fixtures/f2/signin.view.json", "experiments/FCR-001/fixtures/f2/canonical/index.html"],
+   ["experiments/FCR-002/helixnote-auth.view.json", "experiments/FCR-002/out/index.html"]].forEach(([view, page]) => {
+    const contract = parseViewContract(JSON.parse(readFileSync(path.join(root, view), "utf8")));
+    assert.equal(contract.ok, true, `${view}: ${JSON.stringify(contract.errors)}`);
+    const html = readFileSync(path.join(root, page), "utf8");
+    assert.deepEqual(checkPage(page, html, contract.contract), []);
+    assert.match(html, page.includes("FCR-002") ? /./ : /<input type="email"[^>]* data-event="signin:email"/);
+  });
 });
 
 test("the family's contract holds the form's own regions: sections that open with a heading, then one group of actions", () => {

@@ -46,11 +46,11 @@
 <form class="forma-form" data-event="{event}" aria-labelledby="{labelledby}"><slot></slot></form>
 </composition>
 
-<composition name="email-field" version="1.0.0" params="id name label description error">
+<composition name="email-field" version="2.0.0" params="id name event label description error">
 <div class="forma-field">
   <label class="forma-field__label" for="{id}">{label}</label>
   <span class="forma-field__description" id="{id}-description">{description}</span>
-  <input type="email" id="{id}" name="{name}" required autocomplete="email" inputmode="email" aria-describedby="{id}-description {id}-error">
+  <input type="email" id="{id}" name="{name}" data-event="{event}" required autocomplete="email" inputmode="email" aria-describedby="{id}-description {id}-error">
   <p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p>
 </div>
 </composition>

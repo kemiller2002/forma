@@ -3,9 +3,9 @@
     "checking": "boolean",
     "signedOut": "boolean",
     "signedIn": "boolean",
-    "announcement": "text",
-    "loginGoogleUrl": "url",
-    "loginMicrosoftUrl": "url"
+    "announcement": "string",
+    "loginGoogleUrl": "string",
+    "loginMicrosoftUrl": "string"
   },
   "events": {
     "key": {}

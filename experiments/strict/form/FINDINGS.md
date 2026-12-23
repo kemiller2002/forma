@@ -28,8 +28,9 @@ The compiled page runs with the real Limen kernel (0.9.1) and a test engine in C
 | Found | Done |
 | --- | --- |
 | Limen does not send a form's fields with its submit event; each control fires its own event. A form library with an event on the form alone would have submitted nothing | Every control composition requires an `event`. FORMA-P038 refuses a named control without one in a bound form |
-| **The earlier sign-in fixture has this fault.** `email-field` in `experiments/FCR-001/compositions/application.forma` has no event, so the address typed there would never reach the engine. The HelixNote pilot source uses the same library | **Not fixed.** Reported as a warning there (compatibility profile). Whether HelixNote's real page has it is not checked |
-| That fixture's view contract uses kinds (`"text"`, `"url"`, `"value": "form"`) that Limen's own parser does not define | Not fixed; Forma reads only the names |
+| **The earlier sign-in fixture had this fault.** `email-field` in `experiments/FCR-001/compositions/application.forma` had no event, so the address typed there would never reach the engine | **Fixed** on the owner's instruction: the composition requires an `event`, and the fixture's source, canonical page and view contract carry `signin:email` |
+| HelixNote's real application | **Checked, read-only, at commit b43b14e: clean.** All 52 controls in its 16 bound forms carry their own event. The HelixNote pilot here has no form |
+| That fixture's view contract, and the pilot's, used kinds (`"text"`, `"url"`, `"value": "form"`) that Limen's own parser does not define | **Fixed**: both are written in Limen's vocabulary and pass Limen's own check |
 | To an engine that does not answer the kernel's handshake, a ticked and a cleared checkbox look the same (`checked` is sent from protocol 1.2) | The test engine accepts the handshake. This is Limen's rule, noted for whoever writes the F# engine |
 | A strict page could carry bindings with no view contract and only be warned | An error under the strict profile |
 

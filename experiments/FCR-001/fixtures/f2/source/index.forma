@@ -13,7 +13,7 @@
         <alert title="Sign-in did not complete" text-from="signInMessage" retry-event="signin:retry" retry-label="Try again"></alert>
       </template>
       <event-form event="signin:submit" labelledby="sign-in-title">
-        <email-field id="sign-in-email" name="email" label="Email address (required)" description="We send a one-time sign-in link to this address." error="Enter an email address such as name@example.org."></email-field>
+        <email-field id="sign-in-email" name="email" event="signin:email" label="Email address (required)" description="We send a one-time sign-in link to this address." error="Enter an email address such as name@example.org."></email-field>
         <submit pending-from="signInPending">Send sign-in link</submit>
       </event-form>
       <link-list label="Other ways to sign in" each="providers" key="id" href-from="url" text-from="label"></link-list>

@@ -4,13 +4,22 @@
     "signedOut": "boolean",
     "signInFailed": "boolean",
     "signInPending": "boolean",
-    "signInMessage": "text",
-    "announcement": "text",
-    "loginGoogleUrl": "url",
-    "providers": { "list": { "id": "text", "label": "text", "url": "url" } }
+    "signInMessage": "string",
+    "announcement": "string",
+    "loginGoogleUrl": "string",
+    "providers": {
+      "list": {
+        "id": "string",
+        "label": "string",
+        "url": "string"
+      }
+    }
   },
   "events": {
-    "signin:submit": { "value": "form" },
-    "signin:retry": {}
+    "signin:submit": {},
+    "signin:retry": {},
+    "signin:email": {
+      "value": true
+    }
   }
 }
