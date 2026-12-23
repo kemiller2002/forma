@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "b04d4ce591b051206f1e2621",
-        "recordedAt": "2026-12-23T07:35:48.000Z",
+        "id": "577a263e222498f53ce885bd",
+        "recordedAt": "2026-12-23T07:44:48.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "0e169254efeabff798e82ee0fde1a712c7dc997a",
+        "commit": "3621c252c0e7f65b1604c798e8e6824596c660b1",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "0e169254efeabff798e82ee0fde1a712c7dc997a",
-        "summary": "On the owner's instruction, fixed Forma's select, checkbox and switch patterns so a description is not part of the control's name (aria-labelledby), with checker rule FORMA-P027 and a three-browser test. Checker suite 108 pass, package 29, related browser specs 182 passed 4 skipped.",
-        "nextAction": "Owner decisions: record the narrowed scope as the FCR-R19 decision; bind the form to Limen or add field types.",
+        "remoteCommit": "3621c252c0e7f65b1604c798e8e6824596c660b1",
+        "summary": "Field types checked in three browsers: all eight render alike. Fixed the highest-value fault: values a browser silently changes, and passwords written into the page (FORMA-P028). Checker suite 109 pass, package 29.",
+        "nextAction": "Bind the form to Limen, or owner's next priority.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
