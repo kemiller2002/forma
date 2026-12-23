@@ -42,7 +42,28 @@ The compiled page runs with the real Limen kernel (0.9.1) and a test engine in C
 - A field's `type` and `autocomplete` can disagree (`type="email"` with `autocomplete="current-password"`), and a field that collects personal data may omit `autocomplete`. Neither is checked.
 - `min`, `max`, `step`, `pattern`, `maxlength` and `placeholder` are not offered by `form-field`.
 
-- Validation messages and the outcome of a submission. Forma has both (`forma-validation-message`, `forma-form__outcome`); the library has no composition for them and the contract no region.
+- A summary of every refused field at the top of the form (`forma-validation-summary`). A list the engine projects needs a repeated binding, which no composition here uses yet.
 - Radio groups, text areas, switches, sliders, dates, file upload.
 - The primary action's distinction without colour (FS-R4) is not measured.
 - No adversarial trial has been run against the form library or the new parameter kinds.
+
+## Field messages and the outcome of a submission (2026-12-23)
+
+Added through the library, with one small addition to the compiler and two repairs to Forma.
+
+| What | How |
+|---|---|
+| A field's own message | `form-field` and `form-select` 2.1.0 take `error` (the words shown when the browser finds the field invalid) and `error-when` with `error-from` (a refusal the engine projects for that field). The control is described by whichever of description, message and refusal the field has, and is marked invalid from the same key |
+| The outcome | `form-outcome` 1.0.0: a status the engine projects, in the same place as `form-alert`. The contract's `alert` region is now `message`, up to two, first |
+| Compiler | One addition: in `aria-describedby` and `aria-labelledby`, `id?param` is written only when the parameter is given |
+
+**Found by building it, and fixed in Forma:**
+
+1. **The message was never hidden.** `forma-validation-message--when-invalid` hides the message until the browser marks the field invalid. Its rule is in the `forma.components` layer; the message's own `display: flex` is in `forma.assessment`, which comes later and so always won. Wherever both sheets are loaded, which includes `all.css` and Forma's own site, the message showed from first render. The rule is now stated in the later layer too. No existing test looked at the message before the field was invalid.
+2. **A select's message could never show.** The rule looked for an invalid control that is a child of the field; a select is a child of `.forma-select`. A second selector covers it.
+3. **"First" held for one member only.** A region of several members passed if its first member led, wherever the others stood: a refusal placed after the sections compiled. `first` and `last` now hold for every member (`Layout.fs`).
+
+**Measured in Chromium, Firefox and WebKit** (`tests/browser/strict-form-limen.spec.mjs`): the refusal appears on the form and on the field, the field is announced invalid and described by the refusal, and a correction clears both; saved is announced as a status and the next change withdraws it; a field's and a select's message appear only after a submit finds them invalid.
+
+**Not changed, and worth an owner's eye.** Forma associates the message from first render, by design. So a reader of the field hears "Enter your first name." as part of its description before anything is wrong, and while the message is hidden its decorative "!" is read too ("! Enter your first name."); once shown, the "!" is left out. This is Forma's pattern as documented, on the sign-in form as well as here.
+

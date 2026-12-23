@@ -149,6 +149,16 @@ let rec private instantiate (call: Call) (nodes: Node list) : Node list =
                         let given (declaration: string) =
                             placeholder.Matches declaration |> Seq.forall (fun m -> Map.containsKey m.Groups.[1].Value call.Values)
                         if whole.Success && whole.Value = value && not (Map.containsKey whole.Groups.[1].Value call.Values) then None
+                        // A reference list names several things, each of which may be left out: `id?param`
+                        // is written only when the parameter is given (a description, an error message).
+                        elif n = "aria-describedby" || n = "aria-labelledby" then
+                            let kept =
+                                value.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                                |> Array.choose (fun token ->
+                                    match token.LastIndexOf '?' with
+                                    | -1 -> Some token
+                                    | at -> if present call (token.Substring(at + 1)) then Some(token.Substring(0, at)) else None)
+                            if kept.Length = 0 then None else Some(n, Some(substitute escapeAttr call (String.concat " " kept)))
                         elif n = "style" then
                             // A declaration that depends on an omitted optional parameter is left out, so an
                             // unset input falls back to the component's default instead of an empty value.

@@ -17,7 +17,7 @@
 <div class="forma-measure forma-stack" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
 <header><h1>{title}</h1><p when="summary">{summary}</p></header>
 <form class="forma-form forma-stack" method="post" data-event="{event}">
-<slot content="components" allow="form-alert form-section form-actions"></slot>
+<slot content="components" allow="form-alert form-outcome form-section form-actions"></slot>
 </form>
 </div>
 </div>
@@ -33,12 +33,12 @@
 </section>
 </composition>
 
-<composition name="form-field" version="2.0.0" params="id label name event type:text|email|tel|url|password|number|date|search? description? autocomplete:name|given-name|family-name|email|tel|username|current-password|new-password|organization|street-address|postal-code|country-name|off? value? required:flag">
-<div class="forma-field"><label class="forma-field__label" for="{id}">{label}</label><span class="forma-field__description" id="{id}-description" when="description">{description}</span><input type="{type}" id="{id}" name="{name}" data-event="{event}" value="{value}" autocomplete="{autocomplete}" required="{required}" aria-describedby="{id}-description" when-aria-describedby="description"></div>
+<composition name="form-field" version="2.1.0" params="id label name event type:text|email|tel|url|password|number|date|search? description? autocomplete:name|given-name|family-name|email|tel|username|current-password|new-password|organization|street-address|postal-code|country-name|off? value? error? error-when? error-from? required:flag">
+<div class="forma-field"><label class="forma-field__label" for="{id}">{label}</label><span class="forma-field__description" id="{id}-description" when="description">{description}</span><input type="{type}" id="{id}" name="{name}" data-event="{event}" value="{value}" autocomplete="{autocomplete}" required="{required}" aria-describedby="{id}-description?description {id}-error?error {id}-refused?error-when" data-bind-aria-invalid="{error-when}"><p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error" when="error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p><template data-if="{error-when}" when="error-when"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></div>
 </composition>
 
-<composition name="form-select" version="2.0.0" params="id label name event description? required:flag">
-<div class="forma-field"><label class="forma-field__label" for="{id}">{label}</label><span class="forma-field__description" id="{id}-description" when="description">{description}</span><span class="forma-select"><select class="forma-select__input" id="{id}" name="{name}" data-event="{event}" required="{required}" aria-describedby="{id}-description" when-aria-describedby="description"><slot content="options"></slot></select><span class="forma-select__indicator" aria-hidden="true"></span></span></div>
+<composition name="form-select" version="2.1.0" params="id label name event description? error? error-when? error-from? required:flag">
+<div class="forma-field"><label class="forma-field__label" for="{id}">{label}</label><span class="forma-field__description" id="{id}-description" when="description">{description}</span><span class="forma-select"><select class="forma-select__input" id="{id}" name="{name}" data-event="{event}" required="{required}" aria-describedby="{id}-description?description {id}-error?error {id}-refused?error-when" data-bind-aria-invalid="{error-when}"><slot content="options"></slot></select><span class="forma-select__indicator" aria-hidden="true"></span></span><p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error" when="error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p><template data-if="{error-when}" when="error-when"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></div>
 </composition>
 
 <composition name="form-checkbox" version="2.0.0" params="id label name event value? description? checked:flag">
@@ -58,5 +58,9 @@
 </composition>
 
 <composition name="form-alert" version="1.0.0" params="when-from title text-from">
-<template data-if="{when-from}"><div class="forma-alert" role="alert"><div class="forma-alert__icon" aria-hidden="true">!</div><div><h2 class="forma-alert__title">{title}</h2><p data-text="{text-from}"></p></div></div></template>
+<template data-if="{when-from}"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">{title}</h2><p data-text="{text-from}"></p></div></div></template>
+</composition>
+
+<composition name="form-outcome" version="1.0.0" params="when-from title text-from">
+<template data-if="{when-from}"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">✓</div><div><h2 class="forma-alert__title">{title}</h2><p data-text="{text-from}"></p></div></div></template>
 </composition>

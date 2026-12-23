@@ -85,7 +85,9 @@
      DOM and programmatically associated from first render, but appears only
      after the browser marks the control user-invalid. */
   .forma-validation-message--when-invalid { display: none; }
-  .forma-field:has(> :user-invalid) > .forma-validation-message--when-invalid { display: flex; }
+  .forma-field:has(> :user-invalid) > .forma-validation-message--when-invalid,
+  /* A select sits one level down, inside .forma-select; its message is the field's all the same. */
+  .forma-field:has(> .forma-select > :user-invalid) > .forma-validation-message--when-invalid { display: flex; }
 
   /* GET submission to the declared fragment is a real, script-free outcome.
      The status remains absent from layout and the accessibility tree until it

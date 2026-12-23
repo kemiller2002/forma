@@ -15,24 +15,24 @@
 <form class="forma-form forma-stack" method="post" data-event="settings:save">
 
   
-<template data-if="refused"><div class="forma-alert" role="alert"><div class="forma-alert__icon" aria-hidden="true">!</div><div><h2 class="forma-alert__title">Non enregistré</h2><p data-text="message"></p></div></div></template>
+<template data-if="refused"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">Non enregistré</h2><p data-text="message"></p></div></div></template>
 
   
 <section class="forma-stack" aria-labelledby="etablissement"><h2 id="etablissement">Établissement</h2>
 
     
-<div class="forma-field"><label class="forma-field__label" for="raison">Raison sociale telle qu'elle figure au registre du commerce et des sociétés</label><input id="raison" name="raison" data-event="settings:raison" autocomplete="organization" required></div>
+<div class="forma-field"><label class="forma-field__label" for="raison">Raison sociale telle qu'elle figure au registre du commerce et des sociétés</label><input id="raison" name="raison" data-event="settings:raison" autocomplete="organization" required aria-describedby="raison-error"><p class="forma-validation-message forma-validation-message--when-invalid" id="raison-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>Indiquez la raison sociale.</p></div>
 
     
 <div class="forma-field"><label class="forma-field__label" for="telephone">Téléphone</label><span class="forma-field__description" id="telephone-description">Numéro auquel le service peut vous joindre pendant les heures d'ouverture, indicatif compris.</span><input type="tel" id="telephone" name="telephone" data-event="settings:telephone" autocomplete="tel" aria-describedby="telephone-description"></div>
 
     
-<div class="forma-field"><label class="forma-field__label" for="pays">Pays</label><span class="forma-select"><select class="forma-select__input" id="pays" name="pays" data-event="settings:pays" required>
+<div class="forma-field"><label class="forma-field__label" for="pays">Pays</label><span class="forma-select"><select class="forma-select__input" id="pays" name="pays" data-event="settings:pays" required aria-describedby="pays-error">
       <option value="">Choisir…</option>
       <option value="fr">France</option>
       <option value="be">Belgique</option>
       <option value="cd">République démocratique du Congo</option>
-    </select><span class="forma-select__indicator" aria-hidden="true"></span></span></div>
+    </select><span class="forma-select__indicator" aria-hidden="true"></span></span><p class="forma-validation-message forma-validation-message--when-invalid" id="pays-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>Choisissez le pays dans lequel l'établissement est immatriculé.</p></div>
 
     
 <label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="accord" name="accord" data-event="settings:accord" aria-labelledby="accord-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="accord-label">J'accepte d'être contacté au sujet de cette demande</span></span></label>

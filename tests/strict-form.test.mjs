@@ -23,16 +23,20 @@ test("the sectioned form compiles under the strict profile, verifies, and is wri
   assert.equal(run(built.dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict").code, 0);
   const html = readFileSync(path.join(built.dir, "out/index.html"), "utf8");
   // A flag is written bare, or not at all; an optional type is left to the browser's default.
-  assert.match(html, /<input id="first-name" name="first-name" data-event="settings:first-name" autocomplete="given-name" required>/);
+  assert.match(html, /<input id="first-name" name="first-name" data-event="settings:first-name" autocomplete="given-name" required aria-describedby="first-name-error">/);
   assert.match(html, /<input type="password" id="current-password" name="current-password" data-event="settings:current-password" autocomplete="current-password">/);
-  // A reference to a description is written only where there is a description.
-  assert.match(html, /id="email-description">[^<]+<\/span><input type="email"[^>]* aria-describedby="email-description">/);
+  // A reference is written only for what the field has: a description, a message, a refusal the engine projects.
+  assert.match(html, /id="email-description">[^<]+<\/span><input type="email"[^>]* aria-describedby="email-description email-error email-refused" data-bind-aria-invalid="emailRefused">/);
+  assert.match(html, /<p class="forma-validation-message forma-validation-message--when-invalid" id="email-error"><span class="forma-validation-message__mark" aria-hidden="true">!<\/span>Enter an email address such as name@example\.org\.<\/p>/);
+  assert.match(html, /<template data-if="emailRefused"><p class="forma-validation-message" id="email-refused">.*?<span data-text="emailMessage"><\/span><\/p><\/template>/);
+  assert.doesNotMatch(html, /current-password-error|data-bind-aria-invalid="[^e]/);
   assert.doesNotMatch(html, /first-name-description/);
   assert.match(html, /<option value="eu" selected>Europe<\/option>/);
   // The form and its submit are the application's: an event, and a state the engine projects.
   assert.match(html, /<form class="forma-form forma-stack" method="post" data-event="settings:save">/);
   assert.match(html, /<button type="submit" data-forma-variant="primary" data-bind-disabled="saving">Save changes<\/button>/);
-  assert.match(html, /<template data-if="refused"><div class="forma-alert" role="alert">/);
+  assert.match(html, /<template data-if="refused"><div class="forma-alert" data-state="blocked" role="alert">/);
+  assert.match(html, /<template data-if="saved"><div class="forma-alert" data-state="ok" role="status">/);
 });
 
 test("a control comes from a composition, and a parameter takes only what the composition lists", () => {
@@ -47,7 +51,7 @@ test("a control comes from a composition, and a parameter takes only what the co
     ["a hidden field", "FORMA-C011", /'type' on <form-field> is 'hidden'/, onField('type="hidden"')],
     ["a file upload", "FORMA-C011", /is 'file'/, onField('type="file"')],
     ["a type in capitals", "FORMA-C011", /is 'PASSWORD'/, onField('type="PASSWORD"')],
-    ["a flag given a value", "FORMA-C011", /'required' on <form-field> is a flag/, page(replace('autocomplete="given-name" required', 'autocomplete="given-name" required="no"'))],
+    ["a flag given a value", "FORMA-C011", /'required' on <form-field> is a flag/, page(replace('error="Enter your first name." required', 'error="Enter your first name." required="no"'))],
     ["an autocomplete value not listed", "FORMA-C011", /'autocomplete' on <form-field>/, page(replace('autocomplete="given-name"', 'autocomplete="cc-number"'))],
     ["a handler on a field", "FORMA-C003", /'onfocus' is not a parameter/, onField('onfocus="x()"')],
     ["a binding on a field", "FORMA-S003", /'data-event' may not be set/, onField('data-event="save"')],
@@ -115,9 +119,10 @@ test("the family's contract holds the form's own regions: sections that open wit
     ["actions with no button", "FORMA-P062", /holds 0 <button>/, page(replace('<form-submit pending-from="saving" label="Save changes"></form-submit>', ""))],
     ["no section", "FORMA-P062", /0 'section' region/, page(text => text.slice(0, text.indexOf("<form-section ")) + actions + "</form-sectioned>")],
     ["a library whose section has no heading", "FORMA-P064", /'section' region has no heading/, library(replace('<h2 id="{id}">{heading}</h2>', '<p id="{id}">{heading}</p>'))],
-    ["a library that puts a stranger in the form", "FORMA-P063", /<p> is not a region of LAY-FORM-SECTIONED in the 'form' region/, library(replace('<slot content="components" allow="form-alert form-section form-actions"></slot>', '<p>Note</p><slot content="components" allow="form-alert form-section form-actions"></slot>'))],
-    ["two alerts", "FORMA-P062", /2 'alert' region/, page(text => text.replace(/(<form-alert [^>]*><\/form-alert>)/, "$1$1"))],
-    ["an alert after the sections", "FORMA-P062", /'alert' region must come first/, page(text => { const alert = text.match(/<form-alert [^>]*><\/form-alert>/)[0]; return text.replace(alert, "").replace("<form-actions>", `${alert}<form-actions>`); })],
+    ["a library that puts a stranger in the form", "FORMA-P063", /<p> is not a region of LAY-FORM-SECTIONED in the 'form' region/, library(replace('<slot content="components" allow="form-alert form-outcome form-section form-actions"></slot>', '<p>Note</p><slot content="components" allow="form-alert form-outcome form-section form-actions"></slot>'))],
+    ["three messages", "FORMA-P062", /3 'message' region/, page(text => text.replace(/(<form-alert [^>]*><\/form-alert>)/, "$1$1"))],
+    ["an outcome among the actions", "FORMA-S001", /<form-outcome> is not a composition/, page(replace("<form-actions>", '<form-actions><form-outcome when-from="saved" title="Saved" text-from="savedMessage"></form-outcome>'))],
+    ["an alert after the sections", "FORMA-P062", /'message' region must come first/, page(text => { const alert = text.match(/<form-alert [^>]*><\/form-alert>/)[0]; return text.replace(alert, "").replace("<form-actions>", `${alert}<form-actions>`); })],
     ["a library with a second form", "FORMA-P062", /2 'form' region/, library(replace("</form>\n</div>", "</form><form></form>\n</div>"))]
   ]), []);
 });
@@ -141,11 +146,26 @@ test("a control is named by its label's words, not by a description written insi
 // A browser changes a value that is not in its field type's format and says nothing; measured in Chromium,
 // Firefox and WebKit on 2026-12-23 (tests/browser/control-names.spec.mjs holds the same list against real browsers).
 test("a written value is one its field type keeps, and a password is never written into the page", () => {
-  const field = (type, value) => page(replace('<form-field id="first-name" event="settings:first-name" label="First name" name="first-name" autocomplete="given-name" required>', `<form-field id="first-name" event="settings:first-name" label="First name" name="first-name" type="${type}" value="${value}">`));
+  const field = (type, value) => page(replace('<form-field id="first-name" event="settings:first-name" label="First name" name="first-name" autocomplete="given-name" error="Enter your first name." required>', `<form-field id="first-name" event="settings:first-name" label="First name" name="first-name" type="${type}" value="${value}">`));
   assert.deepEqual(refused(VALUES.filter(([, , kept]) => !kept).map(([type, value]) => [`${type} ${value}`, "FORMA-P028", /a browser/, field(type, value)])), []);
   assert.deepEqual(VALUES.filter(([, , kept]) => kept).map(([type, value]) => [type, value, compile(field(type, value)).code]).filter(([, , code]) => code !== 0), []);
   assert.deepEqual(refused([
     ["a password in the page", "FORMA-P028", /password written into the page/, field("password", "hunter2")],
     ["a line break in a one-line field", "FORMA-P028", /line break/, field("text", "a&#10;b")]
   ]), []);
+});
+
+// A field's message is the field's: what it says is authored, where it stands and what refers to it are the library's.
+test("a field's message belongs to the field: its words are authored, and a refusal is shown only from a key the contract declares", () => {
+  const email = 'error-when="emailRefused" error-from="emailMessage"';
+  assert.deepEqual(refused([
+    ["a refusal from a key the contract does not declare", "FORMA-P034", /nobodyDeclared/, page(replace(email, 'error-when="nobodyDeclared" error-from="emailMessage"'))],
+    ["a refusal whose words come from an undeclared key", "FORMA-P034", /noSuchWords/, page(replace(email, 'error-when="emailRefused" error-from="noSuchWords"'))],
+    ["an outcome from an undeclared key", "FORMA-P034", /neverSaved/, page(replace('<form-outcome when-from="saved"', '<form-outcome when-from="neverSaved"'))],
+    ["a message written by hand in a section", "FORMA-S001", /<p> is not allowed/, page(replace('<form-field id="email"', '<p class="forma-validation-message">Wrong.</p><form-field id="email"'))]
+  ]), []);
+  // Markup given as a message is written as words, never as elements.
+  const html = readFileSync(path.join(compile(page(replace('error="Enter your first name."', 'error="&lt;b&gt;Enter&lt;/b&gt;"'))).dir, "out/index.html"), "utf8");
+  assert.match(html, /id="first-name-error">.*?&lt;b&gt;Enter&lt;\/b&gt;<\/p>/);
+  assert.doesNotMatch(html, /<b>Enter/);
 });

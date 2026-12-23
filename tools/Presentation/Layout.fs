@@ -105,11 +105,20 @@ let private against (contract: Contract) (path: string) (root: Element) : Diagno
                           (sprintf "%s has %d '%s' region(s) (%s); the contract asks for %s." contract.Id found.Length region.Name (list region.Elements) (range region.Min region.Max))
                           (sprintf "Give the document %s '%s' region(s) as direct children of %s." (range region.Min region.Max) region.Name place) ]
                  else [])
-                @ (match region.Position, found, children with
-                   | "first", first :: _, top :: _ when not (obj.ReferenceEquals(first, top)) ->
-                       [ report "FORMA-P062" first (sprintf "The '%s' region must come first in %s." region.Name contract.Id) "Move it before every other region; source order is reading order." ]
-                   | "last", _ :: _, _ :: _ when not (obj.ReferenceEquals(List.last found, List.last children)) ->
-                       [ report "FORMA-P062" (List.last found) (sprintf "The '%s' region must come last in %s." region.Name contract.Id) "Move it after every other region; source order is reading order." ]
+                // A region of several members comes first only if every member does: together they are the
+                // leading children, in order. One member at the top does not place the others.
+                @ (let astray (found: Element list) (children: Element list) =
+                       List.zip found (List.truncate found.Length children)
+                       |> List.tryPick (fun (member', child) -> if obj.ReferenceEquals(member', child) then None else Some member')
+                   match region.Position with
+                   | "first" ->
+                       astray found children
+                       |> Option.map (fun el -> report "FORMA-P062" el (sprintf "The '%s' region must come first in %s." region.Name contract.Id) "Move it before every other region; source order is reading order.")
+                       |> Option.toList
+                   | "last" ->
+                       astray (List.rev found) (List.rev children)
+                       |> Option.map (fun el -> report "FORMA-P062" el (sprintf "The '%s' region must come last in %s." region.Name contract.Id) "Move it after every other region; source order is reading order.")
+                       |> Option.toList
                    | _ -> [])
                 @ (found
                    |> List.collect (fun el ->

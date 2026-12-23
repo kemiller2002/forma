@@ -15,16 +15,19 @@
 <form class="forma-form forma-stack" method="post" data-event="settings:save">
 
   
-<template data-if="refused"><div class="forma-alert" role="alert"><div class="forma-alert__icon" aria-hidden="true">!</div><div><h2 class="forma-alert__title">Not saved</h2><p data-text="message"></p></div></div></template>
+<template data-if="refused"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">Not saved</h2><p data-text="message"></p></div></div></template>
+
+  
+<template data-if="saved"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">✓</div><div><h2 class="forma-alert__title">Saved</h2><p data-text="savedMessage"></p></div></div></template>
 
   
 <section class="forma-stack" aria-labelledby="profile"><h2 id="profile">Profile</h2>
 
     
-<div class="forma-field"><label class="forma-field__label" for="first-name">First name</label><input id="first-name" name="first-name" data-event="settings:first-name" autocomplete="given-name" required></div>
+<div class="forma-field"><label class="forma-field__label" for="first-name">First name</label><input id="first-name" name="first-name" data-event="settings:first-name" autocomplete="given-name" required aria-describedby="first-name-error"><p class="forma-validation-message forma-validation-message--when-invalid" id="first-name-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>Enter your first name.</p></div>
 
     
-<div class="forma-field"><label class="forma-field__label" for="email">Email</label><span class="forma-field__description" id="email-description">Used for sign-in and for security notices.</span><input type="email" id="email" name="email" data-event="settings:email" autocomplete="email" required aria-describedby="email-description"></div>
+<div class="forma-field"><label class="forma-field__label" for="email">Email</label><span class="forma-field__description" id="email-description">Used for sign-in and for security notices.</span><input type="email" id="email" name="email" data-event="settings:email" autocomplete="email" required aria-describedby="email-description email-error email-refused" data-bind-aria-invalid="emailRefused"><p class="forma-validation-message forma-validation-message--when-invalid" id="email-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>Enter an email address such as name@example.org.</p><template data-if="emailRefused"><p class="forma-validation-message" id="email-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="emailMessage"></span></p></template></div>
 
     
 <div class="forma-field"><label class="forma-field__label" for="region">Region</label><span class="forma-field__description" id="region-description">Decides the date and number formats you see.</span><span class="forma-select"><select class="forma-select__input" id="region" name="region" data-event="settings:region" aria-describedby="region-description">

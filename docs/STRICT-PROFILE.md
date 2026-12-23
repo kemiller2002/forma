@@ -68,6 +68,8 @@ A strict page is exactly one top-level composition, the layout. Nothing may stan
 
 ### Parameters
 
+In `aria-describedby` and `aria-labelledby`, a token written `id?param` is kept (as `id`) only when `param` is given, so a control refers to exactly the description and messages it has.
+
 A composition declares what each parameter may be: `name` (required), `name?` (optional), `name:a|b|c` (one of a list; add `?` for optional) and `name:flag` (there or not, written bare; an attribute that is wholly `{flag}` is written bare or left out). A value outside the list, or a value on a flag, is FORMA-C011. An attribute `when-<attribute>="param"` keeps that attribute only when the parameter is given.
 
 ## Rules

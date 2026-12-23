@@ -1,8 +1,9 @@
 <form-sectioned title="Account settings" summary="Manage profile, notification and security information." event="settings:save" lang="en" description="A sectioned form built under the strict profile.">
   <form-alert when-from="refused" title="Not saved" text-from="message"></form-alert>
+  <form-outcome when-from="saved" title="Saved" text-from="savedMessage"></form-outcome>
   <form-section id="profile" heading="Profile">
-    <form-field id="first-name" event="settings:first-name" label="First name" name="first-name" autocomplete="given-name" required></form-field>
-    <form-field id="email" event="settings:email" label="Email" name="email" type="email" autocomplete="email" description="Used for sign-in and for security notices." required></form-field>
+    <form-field id="first-name" event="settings:first-name" label="First name" name="first-name" autocomplete="given-name" error="Enter your first name." required></form-field>
+    <form-field id="email" event="settings:email" label="Email" name="email" type="email" autocomplete="email" description="Used for sign-in and for security notices." error="Enter an email address such as name@example.org." error-when="emailRefused" error-from="emailMessage" required></form-field>
     <form-select id="region" event="settings:region" label="Region" name="region" description="Decides the date and number formats you see.">
       <option value="eu" selected>Europe</option>
       <option value="na">North America</option>

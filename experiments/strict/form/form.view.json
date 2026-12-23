@@ -3,7 +3,11 @@
   "view": {
     "saving": "boolean",
     "refused": "boolean",
-    "message": "string"
+    "message": "string",
+    "emailRefused": "boolean",
+    "emailMessage": "string",
+    "saved": "boolean",
+    "savedMessage": "string"
   },
   "events": {
     "settings:save": {},

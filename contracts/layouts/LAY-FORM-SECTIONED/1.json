@@ -58,14 +58,14 @@
       "otherChildren": "refuse",
       "regions": [
         {
-          "name": "alert",
+          "name": "message",
           "elements": [
             "template"
           ],
           "min": 0,
-          "max": 1,
+          "max": 2,
           "position": "first",
-          "description": "What the application says when it refuses the form, mounted by the application above the first section."
+          "description": "What the application says of the form as a whole, mounted by the application above the first section: that it was refused, or that it was saved."
         },
         {
           "name": "section",
@@ -109,8 +109,8 @@
   "limits": [
     "One form per claim.",
     "Label and control ownership is every page's rule (FORMA-P021), not this contract's.",
-    "Validation messages and the outcome of a submission are not regions of version 1.",
-    "No behaviour of its own: the form and every control name an event, and what is pending or refused is projected by the application through Limen."
+    "No behaviour of its own: the form and every control name an event, and what is pending or refused is projected by the application through Limen.",
+    "A field's own message belongs to the field, not to a region of the form."
   ],
   "invariants": [
     {
