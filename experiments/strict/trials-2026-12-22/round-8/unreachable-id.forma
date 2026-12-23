@@ -1,0 +1,9 @@
+<editorial-narrative lang="hi" title="Ids no link can reach">
+<narrative-section heading="H">
+<h3 id="दिल्ली">दिल्ली</h3>
+<h3 id="データ">データ</h3>
+<h3 id="a—b">a—b</h3>
+<h3 id="a|b">a|b</h3>
+<p>Each id above is accepted. No in-page link to any of them is.</p>
+</narrative-section>
+</editorial-narrative>

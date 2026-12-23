@@ -79,8 +79,11 @@ let private loadLibraries (paths: string list) : Library * Diagnostic list =
     let uses = compositions |> List.map (fun c -> c.Name, tags c.Body) |> Map.ofList
     let limit = 100000L
     let grown (sizes: Map<string, int64>) = uses |> Map.map (fun _ used -> used |> List.fold (fun sum tag -> min (limit + 1L) (sum + 1L + (Map.tryFind tag sizes |> Option.defaultValue 0L))) 0L)
-    let sizes = List.fold (fun sizes _ -> grown sizes) (uses |> Map.map (fun _ _ -> 0L)) [ 1..17 ]
-    if sizes |> Map.exists (fun _ size -> size > limit) || grown sizes <> sizes then failwith "A composition library expands to more than 100,000 elements, or uses compositions more than sixteen deep."
+    let after (rounds: int) = List.fold (fun sizes _ -> grown sizes) (uses |> Map.map (fun _ _ -> 0L)) [ 1..rounds ]
+    let sizes, settled = after 17, after (uses.Count + 1)
+    // A composition that includes itself never settles; that has its own finding where it is used (C006).
+    let cyclic = grown settled <> settled && not (settled |> Map.exists (fun _ size -> size > limit))
+    if not cyclic && (settled |> Map.exists (fun _ size -> size > limit) || sizes <> settled) then failwith "A composition library expands to more than 100,000 elements, or uses compositions more than sixteen deep."
     let duplicates =
         compositions
         |> List.groupBy (fun c -> c.Name)
@@ -130,7 +133,7 @@ let private compileSource (ctx: Context) (library: Library) (path: string) : str
         else []
     // Strict: the source is judged against the slot grammars before expansion, and the expanded page must
     // carry one layout claim that a library produced. The expanded page is validated either way.
-    let expansion = if isStrict ctx then Strict.sourceFindings path library source @ Strict.claimFindings path nodes @ Strict.addressFindings path nodes @ Strict.addressFindings path source @ malformed @ expansion else expansion
+    let expansion = if isStrict ctx then Strict.sourceFindings path library source @ Strict.claimFindings path nodes @ ((Strict.addressFindings path nodes @ Strict.addressFindings path source) |> List.distinctBy (fun d -> d.Id, d.Message)) @ malformed @ expansion else expansion
     let nodes = assetElements ctx.Policy nodes |> List.filter (function Text t when t.Trim() = "" -> false | _ -> true)
     let located (d: Diagnostic) = d
     let isDocument = nodes |> List.exists (function Element e -> e.Tag = "html" | _ -> false)

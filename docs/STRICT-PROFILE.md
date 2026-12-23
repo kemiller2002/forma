@@ -113,7 +113,8 @@ Its first run found a difference no trial had reported as a bypass: 30 of 240 ac
 
 - It does not detect that a page looks like a component. It enforces a grammar of structure and origin.
 - It is not an HTML sanitizer.
-- Seven rounds of independent trials have been run. Twenty-three of twenty-five trials found a defect, and no round on a frozen tool has come back clean; in the seventh, all four trials found defects, and two of the sixth round's fixes were passed again. Treat the profile as not yet qualified (see `experiments/strict/trials-2026-12-22/ROUND-7.md`).
+- Eight rounds of independent trials have been run. Twenty-seven of twenty-nine trials found a defect, and no round on a frozen tool has come back clean; in the seventh and the eighth, all four trials found defects. The profile is not qualified. Records: `experiments/strict/trials-2026-12-22/ROUND-1.md` to `ROUND-8.md`.
+- Since the eighth round: a host is ASCII letters, digits and hyphens, so a host in another script cannot be written, in its own letters or as `xn--`; an id holds only what a link may hold; an image address is relative or `https`; a path from the site's root (`/about`) is refused. Sources, libraries and policies are UTF-8 and at most 32 MB. No element may be written self-closing, and a list item is closed before the next opens. A style sheet in a carried SVG may hold no comment. A strict build replaces only a directory that holds a build manifest and none of its own inputs.
 - A carried SVG is not the author's file: the compiler writes the drawing it read, and leaves out comments, metadata, the DOCTYPE and anything not on its lists.
 - An address is a fragment, a relative path, `http(s)://` with a named host, `mailto:` or `tel:`, with no space or invisible character; an IP-address host is refused.
 - Every element is closed by its own end tag, HTML's optional ones included.
