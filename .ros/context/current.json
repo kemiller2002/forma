@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "5ac4997eea2c3b6a16a565e7",
-        "recordedAt": "2026-12-23T07:56:20.000Z",
+        "id": "73513f8fc92a928896126e62",
+        "recordedAt": "2026-12-23T12:44:04.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "1c0d4b1d302d701264b9dddab9c6181a93a853d7",
+        "commit": "3ced9a30582974c84566cc743172fc4b08112dce",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "1c0d4b1d302d701264b9dddab9c6181a93a853d7",
-        "summary": "Sectioned form bound to the application through Limen and run against the real kernel 0.9.1 in three browsers with a JavaScript test engine. FORMA-P038 added. Checker suite 110 pass, package 29, strict and form browser specs 95 passed 4 skipped. Found: the FCR-001 sign-in fixture's email field has no event and would never reach the engine.",
-        "nextAction": "Owner decisions: fix the sign-in library and check HelixNote's real page; an F# WebAssembly engine for the form; record the FCR-R19 decision.",
+        "remoteCommit": "3ced9a30582974c84566cc743172fc4b08112dce",
+        "summary": "Fixed the sign-in fixture's email field (no event under Limen) and rewrote both application view contracts in Limen's vocabulary. HelixNote's real application checked read-only at b43b14e: all 52 controls in bound forms carry an event. Switch catalog names corrected after a CI failure; CI green on be23f76. Checker suite 110 pass, package 29.",
+        "nextAction": "Owner's next priority: an F# WebAssembly engine for the form, or record the FCR-R19 decision.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
