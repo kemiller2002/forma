@@ -419,6 +419,19 @@ It exits 1 on any error. The installed package is the source of truth: its token
 
 Application-owned properties such as `--causa-*` are never reported. Keep `forma-color` for color-role pairing rules; the two validators agree on the color namespace.
 
+## 2.1.0
+
+Adds the presentation tool to the package. Nothing to change when upgrading from 2.0.0.
+
+To check or compile pages with the installed release:
+
+```sh
+npx forma-presentation check site-dist --registry node_modules/@echelon-foundry/design-system/dist/presentation/registry.json --policy forma.policy.json
+npx forma-presentation compile site/index.forma --lib node_modules/@echelon-foundry/design-system/compositions/marketing.forma --registry node_modules/@echelon-foundry/design-system/dist/presentation/registry.json --policy forma.policy.json --out site-dist
+```
+
+The command needs the .NET SDK 10.0 and builds the tool the first time it runs. The policy is the consumer's own file: it names the registry's SHA-256, the stylesheets and scripts the pages may load, and, for the strict profile, the libraries they may use (`docs/STRICT-PROFILE.md`).
+
 ## 2.0.0
 
 Major release (owner decision, FCR-R114). Nothing is removed or renamed, but existing markup lays out differently, so check each page before upgrading:

@@ -7,6 +7,16 @@ published as GitHub release tarballs
 and to npm. Earlier releases are described in `docs/CONSUMING-FORMA.md` and
 `HANDOFF.md`.
 
+## 2.1.0
+
+The presentation tool is now in the package, so a consumer can check and compile pages with the release it installs. Additive; nothing in 2.0.0 changes.
+
+- **`forma-presentation`** is a package command. The F# source ships (`tools/Presentation`) and the command builds it on first use; it needs the .NET SDK 10.0.
+- **The presentation registry ships** as `dist/presentation/registry.json` (export `./presentation/registry.json`), built by `npm run presentation:build` as part of `npm run build`. A consumer's policy pins its SHA-256.
+- **Layout contracts ship** (`contracts/layouts`, export `./contracts/layouts/*`), with `docs/STRICT-PROFILE.md` and `docs/LAYOUT-CONTRACTS.md`.
+- **The marketing composition library ships** as `compositions/marketing.forma` (moved from the FCR-001 experiment; export `./compositions/*`). It is a library for the compatibility profile: it has no layout contract and no strict qualification.
+- Found by the Forma Studio pilot (FCR-003): 2.0.0 shipped the strict libraries but not the tool, registry or contracts needed to use them.
+
 ## 2.0.0
 
 Major release (QD-004), by owner decision of 2026-12-22 (FCR-R114). Not yet released: the version is set on the branch, and publication follows the release workflow after merge. No class, attribute or token is removed or renamed, and the checker accepts every page it accepted in 1.6.0 except where a rule below says otherwise. It is a major version because layout changes for existing markup:

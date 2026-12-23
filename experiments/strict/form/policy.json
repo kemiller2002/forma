@@ -2,8 +2,8 @@
   "schema": "forma.presentation-policy/1",
   "profile": "forma-strict-source/1",
   "registry": {
-    "forma": "2.0.0",
-    "sha256": "350524bf224d646640ab22065503f2ab061e89e4da369863793ef4e6f39ac95b"
+    "forma": "2.1.0",
+    "sha256": "63f99ff990cf50530381050466c7f145c3dfdf808d9d279fa0c44fa474905a38"
   },
   "libraries": [
     {

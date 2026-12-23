@@ -134,6 +134,25 @@ test("npm package contract contains the expected consumer surface", () => {
   }
 });
 
+// A consumer checks and compiles with the release it installs: the tool, the registry it judges against,
+// the layout contracts and the libraries all come from the package (found missing by the Studio pilot, FCR-003).
+test("the package carries the presentation tool, its registry, the layout contracts and the libraries", () => {
+  const files = new Set(JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { encoding: "utf8" }))[0].files.map(file => file.path));
+  const project = fs.readFileSync("tools/Presentation/Presentation.fsproj", "utf8");
+  const sources = [...project.matchAll(/<Compile Include="([^"]+)"/g)].map(([, name]) => `tools/Presentation/${name}`);
+  assert.ok(sources.length > 10, "the tool's project lists its sources");
+  for (const path of [...sources, "tools/Presentation/Presentation.fsproj", "tools/Presentation/cli.mjs", "dist/presentation/registry.json",
+    "compositions/marketing.forma", "compositions/editorial-narrative.forma", "compositions/form-sectioned.forma",
+    "contracts/layouts/LAY-EDITORIAL-NARRATIVE/1.json", "contracts/layouts/LAY-FORM-SECTIONED/1.json", "docs/STRICT-PROFILE.md", "docs/LAYOUT-CONTRACTS.md"]) {
+    assert.ok(files.has(path), `release package omits ${path}`);
+  }
+  assert.equal([...files].filter(path => /^tools\/Presentation\/(bin|obj)\//.test(path)).length, 0, "no build output is packaged");
+  const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+  assert.equal(pkg.bin["forma-presentation"], "./tools/Presentation/cli.mjs");
+  assert.equal(pkg.exports["./presentation/registry.json"], "./dist/presentation/registry.json");
+  assert.equal(JSON.parse(fs.readFileSync("dist/presentation/registry.json", "utf8")).forma, pkg.version);
+});
+
 test("package version is the newest documented release and its notes are final", () => {
   const { version } = JSON.parse(fs.readFileSync("package.json", "utf8"));
   const changelog = releaseHeadings("CHANGELOG.md");

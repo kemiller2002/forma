@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const experiment = path.join(root, "experiments/FCR-001");
 const registry = path.join(experiment, "registry/presentation-registry.json");
-const library = path.join(experiment, "compositions/marketing.forma");
+const library = path.join(root, "compositions/marketing.forma");
 const fixture = name => path.join(experiment, "fixtures", name);
 const read = file => readFileSync(file, "utf8");
 
@@ -110,7 +110,7 @@ for (const [name, mutateHtml, expectB, mutateSource, expectC] of cases) {
 test("diagnostics carry id, location, path, contract, fix and alternatives", () => {
   const [d] = checkHtml(replace('class="forma-lead"', 'class="forma-leed"')(canonical)).errors;
   assert.equal(d.id, "FORMA-P001");
-  assert.ok(d.line > 1 && d.column > 0 && d.path.includes("forma-hero") && d.contract.includes("forma@2.0.0") && d.fix);
+  assert.ok(d.line > 1 && d.column > 0 && d.path.includes("forma-hero") && d.contract.includes(`forma@${JSON.parse(read(path.join(root, "package.json"))).version}`) && d.fix);
   assert.ok(d.alternatives.includes("forma-lead"));
 });
 
