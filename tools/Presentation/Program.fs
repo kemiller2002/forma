@@ -69,21 +69,24 @@ let private assetElements (policy: Policy) (nodes: Node list) : Node list =
             | other -> [ other ])
     map nodes
 
+/// How many elements one invocation of each composition can become, capped just above the limit. Worked out
+/// in rounds over the whole library, never by following one composition into the next.
+let private sizesOf (library: Library) : Map<string, int64> =
+    let rec tags (nodes: Node list) : string list = nodes |> List.collect (function Element e -> e.Tag :: tags e.Children | _ -> [])
+    let uses = library |> Map.map (fun _ c -> tags c.Body)
+    let limit = 100000L
+    let grown (sizes: Map<string, int64>) = uses |> Map.map (fun _ used -> used |> List.fold (fun sum tag -> min (limit + 1L) (sum + 1L + (Map.tryFind tag sizes |> Option.defaultValue 0L))) 0L)
+    List.fold (fun sizes _ -> grown sizes) (uses |> Map.map (fun _ _ -> 0L)) [ 1..17 ]
+let private sizeCache = Runtime.CompilerServices.ConditionalWeakTable<Library, Map<string, int64>>()
+let private expandedSizes (library: Library) : Map<string, int64> = sizeCache.GetValue(library, fun l -> sizesOf l)
+
 let private loadLibraries (paths: string list) : Library * Diagnostic list =
     // A library is bounded as a source is: nested 100,000 deep it never answered, and twenty-two compositions
     // each using the next twice asked for four gigabytes (eighth round).
     let bounded (path: string) = let text = Files.readText path in if nesting text > 512 then failwithf "Library '%s' nests elements more than 512 deep." path else text
     let loaded = paths |> List.map (fun path -> loadLibrary path (bounded path))
     let compositions = loaded |> List.collect fst
-    let rec tags (nodes: Node list) : string list = nodes |> List.collect (function Element e -> e.Tag :: tags e.Children | _ -> [])
-    let uses = compositions |> List.map (fun c -> c.Name, tags c.Body) |> Map.ofList
-    let limit = 100000L
-    let grown (sizes: Map<string, int64>) = uses |> Map.map (fun _ used -> used |> List.fold (fun sum tag -> min (limit + 1L) (sum + 1L + (Map.tryFind tag sizes |> Option.defaultValue 0L))) 0L)
-    let after (rounds: int) = List.fold (fun sizes _ -> grown sizes) (uses |> Map.map (fun _ _ -> 0L)) [ 1..rounds ]
-    let sizes, settled = after 17, after (uses.Count + 1)
-    // A composition that includes itself never settles; that has its own finding where it is used (C006).
-    let cyclic = grown settled <> settled && not (settled |> Map.exists (fun _ size -> size > limit))
-    if not cyclic && (settled |> Map.exists (fun _ size -> size > limit) || sizes <> settled) then failwith "A composition library expands to more than 100,000 elements, or uses compositions more than sixteen deep."
+    if expandedSizes (compositions |> List.map (fun c -> c.Name, c) |> Map.ofList) |> Map.exists (fun _ size -> size > 100000L) then failwith "A composition library expands one invocation to more than 100,000 elements."
     let duplicates =
         compositions
         |> List.groupBy (fun c -> c.Name)
@@ -126,14 +129,20 @@ let private compileSource (ctx: Context) (library: Library) (path: string) : str
     // Looked at before anything walks the tree: ten thousand elements one inside the other overflowed the
     // stack, and two hundred thousand never finished (seventh round).
     if nesting written > 512 then "", [ finding "FORMA-P045" Error (origin path) "" "forma.build-manifest/1" "The source nests elements more than 512 deep." "Flatten the content." ] else
+    if written.Length > 4194304 then "", [ finding "FORMA-P045" Error (origin path) "" "forma.build-manifest/1" "The source is larger than 4 MB." "A page source is one page; split it." ] else
     let source = parse path written
+    // What the page would become is counted before it is built: a 175-byte source and a 3 KB library asked
+    // for two gigabytes (ninth round).
+    let sizes = expandedSizes library
+    let rec count (nodes: Node list) : int64 = nodes |> List.fold (fun sum node -> match node with | Element e -> sum + 1L + (Map.tryFind e.Tag sizes |> Option.defaultValue 0L) + count e.Children | _ -> sum) 0L
+    if count source > 200000L then "", [ finding "FORMA-P045" Error (origin path) "" "forma.build-manifest/1" "The page would expand to more than 200,000 elements." "Split the page." ] else
     let nodes, expansion = expand library [] false source
     let malformed =
         if isStrict ctx then recovered path written |> List.map (fun (message, origin) -> finding "FORMA-S001" Error origin "" Strict.profile message "Write each element with its own start and end tag, in order.")
         else []
     // Strict: the source is judged against the slot grammars before expansion, and the expanded page must
     // carry one layout claim that a library produced. The expanded page is validated either way.
-    let expansion = if isStrict ctx then Strict.sourceFindings path library source @ Strict.claimFindings path nodes @ ((Strict.addressFindings path nodes @ Strict.addressFindings path source) |> List.distinctBy (fun d -> d.Id, d.Message, d.Line, d.Column)) @ malformed @ expansion else expansion
+    let expansion = if isStrict ctx then Strict.sourceFindings path library source @ Strict.claimFindings path nodes @ Shape.findings Strict.profile nodes @ ((Strict.addressFindings path nodes @ Strict.addressFindings path source) |> List.distinctBy (fun d -> d.Id, d.Message, d.Line, d.Column)) @ malformed @ expansion else expansion
     let nodes = assetElements ctx.Policy nodes |> List.filter (function Text t when t.Trim() = "" -> false | _ -> true)
     let located (d: Diagnostic) = d
     let isDocument = nodes |> List.exists (function Element e -> e.Tag = "html" | _ -> false)
@@ -195,10 +204,8 @@ let private runCompile (args: Args) : int =
     match trust args, one args "--out" with
     | _ when args.Positional.IsEmpty -> eprintfn "compile needs at least one source."; 2
     | _, Some outDir when outDir.Trim() = "" || File.Exists outDir || Path.GetFullPath outDir = Directory.GetCurrentDirectory() -> eprintfn "--out must name a directory of the build's own, not a file or the working directory."; 2
-    // A strict build replaces its output whole. It replaces only what a build wrote: a directory holding
-    // anything else, and no manifest, is someone's data, and is left alone.
-    | Some(ctx, _), Some outDir when isStrict ctx && Directory.Exists outDir && not (File.Exists(Path.Combine(outDir, "forma.build.json"))) && not (Seq.isEmpty (Directory.EnumerateFileSystemEntries outDir)) ->
-        eprintfn "--out names a directory that holds files and no build manifest; a strict build will not replace it."
+    | Some(ctx, _), Some outDir when isStrict ctx && (Output.refusal outDir).IsSome ->
+        eprintfn "--out %s; a strict build will not replace it." (Output.refusal outDir |> Option.defaultValue "")
         2
     | Some _, Some outDir when (let under = Path.GetFullPath(outDir).TrimEnd('/') + "/" in args.Positional @ many args "--lib" @ (one args "--policy" |> Option.toList) @ (one args "--registry" |> Option.toList) |> List.exists (fun input -> (Path.GetFullPath input).StartsWith under)) ->
         eprintfn "--out names a directory that holds an input of this build; the output would replace it."
@@ -235,13 +242,17 @@ let private runCompile (args: Args) : int =
             // A directory of this build's own, so that nothing of anyone else's is ever deleted, and removed
             // again if the build cannot finish.
             let staging = Path.GetFullPath(outDir).TrimEnd('/', '\\') + ".staging-" + Guid.NewGuid().ToString "N"
+            // A signal is answered at one of two points, never between: before anything is written, or after
+            // everything is staged and before the output is touched. Answered on its own thread while the build
+            // went on, it left the previous output half removed, or no output at all (ninth round).
+            let stopped = ref false
+            let heard (signal: Runtime.InteropServices.PosixSignal) =
+                Runtime.InteropServices.PosixSignalRegistration.Create(signal, fun context -> context.Cancel <- true; stopped.Value <- true)
+            use _term = heard Runtime.InteropServices.PosixSignal.SIGTERM
+            use _int = heard Runtime.InteropServices.PosixSignal.SIGINT
+            use _hup = heard Runtime.InteropServices.PosixSignal.SIGHUP
+            use _quit = heard Runtime.InteropServices.PosixSignal.SIGQUIT
             Directory.CreateDirectory staging |> ignore
-            // Ended by a signal, the build takes its unfinished directory with it.
-            let ended (signal: Runtime.InteropServices.PosixSignal) =
-                Runtime.InteropServices.PosixSignalRegistration.Create(signal, fun _ -> (try (if Directory.Exists staging then Directory.Delete(staging, true)) with _ -> ()); exit 130)
-            use _term = ended Runtime.InteropServices.PosixSignal.SIGTERM
-            use _int = ended Runtime.InteropServices.PosixSignal.SIGINT
-            use _hup = ended Runtime.InteropServices.PosixSignal.SIGHUP
             try
              let outputs = compiled |> List.map (fun (source, (html, _)) -> source, outputName source, html)
              outputs |> List.iter (fun (_, name, html) -> File.WriteAllText(Path.Combine(staging, name), html))
@@ -250,16 +261,11 @@ let private runCompile (args: Args) : int =
                 Directory.CreateDirectory(Path.GetDirectoryName target |> Option.ofObj |> Option.defaultValue staging) |> ignore
                 File.WriteAllBytes(target, carriedBytes file))
              File.WriteAllText(Path.Combine(staging, "forma.build.json"), writeJson (manifestJson ctx libraries (Directory.GetCurrentDirectory()) written outputs) + "\n")
-             // Keep assets a previous build or install placed beside the pages.
-             // A strict output holds what the build wrote and nothing else, so nothing is kept from before.
-             if Directory.Exists outDir && isStrict ctx then Directory.Delete(outDir, true)
-             if Directory.Exists outDir then
-                let placed (entry: string) = Path.Combine(staging, (Path.GetFileName(entry: string) |> string))
-                Directory.GetFileSystemEntries outDir
-                |> Array.filter (fun entry -> not (File.Exists(placed entry)) && not (Directory.Exists(placed entry)) && Path.GetExtension entry <> ".html")
-                |> Array.iter (fun entry -> Directory.Move(entry, placed entry))
-                Directory.Delete(outDir, true)
-             Directory.Move(staging, outDir)
+             if stopped.Value then
+                eprintfn "Interrupted. No output written."
+                130
+             else
+             if isStrict ctx then Output.replace staging outDir else (if Directory.Exists outDir then Output.merge staging outDir else Directory.Move(staging, outDir))
              let code = emit args findings
              eprintfn "Compiled %d source(s) to %s in %d ms." outputs.Length outDir clock.ElapsedMilliseconds
              code
@@ -351,9 +357,16 @@ let private runVerify (args: Args) : int =
                                     ctx.Policy.Stylesheets @ ctx.Policy.Scripts |> List.map (fun a -> a.Href) |> Set.ofList
                                     set [ relative (Path.GetFullPath manifestPath) ] ]
                 let all = Files.entries outDir
+                // A pinned file in the output is the pinned file: named as known and never read, it could
+                // differ from its pin in every byte (ninth round).
+                let repinned =
+                    ctx.Policy.Stylesheets @ ctx.Policy.Scripts
+                    |> List.filter (fun a -> let file = Path.Combine(outDir, a.Href) in File.Exists file && sha256File file <> a.Sha256)
+                    |> List.map (fun a -> tamper (Path.Combine(outDir, a.Href)) "A file the policy pins does not match its pin." "Install the pinned file.")
                 let holds (directory: string) = known |> Set.exists (fun name -> name.StartsWith(relative directory + "/"))
                 // A directory is there only to hold something of the build; an entry that cannot be opened
                 // under its listed name hides whatever lies below it.
+                repinned @
                 (all |> List.filter (fun path -> (Directory.Exists path && not (Files.isLink path) && not (holds path)) || (not (Directory.Exists path) && not (Files.isLink path) && not (Files.plain path)))
                  |> List.map (fun path -> finding "FORMA-P043" Error (origin path) "" "forma.build-manifest/1" "This entry is a directory that holds nothing of the build, or cannot be read under its name." "Remove it."))
                 @ (all |> List.filter Files.plain

@@ -104,7 +104,12 @@ let libraryFindings (library: Library) : Diagnostic list =
     library
     |> Map.toList
     |> List.collect (fun (_, c) ->
-        c.Slots
+        // A slot is placed once: placed thirty times, in a composition used four deep, a 175-byte source
+        // became two gigabytes, and no count of the source could bound it (ninth round).
+        let rec placed (nodes: Node list) : string list = nodes |> List.collect (function Element e when e.Tag = "slot" -> [ attr "name" e |> Option.defaultValue "" ] | Element e -> placed e.Children | _ -> [])
+        (placed c.Body |> List.countBy id |> List.filter (fun (_, n) -> n > 1)
+         |> List.map (fun (slot, n) -> report "FORMA-S002" c.Origin ("composition " + c.Name) (sprintf "<%s> places %s %d times." c.Name (if slot = "" then "its default slot" else sprintf "slot '%s'" slot) n) "Place each slot once."))
+        @ (c.Slots
         |> Set.toList
         |> List.collect (fun slot ->
             let label = if slot = "" then "default slot" else sprintf "slot '%s'" slot
@@ -116,7 +121,7 @@ let libraryFindings (library: Library) : Diagnostic list =
                 tokens
                 |> Set.toList
                 |> List.filter (grammars.ContainsKey >> not)
-                |> List.map (fun t -> report "FORMA-S002" c.Origin ("composition " + c.Name) (sprintf "The %s of <%s> names an unknown content grammar '%s'." label c.Name t) "Use a grammar this compiler defines." |> withAlternatives (grammars |> Map.toList |> List.map fst))))
+                |> List.map (fun t -> report "FORMA-S002" c.Origin ("composition " + c.Name) (sprintf "The %s of <%s> names an unknown content grammar '%s'." label c.Name t) "Use a grammar this compiler defines." |> withAlternatives (grammars |> Map.toList |> List.map fst)))))
 
 /// Pure. The first thing in a run of text that is written like a character reference and that the
 /// compiler's decoder leaves as it is.

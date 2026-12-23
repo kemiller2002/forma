@@ -23,7 +23,8 @@ let readText (path: string) : string =
         else
             let text = (try Some((System.Text.UTF8Encoding(false, true)).GetString bytes) with _ -> None)
             match text with
-            | Some text -> text.TrimStart '\uFEFF'
+            // One mark is the encoding's; a second is a character of the text, as it is to a browser.
+            | Some text -> if text.StartsWith "\uFEFF" then text.Substring 1 else text
             | None -> failwithf "'%s' is not UTF-8." path
 
 let readBytes (path: string) : byte[] =

@@ -70,7 +70,7 @@ let misuse (command: string) (args: Args) : string option =
     |> List.tryPick (fun (name, values) ->
         if not (valued.Contains name || flags.Contains name) then Some(sprintf "Unknown option '%s'." name)
         elif Map.tryFind command reads |> Option.exists (fun known -> not (known.Contains name)) then Some(sprintf "'%s' does not take '%s'." command name)
-        elif values.IsEmpty then Some(sprintf "'%s' needs a value." name)
+        elif values.IsEmpty || (valued.Contains name && values |> List.exists (fun v -> v.StartsWith "--" || v = "")) then Some(sprintf "'%s' needs a value." name)
         elif values.Length > 1 && not (repeatable.Contains name) then Some(sprintf "'%s' was given %d times." name values.Length)
         elif name = "--profile" && values <> [ "strict" ] then Some(sprintf "The only profile that can be required is 'strict', not '%s'." (String.concat " " values))
         else None)

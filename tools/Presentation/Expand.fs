@@ -103,8 +103,10 @@ type private Call =
       Slots: Map<string, Node list>
       Via: string }
 
+// Each value is settled before it is placed: placed raw, `&` in one parameter and `lt;` in the next joined
+// into a reference neither had written (ninth round).
 let private substitute (escape: string -> string) (call: Call) (text: string) =
-    placeholder.Replace(text, fun m -> Map.tryFind m.Groups.[1].Value call.Values |> Option.map escape |> Option.defaultValue "")
+    placeholder.Replace(text, fun m -> Map.tryFind m.Groups.[1].Value call.Values |> Option.map (fun value -> escape ((decoded value).Replace("&", "&amp;"))) |> Option.defaultValue "")
 
 let private present (call: Call) (name: string) =
     Map.containsKey name call.Values || (Map.tryFind name call.Slots |> Option.exists (List.isEmpty >> not))
@@ -162,6 +164,8 @@ and private expandNode (library: Library) (stack: string list) (trusted: bool) (
                     finding "FORMA-C001" Error e.Origin path contract (sprintf "Page source may not set '%s'." n)
                         "Classes and Forma attributes come from compositions. Use a composition parameter, or define a composition for this arrangement.")
         match Map.tryFind e.Tag library with
+        | Some c when stack.Length >= 16 ->
+            [], [ finding "FORMA-C006" Error e.Origin path contract (sprintf "Composition '%s' is used more than sixteen compositions deep." c.Name) "Flatten the compositions." ]
         | Some c when List.contains c.Name stack ->
             [], [ finding "FORMA-C006" Error e.Origin path contract (sprintf "Composition '%s' includes itself: %s." c.Name (String.concat " > " (List.rev (c.Name :: stack)))) "Remove the cycle." ]
         | Some c ->

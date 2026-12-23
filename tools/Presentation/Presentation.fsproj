@@ -22,8 +22,10 @@
     <Compile Include="Validate.fs" />
     <Compile Include="Expand.fs" />
     <Compile Include="Strict.fs" />
+    <Compile Include="Shape.fs" />
     <Compile Include="Svg.fs" />
     <Compile Include="Assets.fs" />
+    <Compile Include="Output.fs" />
     <Compile Include="Cli.fs" />
     <Compile Include="Guide.fs" />
     <Compile Include="Program.fs" />

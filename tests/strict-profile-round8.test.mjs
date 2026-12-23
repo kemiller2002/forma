@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync, renameSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, symlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { LIBRARY, SOURCE, compile, dll, refused, registry, replace, run } from "./strict-profile.shared.mjs";
 
@@ -71,4 +71,32 @@ test("an image names a file, and every fault is reported where it is", () => {
   ]), []);
   const twice = compile({ source: replace("<h3>Depth</h3>", '<h3>Depth</h3><p><a href="/a">one</a></p>\n<p><a href="/a">two</a></p>')(SOURCE) });
   assert.equal(twice.diagnostics.filter(d => d.id === "FORMA-P008" && /begins with/.test(d.message)).length, 2, twice.text);
+});
+
+test("a build removes only what a build wrote, and a pinned file is the pinned file", () => {
+  // One file named like a manifest does not make a directory a build output.
+  const dir = built();
+  mkdirSync(path.join(dir, "mine"));
+  writeFileSync(path.join(dir, "mine/thesis.txt"), "years");
+  writeFileSync(path.join(dir, "mine/forma.build.json"), "");
+  assert.equal(raw(dir, "compile", "index.forma", "--out", "mine").status, 2);
+  writeFileSync(path.join(dir, "mine/forma.build.json"), readFileSync(path.join(dir, "out/forma.build.json")));
+  assert.equal(raw(dir, "compile", "index.forma", "--out", "mine").status, 2);
+  assert.equal(readFileSync(path.join(dir, "mine/thesis.txt"), "utf8"), "years");
+  // A previous build is replaced.
+  assert.equal(raw(dir, "compile", "index.forma", "--out", "out").status, 0);
+  assert.ok(existsSync(path.join(dir, "out/index.html")));
+});
+
+test("what a page would become is bounded before it is built", () => {
+  const repeating = LIBRARY + `<composition name="x-rep" version="1.0.0"><div>${'<slot content="prose"></slot>'.repeat(30)}</div></composition>`;
+  const chain = LIBRARY + Array.from({ length: 3000 }, (_, i) => `<composition name="x-c${i}" version="1.0.0"><div>${i < 2999 ? `<x-c${i + 1}></x-c${i + 1}>` : ""}</div></composition>`).join("") + '<composition name="x-z" version="1.0.0"><x-z></x-z></composition>';
+  [[repeating, "<x-rep><p>a</p></x-rep>"], [chain, "<x-c0></x-c0>"]].forEach(([library, use]) => {
+    const dir = built();
+    writeFileSync(path.join(dir, "library.forma"), library);
+    writeFileSync(path.join(dir, "policy.json"), readFileSync(path.join(dir, "policy.json"), "utf8").replace(/"sha256":"[0-9a-f]{64}"\}\]/, m => m));
+    writeFileSync(path.join(dir, "index.forma"), SOURCE.replace("<h3>Depth</h3>", `<h3>Depth</h3>${use}`));
+    const result = raw(dir, "compile", "index.forma", "--out", "out2");
+    assert.ok(result.status !== 0 && !/Stack overflow|   at /.test(result.stderr), result.stderr.slice(0, 300));
+  });
 });

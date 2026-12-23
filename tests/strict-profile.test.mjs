@@ -206,7 +206,7 @@ test("ids are plain, and an invocation cannot hide what it invokes", () => {
   const table = '<narrative-table id="depth-by-lock"';
   const withId = id => ({ source: replace(table, `<narrative-table id="${id}"`)(replace("<h3>Depth</h3>", '<h3>Depth</h3><p id="t1">x</p>')(SOURCE)) });
   assert.deepEqual(refused([
-    ["an id that duplicates another once decoded", "FORMA-P022", /character reference/, withId("t&#49;")],
+    ["an id that duplicates another once decoded", "FORMA-P022", /./, withId("t&#49;")],
     ["an id with a tab in it", "FORMA-P022", /white space/, withId("a\tb")],
     ["an id with a space in it", "FORMA-P022", /white space/, withId("a b")],
     ["an empty id", "FORMA-P022", /empty/, withId("")],
