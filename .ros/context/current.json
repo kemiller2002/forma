@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "577a263e222498f53ce885bd",
-        "recordedAt": "2026-12-23T07:44:48.000Z",
+        "id": "5ac4997eea2c3b6a16a565e7",
+        "recordedAt": "2026-12-23T07:56:20.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "3621c252c0e7f65b1604c798e8e6824596c660b1",
+        "commit": "1c0d4b1d302d701264b9dddab9c6181a93a853d7",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "3621c252c0e7f65b1604c798e8e6824596c660b1",
-        "summary": "Field types checked in three browsers: all eight render alike. Fixed the highest-value fault: values a browser silently changes, and passwords written into the page (FORMA-P028). Checker suite 109 pass, package 29.",
-        "nextAction": "Bind the form to Limen, or owner's next priority.",
+        "remoteCommit": "1c0d4b1d302d701264b9dddab9c6181a93a853d7",
+        "summary": "Sectioned form bound to the application through Limen and run against the real kernel 0.9.1 in three browsers with a JavaScript test engine. FORMA-P038 added. Checker suite 110 pass, package 29, strict and form browser specs 95 passed 4 skipped. Found: the FCR-001 sign-in fixture's email field has no event and would never reach the engine.",
+        "nextAction": "Owner decisions: fix the sign-in library and check HelixNote's real page; an F# WebAssembly engine for the form; record the FCR-R19 decision.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
