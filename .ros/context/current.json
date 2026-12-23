@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "ed22ed7572c9e4041a224abc",
-        "recordedAt": "2026-12-23T00:05:01.000Z",
+        "id": "f73d7e0620d9c6f72ba3ff60",
+        "recordedAt": "2026-12-23T01:10:16.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "418ba3c0b478065ed75a1d9af67d84e6e05c6ecb",
+        "commit": "1bd0185fa4d21322e697627cc27090c8c2985c88",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "418ba3c0b478065ed75a1d9af67d84e6e05c6ecb",
-        "summary": "Seventh trial round on a frozen tool (b0cf53c): not clean, all four trials found defects; three verify bypasses and the SVG and malformed-markup rules passed again. Fixed by removing second readings: compiler-written SVG, address grammar, own end tags, byte-exact verify.",
-        "nextAction": "Eighth round on a frozen copy of this head; read CI.",
+        "remoteCommit": "1bd0185fa4d21322e697627cc27090c8c2985c88",
+        "summary": "Eighth trial round on a frozen tool: not clean, all four trials found defects; fixes and record pushed. 27 of 29 trials have found a defect. Checker suite 100 pass, strict browser specs 41 passed 4 skipped.",
+        "nextAction": "Owner decision on whether to keep hardening by trial or to narrow the strict profile's claim; ninth round only on request.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
