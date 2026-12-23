@@ -89,3 +89,18 @@ test("the family's contract holds the form's own regions: sections that open wit
     ["a library with a second form", "FORMA-P062", /2 'form' region/, library(replace("</form>\n</div>", "</form><form></form>\n</div>"))]
   ]), []);
 });
+
+// Found by rendering this form: Forma's select, checkbox and switch patterns wrapped the description in the
+// control's own label, so it was read as part of the name. The patterns now name the control by the label's
+// words, and the checker refuses the old shape (FORMA-P027).
+test("a control is named by its label's words, not by a description written inside the label", () => {
+  const library = change => ({ library: change(LIBRARY), pinned: change(LIBRARY), source: SOURCE });
+  assert.deepEqual(refused([
+    ["a checkbox named by label and description together", "FORMA-P027", /is named by a label that also holds its description/, library(replace(' aria-labelledby="{id}-label"', ""))]
+  ]), []);
+  ["select", "checkbox", "switch"].forEach(name => {
+    const pattern = readFileSync(path.join(root, `patterns/${name}.html`), "utf8");
+    const described = [...pattern.matchAll(/<(?:input|select)\b[^>]*aria-describedby="[^"]+"[^>]*>/gs)].map(match => match[0]);
+    assert.ok(described.length > 0 && described.every(control => /aria-labelledby="[^"]+"/.test(control)), `${name}: ${described.join("\n")}`);
+  });
+});

@@ -37,10 +37,10 @@ export default {
       html: `<forma-checkbox class="forma-component-tag">
   <form class="forma-stack" action="/signup" method="post">
     <label class="forma-checkbox">
-      <input class="forma-checkbox__input" type="checkbox" name="accept-terms" value="yes" required aria-describedby="checkbox-terms-consent-description">
+      <input class="forma-checkbox__input" type="checkbox" name="accept-terms" value="yes" required aria-labelledby="checkbox-terms-consent-label" aria-describedby="checkbox-terms-consent-description">
       <span class="forma-checkbox__box" aria-hidden="true"></span>
       <span class="forma-checkbox__text">
-        <span class="forma-checkbox__label">I agree to the data processing terms (required)</span>
+        <span class="forma-checkbox__label" id="checkbox-terms-consent-label">I agree to the data processing terms (required)</span>
         <span class="forma-checkbox__description" id="checkbox-terms-consent-description">You can read the terms at example.com/dpa before continuing.</span>
       </span>
     </label>
@@ -66,10 +66,10 @@ export default {
       <span class="forma-checkbox__text"><span class="forma-checkbox__label">Attachments</span></span>
     </label>
     <label class="forma-checkbox">
-      <input class="forma-checkbox__input" type="checkbox" name="export-include" value="audit" disabled aria-describedby="checkbox-export-audit-description">
+      <input class="forma-checkbox__input" type="checkbox" name="export-include" value="audit" disabled aria-labelledby="checkbox-export-audit-label" aria-describedby="checkbox-export-audit-description">
       <span class="forma-checkbox__box" aria-hidden="true"></span>
       <span class="forma-checkbox__text">
-        <span class="forma-checkbox__label">Audit history</span>
+        <span class="forma-checkbox__label" id="checkbox-export-audit-label">Audit history</span>
         <span class="forma-checkbox__description" id="checkbox-export-audit-description">Only workspace owners can export audit history.</span>
       </span>
     </label>

@@ -426,5 +426,22 @@ let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
                   "Limen bindings are present but the policy names no view contract, so binding names are not verified."
                   "Add a <page>.view.json (Limen docs/28) and name it in the policy." ]
         | _ -> []
+    // A label names its control with everything in it. A description written inside the label, and also
+    // named as the description, is read as part of the name and then again as the description: "Region" was
+    // announced as its label, its description and its value together (found by rendering the sectioned form).
+    let described =
+        all
+        |> List.filter (fun e -> e.Tag = "label")
+        |> List.collect (fun label ->
+            let inside = descendants label
+            let ids = inside |> List.choose (attr "id") |> Set.ofList
+            inside
+            |> List.filter (fun c ->
+                List.contains c.Tag [ "input"; "select"; "textarea" ]
+                && not ([ "aria-label"; "aria-labelledby" ] |> List.exists (fun n -> attr n c |> Option.exists (fun v -> v.Trim() <> "")))
+                && (attr "aria-describedby" c |> Option.defaultValue "").Split([| ' '; '\t'; '\n' |], System.StringSplitOptions.RemoveEmptyEntries) |> Array.exists ids.Contains)
+            |> List.map (fun c ->
+                finding "FORMA-P027" Error c.Origin (segment c) "forma/accessibility-obligations" (sprintf "<%s> is named by a label that also holds its description, so the description is read as part of its name and then again." c.Tag)
+                    "Give the label's words an id and name the control with aria-labelledby, as Forma's select, checkbox and switch patterns do."))
     let layouts = Layout.findings ctx.Registry.Forma (ctx.Registry.Layouts |> List.map Layout.parse) segment all
-    unverified @ extensionFindings ctx tops @ layouts @ (tops |> List.collect (walk ctx doc scope))
+    unverified @ extensionFindings ctx tops @ layouts @ described @ (tops |> List.collect (walk ctx doc scope))

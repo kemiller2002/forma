@@ -50,10 +50,10 @@ export default {
         <span class="forma-switch__text"><span class="forma-switch__label">Push notifications</span></span>
       </label>
       <label class="forma-switch">
-        <input class="forma-switch__input" type="checkbox" role="switch" name="quiet-hours" value="on" aria-describedby="settings-quiet-description">
+        <input class="forma-switch__input" type="checkbox" role="switch" name="quiet-hours" value="on" aria-labelledby="settings-quiet-label" aria-describedby="settings-quiet-description">
         <span class="forma-switch__track" aria-hidden="true"></span>
         <span class="forma-switch__text">
-          <span class="forma-switch__label">Quiet hours</span>
+          <span class="forma-switch__label" id="settings-quiet-label">Quiet hours</span>
           <span class="forma-switch__description" id="settings-quiet-description">Silence everything except direct mentions between 22:00 and 07:00.</span>
         </span>
       </label>

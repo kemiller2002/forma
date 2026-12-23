@@ -44,18 +44,18 @@ export default {
   <fieldset class="forma-stack" data-density="compact">
     <legend>Notifications</legend>
     <label class="forma-switch">
-      <input class="forma-switch__input" type="checkbox" role="switch" name="notify-deploys" value="on" checked aria-describedby="notify-deploys-description">
+      <input class="forma-switch__input" type="checkbox" role="switch" name="notify-deploys" value="on" checked aria-labelledby="notify-deploys-label" aria-describedby="notify-deploys-description">
       <span class="forma-switch__track" aria-hidden="true"></span>
       <span class="forma-switch__text">
-        <span class="forma-switch__label">Deployment results</span>
+        <span class="forma-switch__label" id="notify-deploys-label">Deployment results</span>
         <span class="forma-switch__description" id="notify-deploys-description">Email me when a deployment I started finishes or fails.</span>
       </span>
     </label>
     <label class="forma-switch">
-      <input class="forma-switch__input" type="checkbox" role="switch" name="notify-digest" value="on" aria-describedby="notify-digest-description">
+      <input class="forma-switch__input" type="checkbox" role="switch" name="notify-digest" value="on" aria-labelledby="notify-digest-label" aria-describedby="notify-digest-description">
       <span class="forma-switch__track" aria-hidden="true"></span>
       <span class="forma-switch__text">
-        <span class="forma-switch__label">Weekly digest</span>
+        <span class="forma-switch__label" id="notify-digest-label">Weekly digest</span>
         <span class="forma-switch__description" id="notify-digest-description">A Monday summary of activity across all projects.</span>
       </span>
     </label>
@@ -68,10 +68,10 @@ export default {
       description: "A setting the organization has locked. The input is natively disabled, so it is skipped by keyboard focus and excluded from form submission; the description states why, because a dimmed control alone does not explain itself.",
       html: `<forma-switch class="forma-component-tag">
   <label class="forma-switch">
-    <input class="forma-switch__input" type="checkbox" role="switch" name="policy-mfa" value="on" checked disabled aria-describedby="policy-mfa-description">
+    <input class="forma-switch__input" type="checkbox" role="switch" name="policy-mfa" value="on" checked disabled aria-labelledby="policy-mfa-label" aria-describedby="policy-mfa-description">
     <span class="forma-switch__track" aria-hidden="true"></span>
     <span class="forma-switch__text">
-      <span class="forma-switch__label">Require two-step sign-in</span>
+      <span class="forma-switch__label" id="policy-mfa-label">Require two-step sign-in</span>
       <span class="forma-switch__description" id="policy-mfa-description">Locked on by your organization's security policy. Contact an administrator to change it.</span>
     </span>
   </label>
