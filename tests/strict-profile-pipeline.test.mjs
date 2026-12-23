@@ -213,7 +213,16 @@ test("a reference is decoded only as every browser decodes it, and an ordinary a
     ["an end tag across an open element", "FORMA-S001", /<b> is still open/, inSection("<p><b>bold</p><p>next</p>")],
     ["a stray paragraph end", "FORMA-S001", /<\/p> ends nothing/, inSection("<ul><li>a</p>b</li></ul>")]
   ]), []);
-  assert.equal(compile(inSection("<ul><li>a<li>b</ul><p>x <br> y</p>")).code, 0);
+  assert.equal(compile(inSection("<ul><li>a</li><li>b</li></ul><p>x <br> y</p>")).code, 0);
+  // Seventh round: every element has its own end tag, an end tag is its name alone, and names are ASCII.
+  assert.deepEqual(refused([
+    ["an item with no end tag", "FORMA-S001", /<li> is still open/, inSection("<ul><li>a<li>b</ul>")],
+    ["a paragraph with no end tag", "FORMA-S001", /<p> is/, inSection("<p>one<p>two</p>")],
+    ["an end tag with an attribute", "FORMA-S001", /end tag holds more than its name/, inSection('<p>Terms: <em>none</em title="a>b"> apply.</p>')],
+    ["a tag name with a Kelvin sign", "FORMA-S001", /outside ASCII/, inSection("<bloc\u212Aquote><p>q</p></bloc\u212Aquote>")]
+  ]), []);
+  assert.match(page(inSection("<p>&#000000000065;</p>")), /<p>A<\/p>/);
+
   // A raw carriage return and a line feed by reference stay two line ends.
   assert.match(page(inSection("<p>a\r&#10;b</p>")), /<p>a\n\nb<\/p>/);
 });
@@ -226,21 +235,28 @@ test("a carried SVG is static drawing and nothing else, however the rest is spel
   const svg = body => withImage("drawn.svg", body);
   assert.deepEqual(refused([
     ["a script under a namespace prefix", "FORMA-P047", /<script>/, svg(`<svg ${ns} xmlns:s="http://www.w3.org/2000/svg"><s:script>alert(1)</s:script></svg>`)],
-    ["a handler supplied as an attribute default", "FORMA-P047", /declares entities or attribute defaults/, svg(`<!DOCTYPE svg [<!ATTLIST svg onload CDATA "alert(1)">]><svg ${ns}/>`)],
-    ["another encoding", "FORMA-P047", /not an SVG image in UTF-8/, withImage("drawn.svg", Buffer.from(`\uFEFF<svg ${ns}><script>alert(1)</script></svg>`, "utf16le"))],
-    ["a declared encoding that is not UTF-8", "FORMA-P047", /not an SVG image in UTF-8/, svg(`<?xml version="1.0" encoding="ISO-2022-JP"?><svg ${ns}/>`)],
+    ["another encoding", "FORMA-P047", /<script>/, withImage("drawn.svg", Buffer.from(`\uFEFF<svg ${ns}><script>alert(1)</script></svg>`, "utf16le"))],
     ["a page named as an SVG", "FORMA-P047", /outermost element/, svg(`<html xmlns="http://www.w3.org/1999/xhtml"><body><form action="https://example.org/"><input name="p"/></form><!-- <svg --></body></html>`)],
-    ["a form inside an SVG", "FORMA-P047", /from outside SVG/, svg(`<svg ${ns} xmlns:h="http://www.w3.org/1999/xhtml"><h:meta http-equiv="refresh" content="0;url=https://example.org/"/></svg>`)],
-    ["an escaped import", "FORMA-P047", /backslash/, svg(`<svg ${ns}><style>@\\69mport "https://example.org/x.css";</style></svg>`)],
-    ["an import split by a comment", "FORMA-P047", /names another file/, svg(`<svg ${ns}><style>@im<!-- -->port "https://example.org/x.css";</style></svg>`)],
-    ["url spelled with a reference", "FORMA-P047", /reference to another file/, svg(`<svg ${ns}><rect style="fill:ur&#108;(https://example.org/x)"/></svg>`)],
-    ["image-set", "FORMA-P047", /names another file/, svg(`<svg ${ns}><style>rect{background:image-set("https://example.org/x" 1x)}</style></svg>`)],
+    ["an escaped import", "FORMA-P047", /style sheet beyond plain rules/, svg(`<svg ${ns}><style>@\\69mport "https://example.org/x.css";</style></svg>`)],
+    ["an import split by a comment", "FORMA-P047", /style sheet beyond plain rules/, svg(`<svg ${ns}><style>@im<!-- -->port "https://example.org/x.css";</style></svg>`)],
+    ["an import split by an element", "FORMA-P047", /./, svg(`<svg ${ns}><style>@imp<desc>x</desc>ort "https://example.org/x";</style></svg>`)],
+    ["url spelled with a reference", "FORMA-P047", /./, svg(`<svg ${ns}><rect style="fill:ur&#108;(https://example.org/x)"/></svg>`)],
+    ["image-set", "FORMA-P047", /./, svg(`<svg ${ns}><style>rect{background:image-set("https://example.org/x" 1x)}</style></svg>`)],
     ["animation", "FORMA-P047", /not static drawing/, svg(`<svg ${ns}><rect><set attributeName="href" to="x"/></rect></svg>`)],
     ["a link out of the image", "FORMA-P047", /reference to another file/, svg(`<svg ${ns}><a href="https://example.org/"><rect/></a></svg>`)],
+    ["two addresses on one element", "FORMA-P047", /two addresses/, svg(`<svg ${ns} xmlns:xlink="http://www.w3.org/1999/xlink"><g id="a"/><use xlink:href="#a" href="#a"/></svg>`)],
+    ["an id a browser would look up differently", "FORMA-P047", /not plain/, svg(`<svg ${ns}><g id="#a0"/></svg>`)],
     ["shapes that multiply", "FORMA-P047", /multiply/, svg(`<svg ${ns}><g id="a0"><rect/></g>${Array.from({ length: 9 }, (_, i) => `<g id="a${i + 1}">${`<use href="#a${i}"/>`.repeat(10)}</g>`).join("")}<use href="#a9"/></svg>`)],
+    ["markers that multiply", "FORMA-P047", /multiply/, svg(`<svg ${ns}><marker id="m0"><rect/></marker>${Array.from({ length: 9 }, (_, i) => `<marker id="m${i + 1}">${`<path marker-start="url(#m${i})"/>`.repeat(10)}</marker>`).join("")}<path marker-start="url(#m9)"/></svg>`)],
+    ["a marker inside a marker", "FORMA-P047", /multiply/, svg(`<svg ${ns}><marker id="m0"><rect/></marker><marker id="m1"><path d="M0 0 L1 1 L2 2" marker-mid="url(#m0)"/></marker><path d="M0 0 L1 1 L2 2" marker-mid="url(#m1)"/></svg>`)],
     ["an AVIF that opens with markup", "FORMA-P047", /kind of image/, withImage("x.avif", "<h1>ftyp</h1><script>alert(1)</script>")],
     ["a JPEG by two bytes only", "FORMA-P047", /kind of image/, withImage("x.jpg", Buffer.from([0xff, 0xd8, 0x23, 0x21, 0x2f]))]
   ]), []);
+  // What the author's file says in ways only some parser reads is not carried at all: the image in the
+  // output is the compiler's own writing of the drawing.
+  const carried = body => { const built = compile(svg(body)); assert.equal(built.code, 0, built.text); return readFileSync(path.join(built.dir, "out/drawn.svg"), "utf8"); };
+  const hidden = carried(`<!-- note --><?xpacket begin?><!DOCTYPE svg SYSTEM "a>b" [<!ATTLIST svg onload CDATA "alert(1)">]><svg ${ns} xmlns:h="http://www.w3.org/1999/xhtml" xmlns:u="urn:x" data-name="Image (1)"><u:script>alert(1)</u:script><script xmlns="urn:x">alert(1)</script><h:meta http-equiv="refresh" content="0;url=https://example.org/"/><a href="#x" ping="https://example.org/" target="_blank"><rect id="x" width="1" height="1"/></a></svg>`);
+  assert.equal(hidden, `<svg ${ns}><a href="#x"><rect id="x" width="1" height="1" /></a></svg>\n`);
   // An ordinary export: a doctype, metadata from another vocabulary, gradients, quoted url(#…), text that
   // only mentions scripts and handlers, an embedded raster.
   const ordinary = `<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">

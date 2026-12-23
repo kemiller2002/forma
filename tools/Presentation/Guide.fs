@@ -23,7 +23,7 @@ let runRegistry (args: Args) : int =
         let contracts =
             many args "--layouts"
             |> List.collect (fun dir -> Directory.GetFiles(dir, "*.json", SearchOption.AllDirectories) |> Array.sort |> List.ofArray)
-            |> List.map (fun file -> Json.parse (File.ReadAllText file))
+            |> List.map (fun file -> Json.parse (Files.readText file))
             |> List.filter (fun json -> Json.str json.["schema"] = "forma.layout-family/1")
         registry.["layouts"] <- Json.array contracts
         File.WriteAllText(out, writeJson registry + "\n")
@@ -83,7 +83,7 @@ let loadGuide (path: string) : GuideEntry list =
           Hooks = Json.items (Json.child "hooks" node) |> List.map (fun hook -> Json.str (Json.child "name" hook), Json.str (Json.child "description" hook))
           Status = Json.str (Json.child "status" node)
           KnownFailures = strings "knownFailures" }
-    Json.parse (File.ReadAllText path) |> Json.child "components" |> Json.items |> List.map entry
+    Json.parse (Files.readText path) |> Json.child "components" |> Json.items |> List.map entry
 
 /// Components whose catalog text holds every term, best first: a term in the
 /// name or a class counts for more than one in a sentence. Each result carries

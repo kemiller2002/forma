@@ -256,7 +256,8 @@ test("the build carries the images a page shows, and verification holds them", (
   assert.equal(built.code, 0, built.text);
   const manifest = JSON.parse(readFileSync(path.join(built.dir, "out/forma.build.json"), "utf8"));
   assert.deepEqual(manifest.assets.map(asset => asset.path).sort(), ["depth.svg", "lock.svg"]);
-  assert.equal(readFileSync(path.join(built.dir, "out/lock.svg"), "utf8"), readFileSync(path.join(built.dir, "lock.svg"), "utf8"));
+  // Since the seventh round an SVG is written by the compiler from what it read, not copied.
+  assert.equal(readFileSync(path.join(built.dir, "out/lock.svg"), "utf8"), '<svg viewBox="0 0 8 5" xmlns="http://www.w3.org/2000/svg" />\n');
   assert.equal(verify(built.dir).code, 0);
   writeFileSync(path.join(built.dir, "out/lock.svg"), "<svg xmlns='http://www.w3.org/2000/svg'><script>1</script></svg>");
   const swapped = verify(built.dir);

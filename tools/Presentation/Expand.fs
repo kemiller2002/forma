@@ -219,6 +219,7 @@ and private expandNode (library: Library) (stack: string list) (trusted: bool) (
                 |> List.choose (fun (n, _) ->
                     match root with
                     // A label where the composition names itself by reference is written but never read.
+                    | _ when n = "aria-label" && extra |> List.exists (fst >> (=) "aria-labelledby") -> Some(sprintf "<%s> is given both a label and a reference to one, and only the reference would be read." e.Tag)
                     | Some r when n = "aria-label" && r.Attrs |> List.exists (fst >> (=) "aria-labelledby") -> Some(sprintf "<%s> already takes its name from its caption, so '%s' would never be read." e.Tag n)
                     | Some r when r.Attrs |> List.exists (fst >> (=) n) -> Some(sprintf "<%s> already sets '%s' itself, so it cannot be given here." e.Tag n)
                     | Some r when r.Tag = "html" && n.StartsWith "aria-" -> Some(sprintf "'%s' on <%s> would name the whole document, which takes its name from its title." n e.Tag)

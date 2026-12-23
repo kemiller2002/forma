@@ -14,6 +14,16 @@ let origin file = { File = file; Line = 1; Column = 1; Via = [] }
 /// too, a planted file named `sub\\a.svg` passed for the carried `sub/a.svg` (adversarial trial, sixth round).
 let slashed (path: string) : string = path.Replace(Path.DirectorySeparatorChar, '/')
 
+/// The bytes the build puts in the output for an image beside a source. A raster image is copied; an SVG is
+/// written anew from what the compiler read of it (Svg.fs), so the output never holds the author's own bytes.
+let carriedBytes (file: string) : byte[] =
+    let bytes = Files.readBytes file
+    if (Path.GetExtension(file: string) |> string).ToLowerInvariant() <> ".svg" then bytes
+    else match Svg.rewrite bytes with | Ok written -> written | Result.Error why -> failwithf "'%s' %s." file why
+
+let carriedDigest (file: string) : string =
+    Security.Cryptography.SHA256.HashData(carriedBytes file) |> Convert.ToHexString |> fun s -> s.ToLowerInvariant()
+
 /// File extensions a browser or server treats as a page.
 let pageExtensions = set [ ".html"; ".htm"; ".xhtml"; ".xht"; ".shtml"; ".mhtml" ]
 
@@ -39,7 +49,7 @@ let private notAnImage (name: string) (file: string) : string option =
     // The box's length comes first and is small, so the file cannot open with text a browser would take
     // for a page when the server names no type (sixth round).
     | ".avif" when starts 0 [ 0uy; 0uy ] && starts 4 (ascii "ftyp") && ([ "avif"; "avis"; "mif1"; "msf1" ] |> List.exists (fun brand -> starts 8 (ascii brand))) -> None
-    | ".svg" -> Svg.fault bytes
+    | ".svg" -> (match Svg.rewrite bytes with | Result.Error why -> Some why | Ok _ -> None)
     | ".png" | ".jpg" | ".jpeg" | ".gif" | ".webp" | ".avif" -> Some "does not hold the kind of image its name says"
     | _ -> Some "is not a PNG, JPEG, GIF, WebP, AVIF or SVG image by its name"
 
@@ -79,7 +89,13 @@ let pageAssets (source: string) (html: string) : (string * string) list * Diagno
                 |> Array.exists (fun step -> (File.Exists step || Directory.Exists step) && (File.GetAttributes step).HasFlag FileAttributes.ReparsePoint)
             let plain = name |> Seq.forall (fun ch -> Char.IsAsciiLetterOrDigit ch || ch = '.' || ch = '-' || ch = '_' || ch = '/')
             let taken = pageExtensions.Contains((Path.GetExtension(name: string) |> string).ToLowerInvariant()) || name.EndsWith ".json" || name.EndsWith ".forma"
-            if not plain then
+            // "./a.svg" and "sub//a.svg" name a file in more than one way: two pages' images of one name were
+            // not seen to clash, and the build's own file was then unaccounted for at verify (seventh round).
+            // A directory named like a page or the manifest would sit in the output as one.
+            let parts = name.Split('/')
+            let roundabout = parts |> Array.exists (fun part -> part = "" || part = ".")
+            let posing = parts |> Array.take (parts.Length - 1) |> Array.exists (fun part -> part <> ".." && part.Contains '.')
+            if not plain || roundabout || posing then
                 Choice2Of2(finding "FORMA-P047" Error (origin source) "" "forma.build-manifest/1" (sprintf "The image address '%s' is not a plain file name, so the build cannot say which file it shows." name) "Name the image with letters, digits, dots, hyphens and underscores, with no query, fragment or character reference.")
             elif taken then
                 Choice2Of2(finding "FORMA-P047" Error (origin source) "" "forma.build-manifest/1" (sprintf "'%s' is a page, a manifest or a source, not an image the build can carry." name) "Show an image file.")

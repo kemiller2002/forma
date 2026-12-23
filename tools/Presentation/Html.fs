@@ -27,6 +27,10 @@ and Element =
 let voids =
     set [ "area"; "base"; "br"; "col"; "embed"; "hr"; "img"; "input"; "link"; "meta"; "source"; "track"; "wbr" ]
 
+/// Names fold as a browser folds them: ASCII letters only. The Kelvin sign folds to `k` in Unicode, so
+/// `<blocKquote>` written with one was a quotation here and an unknown element there (seventh round).
+let private lower (name: string) = name |> String.map (fun c -> if c >= 'A' && c <= 'Z' then Char.ToLowerInvariant c else c)
+
 let private rawText = set [ "script"; "style"; "textarea"; "title" ]
 
 /// An open element of the same group closes when one of these opens.
@@ -64,7 +68,7 @@ let rec private attrs (s: string) (i: int) (stop: int) (acc: (string * string op
     else
         let nameEnd = scan s i stop (fun c -> isSpace c || c = '=' || c = '/')
         let nameEnd = if nameEnd = i then i + 1 else nameEnd
-        let name = s.Substring(i, nameEnd - i).ToLowerInvariant()
+        let name = lower (s.Substring(i, nameEnd - i))
         let afterName = scan s nameEnd stop (isSpace >> not)
         if afterName < stop && s.[afterName] = '=' then
             let v0 = scan s (afterName + 1) stop (isSpace >> not)
@@ -130,11 +134,11 @@ let private tokenize (s: string) : Token list =
             let e = indexFrom s ">" i
             // An end tag's name stops at white space or a slash, as a browser's does; the rest is ignored.
             let nameEnd = scan s (i + 2) e (fun c -> isSpace c || c = '/')
-            go (min s.Length (e + 1)) (End(s.Substring(i + 2, nameEnd - i - 2).ToLowerInvariant()) :: acc)
+            go (min s.Length (e + 1)) (End(lower (s.Substring(i + 2, nameEnd - i - 2))) :: acc)
         elif i + 1 < s.Length && Char.IsAsciiLetter s.[i + 1] then
             let gt = tagEnd s i
             let nameEnd = scan s (i + 1) gt (fun c -> isSpace c || c = '/')
-            let name = s.Substring(i + 1, nameEnd - i - 1).ToLowerInvariant()
+            let name = lower (s.Substring(i + 1, nameEnd - i - 1))
             let parsed, selfClosing = attrs s nameEnd gt []
             let e = min s.Length (gt + 1)
             let tag = Start(name, parsed, selfClosing, i)
@@ -201,20 +205,19 @@ let parse (file: string) (source: string) : Node list =
     let rec unwind frames = match frames with | [ root ] -> List.rev root.Kids | _ -> unwind (close frames)
     unwind frames
 
-let private optionalEnd = set [ "p"; "li"; "dt"; "dd"; "tr"; "td"; "th"; "thead"; "tbody"; "tfoot"; "option"; "caption" ]
-
 /// Pure. Places where this reader and a browser would build different trees from the same source, because
 /// the markup is not well formed and each recovers in its own way: `</br>` is a line break to a browser and
 /// nothing here, `<em/>x</em>` is emphasis there and an empty element here, and an end tag that closes
 /// something else left open carries the formatting on there and ends it here (adversarial trial, sixth
-/// round). The strict profile refuses them, so that the page says what the source says.
+/// round). The strict profile refuses them, so that the page says what the source says. Every element is
+/// closed by its own end tag, the optional ones of HTML included: leaving `</p>` or `</li>` out was repaired
+/// one way here and another there, and refused with a message about nesting nobody wrote (seventh round).
 let recovered (file: string) (source: string) : (string * Origin) list =
     let starts = lineStarts source
     let at offset = let line, column = position starts offset in { File = file; Line = line; Column = column; Via = [] }
     let step (stack: (string * int) list, found: (string * Origin) list, last: int) (token: Token) =
         match token with
         | Start(name, _, selfClosing, offset) ->
-            let stack = match stack, Map.tryFind name impliedEnd with | (top, _) :: rest, Some group when group.Contains top -> rest | _ -> stack
             if voids.Contains name then stack, found, offset
             elif selfClosing && not (name.Contains '-') then stack, (sprintf "<%s/> is written as if it closed itself, and a browser reads it as left open." name, at offset) :: found, offset
             elif selfClosing then stack, found, offset
@@ -223,12 +226,27 @@ let recovered (file: string) (source: string) : (string * Origin) list =
             match stack |> List.tryFindIndex (fun (open', _) -> open' = name) with
             | None -> stack, (sprintf "</%s> ends nothing that is open; a browser makes an element of some such end tags and ignores others." name, at last) :: found, last
             | Some index ->
-                let crossed = stack |> List.take index |> List.filter (fun (open', _) -> not (optionalEnd.Contains open')) |> List.map (fun (open', offset) -> sprintf "<%s> is still open where </%s> ends." open' name, at offset)
+                let crossed = stack |> List.take index |> List.map (fun (open', offset) -> sprintf "<%s> is still open where </%s> ends." open' name, at offset)
                 List.skip (index + 1) stack, crossed @ found, last
         | _ -> stack, found, last
     let stack, found, _ = tokenize source |> List.fold step ([], [], 0)
-    let unclosed = stack |> List.filter (fun (open', _) -> not (optionalEnd.Contains open')) |> List.map (fun (open', offset) -> sprintf "<%s> is never closed." open', at offset)
-    List.rev found @ unclosed
+    let unclosed = stack |> List.map (fun (open', offset) -> sprintf "<%s> is never closed." open', at offset)
+    // An end tag is its name and nothing else. With an attribute on it a browser reads on to the tag's real
+    // end, through a quoted `>`, and this reader stopped at the first; and a name is ASCII (seventh round).
+    let tags =
+        System.Text.RegularExpressions.Regex.Matches(source, "</(?![A-Za-z][A-Za-z0-9-]*[ \\t\\n\\r\\f]*>)|</?[A-Za-z][A-Za-z0-9-]*[^\\x00-\\x7F]")
+        |> Seq.map (fun m -> "An end tag holds more than its name, or a tag name holds a character outside ASCII.", at m.Index) |> List.ofSeq
+    List.rev found @ unclosed @ tags
+
+/// Pure. How deep the source's elements nest, counted from its tags alone, in one pass.
+let nesting (source: string) : int =
+    tokenize source
+    |> List.fold (fun (depth, deepest) token ->
+        match token with
+        | Start(name, _, selfClosing, _) when not selfClosing && not (voids.Contains name) -> depth + 1, max deepest (depth + 1)
+        | End _ -> max 0 (depth - 1), deepest
+        | _ -> depth, deepest) (0, 0)
+    |> snd
 
 let attr (name: string) (el: Element) : string option =
     el.Attrs |> List.tryFind (fun (n, _) -> n = name) |> Option.map (snd >> Option.defaultValue "")
@@ -286,7 +304,8 @@ let visible (s: string) : string =
         | System.Globalization.UnicodeCategory.Surrogate | System.Globalization.UnicodeCategory.PrivateUse -> true
         // Not "unassigned": that is what this runtime's tables call every character newer than they are
         // (all of Unicode 17 was refused; sixth round). The noncharacters are named instead.
-        | System.Globalization.UnicodeCategory.OtherNotAssigned -> (r.Value &&& 0xFFFE) = 0xFFFE || (r.Value >= 0xFDD0 && r.Value <= 0xFDEF)
+        // And the unassigned code points every font leaves blank by rule (seventh round).
+        | System.Globalization.UnicodeCategory.OtherNotAssigned -> (r.Value &&& 0xFFFE) = 0xFFFE || (r.Value >= 0xFDD0 && r.Value <= 0xFDEF) || r.Value = 0x2065 || (r.Value >= 0xFFF0 && r.Value <= 0xFFF8) || (r.Value >= 0xE0000 && r.Value <= 0xE0FFF)
         | _ -> [ 0x3164; 0x115F; 0x1160; 0xFFA0; 0x180E; 0x2800; 0xFFFC; 0xFFFD ] |> List.contains r.Value
     // Format characters and one space that are drawn: Arabic number signs, the Ogham space mark and others.
     let drawn (r: System.Text.Rune) =

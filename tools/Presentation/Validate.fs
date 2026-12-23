@@ -47,7 +47,9 @@ let private referenceAttributes = [ "for"; "aria-labelledby"; "aria-describedby"
 /// standing before the path, could decode to anything, so it is reported as a scheme of its own, which no
 /// policy allows.
 let scheme (url: string) =
-    let decoded = match System.Net.WebUtility.HtmlDecode url with | null -> "" | text -> text
+    // The compiler's own decoder, the one the writer uses: the runtime's took `&#+58;` for a colon, so the
+    // rule saw a scheme where the page and every browser had none (seventh round).
+    let decoded = Html.decoded url
     let trimmed = decoded.Trim().ToLowerInvariant() |> String.filter (fun c -> c > ' ' && c <> '\u00a0' && not (Char.IsControl c))
     // Not cut at '#': a numeric reference contains one.
     let head = match trimmed.IndexOfAny [| '/'; '?' |] with | -1 -> trimmed | i -> trimmed.Substring(0, i)

@@ -24,7 +24,7 @@ let private pagesIn (root: string) : string list =
 
 let private checkFile (ctx: Context) (path: string) : Diagnostic list =
     let ctx = { ctx with AssetRoot = ctx.AssetRoot |> Option.orElse (Path.GetDirectoryName(Path.GetFullPath path) |> Option.ofObj) }
-    validate ctx (parse path (File.ReadAllText path))
+    validate ctx (parse path (Files.readText path))
 
 /// A deploy directory: every HTML file is checked and every stylesheet must be named by the policy.
 let private checkDirectory (ctx: Context) (root: string) : Diagnostic list =
@@ -70,7 +70,7 @@ let private assetElements (policy: Policy) (nodes: Node list) : Node list =
     map nodes
 
 let private loadLibraries (paths: string list) : Library * Diagnostic list =
-    let loaded = paths |> List.map (fun path -> loadLibrary path (File.ReadAllText path))
+    let loaded = paths |> List.map (fun path -> loadLibrary path (Files.readText path))
     let compositions = loaded |> List.collect fst
     let duplicates =
         compositions
@@ -110,7 +110,10 @@ let private governedLibraries (ctx: Context) (args: Args) (fallback: string list
 
 /// Compiles one source to HTML text and findings. Findings on expanded nodes name the composition they came through.
 let private compileSource (ctx: Context) (library: Library) (path: string) : string * Diagnostic list =
-    let written = File.ReadAllText path
+    let written = Files.readText path
+    // Looked at before anything walks the tree: ten thousand elements one inside the other overflowed the
+    // stack, and two hundred thousand never finished (seventh round).
+    if nesting written > 512 then "", [ finding "FORMA-P045" Error (origin path) "" "forma.build-manifest/1" "The source nests elements more than 512 deep." "Flatten the content." ] else
     let source = parse path written
     let nodes, expansion = expand library [] false source
     let malformed =
@@ -118,7 +121,7 @@ let private compileSource (ctx: Context) (library: Library) (path: string) : str
         else []
     // Strict: the source is judged against the slot grammars before expansion, and the expanded page must
     // carry one layout claim that a library produced. The expanded page is validated either way.
-    let expansion = if isStrict ctx then Strict.sourceFindings path library source @ Strict.claimFindings path nodes @ malformed @ expansion else expansion
+    let expansion = if isStrict ctx then Strict.sourceFindings path library source @ Strict.claimFindings path nodes @ Strict.addressFindings path nodes @ Strict.addressFindings path source @ malformed @ expansion else expansion
     let nodes = assetElements ctx.Policy nodes |> List.filter (function Text t when t.Trim() = "" -> false | _ -> true)
     let located (d: Diagnostic) = d
     let isDocument = nodes |> List.exists (function Element e -> e.Tag = "html" | _ -> false)
@@ -149,7 +152,7 @@ let private manifestJson (ctx: Context) (libraries: string list) (root: string) 
     o.["libraries"] <- entries (libraries |> List.map (fun l -> entry (Path.GetRelativePath(root, l)) (sha256File l)))
     o.["sources"] <- entries (compiled |> List.map (fun (source, _, _) -> entry (Path.GetRelativePath(root, source)) (sha256File source)))
     o.["outputs"] <- entries (compiled |> List.map (fun (_, output, html) -> entry output (sha256 html)))
-    o.["assets"] <- entries (assets |> List.map (fun (name, file) -> entry name (sha256File file)))
+    o.["assets"] <- entries (assets |> List.map (fun (name, file) -> entry name (carriedDigest file)))
     o
 
 /// `probe`: compiles each source on its own and prints, for those with no error, the page and the canonical
@@ -178,6 +181,8 @@ let private outputName (source: string) = (Path.GetFileNameWithoutExtension(sour
 
 let private runCompile (args: Args) : int =
     match trust args, one args "--out" with
+    | _ when args.Positional.IsEmpty -> eprintfn "compile needs at least one source."; 2
+    | _, Some outDir when outDir.Trim() = "" || File.Exists outDir || Path.GetFullPath outDir = Directory.GetCurrentDirectory() -> eprintfn "--out must name a directory of the build's own, not a file or the working directory."; 2
     | Some(ctx, pins), Some outDir ->
         let clock = Stopwatch.StartNew()
         let libraries, governance = governedLibraries ctx args []
@@ -193,11 +198,12 @@ let private runCompile (args: Args) : int =
             |> List.map (fun (name, sources) -> finding "FORMA-P046" Error (origin sources.[1]) "" "forma.build-manifest/1" (sprintf "%s would all be written to '%s'." (String.concat ", " sources) name) "Give each source a distinct file name.")
         let carried = compiled |> List.map (fun (source, (html, _)) -> pageAssets source html)
         let assets = carried |> List.collect fst |> List.distinct
+        let written = assets |> List.distinctBy fst
         // One name, two different files: one page would show the other's image.
         let clashes =
             assets
             |> List.groupBy fst
-            |> List.filter (fun (_, files) -> files.Length > 1)
+            |> List.filter (fun (_, files) -> files |> List.map (snd >> carriedDigest) |> List.distinct |> List.length > 1)
             |> List.map (fun (name, files) -> finding "FORMA-P046" Error (origin (snd files.[1])) "" "forma.build-manifest/1" (sprintf "%s would all be written to '%s'." (files |> List.map snd |> String.concat ", ") name) "Give each image a distinct name.")
         let findings = pins @ libraryFindings @ collisions @ clashes @ (compiled |> List.collect (snd >> snd)) @ (carried |> List.collect snd)
         if hasErrors findings then
@@ -206,32 +212,40 @@ let private runCompile (args: Args) : int =
             eprintfn "No output written."
             3
         else
-            let staging = outDir.TrimEnd('/', '\\') + ".staging"
-            if Directory.Exists staging then Directory.Delete(staging, true)
+            // A directory of this build's own, so that nothing of anyone else's is ever deleted, and removed
+            // again if the build cannot finish.
+            let staging = Path.GetFullPath(outDir).TrimEnd('/', '\\') + ".staging-" + Guid.NewGuid().ToString "N"
             Directory.CreateDirectory staging |> ignore
-            let outputs = compiled |> List.map (fun (source, (html, _)) -> source, outputName source, html)
-            outputs |> List.iter (fun (_, name, html) -> File.WriteAllText(Path.Combine(staging, name), html))
-            assets |> List.iter (fun (name, file) ->
+            try
+             let outputs = compiled |> List.map (fun (source, (html, _)) -> source, outputName source, html)
+             outputs |> List.iter (fun (_, name, html) -> File.WriteAllText(Path.Combine(staging, name), html))
+             written |> List.iter (fun (name, file) ->
                 let target = Path.Combine(staging, name)
                 Directory.CreateDirectory(Path.GetDirectoryName target |> Option.ofObj |> Option.defaultValue staging) |> ignore
-                File.Copy(file, target, true))
-            File.WriteAllText(Path.Combine(staging, "forma.build.json"), writeJson (manifestJson ctx libraries (Directory.GetCurrentDirectory()) assets outputs) + "\n")
-            // Keep assets a previous build or install placed beside the pages.
-            if Directory.Exists outDir then
+                File.WriteAllBytes(target, carriedBytes file))
+             File.WriteAllText(Path.Combine(staging, "forma.build.json"), writeJson (manifestJson ctx libraries (Directory.GetCurrentDirectory()) written outputs) + "\n")
+             // Keep assets a previous build or install placed beside the pages.
+             // A strict output holds what the build wrote and nothing else, so nothing is kept from before.
+             if Directory.Exists outDir && isStrict ctx then Directory.Delete(outDir, true)
+             if Directory.Exists outDir then
+                let placed (entry: string) = Path.Combine(staging, (Path.GetFileName(entry: string) |> string))
                 Directory.GetFileSystemEntries outDir
-                |> Array.filter (fun entry -> not (File.Exists(Path.Combine(staging, (Path.GetFileName(entry: string) |> string)))) && Path.GetExtension entry <> ".html")
-                |> Array.iter (fun entry -> Directory.Move(entry, Path.Combine(staging, (Path.GetFileName(entry: string) |> string))))
+                |> Array.filter (fun entry -> not (File.Exists(placed entry)) && not (Directory.Exists(placed entry)) && Path.GetExtension entry <> ".html")
+                |> Array.iter (fun entry -> Directory.Move(entry, placed entry))
                 Directory.Delete(outDir, true)
-            Directory.Move(staging, outDir)
-            let code = emit args findings
-            eprintfn "Compiled %d source(s) to %s in %d ms." outputs.Length outDir clock.ElapsedMilliseconds
-            code
+             Directory.Move(staging, outDir)
+             let code = emit args findings
+             eprintfn "Compiled %d source(s) to %s in %d ms." outputs.Length outDir clock.ElapsedMilliseconds
+             code
+            finally
+                if Directory.Exists staging then Directory.Delete(staging, true)
     | _ -> eprintfn "%s" usage; 2
 
 let private runVerify (args: Args) : int =
     match trust args, one args "--manifest" with
+    | _ when not args.Positional.IsEmpty -> eprintfn "verify takes no source; it reads them from the manifest."; 2
     | Some(ctx, pins), Some manifestPath ->
-        let manifest = Json.parse (File.ReadAllText manifestPath)
+        let manifest = Json.parse (Files.readText manifestPath)
         let outDir = Path.GetDirectoryName(Path.GetFullPath manifestPath) |> Option.ofObj |> Option.defaultValue "."
         let str = Json.str
         let entries (name: string) = Json.items manifest.[name] |> List.map (fun e -> str e.["path"], str e.["sha256"])
@@ -262,7 +276,7 @@ let private runVerify (args: Args) : int =
         // own lists. The manifest sits in the directory it describes and is not signed: read as the
         // authority on what is "known", it let anyone who could write there add a page under "outputs" or a
         // file under "assets" and have both vouched for (adversarial trial, fourth round).
-        let derived =
+        let built =
             entries "sources"
             |> List.map (fun (source, digest) ->
                 if not (File.Exists source) then None, [ tamper source "A source named by the manifest is missing." "Restore the source." ]
@@ -272,12 +286,16 @@ let private runVerify (args: Args) : int =
                     let carried, missing = pageAssets source html
                     let output = Path.Combine(outDir, outputName source)
                     let recorded = entries "outputs" |> List.tryFind (fun (path, _) -> path = outputName source) |> Option.map snd
-                    Some(outputName source, carried),
+                    Some(outputName source, carried, source, html),
                     findings @ missing
                     @ (if not (File.Exists output) then [ tamper output "A generated page is missing." "Rebuild." ]
-                       elif File.ReadAllText output <> html || recorded <> Some(sha256 html) then
+                       // The file's bytes, not its text: read as text, the same page in UTF-16 or behind a byte-order
+                       // mark compared equal, and one in UTF-32 that no browser shows as the page (seventh round).
+                       elif sha256File output <> sha256 html || recorded <> Some(sha256 html) then
                            [ tamper output "The generated page differs from a clean rebuild of its source." "Generated HTML is never edited by hand; change the source and rebuild." ]
                        else []))
+        let derived = built |> List.map (fun (page, findings) -> page |> Option.map (fun (name, carried, _, _) -> name, carried), findings)
+        let pages = built |> List.choose fst |> List.map (fun (name, _, source, html) -> source, name, html)
         let rebuilt = derived |> List.collect snd
         let expected = derived |> List.choose (fst >> Option.map fst) |> Set.ofList
         let carried = derived |> List.choose fst |> List.collect snd |> List.distinct
@@ -293,7 +311,7 @@ let private runVerify (args: Args) : int =
                 let file = Path.Combine(outDir, name)
                 let recorded = listed "assets" |> List.tryFind (fst >> (=) name) |> Option.map snd
                 if not (File.Exists file) then [ tamper file "An image the build carried is missing." "Rebuild." ]
-                elif sha256File file <> sha256File original || recorded <> Some(sha256File original) then [ tamper file "An image changed after the build." "Change the image beside the page source and rebuild." ]
+                elif sha256File file <> carriedDigest original || recorded <> Some(carriedDigest original) then [ tamper file "An image changed after the build." "Change the image beside the page source and rebuild." ]
                 else [])
         // Strict: every file in the output is one the build wrote or carried, or one the policy pins. A file
         // nobody vouches for can be shown or fetched from a deployed directory (adversarial trial, third round).
@@ -311,13 +329,24 @@ let private runVerify (args: Args) : int =
                 |> List.filter (fun path -> not (known.Contains(relative path)) && not (pageExtensions.Contains((Path.GetExtension(path: string) |> string).ToLowerInvariant())))
                 |> List.map (fun path -> finding "FORMA-P043" Error (origin path) "" "forma.build-manifest/1" "This file was not written or carried by the build, and the policy does not pin it." "Remove it, or have a page show it so the build carries it.")
         // A manifest that names no page proves nothing about the directory it sits in.
+        // A link in the output is whatever its target holds tomorrow; verified today, it vouches for nothing.
+        let links =
+            Files.entries outDir |> List.filter Files.isLink
+            |> List.map (fun path -> finding "FORMA-P043" Error (origin path) "" "forma.build-manifest/1" "This entry is a link, so what the directory serves can change without the directory changing." "Put the file itself in the output.")
+        // The manifest is the one this build writes, byte for byte: extra keys, a second entry for a name,
+        // another schema or library list all passed while only the entries looked for were read (seventh round).
+        let exact =
+            let wanted = writeJson (manifestJson ctx libraryPaths (Directory.GetCurrentDirectory()) (carried |> List.distinctBy fst) pages) + "\n"
+            if not rebuilt.IsEmpty || not libraryTamper.IsEmpty || pages.Length <> (entries "sources").Length then []
+            elif Files.readBytes manifestPath <> Text.Encoding.UTF8.GetBytes wanted then [ tamper manifestPath "The manifest is not the one this build writes." "Verify the manifest the build wrote, unaltered." ]
+            else []
         let empty =
             if (entries "sources").IsEmpty || (entries "outputs").IsEmpty then [ tamper manifestPath "The manifest names no source or no output, so nothing was verified." "Verify the manifest the build wrote." ] else []
         let foreign =
             pagesIn outDir
             |> List.filter (fun path -> not (expected.Contains(Path.GetRelativePath(outDir, path) |> slashed)))
             |> List.map (fun path -> finding "FORMA-P043" Error (origin path) "" "forma.build-manifest/1" "This page was not produced by the build." "Pages reach deployment only through the compiler. Remove it or add its source.")
-        emit args (pins @ libraryTamper @ libraryFindings @ pinsMatch @ empty @ rebuilt @ invented @ assets @ foreign @ unaccounted)
+        emit args (pins @ libraryTamper @ libraryFindings @ pinsMatch @ empty @ rebuilt @ invented @ assets @ foreign @ unaccounted @ links @ exact)
     | _ -> eprintfn "%s" usage; 2
 
 [<EntryPoint>]
@@ -325,6 +354,9 @@ let main argv =
     match List.ofArray argv with
     | command :: rest ->
         let args = parseArgs rest { Positional = []; Options = Map.empty }
+        match misuse args with
+        | Some problem -> eprintfn "%s" problem; 2
+        | None ->
         // --audit reports without failing, for the compatibility check alone. On compile or verify it would
         // turn every refused build into a success for a pipeline that reads the exit code.
         if command <> "check" && has args "--audit" then

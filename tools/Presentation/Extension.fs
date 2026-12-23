@@ -36,7 +36,7 @@ type Extension =
 let private str = Json.str
 
 let load (path: string) : Extension =
-    let json = Json.parse (File.ReadAllText path)
+    let json = Json.parse (Files.readText path)
     let directory = Path.GetDirectoryName(Path.GetFullPath path) |> Option.ofObj |> Option.defaultValue "."
     let sheet = json.["stylesheet"]
     let child (name: string) (node: JsonNode | null) : JsonNode | null = match node with | null -> null | n -> n.[name]
@@ -49,7 +49,7 @@ let load (path: string) : Extension =
       Forma = str json.["forma"]
       StylesheetHref = str (child "href" sheet)
       StylesheetSha256 = str (child "sha256" sheet)
-      Stylesheet = (if str (child "source" sheet) <> "" && File.Exists source then Some(File.ReadAllText source) else None)
+      Stylesheet = (if str (child "source" sheet) <> "" && File.Exists source then Some(Files.readText source) else None)
       Classes =
         Json.fields json.["classes"]
         |> List.map (fun (name, node) ->

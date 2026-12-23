@@ -34,11 +34,11 @@
   "assets": [
     {
       "path": "depth.svg",
-      "sha256": "2530f2f1ba1a435a23ebbb3b86668a83a36cfea45b59d97592ec605300865aa4"
+      "sha256": "c2aa5de5c1aca16246fb434f239d5081bbd8089648ce16798a59c489982823fa"
     },
     {
       "path": "lock.svg",
-      "sha256": "ab46c32edbe17024aa5ee3f06721daa4eb4faeb9730f47e2f469b7bc9df6499e"
+      "sha256": "86ceb9d73a7c24d99dbb752177994c88dfc81fba270ac959687e9adb092acf30"
     }
   ]
 }

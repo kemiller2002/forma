@@ -151,7 +151,7 @@ let decode (text: string) : string =
     reference.Replace(text, MatchEvaluator(fun m ->
         let body = m.Groups.[1].Value
         if body.StartsWith "#x" || body.StartsWith "#X" then numbered (body.Substring 2) 16 |> Option.defaultValue m.Value
-        elif body.StartsWith "#" then (if body.Length > 12 then None else numbered (body.Substring 1) 10) |> Option.defaultValue m.Value
+        elif body.StartsWith "#" then (if (body.Substring 1).TrimStart('0').Length > 9 then None else numbered (body.Substring 1) 10) |> Option.defaultValue m.Value
         elif body = "lang" || body = "rang" then m.Value
         else match Net.WebUtility.HtmlDecode m.Value with | null -> m.Value | decoded -> decoded))
 

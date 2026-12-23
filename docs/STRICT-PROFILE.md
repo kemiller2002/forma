@@ -113,9 +113,13 @@ Its first run found a difference no trial had reported as a bypass: 30 of 240 ac
 
 - It does not detect that a page looks like a component. It enforces a grammar of structure and origin.
 - It is not an HTML sanitizer.
-- Six rounds of independent trials have been run. Nineteen of twenty-one trials found a defect, and no round on a frozen tool has come back clean; in the sixth, all four trials found defects and the fifth round's SVG rule was replaced outright. Treat the profile as not yet qualified (see `experiments/strict/trials-2026-12-22/ROUND-6.md`).
+- Seven rounds of independent trials have been run. Twenty-three of twenty-five trials found a defect, and no round on a frozen tool has come back clean; in the seventh, all four trials found defects, and two of the sixth round's fixes were passed again. Treat the profile as not yet qualified (see `experiments/strict/trials-2026-12-22/ROUND-7.md`).
+- A carried SVG is not the author's file: the compiler writes the drawing it read, and leaves out comments, metadata, the DOCTYPE and anything not on its lists.
+- An address is a fragment, a relative path, `http(s)://` with a named host, `mailto:` or `tel:`, with no space or invisible character; an IP-address host is refused.
+- Every element is closed by its own end tag, HTML's optional ones included.
+- Verify must run in the directory compile ran in, and the manifest must be exactly the one the build wrote.
 - Verification reads each output file once. Run it on an immutable copy of the output and deploy that copy; a file rewritten while verify runs can pass.
-- A carried SVG is static drawing only: links out of the image, `<foreignObject>`, animation, embedded fonts and internal DTD subsets are refused, though common in exported files.
+- Refused in an SVG: links out of the image, `<foreignObject>`, animation, embedded fonts and internal DTD subsets are refused, though common in exported files.
 - Malformed markup is refused, not repaired: a stray end tag, a native element written as self-closing, or an end tag across an open element.
 - The build manifest is not signed. Verification no longer trusts its lists, but it trusts the sources the manifest names: someone who can change both a source and the manifest between build and verification is rebuilding, not tampering, and is held only to the strict rules.
 - The contract says figures stand between sections; the checker does not enforce that.

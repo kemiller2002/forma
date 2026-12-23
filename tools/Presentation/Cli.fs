@@ -50,6 +50,20 @@ let rec parseArgs (args: string list) (acc: Args) : Args =
         parseArgs rest { acc with Options = acc.Options.Add(name, existing @ [ value ]) }
     | value :: rest -> parseArgs rest { acc with Positional = value :: acc.Positional }
 
+let private valued = set [ "--registry"; "--policy"; "--out"; "--manifest"; "--lib"; "--profile"; "--registry-sha256"; "--policy-sha256"; "--asset-root"; "--hooks"; "--patterns"; "--layouts"; "--guide" ]
+let private repeatable = set [ "--lib"; "--patterns"; "--layouts" ]
+
+/// What is wrong with the options as given, if anything. An option the tool does not know was dropped
+/// without a word, the first of a repeated one was taken, and `--profile Strict` or `--profile=strict`
+/// read as no profile at all, so a pipeline could believe it had asked for strict (seventh round).
+let misuse (args: Args) : string option =
+    args.Options |> Map.toList
+    |> List.tryPick (fun (name, values) ->
+        if not (valued.Contains name || flags.Contains name) then Some(sprintf "Unknown option '%s'." name)
+        elif values.Length > 1 && not (repeatable.Contains name) then Some(sprintf "'%s' was given %d times." name values.Length)
+        elif name = "--profile" && values <> [ "strict" ] then Some(sprintf "The only profile that can be required is 'strict', not '%s'." (String.concat " " values))
+        else None)
+
 let one (args: Args) name = Map.tryFind name args.Options |> Option.bind List.tryHead
 let many (args: Args) name = Map.tryFind name args.Options |> Option.defaultValue []
 let has (args: Args) name = args.Options.ContainsKey name

@@ -39,7 +39,7 @@ let sha256 (text: string) =
     SHA256.HashData(Encoding.UTF8.GetBytes text) |> Convert.ToHexString |> fun s -> s.ToLowerInvariant()
 
 let sha256File (path: string) =
-    SHA256.HashData(File.ReadAllBytes path) |> Convert.ToHexString |> fun s -> s.ToLowerInvariant()
+    SHA256.HashData(Files.readBytes path) |> Convert.ToHexString |> fun s -> s.ToLowerInvariant()
 
 let rootOf (className: string) =
     let cut (marker: string) (s: string) = match s.IndexOf marker with | -1 -> s | i -> s.Substring(0, i)
@@ -85,13 +85,13 @@ let private patternUses (patternsDirs: string list) : Use list =
     patternsDirs
     |> List.collect (fun dir -> Directory.GetFiles(dir, "*.html") |> Array.sort |> List.ofArray)
     |> List.collect (fun path ->
-        parse path (File.ReadAllText path)
+        parse path (Files.readText path)
         |> List.choose (function Element e -> Some e | _ -> None)
         |> List.collect (uses (Path.GetFileName(path: string) |> string) Set.empty))
 
 /// Builds the registry from the hook index (tools/presentation-registry/hooks.mjs) and patterns/.
 let build (hooksPath: string) (patternsDirs: string list) : JsonNode =
-    let hooks = Json.parse (File.ReadAllText hooksPath)
+    let hooks = Json.parse (Files.readText hooksPath)
     let observed = patternUses patternsDirs
     let classUses = observed |> List.choose (function ClassUse(n, t, p, inside) -> Some(n, (t, p, inside)) | _ -> None) |> List.groupBy fst |> Map.ofList
     let cssClasses = items hooks.["classes"] |> List.map str
@@ -145,7 +145,7 @@ let build (hooksPath: string) (patternsDirs: string list) : JsonNode =
     body
 
 let load (path: string) : Registry =
-    let text = File.ReadAllText path
+    let text = Files.readText path
     let json = Json.parse text
     let classes =
         fields json.["classes"]
@@ -167,7 +167,7 @@ let load (path: string) : Registry =
               Values = fields v.["on"] |> List.map (fun (root, values) -> root, items values |> List.map str |> Set.ofList) |> Map.ofList })
         |> Map.ofList
     let properties = fields json.["properties"] |> List.map (fun (name, roots) -> name, items roots |> List.map str |> Set.ofList) |> Map.ofList
-    { Forma = str json.["forma"]; Digest = sha256 text; Classes = classes; Attributes = attributes; Properties = properties; Layouts = items json.["layouts"] }
+    { Forma = str json.["forma"]; Digest = sha256File path; Classes = classes; Attributes = attributes; Properties = properties; Layouts = items json.["layouts"] }
 
 let contract (registry: Registry) (subject: string) = sprintf "presentation-registry/forma@%s#%s" registry.Forma subject
 

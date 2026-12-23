@@ -226,6 +226,46 @@ let sourceFindings (file: string) (library: Library) (nodes: Node list) : Diagno
             |> List.map (fun (n, shown) -> report "FORMA-S001" e.Origin e.Tag (sprintf "The character reference '%s' in '%s' is not one this compiler decodes." shown n) "If an ampersand is meant, write &amp;. Otherwise write the character itself (the page is UTF-8), or one of the HTML 4 names."))
     single @ values @ (nodes |> List.collect (judge library None "page" top))
 
+/// What is wrong with an address as the strict profile's own grammar, if anything. The compatibility rule
+/// reads an address the way a browser would, stripping and repairing as it goes, and six rounds each found a
+/// spelling the two read differently. Here nothing is repaired: an address is a fragment, a relative path, a
+/// plain http(s) address, or mail or telephone, written with no space, control or invisible character
+/// anywhere, and anything else is refused (seventh round).
+let private addressFault (image: bool) (raw: string) : string option =
+    let value = decoded raw
+    let odd =
+        value.EnumerateRunes() |> Seq.exists (fun r ->
+            match Text.Rune.GetUnicodeCategory r with
+            | Globalization.UnicodeCategory.OtherLetter | Globalization.UnicodeCategory.LowercaseLetter | Globalization.UnicodeCategory.UppercaseLetter
+            | Globalization.UnicodeCategory.DecimalDigitNumber -> false
+            | _ -> r.Value > 0x7E || r.Value < 0x21 || r.Value = int '\\' || r.Value = int '"' || r.Value = int '<' || r.Value = int '>' || r.Value = int '`' || r.Value = int '^' || r.Value = int '{' || r.Value = int '}' || r.Value = int '|')
+    let label = "[\\p{L}\\p{Nd}]([\\p{L}\\p{Nd}-]*[\\p{L}\\p{Nd}])?"
+    let host = sprintf "((?!xn--)%s\\.)*(?!xn--)\\p{L}([\\p{L}\\p{Nd}-]*[\\p{L}\\p{Nd}])?" label
+    let web = Text.RegularExpressions.Regex.IsMatch(value, sprintf "^https?://%s(:[0-9]{1,5})?([/?#].*)?$" host, Text.RegularExpressions.RegexOptions.IgnoreCase)
+    let mail = Text.RegularExpressions.Regex.IsMatch(value, "^mailto:[^@?#/:]+@[^@?#/:]+(\\?.*)?$", Text.RegularExpressions.RegexOptions.IgnoreCase)
+    let phone = Text.RegularExpressions.Regex.IsMatch(value, "^tel:\\+?[0-9][0-9().-]*$", Text.RegularExpressions.RegexOptions.IgnoreCase)
+    let first = match value.IndexOfAny [| '/'; '?'; '#' |] with | -1 -> value | i -> value.Substring(0, i)
+    let relative = not (first.Contains ':') && not (value.StartsWith "/")
+    if odd then Some "holds a space, a control, or a character that is not part of an address"
+    elif value.Contains ":~:" then Some "holds ':~:', which a browser reads as a directive, not as part of the address"
+    elif relative || web then None
+    elif image then Some "is not a file beside the page or a plain https address, so no browser can show it as an image"
+    elif mail || phone then None
+    else Some "is not a fragment, a relative path, a plain http(s) address with a named host, or a mail or telephone address"
+
+/// Pure. Every address and id on the page as written, against the grammar above.
+let addressFindings (file: string) (expanded: Node list) : Diagnostic list =
+    expanded
+    |> List.collect (function Element e -> e :: descendants e | _ -> [])
+    |> List.collect (fun e ->
+        (e.Attrs |> List.choose (fun (n, v) -> match n, v with | ("href" | "src" | "cite"), Some v -> addressFault (n = "src") v |> Option.map (fun why -> n, v, why) | _ -> None)
+         |> List.map (fun (n, v, why) -> finding "FORMA-P008" Error e.Origin e.Tag profile (sprintf "The address in %s=\"%s\" %s." n v why) "Write the address plainly: https://host/path, a relative path, #id, mailto: or tel:."))
+        @ (match attr "id" e with
+           | Some id when id.Contains ":~:" -> [ finding "FORMA-P022" Error e.Origin e.Tag profile (sprintf "id '%s' holds ':~:', where a browser cuts a fragment." id) "Use a plain id." ]
+           | _ -> [])
+        // HTML keeps the first of an attribute written twice; a parameter kept the last.
+        @ (e.Attrs |> List.countBy fst |> List.filter (fun (_, n) -> n > 1) |> List.map (fun (n, _) -> finding "FORMA-S003" Error e.Origin e.Tag profile (sprintf "'%s' is written twice on <%s>." n e.Tag) "Write each attribute once.")))
+
 /// Pure. A strict page claims exactly one versioned layout family, and the claim came from a library body.
 let claimFindings (file: string) (expanded: Node list) : Diagnostic list =
     let all = expanded |> List.collect (function Element e -> e :: descendants e | _ -> [])
