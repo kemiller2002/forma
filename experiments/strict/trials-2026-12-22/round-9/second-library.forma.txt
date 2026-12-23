@@ -1,0 +1,77 @@
+<composition name="x-section" version="1.0.0" params="heading">
+<section><h2>{heading}</h2>
+<slot content="prose subheadings components"></slot>
+</section>
+</composition>
+
+<composition name="x-pre" version="1.0.0" params="">
+<pre><slot content="text"></slot></pre>
+</composition>
+
+<composition name="x-link" version="1.0.0" params="href">
+<p><a href="{href}"><slot content="text"></slot></a></p>
+</composition>
+
+<composition name="x-lead" version="1.0.0" params="">
+<p><slot content="prose"></slot></p>
+</composition>
+
+<composition name="x-two" version="1.0.0" params="a b t? l?">
+<p title="{a}{b}" lang="{l}"><q cite="{t}">{a}{b}</q></p>
+</composition>
+
+<composition name="x-deep" version="1.0.0" params="">
+<div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><slot content="prose components" allow="x-deep"></slot></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div>
+</composition>
+
+<composition name="x-svg" version="1.0.0" params="label">
+<figure><svg viewBox="0 0 100 20" role="img" aria-label="{label}"><text x="0" y="15"><slot content="text"></slot></text></svg><figcaption>{label}</figcaption></figure>
+</composition>
+
+<composition name="x-rows" version="1.0.0" params="">
+<table><tbody><slot content="rows"></slot></tbody></table>
+</composition>
+
+<composition name="x-wrap" version="1.0.0" params="src alt caption code id">
+<div><narrative-figure src="{src}" alt="{alt}" caption="{caption}"></narrative-figure><narrative-code id="{id}" caption="{caption}">{code}</narrative-code></div>
+</composition>
+
+<composition name="x-opt" version="1.0.0" params="note? base? frag?">
+<div><p when="note">Note: {note}</p><p when="base"><a href="{base}#{frag}">go</a></p><aside when="side"><slot name="side" content="prose"></slot></aside><slot content="prose"></slot></div>
+</composition>
+
+<composition name="x-heading" version="1.0.0" params="">
+<h3><slot content="text subheadings"></slot></h3>
+</composition>
+
+<composition name="x-btn" version="1.0.0" params="">
+<p><button type="button"><slot content="text"></slot></button></p>
+</composition>
+
+<composition name="x-ta" version="1.0.0" params="note">
+<p><textarea>{note}</textarea><span title="{note}">{note}</span></p>
+</composition>
+
+<composition name="x-semi" version="1.0.0" params="n unit?">
+<p>{n}; {unit}</p><p title="x{n}; y">{n}{unit}</p>
+</composition>
+
+<composition name="x-cell" version="1.0.0" params="">
+<table><tbody><tr><td><slot content="prose components"></slot></td><slot name="cells" content="rows"></slot></tr></tbody></table>
+</composition>
+
+<composition name="x-plink" version="1.0.0" params="href">
+<p><a href="{href}"><slot content="components" allow="x-link x-plink narrative-figure"></slot></a></p>
+</composition>
+
+<composition name="x-item" version="1.0.0" params="">
+<ul><li><slot content="prose"></slot></li></ul>
+</composition>
+
+<composition name="x-pcode" version="1.0.0" params="">
+<pre><code><slot content="text"></slot></code></pre>
+</composition>
+
+<composition name="x-prepar" version="1.0.0" params="first">
+<pre>{first}<slot content="text"></slot></pre>
+</composition>

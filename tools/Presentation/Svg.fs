@@ -24,6 +24,13 @@ let private words (text: string) = text.Split([| ' '; '\n' |], StringSplitOption
 let private elements =
     words "svg g defs symbol use title desc path rect circle ellipse line polyline polygon text tspan textPath image linearGradient radialGradient stop pattern clipPath mask marker filter style switch a view"
 
+/// Filter primitives, by their exact names. Matched by shape of name, `feIMAGE` passed, and a browser reading
+/// the written file as a page made a feImage of it (ninth round).
+let private primitives =
+    words """feBlend feColorMatrix feComponentTransfer feComposite feConvolveMatrix feDiffuseLighting feDisplacementMap feDistantLight feDropShadow feFlood
+feFuncA feFuncB feFuncG feFuncR feGaussianBlur feMerge feMergeNode feMorphology feOffset fePointLight feSpecularLighting feSpotLight feTile feTurbulence"""
+let private shapes = words "path line polyline polygon"
+
 /// Left out without complaint: they draw nothing.
 let private silent = words "metadata"
 
@@ -58,7 +65,7 @@ let private localUrl = Regex("url\\(\\s*['\"]?#([A-Za-z0-9_.:-]+)['\"]?\\s*\\)")
 /// What is wrong with a value as this module's CSS subset, if anything: plain characters, listed functions,
 /// and `url()` only to an id in the same file. No escape, no at-rule, nothing that names another file.
 let private valueFault (value: string) : string option =
-    if not (Regex.IsMatch(value, "^[\\p{L}\\p{Nd} \\t\\r\\n#.,%()'\"!+/_:;-]*$")) then Some "a character outside plain CSS values"
+    if not (Regex.IsMatch(value, "^[\\p{L}\\p{M}\\p{Nd} \\t\\r\\n#.,%()'\"!+/_:;-]*$")) then Some "a character outside plain CSS values"
     else
         scan "([A-Za-z-]+)\\s*\\(" (value) |> Seq.map (fun m -> m.Groups.[1].Value.ToLowerInvariant()) |> Seq.tryFind (fun name -> not (functions.Contains name))
         |> Option.map (sprintf "the function '%s', which is not one a carried image may use")
@@ -73,9 +80,15 @@ let private sheetFault (text: string) : string option =
     // everything between them from this rule and from no browser (eighth round). The character class of a
     // rule's body has no `*`, so a comment anywhere is refused with the rest.
     let bare = text
-    let rule = "\\s*[A-Za-z0-9 \\t\\r\\n.#,>*:_+~-]+\\{([^{}]*)\\}"
-    if not (Regex.IsMatch(bare, "^(" + rule + ")*\\s*$", RegexOptions.NonBacktracking)) then Some "a style sheet beyond plain rules (an at-rule, an escape or an unfinished comment)"
-    else scan rule bare |> Seq.tryPick (fun m -> declarationsFault m.Groups.[1].Value)
+    // No reference from a style sheet: which elements a rule reaches is the browser's to decide (quotes,
+    // pseudo-classes, letter case when the file is read as a page), and what a reference costs could not be
+    // counted here as it is there. Nine files passed that count in the ninth round. So a sheet may name a
+    // gradient, which draws nothing of its own, and nothing else (`fromSheet`, below).
+    if text.Length > 262144 then Some "a style sheet longer than 262,144 characters"
+    else
+        let rule = "\\s*[A-Za-z0-9 \\t\\r\\n.#,>*:_+~-]+\\{([^{}]*)\\}"
+        if not (Regex.IsMatch(bare, "^(" + rule + ")*\\s*$", RegexOptions.NonBacktracking)) then Some "a style sheet beyond plain rules (an at-rule, an escape or an unfinished comment)"
+        else scan rule bare |> Seq.tryPick (fun m -> declarationsFault m.Groups.[1].Value)
 
 let private fail (reason: string) : Result<'a, string> = Error("is an SVG that holds " + reason)
 
@@ -89,6 +102,12 @@ let private attribute (owner: string) (a: XAttribute) : Result<XAttribute option
         let embedded = owner = "image" && Regex.IsMatch(a.Value, "^data:image/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=\\s]*$")
         if embedded || (a.Value.StartsWith "#" && plainId.IsMatch(a.Value.Substring 1)) then Ok(Some(XAttribute(XName.Get "href", a.Value)))
         else fail "a reference to another file, or to an id that is not plain"
+    elif ns = "" && a.Value.Length > 4096 && name <> "d" && name <> "points" && name <> "href" then fail (sprintf "a value of more than 4,096 characters in '%s'" name)
+    elif ns = "" && owner = "style" && name = "title" then fail "a titled style sheet, which a browser may leave off"
+    // A marker is drawn at each vertex of the shape that names it. Named on a group, every shape inside
+    // inherited it and it was counted once.
+    elif ns = "" && not (shapes.Contains owner) && (((name.StartsWith "marker-" || name = "marker") && a.Value.Trim() <> "none") || (name = "style" && Regex.IsMatch(a.Value, "marker[a-z-]*\\s*:\\s*(?!none\\s*(;|$))", RegexOptions.IgnoreCase))) then fail (sprintf "a marker named on <%s>; name it on the path or line that carries it" owner)
+    elif ns = "" && name = "order" && not (Regex.IsMatch(a.Value, "^[1-9]( [1-9])?$")) then fail "a convolution whose order is not one or two digits"
     elif ns = "" && conditional.Contains name then fail (sprintf "'%s', a condition this compiler cannot judge" name)
     elif a.Name = XNamespace.Xml + "space" && (a.Value = "preserve" || a.Value = "default") then Ok(Some(XAttribute(XNamespace.Xml + "space", a.Value)))
     elif ns = "" && name = "numOctaves" && (match Int32.TryParse a.Value with | true, n -> n > 8 | _ -> true) then fail "more than eight octaves of turbulence"
@@ -107,7 +126,7 @@ let private all (results: Result<'a, string> list) : Result<'a list, string> =
 let rec private element (e: XElement) : Result<XElement option, string> =
     let name = e.Name.LocalName
     if e.Name.Namespace <> svgNs || silent.Contains name then Ok None
-    elif not (elements.Contains name || (name.StartsWith "fe" && name.Length > 2 && Char.IsUpper name.[2] && name <> "feImage")) then fail (sprintf "<%s>, which is not static drawing" name)
+    elif not (elements.Contains name || primitives.Contains name) then fail (sprintf "<%s>, which is not static drawing" name)
     else
         let attrs = e.Attributes() |> List.ofSeq |> List.map (attribute name) |> all |> Result.map (List.choose id)
         let twice = e.Attributes() |> Seq.filter (fun a -> a.Name.LocalName = "href" && not a.IsNamespaceDeclaration) |> Seq.length > 1
@@ -128,35 +147,32 @@ let rec private element (e: XElement) : Result<XElement option, string> =
             | Error why, _ | _, Error why -> Error why
 
 /// What a browser would have to draw once every reference is followed: <use>, and markers, patterns, masks,
-/// clips and filters, which multiply the same way. Ids are plain, so they resolve here as they do there. A
-/// reference made from a style sheet counts for every element any part of its selector could name.
+/// clips and filters, which multiply the same way. Ids are plain, so they resolve here as they do there, and
+/// every reference is an attribute of the element that uses it. This bounds the multipliers it knows; it is
+/// not a proof that a drawing is quick.
 let private heavy (root: XElement) : bool =
     let byId = root.DescendantsAndSelf() |> Seq.choose (fun e -> e.Attribute(XName.Get "id") |> Option.ofObj |> Option.map (fun a -> a.Value, e)) |> Seq.distinctBy fst |> Map.ofSeq
     let idsIn (value: string) = localUrl.Matches value |> Seq.map (fun m -> m.Groups.[1].Value) |> List.ofSeq
-    let fromSheets =
-        root.Descendants(svgNs + "style") |> List.ofSeq
-        |> List.collect (fun s -> scan "([^{}]+)\\{([^{}]*)\\}" (s.Value) |> Seq.map (fun m -> m.Groups.[1].Value, idsIn m.Groups.[2].Value) |> List.ofSeq)
-        |> List.filter (fun (_, ids) -> not ids.IsEmpty)
-        |> List.map (fun (selector, ids) -> scan "[.#]?[A-Za-z0-9_-]+|\\*" (selector) |> Seq.map (fun m -> m.Value) |> Set.ofSeq, ids)
-    let named (e: XElement) =
-        let value (name: string) = e.Attribute(XName.Get name) |> Option.ofObj |> Option.map (fun a -> a.Value) |> Option.defaultValue ""
-        Set.ofList ([ "*"; e.Name.LocalName; "#" + value "id" ] @ ((value "class").Split([| ' '; '\t'; '\n' |], StringSplitOptions.RemoveEmptyEntries) |> Array.map (fun c -> "." + c) |> List.ofArray))
-    /// Each reference with how many times it is drawn: a marker at every vertex of its path.
-    let references (e: XElement) : (string * int64) list =
-        let vertices = lazy (e.Attributes() |> Seq.filter (fun a -> a.Name.LocalName = "d" || a.Name.LocalName = "points") |> Seq.sumBy (fun a -> int64 ((scan "[0-9.]+" (a.Value)).Count)) |> fun n -> max 1L (n / 2L))
-        let times (name: string) = if name.StartsWith "marker" then vertices.Value else 1L
-        (e.Attributes() |> List.ofSeq
-         |> List.collect (fun a ->
-            if a.Name.LocalName = "href" && a.Value.StartsWith "#" then [ a.Value.Substring 1, 1L ]
-            elif a.Name.LocalName = "style" then scan "([A-Za-z-]+)\\s*:([^;]*)" (a.Value) |> Seq.collect (fun m -> idsIn m.Groups.[2].Value |> List.map (fun id -> id, times m.Groups.[1].Value)) |> List.ofSeq
-            else idsIn a.Value |> List.map (fun id -> id, times a.Name.LocalName)))
-        @ (let names = named e in fromSheets |> List.filter (fun (tokens, _) -> not (Set.intersect tokens names).IsEmpty) |> List.collect (fun (_, ids) -> ids |> List.map (fun id -> id, vertices.Value)))
     let limit = 100000L
+    /// Each reference with how many times it is drawn. A marker in the middle is drawn at every vertex, and a
+    /// vertex takes at least one character to write. A paint named on a group is every shape's inside it.
+    let references (e: XElement) : (string * int64) list =
+        let written = lazy (e.Attributes() |> Seq.filter (fun a -> a.Name.LocalName = "d" || a.Name.LocalName = "points") |> Seq.sumBy (fun a -> int64 a.Value.Length) |> max 1L)
+        let inside = lazy (int64 (e.Descendants() |> Seq.length) + 1L)
+        let times (name: string) =
+            if name = "marker-mid" || name = "marker" then written.Value
+            elif name = "fill" || name = "stroke" then inside.Value
+            else 1L
+        e.Attributes() |> List.ofSeq
+        |> List.collect (fun a ->
+            if a.Name.LocalName = "href" && a.Value.StartsWith "#" then [ a.Value.Substring 1, 1L ]
+            elif a.Name.LocalName = "style" then scan "([A-Za-z-]+)\\s*:([^;]*)" (a.Value) |> Seq.collect (fun m -> idsIn m.Groups.[2].Value |> List.map (fun id -> id, times (m.Groups.[1].Value.ToLowerInvariant()))) |> List.ofSeq
+            else idsIn a.Value |> List.map (fun id -> id, times a.Name.LocalName))
+    let filterOf (e: XElement) = references e |> List.choose (fun (id, _) -> Map.tryFind id byId |> Option.filter (fun t -> t.Name.LocalName = "filter"))
     /// A filter costs its region once for each primitive, and a convolution once more for each cell.
     let filterCost (f: XElement) =
-        f.Elements() |> Seq.sumBy (fun p ->
-            let order = p.Attribute(XName.Get "order") |> Option.ofObj |> Option.map (fun a -> scan "[0-9]+" (a.Value) |> Seq.map (fun m -> (try int64 m.Value with _ -> limit)) |> Seq.fold (fun acc n -> acc * max 1L n) 1L |> fun n -> if (scan "[0-9]+" (a.Value)).Count = 1 then n * n else n) |> Option.defaultValue 1L
-            100L * min limit order)
+        let cells (p: XElement) = p.Attribute(XName.Get "order") |> Option.ofObj |> Option.map (fun a -> a.Value.Split ' ' |> Array.map int64 |> fun n -> if n.Length = 1 then n.[0] * n.[0] else n.[0] * n.[1]) |> Option.defaultValue 1L
+        if Seq.length (f.Descendants()) > 32 then limit + 1L else f.Elements() |> Seq.sumBy (fun p -> 100L * cells p)
     let rec weigh (seen: Set<string>) (e: XElement) : int64 =
         e.DescendantsAndSelf()
         |> Seq.fold (fun total d ->
@@ -166,7 +182,8 @@ let private heavy (root: XElement) : bool =
                 |> List.fold (fun sum (id, times) ->
                     match Map.tryFind id byId with
                     | _ when sum > limit -> sum
-                    | Some _ when seen.Contains id -> limit + 1L
+                    // A chain of 13,000 references overflowed the stack; no drawing needs sixty-four.
+                    | Some _ when seen.Contains id || seen.Count > 64 -> limit + 1L
                     | Some t when t.Name.LocalName = "filter" -> sum + filterCost t
                     | Some t -> sum + min (limit + 1L) (times * weigh (seen.Add id) t)
                     | None -> sum) (total + 1L)) 0L
@@ -175,8 +192,19 @@ let private heavy (root: XElement) : bool =
     let repeating (e: XElement) = e.Name.LocalName = "marker" || e.Name.LocalName = "pattern"
     let nested =
         root.Descendants() |> Seq.filter repeating
-        |> Seq.exists (fun outer -> outer.Descendants() |> Seq.exists (fun d -> references d |> List.exists (fun (id, _) -> Map.tryFind id byId |> Option.exists repeating)))
-    nested || weigh Set.empty root > limit
+        |> Seq.exists (fun outer -> outer.DescendantsAndSelf() |> Seq.exists (fun d -> references d |> List.exists (fun (id, _) -> Map.tryFind id byId |> Option.exists repeating)))
+    // A filter on a group inside a filtered group is worked out once for each level: sixty levels of a
+    // sixteen-step filter stalled every browser and weighed less than the limit.
+    let stacked =
+        root.Descendants() |> Seq.filter (fun e -> not (filterOf e).IsEmpty)
+        |> Seq.exists (fun e -> e.Ancestors() |> Seq.exists (fun a -> not (filterOf a).IsEmpty))
+    nested || stacked || weigh Set.empty root > limit
+
+/// A reference a style sheet makes to anything but a gradient, if there is one.
+let private fromSheet (root: XElement) : bool =
+    let gradients = root.Descendants() |> Seq.filter (fun e -> e.Name.LocalName = "linearGradient" || e.Name.LocalName = "radialGradient") |> Seq.choose (fun e -> e.Attribute(XName.Get "id") |> Option.ofObj |> Option.map (fun a -> a.Value)) |> Set.ofSeq
+    let others = root.Descendants() |> Seq.filter (fun e -> e.Name.LocalName <> "linearGradient" && e.Name.LocalName <> "radialGradient") |> Seq.choose (fun e -> e.Attribute(XName.Get "id") |> Option.ofObj |> Option.map (fun a -> a.Value)) |> Set.ofSeq
+    root.Descendants(svgNs + "style") |> Seq.exists (fun s -> localUrl.Matches s.Value |> Seq.exists (fun m -> let id = m.Groups.[1].Value in others.Contains id || not (gradients.Contains id)))
 
 /// The image the build carries in place of these bytes, or why it carries none.
 let rewrite (bytes: byte[]) : Result<byte[], string> =
@@ -184,6 +212,16 @@ let rewrite (bytes: byte[]) : Result<byte[], string> =
     let depth () =
         use reader = XmlReader.Create(new MemoryStream(bytes), settings)
         Seq.initInfinite (fun _ -> if reader.Read() then Some reader.Depth else None) |> Seq.takeWhile Option.isSome |> Seq.choose id |> Seq.scan max 0 |> Seq.tryFind (fun deep -> deep > 64) |> Option.defaultValue 0
+    // Before the drawing: a document type with declarations of its own gives attributes values the file does
+    // not write (dropped, a green square came out black), and a style sheet instruction styles it from
+    // outside. Neither is carried, so a file that has one is refused.
+    let prolog () =
+        use reader = XmlReader.Create(new MemoryStream(bytes), XmlReaderSettings(DtdProcessing = DtdProcessing.Parse, XmlResolver = null, MaxCharactersFromEntities = 1024L))
+        Seq.initInfinite (fun _ -> if reader.Read() then Some(reader.NodeType, reader.Name, reader.Value) else None)
+        |> Seq.takeWhile (fun node -> match node with | Some(XmlNodeType.Element, _, _) | None -> false | _ -> true)
+        |> Seq.choose id
+        |> Seq.exists (fun (kind, name, value) -> (kind = XmlNodeType.DocumentType && value.Trim() <> "") || (kind = XmlNodeType.ProcessingInstruction && name = "xml-stylesheet"))
+    if (try prolog () with _ -> true) then Error "is an SVG with declarations or a style sheet instruction before the drawing, which the build does not carry" else
     match (try Ok(depth ()) with _ -> Error()) |> Result.bind (fun deep -> if deep > 64 then Ok None else (try Ok(Some(XDocument.Load(XmlReader.Create(new MemoryStream(bytes), settings), LoadOptions.PreserveWhitespace))) with _ -> Error())) with
     | Error() -> Error "is not a well-formed SVG image"
     | Ok None -> Error "is an SVG nested more than 64 levels deep"
@@ -193,7 +231,8 @@ let rewrite (bytes: byte[]) : Result<byte[], string> =
             element root
             |> Result.bind (fun written ->
                 match written with
-                | Some image when heavy image -> Error "is an SVG whose shapes and references come to more than 100,000 shapes"
+                | Some image when fromSheet image -> Error "is an SVG that holds a reference made from a style sheet to something other than a gradient; write it on the element that uses it"
+                | Some image when heavy image -> Error "is an SVG whose shapes and references come to more than 100,000 shapes, or that nests markers, patterns or filtered groups"
                 | Some image -> Ok(UTF8Encoding(false).GetBytes(image.ToString SaveOptions.DisableFormatting + "\n"))
                 | None -> Error "is not an SVG image")
         | _ -> Error "is not an SVG image: its outermost element is not <svg> in the SVG namespace"

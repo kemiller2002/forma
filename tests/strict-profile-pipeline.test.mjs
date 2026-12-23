@@ -252,9 +252,21 @@ test("a carried SVG is static drawing and nothing else, however the rest is spel
     // Eighth round.
     ["a fetch hidden between two strings that look like a comment", "FORMA-P047", /./, svg(`<svg ${ns}><style>svg{font-family:'/*';background:url(http://example.org/x);font-variant:'*/'}</style></svg>`)],
     ["a path hidden in a comment inside url()", "FORMA-P047", /./, svg(`<svg ${ns}><rect id="a"/><style>svg{background:url(/*/../../../x.png*/#a)}</style></svg>`)],
-    ["a marker inside a marker by way of a style sheet", "FORMA-P047", /100,000 shapes/, svg(`<svg ${ns}><style>.c1{marker-mid:url(#m1)}.c0{marker-mid:url(#m0)}</style><marker id="m0"><rect/></marker><marker id="m1"><path class="c0" d="M0 0 L1 1 L2 2"/></marker><path class="c1" d="M0 0 L1 1 L2 2"/></svg>`)],
+    ["a marker inside a marker by way of a style sheet", "FORMA-P047", /style sheet/, svg(`<svg ${ns}><style>.c1{marker-mid:url(#m1)}.c0{marker-mid:url(#m0)}</style><marker id="m0"><rect/></marker><marker id="m1"><path class="c0" d="M0 0 L1 1 L2 2"/></marker><path class="c1" d="M0 0 L1 1 L2 2"/></svg>`)],
     ["forty convolutions over six hundred shapes", "FORMA-P047", /100,000 shapes/, svg(`<svg ${ns}><filter id="f">${'<feConvolveMatrix order="9" kernelMatrix="1"/>'.repeat(40)}</filter>${'<rect filter="url(#f)"/>'.repeat(600)}</svg>`)],
     ["a hundred million octaves", "FORMA-P047", /octaves/, svg(`<svg ${ns}><filter id="f"><feTurbulence numOctaves="100000000"/></filter><rect filter="url(#f)"/></svg>`)],
+    // Ninth round.
+    ["a filter primitive under another letter case", "FORMA-P047", /feIMAGE/, svg(`<svg ${ns}><filter id="f"><feIMAGE href="#a"/></filter><rect id="a"/></svg>`)],
+    ["a reference made from a style sheet", "FORMA-P047", /style sheet/, svg(`<svg ${ns}><style>:last-child{marker-mid:url(#m)}</style><marker id="m"><rect/></marker><path d="M0 0h1"/></svg>`)],
+    ["a marker named on a group", "FORMA-P047", /marker named on <g>/, svg(`<svg ${ns}><marker id="m"><rect/></marker><g marker-mid="url(#m)"><path d="M0 0h1"/></g></svg>`)],
+    ["vertices written without spaces", "FORMA-P047", /100,000 shapes/, svg(`<svg ${ns}><marker id="m">${"<rect/>".repeat(40)}</marker><path marker-mid="url(#m)" d="M0 0h${".1".repeat(3000)}"/></svg>`)],
+    ["filtered groups inside filtered groups", "FORMA-P047", /filtered groups/, svg(`<svg ${ns}><filter id="f"><feGaussianBlur stdDeviation="2"/></filter><g filter="url(#f)"><g filter="url(#f)"><rect/></g></g></svg>`)],
+    ["a filter of a thousand steps", "FORMA-P047", /100,000 shapes/, svg(`<svg ${ns}><filter id="f">${'<feGaussianBlur stdDeviation="2"/>'.repeat(990)}</filter><rect filter="url(#f)"/></svg>`)],
+    ["a convolution order with an exponent", "FORMA-P047", /order/, svg(`<svg ${ns}><filter id="f"><feConvolveMatrix order="9e1" kernelMatrix="1"/></filter><rect filter="url(#f)"/></svg>`)],
+    ["declarations before the drawing", "FORMA-P047", /declarations/, svg(`<!DOCTYPE svg [<!ATTLIST rect fill CDATA "#00aa00">]><svg ${ns}><rect/></svg>`)],
+    ["a style sheet instruction", "FORMA-P047", /declarations or a style sheet instruction/, svg(`<?xml-stylesheet href="data:text/css,rect{fill:red}"?><svg ${ns}><rect/></svg>`)],
+    ["a titled style sheet", "FORMA-P047", /titled style sheet/, svg(`<svg ${ns}><style title="night">rect{fill:red}</style><rect/></svg>`)],
+    ["a chain of references too long to follow", "FORMA-P047", /./, svg(`<svg ${ns}>${Array.from({ length: 13000 }, (_, i) => `<g id="g${i}" fill="url(#g${i + 1})"/>`).join("")}</svg>`)],
     ["a condition the compiler cannot judge", "FORMA-P047", /condition/, svg(`<svg ${ns}><g requiredExtensions="http://example.org/x"><rect/></g></svg>`)],
     ["an AVIF that opens with markup", "FORMA-P047", /kind of image/, withImage("x.avif", "<h1>ftyp</h1><script>alert(1)</script>")],
     ["a JPEG by two bytes only", "FORMA-P047", /kind of image/, withImage("x.jpg", Buffer.from([0xff, 0xd8, 0x23, 0x21, 0x2f]))]
@@ -262,7 +274,7 @@ test("a carried SVG is static drawing and nothing else, however the rest is spel
   // What the author's file says in ways only some parser reads is not carried at all: the image in the
   // output is the compiler's own writing of the drawing.
   const carried = body => { const built = compile(svg(body)); assert.equal(built.code, 0, built.text); return readFileSync(path.join(built.dir, "out/drawn.svg"), "utf8"); };
-  const hidden = carried(`<!-- note --><?xpacket begin?><!DOCTYPE svg SYSTEM "a>b" [<!ATTLIST svg onload CDATA "alert(1)">]><svg ${ns} xmlns:h="http://www.w3.org/1999/xhtml" xmlns:u="urn:x" data-name="Image (1)"><u:script>alert(1)</u:script><script xmlns="urn:x">alert(1)</script><h:meta http-equiv="refresh" content="0;url=https://example.org/"/><a href="#x" ping="https://example.org/" target="_blank"><rect id="x" width="1" height="1"/></a></svg>`);
+  const hidden = carried(`<!-- note --><?xpacket begin?><!DOCTYPE svg SYSTEM "a>b"><svg ${ns} xmlns:h="http://www.w3.org/1999/xhtml" xmlns:u="urn:x" data-name="Image (1)"><u:script>alert(1)</u:script><script xmlns="urn:x">alert(1)</script><h:meta http-equiv="refresh" content="0;url=https://example.org/"/><a href="#x" ping="https://example.org/" target="_blank"><rect id="x" width="1" height="1"/></a></svg>`);
   // What decides whether and how a shape is drawn is kept, not dropped (eighth round).
   assert.equal(carried(`<svg ${ns}><g systemLanguage="zz"><rect/></g><mask id="m" mask-type="alpha"/><text xml:space="preserve">a  b</text><style media="print">rect{fill:red}</style></svg>`),
     `<svg ${ns}><g systemLanguage="zz"><rect /></g><mask id="m" mask-type="alpha" /><text xml:space="preserve">a  b</text><style media="print">rect{fill:red}</style></svg>\n`);

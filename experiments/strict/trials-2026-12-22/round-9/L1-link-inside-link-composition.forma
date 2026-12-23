@@ -1,0 +1,1 @@
+<editorial-narrative lang="en" title="T"><x-section heading="H"><x-link href="https://example.org/a">outer <a href="https://example.org/b">inner</a> tail</x-link></x-section></editorial-narrative>
