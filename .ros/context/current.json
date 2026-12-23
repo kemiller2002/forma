@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "f9128f2ba032ddbfbd69d227",
-        "recordedAt": "2026-12-23T03:36:53.000Z",
+        "id": "7870adc71b7a5da0b7863695",
+        "recordedAt": "2026-12-23T04:21:47.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "e7a2de5d6772a9b4f1a0d9b12d94a849f13be69f",
+        "commit": "8c63dd5199aaf5905eca537ee239438b8156d7ee",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "e7a2de5d6772a9b4f1a0d9b12d94a849f13be69f",
-        "summary": "Ninth trial round on a frozen tool: not clean, all four trials found defects; address, id and markup grammars held. Fixes and record pushed. 31 of 33 trials have found a defect. Checker suite 103 pass, strict browser specs 41 passed 4 skipped. Stall claim for carried SVG withdrawn.",
-        "nextAction": "Tenth round on request; owner decision on SVG scope (design-tool exports are commonly refused).",
+        "remoteCommit": "8c63dd5199aaf5905eca537ee239438b8156d7ee",
+        "summary": "Owner direction 2026-12-23: strict profile is a limited first capability. SVG inspector removed; SVG carried only if the policy lists its digest. Second strict family added (sectioned form library and LAY-FORM-SECTIONED contract) with enumerated and flag parameters, conditional attributes, options grammar, nested regions. Checker suite 107 pass, package 29, strict browser specs 71 passed 4 skipped.",
+        "nextAction": "Owner decisions: record the narrowed scope as the FCR-R19 readiness decision; whether to change Forma's select and checkbox patterns so a description is not part of the control's name.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
