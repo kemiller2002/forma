@@ -50,6 +50,9 @@ test("component source is CSS and HTML only", () => {
 // so any new JavaScript in the package fails here until it is audited.
 const PACKED_EXECUTABLE_ALLOWLIST = [
   "dist/runtime.js",
+  // Audited 2026-12-23 (2.1.0): a Node launcher for the F# presentation tool. It runs at build time in a
+  // consumer's own shell, builds and starts `dotnet`, and is never loaded by a page.
+  "tools/Presentation/cli.mjs",
   "tools/color-contract/build.mjs",
   "tools/color-contract/cli.mjs",
   "tools/color-contract/index.mjs"
