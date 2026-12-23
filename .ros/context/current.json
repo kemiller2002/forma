@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "1bf3dc476d57bd3867f28192",
-        "recordedAt": "2026-12-23T15:32:37.000Z",
+        "id": "b77c57fd8163ef54ec50db0b",
+        "recordedAt": "2026-12-23T22:40:03.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "f704dd8104feb1f1f85d01d2dd0ebe4c53191e16",
+        "commit": "b794130a85bfed626eadb84219fc847c03ffc874",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "f704dd8104feb1f1f85d01d2dd0ebe4c53191e16",
-        "summary": "PR 234 merged; Forma 2.0.0 GitHub release published automatically; npm publish of 2.0.0 failed with a 404 on PUT (credentials). Forma Studio pilot FCR-003 baseline recorded: 57/105/68 findings on site, editor, export under the 2.0.0 compatibility profile.",
-        "nextAction": "Owner fixes npm publishing; then write Studio's policy and view contract and move the marketing site to the generated route.",
+        "remoteCommit": "b794130a85bfed626eadb84219fc847c03ffc874",
+        "summary": "Studio pilot finding 1: the 2.0.0 package could not be used by a consumer (no tool, registry, contracts or marketing library). Fixed as 2.1.0 on the branch and proven by installing the packed tarball into an empty project and compiling Studio's route. npm publishing still fails with E404 (owner's token).",
+        "nextAction": "Owner merges PR 236 to release 2.1.0; then pin it in Studio and switch the marketing site to the compiled page.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
