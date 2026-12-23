@@ -9447,6 +9447,173 @@
         "Forma\u0027s major version changes",
         "a component named in the root or regions changes its markup"
       ]
+    },
+    {
+      "schema": "forma.layout-family/1",
+      "id": "LAY-FORM-SECTIONED",
+      "version": "1",
+      "status": "experimental",
+      "statusNote": "A contract exists and its static rules are enforced. It has no qualification record (FCR-R121), so it is not certified.",
+      "catalog": {
+        "family": "LAY-FORM-SECTIONED",
+        "specimen": "catalog/specimens/LAY-FORM-SECTIONED.html"
+      },
+      "scope": "One form on one page, read and filled from top to bottom: a title, headed sections of labelled fields, and one group of actions after the last section. Wizards, inline editing, filters and forms beside other content are outside it.",
+      "models": [
+        "page",
+        "stack",
+        "grid"
+      ],
+      "claim": {
+        "attribute": "data-layout-id",
+        "versionAttribute": "data-layout-version"
+      },
+      "root": {
+        "elements": [
+          "main",
+          "div"
+        ],
+        "classes": [
+          "forma-measure",
+          "forma-stack"
+        ]
+      },
+      "regions": [
+        {
+          "name": "title",
+          "elements": [
+            "header"
+          ],
+          "min": 1,
+          "max": 1,
+          "position": "first",
+          "contains": [
+            {
+              "element": "h1",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "description": "The form\u0027s title and an optional summary."
+        },
+        {
+          "name": "form",
+          "elements": [
+            "form"
+          ],
+          "min": 1,
+          "max": 1,
+          "position": "last",
+          "description": "The one form.",
+          "otherChildren": "refuse",
+          "regions": [
+            {
+              "name": "section",
+              "elements": [
+                "section"
+              ],
+              "min": 1,
+              "firstHeading": "h2",
+              "description": "A headed group of fields. Its first heading is an h2."
+            },
+            {
+              "name": "actions",
+              "elements": [
+                "div"
+              ],
+              "min": 1,
+              "max": 1,
+              "position": "last",
+              "contains": [
+                {
+                  "element": "button",
+                  "min": 1
+                }
+              ],
+              "description": "The form\u0027s actions, after the last section. At least one is a button."
+            }
+          ]
+        }
+      ],
+      "otherChildren": "refuse",
+      "headings": {
+        "single": "h1",
+        "noSkippedLevels": true
+      },
+      "ownership": [],
+      "refuseInside": [
+        "main",
+        "[data-layout-id]"
+      ],
+      "variants": [],
+      "limits": [
+        "One form per claim.",
+        "Label and control ownership is every page\u0027s rule (FORMA-P021), not this contract\u0027s.",
+        "No behaviour: what a submitted form does belongs to the application and Limen.",
+        "Validation messages and the outcome of a submission are not regions of version 1."
+      ],
+      "invariants": [
+        {
+          "id": "FS-S1",
+          "kind": "static",
+          "statement": "The root is a main or a div carrying forma-measure and forma-stack.",
+          "enforcedBy": "FORMA-P061"
+        },
+        {
+          "id": "FS-S2",
+          "kind": "static",
+          "statement": "A title region comes first and holds exactly one h1; the root holds no other h1.",
+          "enforcedBy": "FORMA-P062, FORMA-P064"
+        },
+        {
+          "id": "FS-S3",
+          "kind": "static",
+          "statement": "Exactly one form follows the title, and nothing else is a child of the root.",
+          "enforcedBy": "FORMA-P062, FORMA-P063"
+        },
+        {
+          "id": "FS-S4",
+          "kind": "static",
+          "statement": "The form\u0027s children are sections, each opening with an h2, and then one group of actions holding a button; nothing else.",
+          "enforcedBy": "FORMA-P062, FORMA-P063, FORMA-P064"
+        },
+        {
+          "id": "FS-S5",
+          "kind": "static",
+          "statement": "No second main and no other layout claim sits inside the form page.",
+          "enforcedBy": "FORMA-P066"
+        },
+        {
+          "id": "FS-R1",
+          "kind": "rendered",
+          "statement": "Every control has a visible label that names it, and a label sits above or beside its own control and no other.",
+          "enforcedBy": "tests/browser/strict-form.spec.mjs: accessible names, label position"
+        },
+        {
+          "id": "FS-R2",
+          "kind": "rendered",
+          "statement": "Fields are one column at every width up to the measure; nothing scrolls sideways at 320, 390, 768 and 1280 px.",
+          "enforcedBy": "tests/browser/strict-form.spec.mjs: sideways scroll, control within column"
+        },
+        {
+          "id": "FS-R3",
+          "kind": "rendered",
+          "statement": "Source order, reading order and focus order are the same.",
+          "enforcedBy": "tests/browser/strict-form.spec.mjs: tab order against source order"
+        },
+        {
+          "id": "FS-R4",
+          "kind": "rendered",
+          "statement": "The primary action is distinguishable from the secondary without colour alone.",
+          "enforcedBy": "not yet enforced"
+        }
+      ],
+      "qualification": null,
+      "requalifyWhen": [
+        "this contract changes",
+        "Forma\u0027s major version changes",
+        "a component named in the root or regions changes its markup"
+      ]
     }
   ]
 }

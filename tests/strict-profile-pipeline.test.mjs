@@ -9,7 +9,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { root, registry, forma, dll, LIBRARY, SOURCE, sha, STRICT, workspace, run, compile, replace, refused } from "./strict-profile.shared.mjs";
+import { root, registry, forma, dll, LIBRARY, SOURCE, sha, STRICT, workspace, run, compile, replace, refused, BASE_SVG } from "./strict-profile.shared.mjs";
 
 // Found by the fourth independent trial of 2026-12-22, on a frozen tool. The manifest sits in the directory it
 // describes and is not signed; verify took its lists as the authority on what belonged there, so a page added
@@ -90,20 +90,26 @@ test("links, image addresses and invocation attributes are judged as a browser t
 });
 
 // Fifth round, pipeline trial: the build carried, and verify vouched for, any file named as an image.
-test("the build carries images only: an image's name, an image's content, and nothing active in an SVG", () => {
+// Since 2026-12-23 the compiler does not read an SVG at all: it carries one only if the policy approves its bytes.
+test("the build carries images only: a raster image by its content, an SVG by the policy's approval", () => {
   const svg = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1">${body}</svg>`;
-  const shown = (name, content) => ({ source: replace('src="lock.svg"', `src="${name}"`)(SOURCE), extra: { [name]: content } });
+  const shown = (name, content, approved = []) => ({ source: replace('src="lock.svg"', `src="${name}"`)(SOURCE), extra: { [name]: content }, approved });
   assert.deepEqual(refused([
     ["a script named as an image", "FORMA-P047", /is not a PNG, JPEG/, shown("evil.js", "alert(1)")],
     ["a style sheet named as an image", "FORMA-P047", /is not a PNG, JPEG/, shown("evil.css", "p{}")],
     ["a file with no extension", "FORMA-P047", /is not a PNG, JPEG/, shown("evil", "x")],
-    ["an SVG with a script", "FORMA-P047", /holds <script/, shown("evil.svg", svg("<script>alert(1)</script>"))],
-    ["an SVG with a handler", "FORMA-P047", /an event handler/, shown("evil.svg", svg('<rect onload="alert(1)"/>'))],
-    ["an SVG that fetches", "FORMA-P047", /a reference to another file/, shown("evil.svg", svg('<image href="https://example.org/x.png"/>'))],
-    ["an SVG with foreign content", "FORMA-P047", /foreignobject/i, shown("evil.svg", svg("<foreignObject><p>x</p></foreignObject>"))],
+    ["an SVG nobody approved", "FORMA-P047", /the policy does not approve/, shown("plain.svg", svg("<rect/>"))],
+    ["an approved SVG with one byte changed", "FORMA-P047", /the policy does not approve/, { ...shown("ok.svg", svg("<rect/>"), ["ok.svg"]), extra: { "ok.svg": svg("<rect />") }, approved: [] }],
     ["a text file named .png", "FORMA-P047", /does not hold the kind of image/, shown("fake.png", "<html>")]
   ]), []);
-  assert.equal(compile(shown("ok.svg", svg('<defs><linearGradient id="g"/></defs><rect fill="url(#g)"/><use href="#g"/>'))).code, 0);
+  // Approved, it is carried as it is: the compiler writes the owner's bytes, not its own reading of them.
+  const drawing = svg('<!-- kept --><defs><linearGradient id="g"/></defs><rect fill="url(#g)"/>');
+  const built = compile(shown("ok.svg", drawing, ["ok.svg"]));
+  assert.equal(built.code, 0, built.text);
+  assert.equal(readFileSync(path.join(built.dir, "out/ok.svg"), "utf8"), drawing);
+  assert.equal(run(built.dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict").code, 0);
+  writeFileSync(path.join(built.dir, "out/ok.svg"), svg("<script>1</script>"));
+  assert.ok(run(built.dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict").ids.includes("FORMA-P042"));
 });
 
 // Fifth round, logic trial: where the fourth round's fixes stopped short.
@@ -141,7 +147,7 @@ test("the fourth round's rules hold in values, parameters and addresses as a bro
 
 // Sixth round, pipeline trial: a backslash is a separator on one platform and a letter of a name on another.
 test("a file whose name differs from a carried one by a backslash is not accounted for, and a pipe is not an image", () => {
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>';
+  const svg = BASE_SVG;
   const built = compile({ source: replace('src="lock.svg"', 'src="sub/a.svg"')(SOURCE), extra: {} });
   // The helper writes flat files; build the subdirectory case by hand.
   mkdirSync(path.join(built.dir, "sub"), { recursive: true });
@@ -227,68 +233,6 @@ test("a reference is decoded only as every browser decodes it, and an ordinary a
   assert.match(page(inSection("<p>a\r&#10;b</p>")), /<p>a\n\nb<\/p>/);
 });
 
-// Sixth round, image trial: the SVG rule searched text for a list of active things and was passed ten ways.
-// An SVG is now parsed, and only static drawing in UTF-8 is carried.
-test("a carried SVG is static drawing and nothing else, however the rest is spelled", () => {
-  const ns = 'xmlns="http://www.w3.org/2000/svg"';
-  const withImage = (name, body) => ({ source: replace('src="lock.svg"', `src="${name}"`)(SOURCE), extra: { [name]: body } });
-  const svg = body => withImage("drawn.svg", body);
-  assert.deepEqual(refused([
-    ["a script under a namespace prefix", "FORMA-P047", /<script>/, svg(`<svg ${ns} xmlns:s="http://www.w3.org/2000/svg"><s:script>alert(1)</s:script></svg>`)],
-    ["another encoding", "FORMA-P047", /<script>/, withImage("drawn.svg", Buffer.from(`\uFEFF<svg ${ns}><script>alert(1)</script></svg>`, "utf16le"))],
-    ["a page named as an SVG", "FORMA-P047", /outermost element/, svg(`<html xmlns="http://www.w3.org/1999/xhtml"><body><form action="https://example.org/"><input name="p"/></form><!-- <svg --></body></html>`)],
-    ["an escaped import", "FORMA-P047", /style sheet beyond plain rules/, svg(`<svg ${ns}><style>@\\69mport "https://example.org/x.css";</style></svg>`)],
-    ["an import split by a comment", "FORMA-P047", /style sheet beyond plain rules/, svg(`<svg ${ns}><style>@im<!-- -->port "https://example.org/x.css";</style></svg>`)],
-    ["an import split by an element", "FORMA-P047", /./, svg(`<svg ${ns}><style>@imp<desc>x</desc>ort "https://example.org/x";</style></svg>`)],
-    ["url spelled with a reference", "FORMA-P047", /./, svg(`<svg ${ns}><rect style="fill:ur&#108;(https://example.org/x)"/></svg>`)],
-    ["image-set", "FORMA-P047", /./, svg(`<svg ${ns}><style>rect{background:image-set("https://example.org/x" 1x)}</style></svg>`)],
-    ["animation", "FORMA-P047", /not static drawing/, svg(`<svg ${ns}><rect><set attributeName="href" to="x"/></rect></svg>`)],
-    ["a link out of the image", "FORMA-P047", /reference to another file/, svg(`<svg ${ns}><a href="https://example.org/"><rect/></a></svg>`)],
-    ["two addresses on one element", "FORMA-P047", /two addresses/, svg(`<svg ${ns} xmlns:xlink="http://www.w3.org/1999/xlink"><g id="a"/><use xlink:href="#a" href="#a"/></svg>`)],
-    ["an id a browser would look up differently", "FORMA-P047", /not plain/, svg(`<svg ${ns}><g id="#a0"/></svg>`)],
-    ["shapes that multiply", "FORMA-P047", /100,000 shapes/, svg(`<svg ${ns}><g id="a0"><rect/></g>${Array.from({ length: 9 }, (_, i) => `<g id="a${i + 1}">${`<use href="#a${i}"/>`.repeat(10)}</g>`).join("")}<use href="#a9"/></svg>`)],
-    ["markers that multiply", "FORMA-P047", /100,000 shapes/, svg(`<svg ${ns}><marker id="m0"><rect/></marker>${Array.from({ length: 9 }, (_, i) => `<marker id="m${i + 1}">${`<path marker-start="url(#m${i})"/>`.repeat(10)}</marker>`).join("")}<path marker-start="url(#m9)"/></svg>`)],
-    ["a marker inside a marker", "FORMA-P047", /100,000 shapes/, svg(`<svg ${ns}><marker id="m0"><rect/></marker><marker id="m1"><path d="M0 0 L1 1 L2 2" marker-mid="url(#m0)"/></marker><path d="M0 0 L1 1 L2 2" marker-mid="url(#m1)"/></svg>`)],
-    // Eighth round.
-    ["a fetch hidden between two strings that look like a comment", "FORMA-P047", /./, svg(`<svg ${ns}><style>svg{font-family:'/*';background:url(http://example.org/x);font-variant:'*/'}</style></svg>`)],
-    ["a path hidden in a comment inside url()", "FORMA-P047", /./, svg(`<svg ${ns}><rect id="a"/><style>svg{background:url(/*/../../../x.png*/#a)}</style></svg>`)],
-    ["a marker inside a marker by way of a style sheet", "FORMA-P047", /style sheet/, svg(`<svg ${ns}><style>.c1{marker-mid:url(#m1)}.c0{marker-mid:url(#m0)}</style><marker id="m0"><rect/></marker><marker id="m1"><path class="c0" d="M0 0 L1 1 L2 2"/></marker><path class="c1" d="M0 0 L1 1 L2 2"/></svg>`)],
-    ["forty convolutions over six hundred shapes", "FORMA-P047", /100,000 shapes/, svg(`<svg ${ns}><filter id="f">${'<feConvolveMatrix order="9" kernelMatrix="1"/>'.repeat(40)}</filter>${'<rect filter="url(#f)"/>'.repeat(600)}</svg>`)],
-    ["a hundred million octaves", "FORMA-P047", /octaves/, svg(`<svg ${ns}><filter id="f"><feTurbulence numOctaves="100000000"/></filter><rect filter="url(#f)"/></svg>`)],
-    // Ninth round.
-    ["a filter primitive under another letter case", "FORMA-P047", /feIMAGE/, svg(`<svg ${ns}><filter id="f"><feIMAGE href="#a"/></filter><rect id="a"/></svg>`)],
-    ["a reference made from a style sheet", "FORMA-P047", /style sheet/, svg(`<svg ${ns}><style>:last-child{marker-mid:url(#m)}</style><marker id="m"><rect/></marker><path d="M0 0h1"/></svg>`)],
-    ["a marker named on a group", "FORMA-P047", /marker named on <g>/, svg(`<svg ${ns}><marker id="m"><rect/></marker><g marker-mid="url(#m)"><path d="M0 0h1"/></g></svg>`)],
-    ["vertices written without spaces", "FORMA-P047", /100,000 shapes/, svg(`<svg ${ns}><marker id="m">${"<rect/>".repeat(40)}</marker><path marker-mid="url(#m)" d="M0 0h${".1".repeat(3000)}"/></svg>`)],
-    ["filtered groups inside filtered groups", "FORMA-P047", /filtered groups/, svg(`<svg ${ns}><filter id="f"><feGaussianBlur stdDeviation="2"/></filter><g filter="url(#f)"><g filter="url(#f)"><rect/></g></g></svg>`)],
-    ["a filter of a thousand steps", "FORMA-P047", /100,000 shapes/, svg(`<svg ${ns}><filter id="f">${'<feGaussianBlur stdDeviation="2"/>'.repeat(990)}</filter><rect filter="url(#f)"/></svg>`)],
-    ["a convolution order with an exponent", "FORMA-P047", /order/, svg(`<svg ${ns}><filter id="f"><feConvolveMatrix order="9e1" kernelMatrix="1"/></filter><rect filter="url(#f)"/></svg>`)],
-    ["declarations before the drawing", "FORMA-P047", /declarations/, svg(`<!DOCTYPE svg [<!ATTLIST rect fill CDATA "#00aa00">]><svg ${ns}><rect/></svg>`)],
-    ["a style sheet instruction", "FORMA-P047", /declarations or a style sheet instruction/, svg(`<?xml-stylesheet href="data:text/css,rect{fill:red}"?><svg ${ns}><rect/></svg>`)],
-    ["a titled style sheet", "FORMA-P047", /titled style sheet/, svg(`<svg ${ns}><style title="night">rect{fill:red}</style><rect/></svg>`)],
-    ["a chain of references too long to follow", "FORMA-P047", /./, svg(`<svg ${ns}>${Array.from({ length: 13000 }, (_, i) => `<g id="g${i}" fill="url(#g${i + 1})"/>`).join("")}</svg>`)],
-    ["a condition the compiler cannot judge", "FORMA-P047", /condition/, svg(`<svg ${ns}><g requiredExtensions="http://example.org/x"><rect/></g></svg>`)],
-    ["an AVIF that opens with markup", "FORMA-P047", /kind of image/, withImage("x.avif", "<h1>ftyp</h1><script>alert(1)</script>")],
-    ["a JPEG by two bytes only", "FORMA-P047", /kind of image/, withImage("x.jpg", Buffer.from([0xff, 0xd8, 0x23, 0x21, 0x2f]))]
-  ]), []);
-  // What the author's file says in ways only some parser reads is not carried at all: the image in the
-  // output is the compiler's own writing of the drawing.
-  const carried = body => { const built = compile(svg(body)); assert.equal(built.code, 0, built.text); return readFileSync(path.join(built.dir, "out/drawn.svg"), "utf8"); };
-  const hidden = carried(`<!-- note --><?xpacket begin?><!DOCTYPE svg SYSTEM "a>b"><svg ${ns} xmlns:h="http://www.w3.org/1999/xhtml" xmlns:u="urn:x" data-name="Image (1)"><u:script>alert(1)</u:script><script xmlns="urn:x">alert(1)</script><h:meta http-equiv="refresh" content="0;url=https://example.org/"/><a href="#x" ping="https://example.org/" target="_blank"><rect id="x" width="1" height="1"/></a></svg>`);
-  // What decides whether and how a shape is drawn is kept, not dropped (eighth round).
-  assert.equal(carried(`<svg ${ns}><g systemLanguage="zz"><rect/></g><mask id="m" mask-type="alpha"/><text xml:space="preserve">a  b</text><style media="print">rect{fill:red}</style></svg>`),
-    `<svg ${ns}><g systemLanguage="zz"><rect /></g><mask id="m" mask-type="alpha" /><text xml:space="preserve">a  b</text><style media="print">rect{fill:red}</style></svg>\n`);
-  assert.equal(hidden, `<svg ${ns}><a href="#x"><rect id="x" width="1" height="1" /></a></svg>\n`);
-  // An ordinary export: a doctype, metadata from another vocabulary, gradients, quoted url(#…), text that
-  // only mentions scripts and handlers, an embedded raster.
-  const ordinary = `<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg ${ns} xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" viewBox="0 0 10 10"><title>the only = sign; javascript: a history</title>
-<metadata><dc:settings>x</dc:settings></metadata><!-- <script> --><defs><linearGradient id="g"><stop offset="0"/></linearGradient><filter id="f"><feGaussianBlur stdDeviation="1"/></filter></defs>
-<style>rect{fill:url("#g") !important}</style><rect width="10" height="10" style="filter:url( #f )"/><use xlink:href="#g"/>
-<image href="data:image/png;base64,iVBORw0KGgo/onAA=="/></svg>`;
-  const built = compile(svg(ordinary));
-  assert.equal(built.code, 0, built.text);
-});
 
 test("a pipeline that reads the exit code never sees success for a build that was not verified", () => {
   const built = compile();

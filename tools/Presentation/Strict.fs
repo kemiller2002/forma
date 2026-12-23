@@ -21,6 +21,8 @@ let private subheadings = set [ "h3"; "h4"; "h5"; "h6" ]
 let private table = set [ "table"; "caption"; "thead"; "tbody"; "tfoot"; "tr"; "th"; "td" ]
 /// The rows of a table whose <table> the composition supplies, so that it can bound and label it.
 let private rows = set [ "thead"; "tbody"; "tfoot"; "tr"; "th"; "td" ]
+/// The choices of a <select> the composition supplies, labels and bounds. A choice is a value and its words.
+let private options = set [ "option" ]
 
 /// Slot grammars a composition may declare on <slot content="...">, and the native elements each admits.
 let grammars : Map<string, Set<string>> =
@@ -29,11 +31,14 @@ let grammars : Map<string, Set<string>> =
           "subheadings", subheadings
           "table", table
           "rows", rows
+          "options", options
           "components", Set.empty ]
 
 /// Elements whose children are phrasing only, whatever the slot admits.
 /// A table cell is one of them: a data table holds words, so it cannot be turned into a layout grid.
 let private phrasingParents = Set.unionMany [ text; subheadings; set [ "p"; "dt"; "caption"; "pre"; "td"; "th" ] ]
+/// Elements that hold words and no element at all: a browser drops any tag written inside an <option>.
+let private wordsOnly = set [ "option" ]
 
 let private globalAttributes = set [ "id"; "lang"; "dir"; "title" ]
 let private elementAttributes =
@@ -43,7 +48,8 @@ let private elementAttributes =
           "blockquote", set [ "cite" ]
           "ol", set [ "start"; "reversed" ]
           "th", set [ "scope"; "colspan"; "rowspan" ]
-          "td", set [ "colspan"; "rowspan" ] ]
+          "td", set [ "colspan"; "rowspan" ]
+          "option", set [ "value"; "selected" ] ]
 
 /// What an invocation may carry beyond its declared parameters: an id and accessibility attributes, and
 /// only the bindings its composition says it accepts. A binding turns an element into a control, so a
@@ -145,6 +151,8 @@ let rec private judge (library: Library) (grammar: Grammar option) (path: string
     | Text _ ->
         (match grammar with
          | Some g when g.Only.IsNone && (g.Tokens.Contains "text" || g.Tokens.Contains "prose") -> []
+         // An element that holds words and no element (an <option>).
+         | Some g when g.Only = Some Set.empty && g.Tokens.Contains "text" -> []
          | _ ->
              [ report "FORMA-S001" parent path (sprintf "Loose text is not allowed %s." where) "Put the words in a composition parameter or in a slot that takes prose." ])
     | Element e when (path.Split " > ").Length > deepest ->
@@ -201,6 +209,7 @@ let rec private judge (library: Library) (grammar: Grammar option) (path: string
                 let inner =
                     match Map.tryFind e.Tag structure with
                     | Some kids -> { g with Only = Some kids }
+                    | None when wordsOnly.Contains e.Tag -> { g with Tokens = set [ "text" ]; Only = Some Set.empty }
                     | None when phrasingParents.Contains e.Tag -> phrasingOnly g
                     | None -> { g with Only = None }
                 let inner = { inner with InLink = g.InLink || e.Tag = "a" }
@@ -277,8 +286,14 @@ let addressFindings (file: string) (expanded: Node list) : Diagnostic list =
     expanded
     |> List.collect (function Element e -> e :: descendants e | _ -> [])
     |> List.collect (fun e ->
-        (e.Attrs |> List.choose (fun (n, v) -> match n, v with | ("href" | "src" | "cite"), Some v -> addressFault (n = "src") v |> Option.map (fun why -> n, v, why) | _ -> None)
-         |> List.map (fun (n, v, why) -> finding "FORMA-P008" Error e.Origin e.Tag profile (sprintf "The address in %s=\"%s\" %s." n v why) (if n = "src" then "Name an image file beside the page source, or write https://host/path." else "Write the address plainly: https://host/path, a relative path, #id, mailto: or tel:.")))
+        (e.Attrs |> List.choose (fun (n, v) ->
+            match n, v with
+            | ("href" | "src" | "cite"), Some v -> addressFault (n = "src") v |> Option.map (fun why -> n, v, why)
+            // Where a form sends what was typed: a page of the site or a plain https address, never mail,
+            // a telephone number, http or the page itself by fragment.
+            | ("action" | "formaction"), Some v -> (if (decoded v).Contains ':' && not ((decoded v).StartsWith("https://", StringComparison.OrdinalIgnoreCase)) then Some "is where a form sends what was typed, which must be a page of this site or a plain https address" else addressFault true v |> Option.map (fun why -> why.Replace("no image to carry or show", "nowhere to send the form").Replace("so no browser can show it as an image", "so a form cannot be sent there"))) |> Option.map (fun why -> n, v, why)
+            | _ -> None)
+         |> List.map (fun (n, v, why) -> finding "FORMA-P008" Error e.Origin e.Tag profile (sprintf "The address in %s=\"%s\" %s." n v why) (if n = "action" || n = "formaction" then "Name a page of this site by a relative path, or write https://host/path." elif n = "src" then "Name an image file beside the page source, or write https://host/path." else "Write the address plainly: https://host/path, a relative path, #id, mailto: or tel:.")))
         @ (match attr "id" e with
            | Some id when id.Contains ":~:" -> [ finding "FORMA-P022" Error e.Origin e.Tag profile (sprintf "id '%s' holds ':~:', where a browser cuts a fragment." id) "Use a plain id." ]
            // An id is something a link can name: one the address grammar refuses could be written and never reached.

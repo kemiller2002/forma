@@ -36,6 +36,9 @@ type Policy =
       Profile: string
       /// Composition libraries a strict build may use, each pinned by digest (FCR-R128).
       Libraries: Asset list
+      /// SHA-256 digests of the SVG files the policy's owner approves ("images": [{ "href", "sha256" }]).
+      /// The compiler does not read an SVG; it carries one only if its bytes are these.
+      ApprovedImages: Set<string>
       View: ViewContract option }
 
 let private str = Json.str
@@ -79,4 +82,5 @@ let load (path: string) : Policy =
             pinned, (if File.Exists file && Registry.sha256File file = pinned.Sha256 then Some(Extension.load file) else None))
       Profile = str json.["profile"]
       Libraries = items json.["libraries"] |> List.map (fun l -> let pinned = asset l in { pinned with Href = Path.Combine(directory, pinned.Href) })
+      ApprovedImages = items json.["images"] |> List.map (fun i -> (asset i).Sha256.ToLowerInvariant()) |> List.filter ((<>) "") |> Set.ofList
       View = (match str json.["viewContract"] with | "" -> None | relative -> Some(loadView (Path.Combine(directory, relative)))) }

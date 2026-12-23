@@ -1,0 +1,27 @@
+{
+  "schema": "forma.presentation-policy/1",
+  "profile": "forma-strict-source/1",
+  "registry": {
+    "forma": "2.0.0",
+    "sha256": "8f7a592f6bbb5f0ad605ae187dc9ce31f95218c0d31acdaf29d275afe2dd414d"
+  },
+  "libraries": [
+    {
+      "href": "../../../compositions/form-sectioned.forma",
+      "sha256": "6db2cff4e5d72f8dfb7b29ca3002f18e3c9f10658301ba6d0577d02042baa911"
+    }
+  ],
+  "images": [],
+  "stylesheets": [
+    {
+      "href": "../../../../dist/all.css",
+      "sha256": "8f4954d85dd9568885af1b60dc3b6466c83061e0fcb549936ba0fdecd1aec177"
+    },
+    {
+      "href": "../../../../dist/brands/example-harbor.css",
+      "sha256": "723899f7c0c4ea846bf0b457b7e0326e25dab4749784561bd1db536c2761525e"
+    }
+  ],
+  "scripts": [],
+  "exceptions": []
+}

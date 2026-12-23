@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { SOURCE, compile, dll, refused, registry, replace, run } from "./strict-profile.shared.mjs";
+import { BASE_SVG, SOURCE, compile, dll, refused, registry, replace, run } from "./strict-profile.shared.mjs";
 
 const verify = (dir, ...args) => run(dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict", ...args);
 const raw = (dir, ...args) => spawnSync("dotnet", [dll, ...args, "--registry", registry, "--policy", "policy.json"], { cwd: dir, encoding: "utf8" });
@@ -74,7 +74,7 @@ test("an image has one name, and a build can be made again into the same place",
   ]), []);
   const dir = built();
   mkdirSync(path.join(dir, "sub"));
-  writeFileSync(path.join(dir, "sub/a.svg"), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+  writeFileSync(path.join(dir, "sub/a.svg"), BASE_SVG);
   writeFileSync(path.join(dir, "index.forma"), replace('src="lock.svg"', 'src="sub/a.svg"')(SOURCE));
   const again = [1, 2].map(() => run(dir, "compile", "index.forma", "--out", "out").code);
   assert.deepEqual([...again, verify(dir).code], [0, 0, 0]);

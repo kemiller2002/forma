@@ -1,0 +1,53 @@
+<composition name="form-sectioned" version="1.0.0" params="title action summary? lang? description? brand? theme?">
+<html lang="{lang}" data-forma-brand="{brand}" data-forma-theme="{theme}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{description}" when="description">
+<title>{title}</title>
+<policy-stylesheets></policy-stylesheets>
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1>{title}</h1><p when="summary">{summary}</p></header>
+<form class="forma-form forma-stack" method="post" action="{action}">
+<slot content="components" allow="form-section form-actions"></slot>
+</form>
+</div>
+</div>
+</main>
+</body>
+</html>
+</composition>
+
+<composition name="form-section" version="1.0.0" params="id heading">
+<section class="forma-stack" aria-labelledby="{id}"><h2 id="{id}">{heading}</h2>
+<slot content="components" allow="form-field form-select form-checkbox"></slot>
+</section>
+</composition>
+
+<composition name="form-field" version="1.0.0" params="id label name type:text|email|tel|url|password|number|date|search? description? autocomplete:name|given-name|family-name|email|tel|username|current-password|new-password|organization|street-address|postal-code|country-name|off? value? required:flag">
+<div class="forma-field"><label class="forma-field__label" for="{id}">{label}</label><span class="forma-field__description" id="{id}-description" when="description">{description}</span><input type="{type}" id="{id}" name="{name}" value="{value}" autocomplete="{autocomplete}" required="{required}" aria-describedby="{id}-description" when-aria-describedby="description"></div>
+</composition>
+
+<composition name="form-select" version="1.0.0" params="id label name description? required:flag">
+<div class="forma-field"><label class="forma-field__label" for="{id}">{label}</label><span class="forma-field__description" id="{id}-description" when="description">{description}</span><span class="forma-select"><select class="forma-select__input" id="{id}" name="{name}" required="{required}" aria-describedby="{id}-description" when-aria-describedby="description"><slot content="options"></slot></select><span class="forma-select__indicator" aria-hidden="true"></span></span></div>
+</composition>
+
+<composition name="form-checkbox" version="1.0.0" params="id label name value? description? checked:flag">
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="{id}" name="{name}" value="{value}" checked="{checked}" aria-labelledby="{id}-label" aria-describedby="{id}-description" when-aria-describedby="description"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="{id}-label">{label}</span><span class="forma-checkbox__description" id="{id}-description" when="description">{description}</span></span></label>
+</composition>
+
+<composition name="form-actions" version="1.0.0" params="">
+<div class="forma-actions"><slot content="components" allow="form-submit form-cancel"></slot></div>
+</composition>
+
+<composition name="form-submit" version="1.0.0" params="label">
+<button type="submit" data-forma-variant="primary">{label}</button>
+</composition>
+
+<composition name="form-cancel" version="1.0.0" params="label href">
+<a class="forma-button" href="{href}">{label}</a>
+</composition>

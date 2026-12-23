@@ -22,7 +22,8 @@ A consumer's policy claims the profile and pins its libraries:
   "schema": "forma.presentation-policy/1",
   "profile": "forma-strict-source/1",
   "registry": { "forma": "2.0.0", "sha256": "…" },
-  "libraries": [ { "href": "compositions/editorial-narrative.forma", "sha256": "…" } ]
+  "libraries": [ { "href": "compositions/editorial-narrative.forma", "sha256": "…" } ],
+  "images": [ { "href": "source/lock.svg", "sha256": "…" } ]
 }
 ```
 
@@ -63,6 +64,12 @@ A `components` slot can list the compositions it takes (`<slot content="componen
 
 A strict page is exactly one top-level composition, the layout. Nothing may stand beside it.
 
+`options` admits `<option>` (with `value` and `selected`), which holds words and no element. A composition that supplies the `<select>` declares it.
+
+### Parameters
+
+A composition declares what each parameter may be: `name` (required), `name?` (optional), `name:a|b|c` (one of a list; add `?` for optional) and `name:flag` (there or not, written bare; an attribute that is wholly `{flag}` is written bare or left out). A value outside the list, or a value on a flag, is FORMA-C011. An attribute `when-<attribute>="param"` keeps that attribute only when the parameter is given.
+
 ## Rules
 
 | Rule | Refuses |
@@ -80,7 +87,7 @@ A strict page is exactly one top-level composition, the layout. Nothing may stan
 
 Text is written with `<` as `&lt;`, and a declaration (`<!…>`, `<?…>`) is refused. An id is plain: not empty, with no white space or character reference (FORMA-P022).
 
-An image address with no scheme names a file beside the page: a plain file name, not a link, a page or a manifest. The file is a PNG, JPEG, GIF, WebP, AVIF or SVG image by its name and its content, and an SVG holds no script, handler, foreign content, animation or reference outside itself. Under the strict profile `verify` refuses any file in the output that the build did not write or carry and the policy does not pin (FORMA-P043).
+An image address with no scheme names a file beside the page: a plain file name, not a link, a page or a manifest. The file is a PNG, JPEG, GIF, WebP or AVIF image by its name and its content, or an SVG whose exact bytes the policy approves under `"images"` (a list of `{ "href", "sha256" }`). The compiler does not read an SVG and carries an approved one as it is. A form's `action` is a page of the site or a plain `https` address (FORMA-P008). Under the strict profile `verify` refuses any file in the output that the build did not write or carry and the policy does not pin (FORMA-P043).
 
 The build carries each local image a page shows into the output and records its digest; `verify` refuses a carried image that is missing or changed (FORMA-P042). A link's scheme is judged as a browser reads it: character references are decoded and tabs, newlines and controls dropped before the scheme is read (FORMA-P008).
 
@@ -109,25 +116,38 @@ Its first run found a difference no trial had reported as a bypass: 30 of 240 ac
 
 **Rendered, 2026-12-22** (`tests/browser/strict-editorial.spec.mjs`). Two strict pages, the default brand and a second brand with long words, a long link, Greek text, a four-column table and preformatted lines, are loaded as built with Forma's stylesheets and held to the family's rendered invariants at 320, 390, 768 and 1280px: one claim, one title, no sideways scroll, a column within 65 characters, regions in source order, media inside the column with its caption below, no escaped, clipped or split text, every image loaded, focus order equal to source order, no axe violation; and at 200% text with contrast in Chromium. The first run failed on three defects, each fixed in Forma's library or compiler, not in the page.
 
+## Scope: a deliberately limited first capability
+
+Owner direction of 2026-12-23. The strict profile is to be a small thing that holds, not a judge of everything a browser can be given:
+
+- governed, reusable components (compositions from an approved library);
+- strict layout contracts;
+- supported semantic content (the slot grammars);
+- ordinary raster images;
+- approved SVG assets, not unrestricted SVG authoring;
+- application behaviour only through the established application interfaces.
+
+**What changed for SVG.** Rounds five to nine tried to say which SVG files are safe and quick to draw. Each round ended with a file a browser took differently from the compiler, because the question is the browser's renderer. That inspector is removed. An SVG is now carried only if the policy lists its SHA-256, and what an approved file holds is its approver's to answer for. The trial records of the removed inspector stand as history (`ROUND-5.md` to `ROUND-9.md`); their SVG findings no longer describe the tool.
+
+**What approval does not do.** It does not make a drawing safe. An approved SVG is carried byte for byte, script and all if it has one; a browser runs no script in an SVG shown by `<img>`, but does if the file is opened by its own address. Approve drawings the way stylesheets are approved.
+
 ## What this does not do
 
 - It does not detect that a page looks like a component. It enforces a grammar of structure and origin.
 - It is not an HTML sanitizer.
 - Nine rounds of independent trials have been run. Thirty-one of thirty-three trials found a defect, and no round on a frozen tool has come back clean. The profile is not qualified. Records: `experiments/strict/trials-2026-12-22/ROUND-1.md` to `ROUND-9.md`.
-- **A carried SVG is not proved quick to draw.** The compiler bounds the multipliers it knows (references, markers, patterns, filters). In the ninth round two accepted files still stalled a browser, by dash patterns and glyph counts that only geometry could bound.
-- Since the ninth round: the whole expanded page is checked for what a browser would re-nest (a link in a link, a block in a paragraph, a row group in a row group), wherever a library placed a slot; inline `<svg>` and `<math>` are refused; a page is at most 256 elements deep and 200,000 elements in all; a slot is placed once in a composition. In a carried SVG a style sheet may name a gradient and nothing else, a marker is named on the shape that carries it, a filtered group may not hold another, and a document type with its own declarations is refused. A strict build replaces a directory only if its own manifest lists every entry in it.
+- Since the ninth round: the whole expanded page is checked for what a browser would re-nest (a link in a link, a block in a paragraph, a row group in a row group), wherever a library placed a slot; inline `<svg>` and `<math>` are refused; a page is at most 256 elements deep and 200,000 elements in all; a slot is placed once in a composition. A strict build replaces a directory only if its own manifest lists every entry in it.
 - Since the eighth round: a host is ASCII letters, digits and hyphens, so a host in another script cannot be written, in its own letters or as `xn--`; an id holds only what a link may hold; an image address is relative or `https`; a path from the site's root (`/about`) is refused. Sources, libraries and policies are UTF-8 and at most 32 MB. No element may be written self-closing, and a list item is closed before the next opens. A style sheet in a carried SVG may hold no comment. A strict build replaces only a directory that holds a build manifest and none of its own inputs.
-- A carried SVG is not the author's file: the compiler writes the drawing it read, and leaves out comments, metadata, the DOCTYPE and anything not on its lists.
 - An address is a fragment, a relative path, `http(s)://` with a named host, `mailto:` or `tel:`, with no space or invisible character; an IP-address host is refused.
 - Every element is closed by its own end tag, HTML's optional ones included.
 - Verify must run in the directory compile ran in, and the manifest must be exactly the one the build wrote.
 - Verification reads each output file once. Run it on an immutable copy of the output and deploy that copy; a file rewritten while verify runs can pass.
-- Refused in an SVG: links out of the image, `<foreignObject>`, animation, embedded fonts and internal DTD subsets are refused, though common in exported files.
 - Malformed markup is refused, not repaired: a stray end tag, a native element written as self-closing, or an end tag across an open element.
 - The build manifest is not signed. Verification no longer trusts its lists, but it trusts the sources the manifest names: someone who can change both a source and the manifest between build and verification is rebuilding, not tampering, and is held only to the strict rules.
 - The contract says figures stand between sections; the checker does not enforce that.
 - The differential corpus is 240 pages from one seed and one library. It finds differences of the kinds its fragments can express; it is not a proof. It compares parsing, not what scripts, styles or user agents do afterwards.
-- One library, six compositions. Sectioned forms, navigation and application patterns have none.
+- Two libraries: the editorial narrative (six compositions) and the sectioned form (eight). Navigation and application patterns have none.
+- A form built from the form library is sent by the browser (`method="post"` to an address the page gives). Nothing binds it to an application through Limen yet.
 - Library approval is a digest in the policy. There is no approver, expiry or revocation record for a library yet, as presentation extensions have.
 - A link or image may point at any `https` host; the policy restricts schemes, not origins.
 - No consumer build, CI gate or Studio export uses it (FCR-R129, R131, R132).

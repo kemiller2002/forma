@@ -3,12 +3,22 @@
   "profile": "forma-strict-source/1",
   "registry": {
     "forma": "2.0.0",
-    "sha256": "8d5997b8f093e2fe1d3bbeeb8a1e845246a41cd624e4bcd9cbcba6aceff3762d"
+    "sha256": "8f7a592f6bbb5f0ad605ae187dc9ce31f95218c0d31acdaf29d275afe2dd414d"
   },
   "libraries": [
     {
       "href": "../../../compositions/editorial-narrative.forma",
       "sha256": "624cacf2ab3d6a98eeab353e5661f3c6a02205bbe3977b2c4a15ee115f85ee10"
+    }
+  ],
+  "images": [
+    {
+      "href": "source/depth.svg",
+      "sha256": "2530f2f1ba1a435a23ebbb3b86668a83a36cfea45b59d97592ec605300865aa4"
+    },
+    {
+      "href": "source/lock.svg",
+      "sha256": "ab46c32edbe17024aa5ee3f06721daa4eb4faeb9730f47e2f469b7bc9df6499e"
     }
   ],
   "stylesheets": [

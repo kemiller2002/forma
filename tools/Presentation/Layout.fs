@@ -19,7 +19,10 @@ type Region =
       Position: string
       Contains: Count list
       /// The heading tag the region must open with, or "".
-      FirstHeading: string }
+      FirstHeading: string
+      /// Regions of the region itself: what its direct children must be. Empty where the contract does not say.
+      Regions: Region list
+      RefuseOtherChildren: bool }
 
 type Ownership = { Element: string; RequiresChild: string; RequiresParent: string }
 
@@ -43,22 +46,24 @@ let private flag (node: JsonNode | null) = match node with | null -> false | n -
 let private at (name: string) (node: JsonNode | null) : JsonNode | null = match node with | null -> null | n -> n.[name]
 let private tags (node: JsonNode | null) = Json.items node |> List.map str
 
+let rec private region (r: JsonNode) : Region =
+    { Name = str r.["name"]
+      Elements = tags r.["elements"] |> Set.ofList
+      Min = integer r.["min"] |> Option.defaultValue 0
+      Max = integer r.["max"]
+      Position = str r.["position"]
+      Contains = Json.items r.["contains"] |> List.map (fun c -> { Element = str c.["element"]; Min = integer c.["min"] |> Option.defaultValue 0; Max = integer c.["max"] })
+      FirstHeading = str r.["firstHeading"]
+      Regions = Json.items r.["regions"] |> List.map region
+      RefuseOtherChildren = str r.["otherChildren"] = "refuse" }
+
 let parse (json: JsonNode) : Contract =
     { Id = str json.["id"]
       Version = str json.["version"]
       Status = str json.["status"]
       RootElements = tags (at "elements" json.["root"]) |> Set.ofList
       RootClasses = tags (at "classes" json.["root"])
-      Regions =
-        Json.items json.["regions"]
-        |> List.map (fun r ->
-            { Name = str r.["name"]
-              Elements = tags r.["elements"] |> Set.ofList
-              Min = integer r.["min"] |> Option.defaultValue 0
-              Max = integer r.["max"]
-              Position = str r.["position"]
-              Contains = Json.items r.["contains"] |> List.map (fun c -> { Element = str c.["element"]; Min = integer c.["min"] |> Option.defaultValue 0; Max = integer c.["max"] })
-              FirstHeading = str r.["firstHeading"] })
+      Regions = Json.items json.["regions"] |> List.map region
       RefuseOtherChildren = str json.["otherChildren"] = "refuse"
       SingleHeading = str (at "single" json.["headings"])
       NoSkippedLevels = flag (at "noSkippedLevels" json.["headings"])
@@ -77,54 +82,64 @@ let private range (min: int) (max: int option) =
 let private against (contract: Contract) (path: string) (root: Element) : Diagnostic list =
     let subject = sprintf "layout-family/%s@%s" contract.Id contract.Version
     let report id (el: Element) message fix = finding id Error el.Origin path subject message fix
-    let children = childElements root
     let inside = descendants root
-    let regionOf (el: Element) = contract.Regions |> List.tryFind (fun r -> r.Elements.Contains el.Tag)
     let rootShape =
         (if contract.RootElements.Contains root.Tag then []
          else [ report "FORMA-P061" root (sprintf "%s is claimed on <%s>; the contract allows it on %s." contract.Id root.Tag (list contract.RootElements)) "Claim the family on one of those elements." ])
         @ (contract.RootClasses
            |> List.filter (fun c -> not (List.contains c (classes root)))
            |> List.map (fun c -> report "FORMA-P061" root (sprintf "%s needs class '%s' on the claimed element." contract.Id c) (sprintf "Add class '%s'." c)))
-    let cardinality =
-        contract.Regions
-        |> List.collect (fun region ->
-            let found = children |> List.filter (fun c -> region.Elements.Contains c.Tag)
-            let tooFew = found.Length < region.Min
-            let tooMany = region.Max |> Option.exists (fun m -> found.Length > m)
-            (if tooFew || tooMany then
-                [ report "FORMA-P062" (if tooMany then found.[found.Length - 1] else root)
-                      (sprintf "%s has %d '%s' region(s) (%s); the contract asks for %s." contract.Id found.Length region.Name (list region.Elements) (range region.Min region.Max))
-                      (sprintf "Give the document %s '%s' region(s) as direct children of the claimed element." (range region.Min region.Max) region.Name) ]
-             else [])
-            @ (match region.Position, found, children with
-               | "first", first :: _, top :: _ when not (obj.ReferenceEquals(first, top)) ->
-                   [ report "FORMA-P062" first (sprintf "The '%s' region must come first in %s." region.Name contract.Id) "Move it before every other region; source order is reading order." ]
-               | "last", _ :: _, _ :: _ when not (obj.ReferenceEquals(List.last found, List.last children)) ->
-                   [ report "FORMA-P062" (List.last found) (sprintf "The '%s' region must come last in %s." region.Name contract.Id) "Move it after every other region; source order is reading order." ]
-               | _ -> [])
-            @ (found
-               |> List.collect (fun el ->
-                   (region.Contains
-                    |> List.collect (fun need ->
-                        let n = descendants el |> List.filter (fun d -> d.Tag = need.Element) |> List.length
-                        if n < need.Min || (need.Max |> Option.exists (fun m -> n > m)) then
-                            [ report "FORMA-P062" el (sprintf "The '%s' region holds %d <%s>; the contract asks for %s." region.Name n need.Element (range need.Min need.Max)) (sprintf "Give it %s <%s>." (range need.Min need.Max) need.Element) ]
-                        else []))
-                   @ (if region.FirstHeading = "" then []
-                      else
-                          match descendants el |> List.tryFind (fun d -> (headingLevel d.Tag).IsSome) with
-                          | Some h when h.Tag = region.FirstHeading -> []
-                          | Some h -> [ report "FORMA-P064" h (sprintf "A '%s' region opens with <%s>; the contract asks for <%s>." region.Name h.Tag region.FirstHeading) (sprintf "Open the region with <%s>." region.FirstHeading) ]
-                          | None -> [ report "FORMA-P064" el (sprintf "A '%s' region has no heading; the contract asks for <%s>." region.Name region.FirstHeading) (sprintf "Open the region with <%s>." region.FirstHeading) ]))))
-    let strangers =
-        if not contract.RefuseOtherChildren then []
-        else
+    // The regions of one container (the claimed element, or a region that has regions of its own), and then
+    // of each region found in it.
+    let rec within (container: Element) (place: string) (regions: Region list) (refuse: bool) : Diagnostic list =
+        let children = childElements container
+        let regionOf (el: Element) = regions |> List.tryFind (fun r -> r.Elements.Contains el.Tag)
+        let cardinality =
+            regions
+            |> List.collect (fun region ->
+                let found = children |> List.filter (fun c -> region.Elements.Contains c.Tag)
+                let tooFew = found.Length < region.Min
+                let tooMany = region.Max |> Option.exists (fun m -> found.Length > m)
+                (if tooFew || tooMany then
+                    [ report "FORMA-P062" (if tooMany then found.[found.Length - 1] else container)
+                          (sprintf "%s has %d '%s' region(s) (%s); the contract asks for %s." contract.Id found.Length region.Name (list region.Elements) (range region.Min region.Max))
+                          (sprintf "Give the document %s '%s' region(s) as direct children of %s." (range region.Min region.Max) region.Name place) ]
+                 else [])
+                @ (match region.Position, found, children with
+                   | "first", first :: _, top :: _ when not (obj.ReferenceEquals(first, top)) ->
+                       [ report "FORMA-P062" first (sprintf "The '%s' region must come first in %s." region.Name contract.Id) "Move it before every other region; source order is reading order." ]
+                   | "last", _ :: _, _ :: _ when not (obj.ReferenceEquals(List.last found, List.last children)) ->
+                       [ report "FORMA-P062" (List.last found) (sprintf "The '%s' region must come last in %s." region.Name contract.Id) "Move it after every other region; source order is reading order." ]
+                   | _ -> [])
+                @ (found
+                   |> List.collect (fun el ->
+                       (region.Contains
+                        |> List.collect (fun need ->
+                            let n = descendants el |> List.filter (fun d -> d.Tag = need.Element) |> List.length
+                            if n < need.Min || (need.Max |> Option.exists (fun m -> n > m)) then
+                                [ report "FORMA-P062" el (sprintf "The '%s' region holds %d <%s>; the contract asks for %s." region.Name n need.Element (range need.Min need.Max)) (sprintf "Give it %s <%s>." (range need.Min need.Max) need.Element) ]
+                            else []))
+                       @ (if region.FirstHeading = "" then []
+                          else
+                              match descendants el |> List.tryFind (fun d -> (headingLevel d.Tag).IsSome) with
+                              | Some h when h.Tag = region.FirstHeading -> []
+                              | Some h -> [ report "FORMA-P064" h (sprintf "A '%s' region opens with <%s>; the contract asks for <%s>." region.Name h.Tag region.FirstHeading) (sprintf "Open the region with <%s>." region.FirstHeading) ]
+                              | None -> [ report "FORMA-P064" el (sprintf "A '%s' region has no heading; the contract asks for <%s>." region.Name region.FirstHeading) (sprintf "Open the region with <%s>." region.FirstHeading) ]))))
+        let strangers =
+            if not refuse then []
+            else
+                children
+                |> List.filter (fun c -> (regionOf c).IsNone)
+                |> List.map (fun c ->
+                    report "FORMA-P063" c (sprintf "<%s> is not a region of %s in %s. Its regions there are %s." c.Tag contract.Id place (regions |> List.map (fun r -> sprintf "%s (%s)" r.Name (list r.Elements)) |> String.concat "; "))
+                        "Put the content inside one of the family's regions, or do not claim this family.")
+        let deeper =
             children
-            |> List.filter (fun c -> (regionOf c).IsNone)
-            |> List.map (fun c ->
-                report "FORMA-P063" c (sprintf "<%s> is not a region of %s. Its regions are %s." c.Tag contract.Id (contract.Regions |> List.map (fun r -> sprintf "%s (%s)" r.Name (list r.Elements)) |> String.concat "; "))
-                    "Put the content inside one of the family's regions, or do not claim this family.")
+            |> List.collect (fun c ->
+                match regionOf c with
+                | Some r when not r.Regions.IsEmpty -> within c (sprintf "the '%s' region" r.Name) r.Regions r.RefuseOtherChildren
+                | _ -> [])
+        cardinality @ strangers @ deeper
     let headings =
         let all = inside |> List.choose (fun d -> headingLevel d.Tag |> Option.map (fun level -> d, level))
         let single =
@@ -163,7 +178,7 @@ let private against (contract: Contract) (path: string) (root: Element) : Diagno
         |> List.filter (fun d -> contract.RefuseInside |> List.exists (fun refused -> if refused = "[data-layout-id]" then has "data-layout-id" d else d.Tag = refused))
         |> List.map (fun d ->
             report "FORMA-P066" d (sprintf "<%s%s> may not sit inside %s." d.Tag (if has "data-layout-id" d then " data-layout-id" else "") contract.Id) "One document per claim: move it outside the claimed element.")
-    rootShape @ cardinality @ strangers @ headings @ ownership @ nested
+    rootShape @ within root "the claimed element" contract.Regions contract.RefuseOtherChildren @ headings @ ownership @ nested
 
 /// Every claim in the document, judged. A family or version the registry does not hold fails closed.
 let findings (formaVersion: string) (contracts: Contract list) (path: Element -> string) (all: Element list) : Diagnostic list =

@@ -1,0 +1,91 @@
+// The second strict family: a sectioned form (compositions/form-sectioned.forma, contracts/layouts/LAY-FORM-SECTIONED).
+// It tests whether Forma's own form components can be authored under the strict profile, and the features the
+// compiler needed for that: parameters that take one of a list, flags, attributes kept only when a parameter is
+// given, a grammar for a select's options, regions inside a region, and a rule for where a form is sent.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { compile, refused, replace, root, run } from "./strict-profile.shared.mjs";
+
+const LIBRARY = readFileSync(path.join(root, "compositions/form-sectioned.forma"), "utf8");
+const SOURCE = readFileSync(path.join(root, "experiments/strict/form/source/index.forma"), "utf8");
+const page = change => ({ library: LIBRARY, source: change(SOURCE) });
+const same = text => text;
+
+test("the sectioned form compiles under the strict profile, verifies, and is written as Forma's components", () => {
+  const built = compile(page(same));
+  assert.equal(built.code, 0, built.text);
+  assert.equal(run(built.dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict").code, 0);
+  const html = readFileSync(path.join(built.dir, "out/index.html"), "utf8");
+  // A flag is written bare, or not at all; an optional type is left to the browser's default.
+  assert.match(html, /<input id="first-name" name="first-name" autocomplete="given-name" required>/);
+  assert.match(html, /<input type="password" id="current-password" name="current-password" autocomplete="current-password">/);
+  // A reference to a description is written only where there is a description.
+  assert.match(html, /id="email-description">[^<]+<\/span><input type="email"[^>]* aria-describedby="email-description">/);
+  assert.doesNotMatch(html, /first-name-description/);
+  assert.match(html, /<option value="eu" selected>Europe<\/option>/);
+  assert.match(html, /<form class="forma-form forma-stack" method="post" action="saved.html">/);
+});
+
+test("a control comes from a composition, and a parameter takes only what the composition lists", () => {
+  const field = '<form-field id="first-name"';
+  const inSection = text => page(replace(field, `${text}${field}`));
+  const onField = text => page(replace(field, `${field} ${text}`));
+  assert.deepEqual(refused([
+    ["a native input", "FORMA-S001", /<input> is not allowed/, inSection('<input name="x">')],
+    ["a native button", "FORMA-S001", /<button> is not allowed/, inSection('<button type="submit">Go</button>')],
+    ["a paragraph among fields", "FORMA-S001", /<p> is not allowed/, inSection("<p>Note</p>")],
+    ["a hidden field", "FORMA-C011", /'type' on <form-field> is 'hidden'/, onField('type="hidden"')],
+    ["a file upload", "FORMA-C011", /is 'file'/, onField('type="file"')],
+    ["a type in capitals", "FORMA-C011", /is 'PASSWORD'/, onField('type="PASSWORD"')],
+    ["a flag given a value", "FORMA-C011", /'required' on <form-field> is a flag/, page(replace('autocomplete="given-name" required', 'autocomplete="given-name" required="no"'))],
+    ["an autocomplete value not listed", "FORMA-C011", /'autocomplete' on <form-field>/, page(replace('autocomplete="given-name"', 'autocomplete="cc-number"'))],
+    ["a handler on a field", "FORMA-C003", /'onfocus' is not a parameter/, onField('onfocus="x()"')],
+    ["a binding on a field", "FORMA-S003", /'data-event' may not be set/, onField('data-event="save"')],
+    ["a field outside a section", "FORMA-S001", /<form-field> is not a composition/, page(replace("<form-actions>", '<form-field id="x" label="X" name="x"></form-field><form-actions>'))],
+    ["a submit outside the actions", "FORMA-S001", /<form-submit> is not a composition/, inSection('<form-submit label="Go"></form-submit>')]
+  ]), []);
+});
+
+test("a select's choices are options that hold words, and nothing else", () => {
+  const option = '<option value="na">North America</option>';
+  const choices = text => page(replace(option, text));
+  assert.deepEqual(refused([
+    ["an option with a handler", "FORMA-S003", /'onclick' is not an attribute <option> may carry/, choices('<option value="na" onclick="x()">North America</option>')],
+    ["an element inside an option", "FORMA-S001", /<b> is not allowed/, choices("<option><b>North</b> America</option>")],
+    ["a group of options", "FORMA-S001", /<optgroup> is not allowed/, choices(`<optgroup label="West">${option}</optgroup>`)],
+    ["loose words among options", "FORMA-S001", /Loose text is not allowed/, choices(`or ${option}`)],
+    ["a composition among options", "FORMA-S001", /is a composition/, choices('<form-submit label="Go"></form-submit>')],
+    ["an option among fields", "FORMA-S001", /<option> is not allowed/, page(replace('<form-field id="first-name"', '<option>x</option><form-field id="first-name"'))]
+  ]), []);
+});
+
+test("a form is sent to a page of the site or a plain https address", () => {
+  const sent = action => page(replace('action="saved.html"', `action="${action}"`));
+  assert.deepEqual(refused([
+    ["by mail", "FORMA-P008", /where a form sends what was typed/, sent("mailto:a@example.org")],
+    ["over http", "FORMA-P008", /where a form sends what was typed/, sent("http://example.org/save")],
+    ["to a script", "FORMA-P008", /where a form sends what was typed/, sent("javascript:alert(1)")],
+    ["to a fragment", "FORMA-P008", /nowhere to send the form/, sent("#top")],
+    ["from the site's root", "FORMA-P008", /begins with '\/'/, sent("/save")],
+    ["to an address with a space", "FORMA-P008", /holds a space/, sent("save page.html")]
+  ]), []);
+  assert.equal(compile(sent("https://example.org/save")).code, 0);
+  assert.equal(compile(sent("save/")).code, 0);
+});
+
+test("the family's contract holds the form's own regions: sections that open with a heading, then one group of actions", () => {
+  const library = change => ({ library: change(LIBRARY), pinned: change(LIBRARY), source: SOURCE });
+  const actions = SOURCE.slice(SOURCE.indexOf("<form-actions>"), SOURCE.indexOf("</form-actions>") + "</form-actions>".length);
+  assert.deepEqual(refused([
+    ["no actions", "FORMA-P062", /0 'actions' region/, page(text => text.replace(actions, ""))],
+    ["two groups of actions", "FORMA-P062", /2 'actions' region/, page(text => text.replace(actions, actions + actions))],
+    ["actions before the sections", "FORMA-P062", /'actions' region must come last/, page(text => text.replace(actions, "").replace("<form-section ", `${actions}<form-section `))],
+    ["actions with no button", "FORMA-P062", /holds 0 <button>/, page(replace('<form-submit label="Save changes"></form-submit>', ""))],
+    ["no section", "FORMA-P062", /0 'section' region/, page(text => text.slice(0, text.indexOf("<form-section ")) + actions + "</form-sectioned>")],
+    ["a library whose section has no heading", "FORMA-P064", /'section' region has no heading/, library(replace('<h2 id="{id}">{heading}</h2>', '<p id="{id}">{heading}</p>'))],
+    ["a library that puts a stranger in the form", "FORMA-P063", /<p> is not a region of LAY-FORM-SECTIONED in the 'form' region/, library(replace('<slot content="components" allow="form-section form-actions"></slot>', '<p>Note</p><slot content="components" allow="form-section form-actions"></slot>'))],
+    ["a library with a second form", "FORMA-P062", /2 'form' region/, library(replace("</form>\n</div>", "</form><form></form>\n</div>"))]
+  ]), []);
+});

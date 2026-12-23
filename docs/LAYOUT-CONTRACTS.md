@@ -35,12 +35,14 @@ The checker (`tools/Presentation`, `Layout.fs`) reads the claim, finds the contr
 - `contracts/layouts/models.json`: working definitions of the nine layout models (stack, grid, split, dock, flow, canvas, overlay, page, repeater). Proposed by Forma; not reconciled with Visual Engineering.
 - `contracts/layouts/family-models.json`: each of the 33 catalog families mapped to the models it uses. Made by one author from the catalog's composition lists; not reviewed and not verified against the specimens.
 - `contracts/layouts/LAY-EDITORIAL-NARRATIVE/1.json`: the first contract. Ten invariants: six static and enforced, four rendered, of which the gate measures sideways scroll, escaped content, cut-off text, split words and contrast; it does not yet measure the reading measure, overlap, or that focus order matches source order.
+- `contracts/layouts/LAY-FORM-SECTIONED/1.json`: the second contract. A title, one form, and inside the form headed sections followed by one group of actions. It needed regions inside a region (a region may now declare `regions` and `otherChildren` of its own). Five static invariants enforced; three of four rendered invariants measured in Chromium, Firefox and WebKit by `tests/browser/strict-form.spec.mjs` (labels, one column, focus order).
 - `tests/layout-family.test.mjs`: the catalog specimen and a second, differently shaped article pass; 3 fail-closed cases and 17 deliberately invalid documents are each refused by the rule written for them.
 
 ## What does not exist yet
 
 - A qualification record format and an independent holdout (FCR-R121). Until then the contract's status is `experimental`.
-- Contracts for the other 32 families. Of the 34 catalog specimens, the editorial narrative claims its contract; the rest carry a bare `data-layout-id`. All 34 have real bindings and pass the checker as pages with no error (`tests/layout-family.test.mjs`), by owner decision of 2026-12-22.
+- Contracts for the other 31 families. Of the 34 catalog specimens, the editorial narrative claims its contract; the rest carry a bare `data-layout-id`. All 34 have real bindings and pass the checker as pages with no error (`tests/layout-family.test.mjs`), by owner decision of 2026-12-22.
 - Rendered invariants bound to a family (the gate runs the same measures on every page).
 - A second brand run, and Firefox and WebKit.
 - The form design contract (`forma.design` 1.0.0) is untouched and not yet related to `LAY-FORM-SECTIONED`.
+- The catalog specimen for `LAY-FORM-SECTIONED` still carries a bare claim; it uses bare labels and a cluster, not Forma's field and action components, and has not been moved to the contract.

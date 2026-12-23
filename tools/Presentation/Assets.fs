@@ -14,12 +14,8 @@ let origin file = { File = file; Line = 1; Column = 1; Via = [] }
 /// too, a planted file named `sub\\a.svg` passed for the carried `sub/a.svg` (adversarial trial, sixth round).
 let slashed (path: string) : string = path.Replace(Path.DirectorySeparatorChar, '/')
 
-/// The bytes the build puts in the output for an image beside a source. A raster image is copied; an SVG is
-/// written anew from what the compiler read of it (Svg.fs), so the output never holds the author's own bytes.
-let carriedBytes (file: string) : byte[] =
-    let bytes = Files.readBytes file
-    if (Path.GetExtension(file: string) |> string).ToLowerInvariant() <> ".svg" then bytes
-    else match Svg.rewrite bytes with | Ok written -> written | Result.Error why -> failwithf "'%s' %s." file why
+/// The bytes the build puts in the output for an image beside a source: the file's own.
+let carriedBytes (file: string) : byte[] = Files.readBytes file
 
 let carriedDigest (file: string) : string =
     Security.Cryptography.SHA256.HashData(carriedBytes file) |> Convert.ToHexString |> fun s -> s.ToLowerInvariant()
@@ -30,8 +26,11 @@ let pageExtensions = set [ ".html"; ".htm"; ".xhtml"; ".xht"; ".shtml"; ".mhtml"
 /// What is wrong with a file as an image the build may carry, if anything. The build publishes what it
 /// carries, and a web server serves it by its name: named as an image, a script, a style sheet, a server
 /// configuration file or an SVG with a script in it was carried and vouched for (adversarial trial, fifth
-/// round). A carried file has an image's extension and an image's content, and an SVG is static drawing (Svg.fs).
-let private notAnImage (name: string) (file: string) : string option =
+/// round). A carried file has an image's extension and a raster image's content, or is an SVG whose exact
+/// bytes the policy approves. The compiler does not read an SVG: nine rounds of trying to say which drawings
+/// are safe and quick ended each time with a file a browser took differently, because that question is the
+/// browser's renderer. What an approved SVG holds is the approver's to answer for.
+let private notAnImage (approved: Set<string>) (name: string) (file: string) : string option =
     // Looked at before it is read: a pipe or a device named as an image has no length and never ends, and
     // the build waited on it for ever (sixth round).
     let size = FileInfo(file).Length
@@ -49,7 +48,8 @@ let private notAnImage (name: string) (file: string) : string option =
     // The box's length comes first and is small, so the file cannot open with text a browser would take
     // for a page when the server names no type (sixth round).
     | ".avif" when starts 0 [ 0uy; 0uy ] && starts 4 (ascii "ftyp") && ([ "avif"; "avis"; "mif1"; "msf1" ] |> List.exists (fun brand -> starts 8 (ascii brand))) -> None
-    | ".svg" -> (match Svg.rewrite bytes with | Result.Error why -> Some why | Ok _ -> None)
+    | ".svg" when approved.Contains(Security.Cryptography.SHA256.HashData bytes |> Convert.ToHexString |> fun s -> s.ToLowerInvariant()) -> None
+    | ".svg" -> Some "is an SVG the policy does not approve (the compiler does not judge drawings; the policy lists the ones its owner has approved, by digest)"
     | ".png" | ".jpg" | ".jpeg" | ".gif" | ".webp" | ".avif" -> Some "does not hold the kind of image its name says"
     | _ -> Some "is not a PNG, JPEG, GIF, WebP, AVIF or SVG image by its name"
 
@@ -74,7 +74,7 @@ let rec private localImages (nodes: Node list) : string list =
 
 /// The images a compiled page needs, each with the file it comes from, and a finding for each that the build
 /// cannot carry. A page that shows an image the build did not bring is a broken page (found by rendering one).
-let pageAssets (source: string) (html: string) : (string * string) list * Diagnostic list =
+let pageAssets (approved: Set<string>) (source: string) (html: string) : (string * string) list * Diagnostic list =
     let folder = Path.GetDirectoryName(Path.GetFullPath source) |> Option.ofObj |> Option.defaultValue "."
     let judged =
         localImages (parse source html)
@@ -106,7 +106,7 @@ let pageAssets (source: string) (html: string) : (string * string) list * Diagno
             elif not (File.Exists file) then
                 Choice2Of2(finding "FORMA-P047" Error (origin source) "" "forma.build-manifest/1" (sprintf "The page shows the image '%s', and there is no such file beside its source." name) "Add the file beside the page source, or correct the address.")
             else
-                match notAnImage name file with
-                | Some why -> Choice2Of2(finding "FORMA-P047" Error (origin source) "" "forma.build-manifest/1" (sprintf "'%s' %s, so the build will not carry it." name why) "Show a still image: PNG, JPEG, GIF, WebP, AVIF, or an SVG with no script, handler or outside reference.")
+                match notAnImage approved name file with
+                | Some why -> Choice2Of2(finding "FORMA-P047" Error (origin source) "" "forma.build-manifest/1" (sprintf "'%s' %s, so the build will not carry it." name why) "Show a PNG, JPEG, GIF, WebP or AVIF image, or have the policy's owner approve the SVG under \"images\" by its SHA-256.")
                 | None -> Choice1Of2(name, file))
     judged |> List.choose (function Choice1Of2 asset -> Some asset | _ -> None), judged |> List.choose (function Choice2Of2 d -> Some d | _ -> None)

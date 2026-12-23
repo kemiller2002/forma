@@ -1,0 +1,35 @@
+{
+  "schema": "forma.build-manifest/1",
+  "profile": "forma-strict-source/1",
+  "compiler": "0.1.0",
+  "forma": "2.0.0",
+  "registrySha256": "8f7a592f6bbb5f0ad605ae187dc9ce31f95218c0d31acdaf29d275afe2dd414d",
+  "policySha256": "2e73f0da7291012bcd31686da3c12b9cd9bd33f23c793d1de38a93b278b44087",
+  "libraries": [
+    {
+      "path": "../../../compositions/form-sectioned.forma",
+      "sha256": "6db2cff4e5d72f8dfb7b29ca3002f18e3c9f10658301ba6d0577d02042baa911"
+    }
+  ],
+  "sources": [
+    {
+      "path": "source/index.forma",
+      "sha256": "3a1a9254d79203f220f9fdd0796664d6aa0b1a5d1d192dd581976e4aaad27470"
+    },
+    {
+      "path": "source/saved.forma",
+      "sha256": "7c5d71e2e8110b64f0b0c2f3395ed07cc5e08f2b228fb9f2bdd7be1ec65e87fe"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "index.html",
+      "sha256": "c17408c2ce68247dc0fa02f528a9f40523bc36ec839e65098eccfd11a6cda4af"
+    },
+    {
+      "path": "saved.html",
+      "sha256": "56de5880e8d087a7afb64ade12a070bf0ad1c15efad4099d936b5cb766c7a80c"
+    }
+  ],
+  "assets": []
+}

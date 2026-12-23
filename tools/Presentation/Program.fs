@@ -223,7 +223,7 @@ let private runCompile (args: Args) : int =
             |> List.groupBy outputName
             |> List.filter (fun (_, sources) -> sources.Length > 1)
             |> List.map (fun (name, sources) -> finding "FORMA-P046" Error (origin sources.[1]) "" "forma.build-manifest/1" (sprintf "%s would all be written to '%s'." (String.concat ", " sources) name) "Give each source a distinct file name.")
-        let carried = compiled |> List.map (fun (source, (html, _)) -> pageAssets source html)
+        let carried = compiled |> List.map (fun (source, (html, _)) -> pageAssets ctx.Policy.ApprovedImages source html)
         let assets = carried |> List.collect fst |> List.distinct
         let written = assets |> List.distinctBy fst
         // One name, two different files: one page would show the other's image.
@@ -315,7 +315,7 @@ let private runVerify (args: Args) : int =
                 elif sha256File source <> digest then None, [ tamper source "The source changed after the build." "Rebuild in the protected pipeline." ]
                 else
                     let html, findings = compileSource ctx library source
-                    let carried, missing = pageAssets source html
+                    let carried, missing = pageAssets ctx.Policy.ApprovedImages source html
                     let output = Path.Combine(outDir, outputName source)
                     let recorded = entries "outputs" |> List.tryFind (fun (path, _) -> path = outputName source) |> Option.map snd
                     Some(outputName source, carried, source, html),
