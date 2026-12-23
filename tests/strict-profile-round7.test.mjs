@@ -53,6 +53,11 @@ test("the tool refuses what it cannot read to the end, and says so with an exit 
     raw(dir, "compile", "index.forma", "--out", ".")
   ].map(result => result.status);
   assert.deepEqual(codes, [2, 2, 2, 2, 2, 2, 2]);
+  // A strict build replaces a previous output, never a directory of something else.
+  mkdirSync(path.join(dir, "notes"));
+  writeFileSync(path.join(dir, "notes/keep.txt"), "mine");
+  assert.equal(raw(dir, "compile", "index.forma", "--out", "notes").status, 2);
+  assert.equal(readFileSync(path.join(dir, "notes/keep.txt"), "utf8"), "mine");
   spawnSync("mkfifo", [path.join(dir, "pipe.forma")]);
   const piped = spawnSync("dotnet", [dll, "compile", "pipe.forma", "--registry", registry, "--policy", "policy.json", "--out", "out2"], { cwd: dir, encoding: "utf8", timeout: 20000 });
   assert.equal(piped.status, 2, `a pipe as a source: ${piped.error ?? piped.stderr}`);

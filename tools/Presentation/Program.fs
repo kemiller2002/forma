@@ -183,6 +183,11 @@ let private runCompile (args: Args) : int =
     match trust args, one args "--out" with
     | _ when args.Positional.IsEmpty -> eprintfn "compile needs at least one source."; 2
     | _, Some outDir when outDir.Trim() = "" || File.Exists outDir || Path.GetFullPath outDir = Directory.GetCurrentDirectory() -> eprintfn "--out must name a directory of the build's own, not a file or the working directory."; 2
+    // A strict build replaces its output whole. It replaces only what a build wrote: a directory holding
+    // anything else, and no manifest, is someone's data, and is left alone.
+    | Some(ctx, _), Some outDir when isStrict ctx && Directory.Exists outDir && not (File.Exists(Path.Combine(outDir, "forma.build.json"))) && not (Seq.isEmpty (Directory.EnumerateFileSystemEntries outDir)) ->
+        eprintfn "--out names a directory that holds files and no build manifest; a strict build will not replace it."
+        2
     | Some(ctx, pins), Some outDir ->
         let clock = Stopwatch.StartNew()
         let libraries, governance = governedLibraries ctx args []
