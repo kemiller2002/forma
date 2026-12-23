@@ -25,7 +25,7 @@ export default {
   basicInteraction: {
     kind: "live",
     actions: [
-      { role: "switch", name: "Notifications Receive operational updates.", expect: { checked: true } }
+      { role: "switch", name: "Notifications", expect: { checked: true } }
     ]
   },
   examples: [
@@ -34,8 +34,8 @@ export default {
       interaction: {
         kind: "live",
         actions: [
-          { role: "switch", name: "Deployment results Email me when a deployment I started finishes or fails.", expect: { checked: false } },
-          { role: "switch", name: "Weekly digest A Monday summary of activity across all projects.", expect: { checked: true } }
+          { role: "switch", name: "Deployment results", expect: { checked: false } },
+          { role: "switch", name: "Weekly digest", expect: { checked: true } }
         ]
       },
       title: "Notification preferences",
@@ -103,7 +103,7 @@ export default {
         kind: "live",
         actions: [
           { role: "switch", name: "Share location with my team", expect: { checked: false } },
-          { role: "switch", name: "Show when I'm active Colleagues see a presence dot next to your name.", expect: { checked: true } },
+          { role: "switch", name: "Show when I'm active", expect: { checked: true } },
           { role: "switch", name: "Send anonymous usage analytics", expect: { checked: true } }
         ]
       },
@@ -127,11 +127,11 @@ export default {
       <span class="forma-switch__text"><span class="forma-switch__label">Share location with my team</span></span>
     </label>
     <label class="forma-switch">
-      <input class="forma-switch__input" type="checkbox" role="switch" name="mobile-presence" value="on">
+      <input class="forma-switch__input" type="checkbox" role="switch" name="mobile-presence" value="on" aria-labelledby="mobile-presence-label" aria-describedby="mobile-presence-description">
       <span class="forma-switch__track" aria-hidden="true"></span>
       <span class="forma-switch__text">
-        <span class="forma-switch__label">Show when I'm active</span>
-        <span class="forma-switch__description">Colleagues see a presence dot next to your name.</span>
+        <span class="forma-switch__label" id="mobile-presence-label">Show when I'm active</span>
+        <span class="forma-switch__description" id="mobile-presence-description">Colleagues see a presence dot next to your name.</span>
       </span>
     </label>
     <label class="forma-switch">
@@ -151,6 +151,7 @@ export default {
       { name: "disabled", on: "input", values: "boolean", default: "absent", description: "Removes the switch from focus order and form submission and dims the row." },
       { name: "name", on: "input", values: "string", default: "—", description: "Form field name. Only submitted while the switch is on." },
       { name: "value", on: "input", values: "string", default: "\"on\"", description: "Submitted value when on." },
+      { name: "aria-labelledby", on: "input", values: "id of .forma-switch__label", default: "—", description: "Required with a description. Names the switch by its label's words alone; without it the description inside the label is read as part of the name." },
       { name: "aria-describedby", on: "input", values: "id of .forma-switch__description", default: "—", description: "Links the supporting description so it is announced after the label." }
     ],
     hooks: {

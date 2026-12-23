@@ -117,7 +117,8 @@ test("the family's contract holds the form's own regions: sections that open wit
 test("a control is named by its label's words, not by a description written inside the label", () => {
   const library = change => ({ library: change(LIBRARY), pinned: change(LIBRARY), source: SOURCE, ...bound });
   assert.deepEqual(refused([
-    ["a checkbox named by label and description together", "FORMA-P027", /is named by a label that also holds its description/, library(replace(' aria-labelledby="{id}-label"', ""))]
+    ["a checkbox named by label and description together", "FORMA-P027", /is named by a label that also holds its description/, library(replace(' aria-labelledby="{id}-label"', ""))],
+    ["the same with a description nothing refers to", "FORMA-P027", /is named by a label that also holds its description/, library(text => replace(' aria-labelledby="{id}-label"', "")(text).replace(' aria-describedby="{id}-description" when-aria-describedby="description"><span class="forma-checkbox__box"', '><span class="forma-checkbox__box"'))]
   ]), []);
   ["select", "checkbox", "switch"].forEach(name => {
     const pattern = readFileSync(path.join(root, `patterns/${name}.html`), "utf8");
