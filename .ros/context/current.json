@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "7870adc71b7a5da0b7863695",
-        "recordedAt": "2026-12-23T04:21:47.000Z",
+        "id": "b04d4ce591b051206f1e2621",
+        "recordedAt": "2026-12-23T07:35:48.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "8c63dd5199aaf5905eca537ee239438b8156d7ee",
+        "commit": "0e169254efeabff798e82ee0fde1a712c7dc997a",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "8c63dd5199aaf5905eca537ee239438b8156d7ee",
-        "summary": "Owner direction 2026-12-23: strict profile is a limited first capability. SVG inspector removed; SVG carried only if the policy lists its digest. Second strict family added (sectioned form library and LAY-FORM-SECTIONED contract) with enumerated and flag parameters, conditional attributes, options grammar, nested regions. Checker suite 107 pass, package 29, strict browser specs 71 passed 4 skipped.",
-        "nextAction": "Owner decisions: record the narrowed scope as the FCR-R19 readiness decision; whether to change Forma's select and checkbox patterns so a description is not part of the control's name.",
+        "remoteCommit": "0e169254efeabff798e82ee0fde1a712c7dc997a",
+        "summary": "On the owner's instruction, fixed Forma's select, checkbox and switch patterns so a description is not part of the control's name (aria-labelledby), with checker rule FORMA-P027 and a three-browser test. Checker suite 108 pass, package 29, related browser specs 182 passed 4 skipped.",
+        "nextAction": "Owner decisions: record the narrowed scope as the FCR-R19 decision; bind the form to Limen or add field types.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
