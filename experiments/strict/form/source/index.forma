@@ -1,23 +1,24 @@
-<form-sectioned title="Account settings" summary="Manage profile, notification and security information." action="saved.html" lang="en" description="A sectioned form built under the strict profile.">
+<form-sectioned title="Account settings" summary="Manage profile, notification and security information." event="settings:save" lang="en" description="A sectioned form built under the strict profile.">
+  <form-alert when-from="refused" title="Not saved" text-from="message"></form-alert>
   <form-section id="profile" heading="Profile">
-    <form-field id="first-name" label="First name" name="first-name" autocomplete="given-name" required></form-field>
-    <form-field id="email" label="Email" name="email" type="email" autocomplete="email" description="Used for sign-in and for security notices." required></form-field>
-    <form-select id="region" label="Region" name="region" description="Decides the date and number formats you see.">
+    <form-field id="first-name" event="settings:first-name" label="First name" name="first-name" autocomplete="given-name" required></form-field>
+    <form-field id="email" event="settings:email" label="Email" name="email" type="email" autocomplete="email" description="Used for sign-in and for security notices." required></form-field>
+    <form-select id="region" event="settings:region" label="Region" name="region" description="Decides the date and number formats you see.">
       <option value="eu" selected>Europe</option>
       <option value="na">North America</option>
       <option value="apac">Asia Pacific</option>
     </form-select>
   </form-section>
   <form-section id="notices" heading="Notices">
-    <form-checkbox id="notice-security" label="Security notices" name="notice-security" value="on" description="Sign-ins from a new device and password changes." checked></form-checkbox>
-    <form-checkbox id="notice-product" label="Product news" name="notice-product" value="on"></form-checkbox>
+    <form-checkbox id="notice-security" event="settings:notice-security" label="Security notices" name="notice-security" value="on" description="Sign-ins from a new device and password changes." checked></form-checkbox>
+    <form-checkbox id="notice-product" event="settings:notice-product" label="Product news" name="notice-product" value="on"></form-checkbox>
   </form-section>
   <form-section id="security" heading="Security">
-    <form-field id="current-password" label="Current password" name="current-password" type="password" autocomplete="current-password"></form-field>
-    <form-field id="new-password" label="New password" name="new-password" type="password" autocomplete="new-password" description="At least twelve characters."></form-field>
+    <form-field id="current-password" event="settings:current-password" label="Current password" name="current-password" type="password" autocomplete="current-password"></form-field>
+    <form-field id="new-password" event="settings:new-password" label="New password" name="new-password" type="password" autocomplete="new-password" description="At least twelve characters."></form-field>
   </form-section>
   <form-actions>
-    <form-submit label="Save changes"></form-submit>
+    <form-submit pending-from="saving" label="Save changes"></form-submit>
     <form-cancel label="Cancel" href="index.html"></form-cancel>
   </form-actions>
 </form-sectioned>

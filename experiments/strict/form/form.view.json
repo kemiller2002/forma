@@ -1,0 +1,44 @@
+{
+  "doc": "The sectioned form fixture. Checked against the compiled pages by Forma (FORMA-P034) and by Limen's own view-contract tooling, and against app/engine.js in tests/browser/strict-form-limen.spec.mjs.",
+  "view": {
+    "saving": "boolean",
+    "refused": "boolean",
+    "message": "string"
+  },
+  "events": {
+    "settings:save": {},
+    "settings:first-name": {
+      "value": true
+    },
+    "settings:email": {
+      "value": true
+    },
+    "settings:region": {
+      "value": true
+    },
+    "settings:notice-security": {
+      "value": true
+    },
+    "settings:notice-product": {
+      "value": true
+    },
+    "settings:current-password": {
+      "value": true
+    },
+    "settings:new-password": {
+      "value": true
+    },
+    "settings:raison": {
+      "value": true
+    },
+    "settings:telephone": {
+      "value": true
+    },
+    "settings:pays": {
+      "value": true
+    },
+    "settings:accord": {
+      "value": true
+    }
+  }
+}

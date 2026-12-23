@@ -11,7 +11,7 @@ const registry = path.join(root, "experiments/FCR-001/registry/presentation-regi
 const sha = file => createHash("sha256").update(readFileSync(file)).digest("hex");
 
 // Pure but for reading files: the policy a fixture directory needs.
-const policyFor = (here, library, sheets) => ({
+const policyFor = (here, library, sheets, view, scripts) => ({
   schema: "forma.presentation-policy/1",
   profile: "forma-strict-source/1",
   registry: { forma: JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).version, sha256: sha(registry) },
@@ -20,11 +20,14 @@ const policyFor = (here, library, sheets) => ({
   images: readdirSync(path.join(here, "source")).filter(name => name.endsWith(".svg")).sort().map(name => ({ href: `source/${name}`, sha256: sha(path.join(here, "source", name)) })),
   // The pages link Forma's built stylesheets where the repository's test server serves them.
   stylesheets: sheets.map(file => ({ href: `../../../../dist/${file}`, sha256: sha(path.join(root, "dist", file)) })),
-  scripts: [], exceptions: []
+  // Application scripts, pinned like stylesheets, and the Limen view contract the pages' bindings are checked against.
+  scripts: scripts.map(file => ({ href: `../${file}`, sha256: sha(path.join(here, file)) })),
+  ...(view ? { viewContract: view } : {}),
+  exceptions: []
 });
 
-export const repin = ({ here, library, sheets, sources }) => {
-  writeFileSync(path.join(here, "policy.json"), `${JSON.stringify(policyFor(here, library, sheets), null, 2)}\n`);
+export const repin = ({ here, library, sheets, sources, view = "", scripts = [] }) => {
+  writeFileSync(path.join(here, "policy.json"), `${JSON.stringify(policyFor(here, library, sheets, view, scripts), null, 2)}\n`);
   const tool = (...args) => execFileSync("dotnet", [path.join(root, "tools/Presentation/bin/Release/net10.0/forma-presentation.dll"), ...args, "--registry", registry, "--policy", "policy.json"], { cwd: here, stdio: "inherit" });
   tool("compile", ...sources, "--out", "out");
   tool("verify", "--manifest", "out/forma.build.json", "--profile", "strict");

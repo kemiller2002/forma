@@ -422,7 +422,9 @@ let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
     let unverified =
         match ctx.Policy.View, all |> List.tryFind (fun e -> e.Attrs |> List.exists (fun (n, _) -> n = "data-event" || n = "data-text" || n = "data-if" || n = "data-each" || n.StartsWith "data-bind-")) with
         | None, Some first ->
-            [ finding "FORMA-P035" Warning first.Origin (segment first) "limen/view-contract"
+            // Under the strict profile behaviour comes only through the application's interface, and a
+            // binding nothing has checked is not that.
+            [ finding "FORMA-P035" (if ctx.Policy.Profile = "forma-strict-source/1" then Error else Warning) first.Origin (segment first) "limen/view-contract"
                   "Limen bindings are present but the policy names no view contract, so binding names are not verified."
                   "Add a <page>.view.json (Limen docs/28) and name it in the policy." ]
         | _ -> []
@@ -467,5 +469,18 @@ let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
                 |> Option.map (fun why -> finding "FORMA-P028" Error e.Origin (segment e) "forma/accessibility-obligations" (sprintf "The value \"%s\" %s." (if attr "type" e = Some "password" then "…" else value) why) "Write the value in the form its field type takes, or leave it out.")
                 |> Option.toList
             | _ -> [])
+    // Limen does not send a form's fields with its submit event: each control fires its own event, on change
+    // and again when the form is submitted (kernel 0.9.1, "submit flush"). A named control with no event of
+    // its own inside a form that has one is typed into and never reaches the engine.
+    let unheard =
+        all
+        |> List.filter (fun e -> e.Tag = "form" && has "data-event" e)
+        |> List.collect (fun form ->
+            descendants form
+            |> List.filter (fun c -> List.contains c.Tag [ "input"; "select"; "textarea" ] && has "name" c && not (has "data-event" c) && not (List.contains (attr "type" c |> Option.defaultValue "") [ "submit"; "reset"; "button"; "image" ]))
+            |> List.map (fun c ->
+                finding "FORMA-P038" (if ctx.Policy.Profile = "forma-strict-source/1" then Error else Warning) c.Origin (segment c) "limen/bindings#form"
+                    (sprintf "<%s name=\"%s\"> is in a form that sends '%s' but has no event of its own, so under Limen what is typed into it never reaches the engine." c.Tag (attr "name" c |> Option.defaultValue "") (attr "data-event" form |> Option.defaultValue ""))
+                    "Give the control a data-event the view contract declares; Limen fires it on change and again on submit."))
     let layouts = Layout.findings ctx.Registry.Forma (ctx.Registry.Layouts |> List.map Layout.parse) segment all
-    unverified @ extensionFindings ctx tops @ layouts @ described @ values @ (tops |> List.collect (walk ctx doc scope))
+    unverified @ extensionFindings ctx tops @ layouts @ described @ values @ unheard @ (tops |> List.collect (walk ctx doc scope))

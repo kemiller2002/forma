@@ -3,12 +3,12 @@
   "profile": "forma-strict-source/1",
   "registry": {
     "forma": "2.0.0",
-    "sha256": "8f7a592f6bbb5f0ad605ae187dc9ce31f95218c0d31acdaf29d275afe2dd414d"
+    "sha256": "b370b7b85225ec91d5bb5801ec9f3270186c467ae75ccaa608a2d08c936d850a"
   },
   "libraries": [
     {
       "href": "../../../compositions/form-sectioned.forma",
-      "sha256": "6db2cff4e5d72f8dfb7b29ca3002f18e3c9f10658301ba6d0577d02042baa911"
+      "sha256": "a40e0d640a9755747f4fc9029c7cb21c06a53b1893b5b4ef14a8a07308328d6b"
     }
   ],
   "images": [],
@@ -22,6 +22,12 @@
       "sha256": "723899f7c0c4ea846bf0b457b7e0326e25dab4749784561bd1db536c2761525e"
     }
   ],
-  "scripts": [],
+  "scripts": [
+    {
+      "href": "../app/main.js",
+      "sha256": "7f843336dece5fd4d19c0a964ba2778544c3dd4eb87c97f926405193b3eea48f"
+    }
+  ],
+  "viewContract": "form.view.json",
   "exceptions": []
 }

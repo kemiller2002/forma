@@ -11,7 +11,10 @@ import { VALUES } from "./strict-form.values.mjs";
 
 const LIBRARY = readFileSync(path.join(root, "compositions/form-sectioned.forma"), "utf8");
 const SOURCE = readFileSync(path.join(root, "experiments/strict/form/source/index.forma"), "utf8");
-const page = change => ({ library: LIBRARY, source: change(SOURCE) });
+const VIEW = readFileSync(path.join(root, "experiments/strict/form/form.view.json"), "utf8");
+// The form's behaviour is the application's, so every workspace names the Limen view contract its bindings are checked against.
+const bound = { extra: { "form.view.json": VIEW }, policy: { viewContract: "form.view.json" } };
+const page = change => ({ library: LIBRARY, source: change(SOURCE), ...bound });
 const same = text => text;
 
 test("the sectioned form compiles under the strict profile, verifies, and is written as Forma's components", () => {
@@ -20,17 +23,21 @@ test("the sectioned form compiles under the strict profile, verifies, and is wri
   assert.equal(run(built.dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict").code, 0);
   const html = readFileSync(path.join(built.dir, "out/index.html"), "utf8");
   // A flag is written bare, or not at all; an optional type is left to the browser's default.
-  assert.match(html, /<input id="first-name" name="first-name" autocomplete="given-name" required>/);
-  assert.match(html, /<input type="password" id="current-password" name="current-password" autocomplete="current-password">/);
+  assert.match(html, /<input id="first-name" name="first-name" data-event="settings:first-name" autocomplete="given-name" required>/);
+  assert.match(html, /<input type="password" id="current-password" name="current-password" data-event="settings:current-password" autocomplete="current-password">/);
   // A reference to a description is written only where there is a description.
   assert.match(html, /id="email-description">[^<]+<\/span><input type="email"[^>]* aria-describedby="email-description">/);
   assert.doesNotMatch(html, /first-name-description/);
   assert.match(html, /<option value="eu" selected>Europe<\/option>/);
-  assert.match(html, /<form class="forma-form forma-stack" method="post" action="saved.html">/);
+  // The form and its submit are the application's: an event, and a state the engine projects.
+  assert.match(html, /<form class="forma-form forma-stack" method="post" data-event="settings:save">/);
+  assert.match(html, /<button type="submit" data-forma-variant="primary" data-bind-disabled="saving">Save changes<\/button>/);
+  assert.match(html, /<template data-if="refused"><div class="forma-alert" role="alert">/);
 });
 
 test("a control comes from a composition, and a parameter takes only what the composition lists", () => {
   const field = '<form-field id="first-name"';
+  const select = '<form-select id="region"';
   const inSection = text => page(replace(field, `${text}${field}`));
   const onField = text => page(replace(field, `${field} ${text}`));
   assert.deepEqual(refused([
@@ -44,7 +51,7 @@ test("a control comes from a composition, and a parameter takes only what the co
     ["an autocomplete value not listed", "FORMA-C011", /'autocomplete' on <form-field>/, page(replace('autocomplete="given-name"', 'autocomplete="cc-number"'))],
     ["a handler on a field", "FORMA-C003", /'onfocus' is not a parameter/, onField('onfocus="x()"')],
     ["a binding on a field", "FORMA-S003", /'data-event' may not be set/, onField('data-event="save"')],
-    ["a field outside a section", "FORMA-S001", /<form-field> is not a composition/, page(replace("<form-actions>", '<form-field id="x" label="X" name="x"></form-field><form-actions>'))],
+    ["a field outside a section", "FORMA-S001", /<form-field> is not a composition/, page(replace("<form-actions>", '<form-field id="x" label="X" name="x" event="settings:email"></form-field><form-actions>'))],
     ["a submit outside the actions", "FORMA-S001", /<form-submit> is not a composition/, inSection('<form-submit label="Go"></form-submit>')]
   ]), []);
 });
@@ -62,31 +69,44 @@ test("a select's choices are options that hold words, and nothing else", () => {
   ]), []);
 });
 
-test("a form is sent to a page of the site or a plain https address", () => {
-  const sent = action => page(replace('action="saved.html"', `action="${action}"`));
+test("a form's behaviour is the application's: every event is declared, and every control has one", () => {
+  const library = change => ({ library: change(LIBRARY), pinned: change(LIBRARY), source: SOURCE, ...bound });
   assert.deepEqual(refused([
-    ["by mail", "FORMA-P008", /where a form sends what was typed/, sent("mailto:a@example.org")],
-    ["over http", "FORMA-P008", /where a form sends what was typed/, sent("http://example.org/save")],
-    ["to a script", "FORMA-P008", /where a form sends what was typed/, sent("javascript:alert(1)")],
-    ["to a fragment", "FORMA-P008", /nowhere to send the form/, sent("#top")],
-    ["from the site's root", "FORMA-P008", /begins with '\/'/, sent("/save")],
-    ["to an address with a space", "FORMA-P008", /holds a space/, sent("save page.html")]
+    ["no view contract", "FORMA-P035", /names no view contract/, { library: LIBRARY, source: SOURCE }],
+    ["an event the application does not declare", "FORMA-P034", /Event 'settings:delete' is not in the view contract/, page(replace('event="settings:save"', 'event="settings:delete"'))],
+    ["a field event the application does not declare", "FORMA-P034", /Event 'settings:nickname'/, page(replace('event="settings:first-name"', 'event="settings:nickname"'))],
+    ["a state the application does not project", "FORMA-P034", /Projection key 'busy'/, page(replace('pending-from="saving"', 'pending-from="busy"'))],
+    ["a field with no event", "FORMA-C004", /<form-field> needs 'event'/, page(replace(' event="settings:first-name"', ""))],
+    ["a library whose control has no event", "FORMA-P038", /never reaches the engine/, library(replace('type="checkbox" id="{id}" name="{name}" data-event="{event}"', 'type="checkbox" id="{id}" name="{name}"'))],
+    ["a library that also sends the form by address", "FORMA-P008", /where a form sends what was typed/, library(replace('method="post" data-event="{event}"', 'method="post" action="mailto:a@example.org" data-event="{event}"'))],
+    ["the same over http", "FORMA-P008", /where a form sends what was typed/, library(replace('method="post" data-event="{event}"', 'method="post" action="http://example.org/save" data-event="{event}"'))]
   ]), []);
-  assert.equal(compile(sent("https://example.org/save")).code, 0);
-  assert.equal(compile(sent("save/")).code, 0);
+});
+
+// Limen's own tooling, from the installed package, judges the page Forma compiled.
+test("Limen's view-contract check passes the compiled form, and its contract parses", async () => {
+  const { parseViewContract, checkPage } = await import("@echelon-foundry/limen/dist/tooling/view-contract.js").catch(() => import(path.join(root, "node_modules/@echelon-foundry/limen/dist/tooling/view-contract.js")));
+  const parsed = parseViewContract(JSON.parse(VIEW));
+  assert.equal(parsed.ok, true, JSON.stringify(parsed.errors));
+  ["index", "saved"].forEach(name => {
+    const html = readFileSync(path.join(root, `experiments/strict/form/out/${name}.html`), "utf8");
+    assert.deepEqual(checkPage(`${name}.html`, html, parsed.contract), []);
+  });
 });
 
 test("the family's contract holds the form's own regions: sections that open with a heading, then one group of actions", () => {
-  const library = change => ({ library: change(LIBRARY), pinned: change(LIBRARY), source: SOURCE });
+  const library = change => ({ library: change(LIBRARY), pinned: change(LIBRARY), source: SOURCE, ...bound });
   const actions = SOURCE.slice(SOURCE.indexOf("<form-actions>"), SOURCE.indexOf("</form-actions>") + "</form-actions>".length);
   assert.deepEqual(refused([
     ["no actions", "FORMA-P062", /0 'actions' region/, page(text => text.replace(actions, ""))],
     ["two groups of actions", "FORMA-P062", /2 'actions' region/, page(text => text.replace(actions, actions + actions))],
     ["actions before the sections", "FORMA-P062", /'actions' region must come last/, page(text => text.replace(actions, "").replace("<form-section ", `${actions}<form-section `))],
-    ["actions with no button", "FORMA-P062", /holds 0 <button>/, page(replace('<form-submit label="Save changes"></form-submit>', ""))],
+    ["actions with no button", "FORMA-P062", /holds 0 <button>/, page(replace('<form-submit pending-from="saving" label="Save changes"></form-submit>', ""))],
     ["no section", "FORMA-P062", /0 'section' region/, page(text => text.slice(0, text.indexOf("<form-section ")) + actions + "</form-sectioned>")],
     ["a library whose section has no heading", "FORMA-P064", /'section' region has no heading/, library(replace('<h2 id="{id}">{heading}</h2>', '<p id="{id}">{heading}</p>'))],
-    ["a library that puts a stranger in the form", "FORMA-P063", /<p> is not a region of LAY-FORM-SECTIONED in the 'form' region/, library(replace('<slot content="components" allow="form-section form-actions"></slot>', '<p>Note</p><slot content="components" allow="form-section form-actions"></slot>'))],
+    ["a library that puts a stranger in the form", "FORMA-P063", /<p> is not a region of LAY-FORM-SECTIONED in the 'form' region/, library(replace('<slot content="components" allow="form-alert form-section form-actions"></slot>', '<p>Note</p><slot content="components" allow="form-alert form-section form-actions"></slot>'))],
+    ["two alerts", "FORMA-P062", /2 'alert' region/, page(text => text.replace(/(<form-alert [^>]*><\/form-alert>)/, "$1$1"))],
+    ["an alert after the sections", "FORMA-P062", /'alert' region must come first/, page(text => { const alert = text.match(/<form-alert [^>]*><\/form-alert>/)[0]; return text.replace(alert, "").replace("<form-actions>", `${alert}<form-actions>`); })],
     ["a library with a second form", "FORMA-P062", /2 'form' region/, library(replace("</form>\n</div>", "</form><form></form>\n</div>"))]
   ]), []);
 });
@@ -95,7 +115,7 @@ test("the family's contract holds the form's own regions: sections that open wit
 // control's own label, so it was read as part of the name. The patterns now name the control by the label's
 // words, and the checker refuses the old shape (FORMA-P027).
 test("a control is named by its label's words, not by a description written inside the label", () => {
-  const library = change => ({ library: change(LIBRARY), pinned: change(LIBRARY), source: SOURCE });
+  const library = change => ({ library: change(LIBRARY), pinned: change(LIBRARY), source: SOURCE, ...bound });
   assert.deepEqual(refused([
     ["a checkbox named by label and description together", "FORMA-P027", /is named by a label that also holds its description/, library(replace(' aria-labelledby="{id}-label"', ""))]
   ]), []);
@@ -109,7 +129,7 @@ test("a control is named by its label's words, not by a description written insi
 // A browser changes a value that is not in its field type's format and says nothing; measured in Chromium,
 // Firefox and WebKit on 2026-12-23 (tests/browser/control-names.spec.mjs holds the same list against real browsers).
 test("a written value is one its field type keeps, and a password is never written into the page", () => {
-  const field = (type, value) => page(replace('<form-field id="first-name" label="First name" name="first-name" autocomplete="given-name" required>', `<form-field id="first-name" label="First name" name="first-name" type="${type}" value="${value}">`));
+  const field = (type, value) => page(replace('<form-field id="first-name" event="settings:first-name" label="First name" name="first-name" autocomplete="given-name" required>', `<form-field id="first-name" event="settings:first-name" label="First name" name="first-name" type="${type}" value="${value}">`));
   assert.deepEqual(refused(VALUES.filter(([, , kept]) => !kept).map(([type, value]) => [`${type} ${value}`, "FORMA-P028", /a browser/, field(type, value)])), []);
   assert.deepEqual(VALUES.filter(([, , kept]) => kept).map(([type, value]) => [type, value, compile(field(type, value)).code]).filter(([, , code]) => code !== 0), []);
   assert.deepEqual(refused([

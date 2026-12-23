@@ -8,5 +8,7 @@ repin({
   here: path.dirname(fileURLToPath(import.meta.url)),
   library: "../../../compositions/form-sectioned.forma",
   sheets: ["all.css", "brands/example-harbor.css"],
+  view: "form.view.json",
+  scripts: ["app/main.js"],
   sources: ["source/index.forma", "source/saved.forma"]
 });

@@ -20,7 +20,7 @@ export const STRICT = "forma-strict-source/1";
 
 export const BASE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 5"/>';
 // A workspace: the library, a policy that pins it (or not), and one page source.
-export const workspace = ({ source = SOURCE, library = LIBRARY, pinned = library, profile = STRICT, extra = {}, approved = [] } = {}) => {
+export const workspace = ({ source = SOURCE, library = LIBRARY, pinned = library, profile = STRICT, extra = {}, approved = [], policy = {} } = {}) => {
   const dir = mkdtempSync(path.join(os.tmpdir(), "forma-strict-"));
   writeFileSync(path.join(dir, "library.forma"), library);
   writeFileSync(path.join(dir, "index.forma"), source);
@@ -30,7 +30,7 @@ export const workspace = ({ source = SOURCE, library = LIBRARY, pinned = library
     ...(profile ? { libraries: [{ href: "library.forma", sha256: sha(pinned) }] } : {}),
     // An SVG is carried only if the policy approves its bytes: the fixture's own two, and any a case names.
     images: [BASE_SVG, ...approved.map(name => extra[name])].map(text => ({ sha256: sha(text) })),
-    stylesheets: [], scripts: [], exceptions: []
+    stylesheets: [], scripts: [], exceptions: [], ...policy
   }));
   // The images the fixture shows, beside its source, as the compiler requires.
   ["depth.svg", "lock.svg"].forEach(name => writeFileSync(path.join(dir, name), BASE_SVG));

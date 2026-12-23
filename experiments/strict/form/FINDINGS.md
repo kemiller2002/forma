@@ -21,13 +21,27 @@ Forma's field, select, checkbox and action components carry a two-brand form at 
 | A select's description sits below it and a field's above | Seen in the first render | Gone with the field shape above |
 | `forma-measure` on `<div>` and `forma-stack` on `<form>` warn (FORMA-P012) | Canonical patterns show them on other elements only | Warnings left; the catalog specimen itself puts `forma-stack` on a form |
 
+## Bound to the application through Limen (2026-12-23)
+
+The compiled page runs with the real Limen kernel (0.9.1) and a test engine in Chromium, Firefox and WebKit (`tests/browser/strict-form-limen.spec.mjs`, 12 checks): the kernel starts on it, typed values reach the engine, the browser does not send the form itself, a refusal projected by the engine appears and clears, and the browser's own required-field check still stands in front. Limen's own view-contract tool passes both compiled pages.
+
+| Found | Done |
+| --- | --- |
+| Limen does not send a form's fields with its submit event; each control fires its own event. A form library with an event on the form alone would have submitted nothing | Every control composition requires an `event`. FORMA-P038 refuses a named control without one in a bound form |
+| **The earlier sign-in fixture has this fault.** `email-field` in `experiments/FCR-001/compositions/application.forma` has no event, so the address typed there would never reach the engine. The HelixNote pilot source uses the same library | **Not fixed.** Reported as a warning there (compatibility profile). Whether HelixNote's real page has it is not checked |
+| That fixture's view contract uses kinds (`"text"`, `"url"`, `"value": "form"`) that Limen's own parser does not define | Not fixed; Forma reads only the names |
+| To an engine that does not answer the kernel's handshake, a ticked and a cleared checkbox look the same (`checked` is sent from protocol 1.2) | The test engine accepts the handshake. This is Limen's rule, noted for whoever writes the F# engine |
+| A strict page could carry bindings with no view contract and only be warned | An error under the strict profile |
+
 ## Not covered
+
+- The engine is JavaScript test code. The initiative's rule is F# compiled to WebAssembly for application authority; none has driven this form.
+- Effects (saving over HTTP), a pending state that lasts, and focus moving to the alert.
 
 - A field's `type` and `autocomplete` can disagree (`type="email"` with `autocomplete="current-password"`), and a field that collects personal data may omit `autocomplete`. Neither is checked.
 - `min`, `max`, `step`, `pattern`, `maxlength` and `placeholder` are not offered by `form-field`.
 
 - Validation messages and the outcome of a submission. Forma has both (`forma-validation-message`, `forma-form__outcome`); the library has no composition for them and the contract no region.
 - Radio groups, text areas, switches, sliders, dates, file upload.
-- Binding the form to an application through Limen. The form is sent by the browser.
 - The primary action's distinction without colour (FS-R4) is not measured.
 - No adversarial trial has been run against the form library or the new parameter kinds.

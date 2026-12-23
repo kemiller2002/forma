@@ -87,7 +87,7 @@ A composition declares what each parameter may be: `name` (required), `name?` (o
 
 Text is written with `<` as `&lt;`, and a declaration (`<!…>`, `<?…>`) is refused. An id is plain: not empty, with no white space or character reference (FORMA-P022).
 
-An image address with no scheme names a file beside the page: a plain file name, not a link, a page or a manifest. The file is a PNG, JPEG, GIF, WebP or AVIF image by its name and its content, or an SVG whose exact bytes the policy approves under `"images"` (a list of `{ "href", "sha256" }`). The compiler does not read an SVG and carries an approved one as it is. A form's `action` is a page of the site or a plain `https` address (FORMA-P008). Under the strict profile `verify` refuses any file in the output that the build did not write or carry and the policy does not pin (FORMA-P043).
+An image address with no scheme names a file beside the page: a plain file name, not a link, a page or a manifest. The file is a PNG, JPEG, GIF, WebP or AVIF image by its name and its content, or an SVG whose exact bytes the policy approves under `"images"` (a list of `{ "href", "sha256" }`). The compiler does not read an SVG and carries an approved one as it is. A form's `action`, where a library writes one, is a page of the site or a plain `https` address (FORMA-P008). Under the strict profile `verify` refuses any file in the output that the build did not write or carry and the policy does not pin (FORMA-P043).
 
 The build carries each local image a page shows into the output and records its digest; `verify` refuses a carried image that is missing or changed (FORMA-P042). A link's scheme is judged as a browser reads it: character references are decoded and tabs, newlines and controls dropped before the scheme is read (FORMA-P008).
 
@@ -147,7 +147,8 @@ Owner direction of 2026-12-23. The strict profile is to be a small thing that ho
 - The contract says figures stand between sections; the checker does not enforce that.
 - The differential corpus is 240 pages from one seed and one library. It finds differences of the kinds its fragments can express; it is not a proof. It compares parsing, not what scripts, styles or user agents do afterwards.
 - Two libraries: the editorial narrative (six compositions) and the sectioned form (eight). Navigation and application patterns have none.
-- A form built from the form library is sent by the browser (`method="post"` to an address the page gives). Nothing binds it to an application through Limen yet.
+- The form library's behaviour is the application's, through Limen: the form and every control name an event, and what is pending or refused is projected by the engine. It is tested against the real kernel with a JavaScript test engine (`experiments/strict/form/app`); no F# engine compiled to WebAssembly has driven it.
+- Under the strict profile a page with bindings and no view contract is refused (FORMA-P035), and so is a named control with no event of its own inside a bound form (FORMA-P038): Limen does not send a form's fields with its submit event.
 - Library approval is a digest in the policy. There is no approver, expiry or revocation record for a library yet, as presentation extensions have.
 - A link or image may point at any `https` host; the policy restricts schemes, not origins.
 - No consumer build, CI gate or Studio export uses it (FCR-R129, R131, R132).

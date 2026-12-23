@@ -12,19 +12,22 @@
 <div class="forma-container">
 <div class="forma-measure forma-stack" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
 <header><h1>Account settings</h1><p>Manage profile, notification and security information.</p></header>
-<form class="forma-form forma-stack" method="post" action="saved.html">
+<form class="forma-form forma-stack" method="post" data-event="settings:save">
+
+  
+<template data-if="refused"><div class="forma-alert" role="alert"><div class="forma-alert__icon" aria-hidden="true">!</div><div><h2 class="forma-alert__title">Not saved</h2><p data-text="message"></p></div></div></template>
 
   
 <section class="forma-stack" aria-labelledby="profile"><h2 id="profile">Profile</h2>
 
     
-<div class="forma-field"><label class="forma-field__label" for="first-name">First name</label><input id="first-name" name="first-name" autocomplete="given-name" required></div>
+<div class="forma-field"><label class="forma-field__label" for="first-name">First name</label><input id="first-name" name="first-name" data-event="settings:first-name" autocomplete="given-name" required></div>
 
     
-<div class="forma-field"><label class="forma-field__label" for="email">Email</label><span class="forma-field__description" id="email-description">Used for sign-in and for security notices.</span><input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-description"></div>
+<div class="forma-field"><label class="forma-field__label" for="email">Email</label><span class="forma-field__description" id="email-description">Used for sign-in and for security notices.</span><input type="email" id="email" name="email" data-event="settings:email" autocomplete="email" required aria-describedby="email-description"></div>
 
     
-<div class="forma-field"><label class="forma-field__label" for="region">Region</label><span class="forma-field__description" id="region-description">Decides the date and number formats you see.</span><span class="forma-select"><select class="forma-select__input" id="region" name="region" aria-describedby="region-description">
+<div class="forma-field"><label class="forma-field__label" for="region">Region</label><span class="forma-field__description" id="region-description">Decides the date and number formats you see.</span><span class="forma-select"><select class="forma-select__input" id="region" name="region" data-event="settings:region" aria-describedby="region-description">
       <option value="eu" selected>Europe</option>
       <option value="na">North America</option>
       <option value="apac">Asia Pacific</option>
@@ -37,10 +40,10 @@
 <section class="forma-stack" aria-labelledby="notices"><h2 id="notices">Notices</h2>
 
     
-<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="notice-security" name="notice-security" value="on" checked aria-labelledby="notice-security-label" aria-describedby="notice-security-description"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="notice-security-label">Security notices</span><span class="forma-checkbox__description" id="notice-security-description">Sign-ins from a new device and password changes.</span></span></label>
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="notice-security" name="notice-security" data-event="settings:notice-security" value="on" checked aria-labelledby="notice-security-label" aria-describedby="notice-security-description"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="notice-security-label">Security notices</span><span class="forma-checkbox__description" id="notice-security-description">Sign-ins from a new device and password changes.</span></span></label>
 
     
-<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="notice-product" name="notice-product" value="on" aria-labelledby="notice-product-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="notice-product-label">Product news</span></span></label>
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="notice-product" name="notice-product" data-event="settings:notice-product" value="on" aria-labelledby="notice-product-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="notice-product-label">Product news</span></span></label>
 
   
 </section>
@@ -49,10 +52,10 @@
 <section class="forma-stack" aria-labelledby="security"><h2 id="security">Security</h2>
 
     
-<div class="forma-field"><label class="forma-field__label" for="current-password">Current password</label><input type="password" id="current-password" name="current-password" autocomplete="current-password"></div>
+<div class="forma-field"><label class="forma-field__label" for="current-password">Current password</label><input type="password" id="current-password" name="current-password" data-event="settings:current-password" autocomplete="current-password"></div>
 
     
-<div class="forma-field"><label class="forma-field__label" for="new-password">New password</label><span class="forma-field__description" id="new-password-description">At least twelve characters.</span><input type="password" id="new-password" name="new-password" autocomplete="new-password" aria-describedby="new-password-description"></div>
+<div class="forma-field"><label class="forma-field__label" for="new-password">New password</label><span class="forma-field__description" id="new-password-description">At least twelve characters.</span><input type="password" id="new-password" name="new-password" data-event="settings:new-password" autocomplete="new-password" aria-describedby="new-password-description"></div>
 
   
 </section>
@@ -60,7 +63,7 @@
   
 <div class="forma-actions">
     
-<button type="submit" data-forma-variant="primary">Save changes</button>
+<button type="submit" data-forma-variant="primary" data-bind-disabled="saving">Save changes</button>
 
     
 <a class="forma-button" href="index.html">Cancel</a>
@@ -72,5 +75,6 @@
 </div>
 </div>
 </main>
+<script type="module" src="../app/main.js"></script>
 </body>
 </html>
