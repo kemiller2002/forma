@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { compile, refused, replace, root, run } from "./strict-profile.shared.mjs";
+import { VALUES } from "./strict-form.values.mjs";
 
 const LIBRARY = readFileSync(path.join(root, "compositions/form-sectioned.forma"), "utf8");
 const SOURCE = readFileSync(path.join(root, "experiments/strict/form/source/index.forma"), "utf8");
@@ -103,4 +104,16 @@ test("a control is named by its label's words, not by a description written insi
     const described = [...pattern.matchAll(/<(?:input|select)\b[^>]*aria-describedby="[^"]+"[^>]*>/gs)].map(match => match[0]);
     assert.ok(described.length > 0 && described.every(control => /aria-labelledby="[^"]+"/.test(control)), `${name}: ${described.join("\n")}`);
   });
+});
+
+// A browser changes a value that is not in its field type's format and says nothing; measured in Chromium,
+// Firefox and WebKit on 2026-12-23 (tests/browser/control-names.spec.mjs holds the same list against real browsers).
+test("a written value is one its field type keeps, and a password is never written into the page", () => {
+  const field = (type, value) => page(replace('<form-field id="first-name" label="First name" name="first-name" autocomplete="given-name" required>', `<form-field id="first-name" label="First name" name="first-name" type="${type}" value="${value}">`));
+  assert.deepEqual(refused(VALUES.filter(([, , kept]) => !kept).map(([type, value]) => [`${type} ${value}`, "FORMA-P028", /a browser/, field(type, value)])), []);
+  assert.deepEqual(VALUES.filter(([, , kept]) => kept).map(([type, value]) => [type, value, compile(field(type, value)).code]).filter(([, , code]) => code !== 0), []);
+  assert.deepEqual(refused([
+    ["a password in the page", "FORMA-P028", /password written into the page/, field("password", "hunter2")],
+    ["a line break in a one-line field", "FORMA-P028", /line break/, field("text", "a&#10;b")]
+  ]), []);
 });

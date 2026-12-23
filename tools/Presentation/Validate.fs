@@ -443,5 +443,29 @@ let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
             |> List.map (fun c ->
                 finding "FORMA-P027" Error c.Origin (segment c) "forma/accessibility-obligations" (sprintf "<%s> is named by a label that also holds its description, so the description is read as part of its name and then again." c.Tag)
                     "Give the label's words an id and name the control with aria-labelledby, as Forma's select, checkbox and switch patterns do."))
+    // A browser changes a written value that is not in its field type's own format, and says nothing: a
+    // date not written yyyy-mm-dd and a number with a comma are emptied, and a space or line break at the
+    // edge of an address is dropped (measured in Chromium, Firefox and WebKit). A password written into
+    // the page is a secret anyone can read in its source.
+    let values =
+        let changed (kind: string) (value: string) : string option =
+            let matches (pattern: string) = System.Text.RegularExpressions.Regex.IsMatch(value, pattern)
+            match kind with
+            | "password" -> Some "is a password written into the page, where anyone who opens its source reads it"
+            | "date" when not (matches "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" && fst (System.DateTime.TryParseExact(value, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None))) ->
+                Some "is not a date written yyyy-mm-dd, so a browser shows the field empty"
+            | "number" when not (matches "^-?([0-9]+|[0-9]*\\.[0-9]+)([eE][-+]?[0-9]+)?$") -> Some "is not a number as a browser reads one (digits, an optional point, no comma, sign or space), so a browser shows the field empty"
+            | "text" | "search" | "tel" | "url" | "email" when value.Contains '\n' || value.Contains '\r' -> Some "holds a line break, which a browser removes from a one-line field"
+            | "url" | "email" when value <> value.Trim() -> Some "begins or ends with a space, which a browser removes"
+            | _ -> None
+        all
+        |> List.filter (fun e -> e.Tag = "input")
+        |> List.collect (fun e ->
+            match attr "value" e with
+            | Some value when value <> "" ->
+                changed ((attr "type" e |> Option.defaultValue "text").ToLowerInvariant()) (decoded value)
+                |> Option.map (fun why -> finding "FORMA-P028" Error e.Origin (segment e) "forma/accessibility-obligations" (sprintf "The value \"%s\" %s." (if attr "type" e = Some "password" then "…" else value) why) "Write the value in the form its field type takes, or leave it out.")
+                |> Option.toList
+            | _ -> [])
     let layouts = Layout.findings ctx.Registry.Forma (ctx.Registry.Layouts |> List.map Layout.parse) segment all
-    unverified @ extensionFindings ctx tops @ layouts @ described @ (tops |> List.collect (walk ctx doc scope))
+    unverified @ extensionFindings ctx tops @ layouts @ described @ values @ (tops |> List.collect (walk ctx doc scope))

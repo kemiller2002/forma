@@ -21,3 +21,11 @@ for (const [pattern, role, name, description] of CASES) {
     await expect(control).toBeFocused();
   });
 }
+
+// What a browser does with a written value, against what the checker says it does (FORMA-P028).
+test("a field keeps exactly the written values the checker accepts", async ({ page }) => {
+  const { VALUES } = await import("../strict-form.values.mjs");
+  await page.setContent(VALUES.map(([type, value], index) => `<input id="v${index}" type="${type}" value="${value}">`).join(""));
+  const kept = await page.evaluate(() => [...document.querySelectorAll("input")].map(input => input.value === input.getAttribute("value")));
+  expect(VALUES.map(([type, value], index) => [type, value, kept[index]])).toEqual(VALUES);
+});
