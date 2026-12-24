@@ -2,9 +2,9 @@
   "schema": "forma.build-manifest/1",
   "profile": "forma-strict-source/1",
   "compiler": "0.1.0",
-  "forma": "2.1.0",
-  "registrySha256": "63f99ff990cf50530381050466c7f145c3dfdf808d9d279fa0c44fa474905a38",
-  "policySha256": "0b32c7f8ff5cea61b9973c651e43e45ad689407492e25cdcfc8e7973a032d4fb",
+  "forma": "2.1.1",
+  "registrySha256": "5e3ccdc8a87b320b6c34e363e8c9b467f6cd003cc87214dc4e51062494931c2d",
+  "policySha256": "006203de8f829d07dc8279d0b1b7cadd9e093e92adb29327ce8e4d9c45da12e1",
   "libraries": [
     {
       "path": "../../../compositions/editorial-narrative.forma",

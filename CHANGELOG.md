@@ -7,6 +7,10 @@ published as GitHub release tarballs
 and to npm. Earlier releases are described in `docs/CONSUMING-FORMA.md` and
 `HANDOFF.md`.
 
+## 2.1.1
+
+- `forma-presentation` reports when it cannot start (no `dotnet` on PATH) and exits 6. It used to exit 1 and print nothing, which a build script could not tell from findings in a page. Exit codes: 0 clean, 2 invalid arguments, 3 findings, 6 the tool did not run. Found by the Forma Studio pilot (FCR-003).
+
 ## 2.1.0
 
 The presentation tool is now in the package, so a consumer can check and compile pages with the release it installs. Additive; nothing in 2.0.0 changes.

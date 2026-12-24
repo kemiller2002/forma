@@ -59,3 +59,29 @@ refused a stale copy of the marketing stylesheet (FORMA-P041) until the package'
 
 Not done: Studio itself is unchanged. It can pin 2.1.0 once that release exists.
 
+## Studio's marketing site on the compiled page (2026-12-24)
+
+Done in forma-studio against 2.1.0: `site/index.forma` compiled with the packaged tool and library, checked
+against the packaged registry, no stylesheet of Studio's own. The hand-written `site/index.html` and
+`site/styles.css` (171 lines of local CSS, 28 local classes) are removed. Baseline for this surface was 57
+findings; the compiled page has 0.
+
+What the checker caught while doing it: Studio's theme copier put two stylesheets the page does not load
+into the deploy folder, and `check` refused them (FORMA-P044) until the build copied only what the page loads.
+
+Rendered in Chromium, Firefox and WebKit at 320, 768 and 1280 px: no failed requests, no horizontal
+overflow, fonts loaded, both "Open Studio" links present. axe: no violations, light and dark.
+
+## Finding 2: the launcher failed silently without .NET
+
+Run through a shell with no `dotnet`, `forma-presentation` exited 1 and printed nothing. Fixed in 2.1.1:
+it says what is missing and exits 6.
+
+## Finding 3, open: a long word in the hero title breaks mid-word at 320 px
+
+"implementation." in the display heading wraps as "implementatio / n." at 320 px. Forma breaks a word only
+when it cannot fit (deliberate, MKT-CONTAIN); the size that makes it not fit, 47 px at 320 px, is set by the
+Echelon theme's `--forma-type-size-h1` (`clamp(2.5rem, 1.75rem + 6vw, 7.25rem)`). The hand-written site
+used a larger minimum (52.8 px), so this is not new with the compiled page. The theme lives in
+echelon-design-system, outside this initiative's repositories. Not fixed.
+

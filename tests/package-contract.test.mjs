@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import test from "node:test";
 // The release guard's tests run with the package contract (npm run test:package);
 // wiring them here keeps package.json, which the package ships, unchanged.
@@ -288,4 +288,12 @@ test("1.3.0 ships the remaining P0 component patterns and styles them in dist/al
     assert.match(css, new RegExp(`\\.${root}(?![a-z0-9-])`), `dist/all.css styles .${root}`);
     assert.match(fs.readFileSync(`patterns/${slug}.html`, "utf8"), new RegExp(`class="[^"]*${root}`), `${slug} pattern uses .${root}`);
   }
+});
+
+// Found by the Studio pilot (FCR-003): without `dotnet` the launcher exited 1 and said nothing, which a
+// build script cannot tell from findings in a page.
+test("the presentation launcher says so, and exits 6, when the .NET SDK is not available", () => {
+  const result = spawnSync(process.execPath, ["tools/Presentation/cli.mjs", "check", "nothing"], { encoding: "utf8", env: { PATH: "" } });
+  assert.equal(result.status, 6);
+  assert.match(result.stderr, /forma-presentation could not (run|be built).*\.NET SDK 10\.0/s);
 });

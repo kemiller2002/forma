@@ -19,4 +19,10 @@ if (!existsSync(dll)) {
   }
 }
 const result = spawnSync("dotnet", [dll, ...process.argv.slice(2)], { stdio: "inherit", env: environment });
-process.exit(result.status ?? 1);
+// The tool could not be started at all (no `dotnet` on PATH, or it was killed): say so. Exit 6 is
+// "the tool did not run", so a caller never mistakes it for a finding in the page.
+if (result.error || result.status === null) {
+  console.error(`forma-presentation could not run: ${result.error?.message ?? `stopped by ${result.signal}`}. It needs the .NET SDK 10.0 on PATH.`);
+  process.exit(6);
+}
+process.exit(result.status);
