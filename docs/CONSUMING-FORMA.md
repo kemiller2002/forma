@@ -419,6 +419,10 @@ It exits 1 on any error. The installed package is the source of truth: its token
 
 Application-owned properties such as `--causa-*` are never reported. Keep `forma-color` for color-role pairing rules; the two validators agree on the color namespace.
 
+## 2.1.1
+
+Nothing to change. `forma-presentation` now exits 6 with a message when the .NET SDK is missing, instead of exiting 1 silently.
+
 ## 2.1.0
 
 Adds the presentation tool to the package. Nothing to change when upgrading from 2.0.0.

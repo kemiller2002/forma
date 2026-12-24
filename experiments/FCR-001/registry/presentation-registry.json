@@ -1,6 +1,6 @@
 {
   "schema": "forma.presentation-registry/1",
-  "forma": "2.1.0",
+  "forma": "2.1.1",
   "sources": [
     {
       "path": "dist/all.css",
