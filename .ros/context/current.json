@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "b3ea6d75551f55009d3f2c41",
-        "recordedAt": "2026-12-23T13:08:30.000Z",
+        "id": "b77c57fd8163ef54ec50db0b",
+        "recordedAt": "2026-12-23T22:40:03.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "0322ccd7214b7cf893d8b1ad729bd063e54c6596",
+        "commit": "b794130a85bfed626eadb84219fc847c03ffc874",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "0322ccd7214b7cf893d8b1ad729bd063e54c6596",
-        "summary": "Readiness decision recorded as Simplify (DF-FORMA-2026-0007, owner's words). Sectioned form gained field messages and a submission outcome through the library; three Forma defects found by rendering and fixed (when-invalid cascade, select message, layout first/last for several members). Checker suite 111 pass, package 29, conformance 1036 pass locally, form browser specs pass in three engines.",
-        "nextAction": "Bounded consumer qualification pilots under the remaining gates; owner to pick the first consumer.",
+        "remoteCommit": "b794130a85bfed626eadb84219fc847c03ffc874",
+        "summary": "Studio pilot finding 1: the 2.0.0 package could not be used by a consumer (no tool, registry, contracts or marketing library). Fixed as 2.1.0 on the branch and proven by installing the packed tarball into an empty project and compiling Studio's route. npm publishing still fails with E404 (owner's token).",
+        "nextAction": "Owner merges PR 236 to release 2.1.0; then pin it in Studio and switch the marketing site to the compiled page.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"

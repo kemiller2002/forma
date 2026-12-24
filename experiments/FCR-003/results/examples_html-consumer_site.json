@@ -1,0 +1,1103 @@
+{
+  "schema": "forma.diagnostics/1",
+  "tool": "forma-presentation 0.1.0",
+  "errors": 64,
+  "warnings": 4,
+  "diagnostics": [
+    {
+      "id": "FORMA-P044",
+      "severity": "error",
+      "file": "examples/html-consumer/site/assets/echelon-theme/echelon-app.css",
+      "line": 1,
+      "column": 1,
+      "path": "",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet file \u0027assets/echelon-theme/echelon-app.css\u0027 is in the deploy directory but not named by the policy.",
+      "fix": "Remove it. Application CSS needs a reviewed policy entry.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P044",
+      "severity": "error",
+      "file": "examples/html-consumer/site/assets/echelon-theme/echelon-fonts.css",
+      "line": 1,
+      "column": 1,
+      "path": "",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet file \u0027assets/echelon-theme/echelon-fonts.css\u0027 is in the deploy directory but not named by the policy.",
+      "fix": "Remove it. Application CSS needs a reviewed policy entry.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P044",
+      "severity": "error",
+      "file": "examples/html-consumer/site/assets/echelon-theme/echelon.css",
+      "line": 1,
+      "column": 1,
+      "path": "",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet file \u0027assets/echelon-theme/echelon.css\u0027 is in the deploy directory but not named by the policy.",
+      "fix": "Remove it. Application CSS needs a reviewed policy entry.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P044",
+      "severity": "error",
+      "file": "examples/html-consumer/site/assets/forma/brands/example-harbor.css",
+      "line": 1,
+      "column": 1,
+      "path": "",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet file \u0027assets/forma/brands/example-harbor.css\u0027 is in the deploy directory but not named by the policy.",
+      "fix": "Remove it. Application CSS needs a reviewed policy entry.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P044",
+      "severity": "error",
+      "file": "examples/html-consumer/site/assets/forma/components.css",
+      "line": 1,
+      "column": 1,
+      "path": "",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet file \u0027assets/forma/components.css\u0027 is in the deploy directory but not named by the policy.",
+      "fix": "Remove it. Application CSS needs a reviewed policy entry.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P044",
+      "severity": "error",
+      "file": "examples/html-consumer/site/assets/forma/foundations.css",
+      "line": 1,
+      "column": 1,
+      "path": "",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet file \u0027assets/forma/foundations.css\u0027 is in the deploy directory but not named by the policy.",
+      "fix": "Remove it. Application CSS needs a reviewed policy entry.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P044",
+      "severity": "error",
+      "file": "examples/html-consumer/site/assets/forma/tokens.css",
+      "line": 1,
+      "column": 1,
+      "path": "",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet file \u0027assets/forma/tokens.css\u0027 is in the deploy directory but not named by the policy.",
+      "fix": "Remove it. Application CSS needs a reviewed policy entry.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/application.embedded.html",
+      "line": 7,
+      "column": 3,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/tokens.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/application.embedded.html",
+      "line": 8,
+      "column": 3,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/foundations.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/application.embedded.html",
+      "line": 9,
+      "column": 3,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/components.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P026",
+      "severity": "error",
+      "file": "examples/html-consumer/site/application.embedded.html",
+      "line": 15,
+      "column": 1,
+      "path": "html \u003E body \u003E main",
+      "contract": "forma/page-frame",
+      "message": "Content sits directly in \u003Cmain\u003E with no page frame, so it touches the edge of the screen.",
+      "fix": "Wrap the content of \u003Cmain\u003E in an element with class forma-container (data-forma-width sets its width), or use the site or application shell.",
+      "alternatives": [],
+      "examples": [
+        "patterns/container.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P012",
+      "severity": "warning",
+      "file": "examples/html-consumer/site/application.embedded.html",
+      "line": 18,
+      "column": 3,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E aside.forma-alert",
+      "contract": "presentation-registry/forma@2.0.0#forma-alert",
+      "message": "\u0027forma-alert\u0027 is on \u003Caside\u003E; canonical patterns use it on \u003Cdiv\u003E.",
+      "fix": "Check that the native semantics still match the pattern.",
+      "alternatives": [],
+      "examples": [
+        "patterns/alert.html",
+        "patterns/fault-banner.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P024",
+      "severity": "error",
+      "file": "examples/html-consumer/site/application.embedded.html",
+      "line": 48,
+      "column": 32,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E section.forma-surface \u003E div.forma-actions \u003E button",
+      "contract": "forma/action-outcomes",
+      "message": "Button has no effect: it is not a form submit or reset and has no declared action.",
+      "fix": "Bind it with data-event, use a native form action, or remove it. Every enabled action needs an observable outcome.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/application.html",
+      "line": 7,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/tokens.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/application.html",
+      "line": 8,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/foundations.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/application.html",
+      "line": 9,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/components.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P026",
+      "severity": "error",
+      "file": "examples/html-consumer/site/application.html",
+      "line": 13,
+      "column": 7,
+      "path": "html \u003E body \u003E main",
+      "contract": "forma/page-frame",
+      "message": "Content sits directly in \u003Cmain\u003E with no page frame, so it touches the edge of the screen.",
+      "fix": "Wrap the content of \u003Cmain\u003E in an element with class forma-container (data-forma-width sets its width), or use the site or application shell.",
+      "alternatives": [],
+      "examples": [
+        "patterns/container.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P012",
+      "severity": "warning",
+      "file": "examples/html-consumer/site/application.html",
+      "line": 16,
+      "column": 9,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E aside.forma-alert",
+      "contract": "presentation-registry/forma@2.0.0#forma-alert",
+      "message": "\u0027forma-alert\u0027 is on \u003Caside\u003E; canonical patterns use it on \u003Cdiv\u003E.",
+      "fix": "Check that the native semantics still match the pattern.",
+      "alternatives": [],
+      "examples": [
+        "patterns/alert.html",
+        "patterns/fault-banner.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P024",
+      "severity": "error",
+      "file": "examples/html-consumer/site/application.html",
+      "line": 46,
+      "column": 38,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E section.forma-surface \u003E div.forma-actions \u003E button",
+      "contract": "forma/action-outcomes",
+      "message": "Button has no effect: it is not a form submit or reset and has no declared action.",
+      "fix": "Bind it with data-event, use a native form action, or remove it. Every enabled action needs an observable outcome.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/branded.html",
+      "line": 7,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/tokens.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/branded.html",
+      "line": 8,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/foundations.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/branded.html",
+      "line": 9,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/components.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/branded.html",
+      "line": 10,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/brands/example-harbor.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P026",
+      "severity": "error",
+      "file": "examples/html-consumer/site/branded.html",
+      "line": 14,
+      "column": 7,
+      "path": "html \u003E body \u003E main",
+      "contract": "forma/page-frame",
+      "message": "Content sits directly in \u003Cmain\u003E with no page frame, so it touches the edge of the screen.",
+      "fix": "Wrap the content of \u003Cmain\u003E in an element with class forma-container (data-forma-width sets its width), or use the site or application shell.",
+      "alternatives": [],
+      "examples": [
+        "patterns/container.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P012",
+      "severity": "warning",
+      "file": "examples/html-consumer/site/branded.html",
+      "line": 17,
+      "column": 9,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E aside.forma-alert",
+      "contract": "presentation-registry/forma@2.0.0#forma-alert",
+      "message": "\u0027forma-alert\u0027 is on \u003Caside\u003E; canonical patterns use it on \u003Cdiv\u003E.",
+      "fix": "Check that the native semantics still match the pattern.",
+      "alternatives": [],
+      "examples": [
+        "patterns/alert.html",
+        "patterns/fault-banner.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P024",
+      "severity": "error",
+      "file": "examples/html-consumer/site/branded.html",
+      "line": 47,
+      "column": 38,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E section.forma-surface \u003E div.forma-actions \u003E button",
+      "contract": "forma/action-outcomes",
+      "message": "Button has no effect: it is not a form submit or reset and has no declared action.",
+      "fix": "Bind it with data-event, use a native form action, or remove it. Every enabled action needs an observable outcome.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/echelon.html",
+      "line": 7,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/tokens.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/echelon.html",
+      "line": 8,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/foundations.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/echelon.html",
+      "line": 9,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/components.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/echelon.html",
+      "line": 10,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/echelon-theme/echelon.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/echelon.html",
+      "line": 11,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/echelon-theme/echelon-fonts.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/echelon.html",
+      "line": 12,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/echelon-theme/echelon-app.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P026",
+      "severity": "error",
+      "file": "examples/html-consumer/site/echelon.html",
+      "line": 16,
+      "column": 7,
+      "path": "html \u003E body \u003E main",
+      "contract": "forma/page-frame",
+      "message": "Content sits directly in \u003Cmain\u003E with no page frame, so it touches the edge of the screen.",
+      "fix": "Wrap the content of \u003Cmain\u003E in an element with class forma-container (data-forma-width sets its width), or use the site or application shell.",
+      "alternatives": [],
+      "examples": [
+        "patterns/container.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P012",
+      "severity": "warning",
+      "file": "examples/html-consumer/site/echelon.html",
+      "line": 19,
+      "column": 9,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E aside.forma-alert",
+      "contract": "presentation-registry/forma@2.0.0#forma-alert",
+      "message": "\u0027forma-alert\u0027 is on \u003Caside\u003E; canonical patterns use it on \u003Cdiv\u003E.",
+      "fix": "Check that the native semantics still match the pattern.",
+      "alternatives": [],
+      "examples": [
+        "patterns/alert.html",
+        "patterns/fault-banner.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P024",
+      "severity": "error",
+      "file": "examples/html-consumer/site/echelon.html",
+      "line": 49,
+      "column": 38,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E section.forma-surface \u003E div.forma-actions \u003E button",
+      "contract": "forma/action-outcomes",
+      "message": "Button has no effect: it is not a form submit or reset and has no declared action.",
+      "fix": "Bind it with data-event, use a native form action, or remove it. Every enabled action needs an observable outcome.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P026",
+      "severity": "error",
+      "file": "examples/html-consumer/site/index.html",
+      "line": 2,
+      "column": 89,
+      "path": "html \u003E body \u003E main",
+      "contract": "forma/page-frame",
+      "message": "Content sits directly in \u003Cmain\u003E with no page frame, so it touches the edge of the screen.",
+      "fix": "Wrap the content of \u003Cmain\u003E in an element with class forma-container (data-forma-width sets its width), or use the site or application shell.",
+      "alternatives": [],
+      "examples": [
+        "patterns/container.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/launch-readiness.workflow.html",
+      "line": 7,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/tokens.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/launch-readiness.workflow.html",
+      "line": 8,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/foundations.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/launch-readiness.workflow.html",
+      "line": 9,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/components.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P026",
+      "severity": "error",
+      "file": "examples/html-consumer/site/launch-readiness.workflow.html",
+      "line": 13,
+      "column": 7,
+      "path": "html \u003E body \u003E main",
+      "contract": "forma/page-frame",
+      "message": "Content sits directly in \u003Cmain\u003E with no page frame, so it touches the edge of the screen.",
+      "fix": "Wrap the content of \u003Cmain\u003E in an element with class forma-container (data-forma-width sets its width), or use the site or application shell.",
+      "alternatives": [],
+      "examples": [
+        "patterns/container.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P004",
+      "severity": "error",
+      "file": "examples/html-consumer/site/launch-readiness.workflow.html",
+      "line": 29,
+      "column": 13,
+      "path": "html \u003E body \u003E main \u003E figure.forma-diagram \u003E div.forma-diagram__viewport \u003E div.forma-diagram__canvas \u003E article.forma-diagram-node",
+      "contract": "presentation-policy/1#styles",
+      "message": "Inline style sets --forma-diagram-h, which no component in scope reads.",
+      "fix": "Express the intent with a Forma component, attribute or token. Appearance lives in pinned stylesheets.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P004",
+      "severity": "error",
+      "file": "examples/html-consumer/site/launch-readiness.workflow.html",
+      "line": 33,
+      "column": 13,
+      "path": "html \u003E body \u003E main \u003E figure.forma-diagram \u003E div.forma-diagram__viewport \u003E div.forma-diagram__canvas \u003E article.forma-diagram-node",
+      "contract": "presentation-policy/1#styles",
+      "message": "Inline style sets --forma-diagram-h, which no component in scope reads.",
+      "fix": "Express the intent with a Forma component, attribute or token. Appearance lives in pinned stylesheets.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P004",
+      "severity": "error",
+      "file": "examples/html-consumer/site/launch-readiness.workflow.html",
+      "line": 37,
+      "column": 13,
+      "path": "html \u003E body \u003E main \u003E figure.forma-diagram \u003E div.forma-diagram__viewport \u003E div.forma-diagram__canvas \u003E article.forma-diagram-node",
+      "contract": "presentation-policy/1#styles",
+      "message": "Inline style sets --forma-diagram-h, which no component in scope reads.",
+      "fix": "Express the intent with a Forma component, attribute or token. Appearance lives in pinned stylesheets.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P004",
+      "severity": "error",
+      "file": "examples/html-consumer/site/launch-readiness.workflow.html",
+      "line": 41,
+      "column": 13,
+      "path": "html \u003E body \u003E main \u003E figure.forma-diagram \u003E div.forma-diagram__viewport \u003E div.forma-diagram__canvas \u003E article.forma-diagram-node",
+      "contract": "presentation-policy/1#styles",
+      "message": "Inline style sets --forma-diagram-h, which no component in scope reads.",
+      "fix": "Express the intent with a Forma component, attribute or token. Appearance lives in pinned stylesheets.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P004",
+      "severity": "error",
+      "file": "examples/html-consumer/site/launch-readiness.workflow.html",
+      "line": 45,
+      "column": 13,
+      "path": "html \u003E body \u003E main \u003E figure.forma-diagram \u003E div.forma-diagram__viewport \u003E div.forma-diagram__canvas \u003E article.forma-diagram-node",
+      "contract": "presentation-policy/1#styles",
+      "message": "Inline style sets --forma-diagram-h, which no component in scope reads.",
+      "fix": "Express the intent with a Forma component, attribute or token. Appearance lives in pinned stylesheets.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/responsive.html",
+      "line": 7,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/tokens.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/responsive.html",
+      "line": 8,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/foundations.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/responsive.html",
+      "line": 9,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/components.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P026",
+      "severity": "error",
+      "file": "examples/html-consumer/site/responsive.html",
+      "line": 13,
+      "column": 7,
+      "path": "html \u003E body \u003E main",
+      "contract": "forma/page-frame",
+      "message": "Content sits directly in \u003Cmain\u003E with no page frame, so it touches the edge of the screen.",
+      "fix": "Wrap the content of \u003Cmain\u003E in an element with class forma-container (data-forma-width sets its width), or use the site or application shell.",
+      "alternatives": [],
+      "examples": [
+        "patterns/container.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P024",
+      "severity": "error",
+      "file": "examples/html-consumer/site/responsive.html",
+      "line": 36,
+      "column": 36,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E div.forma-actions \u003E button",
+      "contract": "forma/action-outcomes",
+      "message": "Button has no effect: it is not a form submit or reset and has no declared action.",
+      "fix": "Bind it with data-event, use a native form action, or remove it. Every enabled action needs an observable outcome.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.embedded.html",
+      "line": 7,
+      "column": 3,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/tokens.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.embedded.html",
+      "line": 8,
+      "column": 3,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/foundations.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.embedded.html",
+      "line": 9,
+      "column": 3,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/components.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P026",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.embedded.html",
+      "line": 15,
+      "column": 1,
+      "path": "html \u003E body \u003E main",
+      "contract": "forma/page-frame",
+      "message": "Content sits directly in \u003Cmain\u003E with no page frame, so it touches the edge of the screen.",
+      "fix": "Wrap the content of \u003Cmain\u003E in an element with class forma-container (data-forma-width sets its width), or use the site or application shell.",
+      "alternatives": [],
+      "examples": [
+        "patterns/container.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P004",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.embedded.html",
+      "line": 34,
+      "column": 9,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E figure.forma-diagram \u003E div.forma-diagram__viewport \u003E div.forma-diagram__canvas \u003E article.forma-diagram-node",
+      "contract": "presentation-policy/1#styles",
+      "message": "Inline style sets --forma-diagram-h, which no component in scope reads.",
+      "fix": "Express the intent with a Forma component, attribute or token. Appearance lives in pinned stylesheets.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P004",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.embedded.html",
+      "line": 38,
+      "column": 9,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E figure.forma-diagram \u003E div.forma-diagram__viewport \u003E div.forma-diagram__canvas \u003E article.forma-diagram-node",
+      "contract": "presentation-policy/1#styles",
+      "message": "Inline style sets --forma-diagram-h, which no component in scope reads.",
+      "fix": "Express the intent with a Forma component, attribute or token. Appearance lives in pinned stylesheets.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P004",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.embedded.html",
+      "line": 42,
+      "column": 9,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E figure.forma-diagram \u003E div.forma-diagram__viewport \u003E div.forma-diagram__canvas \u003E article.forma-diagram-node",
+      "contract": "presentation-policy/1#styles",
+      "message": "Inline style sets --forma-diagram-h, which no component in scope reads.",
+      "fix": "Express the intent with a Forma component, attribute or token. Appearance lives in pinned stylesheets.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P004",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.embedded.html",
+      "line": 46,
+      "column": 9,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E figure.forma-diagram \u003E div.forma-diagram__viewport \u003E div.forma-diagram__canvas \u003E article.forma-diagram-node",
+      "contract": "presentation-policy/1#styles",
+      "message": "Inline style sets --forma-diagram-h, which no component in scope reads.",
+      "fix": "Express the intent with a Forma component, attribute or token. Appearance lives in pinned stylesheets.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P004",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.embedded.html",
+      "line": 50,
+      "column": 9,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E figure.forma-diagram \u003E div.forma-diagram__viewport \u003E div.forma-diagram__canvas \u003E article.forma-diagram-node",
+      "contract": "presentation-policy/1#styles",
+      "message": "Inline style sets --forma-diagram-h, which no component in scope reads.",
+      "fix": "Express the intent with a Forma component, attribute or token. Appearance lives in pinned stylesheets.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.html",
+      "line": 7,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/tokens.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.html",
+      "line": 8,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/foundations.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P009",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.html",
+      "line": 9,
+      "column": 5,
+      "path": "html \u003E head \u003E link",
+      "contract": "presentation-policy/1#stylesheets",
+      "message": "Stylesheet \u0027assets/forma/components.css\u0027 is not named by the policy.",
+      "fix": "Pages load only the pinned Forma and brand stylesheets.",
+      "alternatives": [
+        "assets/forma/forma-marketing.css",
+        "assets/theme/echelon-marketing.css",
+        "assets/theme/echelon-fonts.css"
+      ],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P026",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.html",
+      "line": 13,
+      "column": 7,
+      "path": "html \u003E body \u003E main",
+      "contract": "forma/page-frame",
+      "message": "Content sits directly in \u003Cmain\u003E with no page frame, so it touches the edge of the screen.",
+      "fix": "Wrap the content of \u003Cmain\u003E in an element with class forma-container (data-forma-width sets its width), or use the site or application shell.",
+      "alternatives": [],
+      "examples": [
+        "patterns/container.html"
+      ],
+      "via": []
+    },
+    {
+      "id": "FORMA-P004",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.html",
+      "line": 32,
+      "column": 15,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E figure.forma-diagram \u003E div.forma-diagram__viewport \u003E div.forma-diagram__canvas \u003E article.forma-diagram-node",
+      "contract": "presentation-policy/1#styles",
+      "message": "Inline style sets --forma-diagram-h, which no component in scope reads.",
+      "fix": "Express the intent with a Forma component, attribute or token. Appearance lives in pinned stylesheets.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P004",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.html",
+      "line": 36,
+      "column": 15,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E figure.forma-diagram \u003E div.forma-diagram__viewport \u003E div.forma-diagram__canvas \u003E article.forma-diagram-node",
+      "contract": "presentation-policy/1#styles",
+      "message": "Inline style sets --forma-diagram-h, which no component in scope reads.",
+      "fix": "Express the intent with a Forma component, attribute or token. Appearance lives in pinned stylesheets.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P004",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.html",
+      "line": 40,
+      "column": 15,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E figure.forma-diagram \u003E div.forma-diagram__viewport \u003E div.forma-diagram__canvas \u003E article.forma-diagram-node",
+      "contract": "presentation-policy/1#styles",
+      "message": "Inline style sets --forma-diagram-h, which no component in scope reads.",
+      "fix": "Express the intent with a Forma component, attribute or token. Appearance lives in pinned stylesheets.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P004",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.html",
+      "line": 44,
+      "column": 15,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E figure.forma-diagram \u003E div.forma-diagram__viewport \u003E div.forma-diagram__canvas \u003E article.forma-diagram-node",
+      "contract": "presentation-policy/1#styles",
+      "message": "Inline style sets --forma-diagram-h, which no component in scope reads.",
+      "fix": "Express the intent with a Forma component, attribute or token. Appearance lives in pinned stylesheets.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    },
+    {
+      "id": "FORMA-P004",
+      "severity": "error",
+      "file": "examples/html-consumer/site/workflow.html",
+      "line": 48,
+      "column": 15,
+      "path": "html \u003E body \u003E main \u003E div.forma-stack \u003E figure.forma-diagram \u003E div.forma-diagram__viewport \u003E div.forma-diagram__canvas \u003E article.forma-diagram-node",
+      "contract": "presentation-policy/1#styles",
+      "message": "Inline style sets --forma-diagram-h, which no component in scope reads.",
+      "fix": "Express the intent with a Forma component, attribute or token. Appearance lives in pinned stylesheets.",
+      "alternatives": [],
+      "examples": [],
+      "via": []
+    }
+  ],
+  "profile": "compatibility (authored HTML validated; not strict qualification)"
+}
