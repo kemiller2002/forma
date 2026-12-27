@@ -7,6 +7,18 @@ published as GitHub release tarballs
 and to npm. Earlier releases are described in `docs/CONSUMING-FORMA.md` and
 `HANDOFF.md`.
 
+## 2.2.0
+
+What the Forma Studio editor and HelixNote pilots found missing (FCR-003, FCR-002). Additive: no class, attribute or token is removed or renamed.
+
+- **Side navigation (`forma-side-nav`).** A vertical list of destinations with groups, folding levels, counts and unavailable entries. The current destination has a bar and heavier text, not color alone.
+- **Diagram editing affordances**, off unless the figure has `data-forma-editing`: selection, connection source, dragging, resize and endpoint handles with a 44px target at any zoom, alignment guides and zoom. Forma paints them; the application owns the behavior (ADR-0004, addendum M3). Print never shows them. Also a node icon slot and a wire layer for each connector. Diagram contract 2.2.0.
+- **Diagram geometry and colors as attributes** (`data-forma-diagram-x` and the rest), for renderers that may not write inline styles. An inline custom property still wins.
+- **The page frame works without the marketing layer.** `.forma-container` is now in `components.css` too. Before, a page that loaded only `components.css` passed FORMA-P026 with a frame that no stylesheet defined.
+- **Workflow documents have a page frame**, so their content no longer touches the edge of the screen. **Exported markup changes:** the figure sits inside a `forma-container`.
+- **Fixed: exported workflows named Forma 0.4.0** as the release they need, whatever release made them. They now name the real one.
+- **Checker.** FORMA-P004 accepts every custom property a component's own rules read. It used to credit a property only to the class it is named after, so it refused `--forma-diagram-h` on Forma's own workflow output. FORMA-P021 accepts a bound `aria-label` on a form control, and asks for no label on a control that is both `aria-hidden` and out of the tab order. FORMA-P012 accepts any flow container for the classes that only arrange content (stack, cluster, grid, container, surface).
+
 ## 2.1.1
 
 - `forma-presentation` reports when it cannot start (no `dotnet` on PATH) and exits 6. It used to exit 1 and print nothing, which a build script could not tell from findings in a page. Exit codes: 0 clean, 2 invalid arguments, 3 findings, 6 the tool did not run. Found by the Forma Studio pilot (FCR-003).

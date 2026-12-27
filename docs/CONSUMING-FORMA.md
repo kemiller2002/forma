@@ -419,6 +419,15 @@ It exits 1 on any error. The installed package is the source of truth: its token
 
 Application-owned properties such as `--causa-*` are never reported. Keep `forma-color` for color-role pairing rules; the two validators agree on the color namespace.
 
+## 2.2.0
+
+Additive. Check these when upgrading:
+
+- A build that pins the presentation registry's SHA-256 needs the new one.
+- Exported workflow documents gain a page frame, so their content is inset and at most 75rem wide. Regenerate any committed export. The release they name is now the one that made them, not 0.4.0.
+- An editor that draws its own diagram selection, handles or guides can use Forma's: put `data-forma-editing` on the figure. Leave it, the handles and the guides out of an export. `patterns/variants/diagram-editing.html` shows every part.
+- `data-forma-diagram-x` and its siblings rely on typed `attr()`. In a browser without it the nodes stack at the canvas origin, though the relationship list still reads correctly. Exports keep inline custom properties and do not depend on it.
+
 ## 2.1.1
 
 Nothing to change. `forma-presentation` now exits 6 with a message when the .NET SDK is missing, instead of exiting 1 silently.
