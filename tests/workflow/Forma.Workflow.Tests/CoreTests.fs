@@ -154,4 +154,9 @@ let all =
           let published = parse (readText [ "contracts"; "workflow-capabilities.json" ])
           match Json.field "capabilities" published with
           | Some(Json.Object caps) -> equal (caps |> List.map fst) (Capabilities.all.Value |> List.map _.Id) "capability ids"
-          | _ -> fail "no capabilities") ]
+          | _ -> fail "no capabilities")
+
+      test "The library names the Forma release it ships in" (fun () ->
+          match Json.field "version" (parse (readText [ "package.json" ])) with
+          | Some(Json.String version) -> equal version (Capabilities.formaVersion.ToString()) "contracts/workflow-capabilities.json formaVersion"
+          | _ -> fail "package.json has no version") ]

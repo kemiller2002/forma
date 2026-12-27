@@ -6904,6 +6904,56 @@
 }
 
 @layer forma.components {
+  /*
+   * Page frame. Every page needs one, so it is here as well as in the
+   * marketing layouts (tests/css-source.test.mjs keeps the two equal). A site's layout roles (marketing.css, or a brand) set
+   * the widths and the gutter; without them the primitives they come from do.
+   */
+  .forma-container {
+    inline-size: min(100%, var(--forma-container-width, var(--forma-layout-width-standard, var(--forma-primitive-size-container-standard))));
+    margin-inline: auto;
+  }
+
+  /* Directly under the page body or a plain main nothing supplies an inline
+     gutter, so the container keeps one and content never touches the viewport
+     edge. Inside the site shell, an application shell or another container
+     the parent already supplies it. */
+  :where(body, main:not(.forma-site__main, .forma-app-shell__main)) > .forma-container {
+    inline-size: min(100% - 2 * var(--forma-layout-gutter, var(--forma-primitive-size-fluid-gutter)), var(--forma-container-width, var(--forma-layout-width-standard, var(--forma-primitive-size-container-standard))));
+  }
+  /* Under a plain main the first and last container also stay off the top
+     and bottom edges. Containers between them are spaced by their own
+     content, and a viewport-filling container pads itself. */
+  :where(main:not(.forma-site__main, .forma-app-shell__main)) > .forma-container:first-child:not([data-forma-fill]) { margin-block-start: var(--forma-layout-gutter, var(--forma-primitive-size-fluid-gutter)); }
+  :where(main:not(.forma-site__main, .forma-app-shell__main)) > .forma-container:last-child:not([data-forma-fill]) { margin-block-end: var(--forma-layout-gutter, var(--forma-primitive-size-fluid-gutter)); }
+
+  .forma-container[data-forma-width="narrow"] { --forma-container-width: var(--forma-layout-width-narrow, var(--forma-primitive-size-container-narrow)); }
+  .forma-container[data-forma-width="wide"] { --forma-container-width: var(--forma-layout-width-wide, var(--forma-primitive-size-container-wide)); }
+  .forma-container[data-forma-width="max"] { --forma-container-width: var(--forma-layout-width-max, var(--forma-primitive-size-container-max)); }
+
+  /* Single-task page (opt-in): the container fills the viewport's block size
+     and centers its content in it, for a page that is one task (sign in,
+     confirm, a blocking notice). The block padding keeps content off the
+     viewport edges when it is taller than the viewport, where the page
+     scrolls normally. */
+  .forma-container[data-forma-fill="viewport"] {
+    display: grid;
+    align-content: center;
+    box-sizing: border-box;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    padding-block: var(--forma-layout-gutter, var(--forma-primitive-size-fluid-gutter));
+    /* Outside a page shell nothing supplies an inline gutter, so the fill
+       keeps one itself and the content never touches the viewport edge. */
+    inline-size: min(100% - 2 * var(--forma-layout-gutter, var(--forma-primitive-size-fluid-gutter)), var(--forma-container-width, var(--forma-layout-width-standard, var(--forma-primitive-size-container-standard))));
+  }
+
+  @media print {
+    .forma-container[data-forma-fill="viewport"] { min-block-size: 0; }
+  }
+}
+
+@layer forma.components {
   /* P0 requirement-defined components, second set (WI-0074) ------------- */
   /*
    * Avatar, application shell and progress circle. As with WI-0014, semantic
