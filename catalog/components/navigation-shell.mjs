@@ -156,6 +156,7 @@ export default {
     ]
   },
   related: [
+    { slug: "side-nav", note: "The styled column of destinations to put inside the shell." },
     { slug: "workspace-shell", note: "Multi-region application layout with header, navigation, primary and inspector." },
     { slug: "sidebar", note: "A generic layout for a supporting column beside content; it has no compact navigation mode." },
     { slug: "flyout", note: "Modal edge drawer when compact navigation needs a full panel." },

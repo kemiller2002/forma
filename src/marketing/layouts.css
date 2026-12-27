@@ -37,7 +37,9 @@
 
   .forma-site__main:focus { outline: none; }
 
-  /* Containers constrain a region inside the page width. */
+  /* Containers constrain a region inside the page width. components.css has the
+     same rules for pages without this layer (tests/css-source.test.mjs keeps
+     the two equal); a site that loads only this layer needs them here. */
   .forma-container {
     inline-size: min(100%, var(--forma-container-width, var(--forma-layout-width-standard)));
     margin-inline: auto;
