@@ -4,7 +4,7 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "4dbcb3c3884e81517ae57e1a81f1c8849d146fc274ea3d66d3b359f9223a2578"
+      "sha256": "2354959eaae6077638e7e52969dd0bde68179cce8175e31fcb48d12b296bbce4"
     },
     {
       "path": "dist/marketing.css",
@@ -1080,7 +1080,8 @@
       ],
       "patterns": [
         "checkbox.html",
-        "flyout.html"
+        "flyout.html",
+        "form-required-marked.html"
       ]
     },
     "forma-checkbox__box": {
@@ -1092,7 +1093,8 @@
       ],
       "patterns": [
         "checkbox.html",
-        "flyout.html"
+        "flyout.html",
+        "form-required-marked.html"
       ]
     },
     "forma-checkbox__description": {
@@ -1115,7 +1117,8 @@
       ],
       "patterns": [
         "checkbox.html",
-        "flyout.html"
+        "flyout.html",
+        "form-required-marked.html"
       ]
     },
     "forma-checkbox__label": {
@@ -1127,7 +1130,8 @@
       ],
       "patterns": [
         "checkbox.html",
-        "flyout.html"
+        "flyout.html",
+        "form-required-marked.html"
       ]
     },
     "forma-checkbox__text": {
@@ -1139,7 +1143,8 @@
       ],
       "patterns": [
         "checkbox.html",
-        "flyout.html"
+        "flyout.html",
+        "form-required-marked.html"
       ]
     },
     "forma-chip": {
@@ -2892,8 +2897,8 @@
       ],
       "patterns": [
         "date-time-field.html",
-        "form-row.html",
-        "form.html"
+        "form-required-marked.html",
+        "form-row.html"
       ]
     },
     "forma-field__affix": {
@@ -2944,8 +2949,8 @@
       ],
       "patterns": [
         "date-time-field.html",
-        "form-row.html",
-        "form.html"
+        "form-required-marked.html",
+        "form-row.html"
       ],
       "detached": true
     },
@@ -3166,6 +3171,7 @@
         "form"
       ],
       "patterns": [
+        "form-required-marked.html",
         "form.html"
       ]
     },
@@ -5322,6 +5328,7 @@
         "p"
       ],
       "patterns": [
+        "form-required-marked.html",
         "item-list-forms.html"
       ]
     },
@@ -6425,7 +6432,7 @@
       "patterns": [
         "character-grid-workflow.html",
         "focus-stage.html",
-        "identifier.html"
+        "form-required-marked.html"
       ]
     },
     "forma-startup": {
@@ -7350,6 +7357,7 @@
         "p"
       ],
       "patterns": [
+        "form-required-marked.html",
         "form.html",
         "validation-message.html"
       ]
@@ -7362,6 +7370,7 @@
         "p"
       ],
       "patterns": [
+        "form-required-marked.html",
         "form.html"
       ]
     },
@@ -7373,6 +7382,7 @@
         "span"
       ],
       "patterns": [
+        "form-required-marked.html",
         "form.html",
         "validation-message.html"
       ]
@@ -8888,6 +8898,17 @@
         ]
       }
     },
+    "data-forma-required": {
+      "source": "css",
+      "on": {
+        "forma-form": [
+          "marked"
+        ],
+        "forma-stack": [
+          "marked"
+        ]
+      }
+    },
     "data-forma-resizable": {
       "source": "css",
       "on": {
@@ -10236,7 +10257,10 @@
       "limits": [
         "One form per claim.",
         "Label and control ownership is every page\u0027s rule (FORMA-P021), not this contract\u0027s.",
-        "The radios of a group are each given its name by their author; FORMA-P029 refuses a group whose names differ.",
+        "The radios of a group are each given its name by their author; FORMA-P029 refuses a group whose names differ, and a name two groups use.",
+        "The mark on a required control needs explaining in the page\u0027s own words (required-note); nothing checks that it is.",
+        "A state that means something else (a refusal used as \u0027pending\u0027, or one state for both \u0027saved\u0027 and \u0027not saved\u0027) is the application\u0027s to get right.",
+        "What words say is not judged: two fields with one label, a label that does not fit its field\u0027s type, or a field that shows another field\u0027s text.",
         "No behaviour of its own: the form and every control name an event, and what is pending or refused is projected by the application through Limen.",
         "A field\u0027s own message belongs to the field, not to a region of the form."
       ],

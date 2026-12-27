@@ -72,6 +72,31 @@
     },
     "request:channel-phone": {
       "value": true
+    },
+    "visit:send": {},
+    "visit:name": {
+      "value": true
+    },
+    "visit:street": {
+      "value": true
+    },
+    "visit:code": {
+      "value": true
+    },
+    "visit:month": {
+      "value": true
+    },
+    "visit:time": {
+      "value": true
+    },
+    "visit:office": {
+      "value": true
+    },
+    "visit:kind": {
+      "value": true
+    },
+    "visit:consent": {
+      "value": true
     }
   }
 }

@@ -37,6 +37,10 @@ let private values (segment: Element -> string) (all: Element list) =
         | "date" when not (matches "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" && fst (System.DateTime.TryParseExact(value, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None))) ->
             Some "is not a date written yyyy-mm-dd, so a browser shows the field empty"
         | "number" when not (matches "^-?([0-9]+|[0-9]*\\.[0-9]+)([eE][-+]?[0-9]+)?$") -> Some "is not a number as a browser reads one (digits, an optional point, no comma, sign or space), so a browser shows the field empty"
+        // A month field with no picker (Firefox, Safari) is a text field, and takes the same format.
+        | "time" when not (matches "^([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]{1,3})?)?$") -> Some "is not a time written hh:mm, in 24 hours, so a browser shows the field empty"
+        | "month" when not (matches "^[0-9]{4}-(0[1-9]|1[0-2])$") -> Some "is not a month written yyyy-mm, so a browser shows the field empty"
+        | "datetime-local" when not (matches "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$") -> Some "is not written yyyy-mm-ddThh:mm, so a browser shows the field empty"
         | "text" | "search" | "tel" | "url" | "email" when value.Contains '\n' || value.Contains '\r' -> Some "holds a line break, which a browser removes from a one-line field"
         | "url" | "email" when value <> value.Trim() -> Some "begins or ends with a space, which a browser removes"
         | _ -> None

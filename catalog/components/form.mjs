@@ -70,7 +70,8 @@ export default {
         <span class="forma-field__description" id="orion-network-description">Choose the Deep Space Network complex leading the handoff.</span>
         <span class="forma-select">
           <select class="forma-select__input" id="orion-network" name="network" required aria-describedby="orion-network-description">
-            <option value="goldstone">Goldstone · California</option>
+            <option value="">Choose a complex</option>
+            <option value="goldstone" selected>Goldstone · California</option>
             <option value="madrid">Madrid · Spain</option>
             <option value="canberra">Canberra · Australia</option>
           </select>

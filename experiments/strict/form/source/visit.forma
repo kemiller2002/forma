@@ -1,0 +1,29 @@
+<form-sectioned title="حجز موعد في مكتب الاستقبال" summary="نؤكد الموعد في يوم عمل واحد." required-note="الحقول التي عليها علامة * مطلوبة." event="visit:send" lang="ar" dir="rtl">
+  <form-section id="visitor" heading="بياناتك">
+    <form-note text="اكتب البيانات كما تظهر في وثيقة الهوية."></form-note>
+    <form-field id="visitor-name" event="visit:name" label="الاسم الكامل" name="visitor-name" autocomplete="name" error="اكتب اسمك." required></form-field>
+    <form-field id="visitor-street" event="visit:street" label="العنوان" name="visitor-street" autocomplete="address-line1"></form-field>
+    <form-field id="visitor-code" event="visit:code" label="رمز التحقق" name="visitor-code" autocomplete="one-time-code" inputmode="numeric" description="ستة أرقام أرسلناها إلى هاتفك."></form-field>
+  </form-section>
+  <form-section id="appointment" heading="الموعد">
+    <form-field id="visit-month" event="visit:month" label="شهر انتهاء الوثيقة" name="visit-month" type="month" value="2027-04"></form-field>
+    <form-field id="visit-time" event="visit:time" label="الوقت المناسب" name="visit-time" type="time" value="14:30"></form-field>
+    <form-select id="visit-office" event="visit:office" label="المكتب" name="visit-office" error="اختر المكتب." required>
+      <option value="">اختر…</option>
+      <option value="north">الشمالي</option>
+      <option value="south">الجنوبي</option>
+    </form-select>
+    <form-radio-group id="visit-kind" legend="نوع الزيارة" error="اختر نوع الزيارة.">
+      <form-radio id="visit-kind-new" event="visit:kind" name="visit-kind" value="new" label="طلب جديد" description="أول زيارة لك." required></form-radio>
+      <form-radio id="visit-kind-renewal" event="visit:kind" name="visit-kind" value="renewal" label="تجديد"></form-radio>
+    </form-radio-group>
+  </form-section>
+  <form-section id="agreement" heading="الموافقة">
+    <form-link label="سياسة الخصوصية" href="index.html"></form-link>
+    <form-consent id="visit-consent" event="visit:consent" name="visit-consent" value="agreed" label="أوافق على سياسة الخصوصية" description="نحتفظ ببياناتك سنة واحدة." error="لا يمكن الحجز دون موافقتك."></form-consent>
+  </form-section>
+  <form-actions>
+    <form-submit pending-from="saving" label="احجز"></form-submit>
+    <form-cancel label="إلغاء" href="index.html"></form-cancel>
+  </form-actions>
+</form-sectioned>

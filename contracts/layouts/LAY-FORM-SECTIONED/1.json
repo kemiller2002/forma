@@ -109,7 +109,10 @@
   "limits": [
     "One form per claim.",
     "Label and control ownership is every page's rule (FORMA-P021), not this contract's.",
-    "The radios of a group are each given its name by their author; FORMA-P029 refuses a group whose names differ.",
+    "The radios of a group are each given its name by their author; FORMA-P029 refuses a group whose names differ, and a name two groups use.",
+    "The mark on a required control needs explaining in the page's own words (required-note); nothing checks that it is.",
+    "A state that means something else (a refusal used as 'pending', or one state for both 'saved' and 'not saved') is the application's to get right.",
+    "What words say is not judged: two fields with one label, a label that does not fit its field's type, or a field that shows another field's text.",
     "No behaviour of its own: the form and every control name an event, and what is pending or refused is projected by the application through Limen.",
     "A field's own message belongs to the field, not to a region of the form."
   ],
