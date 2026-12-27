@@ -33,6 +33,16 @@
     --forma-color-control-track: var(--site-gray-600);
     --forma-color-control-thumb: var(--site-paper);
     --forma-color-control-active: var(--site-accent);
+    /* Forma's defaults for these roles follow the reader's colour-scheme
+       preference, so a light page must pin every one of them (light values). */
+    --forma-color-surface-raised: #ffffff;
+    --forma-color-surface-sunken: var(--site-gray-200);
+    --forma-color-surface-chrome: var(--site-gray-900);
+    --forma-color-text-on-chrome: var(--site-paper);
+    --forma-color-status-danger: var(--forma-primitive-color-status-danger);
+    --forma-color-status-info: var(--forma-primitive-color-status-info);
+    --forma-color-status-success: var(--forma-primitive-color-status-success);
+    --forma-color-status-warning: var(--forma-primitive-color-status-warning);
 
     --site-max: 1440px;
     --site-gutter: clamp(1rem, 4vw, 4.5rem);

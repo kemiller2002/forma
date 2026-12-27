@@ -4,7 +4,7 @@
   "repository": "echelon-design-system",
   "actor": "claude-code",
   "startedAt": "2026-09-22T05:56:29.390Z",
-  "updatedAt": "2026-12-21T17:20:59.000Z",
+  "updatedAt": "2026-12-27T21:41:47.000Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -4783,6 +4783,47 @@
           "mechanism": "git-remote-observation"
         }
       }
+    },
+    {
+      "id": "WI-0096",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "site/site.css"
+        },
+        {
+          "type": "tests",
+          "path": "site/site.css"
+        }
+      ],
+      "updatedAt": "2026-12-27T21:41:47.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261227T214144224Z-0881f069"
+      ],
+      "latestCheckpoint": {
+        "id": "6046126b4b812a14ac158c3b",
+        "recordedAt": "2026-12-27T21:41:46.000Z",
+        "executionId": "EXE-20261227T214144224Z-0881f069",
+        "repository": "echelon-design-system",
+        "branch": "claude/site-light-roles",
+        "commit": "eb188de468bfcc29f5c570c1a3aaa0d0a52e4c61",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma"
+        },
+        "remoteBranch": "claude/site-light-roles",
+        "remoteCommit": "eb188de468bfcc29f5c570c1a3aaa0d0a52e4c61",
+        "summary": "Keep the documentation site's status colours light in dark mode: applied and pushed",
+        "nextAction": "Complete",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-27T21:41:47.000Z"
     }
   ]
 }
