@@ -7796,6 +7796,90 @@
   }
   .forma-price__unit { color: var(--forma-color-text-secondary); font-size: 0.875em; }
 
+  /*
+   * Side navigation: grouped destinations in a column. Destinations are links, or buttons when the
+   * application changes the view in place. The current one is marked three ways (a bar, weight and a
+   * ground), so it does not depend on colour. Every group and level is native: a list, and details for
+   * a level that folds.
+   */
+  .forma-side-nav {
+    --forma-side-nav-indent: var(--forma-primitive-spacing-3, 0.75rem);
+    display: grid;
+    gap: var(--forma-primitive-spacing-4, 1rem);
+    align-content: start;
+    min-inline-size: 0;
+  }
+  .forma-side-nav__group { display: grid; gap: var(--forma-primitive-spacing-1, 0.25rem); min-inline-size: 0; }
+  .forma-side-nav__label {
+    margin: 0;
+    /* The rows' bar is 0.25rem; the label lines up with their text. */
+    padding-inline: calc(var(--forma-side-nav-indent) + 0.25rem) var(--forma-side-nav-indent);
+    color: var(--forma-color-text-secondary, #555555);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .forma-side-nav__list { display: grid; gap: 0.125rem; margin: 0; padding: 0; list-style: none; min-inline-size: 0; }
+  .forma-side-nav__list > li { min-inline-size: 0; margin: 0; }
+  .forma-side-nav__link,
+  .forma-side-nav__unavailable,
+  .forma-side-nav__nested > summary {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.125rem var(--forma-primitive-spacing-2, 0.5rem);
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    margin: 0;
+    padding: var(--forma-primitive-spacing-2, 0.5rem) var(--forma-side-nav-indent);
+    border: 0;
+    border-inline-start: 0.25rem solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1.4;
+    text-align: start;
+    text-decoration: none;
+    overflow-wrap: break-word;
+  }
+  .forma-side-nav__link:hover,
+  .forma-side-nav__nested > summary:hover { background: transparent; color: inherit; text-decoration: underline; }
+  .forma-side-nav__link[aria-current]:not([aria-current="false"]) {
+    border-inline-start-color: currentColor;
+    background: var(--forma-color-surface-secondary, #eeeeee);
+    color: var(--forma-color-text-on-secondary-surface, #303030);
+    font-weight: 700;
+  }
+  .forma-side-nav__meta { flex: none; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+  /* Not reachable yet: plain text, never a dead link. */
+  .forma-side-nav__unavailable { color: var(--forma-color-text-secondary, #555555); }
+  .forma-side-nav__nested > summary { cursor: pointer; list-style: none; }
+  .forma-side-nav__nested > summary::-webkit-details-marker { display: none; }
+  .forma-side-nav__nested > summary::after {
+    content: "";
+    flex: none;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-block-end: 2px solid currentColor;
+    border-inline-end: 2px solid currentColor;
+    rotate: 45deg;
+  }
+  .forma-side-nav__nested[open] > summary::after { rotate: 225deg; }
+  .forma-side-nav__nested > .forma-side-nav__list { padding-inline-start: var(--forma-side-nav-indent); }
+  /* A folded level that holds the current page says so on its own row. */
+  .forma-side-nav__nested:not([open]):has(.forma-side-nav__link[aria-current]:not([aria-current="false"])) > summary {
+    border-inline-start-color: currentColor;
+    font-weight: 700;
+  }
+  @media (forced-colors: active) {
+    .forma-side-nav__link[aria-current]:not([aria-current="false"]),
+    .forma-side-nav__nested:not([open]):has(.forma-side-nav__link[aria-current]:not([aria-current="false"])) > summary { border-inline-start-color: Highlight; }
+  }
+
   @media (forced-colors: active) {
     .forma-table__detail,
     :is(.forma-feed-item, .forma-task-list__item):is([aria-current]:not([aria-current="false"]), [aria-selected="true"]),

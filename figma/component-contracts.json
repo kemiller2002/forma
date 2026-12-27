@@ -1061,6 +1061,16 @@
       }
     },
     {
+      "id": "side-nav",
+      "figmaName": "Forma / Side Navigation",
+      "source": "patterns/side-nav.html",
+      "codeConnect": {
+        "id": "Forma/side-nav",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
       "id": "navigation-shell",
       "figmaName": "Forma / Navigation Shell",
       "source": "patterns/navigation-shell.html",

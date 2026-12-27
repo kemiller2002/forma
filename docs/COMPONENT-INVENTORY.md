@@ -7,9 +7,9 @@ the component catalog (`catalog/components/*.mjs`), the canonical patterns
 checker (`npm run catalog:check`) fails when a canonical pattern or a public
 `.forma-*` block class is missing from this list.
 
-- Public components: **192** in **18** families
-- Rendered examples on the documentation site: **844** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **310** live demos with **800** declared, outcome-tested actions (**217** of them use the documentation site's own demonstration script, which is not part of the package); **145** static specimens (rendered inert and labelled); **389** examples render no action control
+- Public components: **193** in **18** families
+- Rendered examples on the documentation site: **848** (each component: canonical Basic + scenario examples + mobile examples)
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **310** live demos with **800** declared, outcome-tested actions (**217** of them use the documentation site's own demonstration script, which is not part of the package); **149** static specimens (rendered inert and labelled); **389** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
 - Requirement-defined components not yet implemented: **17**
 
@@ -69,9 +69,10 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Symbol rating | `<forma-symbol-rating>` | Assessment and survey | implemented | complete | 3 | 1 | yes | yes | yes | assessment-motion.spec.mjs | ordinal-scale, image-choice, semantic-differential |
 | Breadcrumbs | `<forma-breadcrumbs>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | p0-components-css.test.mjs, p0-components.spec.mjs | scope-trail, record-header, pagination |
 | Hierarchy tree | `<forma-hierarchy-tree>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs | scope-trail, hierarchical-choice, disclosure, navigation-shell |
-| Navigation shell | `<forma-navigation-shell>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs | workspace-shell, sidebar, flyout, skip-link |
+| Navigation shell | `<forma-navigation-shell>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs | side-nav, workspace-shell, sidebar, flyout, skip-link |
 | Pagination | `<forma-pagination>` | Navigation | implemented | complete | 4 | 1 | yes | yes | yes | generic only | collection-toolbar, data-grid, wizard |
 | Scope trail | `<forma-scope-trail>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | generic only | hierarchy-tree, spatial-canvas, provenance-trail, pagination |
+| Side navigation | `<forma-side-nav>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | side-nav.spec.mjs | navigation-shell, workspace-shell, tabs |
 | Skip link | `<forma-skip-link>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, marketing.spec.mjs, p0-components-wi0074.spec.mjs | marketing-shell, site-header, visually-hidden |
 | Tabs | `<forma-tabs>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.test.mjs | segmented-control, navigation-shell, wizard, disclosure |
 | Wizard | `<forma-wizard>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | operational-mobile.spec.mjs | survey-progress, steps, readiness-checklist, tabs |
@@ -131,7 +132,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Sidebar | `<forma-sidebar>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | composition.spec.mjs | rail, switcher, split-pane, workspace-shell |
 | Split | `<forma-split>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | switcher, hero, split-pane, container |
 | Stack | `<forma-stack>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | generic only | cluster, grid, surface, prose |
-| Surface | `<forma-surface>` | Layout primitives | implemented | complete | 5 | 1 | yes | yes | yes | conformance-package.test.mjs, css-source.test.mjs, dist-css.test.mjs, forced-colors-projection.spec.mjs, pattern-contrast.spec.mjs, type-roles.spec.mjs, word-integrity.spec.mjs | card-grid, callout, preview-surface, stack |
+| Surface | `<forma-surface>` | Layout primitives | implemented | complete | 5 | 1 | yes | yes | yes | conformance-package.test.mjs, css-source.test.mjs, dist-css.test.mjs, forced-colors-projection.spec.mjs, pattern-contrast.spec.mjs, side-nav.spec.mjs, type-roles.spec.mjs, word-integrity.spec.mjs | card-grid, callout, preview-surface, stack |
 | Switcher | `<forma-switcher>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | sidebar, rail, split, cluster |
 | Application identity | `<forma-app-identity>` | Workspaces and shells | implemented | complete | 5 | 1 | yes | yes | yes | ais-001.spec.mjs | startup, navigation-shell, site-header |
 | Application shell | `<forma-app-shell>` | Workspaces and shells | implemented | complete | 4 | 1 | yes | yes | yes | p0-components-wi0074-css.test.mjs, p0-components-wi0074.spec.mjs | workspace-shell, navigation-shell, skip-link, alert |
@@ -225,7 +226,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 - **Form inputs** (`/components/forms/`, 16): Native text, date, numeric, range, file and toggle inputs with delegated labels, help text and form participation left to the browser.
 - **Selection and choice** (`/components/selection/`, 8): Radio- and checkbox-backed choice structures: segmented controls, choice cards, multi-select guidance and hierarchical selection.
 - **Assessment and survey** (`/components/assessment/`, 12): Question shells and response scales that keep Unanswered distinct, keep radio semantics per row, and never compute scores.
-- **Navigation** (`/components/navigation/`, 8): Where am I and where can I go: shells, tabs, pagination, scope trails, trees, wizards and skip links.
+- **Navigation** (`/components/navigation/`, 9): Where am I and where can I go: shells, tabs, pagination, scope trails, trees, wizards and skip links.
 - **Feedback and status** (`/components/feedback/`, 22): Alerts, notifications, validation, loading and progress, and explicit operation states that never collapse unknown into failure.
 - **Faults and recovery** (`/components/faults/`, 10): The Aegis fault presentation family: safe inline, notification, banner and blocking faults with application-authorized recovery.
 - **Overlays and disclosure** (`/components/overlays/`, 7): Native dialog, Popover API and details/summary surfaces: modal dialogs, edge flyouts, popovers, tooltips, menus and disclosure.
@@ -250,7 +251,7 @@ These appear in requirements but have no markup contract yet, so they have no ca
 | Multi-range slider | Form inputs | P1 | requirements/COMPONENT-CATALOG.md §2 Multi-range slider (.forma-range-slider) | range-entry provides direct endpoint entry. |
 | Multiselect | Selection and choice | P1 | requirements/COMPONENT-CATALOG.md §2 Multiselect (.forma-multiselect) | — |
 | Date picker and time picker | Form inputs | P1 | requirements/COMPONENT-CATALOG.md §2 Date picker, Time and date-time | date-time-field and date-range use native inputs and pickers. |
-| Side navigation | Navigation | P1 | requirements/COMPONENT-CATALOG.md §4 Side navigation (.forma-side-nav) | — |
+| Side navigation compact rail and responsive drawer | Navigation | P1 | requirements/COMPONENT-CATALOG.md §4 Side navigation (.forma-side-nav) | side-nav covers groups, nesting, current location and unavailable destinations. An icon-only rail and a drawer mode are not built; navigation-shell folds the whole navigation at narrow widths. |
 | Toolbar | Actions | P1 | requirements/COMPONENT-CATALOG.md §4 Toolbar (.forma-toolbar) | command-group and collection-toolbar cover grouped commands. |
 | Context menu | Overlays and disclosure | P1 | requirements/COMPONENT-CATALOG.md §5 Context menu (.forma-context-menu) | — |
 | Drawer / sheet (nonmodal, bottom) | Overlays and disclosure | P1 | requirements/COMPONENT-CATALOG.md §5 Drawer / sheet | flyout is the modal left/right baseline. |
