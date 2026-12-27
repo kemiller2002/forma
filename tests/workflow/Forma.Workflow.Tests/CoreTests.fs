@@ -159,4 +159,9 @@ let all =
       test "The library names the Forma release it ships in" (fun () ->
           match Json.field "version" (parse (readText [ "package.json" ])) with
           | Some(Json.String version) -> equal version (Capabilities.formaVersion.ToString()) "contracts/workflow-capabilities.json formaVersion"
-          | _ -> fail "package.json has no version") ]
+          | _ -> fail "package.json has no version")
+
+      test "Interactive output names the workflow package release it is built for" (fun () ->
+          match Json.field "version" (parse (readText [ "packages"; "workflow"; "package.json" ])) with
+          | Some(Json.String version) -> equal version Render.workflowPackageVersion "Render.workflowPackageVersion"
+          | _ -> fail "packages/workflow/package.json has no version") ]
