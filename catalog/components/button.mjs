@@ -185,6 +185,8 @@ export default {
       "aria-busy": "Pending selector: `:where(button, .forma-button)[aria-busy=\"true\"]` draws the busy ring (::before) and removes hover and press feedback.",
       "forma-button": "Applies the native button treatment to a non-button element, normally a link. Inside `.forma-site` it becomes the marketing button (inline-flex, tone-aware colors, brand radius).",
       "forma-actions": "Wrapping flex row for related actions with a consistent gap. Global (not limited to `.forma-site`), although it ships in the marketing stylesheet.",
+      "aria-pressed": "`true` on a button in `forma-actions` draws the selected state: a 3px border and a tint.",
+      "aria-current": "Any value but `false` on a button or `a.forma-button` in `forma-actions` draws the same selected state.",
       "data-forma-variant": "`[data-forma-variant=\"quiet\"]` removes the border and fill at rest and underlines the label, for a secondary action on a page that keeps its controls in the background. `:where(button, .forma-button)[data-forma-variant=\"primary\"]` fills with accent.primary (accent.hover on hover, with an inner rule) and surface.primary text; `[data-forma-variant=\"destructive\"]` has a 2px status.danger outline and label on surface.primary; hover adds a 1px inner rule and keeps the pair. Both keep their colours with `aria-busy` and `disabled`, and use a 3px solid or double ButtonText border in forced colours. Inside `.forma-site` the marketing primary (action tone) wins.",
       "aria-disabled": "Marketing only (`.forma-site .forma-button[aria-disabled=\"true\"]`, also `:disabled`): dashed border, secondary surface and a not-allowed cursor."
     },
@@ -203,6 +205,7 @@ export default {
     { name: "Rest", how: "default", description: "Primary surface, functional border, bold label, 44px minimum height." },
     { name: "Hover", how: ":hover (not :disabled)", description: "Surface shifts to the secondary surface color by perceptual interpolation." },
     { name: "Pressed", how: ":active (not :disabled)", description: "A darker mix of the secondary surface, applied instantly on press; release fades back." },
+    { name: "Selected", how: "aria-pressed=\"true\" or aria-current (any value but false), in forma-actions, a [[toolbar]], a [[command-group]] or an [[item-list]]", description: "3px border and a tint, system highlight colour in forced colors. The button keeps its size." },
     { name: "Focus", how: ":focus-visible", description: "Two-tone focus ring (gap outline plus ring shadow) visible on light and dark surfaces." },
     { name: "Disabled", how: "disabled attribute", description: "Not focusable or activatable. In the application layer the only visual change is the absence of hover and press feedback; inside `.forma-site` the button becomes dashed with a not-allowed cursor." },
     { name: "Pending", how: "aria-busy=\"true\" (with aria-disabled=\"true\")", description: "A busy ring before the unchanged-position label, progress cursor, no hover or press feedback. Under reduced motion the ring is static and dotted. The application owns the label text, duplicate-activation refusal and the completion or failure message." },
@@ -255,6 +258,7 @@ export default {
     ]
   },
   related: [
+    { slug: "toolbar", note: "Use for a row of commands with a leading title or named groups." },
     { slug: "command-group", note: "Use when several commands need a visible group label and a shared task context." },
     { slug: "overflow-command-disclosure", note: "Use to move secondary commands out of the main row without shrinking targets." },
     { slug: "menu", note: "Use for a short list of actions revealed from one trigger button." },

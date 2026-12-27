@@ -25,7 +25,9 @@ export const splitWordsThatFit = page => page.evaluate(() => {
     // item's width comes from its content's minimum, which is exactly what an
     // inherited overflow-wrap: anywhere shrinks, so its own width is not a fair
     // reference. Grid items keep their track's width, which authors size.
-    const sizedByParent = element => element.parentElement && /flex/.test(getComputedStyle(element.parentElement).display);
+    // So do a key-value row's label and value: its flex bases are the label and value track widths, not content.
+    const authoredColumn = element => element.matches(".forma-key-value-list > div > :is(dt, dd)");
+    const sizedByParent = element => element.parentElement && !authoredColumn(element) && /flex/.test(getComputedStyle(element.parentElement).display);
     let block = owner;
     while (block.parentElement && (getComputedStyle(block).display.startsWith("inline") || sizedByParent(block))) block = block.parentElement;
     const style = getComputedStyle(block);

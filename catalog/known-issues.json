@@ -115,16 +115,6 @@
       "component": "marketing family",
       "issue": "requirements/MARKETING-PRESENTATION.md mentions a hover lift that the CSS does not implement (the text looks stale).",
       "location": "requirements/MARKETING-PRESENTATION.md"
-    },
-    {
-      "component": "workspace-shell",
-      "issue": "The inspector column and its gap are always reserved, leaving an empty column when a shell has no inspector.",
-      "location": "src/styles/components.css (.forma-workspace-shell)"
-    },
-    {
-      "component": "key-value-list",
-      "issue": "Reflows only at a viewport breakpoint, so in a narrow column on a wide screen it can overflow by a few pixels.",
-      "location": "src/styles/components.css (.forma-key-value-list)"
     }
   ]
 }

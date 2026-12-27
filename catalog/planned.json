@@ -6,7 +6,7 @@
     { "name": "Multiselect", "category": "selection", "priority": "P1", "requirement": "requirements/COMPONENT-CATALOG.md §2 Multiselect (.forma-multiselect)", "note": "" },
     { "name": "Date picker and time picker", "category": "forms", "priority": "P1", "requirement": "requirements/COMPONENT-CATALOG.md §2 Date picker, Time and date-time", "note": "date-time-field and date-range use native inputs and pickers." },
     { "name": "Side navigation", "category": "navigation", "priority": "P1", "requirement": "requirements/COMPONENT-CATALOG.md §4 Side navigation (.forma-side-nav)", "note": "" },
-    { "name": "Toolbar", "category": "actions", "priority": "P1", "requirement": "requirements/COMPONENT-CATALOG.md §4 Toolbar (.forma-toolbar)", "note": "command-group and collection-toolbar cover grouped commands." },
+    { "name": "Toolbar: roving focus and overflow", "category": "actions", "priority": "P1", "requirement": "requirements/COMPONENT-CATALOG.md §4 Toolbar (.forma-toolbar)", "note": "toolbar is the wrapping row, groups, title and separators with native tab order. Arrow-key roving focus and collapse into an overflow menu need application behavior and are not provided." },
     { "name": "Context menu", "category": "overlays", "priority": "P1", "requirement": "requirements/COMPONENT-CATALOG.md §5 Context menu (.forma-context-menu)", "note": "" },
     { "name": "Drawer / sheet (nonmodal, bottom)", "category": "overlays", "priority": "P1", "requirement": "requirements/COMPONENT-CATALOG.md §5 Drawer / sheet", "note": "flyout is the modal left/right baseline." },
     { "name": "Toggletip", "category": "overlays", "priority": "P1", "requirement": "requirements/COMPONENT-CATALOG.md §5 Toggletip", "note": "tooltip opens on click/tap/keyboard today." },
