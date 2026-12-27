@@ -121,3 +121,31 @@ sh experiments/FCR-001/harness/rebuild.sh <echelon-theme-dist>
 node experiments/FCR-002/harness/limen-run.mjs experiments/FCR-002/out <limen-dist> experiments/FCR-002/results/generated experiments/FCR-002/states/checking.json experiments/FCR-002/states/signed-out.json
 npm run test:presentation
 ```
+
+## The whole live page against 2.1.1 (2026-12-27)
+
+A baseline for the signed-in views, not a migration. HelixNote at `b43b14e`, page `ui/HelixNote.Ui.Browser/wwwroot/index.html` (1,361 lines), checked with the released 2.1.1 tool, `check --audit`, compatibility profile. HelixNote was read, not changed. Raw result: `results/live-app-2.1.1.json`.
+
+292 findings. 8 are policy findings: HelixNote has no policy, so its stylesheets and scripts are unnamed. The rest:
+
+| Rule | Count | Meaning |
+| --- | --- | --- |
+| P002 | 221 | 44 local `hn-*` classes |
+| P012 | 56 | a Forma class on an element its patterns do not use |
+| P022 | 4 | ids repeated across conditional branches |
+| P021 | 2 | an input with no label the checker accepts |
+| P035 | 1 | no view contract |
+
+What the local classes stand for, by use:
+
+| Local classes | Uses | Forma today |
+| --- | --- | --- |
+| `hn-muted` (secondary text line) | 92 | gap: no standalone text role |
+| `hn-list`, `hn-row`, `hn-row__head` | 52 | gap: list rows with a title, a secondary line and a trailing control. Studio's `studio-list` needs the same |
+| `hn-stat*`, `hn-stats` | 26 | `forma-metric-card` exists, but not as a button |
+| `hn-nav*`, `hn-planned`, `hn-tabs`, sidebar and shell | about 20 | shells exist; `forma-side-nav` is planned and not built |
+| the rest (identity, chat, account menu, toast placement, print) | about 30 | not mapped yet |
+
+Most P012 findings are layout classes on native elements that suit them (`forma-stack` or `forma-surface` on `<form>`, `<fieldset>` and `<ul>`). They are warnings drawn from what Forma's own patterns happen to use, not faults in HelixNote.
+
+Not measured: rendering, accessibility or behaviour of the signed-in views under 2.x.

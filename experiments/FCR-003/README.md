@@ -85,3 +85,26 @@ Echelon theme's `--forma-type-size-h1` (`clamp(2.5rem, 1.75rem + 6vw, 7.25rem)`)
 used a larger minimum (52.8 px), so this is not new with the compiled page. The theme lives in
 echelon-design-system, outside this initiative's repositories. Not fixed.
 
+
+## The editor on 2.1.1 (2026-12-27)
+
+forma-studio pull request #45. The editor moves from Forma 1.0.1 to 2.1.1. Nine full-page screenshots (three
+views; 1400 px light and dark, 320 px light) are identical before and after, 0 pixels differ. Studio's
+engine tests pass (124) and its browser suite passes (80).
+
+With a policy and a view contract the editor has 100 findings (`results/editor-2.1.1.json`), against 95 on the
+same basis before. The five extra come from the contract making bindings checkable, see finding 5.
+
+## Finding 4: the editor had no view contract
+
+Now `src/kernel/index.view.json`: 117 values the F# engine projects, 96 events it accepts. Studio's engine
+tests hold every view projected in every characterization scenario to it, and Limen's own checker holds
+the page to it. Four events were sent from two places with different arguments, which a contract cannot
+state; each now has its own name.
+
+## Finding 5, open: Studio nests lists, which Limen does not support
+
+Each row of the Layout panel contains two more lists (`contentFields`, `propertyChoices`). Limen's protocol
+says a list item holds only simple values. The 0.9.1 kernel happens to render them. Forma reports the six
+bindings (P034). The fix is in Studio, not Forma: choose an item in the page structure and edit it in one
+panel, as the Flow canvas already works. That changes how people use the Layout screen, so it waits for the owner.
