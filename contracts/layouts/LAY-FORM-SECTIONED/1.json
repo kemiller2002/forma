@@ -109,7 +109,7 @@
   "limits": [
     "One form per claim.",
     "Label and control ownership is every page's rule (FORMA-P021), not this contract's.",
-    "The radios of a group are given one name by their author; nothing checks that they are the same.",
+    "The radios of a group are each given its name by their author; FORMA-P029 refuses a group whose names differ.",
     "No behaviour of its own: the form and every control name an event, and what is pending or refused is projected by the application through Limen.",
     "A field's own message belongs to the field, not to a region of the form."
   ],

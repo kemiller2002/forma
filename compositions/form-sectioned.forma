@@ -50,7 +50,7 @@
 </composition>
 
 <!-- One answer of a few. A composition cannot hand a parameter to the ones inside it, so every form-radio of a
-     group is given the same name and the same event; `required` on any one of them makes the group required.
+     group is given the same name (FORMA-P029) and event; `required` on any one of them makes the group required.
      A link to the group (form-summary-item) names its first radio, which is what takes focus. -->
 <composition name="form-radio-group" version="1.0.0" params="id legend description? error? error-when? error-from?">
 <fieldset class="forma-choice-group" role="radiogroup" id="{id}" aria-labelledby="{id}-legend" aria-describedby="{id}-description?description {id}-error?error {id}-refused?error-when" data-bind-aria-invalid="{error-when}"><legend class="forma-choice-group__legend" id="{id}-legend">{legend}</legend><p class="forma-selection-guidance" id="{id}-description" when="description">{description}</p><slot content="components" allow="form-radio"></slot><p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error" when="error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p><template data-if="{error-when}" when="error-when"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></fieldset>

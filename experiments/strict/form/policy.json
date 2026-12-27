@@ -3,12 +3,12 @@
   "profile": "forma-strict-source/1",
   "registry": {
     "forma": "2.2.0",
-    "sha256": "8cfc9a43096cfe7f454958eea7f99f0e90a09dc7d2140407d81ffc4f5dba07f7"
+    "sha256": "d3736ff1dabcfeb9fa86d182895d8d045c0c818787b34cd4daa7df1d711f5ac3"
   },
   "libraries": [
     {
       "href": "../../../compositions/form-sectioned.forma",
-      "sha256": "800badff1c1f2ad4046058cf2dd7342be8eb0fa894c0345f05d3e0c2c9c838a2"
+      "sha256": "a130aa077df423e0dd2d01dd071082b0cc361cac301664d2c8258bf961a658ee"
     }
   ],
   "images": [],

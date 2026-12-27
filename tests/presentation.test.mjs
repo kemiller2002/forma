@@ -341,6 +341,16 @@ test("a control nobody can reach needs no label; either half alone still does", 
   assert.equal(unlabelled('aria-hidden="true" tabindex="-1" data-bind-aria-hidden="closed"'), 1);
 });
 
+test("a radio group takes one answer: its radios share one name", () => {
+  const refused = names => checkHtml(canonical.replace("</main>", `<div role="radiogroup" aria-label="Size">${names.map(name => `<label><input type="radio"${name}>x</label>`).join("")}</div></main>`)).ids.filter(id => id === "FORMA-P029").length;
+  assert.equal(refused([' name="size"', ' name="size"']), 0);
+  assert.equal(refused([' name="size"', ' name="sise"']), 1);
+  assert.equal(refused([' name="size"', ' name="Size"']), 1);
+  assert.equal(refused(["", ""]), 1);
+  assert.equal(refused([' name="size"', ""]), 1);
+  assert.equal(refused([' name="size"']), 0);
+});
+
 test("a form control may take its name from a binding, as a button may; a blank binding names nothing", () => {
   const unnamed = control => checkHtml(canonical.replace("</main>", `${control}</main>`)).ids.filter(id => id === "FORMA-P021").length;
   for (const control of [name => `<input type="text"${name}>`, name => `<select${name}></select>`, name => `<textarea${name}></textarea>`]) {
