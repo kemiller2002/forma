@@ -148,7 +148,7 @@ Owner direction of 2026-12-23. The strict profile is to be a small thing that ho
 - The build manifest is not signed. Verification no longer trusts its lists, but it trusts the sources the manifest names: someone who can change both a source and the manifest between build and verification is rebuilding, not tampering, and is held only to the strict rules.
 - The contract says figures stand between sections; the checker does not enforce that.
 - The differential corpus is 240 pages from one seed and one library. It finds differences of the kinds its fragments can express; it is not a proof. It compares parsing, not what scripts, styles or user agents do afterwards.
-- Two libraries: the editorial narrative (six compositions) and the sectioned form (eight). Navigation and application patterns have none.
+- Two libraries: the editorial narrative (six compositions) and the sectioned form (sixteen). Navigation and application patterns have none.
 - The form library's behaviour is the application's, through Limen: the form and every control name an event, and what is pending or refused is projected by the engine. It is tested against the real kernel with a JavaScript test engine (`experiments/strict/form/app`); no F# engine compiled to WebAssembly has driven it.
 - Under the strict profile a page with bindings and no view contract is refused (FORMA-P035), and so is a named control with no event of its own inside a bound form (FORMA-P038): Limen does not send a form's fields with its submit event.
 - Library approval is a digest in the policy. There is no approver, expiry or revocation record for a library yet, as presentation extensions have.

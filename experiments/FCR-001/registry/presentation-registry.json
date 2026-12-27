@@ -4,7 +4,7 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "1b4aa0afa82caec7e97ff6ad1d0cdf54b03f68baa7edd80100ad6a2658da35d5"
+      "sha256": "6e6eec965b9712524fc3ae164006d9c6d70d0609bfe189e355a7a3a105a03483"
     },
     {
       "path": "dist/marketing.css",
@@ -10189,9 +10189,9 @@
                 "template"
               ],
               "min": 0,
-              "max": 2,
+              "max": 3,
               "position": "first",
-              "description": "What the application says of the form as a whole, mounted by the application above the first section: that it was refused, or that it was saved."
+              "description": "What the application says of the form as a whole, mounted by the application above the first section: that it was refused, which fields need attention, or that it was saved."
             },
             {
               "name": "section",
@@ -10235,6 +10235,7 @@
       "limits": [
         "One form per claim.",
         "Label and control ownership is every page\u0027s rule (FORMA-P021), not this contract\u0027s.",
+        "The radios of a group are given one name by their author; nothing checks that they are the same.",
         "No behaviour of its own: the form and every control name an event, and what is pending or refused is projected by the application through Limen.",
         "A field\u0027s own message belongs to the field, not to a region of the form."
       ],

@@ -40,10 +40,8 @@ The compiled page runs with the real Limen kernel (0.9.1) and a test engine in C
 - Effects (saving over HTTP), a pending state that lasts, and focus moving to the alert.
 
 - A field's `type` and `autocomplete` can disagree (`type="email"` with `autocomplete="current-password"`), and a field that collects personal data may omit `autocomplete`. Neither is checked.
-- `min`, `max`, `step`, `pattern`, `maxlength` and `placeholder` are not offered by `form-field`.
-
-- A summary of every refused field at the top of the form (`forma-validation-summary`). A list the engine projects needs a repeated binding, which no composition here uses yet.
-- Radio groups, text areas, switches, sliders, dates, file upload.
+- `min`, `max`, `step`, `pattern`, `maxlength` and `placeholder` are not offered (see the 2026-12-27 section for why).
+- Switches, sliders, file upload.
 - The primary action's distinction without colour (FS-R4) is not measured.
 - No adversarial trial has been run against the form library or the new parameter kinds.
 
@@ -67,3 +65,31 @@ Added through the library, with one small addition to the compiler and two repai
 
 **Not changed, and worth an owner's eye.** Forma associates the message from first render, by design. So a reader of the field hears "Enter your first name." as part of its description before anything is wrong, and while the message is hidden its decorative "!" is read too ("! Enter your first name."); once shown, the "!" is left out. This is Forma's pattern as documented, on the sign-in form as well as here.
 
+## Choices, long text and the summary (2026-12-27)
+
+The library grew from ten compositions to sixteen, with no change to the compiler. A third page, `source/request.forma`, uses them.
+
+| Added | How |
+|---|---|
+| `form-radio-group`, `form-radio` 1.0.0 | Forma's choice group. The group takes a message for the browser's check and one for the engine's refusal, as `form-field` does |
+| `form-checkbox-group` 1.0.0 | `form-checkbox`es under one question. Only the engine can refuse it: a browser has no rule for "at least one" |
+| `form-textarea` 1.0.0 | Forma's text area field |
+| `form-summary`, `form-summary-item` 1.0.0 | Forma's validation summary. No repeated binding was needed: each item is written for one field and mounted by that field's own refusal key, so its link is checked when the page is compiled and its words are the field's |
+
+**Found by building it, and fixed in Forma:**
+
+1. **A choice card's supporting text was part of the option's name**, the fault found earlier in the select, checkbox and switch. "Cloud" was announced as "Cloud Primarily hosted cloud infrastructure." The patterns and catalog now name each option by its label and describe it by its text.
+2. **A group's message could never show.** The rule that reveals a message when the browser finds a field invalid did not look inside a choice group.
+3. **A link to a field hid what names it.** The browser scrolls the control to the top edge, so the label above it, or a group's whole question, was out of view in all three browsers. Controls in a field and a choice group now keep a scroll margin.
+4. **A group's question sat 2px to the right** of the text around it, from the browser's own legend padding.
+
+**Behaviour to know.** Limen asks the browser's own check before it sends a submit, even on a form marked `novalidate`. A field that is `required` therefore never reaches the engine empty, and the summary names only what the engine refuses. A form that wants every problem in the summary leaves `required` off and lets the engine decide.
+
+**Not offered, and what each would need:**
+
+| Left out | Why |
+|---|---|
+| File upload | Limen 0.9.1 sends a control's `value`, which for a file is a made-up path. The engine never sees the file. It needs a file capability in Limen first |
+| `min`, `max`, `step` | A limit in the wrong format is ignored by the browser with no sign. The compiler would have to judge the value, as it does for a written value (FORMA-P028) |
+| `maxlength` | A browser cuts a long paste short without saying so. The engine should refuse it in words instead |
+| One name for a radio group | A composition cannot hand its parameter to the ones inside it, so each `form-radio` repeats `name` and `event`. A mistyped event is refused (FORMA-P034). A mistyped name is not, and lets two answers be chosen. It needs either inherited parameters or a checker rule that the radios of one group share a name |

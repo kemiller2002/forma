@@ -76,6 +76,8 @@
   .forma-ranking__legend,
   .forma-allocation__legend {
     margin-block-end: var(--forma-primitive-spacing-3, 0.75rem);
+    /* A browser pads a legend by 2px, which set the question off from the text around it. */
+    padding-inline: 0;
     color: var(--forma-color-text-primary, #161616);
     font-size: 1rem;
     font-weight: 700;
@@ -215,6 +217,11 @@
     gap: var(--forma-primitive-spacing-2, 0.5rem);
   }
 
+  /* A link to a group names its first choice, which would then sit at the top edge
+     with the question above it out of view; the margin keeps the question in. The
+     lower one keeps the rest of the card in view, as its input is at the middle. */
+  .forma-choice-group input { scroll-margin-block: 10rem 3rem; }
+
   .forma-choice {
     position: relative;
     min-block-size: 3.25rem;
@@ -293,7 +300,9 @@
      where both sheets are loaded (found 2026-12-23 by rendering the sectioned form). */
   .forma-validation-message--when-invalid { display: none; }
   .forma-field:has(> :user-invalid) > .forma-validation-message--when-invalid,
-  .forma-field:has(> .forma-select > :user-invalid) > .forma-validation-message--when-invalid { display: flex; }
+  .forma-field:has(> .forma-select > :user-invalid) > .forma-validation-message--when-invalid,
+  /* A choice sits in its card, one level below the group whose message this is. */
+  .forma-choice-group:has(> .forma-choice > :user-invalid) > .forma-validation-message--when-invalid { display: flex; }
 
   .forma-validation-message__mark,
   .forma-validation-summary__icon {

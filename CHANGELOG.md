@@ -23,6 +23,9 @@ What the Forma Studio editor and HelixNote pilots found missing (FCR-003, FCR-00
 - **The page frame works without the marketing layer.** `.forma-container` is now in `components.css` too. Before, a page that loaded only `components.css` passed FORMA-P026 with a frame that no stylesheet defined.
 - **Workflow documents have a page frame**, so their content no longer touches the edge of the screen. **Exported markup changes:** the figure sits inside a `forma-container`.
 - **Fixed: exported workflows named Forma 0.4.0** as the release they need, whatever release made them, and `forma-workflow` 1.2.0. They now name the real ones. `@echelon-foundry/forma-workflow` is 2.1.0.
+- **The strict form library** takes radio groups, checkbox groups, text areas and a validation summary whose links go to the fields it names. The compiler is unchanged; `LAY-FORM-SECTIONED` admits a third message above the sections.
+- **`img.forma-icon`** shows an icon from its file, for a page that chooses the icon while it runs.
+- **Fixed: a choice card's supporting text was read as part of the option's name.** The patterns now name each option by its label alone. A `--when-invalid` message now works inside a choice group. A link to a field keeps its label, or the group's question, in view.
 - **Checker.** FORMA-P004 accepts every custom property a component's own rules read. It used to credit a property only to the class it is named after, so it refused `--forma-diagram-h` on Forma's own workflow output. FORMA-P021 accepts a bound `aria-label` on a form control, and asks for no label on a control that is both `aria-hidden` and out of the tab order. FORMA-P012 accepts any flow container for the classes that only arrange content (stack, cluster, grid, container, surface).
 
 ## 2.1.1

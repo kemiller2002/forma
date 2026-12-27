@@ -70,6 +70,10 @@
      unused here. */
   .forma-form-row > .forma-field > select { contain: layout; }
 
+  /* A link to a field, as a validation summary has, scrolls its control to the
+     top edge. The margin keeps the label and description above it in view. */
+  .forma-field :is(input, select, textarea) { scroll-margin-block-start: 8rem; }
+
   /* Form contract ------------------------------------------------------- */
   .forma-form {
     container-type: inline-size;
@@ -87,7 +91,9 @@
   .forma-validation-message--when-invalid { display: none; }
   .forma-field:has(> :user-invalid) > .forma-validation-message--when-invalid,
   /* A select sits one level down, inside .forma-select; its message is the field's all the same. */
-  .forma-field:has(> .forma-select > :user-invalid) > .forma-validation-message--when-invalid { display: flex; }
+  .forma-field:has(> .forma-select > :user-invalid) > .forma-validation-message--when-invalid,
+  /* A choice sits in its card, one level below the group whose message this is. */
+  .forma-choice-group:has(> .forma-choice > :user-invalid) > .forma-validation-message--when-invalid { display: flex; }
 
   /* GET submission to the declared fragment is a real, script-free outcome.
      The status remains absent from layout and the accessibility tree until it

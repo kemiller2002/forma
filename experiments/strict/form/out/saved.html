@@ -35,6 +35,19 @@
     </select><span class="forma-select__indicator" aria-hidden="true"></span></span><p class="forma-validation-message forma-validation-message--when-invalid" id="pays-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>Choisissez le pays dans lequel l'établissement est immatriculé.</p></div>
 
     
+<fieldset class="forma-choice-group" role="radiogroup" id="statut" aria-labelledby="statut-legend"><legend class="forma-choice-group__legend" id="statut-legend">Statut juridique de l'établissement au moment de la demande</legend>
+      
+<label class="forma-choice"><input type="radio" id="statut-association" name="statut" data-event="settings:statut" value="association" checked aria-labelledby="statut-association-label" aria-describedby="statut-association-description"><span class="forma-choice__content"><strong id="statut-association-label">Association reconnue d'utilité publique</strong><span id="statut-association-description">Reconnaissance publiée au journal officiel, renouvellement compris.</span></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="statut-entreprise" name="statut" data-event="settings:statut" value="entreprise" aria-labelledby="statut-entreprise-label"><span class="forma-choice__content"><strong id="statut-entreprise-label">Anticonstitutionnellement-administrativement-responsable</strong></span></label>
+
+    </fieldset>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="remarques">Remarques</label><textarea id="remarques" name="remarques" data-event="settings:remarques" rows="3">Horaires d'été : 8 h &amp; 14 h.</textarea></div>
+
+    
 <label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="accord" name="accord" data-event="settings:accord" aria-labelledby="accord-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="accord-label">J'accepte d'être contacté au sujet de cette demande</span></span></label>
 
   

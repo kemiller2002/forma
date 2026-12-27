@@ -427,6 +427,8 @@ Additive. Check these when upgrading:
 - Exported workflow documents gain a page frame, so their content is inset and at most 75rem wide. Regenerate any committed export. The release they name is now the one that made them, not 0.4.0.
 - A button with `aria-pressed="true"` or `aria-current` in `forma-actions` or a command group now looks selected. Remove local styling for it.
 - `--forma-workspace-inspector: 0px` for an absent inspector is no longer needed. A key-value row with one label and one value is now flex, so a local `grid-template-columns` on it has no effect.
+- If you copied the choice card markup, add `aria-labelledby` and `aria-describedby` as `patterns/choice-group.html` now shows.
+- A policy that pins the strict form library needs its new SHA-256.
 - An editor that draws its own diagram selection, handles or guides can use Forma's: put `data-forma-editing` on the figure. Leave it, the handles and the guides out of an export. `patterns/variants/diagram-editing.html` shows every part.
 - `data-forma-diagram-x` and its siblings rely on typed `attr()`. In a browser without it the nodes stack at the canvas origin, though the relationship list still reads correctly. Exports keep inline custom properties and do not depend on it.
 
