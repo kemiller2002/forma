@@ -203,6 +203,7 @@ export default {
       { name: "aria-busy", on: "form.forma-form", values: "true", default: "absent", description: "Marks a submission in flight: progress cursor on the form. Pair it with `<fieldset disabled>` around the fields (the browser then refuses edits and resubmission) and a pending submit button; the application removes all three when the work finishes." }
     ],
     hooks: {
+      "data-forma-required": "`marked` puts an asterisk after the label of each required control. The control already says it is required, so the mark is not read twice; explain the asterisk in a note at the start of the form.",
       "aria-busy": "Pending selector: `.forma-form[aria-busy=\"true\"]` sets the progress cursor; the disabled fieldset does the rest natively.",
       "forma-form": "Form root: a min-width-zero grid with semantic vertical spacing, container context and an optional maximum measure.",
       "forma-form__outcome": "Native fragment-targeted status. Hidden until it is the current URL target, then shown with a non-colour border cue.",

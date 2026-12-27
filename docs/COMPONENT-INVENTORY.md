@@ -38,7 +38,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Date and time field | `<forma-date-time-field>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | generic only | date-range, text-field, numeric-stepper |
 | Date range | `<forma-date-range>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | mobile.spec.mjs | date-time-field, range-entry, segmented-control |
 | File upload queue | `<forma-file-upload>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | generic only | status-lozenge, progress-bar, operation-status, composer |
-| Form | `<forma-form>` | Form inputs | implemented | **1 gaps** | 4 | 1 | yes | yes | yes | design-contract.test.mjs, type-roles.spec.mjs | form-row, validation-message, validation-summary, button |
+| Form | `<forma-form>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | design-contract.test.mjs, type-roles.spec.mjs | form-row, validation-message, validation-summary, button |
 | Numeric stepper | `<forma-numeric-stepper>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | generic only | slider, range-entry, text-field, allocation |
 | Range entry | `<forma-range-entry>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | generic only | date-range, numeric-stepper, slider |
 | Rule builder | `<forma-rule-builder>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | generic only | collection-toolbar, active-filter-summary, select, validation-message |
