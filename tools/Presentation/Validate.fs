@@ -435,4 +435,4 @@ let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
                   "Add a <page>.view.json (Limen docs/28) and name it in the policy." ]
         | _ -> []
     let layouts = Layout.findings ctx.Registry.Forma (ctx.Registry.Layouts |> List.map Layout.parse) segment all
-    unverified @ extensionFindings ctx tops @ layouts @ FormRules.findings segment (ctx.Policy.Profile = "forma-strict-source/1") all @ (tops |> List.collect (walk ctx doc scope))
+    unverified @ extensionFindings ctx tops @ layouts @ FormRules.findings segment (ctx.Policy.Profile = "forma-strict-source/1") all @ FormAnswers.findings segment (ctx.Policy.Profile = "forma-strict-source/1") all @ (tops |> List.collect (walk ctx doc scope))

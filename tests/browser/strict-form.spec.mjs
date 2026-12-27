@@ -5,7 +5,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["index", "saved", "request"];
+const PAGES = ["index", "saved", "request", "visit"];
 const WIDTHS = [320, 390, 768, 1280, 1440];
 const url = name => `/experiments/strict/form/out/${name}.html`;
 
@@ -26,7 +26,7 @@ const geometry = () => {
       return { id: control.id, named: control.labels.length, label: box(words), control: box(control), visible: words.getBoundingClientRect().height > 0 };
     }),
     checks: [...root.querySelectorAll("input[type=checkbox], input[type=radio]")].map(control => ({ id: control.id, named: control.labels.length, row: box(control.labels[0]), spill: control.labels[0].scrollWidth - control.labels[0].clientWidth })),
-    groups: [...root.querySelectorAll("fieldset")].map(group => ({ id: group.id, legend: box(group.querySelector("legend")), wordsAt: (range => { range.selectNodeContents(group.querySelector("legend")); return range.getClientRects()[0].left; })(document.createRange()), rows: [...group.querySelectorAll("label")].map(box) })),
+    groups: [...root.querySelectorAll("fieldset")].map(group => ({ id: group.id, legend: box(group.querySelector("legend")), indent: (range => { range.selectNodeContents(group.querySelector("legend")); const [words, row] = [range.getClientRects()[0], group.querySelector("label").getBoundingClientRect()]; return document.dir === "rtl" ? row.right - words.right : words.left - row.left; })(document.createRange()), rows: [...group.querySelectorAll("label")].map(box) })),
     order: controls.map(control => control.id || control.textContent.trim()),
     regions: [...root.querySelector("form").children].map(child => ({ tag: child.tagName.toLowerCase(), ...box(child) }))
   };
@@ -57,7 +57,7 @@ for (const name of PAGES) {
       });
       // A group's question is above its choices, which are one below another.
       seen.groups.forEach(group => {
-        expect(Math.abs(group.wordsAt - group.rows[0].left), `${group.id}: the question lines up with its choices`).toBeLessThanOrEqual(0.5);
+        expect(Math.abs(group.indent), `${group.id}: the question lines up with its choices`).toBeLessThanOrEqual(0.5);
         expect(group.legend.bottom, `${group.id}: the question is above its choices`).toBeLessThanOrEqual(group.rows[0].top + 0.5);
         group.rows.slice(1).forEach((row, index) => expect(row.top, `${group.id}: one choice to a row`).toBeGreaterThanOrEqual(group.rows[index].bottom - 0.5));
       });
@@ -106,3 +106,71 @@ for (const scheme of ["light", "dark"]) {
     });
   }
 }
+
+// After the attack round of 2026-12-27: what marks a required control, a consent's message, the direction of a
+// page, and a long action.
+test("a required control is marked beside its label, and its name is not changed by the mark", async ({ page }) => {
+  await page.goto(url("visit"), { waitUntil: "load" });
+  const marked = await page.evaluate(() => [...document.querySelectorAll(".forma-field__label, .forma-choice-group__legend, .forma-checkbox__label")]
+    .map(label => [label.textContent.trim(), getComputedStyle(label, "::after").content.includes("*")]));
+  expect(marked.filter(([, mark]) => mark).map(([words]) => words)).toEqual(["الاسم الكامل", "المكتب", "نوع الزيارة", "أوافق على سياسة الخصوصية"]);
+  expect(marked.filter(([, mark]) => !mark).length).toBe(4);
+  await expect(page.getByRole("textbox", { name: "الاسم الكامل", exact: true })).toHaveAttribute("required", "");
+  await expect(page.getByRole("checkbox", { name: "أوافق على سياسة الخصوصية", exact: true })).toHaveCount(1);
+  await expect(page.getByRole("radiogroup", { name: "نوع الزيارة", exact: true })).toHaveCount(1);
+});
+
+test("consent is asked for only when the form is sent without it", async ({ page }) => {
+  await page.goto(url("visit"), { waitUntil: "load" });
+  await page.getByLabel("الاسم الكامل").fill("سلمى");
+  await page.getByLabel("المكتب").selectOption("north");
+  await page.getByLabel("طلب جديد").check();
+  await expect(page.locator("#visit-consent-error")).toBeHidden();
+  await page.getByRole("button", { name: "احجز" }).click();
+  await expect(page.locator("#visit-consent-error")).toBeVisible();
+  await page.getByRole("checkbox").check();
+  await expect(page.locator("#visit-consent-error")).toBeHidden();
+});
+
+test("a right-to-left page starts every line at the right", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto(url("visit"), { waitUntil: "load" });
+  const seen = await page.evaluate(() => {
+    const start = element => { const range = document.createRange(); range.selectNodeContents(element); return range.getBoundingClientRect().right; };
+    const edge = document.querySelector("form").getBoundingClientRect().right;
+    const [box, words] = [".forma-checkbox__box", ".forma-checkbox__label"].map(name => document.querySelector(name).getBoundingClientRect());
+    // The mark of a choice is drawn 1rem from its card's edge and is 1.125rem wide; its words start after it.
+    const cards = [...document.querySelectorAll(".forma-choice")].map(card => card.getBoundingClientRect().right - start(card.querySelector("strong")));
+    const chevron = getComputedStyle(document.querySelector(".forma-select__indicator"));
+    const [select, arrow] = [".forma-select__input", ".forma-select__indicator"].map(name => document.querySelector(name).getBoundingClientRect());
+    const [send, cancel] = [...document.querySelectorAll(".forma-actions > *")].map(element => element.getBoundingClientRect());
+    return {
+      starts: [...document.querySelectorAll("h1, h2, .forma-field__label, legend")].map(element => Math.abs(start(element) - edge)),
+      cards, chevron: [chevron.borderRightWidth, chevron.borderLeftWidth],
+      box: box.left >= words.right, arrow: arrow.left + arrow.width / 2 < select.left + select.width / 2, order: send.left > cancel.left
+    };
+  });
+  expect(Math.max(...seen.starts), "headings, labels and questions start at the right edge").toBeLessThanOrEqual(1);
+  expect(Math.min(...seen.cards), "a choice's words start after its mark").toBeGreaterThanOrEqual(34);
+  expect(seen.chevron, "the select's arrow points down, not sideways").toEqual(["2px", "0px"]);
+  expect([seen.box, seen.arrow, seen.order]).toEqual([true, true, true]);
+});
+
+test("a long word in a link button wraps inside the page, and an ordinary word stays whole", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto(url("index"), { waitUntil: "load" });
+  const measure = words => page.evaluate(text => {
+    const link = document.querySelector("a.forma-button");
+    link.textContent = text;
+    const range = document.createRange();
+    range.selectNodeContents(link);
+    return { sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth, spill: link.scrollWidth - link.clientWidth, lines: new Set([...range.getClientRects()].map(rect => rect.top)).size, height: link.getBoundingClientRect().height };
+  }, words);
+  const whole = await measure("Cancel");
+  expect(whole).toMatchObject({ sideways: 0, lines: 1 });
+  expect(whole.height).toBeGreaterThanOrEqual(44);
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  const long = await measure("Zur Grundstücksverkehrsgenehmigungsübersicht");
+  expect([long.sideways, long.spill].every(over => over <= 0)).toBe(true);
+  expect(long.lines).toBeGreaterThan(1);
+});

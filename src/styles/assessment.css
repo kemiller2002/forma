@@ -227,7 +227,9 @@
     min-block-size: 3.25rem;
     display: grid;
     align-items: center;
-    padding: 0.8rem 1rem 0.8rem 3rem;
+    /* The wide side holds the mark, at the start of the line in either direction. */
+    padding-block: 0.8rem;
+    padding-inline: 3rem 1rem;
     border: 1px solid var(--forma-color-border-functional, #555555);
     background: var(--forma-color-surface-primary, #fafafa);
     cursor: pointer;
@@ -301,6 +303,7 @@
   .forma-validation-message--when-invalid { display: none; }
   .forma-field:has(> :user-invalid) > .forma-validation-message--when-invalid,
   .forma-field:has(> .forma-select > :user-invalid) > .forma-validation-message--when-invalid,
+  .forma-field:has(> .forma-checkbox > :user-invalid) > .forma-validation-message--when-invalid,
   /* A choice sits in its card, one level below the group whose message this is. */
   .forma-choice-group:has(> .forma-choice > :user-invalid) > .forma-validation-message--when-invalid { display: flex; }
 

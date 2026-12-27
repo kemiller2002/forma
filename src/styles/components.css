@@ -92,8 +92,18 @@
   .forma-field:has(> :user-invalid) > .forma-validation-message--when-invalid,
   /* A select sits one level down, inside .forma-select; its message is the field's all the same. */
   .forma-field:has(> .forma-select > :user-invalid) > .forma-validation-message--when-invalid,
+  .forma-field:has(> .forma-checkbox > :user-invalid) > .forma-validation-message--when-invalid,
   /* A choice sits in its card, one level below the group whose message this is. */
   .forma-choice-group:has(> .forma-choice > :user-invalid) > .forma-validation-message--when-invalid { display: flex; }
+
+  /* A required control is marked beside its label. The browser already tells a
+     screen reader the control is required, so the mark has an empty text
+     alternative; the page says in its own words what the mark means. */
+  .forma-form[data-forma-required="marked"] :is(
+    .forma-field:has(> :required, > .forma-select > :required) > .forma-field__label,
+    .forma-choice-group:has(> .forma-choice > [type="radio"]:required) > .forma-choice-group__legend,
+    .forma-checkbox:has(> :required) .forma-checkbox__label
+  )::after { content: "\a0*"; content: "\a0*" / ""; }
 
   /* GET submission to the declared fragment is a real, script-free outcome.
      The status remains absent from layout and the accessibility tree until it
@@ -495,7 +505,7 @@
     inset-inline-end: 1rem;
     inline-size: 0.55rem;
     block-size: 0.55rem;
-    border-inline-end: 2px solid currentColor;
+    border-right: 2px solid currentColor; /* a drawn shape: the same in either direction */
     border-block-end: 2px solid currentColor;
     color: var(--forma-color-text-primary, #161616);
     pointer-events: none;
@@ -2453,7 +2463,8 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 0.2rem;
     overflow-wrap: anywhere;
-    padding: 0.75rem 0 0.75rem 2rem;
+    padding-block: 0.75rem;
+    padding-inline: 2rem 0;
   }
   .forma-provenance-trail li::before {
     content: "";
@@ -7814,7 +7825,8 @@
       grid-auto-flow: row;
       gap: var(--forma-primitive-space-3, 0.75rem);
       box-sizing: border-box;
-      margin: 0 0 0 0.5rem;
+      margin: 0;
+      margin-inline-start: 0.5rem;
       padding-block-start: 0.75rem;
       inline-size: calc(100% - 0.5rem);
       border-inline-start: 1px solid var(--forma-color-border-functional);
@@ -8131,7 +8143,7 @@
     inline-size: 0.5rem;
     block-size: 0.5rem;
     border-block-end: 2px solid currentColor;
-    border-inline-end: 2px solid currentColor;
+    border-right: 2px solid currentColor; /* a drawn shape: the same in either direction */
     rotate: 45deg;
   }
   .forma-side-nav__nested[open] > summary::after { rotate: 225deg; }

@@ -35,7 +35,7 @@ test("the sectioned form compiles under the strict profile, verifies, and is wri
   assert.doesNotMatch(html, /first-name-description/);
   assert.match(html, /<option value="eu" selected>Europe<\/option>/);
   // The form and its submit are the application's: an event, and a state the engine projects.
-  assert.match(html, /<form class="forma-form forma-stack" method="post" data-event="settings:save">/);
+  assert.match(html, /<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="settings:save">/);
   assert.match(html, /<button type="submit" data-forma-variant="primary" data-bind-disabled="saving">Save changes<\/button>/);
   assert.match(html, /<template data-if="refused"><div class="forma-alert" data-state="blocked" role="alert">/);
   assert.match(html, /<template data-if="saved"><div class="forma-alert" data-state="ok" role="status">/);
@@ -54,7 +54,7 @@ test("a control comes from a composition, and a parameter takes only what the co
     ["a file upload", "FORMA-C011", /is 'file'/, onField('type="file"')],
     ["a type in capitals", "FORMA-C011", /is 'PASSWORD'/, onField('type="PASSWORD"')],
     ["a flag given a value", "FORMA-C011", /'required' on <form-field> is a flag/, page(replace('error="Enter your first name." required', 'error="Enter your first name." required="no"'))],
-    ["an autocomplete value not listed", "FORMA-C011", /'autocomplete' on <form-field>/, page(replace('autocomplete="given-name"', 'autocomplete="cc-number"'))],
+    ["an autocomplete value not listed", "FORMA-C011", /'autocomplete' on <form-field>/, page(replace('autocomplete="given-name"', 'autocomplete="impp"'))],
     ["a handler on a field", "FORMA-C003", /'onfocus' is not a parameter/, onField('onfocus="x()"')],
     ["a binding on a field", "FORMA-S003", /'data-event' may not be set/, onField('data-event="save"')],
     ["a field outside a section", "FORMA-S001", /<form-field> is not a composition/, page(replace("<form-actions>", '<form-field id="x" label="X" name="x" event="settings:email"></form-field><form-actions>'))],

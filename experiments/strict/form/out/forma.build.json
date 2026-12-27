@@ -3,40 +3,48 @@
   "profile": "forma-strict-source/1",
   "compiler": "0.1.0",
   "forma": "2.2.0",
-  "registrySha256": "e1ea8e2843c9dd052fa1391753ecf1af32aa1911d5ec956612b167da33e61739",
-  "policySha256": "6740038974ebc0169fa72bb27a4423e59eb949146707f005c37b429591df6a70",
+  "registrySha256": "277d4bb293bb37556b4eee9bad478a12c299598516416e581c3d2cef3dbbc75c",
+  "policySha256": "e902e7876dd7924a3ff7394dc98664d9dc215e8f8d2adee96a0a29ff4dae3928",
   "libraries": [
     {
       "path": "../../../compositions/form-sectioned.forma",
-      "sha256": "a130aa077df423e0dd2d01dd071082b0cc361cac301664d2c8258bf961a658ee"
+      "sha256": "cc7f1e23db8bba89c623e3f57efb8caaa923509d2e6af1c985535594749de253"
     }
   ],
   "sources": [
     {
       "path": "source/index.forma",
-      "sha256": "32f69a29c2f59c93e3c40ed942786bc7ccb4506e717d7716b34a0f208795d8ee"
+      "sha256": "d8fd006d8f7235177500204b4846d427c0362a5f1dce5c5d8f6f455a6ad661b5"
     },
     {
       "path": "source/saved.forma",
-      "sha256": "006ead3814d0baac93b9a36fca7b42ef99e881e338a7e70a93e142bc04105181"
+      "sha256": "df98a5d3dae15e2f498589e72bf07086e2a26de3600ba16704c8b6907c7ba36b"
     },
     {
       "path": "source/request.forma",
-      "sha256": "54a990aa83363128e32261dfb718782072a32e45b3eb2d28b8ffb188b153060e"
+      "sha256": "f8cef6391658e6a10209234de02d7c38d06e6ca7908b3b20db81f9b036c8ddb6"
+    },
+    {
+      "path": "source/visit.forma",
+      "sha256": "c46332281ddecc42e7d2e5b309843b07bb67fa83f8b508b12f7769878c318c2a"
     }
   ],
   "outputs": [
     {
       "path": "index.html",
-      "sha256": "358b59c051906c2b89b9694b5b51a85d4dce46e15917d37929ac5cf678b9f950"
+      "sha256": "49517ce60571c079c83c610d084ae0f47496cbe17409e42cbf0c7fd6bf5ff043"
     },
     {
       "path": "saved.html",
-      "sha256": "38486efd794b0c43e6f1addbf78b5d15946317554dfe4d02ea2223ec40a582c7"
+      "sha256": "6b68c8d747c426eeb0529800c76b1badf9e01669f4a1317da4307fb35bcb271d"
     },
     {
       "path": "request.html",
-      "sha256": "b053e1b85048bd268dde04a2e4b86e4fc291befb96c039e82cb519cd41c00c6d"
+      "sha256": "84ec3c1e7e673d5ef5a55431c28e75d1825a6920ebf1d96d2a5e9435b4a8bbaa"
+    },
+    {
+      "path": "visit.html",
+      "sha256": "ac78f3432d3495aad038a01394bda6320c612f08bac943a12be2edaa1d726a4e"
     }
   ],
   "assets": []

@@ -43,7 +43,7 @@ The compiled page runs with the real Limen kernel (0.9.1) and a test engine in C
 - `min`, `max`, `step`, `pattern`, `maxlength` and `placeholder` are not offered (see the 2026-12-27 section for why).
 - Switches, sliders, file upload.
 - The primary action's distinction without colour (FS-R4) is not measured.
-- No adversarial trial has been run against the form library or the new parameter kinds.
+- One adversarial round has been run against the form library (2026-12-27, below). Its fixes have not been attacked again.
 
 ## Field messages and the outcome of a submission (2026-12-23)
 
@@ -92,4 +92,45 @@ The library grew from ten compositions to sixteen, with no change to the compile
 | File upload | Limen 0.9.1 sends a control's `value`, which for a file is a made-up path. The engine never sees the file. It needs a file capability in Limen first |
 | `min`, `max`, `step` | A limit in the wrong format is ignored by the browser with no sign. The compiler would have to judge the value, as it does for a written value (FORMA-P028) |
 | `maxlength` | A browser cuts a long paste short without saying so. The engine should refuse it in words instead |
-| One name for a radio group | A composition cannot hand its parameter to the ones inside it, so each `form-radio` repeats `name` and `event`. A mistyped event is refused (FORMA-P034). A mistyped name is not, and lets two answers be chosen. It needs either inherited parameters or a checker rule that the radios of one group share a name |
+| One name for a radio group | A composition cannot hand its parameter to the ones inside it, so each `form-radio` repeats `name` and `event`. A mistyped event is refused (FORMA-P034), and so are names or events that differ within a group (FORMA-P029, P039) |
+
+## The attack round and what it changed (2026-12-27)
+
+An independent agent wrote 93 page sources against the library: some hostile, some ordinary forms as an author would first write them. The markup held. The forms did not: 66 compiled, and many of those lost an answer, hid a message, or sent a person to the wrong field.
+
+| The same 93 sources | Before | After |
+|---|---|---|
+| Compile | 66 | 36 |
+| Refused | 27 | 57 |
+
+Of the 66 that compiled, 34 are now refused. Four that were refused only because the library could not say them now compile (`dir`, `month`, `time` with `datetime-local`, one-time code).
+
+**Rules** (`tools/Presentation/FormAnswers.fs`; no change to the compiler). In a strict page all are errors. In a page written by hand P039 and P050 to P052 warn, since its author may know what a rule cannot see. Rows of a `data-each` list are left out: Limen sends their key.
+
+| Rule | Refuses |
+|---|---|
+| FORMA-P029, extended | One radio name used by two questions; two radios of a question marked as chosen |
+| FORMA-P039 | Two controls with one event and nothing to tell them apart; radios of one question with different events; a control with the form's own event; repeated values in a group or select; two submit buttons with no name |
+| FORMA-P050 | A message that never shows, or shows no words; a summary with no links |
+| FORMA-P051 | A summary link that leads to no field, or to a field with another state; one refusal state for two fields |
+| FORMA-P052 | A required select that begins with an answer; a select, group or section with nothing in it; two options selected |
+| FORMA-P053 | A control named after a part of the form that Limen uses. `name="reportValidity"` stopped the form from being sent |
+
+**Library.** `form-consent`, `form-note` and `form-link` 1.0.0 are new. `form-field` takes `inputmode`, `time`, `month`, `datetime-local` and the address, card, birthday and one-time-code tokens. `form-sectioned` 3.0.0 takes `dir` and `required-note`, and now requires `lang`. `form-submit` takes `name`. A fourth page, `source/visit.forma`, is in Arabic and uses them.
+
+**Fixed in Forma, all seen in a rendered page:**
+
+1. **Nothing marked a required field.** A form with `data-forma-required="marked"` draws an asterisk beside each required label, with an empty text alternative because `required` is already announced. The page explains it in its own words.
+2. **In a right-to-left page a choice's radio covered its words**, and the arrows of a select and of a folding side-navigation level pointed sideways.
+3. **A long word in a link button left the screen** at 320px and with 200% text. None of the 36 pages now scrolls sideways there, in three browsers.
+
+**Still compile and are still wrong (14 of the 66).** No rule here can tell from the source:
+
+- what words say: two choices, fields or sections with the same words (3), a label that is a dot or a dash (2), a label that does not fit its type, a Cancel labelled "Submit", a field whose words are another field's (3);
+- what a state means: one state for "saved" and "not saved", or for "refused" and "pending" (2);
+- a summary that leaves out a field that can be refused (2);
+- a Cancel link to a page that is not there, and Arabic with no `dir` (2).
+
+The other 18 are sound pages.
+
+**Not offered still:** a link inside a label, an "other, please say" field beside its radio, repeated entries, option groups, read-only and multiple-choice selects, and headings inside a section, besides file upload, `min`, `max` and `maxlength`.

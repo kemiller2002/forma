@@ -335,6 +335,16 @@
     max-inline-size: 100%;
   }
 
+  /* In a row of actions a link button is a block, as the row makes a button.
+     Its own flex layout would hold its words at the longest one's width, past
+     the cap above and off the screen at 320px or with large text. The cap
+     still keeps an ordinary word whole. */
+  :where(.forma-cluster, .forma-actions) > a.forma-button {
+    display: block;
+    align-content: center;
+    text-align: center;
+  }
+
   /* A native control is never wider than its container: a select otherwise
      takes the width of its longest option (round-4 holdout H33). */
   :where(select, input, textarea) { max-inline-size: 100%; }

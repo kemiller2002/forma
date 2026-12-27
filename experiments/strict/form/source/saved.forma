@@ -1,4 +1,4 @@
-<form-sectioned title="Délai de réponse et coordonnées de l'établissement" event="settings:save" lang="fr" brand="example-harbor">
+<form-sectioned title="Délai de réponse et coordonnées de l'établissement" required-note="Les champs marqués d'un * sont obligatoires." event="settings:save" lang="fr" brand="example-harbor">
   <form-alert when-from="refused" title="Non enregistré" text-from="message"></form-alert>
   <form-section id="etablissement" heading="Établissement">
     <form-field id="raison" event="settings:raison" label="Raison sociale telle qu'elle figure au registre du commerce et des sociétés" name="raison" autocomplete="organization" error="Indiquez la raison sociale." required></form-field>

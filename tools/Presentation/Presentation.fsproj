@@ -22,6 +22,7 @@
     <Compile Include="Known.fs" />
     <Compile Include="Pin.fs" />
     <Compile Include="FormRules.fs" />
+    <Compile Include="FormAnswers.fs" />
     <Compile Include="Validate.fs" />
     <Compile Include="Expand.fs" />
     <Compile Include="Strict.fs" />

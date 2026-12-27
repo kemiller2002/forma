@@ -1,4 +1,4 @@
-<form-sectioned title="Account settings" summary="Manage profile, notification and security information." event="settings:save" lang="en" description="A sectioned form built under the strict profile.">
+<form-sectioned title="Account settings" summary="Manage profile, notification and security information." required-note="Fields marked * are required." event="settings:save" lang="en" description="A sectioned form built under the strict profile.">
   <form-alert when-from="refused" title="Not saved" text-from="message"></form-alert>
   <form-outcome when-from="saved" title="Saved" text-from="savedMessage"></form-outcome>
   <form-section id="profile" heading="Profile">

@@ -1,4 +1,4 @@
-<form-sectioned title="Ask for support" summary="We answer within one working day." event="request:send" lang="en" description="A support request built under the strict profile.">
+<form-sectioned title="Ask for support" summary="We answer within one working day." required-note="Fields marked * are required." event="request:send" lang="en" description="A support request built under the strict profile.">
   <form-summary id="request-problems" when-from="requestRefused" title="Some answers need your attention">
     <form-summary-item for="topic-access" when-from="topicRefused" text-from="topicMessage"></form-summary-item>
     <form-summary-item for="details" when-from="detailsRefused" text-from="detailsMessage"></form-summary-item>

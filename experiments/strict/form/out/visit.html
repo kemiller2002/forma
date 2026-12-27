@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>حجز موعد في مكتب الاستقبال</title>
+<link rel="stylesheet" href="../../../../dist/all.css"><link rel="stylesheet" href="../../../../dist/brands/example-harbor.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1>حجز موعد في مكتب الاستقبال</h1><p>نؤكد الموعد في يوم عمل واحد.</p><p class="forma-secondary-text">الحقول التي عليها علامة * مطلوبة.</p></header>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="visit:send">
+
+  
+<section class="forma-stack" aria-labelledby="visitor"><h2 id="visitor">بياناتك</h2>
+
+    
+<p>اكتب البيانات كما تظهر في وثيقة الهوية.</p>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="visitor-name">الاسم الكامل</label><input id="visitor-name" name="visitor-name" data-event="visit:name" autocomplete="name" required aria-describedby="visitor-name-error"><p class="forma-validation-message forma-validation-message--when-invalid" id="visitor-name-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>اكتب اسمك.</p></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="visitor-street">العنوان</label><input id="visitor-street" name="visitor-street" data-event="visit:street" autocomplete="address-line1"></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="visitor-code">رمز التحقق</label><span class="forma-field__description" id="visitor-code-description">ستة أرقام أرسلناها إلى هاتفك.</span><input inputmode="numeric" id="visitor-code" name="visitor-code" data-event="visit:code" autocomplete="one-time-code" aria-describedby="visitor-code-description"></div>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="appointment"><h2 id="appointment">الموعد</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="visit-month">شهر انتهاء الوثيقة</label><input type="month" id="visit-month" name="visit-month" data-event="visit:month" value="2027-04"></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="visit-time">الوقت المناسب</label><input type="time" id="visit-time" name="visit-time" data-event="visit:time" value="14:30"></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="visit-office">المكتب</label><span class="forma-select"><select class="forma-select__input" id="visit-office" name="visit-office" data-event="visit:office" required aria-describedby="visit-office-error">
+      <option value="">اختر…</option>
+      <option value="north">الشمالي</option>
+      <option value="south">الجنوبي</option>
+    </select><span class="forma-select__indicator" aria-hidden="true"></span></span><p class="forma-validation-message forma-validation-message--when-invalid" id="visit-office-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>اختر المكتب.</p></div>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="visit-kind" aria-labelledby="visit-kind-legend" aria-describedby="visit-kind-error"><legend class="forma-choice-group__legend" id="visit-kind-legend">نوع الزيارة</legend>
+      
+<label class="forma-choice"><input type="radio" id="visit-kind-new" name="visit-kind" data-event="visit:kind" value="new" required aria-labelledby="visit-kind-new-label" aria-describedby="visit-kind-new-description"><span class="forma-choice__content"><strong id="visit-kind-new-label">طلب جديد</strong><span id="visit-kind-new-description">أول زيارة لك.</span></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="visit-kind-renewal" name="visit-kind" data-event="visit:kind" value="renewal" aria-labelledby="visit-kind-renewal-label"><span class="forma-choice__content"><strong id="visit-kind-renewal-label">تجديد</strong></span></label>
+
+    <p class="forma-validation-message forma-validation-message--when-invalid" id="visit-kind-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>اختر نوع الزيارة.</p></fieldset>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="agreement"><h2 id="agreement">الموافقة</h2>
+
+    
+<p><a href="index.html">سياسة الخصوصية</a></p>
+
+    
+<div class="forma-field"><label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="visit-consent" name="visit-consent" data-event="visit:consent" value="agreed" required aria-labelledby="visit-consent-label" aria-describedby="visit-consent-description visit-consent-error"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="visit-consent-label">أوافق على سياسة الخصوصية</span><span class="forma-checkbox__description" id="visit-consent-description">نحتفظ ببياناتك سنة واحدة.</span></span></label><p class="forma-validation-message forma-validation-message--when-invalid" id="visit-consent-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>لا يمكن الحجز دون موافقتك.</p></div>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+    
+<button type="submit" data-forma-variant="primary" data-bind-disabled="saving">احجز</button>
+
+    
+<a class="forma-button" href="index.html">إلغاء</a>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+<script type="module" src="../app/main.js"></script>
+</body>
+</html>
