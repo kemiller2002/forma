@@ -8071,7 +8071,7 @@
     margin: 0;
     /* The rows' bar is 0.25rem; the label lines up with their text. */
     padding-inline: calc(var(--forma-side-nav-indent) + 0.25rem) var(--forma-side-nav-indent);
-    color: var(--forma-color-text-secondary, #555555);
+    color: var(--forma-color-text-secondary);
     font-family: inherit;
     font-size: 0.875rem;
     font-weight: 600;
@@ -8107,13 +8107,16 @@
   .forma-side-nav__nested > summary:hover { background: transparent; color: inherit; text-decoration: underline; }
   .forma-side-nav__link[aria-current]:not([aria-current="false"]) {
     border-inline-start-color: currentColor;
-    background: var(--forma-color-surface-secondary, #eeeeee);
-    color: var(--forma-color-text-on-secondary-surface, #303030);
+    background: var(--forma-color-surface-secondary);
+    --forma-color-text-secondary: var(--forma-color-text-on-secondary-surface);
+    --forma-color-text-muted: var(--forma-color-text-on-secondary-surface);
+    --forma-surface-accent-text-color: var(--forma-color-text-primary);
+    color: var(--forma-color-text-on-secondary-surface);
     font-weight: 700;
   }
   .forma-side-nav__meta { flex: none; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
   /* Not reachable yet: plain text, never a dead link. */
-  .forma-side-nav__unavailable { color: var(--forma-color-text-secondary, #555555); }
+  .forma-side-nav__unavailable { color: var(--forma-color-text-secondary); }
   .forma-side-nav__nested > summary { cursor: pointer; list-style: none; }
   .forma-side-nav__nested > summary::-webkit-details-marker { display: none; }
   .forma-side-nav__nested > summary::after {
