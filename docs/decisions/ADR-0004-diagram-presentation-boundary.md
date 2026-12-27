@@ -40,7 +40,7 @@ resolution, or metadata-to-appearance mapping.
 | Geometry | Consumer (Studio layout) | `--ef-diagram-x`, `--ef-diagram-y`, `--ef-diagram-w` in canvas px; `--ef-diagram-canvas-w`/`-h`; SVG `viewBox` and path data |
 | Semantic kind, state, metadata values, which fields are visible | Consumer profile / application | Text content only; never inferred from color, shape, or line style |
 | Metadata-to-appearance mapping, named styles, inheritance, precedence | Consumer profile / Studio | Resolved values arrive as the custom properties above |
-| Selection boxes, handles, route previews, guides, marquee, drag and connection targets | Studio only (editor chrome) | Never part of exported output; must not reuse `ef-diagram*` classes |
+| Selection boxes, handles, route previews, guides, marquee, drag and connection targets | Studio only (editor chrome); amended by addendum M3 below | Never part of exported output |
 | Focus treatment | Forma foundations | Independent of authored color (`:focus-visible` ring) |
 | Paging and tiling for print | Folio / consumer | Forma only keeps boundaries, kinds and line styles legible in print |
 
@@ -129,3 +129,31 @@ Validation: `tests/browser/diagram-m2.spec.mjs` covers the shapes (including
 text staying inside the diamond), group paint order, color override and reset,
 value-state cues in forced colors, print strokes, grayscale, 320px, 200% text,
 and axe in light and dark.
+
+# Addendum: M3, editing affordances (2026-12-27)
+
+M1 kept all editor chrome in Studio. In practice each editor then drew its own
+selection outline, handles, guides and zoom (Studio's `studio-*` classes,
+`forma-workflow-editor__*` in the workflow package), which is the parallel
+design system this ADR set out to prevent. M3 moves the **appearance** of those
+affordances into Forma. Behaviour stays with the application.
+
+| Concern | Decision |
+|---|---|
+| Opt-in | `data-forma-editing` on the figure. Without it handles and guides are hidden and no state paints, so production and exported diagrams are unchanged (FMD-DIA-007). Paper never shows them. |
+| State | Attributes, not classes: `aria-pressed` or `data-forma-selected`, `data-forma-connecting="source"`, `data-forma-dragging`. A binding layer can project an attribute value; a class list hides from the source checker. |
+| Handles and guides | `forma-diagram-handle` (`data-forma-handle="resize"` or `"endpoint"`) with a 44px target at any zoom, and `forma-diagram-guide` (`data-forma-axis`). |
+| Repeated connectors | `forma-diagram__wire-layer`, one HTML element per connector. |
+| Attribute projection | `data-forma-diagram-<name>` sets `--forma-diagram-<name>` through typed `attr()`. It is generic: any Limen page, and any page under a policy that forbids inline style, meets the same limit. It is keyed on the attribute, not on `data-forma-editing`, because a read-only live diagram needs it too. |
+| Token colours | No mapping table. A typed `attr()` substitutes `var()` inside the attribute value, so a token is written `var(--forma-color-accent-primary)` and follows the theme. |
+
+Typed `attr()` works in the Chromium, Firefox and WebKit versions Forma tests.
+In a browser without it, projected geometry is unset and nodes stack at the
+canvas origin; the relationship list still carries the content. Exported
+diagrams keep inline custom properties and do not depend on it.
+
+Marquee, route preview, minimap, drop-target and validation overlays remain
+the editor's own until a consumer shows the need.
+
+Validation: `tests/browser/diagram-editing.spec.mjs` and
+`tests/diagram-contract.test.mjs`.

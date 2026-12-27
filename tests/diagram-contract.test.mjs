@@ -41,7 +41,7 @@ test("every authored input custom property in the CSS is declared, and every dec
     ...Object.values(contract.geometryProperties).filter((value) => value.startsWith("--"))
   ]);
   const read = new Set([...diagramCss.matchAll(/var\((--forma-diagram-[a-z-]+)/g)].map((match) => match[1]));
-  const internal = new Set([...diagramCss.matchAll(/(--forma-diagram-(?:node|group)-[a-z]+):/g)].map((match) => match[1]));
+  const internal = new Set([...diagramCss.matchAll(/(--forma-diagram-(?:node|group|handle|guide)-[a-z]+):/g)].map((match) => match[1]));
   for (const property of declared) assert.ok(read.has(property), `${property} is declared but never read`);
   for (const property of read) {
     if (!internal.has(property)) assert.ok(declared.has(property), `${property} is read but not declared in the contract`);
@@ -58,4 +58,25 @@ test("editor-only adorners are declared outside the Forma-owned surface", () => 
   for (const adorner of contract.ownership.editorOnly) assert.ok(!owned.has(adorner), adorner);
   assert.ok(contract.ownership.consumer.includes("appearancePrecedence"));
   assert.equal(contract.color.paint, "solid");
+});
+
+test("editing states, handles, guides and projection attributes match the CSS hooks", () => {
+  const { states, handle, guide, optInAttribute } = contract.editing;
+  const hooks = Object.values(states).flatMap((state) => Object.entries(state.attributes));
+  for (const [attribute, value] of hooks) assert.ok(attributeValues(attribute).has(value), `${attribute}="${value}"`);
+  assert.deepEqual(new Set(Object.keys(handle.kinds)), attributeValues(handle.kindAttribute));
+  assert.deepEqual(new Set(guide.axes), attributeValues(guide.axisAttribute));
+  const { length, number, color } = contract.projectionAttributes;
+  const projected = new Set([...diagramCss.matchAll(/\[data-forma-diagram-([a-z-]+)[\]^*]/g)].map((match) => match[1]));
+  assert.deepEqual(new Set([...length, ...number, ...color]), projected);
+  for (const name of projected) assert.match(diagramCss, new RegExp(`--forma-diagram-${name}: attr\\(data-forma-diagram-${name} `), name);
+  assert.match(diagramCss, new RegExp(`\\[${optInAttribute}\\]`));
+});
+
+test("no editing affordance paints without the opt-in", () => {
+  const stateful = /\[(?:data-forma-(?:selected|connecting|dragging|handle|axis)|aria-pressed)\b/;
+  const selectors = [...diagramCss.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{};]+)\{/g)].flatMap((match) => match[1].split(/,(?![^()]*\))/)).map((selector) => selector.trim());
+  const affected = selectors.filter((selector) => stateful.test(selector));
+  assert.ok(affected.length > 10);
+  for (const selector of affected) assert.ok(selector.startsWith(`.forma-diagram[${contract.editing.optInAttribute}]`), selector);
 });

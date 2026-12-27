@@ -4,7 +4,7 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "ce8c882f591402f6c525511a022736519c98c2a58fb90ec3786c6f7675b368ff"
+      "sha256": "6736690f2dccd6f468f38560f1a8cfada76176361941a35b8a068da4853fdcee"
     },
     {
       "path": "dist/marketing.css",
@@ -1288,7 +1288,19 @@
       "root": "forma-cluster",
       "source": "css",
       "tags": [
-        "div"
+        "article",
+        "aside",
+        "div",
+        "fieldset",
+        "footer",
+        "form",
+        "header",
+        "li",
+        "main",
+        "nav",
+        "ol",
+        "section",
+        "ul"
       ],
       "patterns": [
         "attention-path.html",
@@ -1715,7 +1727,19 @@
       "root": "forma-container",
       "source": "css",
       "tags": [
-        "div"
+        "article",
+        "aside",
+        "div",
+        "fieldset",
+        "footer",
+        "form",
+        "header",
+        "li",
+        "main",
+        "nav",
+        "ol",
+        "section",
+        "ul"
       ],
       "patterns": [
         "container.html"
@@ -1910,6 +1934,7 @@
         "figure"
       ],
       "patterns": [
+        "diagram-editing.html",
         "diagram.html"
       ]
     },
@@ -1921,6 +1946,7 @@
         "path"
       ],
       "patterns": [
+        "diagram-editing.html",
         "diagram.html"
       ]
     },
@@ -1964,6 +1990,29 @@
       "tags": [],
       "patterns": []
     },
+    "forma-diagram-guide": {
+      "kind": "root",
+      "root": "forma-diagram-guide",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "diagram-editing.html"
+      ]
+    },
+    "forma-diagram-handle": {
+      "kind": "root",
+      "root": "forma-diagram-handle",
+      "source": "css",
+      "tags": [
+        "button",
+        "span"
+      ],
+      "patterns": [
+        "diagram-editing.html"
+      ]
+    },
     "forma-diagram-legend": {
       "kind": "root",
       "root": "forma-diagram-legend",
@@ -1994,6 +2043,7 @@
         "marker"
       ],
       "patterns": [
+        "diagram-editing.html",
         "diagram.html"
       ]
     },
@@ -2002,9 +2052,11 @@
       "root": "forma-diagram-node",
       "source": "css",
       "tags": [
-        "article"
+        "article",
+        "div"
       ],
       "patterns": [
+        "diagram-editing.html",
         "diagram.html"
       ]
     },
@@ -2015,6 +2067,17 @@
       "tags": [],
       "patterns": []
     },
+    "forma-diagram-node__icon": {
+      "kind": "element",
+      "root": "forma-diagram-node",
+      "source": "css",
+      "tags": [
+        "svg"
+      ],
+      "patterns": [
+        "diagram-editing.html"
+      ]
+    },
     "forma-diagram-node__kind": {
       "kind": "element",
       "root": "forma-diagram-node",
@@ -2023,6 +2086,7 @@
         "p"
       ],
       "patterns": [
+        "diagram-editing.html",
         "diagram.html"
       ]
     },
@@ -2034,6 +2098,7 @@
         "h3"
       ],
       "patterns": [
+        "diagram-editing.html",
         "diagram.html"
       ]
     },
@@ -2077,6 +2142,7 @@
         "div"
       ],
       "patterns": [
+        "diagram-editing.html",
         "diagram.html"
       ]
     },
@@ -2095,6 +2161,7 @@
         "ol"
       ],
       "patterns": [
+        "diagram-editing.html",
         "diagram.html"
       ]
     },
@@ -2106,7 +2173,19 @@
         "div"
       ],
       "patterns": [
+        "diagram-editing.html",
         "diagram.html"
+      ]
+    },
+    "forma-diagram__wire-layer": {
+      "kind": "element",
+      "root": "forma-diagram",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "diagram-editing.html"
       ]
     },
     "forma-diagram__wires": {
@@ -2117,6 +2196,7 @@
         "svg"
       ],
       "patterns": [
+        "diagram-editing.html",
         "diagram.html"
       ]
     },
@@ -3171,6 +3251,18 @@
       "root": "forma-grid",
       "source": "css",
       "tags": [
+        "article",
+        "aside",
+        "div",
+        "fieldset",
+        "footer",
+        "form",
+        "header",
+        "li",
+        "main",
+        "nav",
+        "ol",
+        "section",
         "ul"
       ],
       "patterns": [
@@ -6114,7 +6206,16 @@
         "article",
         "aside",
         "div",
-        "section"
+        "fieldset",
+        "footer",
+        "form",
+        "header",
+        "li",
+        "main",
+        "nav",
+        "ol",
+        "section",
+        "ul"
       ],
       "patterns": [
         "character-grid-workflow.html",
@@ -6270,9 +6371,17 @@
       "tags": [
         "article",
         "aside",
+        "div",
+        "fieldset",
+        "footer",
+        "form",
+        "header",
         "li",
         "main",
-        "section"
+        "nav",
+        "ol",
+        "section",
+        "ul"
       ],
       "patterns": [
         "focus-stage.html",
@@ -7353,6 +7462,15 @@
         ]
       }
     },
+    "data-forma-axis": {
+      "source": "css",
+      "on": {
+        "forma-diagram-guide": [
+          "x",
+          "y"
+        ]
+      }
+    },
     "data-forma-bleed": {
       "source": "css",
       "on": {
@@ -7726,6 +7844,14 @@
         ]
       }
     },
+    "data-forma-connecting": {
+      "source": "css",
+      "on": {
+        "forma-diagram-node": [
+          "source"
+        ]
+      }
+    },
     "data-forma-density": {
       "source": "css",
       "on": {
@@ -7734,6 +7860,99 @@
           "compact"
         ],
         "forma-task-list": []
+      }
+    },
+    "data-forma-diagram-accent": {
+      "source": "css",
+      "on": {
+        "forma-diagram-group": [],
+        "forma-diagram-legend": [],
+        "forma-diagram-node": []
+      }
+    },
+    "data-forma-diagram-canvas-h": {
+      "source": "css",
+      "on": {
+        "forma-diagram": []
+      }
+    },
+    "data-forma-diagram-canvas-w": {
+      "source": "css",
+      "on": {
+        "forma-diagram": []
+      }
+    },
+    "data-forma-diagram-connector-stroke": {
+      "source": "css",
+      "on": {
+        "forma-diagram-connector": []
+      }
+    },
+    "data-forma-diagram-connector-width": {
+      "source": "css",
+      "on": {
+        "forma-diagram-connector": []
+      }
+    },
+    "data-forma-diagram-fill": {
+      "source": "css",
+      "on": {
+        "forma-diagram-group": [],
+        "forma-diagram-legend": [],
+        "forma-diagram-node": []
+      }
+    },
+    "data-forma-diagram-foreground": {
+      "source": "css",
+      "on": {
+        "forma-diagram-group": [],
+        "forma-diagram-node": []
+      }
+    },
+    "data-forma-diagram-h": {
+      "source": "css",
+      "on": {
+        "forma-diagram-group": [],
+        "forma-diagram-node": []
+      }
+    },
+    "data-forma-diagram-stroke": {
+      "source": "css",
+      "on": {
+        "forma-diagram-group": [],
+        "forma-diagram-legend": [],
+        "forma-diagram-node": []
+      }
+    },
+    "data-forma-diagram-w": {
+      "source": "css",
+      "on": {
+        "forma-diagram-group": [],
+        "forma-diagram-node": []
+      }
+    },
+    "data-forma-diagram-x": {
+      "source": "css",
+      "on": {
+        "forma-diagram-connector": [],
+        "forma-diagram-group": [],
+        "forma-diagram-handle": [],
+        "forma-diagram-node": []
+      }
+    },
+    "data-forma-diagram-y": {
+      "source": "css",
+      "on": {
+        "forma-diagram-connector": [],
+        "forma-diagram-group": [],
+        "forma-diagram-handle": [],
+        "forma-diagram-node": []
+      }
+    },
+    "data-forma-diagram-zoom": {
+      "source": "css",
+      "on": {
+        "forma-diagram": []
       }
     },
     "data-forma-direction": {
@@ -7760,6 +7979,17 @@
         ]
       }
     },
+    "data-forma-dragging": {
+      "source": "css",
+      "on": {
+        "forma-diagram-handle": [
+          "true"
+        ],
+        "forma-diagram-node": [
+          "true"
+        ]
+      }
+    },
     "data-forma-drop": {
       "source": "css",
       "on": {
@@ -7771,6 +8001,14 @@
         "forma-ranking": [
           "candidate",
           "rejected"
+        ]
+      }
+    },
+    "data-forma-editing": {
+      "source": "css",
+      "on": {
+        "forma-diagram": [
+          ""
         ]
       }
     },
@@ -7841,6 +8079,15 @@
           "2",
           "3",
           "4"
+        ]
+      }
+    },
+    "data-forma-handle": {
+      "source": "css",
+      "on": {
+        "forma-diagram-handle": [
+          "endpoint",
+          "resize"
         ]
       }
     },
@@ -8628,6 +8875,21 @@
         ]
       }
     },
+    "data-forma-selected": {
+      "source": "css",
+      "on": {
+        "forma-diagram-connector": [
+          "false",
+          "true"
+        ],
+        "forma-diagram-group": [
+          "true"
+        ],
+        "forma-diagram-node": [
+          "true"
+        ]
+      }
+    },
     "data-forma-severity": {
       "source": "css",
       "on": {
@@ -9058,11 +9320,16 @@
     "--forma-callout-rule": [
       "forma-callout"
     ],
+    "--forma-card-columns": [
+      "forma-card-grid"
+    ],
     "--forma-card-rows": [
-      "forma-card"
+      "forma-card",
+      "forma-card-grid"
     ],
     "--forma-card-rule": [
-      "forma-card"
+      "forma-card",
+      "forma-card-grid"
     ],
     "--forma-cluster-gap": [
       "forma-cluster"
@@ -9071,10 +9338,13 @@
       "forma-cluster"
     ],
     "--forma-container-width": [
-      "forma-container"
+      "forma-app-shell",
+      "forma-container",
+      "forma-site"
     ],
     "--forma-diagram-accent": [
       "forma-diagram",
+      "forma-diagram-group",
       "forma-diagram-legend",
       "forma-diagram-node"
     ],
@@ -9088,15 +9358,18 @@
       "forma-diagram-connector"
     ],
     "--forma-diagram-connector-width": [
+      "forma-diagram",
       "forma-diagram-connector"
     ],
     "--forma-diagram-fill": [
       "forma-diagram",
+      "forma-diagram-group",
       "forma-diagram-legend",
       "forma-diagram-node"
     ],
     "--forma-diagram-foreground": [
       "forma-diagram",
+      "forma-diagram-group",
       "forma-diagram-node"
     ],
     "--forma-diagram-group-accent": [
@@ -9111,6 +9384,22 @@
     "--forma-diagram-group-stroke": [
       "forma-diagram-group"
     ],
+    "--forma-diagram-guide": [
+      "forma-diagram",
+      "forma-diagram-guide"
+    ],
+    "--forma-diagram-guide-line": [
+      "forma-diagram",
+      "forma-diagram-guide"
+    ],
+    "--forma-diagram-h": [
+      "forma-diagram-group",
+      "forma-diagram-node"
+    ],
+    "--forma-diagram-handle-box": [
+      "forma-diagram",
+      "forma-diagram-handle"
+    ],
     "--forma-diagram-node-accent": [
       "forma-diagram-node"
     ],
@@ -9121,22 +9410,40 @@
       "forma-diagram-node"
     ],
     "--forma-diagram-node-stroke": [
-      "forma-diagram-node"
+      "forma-diagram-node",
+      "forma-diagram-port"
     ],
     "--forma-diagram-port-offset": [
       "forma-diagram-port"
     ],
+    "--forma-diagram-stroke": [
+      "forma-diagram-group",
+      "forma-diagram-legend",
+      "forma-diagram-node"
+    ],
     "--forma-diagram-w": [
       "forma-diagram",
+      "forma-diagram-group",
       "forma-diagram-node"
     ],
     "--forma-diagram-x": [
       "forma-diagram",
+      "forma-diagram-connector",
+      "forma-diagram-group",
+      "forma-diagram-handle",
       "forma-diagram-node"
     ],
     "--forma-diagram-y": [
       "forma-diagram",
+      "forma-diagram-connector",
+      "forma-diagram-group",
+      "forma-diagram-handle",
       "forma-diagram-node"
+    ],
+    "--forma-diagram-zoom": [
+      "forma-diagram",
+      "forma-diagram-guide",
+      "forma-diagram-handle"
     ],
     "--forma-drag-y": [
       "forma-ranking"
@@ -9157,6 +9464,7 @@
       "forma-form"
     ],
     "--forma-form-row-gap": [
+      "forma-field",
       "forma-form-row"
     ],
     "--forma-form-row-min": [
@@ -9165,11 +9473,74 @@
     "--forma-frame-ratio": [
       "forma-frame"
     ],
+    "--forma-grid-background": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-boundary": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-columns": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-emphasis": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-error": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-field": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-field-surface": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-focus": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-font-size": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-foreground": [
+      "forma-character-grid"
+    ],
     "--forma-grid-gap": [
       "forma-grid"
     ],
+    "--forma-grid-information": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-inset": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-line-height": [
+      "forma-character-grid"
+    ],
     "--forma-grid-min": [
       "forma-grid"
+    ],
+    "--forma-grid-muted": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-protected": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-row-pitch": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-rows": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-status-rows": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-success": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-validation": [
+      "forma-character-grid"
+    ],
+    "--forma-grid-warning": [
+      "forma-character-grid"
     ],
     "--forma-icon-size": [
       "forma-icon"
@@ -9237,7 +9608,22 @@
     "--forma-site-header-name-weight": [
       "forma-site-header"
     ],
+    "--forma-split-max": [
+      "forma-split-pane"
+    ],
+    "--forma-split-min": [
+      "forma-split-pane"
+    ],
+    "--forma-split-primary": [
+      "forma-split-pane"
+    ],
+    "--forma-split-secondary": [
+      "forma-split-pane"
+    ],
     "--forma-split-size": [
+      "forma-split-pane"
+    ],
+    "--forma-split-space": [
       "forma-split-pane"
     ],
     "--forma-stack-gap": [
@@ -9250,6 +9636,10 @@
       "forma-startup"
     ],
     "--forma-surface-accent-text-color": [
+      "forma-allocation",
+      "forma-app-identity",
+      "forma-component-kicker",
+      "forma-record-header",
       "forma-surface"
     ],
     "--forma-surface-space": [
@@ -9273,8 +9663,15 @@
     "--forma-switcher-threshold": [
       "forma-switcher"
     ],
+    "--forma-tile-count": [
+      "forma-tile-row"
+    ],
+    "--forma-tile-gap": [
+      "forma-tile-row"
+    ],
     "--forma-tile-size": [
-      "forma-tile"
+      "forma-tile",
+      "forma-tile-row"
     ]
   },
   "layouts": [

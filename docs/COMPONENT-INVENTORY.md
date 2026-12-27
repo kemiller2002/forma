@@ -8,8 +8,8 @@ checker (`npm run catalog:check`) fails when a canonical pattern or a public
 `.forma-*` block class is missing from this list.
 
 - Public components: **193** in **18** families
-- Rendered examples on the documentation site: **848** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **310** live demos with **800** declared, outcome-tested actions (**217** of them use the documentation site's own demonstration script, which is not part of the package); **149** static specimens (rendered inert and labelled); **389** examples render no action control
+- Rendered examples on the documentation site: **849** (each component: canonical Basic + scenario examples + mobile examples)
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **310** live demos with **800** declared, outcome-tested actions (**217** of them use the documentation site's own demonstration script, which is not part of the package); **150** static specimens (rendered inert and labelled); **389** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
 - Requirement-defined components not yet implemented: **17**
 
@@ -117,7 +117,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Tooltip / contextual hint | `<forma-tooltip>` | Overlays and disclosure | implemented | complete | 3 | 1 | yes | yes | yes | surface-fade.spec.mjs, tooltip.spec.mjs | popover, text-field, visually-hidden, callout |
 | Bounded overflow | `<forma-bounded-overflow>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | dense-ledger, comparison-grid, data-grid, code-sample |
 | Cluster | `<forma-cluster>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | generic only | stack, command-group, status-lozenge, switcher |
-| Container | `<forma-container>` | Layout primitives | implemented | complete | 5 | 1 | yes | yes | yes | container-fill.spec.mjs, round-4-defects.spec.mjs | measure, section, marketing-shell, prose |
+| Container | `<forma-container>` | Layout primitives | implemented | complete | 5 | 1 | yes | yes | yes | css-source.test.mjs, container-fill.spec.mjs, round-4-defects.spec.mjs | measure, section, marketing-shell, prose |
 | Form row | `<forma-form-row>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | text-field, date-time-field, grid, stack, validation-message |
 | Frame | `<forma-frame>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | workflow-package.test.mjs, strict-editorial.spec.mjs | grid, diagram, image-choice |
 | Grid | `<forma-grid>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | generic only | responsive-grid, mosaic, dashboard-grid, card-grid, character-grid |
@@ -170,7 +170,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Timeline | `<forma-timeline>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | feed-item, provenance-trail, steps, diff-viewer |
 | Work queue | `<forma-work-queue>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | application-ui.spec.mjs | feed-item, obligation-panel, readiness-checklist, operation-status |
 | Approval quorum | `<forma-approval-quorum>` | Workflow and diagrams | implemented | complete | 3 | 1 | yes | yes | yes | application-ui.spec.mjs | readiness-checklist, provenance-trail, batch-outcome |
-| Diagram | `<forma-diagram>` | Workflow and diagrams | implemented | complete | 6 | 1 | yes | yes | yes | diagram-m2.spec.mjs, diagram-nontext-contrast.spec.mjs, diagram.spec.mjs, workflow-embed.spec.mjs, workflow-static.spec.mjs | lane-board, spatial-canvas, provenance-trail, relationship-index |
+| Diagram | `<forma-diagram>` | Workflow and diagrams | implemented | complete | 7 | 1 | yes | yes | yes | diagram-contract.test.mjs, diagram-editing.spec.mjs, diagram-m2.spec.mjs, diagram-nontext-contrast.spec.mjs, diagram.spec.mjs, workflow-embed.spec.mjs, workflow-static.spec.mjs | lane-board, spatial-canvas, provenance-trail, relationship-index |
 | Fork | `<forma-fork>` | Workflow and diagrams | implemented | complete | 3 | 1 | yes | yes | yes | generic only | path-summary, diagram, timeline |
 | Lane board | `<forma-lane-board>` | Workflow and diagrams | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.test.mjs | work-queue, ranking, reorder-states, diagram |
 | Spatial canvas | `<forma-spatial-canvas>` | Workflow and diagrams | implemented | complete | 3 | 1 | yes | yes | yes | machine-operability.spec.mjs | diagram, scope-trail, relationship-index, bounded-overflow |

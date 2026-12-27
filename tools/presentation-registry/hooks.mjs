@@ -33,7 +33,11 @@ const bareTags = [...css.matchAll(new RegExp(String.raw`(?<![\w.#:-])([a-z][a-z0
 const elementAttributes = [...listedTags, ...bareTags];
 
 const properties = [...index.byRoot.values()].flatMap(entry =>
-  entry.customProperties.map(property => ({ root: entry.root, name: property.name })));
+  [...new Set([...entry.customProperties.map(property => property.name), ...entry.inputs])].map(name => ({ root: entry.root, name })));
+
+// Elements declared for classes that only arrange content (layout-elements.json gives the reason for each).
+const layout = JSON.parse(read("tools/presentation-registry/layout-elements.json"));
+const elements = layout.classes.map(item => ({ class: item.class, tags: layout.elements }));
 
 const document = {
   schema: "forma.presentation-hooks/1",
@@ -41,7 +45,8 @@ const document = {
   sources: sources.map(file => ({ path: file, sha256: digest(read(file)) })),
   classes: [...index.classes].sort(),
   attributes: [...attributes, ...globalAttributes, ...elementAttributes],
-  properties
+  properties,
+  elements
 };
 
 fs.writeFileSync(process.argv[2], `${JSON.stringify(document, null, 2)}\n`);

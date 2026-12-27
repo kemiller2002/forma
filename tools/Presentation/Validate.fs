@@ -308,8 +308,14 @@ let private semanticFindings (routed: bool) (doc: Document) (scope: Scope) (el: 
             let labelled =
                 scope.InLabel
                 || (attr "id" el |> Option.exists doc.LabelTargets.Contains)
-                || [ "aria-label"; "aria-labelledby" ] |> List.exists (fun n -> attr n el |> Option.exists (fun v -> v.Trim() <> ""))
-            if labelled || List.contains kind [ "hidden"; "submit"; "reset"; "button" ] then []
+                || [ "aria-label"; "aria-labelledby"; "data-bind-aria-label" ] |> List.exists (fun n -> attr n el |> Option.exists (fun v -> v.Trim() <> ""))
+            // Nobody reaches a control that is hidden from assistive technology and out of the tab order (a script's
+            // data channel), so it has no name to give. Both must be fixed in the source, not bound.
+            let unreachable =
+                attr "aria-hidden" el = Some "true"
+                && (attr "tabindex" el |> Option.exists (fun t -> t.Trim().StartsWith "-"))
+                && not (has "data-bind-aria-hidden" el || has "data-bind-tabindex" el)
+            if labelled || unreachable || List.contains kind [ "hidden"; "submit"; "reset"; "button" ] then []
             else [ finding "FORMA-P021" Error el.Origin scope.Path a11y (sprintf "<%s> has no label." el.Tag) "Associate a <label for> with the control's id, as the Forma field pattern does." |> withExamples [ "patterns/field.html" ] ]
         | _ -> []
     // An id is compared and referenced as written, and a browser decodes it first and splits references on

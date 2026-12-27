@@ -1,11 +1,13 @@
+import { editingSurface } from "../specimens/diagram-editing.mjs";
+
 export default {
   name: "Diagram",
   category: "workflow",
   behavior: "Application content",
   summary: "Presentation-only diagram nodes, connectors, metadata and key; the consumer owns geometry, routing, semantics and color mapping.",
-  owns: ["forma-diagram","forma-diagram-connector","forma-diagram-group","forma-diagram-legend","forma-diagram-marker","forma-diagram-node","forma-diagram-port","forma-diagram-value-state"],
+  owns: ["forma-diagram","forma-diagram-connector","forma-diagram-group","forma-diagram-guide","forma-diagram-handle","forma-diagram-legend","forma-diagram-marker","forma-diagram-node","forma-diagram-port","forma-diagram-value-state"],
   purpose: {
-    description: "The diagram family renders a workflow or relationship diagram that has already been laid out by the consumer. A `figure.forma-diagram` holds a caption, a scrollable canvas, a text list of every relationship and an optional key. Nodes are HTML articles placed with `--forma-diagram-x`, `--forma-diagram-y` and `--forma-diagram-w`; connectors are SVG paths whose geometry is supplied by the consumer. Forma paints boxes, shapes, line styles, arrowheads, labels and authored colors. It never lays out, routes, selects, drags or validates anything, and it never infers meaning from color: each node states its kind and state as text, and the relationship list carries every connection without the drawing.",
+    description: "The diagram family renders a workflow or relationship diagram that has already been laid out by the consumer. A `figure.forma-diagram` holds a caption, a scrollable canvas, a text list of every relationship and an optional key. Nodes are HTML articles placed with `--forma-diagram-x`, `--forma-diagram-y` and `--forma-diagram-w`; connectors are SVG paths whose geometry is supplied by the consumer. Forma paints boxes, shapes, line styles, arrowheads, labels and authored colors. An editor can turn on painted affordances (selection, handles, guides, zoom) with `data-forma-editing`; the application still owns the behaviour. Forma never lays out, routes, selects, drags or validates anything, and it never infers meaning from color: each node states its kind and state as text, and the relationship list carries every connection without the drawing.",
     useWhen: [
       "An application or export (for example Forma Studio) has computed node positions and connector paths and needs production-quality, dependency-free HTML and SVG output.",
       "Nodes need authored colors, for example by owning team, while kind and state stay in text.",
@@ -286,6 +288,7 @@ export default {
   </figure>
 </forma-diagram>`
     },
+    editingSurface,
     {
       id: "mobile-scrolling-canvas",
       title: "Mobile scrolling canvas",
@@ -350,6 +353,34 @@ export default {
       "data-forma-direction": "On `.forma-diagram-port`: in (square), out (circle) or inout (diamond).",
       "--forma-diagram-port-offset": "On `.forma-diagram-port`: position along its side as a percentage (default 50%).",
       "forma-diagram-port": "A connection-point marker inside a node; `.forma-diagram-port__label` names it.",
+      "forma-diagram-node__icon": "Optional decorative icon slot (an `svg` or `img`), 1.5rem square, before the kind text. Keep it `aria-hidden` or give the image an empty `alt`.",
+      "forma-diagram__wire-layer": "One full-canvas layer for one connector, holding its own `svg.forma-diagram__wires`. For renderers that repeat one HTML element per item. Ignores pointer events.",
+      "data-forma-editing": "On `figure.forma-diagram`: turns on the editing affordances on screen. Leave it out of static and exported diagrams; handles and guides are hidden without it, and never print.",
+      "aria-pressed": "On a node button while editing: `true` paints the selection outline and shows the resize handle. On an endpoint handle: `true` fills the mark, for the keyboard path.",
+      "data-forma-selected": "`true` paints selection where `aria-pressed` is not allowed: a connector `path`, a group, or a node that is not a button.",
+      "data-forma-connecting": "On a node: `source` paints a dashed outline while a connection is being drawn from it.",
+      "data-forma-dragging": "On a node or handle: `true` during a drag. Raises it above its neighbours and shows the grabbing cursor. Preview the move with an inline `translate`, or the size with inline `--forma-diagram-w` and `-h`.",
+      "forma-diagram-handle": "An editing handle: a 44px target around a 20px mark. Both keep their size on screen at any zoom.",
+      "data-forma-handle": "`resize` sits inside a node or group, on its bottom right corner, and shows only while that object is selected. `endpoint` sits on the canvas at `--forma-diagram-x`/`-y`.",
+      "forma-diagram-guide": "An alignment guide across the canvas. Decorative: keep it `aria-hidden`.",
+      "data-forma-axis": "On `.forma-diagram-guide`: `x` for a vertical line at a horizontal position, `y` for a horizontal line at a vertical position.",
+      "--forma-diagram-guide": "On `.forma-diagram-guide`: its position in canvas px.",
+      "--forma-diagram-guide-line": "Internal guide thickness; read-only.",
+      "--forma-diagram-handle-box": "Internal handle target size; read-only.",
+      "--forma-diagram-zoom": "On the canvas while editing: the zoom factor as a number. Default 1. Print ignores it.",
+      "data-forma-diagram-x": "Attribute form of `--forma-diagram-x`, a plain number of canvas px, for renderers that may not write inline styles (Limen, strict content-security policies). An inline property wins.",
+      "data-forma-diagram-y": "Attribute form of `--forma-diagram-y`.",
+      "data-forma-diagram-w": "Attribute form of `--forma-diagram-w`.",
+      "data-forma-diagram-h": "Attribute form of `--forma-diagram-h`.",
+      "data-forma-diagram-canvas-w": "Attribute form of `--forma-diagram-canvas-w`.",
+      "data-forma-diagram-canvas-h": "Attribute form of `--forma-diagram-canvas-h`.",
+      "data-forma-diagram-zoom": "Attribute form of `--forma-diagram-zoom`.",
+      "data-forma-diagram-fill": "Attribute form of `--forma-diagram-fill`: a CSS color, or a token written `var(--forma-color-surface-secondary)`. Empty or invalid restores the Forma default. Without an authored foreground, text takes the color paired with the fill.",
+      "data-forma-diagram-stroke": "Attribute form of `--forma-diagram-stroke`.",
+      "data-forma-diagram-accent": "Attribute form of `--forma-diagram-accent`.",
+      "data-forma-diagram-foreground": "Attribute form of `--forma-diagram-foreground`.",
+      "data-forma-diagram-connector-stroke": "Attribute form of `--forma-diagram-connector-stroke`.",
+      "data-forma-diagram-connector-width": "Attribute form of `--forma-diagram-connector-width`.",
       "forma-diagram-node__description": "Optional description text inside a node.",
       "forma-diagram__membership": "Description list naming each group, lane or phase and its members in reading order.",
       "forma-diagram": "The `figure` root: a single-column grid of caption, optional description, viewport, relationship list and key.",
@@ -399,7 +430,7 @@ export default {
     keyboard: [
       { keys: "Tab / Shift+Tab", action: "Moves to the canvas viewport, then to any links inside nodes in source order." },
       { keys: "Arrow keys, Page Up / Page Down (viewport focused)", action: "Scrolls the canvas. Native scrolling of a focused overflow region." },
-      { keys: "Selection, moving or connecting nodes", action: "Not provided. Editing interactions belong to the consuming editor and must not reuse `forma-diagram*` classes." }
+      { keys: "Selection, moving or connecting nodes", action: "Not provided. The application binds them; `data-forma-editing` and the state attributes paint the result. Every drag needs a keyboard or form path to the same command." }
     ],
     events: [],
     form: "Not a form control."
@@ -411,6 +442,9 @@ export default {
     { name: "Group, lane or phase", how: "div.forma-diagram-group with data-forma-group=\"lane\" | \"phase\" and optional data-forma-line", description: "A labelled boundary beneath nodes; accepts the same authored color properties as a node." },
     { name: "Metadata value state", how: "span.forma-diagram-value-state with data-forma-value-state", description: "Text tag marking default, derived, source-bound, unknown, unavailable or invalid values." },
     { name: "Line style", how: "data-forma-line=\"dashed\" | \"dotted\"", description: "Dash pattern on a connector; solid when absent." },
+    { name: "Selected", how: "data-forma-editing on the figure, with aria-pressed=\"true\" or data-forma-selected=\"true\" on the object", description: "Accent outline outside the focus ring, so focus and selection show together; a selected connector is 2 units wider. System Highlight in forced colors." },
+    { name: "Connection source", how: "data-forma-connecting=\"source\" on a node", description: "Dashed accent outline." },
+    { name: "Dragging", how: "data-forma-dragging=\"true\" on a node or handle", description: "Raised above neighbours with a grabbing cursor; a node is slightly transparent." },
     { name: "Viewport focus", how: ":focus-visible on .forma-diagram__viewport", description: "Foundation focus ring, independent of authored color." },
     { name: "Forced colors", how: "@media (forced-colors: active)", description: "Nodes, swatches and labels become Canvas/CanvasText; connectors and markers use CanvasText. Kind text, shape and line style remain." },
     { name: "Print", how: "@media print", description: "Viewport stops scrolling and nodes avoid page breaks. Authored strokes and accents print; boundaries without an authored stroke print black, so they stay visible with backgrounds disabled." }
@@ -420,13 +454,15 @@ export default {
       "Provides a structural place for a text relationship list, so every connection is available without the drawing, color or SVG.",
       "Keeps kind text, shape and line style visible in forced colors, grayscale and backgrounds-off print.",
       "Makes the canvas scroll inside its own region so the page does not overflow at 320px.",
-      "Never derives focus appearance from authored color."
+      "Never derives focus appearance from authored color.",
+      "While editing, gives every handle a 44px target at any zoom, and shows focus and selection as separate cues."
     ],
     consumer: [
       "Write one relationship item per connector, in reading order, including the meaning of any dashed or dotted line.",
       "Give every node a visible kind and, where relevant, a state in text; never let color, shape or line style be the only carrier of meaning.",
       "Provide a key whenever color carries grouping information, and check contrast between authored fill and foreground.",
       "Make the viewport focusable with a name that says it scrolls, and keep marker ids unique.",
+      "While editing, make each selectable node a `role=\"button\"` with `tabindex=\"0\"` and `aria-pressed`, name each endpoint handle, and give every pointer gesture a keyboard or form equivalent.",
       "Keep node source order meaningful; it is the reading order for assistive technology regardless of position."
     ]
   },
@@ -438,7 +474,7 @@ export default {
     "The relationship list and the key reflow to any width."
   ],
   motion: [
-    "No animation: nodes, connectors and labels are static. Any layout transition, panning or highlighting is editor behavior owned by the consumer."
+    "No animation: nodes, connectors, labels, handles and guides change without a transition, so reduced motion needs no separate treatment. Any layout transition, panning or highlighting is editor behavior owned by the consumer."
   ],
   guidance: {
     do: [
@@ -447,7 +483,7 @@ export default {
     ],
     avoid: [
       "Encoding status in color, for example red for failed, without text.",
-      "Adding selection handles, guides or drag targets inside an exported diagram, or styling them with `forma-diagram*` classes.",
+      "Leaving `data-forma-editing`, handles or guides in an exported diagram, or inventing private classes for selection and handles.",
       "Positioning nodes with logical properties; SVG coordinates are physical."
     ]
   },
