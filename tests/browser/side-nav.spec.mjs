@@ -7,8 +7,6 @@ const rows = ".forma-side-nav__link, .forma-side-nav__unavailable, .forma-side-n
 
 const open = async (page, { width = 1280, theme = "light" } = {}) => {
   await page.setViewportSize({ width, height: 900 });
-  // Rows are buttons, whose border color fades: without this a style can be read part-way.
-  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/tests/browser/fixture/side-nav.html");
   await page.evaluate(theme => document.documentElement.setAttribute("data-forma-theme", theme), theme);
 };
@@ -46,8 +44,9 @@ test("the current destination has a bar, weight and a ground; a false aria-curre
   expect(bar).not.toBe(transparent);
   expect(Number(weight)).toBeGreaterThanOrEqual(700);
   expect(ground).not.toBe(transparent);
-  const [otherBar, otherWeight, otherGround] = await style(other, "border-left-color", "font-weight", "background-color");
-  expect(otherBar).toBe(transparent);
+  // The border color of a button fades when the page loads, so wait for its end value.
+  await expect.poll(async () => (await style(other, "border-left-color"))[0]).toBe(transparent);
+  const [otherWeight, otherGround] = await style(other, "font-weight", "background-color");
   expect(Number(otherWeight)).toBeLessThan(700);
   expect(otherGround).toBe(transparent);
 });
