@@ -1,14 +1,14 @@
 {
   "schema": "forma.presentation-registry/1",
-  "forma": "2.1.1",
+  "forma": "2.2.0",
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "6736690f2dccd6f468f38560f1a8cfada76176361941a35b8a068da4853fdcee"
+      "sha256": "9cb30627257c74ed34f88e387996ff6402d8a336b2cb074f1bb8388debf4c6b9"
     },
     {
       "path": "dist/marketing.css",
-      "sha256": "0f0f03c5a1591772b25f7e0a6afce301b6fcbb4cbcfcf7b0b3f0c758598f0c61"
+      "sha256": "3549a70445bc379d111fb6d7b3fcc581d604d012cbd66731d5c4268a462f2230"
     }
   ],
   "classes": {
@@ -3545,6 +3545,107 @@
         "security-invariant-result.html"
       ]
     },
+    "forma-item-list": {
+      "kind": "root",
+      "root": "forma-item-list",
+      "source": "css",
+      "tags": [
+        "ol",
+        "ul"
+      ],
+      "patterns": [
+        "item-list-forms.html",
+        "item-list.html"
+      ]
+    },
+    "forma-item-list__action": {
+      "kind": "element",
+      "root": "forma-item-list",
+      "source": "css",
+      "tags": [
+        "a",
+        "button"
+      ],
+      "patterns": [
+        "item-list-forms.html",
+        "item-list.html"
+      ]
+    },
+    "forma-item-list__icon": {
+      "kind": "element",
+      "root": "forma-item-list",
+      "source": "css",
+      "tags": [
+        "img",
+        "span"
+      ],
+      "patterns": [
+        "item-list-forms.html"
+      ]
+    },
+    "forma-item-list__meta": {
+      "kind": "element",
+      "root": "forma-item-list",
+      "source": "css",
+      "tags": [
+        "p",
+        "span"
+      ],
+      "patterns": [
+        "item-list-forms.html"
+      ]
+    },
+    "forma-item-list__row": {
+      "kind": "element",
+      "root": "forma-item-list",
+      "source": "css",
+      "tags": [
+        "li"
+      ],
+      "patterns": [
+        "item-list-forms.html",
+        "item-list.html"
+      ]
+    },
+    "forma-item-list__text": {
+      "kind": "element",
+      "root": "forma-item-list",
+      "source": "css",
+      "tags": [
+        "div",
+        "p",
+        "span"
+      ],
+      "patterns": [
+        "item-list-forms.html"
+      ]
+    },
+    "forma-item-list__title": {
+      "kind": "element",
+      "root": "forma-item-list",
+      "source": "css",
+      "tags": [
+        "h3",
+        "p",
+        "strong"
+      ],
+      "patterns": [
+        "item-list-forms.html"
+      ]
+    },
+    "forma-item-list__trailing": {
+      "kind": "element",
+      "root": "forma-item-list",
+      "source": "css",
+      "tags": [
+        "div",
+        "span"
+      ],
+      "patterns": [
+        "item-list-forms.html",
+        "item-list.html"
+      ]
+    },
     "forma-key-value-list": {
       "kind": "root",
       "root": "forma-key-value-list",
@@ -5210,6 +5311,17 @@
         "search.html"
       ]
     },
+    "forma-secondary-text": {
+      "kind": "root",
+      "root": "forma-secondary-text",
+      "source": "css",
+      "tags": [
+        "p"
+      ],
+      "patterns": [
+        "item-list-forms.html"
+      ]
+    },
     "forma-section": {
       "kind": "root",
       "root": "forma-section",
@@ -5564,10 +5676,12 @@
       "root": "forma-separator",
       "source": "css",
       "tags": [
+        "div",
         "hr"
       ],
       "patterns": [
-        "separator.html"
+        "separator.html",
+        "toolbar.html"
       ]
     },
     "forma-shortcut": {
@@ -5579,6 +5693,94 @@
       ],
       "patterns": [
         "keyboard-shortcut.html"
+      ]
+    },
+    "forma-side-nav": {
+      "kind": "root",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "nav"
+      ],
+      "patterns": [
+        "side-nav.html"
+      ]
+    },
+    "forma-side-nav__group": {
+      "kind": "element",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "side-nav.html"
+      ]
+    },
+    "forma-side-nav__label": {
+      "kind": "element",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "h2"
+      ],
+      "patterns": [
+        "side-nav.html"
+      ]
+    },
+    "forma-side-nav__link": {
+      "kind": "element",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "a"
+      ],
+      "patterns": [
+        "side-nav.html"
+      ]
+    },
+    "forma-side-nav__list": {
+      "kind": "element",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "ul"
+      ],
+      "patterns": [
+        "side-nav.html"
+      ]
+    },
+    "forma-side-nav__meta": {
+      "kind": "element",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "span"
+      ],
+      "patterns": [
+        "side-nav.html"
+      ]
+    },
+    "forma-side-nav__nested": {
+      "kind": "element",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "details"
+      ],
+      "patterns": [
+        "side-nav.html"
+      ]
+    },
+    "forma-side-nav__unavailable": {
+      "kind": "element",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "span"
+      ],
+      "patterns": [
+        "side-nav.html"
       ]
     },
     "forma-sidebar": {
@@ -6951,6 +7153,49 @@
         "toast.html"
       ]
     },
+    "forma-toolbar": {
+      "kind": "root",
+      "root": "forma-toolbar",
+      "source": "css",
+      "tags": [
+        "div",
+        "header",
+        "nav",
+        "section"
+      ],
+      "patterns": [
+        "toolbar-regions.html",
+        "toolbar.html"
+      ]
+    },
+    "forma-toolbar__group": {
+      "kind": "element",
+      "root": "forma-toolbar",
+      "source": "css",
+      "tags": [
+        "div",
+        "span"
+      ],
+      "patterns": [
+        "toolbar-regions.html",
+        "toolbar.html"
+      ]
+    },
+    "forma-toolbar__title": {
+      "kind": "element",
+      "root": "forma-toolbar",
+      "source": "css",
+      "tags": [
+        "h1",
+        "h2",
+        "h3",
+        "p"
+      ],
+      "patterns": [
+        "toolbar-regions.html",
+        "toolbar.html"
+      ]
+    },
     "forma-tooltip": {
       "kind": "root",
       "root": "forma-tooltip",
@@ -7459,6 +7704,14 @@
         ],
         "forma-site-header": [
           "center"
+        ]
+      }
+    },
+    "data-forma-arrange": {
+      "source": "css",
+      "on": {
+        "forma-item-list": [
+          "grid"
         ]
       }
     },
@@ -8157,6 +8410,9 @@
       "on": {
         "forma-icon": [
           "close",
+          "search"
+        ],
+        "forma-item-list": [
           "search"
         ]
       }
@@ -9545,6 +9801,12 @@
     "--forma-icon-size": [
       "forma-icon"
     ],
+    "--forma-item-list-gap": [
+      "forma-item-list"
+    ],
+    "--forma-item-list-min": [
+      "forma-item-list"
+    ],
     "--forma-master-detail-back": [
       "forma-master-detail"
     ],
@@ -9571,6 +9833,9 @@
     ],
     "--forma-section-space": [
       "forma-section"
+    ],
+    "--forma-side-nav-indent": [
+      "forma-side-nav"
     ],
     "--forma-sidebar-content-min": [
       "forma-sidebar"
@@ -9672,6 +9937,12 @@
     "--forma-tile-size": [
       "forma-tile",
       "forma-tile-row"
+    ],
+    "--forma-toolbar-gap": [
+      "forma-toolbar"
+    ],
+    "--forma-toolbar-group-gap": [
+      "forma-toolbar"
     ]
   },
   "layouts": [

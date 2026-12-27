@@ -141,6 +141,8 @@ export default {
       "forma-command-group": "Root grid (usually a `section`) that stacks the label above the commands.",
       "forma-command-group__label": "The visible task label. Use a heading at the right level for the page outline; margins are reset and the size is reduced to a label size.",
       "forma-command-group__commands": "Wrapping flex row that holds the command buttons.",
+      "aria-pressed": "`true` on a command draws the selected state: a 3px border and a tint.",
+      "aria-current": "Any value but `false` on a command draws the same selected state.",
       "--forma-command-space": "Gap between the label and the commands and between commands. Defaults to the spacing-2 token (0.5rem). [[overflow-command-disclosure]] panels nested in the group inherit it."
     },
     keyboard: [
@@ -155,6 +157,7 @@ export default {
   states: [
     { name: "Default", how: "markup as shown", description: "Label above a wrapping row of commands." },
     { name: "Command unavailable", how: "disabled attribute on a command button", description: "The command is skipped by focus and cannot be activated. The application supplies the reason as text." },
+    { name: "Selected", how: "aria-pressed=\"true\" or aria-current (any value but false) on a command", description: "3px border and a tint, system highlight colour in forced colors. The button keeps its size." },
     { name: "Wrapped", how: "narrow available width", description: "Commands continue onto additional rows with the same gap." }
   ],
   accessibility: {
@@ -193,6 +196,7 @@ export default {
   },
   related: [
     { slug: "button", note: "Use a plain `forma-actions` row when the actions need no group label." },
+    { slug: "toolbar", note: "Use for a row of commands with a leading title, or several unlabelled groups in one row." },
     { slug: "overflow-command-disclosure", note: "Use to move secondary commands behind a native More disclosure, often inside a command group." },
     { slug: "menu", note: "Use for a popover list of actions opened from a single trigger." },
     { slug: "collection-toolbar", note: "Use for search, filter and sort controls above a collection rather than record commands." },

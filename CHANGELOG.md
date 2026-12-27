@@ -12,6 +12,12 @@ and to npm. Earlier releases are described in `docs/CONSUMING-FORMA.md` and
 What the Forma Studio editor and HelixNote pilots found missing (FCR-003, FCR-002). Additive: no class, attribute or token is removed or renamed.
 
 - **Side navigation (`forma-side-nav`).** A vertical list of destinations with groups, folding levels, counts and unavailable entries. The current destination has a bar and heavier text, not color alone.
+- **Toolbar (`forma-toolbar`)**: a wrapping row of commands with a title, named groups and separators. Native tab order.
+- **Item list (`forma-item-list`)**: rows that are full-width buttons or links, or are only read, with optional trailing controls; `data-forma-arrange="grid"` makes an icon picker.
+- **A selected state for ordinary buttons.** A button with `aria-pressed="true"` or `aria-current` in `forma-actions`, a command group, a toolbar or an item list has a 3px border and a tint. **Changed look** for such buttons in `forma-actions` and command groups.
+- **`forma-secondary-text`**: supporting text on any element.
+- **Fixed: the workspace shell kept space for a part that is absent or hidden**, and stacked by the window's width, not its own.
+- **Fixed: a key-value row did not stack in a narrow column** that is not a layout region. It now stacks below 16rem anywhere.
 - **Diagram editing affordances**, off unless the figure has `data-forma-editing`: selection, connection source, dragging, resize and endpoint handles with a 44px target at any zoom, alignment guides and zoom. Forma paints them; the application owns the behavior (ADR-0004, addendum M3). Print never shows them. Also a node icon slot and a wire layer for each connector. Diagram contract 2.2.0.
 - **Diagram geometry and colors as attributes** (`data-forma-diagram-x` and the rest), for renderers that may not write inline styles. An inline custom property still wins.
 - **The page frame works without the marketing layer.** `.forma-container` is now in `components.css` too. Before, a page that loaded only `components.css` passed FORMA-P026 with a frame that no stylesheet defined.

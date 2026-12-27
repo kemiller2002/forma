@@ -175,8 +175,9 @@ export default {
     form: "Not a form control. Forms inside any region participate normally."
   },
   states: [
-    { name: "Wide", how: "viewport wider than 48rem", description: "Three columns under a full-width landmark row: navigation, primary, inspector." },
-    { name: "Stacked", how: "@media (width < 48rem)", description: "One column in landmark, navigation, primary, inspector order." },
+    { name: "Wide", how: "region or viewport of 48rem or more", description: "Three columns under a full-width landmark row: navigation, primary, inspector." },
+    { name: "Without a part", how: "no navigation, inspector or landmark, or one with `hidden`", description: "Its column or row and the gap beside it are gone; the primary region takes the space." },
+    { name: "Stacked", how: "region or viewport narrower than 48rem", description: "One column in landmark, navigation, primary, inspector order." },
     { name: "Current section", how: "aria-current=\"page\" on a navigation link", description: "Application-owned. The shell does not add a visual treatment; use link styling or compose a navigation component if one is needed." },
     { name: "Status", how: "text in the role=\"status\" element", description: "Application-owned text such as Saved, Syncing or Offline. Never color-only." }
   ],
@@ -198,7 +199,8 @@ export default {
     "Wide layout: `var(--forma-workspace-nav) minmax(0, 1fr) var(--forma-workspace-inspector)` under a full-width landmark row; the primary column absorbs remaining space.",
     "At 48rem and below the shell becomes a single column stacked as landmark, navigation, primary, inspector.",
     "Primary and inspector set `min-inline-size: 0`; long unbroken strings still need `overflow-wrap` or a [[bounded-overflow]] region in the application's content.",
-    "The inspector track is always reserved on wide screens. If a workspace has no inspector, set `--forma-workspace-inspector` to `0px` (the column gap remains) or use [[navigation-shell]] instead."
+    "A part that is left out, or has the `hidden` attribute, takes no column, row or gap: leave out the inspector, the navigation or the landmark and the rest uses the space. A part counts when it is a child of the shell or of one wrapper inside it.",
+    "The width that counts is that of the region the shell sits in, such as the main part of an [[app-shell]] or a [[container]]; on its own it is the screen."
   ],
   motion: [
     "No animation: region placement changes at the breakpoint without transitions, and the shell adds no motion to navigation or selection changes."

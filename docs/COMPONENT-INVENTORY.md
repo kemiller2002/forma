@@ -7,9 +7,9 @@ the component catalog (`catalog/components/*.mjs`), the canonical patterns
 checker (`npm run catalog:check`) fails when a canonical pattern or a public
 `.forma-*` block class is missing from this list.
 
-- Public components: **193** in **18** families
-- Rendered examples on the documentation site: **849** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **310** live demos with **800** declared, outcome-tested actions (**217** of them use the documentation site's own demonstration script, which is not part of the package); **150** static specimens (rendered inert and labelled); **389** examples render no action control
+- Public components: **195** in **18** families
+- Rendered examples on the documentation site: **860** (each component: canonical Basic + scenario examples + mobile examples)
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **310** live demos with **800** declared, outcome-tested actions (**217** of them use the documentation site's own demonstration script, which is not part of the package); **161** static specimens (rendered inert and labelled); **389** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
 - Requirement-defined components not yet implemented: **17**
 
@@ -26,11 +26,12 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 
 | Component | Tag | Category | Implementation | Documentation | Examples | Mobile | HTML shown | Accessibility | API | Dedicated tests | Related |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Button | `<forma-button>` | Actions | implemented | complete | 6 | 1 | yes | yes | yes | presentation-extension.test.mjs, release-guard.test.mjs, render-check.test.mjs, container-fill.spec.mjs, marketing.spec.mjs, render-check-contrast.spec.mjs | command-group, overflow-command-disclosure, menu, mobile-action-bar, cta |
-| Command group | `<forma-command-group>` | Actions | implemented | complete | 3 | 1 | yes | yes | yes | generic only | button, overflow-command-disclosure, menu, collection-toolbar, command-palette |
+| Button | `<forma-button>` | Actions | implemented | complete | 6 | 1 | yes | yes | yes | presentation-extension.test.mjs, release-guard.test.mjs, render-check.test.mjs, container-fill.spec.mjs, marketing.spec.mjs, render-check-contrast.spec.mjs | toolbar, command-group, overflow-command-disclosure, menu, mobile-action-bar, cta |
+| Command group | `<forma-command-group>` | Actions | implemented | complete | 3 | 1 | yes | yes | yes | generic only | button, toolbar, overflow-command-disclosure, menu, collection-toolbar, command-palette |
 | Icon button | `<forma-icon-button>` | Actions | implemented | complete | 4 | 1 | yes | yes | yes | p0-components-css.test.mjs, p0-components.spec.mjs | button, icon, chip |
 | Mobile action bar | `<forma-mobile-action-bar>` | Actions | implemented | complete | 3 | 1 | yes | yes | yes | generic only | button, command-group, overflow-command-disclosure, flyout |
 | Overflow command disclosure | `<forma-overflow-command-disclosure>` | Actions | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs | command-group, menu, disclosure, mobile-action-bar |
+| Toolbar | `<forma-toolbar>` | Actions | implemented | complete | 4 | 1 | yes | yes | yes | editor-controls.spec.mjs | command-group, collection-toolbar, button, overflow-command-disclosure, separator |
 | Button stepper | `<forma-button-stepper>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | generic only | numeric-stepper, slider, button |
 | Checkbox | `<forma-checkbox>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | core-controls-motion.spec.mjs, physics-motion.spec.mjs, selection-alignment.spec.mjs, strict-form.spec.mjs | switch, multi-choice, binary-choice, choice-group |
 | Combobox | `<forma-combobox>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | generic only | select, search, text-field, command-palette |
@@ -52,6 +53,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Hierarchical choice | `<forma-hierarchical-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs | hierarchical-multi-choice, hierarchy-tree, choice-group, disclosure |
 | Hierarchical multi-choice | `<forma-hierarchical-multi-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | generic only | hierarchical-choice, multi-choice, checkbox, hierarchy-tree |
 | Image choice | `<forma-image-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | generic only | choice-group, multi-choice, segmented-control, select |
+| Item list | `<forma-item-list>` | Selection and choice | implemented | complete | 5 | 1 | yes | yes | yes | editor-controls.spec.mjs | choice-group, toggle-tile, master-detail, hierarchy-tree, task-list |
 | Multi-choice | `<forma-multi-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | generic only | choice-group, checkbox, hierarchical-multi-choice, image-choice, special-choice |
 | Segmented control | `<forma-segmented-control>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | core-controls-motion.spec.mjs, value-change-motion.spec.mjs | choice-group, tabs, select, switch, multi-choice |
 | Toggle tile | `<forma-toggle-tile>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | breadth-capabilities.spec.mjs | button, choice-group, segmented-control |
@@ -93,7 +95,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Spinner | `<forma-spinner>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | ais-001.spec.mjs, loading-progress.spec.mjs | progress-bar, skeleton, operation-status |
 | Start-up screen | `<forma-startup>` | Feedback and status | implemented | complete | 5 | 1 | yes | yes | yes | ais-001.spec.mjs | app-identity, spinner, fault-blocking, skeleton |
 | State survivability | `<forma-state-survivability>` | Feedback and status | implemented | complete | 3 | 1 | yes | yes | yes | visual-engineering-semantics.spec.mjs | operation-status, status-lozenge, freshness, security-state-matrix |
-| Status lozenge | `<forma-status-lozenge>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | application-ui.spec.mjs, color-contract.spec.mjs, forced-colors-projection.spec.mjs, layout-reliability.spec.mjs, value-change-motion.spec.mjs | badge, operation-status, state-survivability, diagnostic-status |
+| Status lozenge | `<forma-status-lozenge>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | application-ui.spec.mjs, color-contract.spec.mjs, editor-controls.spec.mjs, forced-colors-projection.spec.mjs, layout-reliability.spec.mjs, value-change-motion.spec.mjs | badge, operation-status, state-survivability, diagnostic-status |
 | Task list | `<forma-task-list>` | Feedback and status | implemented | complete | 3 | 1 | yes | yes | yes | application-ui.spec.mjs | work-queue, readiness-checklist, alert, status-lozenge |
 | Toast | `<forma-toast>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | generic only | alert, popover, fault-notification, dialog |
 | Validation message | `<forma-validation-message>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | generic only | validation-summary, text-field, question, alert |
@@ -143,7 +145,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Record header | `<forma-record-header>` | Workspaces and shells | implemented | complete | 3 | 1 | yes | yes | yes | layout-reliability.spec.mjs | section-heading, menu, mobile-action-bar, master-detail, status-lozenge |
 | Resizable split pane | `<forma-resizable-split-pane>` | Workspaces and shells | implemented | complete | 4 | 1 | yes | yes | yes | direct-manipulation.spec.mjs | split-pane, reorder-states, workspace-shell, flyout |
 | Split pane | `<forma-split-pane>` | Workspaces and shells | implemented | complete | 3 | 1 | yes | yes | yes | causa-representative.spec.mjs, direct-manipulation.spec.mjs | resizable-split-pane, sidebar, switcher, focus-stage, workspace-shell |
-| Workspace shell | `<forma-workspace-shell>` | Workspaces and shells | implemented | complete | 4 | 1 | yes | yes | yes | generic only | navigation-shell, master-detail, split-pane, focus-stage, landmark-region |
+| Workspace shell | `<forma-workspace-shell>` | Workspaces and shells | implemented | complete | 4 | 1 | yes | yes | yes | editor-controls-css.test.mjs | navigation-shell, master-detail, split-pane, focus-stage, landmark-region |
 | Active filter summary | `<forma-active-filter-summary>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | collection-toolbar, scope-trail, empty-state, status-lozenge |
 | Agenda | `<forma-agenda>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | timeline, date-time-field, data-table |
 | Avatar | `<forma-avatar>` | Data display | implemented | complete | 4 | 1 | yes | yes | yes | p0-components-wi0074-css.test.mjs, p0-components-wi0074.spec.mjs | frame, badge, icon |
@@ -157,7 +159,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Evidence relationship | `<forma-evidence-relationship>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | provenance-trail, relationship-index, security-evidence-chain, freshness |
 | Feed item | `<forma-feed-item>` | Data display | implemented | complete | 4 | 1 | yes | yes | yes | generic only | timeline, work-queue, toast, status-lozenge |
 | Identifier & critical value | `<forma-identifier>` | Data display | implemented | complete | 4 | 1 | yes | yes | yes | visual-engineering-verification.spec.mjs | verification-frame, key-value-list, code-sample, text-roles |
-| Key-value list | `<forma-key-value-list>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | facts, relationship-index, comparison-pairs, data-grid, record-header |
+| Key-value list | `<forma-key-value-list>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | editor-controls-css.test.mjs, word-integrity.spec.mjs | facts, relationship-index, comparison-pairs, data-grid, record-header |
 | Meter | `<forma-meter>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | progress-bar, data-table, metric-card |
 | Metric card | `<forma-metric-card>` | Data display | implemented | complete | 4 | 1 | yes | yes | yes | value-change-motion.spec.mjs | metric-value-change, dashboard-grid, freshness, key-value-list, progress-bar |
 | Metric value change | `<forma-metric-value-change>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | metric-card, progress-bar, operation-status, freshness |
@@ -222,9 +224,9 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 
 ## Categories
 
-- **Actions** (`/components/actions/`, 5): Buttons and grouped commands that start work. Forma styles the native control; the application decides what an action does and whether it is currently legal.
+- **Actions** (`/components/actions/`, 6): Buttons and grouped commands that start work. Forma styles the native control; the application decides what an action does and whether it is currently legal.
 - **Form inputs** (`/components/forms/`, 16): Native text, date, numeric, range, file and toggle inputs with delegated labels, help text and form participation left to the browser.
-- **Selection and choice** (`/components/selection/`, 8): Radio- and checkbox-backed choice structures: segmented controls, choice cards, multi-select guidance and hierarchical selection.
+- **Selection and choice** (`/components/selection/`, 9): Radio- and checkbox-backed choice structures: segmented controls, choice cards, multi-select guidance and hierarchical selection.
 - **Assessment and survey** (`/components/assessment/`, 12): Question shells and response scales that keep Unanswered distinct, keep radio semantics per row, and never compute scores.
 - **Navigation** (`/components/navigation/`, 9): Where am I and where can I go: shells, tabs, pagination, scope trails, trees, wizards and skip links.
 - **Feedback and status** (`/components/feedback/`, 22): Alerts, notifications, validation, loading and progress, and explicit operation states that never collapse unknown into failure.
@@ -252,7 +254,7 @@ These appear in requirements but have no markup contract yet, so they have no ca
 | Multiselect | Selection and choice | P1 | requirements/COMPONENT-CATALOG.md §2 Multiselect (.forma-multiselect) | — |
 | Date picker and time picker | Form inputs | P1 | requirements/COMPONENT-CATALOG.md §2 Date picker, Time and date-time | date-time-field and date-range use native inputs and pickers. |
 | Side navigation compact rail and responsive drawer | Navigation | P1 | requirements/COMPONENT-CATALOG.md §4 Side navigation (.forma-side-nav) | side-nav covers groups, nesting, current location and unavailable destinations. An icon-only rail and a drawer mode are not built; navigation-shell folds the whole navigation at narrow widths. |
-| Toolbar | Actions | P1 | requirements/COMPONENT-CATALOG.md §4 Toolbar (.forma-toolbar) | command-group and collection-toolbar cover grouped commands. |
+| Toolbar: roving focus and overflow | Actions | P1 | requirements/COMPONENT-CATALOG.md §4 Toolbar (.forma-toolbar) | toolbar is the wrapping row, groups, title and separators with native tab order. Arrow-key roving focus and collapse into an overflow menu need application behavior and are not provided. |
 | Context menu | Overlays and disclosure | P1 | requirements/COMPONENT-CATALOG.md §5 Context menu (.forma-context-menu) | — |
 | Drawer / sheet (nonmodal, bottom) | Overlays and disclosure | P1 | requirements/COMPONENT-CATALOG.md §5 Drawer / sheet | flyout is the modal left/right baseline. |
 | Toggletip | Overlays and disclosure | P1 | requirements/COMPONENT-CATALOG.md §5 Toggletip | tooltip opens on click/tap/keyboard today. |
@@ -312,5 +314,3 @@ Recorded from reading every pattern and its CSS during the catalog upgrade (WI-0
 | security-evidence-chain, security-posture | Default figure margin is not reset (about 40px inset at 320px); the posture blockers list has a border but no padding. | src/styles/components.css |
 | security family | requirements/TUTELA-SECURITY-RESULTS.md names classes that do not exist (forma-unknown-result, forma-exception-status, forma-evidence-chain, forma-boundary-map). | requirements/TUTELA-SECURITY-RESULTS.md |
 | marketing family | requirements/MARKETING-PRESENTATION.md mentions a hover lift that the CSS does not implement (the text looks stale). | requirements/MARKETING-PRESENTATION.md |
-| workspace-shell | The inspector column and its gap are always reserved, leaving an empty column when a shell has no inspector. | src/styles/components.css (.forma-workspace-shell) |
-| key-value-list | Reflows only at a viewport breakpoint, so in a narrow column on a wide screen it can overflow by a few pixels. | src/styles/components.css (.forma-key-value-list) |

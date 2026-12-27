@@ -1959,6 +1959,26 @@
         "nodeUrl": null,
         "status": "requires-published-figma-component"
       }
+    },
+    {
+      "id": "toolbar",
+      "figmaName": "Forma / Toolbar",
+      "source": "patterns/toolbar.html",
+      "codeConnect": {
+        "id": "Forma/toolbar",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
+      "id": "item-list",
+      "figmaName": "Forma / Item List",
+      "source": "patterns/item-list.html",
+      "codeConnect": {
+        "id": "Forma/item-list",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
     }
   ]
 }
