@@ -4,7 +4,7 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "9cb30627257c74ed34f88e387996ff6402d8a336b2cb074f1bb8388debf4c6b9"
+      "sha256": "1b4aa0afa82caec7e97ff6ad1d0cdf54b03f68baa7edd80100ad6a2658da35d5"
     },
     {
       "path": "dist/marketing.css",
@@ -2072,6 +2072,7 @@
       "root": "forma-diagram-node",
       "source": "css",
       "tags": [
+        "img",
         "svg"
       ],
       "patterns": [
@@ -3384,12 +3385,13 @@
       "root": "forma-icon",
       "source": "css",
       "tags": [
+        "img",
         "span"
       ],
       "patterns": [
         "chip.html",
         "icon-button.html",
-        "icon.html"
+        "icon-image.html"
       ]
     },
     "forma-icon-button": {
@@ -7604,9 +7606,12 @@
       "root": "forma-workspace-shell",
       "source": "css",
       "tags": [
-        "main"
+        "div",
+        "main",
+        "section"
       ],
       "patterns": [
+        "workspace-shell-nested.html",
         "workspace-shell.html"
       ]
     },
@@ -7618,6 +7623,7 @@
         "aside"
       ],
       "patterns": [
+        "workspace-shell-nested.html",
         "workspace-shell.html"
       ]
     },
@@ -7640,6 +7646,7 @@
         "nav"
       ],
       "patterns": [
+        "workspace-shell-nested.html",
         "workspace-shell.html"
       ]
     },
@@ -7651,6 +7658,7 @@
         "section"
       ],
       "patterns": [
+        "workspace-shell-nested.html",
         "workspace-shell.html"
       ]
     }

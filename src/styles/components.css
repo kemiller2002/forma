@@ -8211,9 +8211,9 @@
   .forma-item-list__icon.forma-icon { --forma-icon-size: 1.5rem; }
   /* A one-colour SVG file in an img is drawn black whatever the theme, so it
      keeps a light plate behind it on dark surfaces. */
-  img.forma-item-list__icon { color-scheme: only light; background: Canvas; }
+  img:is(.forma-icon, .forma-item-list__icon) { color-scheme: only light; background: Canvas; }
   @media (forced-colors: active) and (prefers-color-scheme: dark) {
-    img.forma-item-list__icon { color-scheme: only dark; forced-color-adjust: none; background: CanvasText; }
+    img:is(.forma-icon, .forma-item-list__icon) { color-scheme: only dark; forced-color-adjust: none; background: CanvasText; }
   }
   .forma-item-list__text { box-sizing: border-box; padding-block: var(--forma-primitive-spacing-2, 0.5rem); }
   /* A row that is read, not pressed: a title, an optional status beside it and
