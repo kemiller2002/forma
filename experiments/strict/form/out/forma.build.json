@@ -2,13 +2,13 @@
   "schema": "forma.build-manifest/1",
   "profile": "forma-strict-source/1",
   "compiler": "0.1.0",
-  "forma": "2.1.1",
-  "registrySha256": "7d51dc2fc57f881d677b81020ad680297b4c5264f0fd555ce5789a0ef6cc3113",
-  "policySha256": "e86bc243c1703baeddc3bec780a46a7a67c84eccf447c13a95cb2e111ef8401c",
+  "forma": "2.2.0",
+  "registrySha256": "0537a032126279717f83c7b0566a2744d6531ff75e203f280d097d99b25bbe29",
+  "policySha256": "f32ec1d3634db27081a60bdfb4f2d6e2f68a19e107d85fe6883c5ec7558fa0a7",
   "libraries": [
     {
       "path": "../../../compositions/form-sectioned.forma",
-      "sha256": "48c05d0d9e8c9283c1203cabe6cda9b152865dd516cac0f36ded1dac5e67faae"
+      "sha256": "800badff1c1f2ad4046058cf2dd7342be8eb0fa894c0345f05d3e0c2c9c838a2"
     }
   ],
   "sources": [
@@ -18,7 +18,11 @@
     },
     {
       "path": "source/saved.forma",
-      "sha256": "4259216915395cc2df5a4e55764d03c061720ad796cdd219bf769ac83cba2dc9"
+      "sha256": "006ead3814d0baac93b9a36fca7b42ef99e881e338a7e70a93e142bc04105181"
+    },
+    {
+      "path": "source/request.forma",
+      "sha256": "54a990aa83363128e32261dfb718782072a32e45b3eb2d28b8ffb188b153060e"
     }
   ],
   "outputs": [
@@ -28,7 +32,11 @@
     },
     {
       "path": "saved.html",
-      "sha256": "5cd38d3244e97042904ba2346070d741f5356b8ee5b45535f938ae29bf1f7b22"
+      "sha256": "38486efd794b0c43e6f1addbf78b5d15946317554dfe4d02ea2223ec40a582c7"
+    },
+    {
+      "path": "request.html",
+      "sha256": "b053e1b85048bd268dde04a2e4b86e4fc291befb96c039e82cb519cd41c00c6d"
     }
   ],
   "assets": []

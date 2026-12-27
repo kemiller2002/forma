@@ -7,7 +7,14 @@
     "emailRefused": "boolean",
     "emailMessage": "string",
     "saved": "boolean",
-    "savedMessage": "string"
+    "savedMessage": "string",
+    "requestRefused": "boolean",
+    "topicRefused": "boolean",
+    "topicMessage": "string",
+    "detailsRefused": "boolean",
+    "detailsMessage": "string",
+    "channelRefused": "boolean",
+    "channelMessage": "string"
   },
   "events": {
     "settings:save": {},
@@ -42,6 +49,28 @@
       "value": true
     },
     "settings:accord": {
+      "value": true
+    },
+    "settings:statut": {
+      "value": true
+    },
+    "settings:remarques": {
+      "value": true
+    },
+    "request:send": {},
+    "request:topic": {
+      "value": true
+    },
+    "request:details": {
+      "value": true
+    },
+    "request:since": {
+      "value": true
+    },
+    "request:channel-email": {
+      "value": true
+    },
+    "request:channel-phone": {
       "value": true
     }
   }

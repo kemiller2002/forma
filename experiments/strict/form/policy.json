@@ -2,20 +2,20 @@
   "schema": "forma.presentation-policy/1",
   "profile": "forma-strict-source/1",
   "registry": {
-    "forma": "2.1.1",
-    "sha256": "7d51dc2fc57f881d677b81020ad680297b4c5264f0fd555ce5789a0ef6cc3113"
+    "forma": "2.2.0",
+    "sha256": "0537a032126279717f83c7b0566a2744d6531ff75e203f280d097d99b25bbe29"
   },
   "libraries": [
     {
       "href": "../../../compositions/form-sectioned.forma",
-      "sha256": "48c05d0d9e8c9283c1203cabe6cda9b152865dd516cac0f36ded1dac5e67faae"
+      "sha256": "800badff1c1f2ad4046058cf2dd7342be8eb0fa894c0345f05d3e0c2c9c838a2"
     }
   ],
   "images": [],
   "stylesheets": [
     {
       "href": "../../../../dist/all.css",
-      "sha256": "6736690f2dccd6f468f38560f1a8cfada76176361941a35b8a068da4853fdcee"
+      "sha256": "3f03b4f71e3211a4de4a7f8b8d93a11982177fe86d5746972298089961e1963b"
     },
     {
       "href": "../../../../dist/brands/example-harbor.css",

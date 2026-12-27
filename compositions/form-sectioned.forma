@@ -2,7 +2,7 @@
      event, and what is pending, refused or saved is projected by the engine. Limen does not send a form's
      fields with its submit event; each control fires its own event on change and again on submit, so every
      control composition requires one. -->
-<composition name="form-sectioned" version="2.0.0" params="title event summary? lang? description? brand? theme?">
+<composition name="form-sectioned" version="2.1.0" params="title event summary? lang? description? brand? theme?">
 <html lang="{lang}" data-forma-brand="{brand}" data-forma-theme="{theme}">
 <head>
 <meta charset="utf-8">
@@ -17,7 +17,7 @@
 <div class="forma-measure forma-stack" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
 <header><h1>{title}</h1><p when="summary">{summary}</p></header>
 <form class="forma-form forma-stack" method="post" data-event="{event}">
-<slot content="components" allow="form-alert form-outcome form-section form-actions"></slot>
+<slot content="components" allow="form-alert form-summary form-outcome form-section form-actions"></slot>
 </form>
 </div>
 </div>
@@ -27,9 +27,9 @@
 </html>
 </composition>
 
-<composition name="form-section" version="1.0.0" params="id heading">
+<composition name="form-section" version="1.1.0" params="id heading">
 <section class="forma-stack" aria-labelledby="{id}"><h2 id="{id}">{heading}</h2>
-<slot content="components" allow="form-field form-select form-checkbox"></slot>
+<slot content="components" allow="form-field form-textarea form-select form-radio-group form-checkbox form-checkbox-group"></slot>
 </section>
 </composition>
 
@@ -43,6 +43,27 @@
 
 <composition name="form-checkbox" version="2.0.0" params="id label name event value? description? checked:flag">
 <label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="{id}" name="{name}" data-event="{event}" value="{value}" checked="{checked}" aria-labelledby="{id}-label" aria-describedby="{id}-description" when-aria-describedby="description"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="{id}-label">{label}</span><span class="forma-checkbox__description" id="{id}-description" when="description">{description}</span></span></label>
+</composition>
+
+<composition name="form-textarea" version="1.0.0" params="id label name event description? rows:2|3|4|6|8|12? autocomplete:street-address|off? value? error? error-when? error-from? required:flag">
+<div class="forma-field"><label class="forma-field__label" for="{id}">{label}</label><span class="forma-field__description" id="{id}-description" when="description">{description}</span><textarea id="{id}" name="{name}" data-event="{event}" rows="{rows}" autocomplete="{autocomplete}" required="{required}" aria-describedby="{id}-description?description {id}-error?error {id}-refused?error-when" data-bind-aria-invalid="{error-when}">{value}</textarea><p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error" when="error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p><template data-if="{error-when}" when="error-when"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></div>
+</composition>
+
+<!-- One answer of a few. A composition cannot hand a parameter to the ones inside it, so every form-radio of a
+     group is given the same name and the same event; `required` on any one of them makes the group required.
+     A link to the group (form-summary-item) names its first radio, which is what takes focus. -->
+<composition name="form-radio-group" version="1.0.0" params="id legend description? error? error-when? error-from?">
+<fieldset class="forma-choice-group" role="radiogroup" id="{id}" aria-labelledby="{id}-legend" aria-describedby="{id}-description?description {id}-error?error {id}-refused?error-when" data-bind-aria-invalid="{error-when}"><legend class="forma-choice-group__legend" id="{id}-legend">{legend}</legend><p class="forma-selection-guidance" id="{id}-description" when="description">{description}</p><slot content="components" allow="form-radio"></slot><p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error" when="error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p><template data-if="{error-when}" when="error-when"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></fieldset>
+</composition>
+
+<composition name="form-radio" version="1.0.0" params="id label name event value description? checked:flag required:flag">
+<label class="forma-choice"><input type="radio" id="{id}" name="{name}" data-event="{event}" value="{value}" checked="{checked}" required="{required}" aria-labelledby="{id}-label" aria-describedby="{id}-description?description"><span class="forma-choice__content"><strong id="{id}-label">{label}</strong><span id="{id}-description" when="description">{description}</span></span></label>
+</composition>
+
+<!-- Several answers under one question. The browser has no rule for "at least one", so the group takes only a
+     refusal the engine projects. -->
+<composition name="form-checkbox-group" version="1.0.0" params="id legend description? error-when? error-from?">
+<fieldset class="forma-choice-group" id="{id}" aria-describedby="{id}-description?description {id}-refused?error-when"><legend class="forma-choice-group__legend">{legend}</legend><p class="forma-selection-guidance" id="{id}-description" when="description">{description}</p><slot content="components" allow="form-checkbox"></slot><template data-if="{error-when}" when="error-when"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></fieldset>
 </composition>
 
 <composition name="form-actions" version="1.0.0" params="">
@@ -63,4 +84,14 @@
 
 <composition name="form-outcome" version="1.0.0" params="when-from title text-from">
 <template data-if="{when-from}"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">✓</div><div><h2 class="forma-alert__title">{title}</h2><p data-text="{text-from}"></p></div></div></template>
+</composition>
+
+<!-- The refused fields, above the first section, each a link to its control. An item takes the same two keys as
+     the field's own message, so the two cannot disagree. -->
+<composition name="form-summary" version="1.0.0" params="id when-from title">
+<template data-if="{when-from}"><div class="forma-validation-summary" role="alert" tabindex="-1" aria-labelledby="{id}"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="{id}">{title}</h2><ul class="forma-validation-summary__list"><slot content="components" allow="form-summary-item"></slot></ul></div></div></template>
+</composition>
+
+<composition name="form-summary-item" version="1.0.0" params="for when-from text-from">
+<template data-if="{when-from}"><li><a href="#{for}"><span data-text="{text-from}"></span></a></li></template>
 </composition>

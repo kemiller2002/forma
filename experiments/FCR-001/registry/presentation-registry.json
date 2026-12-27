@@ -1,14 +1,14 @@
 {
   "schema": "forma.presentation-registry/1",
-  "forma": "2.1.1",
+  "forma": "2.2.0",
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "6736690f2dccd6f468f38560f1a8cfada76176361941a35b8a068da4853fdcee"
+      "sha256": "3f03b4f71e3211a4de4a7f8b8d93a11982177fe86d5746972298089961e1963b"
     },
     {
       "path": "dist/marketing.css",
-      "sha256": "0f0f03c5a1591772b25f7e0a6afce301b6fcbb4cbcfcf7b0b3f0c758598f0c61"
+      "sha256": "3549a70445bc379d111fb6d7b3fcc581d604d012cbd66731d5c4268a462f2230"
     }
   ],
   "classes": {
@@ -5581,6 +5581,94 @@
         "keyboard-shortcut.html"
       ]
     },
+    "forma-side-nav": {
+      "kind": "root",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "nav"
+      ],
+      "patterns": [
+        "side-nav.html"
+      ]
+    },
+    "forma-side-nav__group": {
+      "kind": "element",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "side-nav.html"
+      ]
+    },
+    "forma-side-nav__label": {
+      "kind": "element",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "h2"
+      ],
+      "patterns": [
+        "side-nav.html"
+      ]
+    },
+    "forma-side-nav__link": {
+      "kind": "element",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "a"
+      ],
+      "patterns": [
+        "side-nav.html"
+      ]
+    },
+    "forma-side-nav__list": {
+      "kind": "element",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "ul"
+      ],
+      "patterns": [
+        "side-nav.html"
+      ]
+    },
+    "forma-side-nav__meta": {
+      "kind": "element",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "span"
+      ],
+      "patterns": [
+        "side-nav.html"
+      ]
+    },
+    "forma-side-nav__nested": {
+      "kind": "element",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "details"
+      ],
+      "patterns": [
+        "side-nav.html"
+      ]
+    },
+    "forma-side-nav__unavailable": {
+      "kind": "element",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "span"
+      ],
+      "patterns": [
+        "side-nav.html"
+      ]
+    },
     "forma-sidebar": {
       "kind": "root",
       "root": "forma-sidebar",
@@ -9572,6 +9660,9 @@
     "--forma-section-space": [
       "forma-section"
     ],
+    "--forma-side-nav-indent": [
+      "forma-side-nav"
+    ],
     "--forma-sidebar-content-min": [
       "forma-sidebar"
     ],
@@ -9910,9 +10001,9 @@
                 "template"
               ],
               "min": 0,
-              "max": 2,
+              "max": 3,
               "position": "first",
-              "description": "What the application says of the form as a whole, mounted by the application above the first section: that it was refused, or that it was saved."
+              "description": "What the application says of the form as a whole, mounted by the application above the first section: that it was refused, which fields need attention, or that it was saved."
             },
             {
               "name": "section",
@@ -9956,6 +10047,7 @@
       "limits": [
         "One form per claim.",
         "Label and control ownership is every page\u0027s rule (FORMA-P021), not this contract\u0027s.",
+        "The radios of a group are given one name by their author; nothing checks that they are the same.",
         "No behaviour of its own: the form and every control name an event, and what is pending or refused is projected by the application through Limen.",
         "A field\u0027s own message belongs to the field, not to a region of the form."
       ],
