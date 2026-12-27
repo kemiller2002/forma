@@ -8,8 +8,8 @@ checker (`npm run catalog:check`) fails when a canonical pattern or a public
 `.forma-*` block class is missing from this list.
 
 - Public components: **192** in **18** families
-- Rendered examples on the documentation site: **844** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **310** live demos with **800** declared, outcome-tested actions (**217** of them use the documentation site's own demonstration script, which is not part of the package); **145** static specimens (rendered inert and labelled); **389** examples render no action control
+- Rendered examples on the documentation site: **845** (each component: canonical Basic + scenario examples + mobile examples)
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **310** live demos with **800** declared, outcome-tested actions (**217** of them use the documentation site's own demonstration script, which is not part of the package); **146** static specimens (rendered inert and labelled); **389** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
 - Requirement-defined components not yet implemented: **17**
 
@@ -169,7 +169,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Timeline | `<forma-timeline>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | generic only | feed-item, provenance-trail, steps, diff-viewer |
 | Work queue | `<forma-work-queue>` | Data display | implemented | complete | 3 | 1 | yes | yes | yes | application-ui.spec.mjs | feed-item, obligation-panel, readiness-checklist, operation-status |
 | Approval quorum | `<forma-approval-quorum>` | Workflow and diagrams | implemented | complete | 3 | 1 | yes | yes | yes | application-ui.spec.mjs | readiness-checklist, provenance-trail, batch-outcome |
-| Diagram | `<forma-diagram>` | Workflow and diagrams | implemented | complete | 6 | 1 | yes | yes | yes | diagram-m2.spec.mjs, diagram-nontext-contrast.spec.mjs, diagram.spec.mjs, workflow-embed.spec.mjs, workflow-static.spec.mjs | lane-board, spatial-canvas, provenance-trail, relationship-index |
+| Diagram | `<forma-diagram>` | Workflow and diagrams | implemented | complete | 7 | 1 | yes | yes | yes | diagram-contract.test.mjs, diagram-editing.spec.mjs, diagram-m2.spec.mjs, diagram-nontext-contrast.spec.mjs, diagram.spec.mjs, workflow-embed.spec.mjs, workflow-static.spec.mjs | lane-board, spatial-canvas, provenance-trail, relationship-index |
 | Fork | `<forma-fork>` | Workflow and diagrams | implemented | complete | 3 | 1 | yes | yes | yes | generic only | path-summary, diagram, timeline |
 | Lane board | `<forma-lane-board>` | Workflow and diagrams | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.test.mjs | work-queue, ranking, reorder-states, diagram |
 | Spatial canvas | `<forma-spatial-canvas>` | Workflow and diagrams | implemented | complete | 3 | 1 | yes | yes | yes | machine-operability.spec.mjs | diagram, scope-trail, relationship-index, bounded-overflow |

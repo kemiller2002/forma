@@ -320,6 +320,57 @@ test("a select with list-driven options and a bound value is warned about unless
   assert.equal(check("selected.html", 'data-bind-value="id" data-bind-selected="chosen" data-text="label"'), 0);
 });
 
+test("a component accepts every input its own rules read, and still refuses design tokens", () => {
+  const styles = declaration => checkHtml(canonical.replace("</main>", `<figure class="forma-diagram"><div class="forma-diagram__canvas"><article class="forma-diagram-node" style="${declaration}">x</article><div class="forma-diagram-group" style="${declaration}">x</div></div></figure></main>`)).ids.filter(id => id === "FORMA-P004").length;
+  assert.equal(styles("--forma-diagram-x: 1rem; --forma-diagram-h: 5rem; --forma-diagram-stroke: #333333"), 0);
+  assert.equal(styles("--forma-color-surface-primary: #ff0000"), 2);
+  assert.equal(styles("--forma-tile-gap: 1rem"), 2);
+});
+
+test("a prefix match in the stylesheet does not limit an attribute to that prefix", () => {
+  const values = value => checkHtml(canonical.replace("</main>", `<figure class="forma-diagram"><article class="forma-diagram-node" data-forma-diagram-fill="${value}">x</article></figure></main>`)).ids.filter(id => ["FORMA-P010", "FORMA-P011"].includes(id)).length;
+  assert.equal(values("#e8f0ff"), 0);
+  assert.equal(values("var(--forma-color-accent-primary)"), 0);
+});
+
+test("a control nobody can reach needs no label; either half alone still does", () => {
+  const unlabelled = attributes => checkHtml(canonical.replace("</main>", `<textarea ${attributes}></textarea></main>`)).ids.filter(id => id === "FORMA-P021").length;
+  assert.equal(unlabelled('aria-hidden="true" tabindex="-1"'), 0);
+  assert.equal(unlabelled('aria-hidden="true"'), 1);
+  assert.equal(unlabelled('tabindex="-1"'), 1);
+  assert.equal(unlabelled('aria-hidden="true" tabindex="-1" data-bind-aria-hidden="closed"'), 1);
+});
+
+test("a form control may take its name from a binding, as a button may; a blank binding names nothing", () => {
+  const unnamed = control => checkHtml(canonical.replace("</main>", `${control}</main>`)).ids.filter(id => id === "FORMA-P021").length;
+  for (const control of [name => `<input type="text"${name}>`, name => `<select${name}></select>`, name => `<textarea${name}></textarea>`]) {
+    assert.equal(unnamed(control(' data-bind-aria-label="searchLabel"')), 0);
+    assert.equal(unnamed(control(' data-bind-aria-label=" "')), 1);
+    assert.equal(unnamed(control(' data-bind-value="search"')), 1);
+  }
+});
+
+test("layout classes fit any flow container; a class whose element carries meaning does not", () => {
+  const misplaced = html => checkHtml(canonical.replace("</main>", `${html}</main>`)).report.diagnostics.filter(d => d.id === "FORMA-P012").map(d => d.message.match(/'([^']+)' is on <([^>]+)>/).slice(1).join(" on "));
+  const allowed = [["stack", "form"], ["stack", "fieldset"], ["stack", "ul"], ["surface", "form"], ["surface", "div"], ["cluster", "form"], ["grid", "div"]];
+  for (const [name, tag] of allowed) assert.deepEqual(misplaced(`<${tag} class="forma-${name}"></${tag}>`), [], `${name} on ${tag}`);
+  const refused = [["stack", "table"], ["surface", "span"], ["alert", "aside"], ["toast", "aside"], ["empty-state", "div"], ["status-lozenge", "p"]];
+  for (const [name, tag] of refused) assert.deepEqual(misplaced(`<${tag} class="forma-${name}"></${tag}>`), [`forma-${name} on ${tag}`]);
+});
+
+test("every class declared for any flow container exists, once, with a reason", () => {
+  const { classes } = JSON.parse(read(path.join(root, "tools/presentation-registry/layout-elements.json")));
+  const known = JSON.parse(read(registry)).classes;
+  assert.equal(new Set(classes.map(item => item.class)).size, classes.length);
+  for (const item of classes) { assert.ok(known[item.class], item.class); assert.ok(item.reason.length > 20, item.class); }
+});
+
+test("a part whose component class only arrives at run time is still refused", () => {
+  const part = own => checkHtml(canonical.replace("</main>", `<figure class="forma-diagram"><div ${own}><p class="forma-diagram-node__kind">Task</p></div></figure></main>`)).ids;
+  assert.ok(part('data-bind-class="classes"').includes("FORMA-P003"));
+  assert.ok(!part('class="forma-diagram-node" data-bind-aria-pressed="pressed"').includes("FORMA-P003"));
+});
+
 test("content placed directly in main with no page frame is refused", () => {
   const directory = workspace();
   const check = (name, body) => { const file = path.join(directory, name); writeFileSync(file, canonical.replace(/<body[^>]*>[\s\S]*<\/body>/, `<body><main>${body}</main></body>`)); return run(["check", file, ...trust(f1Policy)]).ids.filter(id => id === "FORMA-P026").length; };

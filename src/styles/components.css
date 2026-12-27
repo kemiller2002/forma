@@ -5048,6 +5048,158 @@
     .forma-diagram-node[data-forma-status="active"] { box-shadow: none; outline: 3px solid CanvasText; outline-offset: 3px; }
   }
 
+  /*
+   * Icon slot and per-connector layer (contract 2.2.0). The icon is decorative:
+   * the kind and label stay text.
+   */
+  .forma-diagram-node__icon { display: block; inline-size: 1.5rem; block-size: 1.5rem; }
+  .forma-diagram-node[data-forma-shape="ellipse"] .forma-diagram-node__icon,
+  .forma-diagram-node[data-forma-shape="diamond"] .forma-diagram-node__icon { justify-self: center; }
+  /* One full-canvas layer per connector, for renderers that repeat one HTML element per item. */
+  .forma-diagram__wire-layer { position: absolute; inset: 0; pointer-events: none; }
+  @media (forced-colors: active) {
+    .forma-diagram-node__icon { forced-color-adjust: none; background: Canvas; }
+  }
+
+  /*
+   * Projection attributes (contract 2.2.0; ADR-0004 addendum M3). Limen and
+   * strict content-security policies refuse an inline style as a binding
+   * target, so geometry and authored appearance may arrive as attributes
+   * instead, each named after its property: data-forma-diagram-x sets
+   * --forma-diagram-x. A rule applies only where its attribute is present, and
+   * an inline custom property still wins. Lengths are plain numbers in canvas px.
+   * A color is a CSS color or a reference to a Forma token, written
+   * "var(--forma-color-accent-primary)". An empty or invalid value leaves the
+   * property unset, so Forma's own fallback applies.
+   */
+  .forma-diagram__canvas[data-forma-diagram-canvas-w] { --forma-diagram-canvas-w: attr(data-forma-diagram-canvas-w px); }
+  .forma-diagram__canvas[data-forma-diagram-canvas-h] { --forma-diagram-canvas-h: attr(data-forma-diagram-canvas-h px); }
+  .forma-diagram__canvas[data-forma-diagram-zoom] { --forma-diagram-zoom: attr(data-forma-diagram-zoom type(<number>)); }
+  :where(.forma-diagram-node, .forma-diagram-group, .forma-diagram-connector__label, .forma-diagram-handle)[data-forma-diagram-x] { --forma-diagram-x: attr(data-forma-diagram-x px); }
+  :where(.forma-diagram-node, .forma-diagram-group, .forma-diagram-connector__label, .forma-diagram-handle)[data-forma-diagram-y] { --forma-diagram-y: attr(data-forma-diagram-y px); }
+  :where(.forma-diagram-node, .forma-diagram-group)[data-forma-diagram-w] { --forma-diagram-w: attr(data-forma-diagram-w px); }
+  :where(.forma-diagram-node, .forma-diagram-group)[data-forma-diagram-h] { --forma-diagram-h: attr(data-forma-diagram-h px); }
+  :where(.forma-diagram-node, .forma-diagram-group, .forma-diagram-legend__swatch)[data-forma-diagram-fill] { --forma-diagram-fill: attr(data-forma-diagram-fill type(<color>)); }
+  :where(.forma-diagram-node, .forma-diagram-group, .forma-diagram-legend__swatch)[data-forma-diagram-stroke] { --forma-diagram-stroke: attr(data-forma-diagram-stroke type(<color>)); }
+  :where(.forma-diagram-node, .forma-diagram-group, .forma-diagram-legend__swatch)[data-forma-diagram-accent] { --forma-diagram-accent: attr(data-forma-diagram-accent type(<color>)); }
+  :where(.forma-diagram-node, .forma-diagram-group)[data-forma-diagram-foreground] { --forma-diagram-foreground: attr(data-forma-diagram-foreground type(<color>)); }
+  .forma-diagram-connector[data-forma-diagram-connector-stroke] { --forma-diagram-connector-stroke: attr(data-forma-diagram-connector-stroke type(<color>)); }
+  .forma-diagram-connector[data-forma-diagram-connector-width] { --forma-diagram-connector-width: attr(data-forma-diagram-connector-width type(<number>)); }
+  /*
+   * The text color paired with a projected fill, when none is authored. A
+   * #rrggbb fill does not follow the theme, so its text must not either.
+   */
+  :where(.forma-diagram-node, .forma-diagram-group)[data-forma-diagram-fill^="#"] { --forma-diagram-foreground: attr(data-forma-diagram-foreground type(<color>), var(--forma-primitive-color-neutral-950, #161616)); }
+  :where(.forma-diagram-node, .forma-diagram-group)[data-forma-diagram-fill*="--forma-color-surface-secondary"] { --forma-diagram-foreground: attr(data-forma-diagram-foreground type(<color>), var(--forma-color-text-on-secondary-surface, #303030)); }
+  :where(.forma-diagram-node, .forma-diagram-group)[data-forma-diagram-fill*="--forma-color-surface-inverse"] { --forma-diagram-foreground: attr(data-forma-diagram-foreground type(<color>), var(--forma-color-text-inverse, #fafafa)); }
+
+  /*
+   * Editing affordances (contract 2.2.0; ADR-0004 addendum M3), opt-in with
+   * data-forma-editing on the figure. Without it nothing here paints: handles
+   * and guides stay hidden and zoom has no effect, so a static or exported
+   * diagram is unchanged. State is an attribute the application's engine owns.
+   * Forma paints it; it never selects, drags, routes or hit-tests.
+   *   selected   aria-pressed="true" on a node button, else data-forma-selected="true"
+   *   source     data-forma-connecting="source" (a connection is being drawn from here)
+   *   dragging   data-forma-dragging="true"; preview with an inline translate,
+   *              or an inline --forma-diagram-w / -h while resizing
+   * Selection is an outline outside the focus ring, so both show together.
+   */
+  .forma-diagram-handle,
+  .forma-diagram-guide { display: none; }
+  /* Screen only: paper shows the diagram, not the editor. */
+  @media screen {
+    .forma-diagram[data-forma-editing] .forma-diagram__canvas { zoom: var(--forma-diagram-zoom, 1); isolation: isolate; }
+    .forma-diagram[data-forma-editing] .forma-diagram-node { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .forma-diagram[data-forma-editing] .forma-diagram-node:focus-visible {
+      outline: 3px solid var(--forma-color-focus-gap, #fafafa);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px var(--forma-color-focus-ring, #161616);
+    }
+    .forma-diagram[data-forma-editing] :is(.forma-diagram-node, .forma-diagram-group)[aria-pressed="true"],
+    .forma-diagram[data-forma-editing] :is(.forma-diagram-node, .forma-diagram-group)[data-forma-selected="true"] {
+      outline: 3px solid var(--forma-color-accent-primary, #2f5fb3);
+      outline-offset: 7px;
+    }
+    .forma-diagram[data-forma-editing] .forma-diagram-node[aria-pressed="true"],
+    .forma-diagram[data-forma-editing] .forma-diagram-node[data-forma-selected="true"] { z-index: 1; }
+    .forma-diagram[data-forma-editing] .forma-diagram-node[data-forma-connecting="source"] {
+      outline: 3px dashed var(--forma-color-accent-primary, #2f5fb3);
+      outline-offset: 7px;
+      z-index: 1;
+    }
+    .forma-diagram[data-forma-editing] :is(.forma-diagram-node, .forma-diagram-handle)[data-forma-dragging="true"] { z-index: 3; cursor: grabbing; }
+    .forma-diagram[data-forma-editing] .forma-diagram-node[data-forma-dragging="true"] { opacity: 0.85; }
+    .forma-diagram[data-forma-editing] .forma-diagram-connector[data-forma-selected="true"] { stroke-width: calc((var(--forma-diagram-connector-width, 2) + 2) * 1px); }
+
+    /*
+     * A handle is its own 44px target around a smaller painted mark, and keeps
+     * both sizes on screen at any zoom. The box is centred with margins, so an
+     * inline translate is free for the drag preview. "resize" sits on a
+     * selected node's or group's bottom right corner (canvas coordinates are
+     * physical); "endpoint" sits on the canvas at --forma-diagram-x / -y.
+     */
+    .forma-diagram[data-forma-editing] .forma-diagram-handle {
+      --forma-diagram-handle-box: calc(2.75rem / var(--forma-diagram-zoom, 1));
+      position: absolute;
+      left: var(--forma-diagram-x, 0);
+      top: var(--forma-diagram-y, 0);
+      z-index: 2;
+      place-items: center;
+      box-sizing: border-box;
+      inline-size: var(--forma-diagram-handle-box);
+      block-size: var(--forma-diagram-handle-box);
+      min-inline-size: 0;
+      min-block-size: 0;
+      margin: calc(var(--forma-diagram-handle-box) / -2) 0 0 calc(var(--forma-diagram-handle-box) / -2);
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: grab;
+      touch-action: none;
+    }
+    .forma-diagram[data-forma-editing] .forma-diagram-handle::before {
+      content: "";
+      box-sizing: border-box;
+      inline-size: calc(1.25rem / var(--forma-diagram-zoom, 1));
+      block-size: calc(1.25rem / var(--forma-diagram-zoom, 1));
+      border: calc(3px / var(--forma-diagram-zoom, 1)) solid var(--forma-color-accent-primary, #2f5fb3);
+      background: var(--forma-color-surface-primary, #fafafa);
+    }
+    .forma-diagram[data-forma-editing] .forma-diagram-handle[data-forma-handle="endpoint"]::before { border-radius: 50%; }
+    .forma-diagram[data-forma-editing] .forma-diagram-handle[aria-pressed="true"]::before,
+    .forma-diagram[data-forma-editing] .forma-diagram-handle[data-forma-dragging="true"]::before { background: var(--forma-color-accent-primary, #2f5fb3); }
+    .forma-diagram[data-forma-editing] .forma-diagram-handle[data-forma-handle="resize"] { left: 100%; top: 100%; border-radius: 0; cursor: nwse-resize; }
+    .forma-diagram[data-forma-editing] .forma-diagram-handle[data-forma-handle="endpoint"],
+    .forma-diagram[data-forma-editing] :is(.forma-diagram-node, .forma-diagram-group)[aria-pressed="true"] > .forma-diagram-handle,
+    .forma-diagram[data-forma-editing] :is(.forma-diagram-node, .forma-diagram-group)[data-forma-selected="true"] > .forma-diagram-handle { display: grid; }
+
+    /* An alignment guide: a full-length line at --forma-diagram-guide on one axis. */
+    .forma-diagram[data-forma-editing] .forma-diagram-guide {
+      --forma-diagram-guide-line: calc(2px / var(--forma-diagram-zoom, 1));
+      position: absolute;
+      z-index: 4;
+      display: block;
+      background: var(--forma-color-accent-primary, #2f5fb3);
+      pointer-events: none;
+    }
+    .forma-diagram[data-forma-editing] .forma-diagram-guide[data-forma-axis="x"] { left: var(--forma-diagram-guide, 0); top: 0; inline-size: var(--forma-diagram-guide-line); block-size: 100%; }
+    .forma-diagram[data-forma-editing] .forma-diagram-guide[data-forma-axis="y"] { top: var(--forma-diagram-guide, 0); left: 0; block-size: var(--forma-diagram-guide-line); inline-size: 100%; }
+  }
+  @media screen and (forced-colors: active) {
+    /* Shadows are dropped here, so focus and selection use different outlines. */
+    .forma-diagram[data-forma-editing] :is(.forma-diagram-node, .forma-diagram-group)[aria-pressed="true"],
+    .forma-diagram[data-forma-editing] :is(.forma-diagram-node, .forma-diagram-group)[data-forma-selected="true"],
+    .forma-diagram[data-forma-editing] .forma-diagram-node[data-forma-connecting="source"] { border-color: Highlight; outline-color: Highlight; }
+    .forma-diagram[data-forma-editing] .forma-diagram-node:focus-visible { outline: 3px solid CanvasText; outline-offset: 2px; }
+    .forma-diagram[data-forma-editing] .forma-diagram-connector[data-forma-selected="true"] { stroke: Highlight; }
+    .forma-diagram[data-forma-editing] .forma-diagram-handle::before { border-color: Highlight; background: Canvas; }
+    .forma-diagram[data-forma-editing] .forma-diagram-handle[aria-pressed="true"]::before,
+    .forma-diagram[data-forma-editing] .forma-diagram-handle[data-forma-dragging="true"]::before { background: Highlight; }
+    .forma-diagram[data-forma-editing] .forma-diagram-guide { background: Highlight; }
+  }
+
   /* BEGIN generated: character-grid coordinates (tools/character-grid-css.mjs) */
   .forma-character-grid[data-forma-rows="1"] { --forma-grid-rows: 1; }
   .forma-character-grid[data-forma-rows="2"] { --forma-grid-rows: 2; }

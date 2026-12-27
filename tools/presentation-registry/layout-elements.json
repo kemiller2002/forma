@@ -1,0 +1,11 @@
+{
+  "$comment": "Classes that only arrange or frame their content. They say nothing about what the content is, so the element carries the meaning and any flow container is right. The registry records these elements for them beside the ones the patterns show. A class whose element carries meaning (alert, toast, empty state, field parts) never belongs here. <table>, <dl>, headings, <p> and inline elements are left out on purpose: display: grid or flex removes their own layout or semantics.",
+  "elements": ["article", "aside", "div", "fieldset", "footer", "form", "header", "li", "main", "nav", "ol", "section", "ul"],
+  "classes": [
+    { "class": "forma-stack", "reason": "Puts space between block children. A form, a fieldset or a list is stacked as often as a div." },
+    { "class": "forma-cluster", "reason": "Wraps inline children in a row. A form of one row or a list of links uses it directly." },
+    { "class": "forma-grid", "reason": "Places children in equal columns. The pattern shows a list, but the children need not be list items." },
+    { "class": "forma-container", "reason": "Sets a content width and gutter around whatever it holds, often a form or the main region." },
+    { "class": "forma-surface", "reason": "Paints a bounded plane. The pattern shows several elements because the content decides; a form in a panel is the common case." }
+  ]
+}
