@@ -124,7 +124,7 @@ npm run test:presentation
 
 ## The whole live page against 2.1.1 (2026-12-27)
 
-A baseline for the signed-in views, not a migration. HelixNote at `b43b14e`, page `ui/HelixNote.Ui.Browser/wwwroot/index.html` (1,361 lines), checked with the released 2.1.1 tool, `check --audit`, compatibility profile. HelixNote was read, not changed. Raw result: `results/live-app-2.1.1.json`.
+A baseline for the signed-in views, not a migration. HelixNote at `b43b14e`, page `ui/HelixNote.Ui.Browser/wwwroot/index.html` (1,361 lines), checked with the released 2.1.1 tool, `check --audit`, compatibility profile. HelixNote was read, not changed. HelixNote is a private repository and this one is public, so the raw result, which lists its page structure, is not kept here.
 
 292 findings. 8 are policy findings: HelixNote has no policy, so its stylesheets and scripts are unnamed. The rest:
 
@@ -149,3 +149,72 @@ What the local classes stand for, by use:
 Most P012 findings are layout classes on native elements that suit them (`forma-stack` or `forma-surface` on `<form>`, `<fieldset>` and `<ul>`). They are warnings drawn from what Forma's own patterns happen to use, not faults in HelixNote.
 
 Not measured: rendering, accessibility or behaviour of the signed-in views under 2.x.
+
+## The whole live page with Forma 2.2.0 only (2026-12-27)
+
+A test of whether Forma has the parts HelixNote needs. It is not a migration. HelixNote at `b43b14e` was read and copied, not changed. The candidate is the packed 2.2.0, not yet released.
+
+### Findings
+
+| | 2.1.1, no policy | 2.2.0, page unchanged | 2.2.0, page rewritten |
+| --- | --- | --- | --- |
+| Total | 292 | 246 | 16 |
+| P002 local class | 221 | 221 | 0 |
+| P012 class on an element the patterns do not use | 56 | 20 | 11 |
+| P022 id repeated across branches | 4 | 4 | 4 |
+| P021 input with no accepted label | 2 | 0 | 0 |
+| P006, P009 policy | 8 | 1 | 1 |
+| P035 no view contract | 1 | 0 | 0 |
+
+The first column had no policy and no view contract. The other two have both, so part of the drop from 292 is set-up, not Forma. The policy pins the real files. The view contract's keys and kinds were taken from what HelixNote's own F# engine projects across its binding-test session. Its event names were copied from the page, so the check says nothing about whether the engine accepts each event.
+
+The one policy finding is the inline script that sets the theme before first paint.
+
+### The rewrite
+
+`app.css` is not loaded and no CSS was added. The rewritten page was given to the owner and is not kept here. All 992 `data-*` attributes are the same, in the same order and inside the same templates. Ids, names, ARIA attributes and the 490 runs of text are the same. The only differences are 19 added `role="list"`, which the item-list pattern asks for, and the removed stylesheet link. Some elements changed to the ones the patterns use, for example `aside` to `div` on a toast.
+
+`hn-muted` (92 uses), the list rows and the navigation, the three largest groups in the baseline, now have a Forma part.
+
+### Gaps
+
+Ranked by the number of places in the page that need them. None was worked around with CSS.
+
+| Gap | Places | Smallest markup wanted |
+| --- | --- | --- |
+| List rows have no separation. Rows of records run together without the card each had | 14 lists | `<ul class="forma-item-list" data-forma-rows="separated">` |
+| A statistic that is also a button | 8 | `<button class="forma-metric-card">` with `__label` and `__value` as spans |
+| A page title beside a command shrinks to 1.25rem, so an `h1` with a button is smaller than one without | 8 | the toolbar title keeps its heading level's size |
+| Side navigation is only allowed on links and `h2` labels. It works on buttons, but the checker warns | 4 links, 5 labels | `<button class="forma-side-nav__link">`, `<p class="forma-side-nav__label">` in a pattern |
+| A main line of text in a row, below the title. It now sits beside the title | 3 | `<p class="forma-item-list__body">` |
+| A status in a row's trailing part is stretched to the height of the buttons, and looks like one | 3 lists | the trailing part centers what is not a control |
+| Text whose line breaks matter, in the reading font, that wraps | 2 | `<pre class="forma-preserved-text">` |
+| An input that takes the rest of a row, with its button beside it | 1 | `<div class="forma-cluster"><input data-forma-grow>` |
+| Navigation that folds at phone width when the engine owns the open state | 1, on every screen | `<button aria-expanded aria-controls>` before a `forma-side-nav`, hidden when there is room |
+| Vertical tabs. In a sidebar the tab strip scrolls sideways and can hide the selected tab | 1, on every topic screen | `<div class="forma-tabs__list" aria-orientation="vertical">` |
+| Shell header content at the end of the bar | 1, on every screen | `<div class="forma-app-shell__header-end">` |
+| A menu panel the engine opens. `forma-menu` needs the browser's popover | 1 | `<div class="forma-menu" data-forma-open>` under its button |
+| Chat turns with no visible speaker. `forma-turn` keeps a column for one | 1 | `<li class="forma-turn">` with only `__content` |
+| Content that is only for print, and hides the rest when printing | 1 | `<div class="forma-print-only">` |
+| A compact row of counts from a key-value list | 1 | `<dl class="forma-key-value-list" data-forma-arrange="grid">` |
+
+Two smaller points. The shell fills the window's height only as a direct child of `<body>`; under Limen it sits inside the application's root element. The shell's navigation is 13rem wide where HelixNote uses 17rem, so "Not available yet" wraps.
+
+### Rendering
+
+17 signed-in views, before and after, at 1440 and 390 pixels, light and dark: 136 renders in Chromium. They ran Limen 0.9.1, HelixNote's own `kernel.js` and its real F# engine. The engine ran as a .NET process, not as WebAssembly, and the API was scripted. Every render started and logged no error.
+
+- **Sideways overflow:** none before. After, the generated report only: 236 pixels at 1440 and 990 at 390. The cause is the preserved-text gap.
+- **axe, renders with a finding:** 32 before, 28 after. The toast finding is gone. Heading order (20) is HelixNote's own and unchanged. New findings are on the report screen only, where the print document now shows on screen.
+- **Phone:** the main content starts at 1,567 pixels, not 396, on most screens. All navigation shows, because nothing folds it. This alone would stop a cutover.
+- **Better:** the current section is now marked in the navigation. Before, nothing visible marked it.
+- **Worse:** statistics are flat buttons, chat is a numbered list, page controls moved to the left of the top bar, and "Browse sections" shows on wide screens where it does nothing.
+
+### Not checked
+
+- WebAssembly, the real API, Firefox, WebKit, forced colors, enlarged text and keyboard use.
+- Printed output. By reading, printing a report would now print the application too.
+- HelixNote's own tests against the rewritten page.
+- Screens not in the 17. The checker read their markup; nobody looked at them.
+- Whether the engine accepts each event name.
+- By eye: 11 of the 17 views were looked at, not in every width and theme.
