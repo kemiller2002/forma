@@ -3851,7 +3851,19 @@
       "root": "forma-measure",
       "source": "css",
       "tags": [
-        "article"
+        "article",
+        "aside",
+        "div",
+        "fieldset",
+        "footer",
+        "form",
+        "header",
+        "li",
+        "main",
+        "nav",
+        "ol",
+        "section",
+        "ul"
       ],
       "patterns": [
         "measure.html"

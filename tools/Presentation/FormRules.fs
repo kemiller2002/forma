@@ -62,7 +62,7 @@ let private unheard (segment: Element -> string) (strict: bool) (all: Element li
     |> List.filter (fun e -> e.Tag = "form" && has "data-event" e)
     |> List.collect (fun form ->
         descendants form
-        |> List.filter (fun c -> List.contains c.Tag [ "input"; "select"; "textarea" ] && has "name" c && not (has "data-event" c) && not (List.contains (attr "type" c |> Option.defaultValue "") [ "submit"; "reset"; "button"; "image" ]))
+        |> List.filter (fun c -> List.contains c.Tag [ "input"; "select"; "textarea" ] && has "name" c && not (has "data-event" c) && not (List.contains (attr "type" c |> Option.defaultValue "") [ "submit"; "reset"; "button"; "image"; "hidden" ]))
         |> List.map (fun c ->
             finding "FORMA-P038" (if strict then Error else Warning) c.Origin (segment c) "limen/bindings#form"
                 (sprintf "<%s name=\"%s\"> is in a form that sends '%s' but has no event of its own, so under Limen what is typed into it never reaches the engine." c.Tag (attr "name" c |> Option.defaultValue "") (attr "data-event" form |> Option.defaultValue ""))

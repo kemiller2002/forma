@@ -342,7 +342,7 @@ let private semanticFindings (routed: bool) (doc: Document) (scope: Scope) (el: 
             @ (match attr "href" el |> Option.map fragmentAddress with | Some h when h.StartsWith "#" && h.Length > 1 && (not routed || (not (h.StartsWith "#/") && not (h.StartsWith "#!"))) -> [ "href", h.Substring 1 ] | _ -> [])
         targets
         |> List.filter (fun (_, id) -> not (doc.Ids.ContainsKey id))
-        |> List.map (fun (n, id) -> finding "FORMA-P023" Error el.Origin scope.Path a11y (sprintf "%s refers to '%s', which does not exist in this document." n id) "Point at an existing id.")
+        |> List.map (fun (n, id) -> finding "FORMA-P023" Error el.Origin scope.Path a11y (sprintf "%s refers to '%s', which does not exist in this document." n id) (if id.EndsWith "-refused" then "Point at an existing id. In a form composition, error-when also needs error-from: the words it shows." else "Point at an existing id."))
     let dead =
         let bound = [ "data-event"; "data-rich-event"; "popovertarget"; "commandfor"; "disabled"; "data-bind-href"; "data-dialog" ] |> List.exists (fun n -> has n el)
         // An empty href reloads the current page. That is the declared outcome of the start-up

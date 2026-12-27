@@ -6,6 +6,7 @@
     { "class": "forma-cluster", "reason": "Wraps inline children in a row. A form of one row or a list of links uses it directly." },
     { "class": "forma-grid", "reason": "Places children in equal columns. The pattern shows a list, but the children need not be list items." },
     { "class": "forma-container", "reason": "Sets a content width and gutter around whatever it holds, often a form or the main region." },
-    { "class": "forma-surface", "reason": "Paints a bounded plane. The pattern shows several elements because the content decides; a form in a panel is the common case." }
+    { "class": "forma-surface", "reason": "Paints a bounded plane. The pattern shows several elements because the content decides; a form in a panel is the common case." },
+    { "class": "forma-measure", "reason": "Limits the width of a line of text. A form keeps its title and introduction in one measured block." }
   ]
 }

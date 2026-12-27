@@ -43,7 +43,7 @@ The compiled page runs with the real Limen kernel (0.9.1) and a test engine in C
 - `min`, `max`, `step`, `pattern`, `maxlength` and `placeholder` are not offered (see the 2026-12-27 section for why).
 - Switches, sliders, file upload.
 - The primary action's distinction without colour (FS-R4) is not measured.
-- One adversarial round has been run against the form library (2026-12-27, below). Its fixes have not been attacked again.
+- Two adversarial rounds have been run against the form library (2026-12-27, below). The fixes from the second have not been attacked again.
 
 ## Field messages and the outcome of a submission (2026-12-23)
 
@@ -134,3 +134,22 @@ Of the 66 that compiled, 34 are now refused. Four that were refused only because
 The other 18 are sound pages.
 
 **Not offered still:** a link inside a label, an "other, please say" field beside its radio, repeated entries, option groups, read-only and multiple-choice selects, and headings inside a section, besides file upload, `min`, `max` and `maxlength`.
+
+## The second round (2026-12-27)
+
+A second independent agent, who had not read the rules, wrote 26 ordinary forms and 97 hostile ones against the fixed library. Of the ordinary forms 21 compiled. The other five were refused for real faults: a required select that starts with an answer, two options with one value, one refusal state for two fields. No refusal was clearly wrong.
+
+Among the hostile ones it found pages that still lost an answer or hid a message. Now refused:
+
+| Rule | Refuses, besides what it did |
+|---|---|
+| FORMA-P039 | The boxes of two questions with one name; two groups with one event; two options that a browser reads as one because only their white space differs |
+| FORMA-P050 | A browser message on a radio question that starts with an answer |
+| FORMA-P051 | A summary item that repeats another field's words; a refused field with no item; a summary that shows for one field only |
+| FORMA-P052 | A required select in which every option is empty, so the form can never be sent |
+| FORMA-P054 | A page in a language written from right to left with no `dir` |
+| FORMA-P055 | A number field for a code such as a postal code or card number, which loses letters, spaces and leading zeros |
+
+Two false alarms are gone: a select that a script fills, and a hidden field, on pages written by hand. The same 21 ordinary forms still compile.
+
+Still compile: choices or labels with the same words, an empty option label, and a second submit button that stays enabled while the first saves.

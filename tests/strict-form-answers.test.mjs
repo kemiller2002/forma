@@ -21,6 +21,8 @@ const page = options => { const built = compile(options); assert.equal(built.cod
 const also = markup => request(replace('<form-field id="since"', `${markup}<form-field id="since"`));
 
 test("two answers the engine could not tell apart are refused", () => {
+  const blank = '<option value="">اختر…</option>';
+  const boxes = (name, event) => `<form-checkbox-group id="other" legend="And these?"><form-checkbox id="o1" event="${event}" name="${name}" value="a" label="A"></form-checkbox><form-checkbox id="o2" event="${event}" name="${name}" value="b" label="B"></form-checkbox></form-checkbox-group>`;
   const second = 'id="topic-billing" event="request:topic" name="topic" value="billing"';
   const kinds = '<form-radio-group id="other" legend="And this?"><form-radio id="o1" event="request:since" name="topic" value="a" label="A"></form-radio><form-radio id="o2" event="request:since" name="topic" value="b" label="B"></form-radio></form-radio-group>';
   assert.deepEqual(refused([
@@ -34,6 +36,10 @@ test("two answers the engine could not tell apart are refused", () => {
     ["two boxes with one name and value", "FORMA-P039", /Two boxes named 'channel'/, request(replace('value="phone"', 'value="email"'))],
     ["two options with one value", "FORMA-P039", /2 options of this select/, visit(replace('value="south"', 'value="north"'))],
     ["two unnamed submits", "FORMA-P039", /Two buttons submit this form/, request(replace("<form-cancel", '<form-submit label="Send and close"></form-submit><form-cancel'))],
+    ["the boxes of two questions with one name", "FORMA-P039", /name their boxes 'channel'/, request(replace('<form-field id="since"', `${boxes("channel", "request:other")}<form-field id="since"`))],
+    ["a box alone with a group's name", "FORMA-P039", /name their boxes 'channel'/, request(replace('<form-field id="since"', '<form-consent id="agree" event="request:agree" name="channel" value="agreed" label="I agree"></form-consent><form-field id="since"'))],
+    ["two questions with one event and different answers", "FORMA-P039", /Two questions of this form send 'request:channel-email'/, request(replace('<form-field id="since"', `${boxes("other", "request:channel-email")}<form-field id="since"`))],
+    ["two options a browser reads as one", "FORMA-P039", /2 options of this select have the value 'New York'/, visit(replace(blank, `${blank}<option>New York</option><option value="New York">New\n  York</option>`))],
     ["a field that takes the form's own part", "FORMA-P053", /'reportValidity' takes the place/, request(replace('name="since"', 'name="reportValidity"'))]
   ]), []);
   // The same event on both boxes is well formed when their values tell them apart, and so are two named buttons.
@@ -46,6 +52,7 @@ test("a question that cannot be answered as asked is refused", () => {
   assert.deepEqual(refused([
     ["a required select that begins with an answer", "FORMA-P052", /first option has a value/, visit(replace(blank, ""))],
     ["the same with a prompt that has no value of its own", "FORMA-P052", /first option has a value/, visit(replace(blank, "<option>اختر…</option>"))],
+    ["a required select with only its prompt", "FORMA-P052", /every option is empty/, visit(text => text.replace(/<option value="north[\s\S]*<\/option>/, ""))],
     ["a select with no options", "FORMA-P052", /nothing to choose from/, visit(text => text.replace(/<option[\s\S]*<\/option>/, ""))],
     ["two options selected", "FORMA-P052", /Two options are marked/, visit(text => text.replace('value="north"', 'value="north" selected').replace('value="south"', 'value="south" selected'))],
     ["a group with no choices", "FORMA-P052", /no choices/, also('<form-radio-group id="none" legend="Which?"></form-radio-group>')],
@@ -58,6 +65,7 @@ test("a message that could never be read is refused, never dropped", () => {
   assert.deepEqual(refused([
     ["a browser message on a field that takes anything", "FORMA-P050", /it never will/, request(replace(refusal, refusal.replace(" required", "")))],
     ["a browser message on radios none of which is required", "FORMA-P050", /it never will/, request(replace(' required></form-radio>', "></form-radio>"))],
+    ["a browser message on radios that begin with an answer", "FORMA-P050", /it never will/, request(replace(' required></form-radio>', ' required checked></form-radio>'))],
     ["words with no state that shows them", "FORMA-P050", /Nothing says when this message shows/, request(replace(refusal, 'error-from="detailsMessage" required'))],
     ["a state with no words", "FORMA-P023", /'details-refused'/, request(replace(refusal, 'error-when="detailsRefused" required'))],
     ["a consent refused with no state", "FORMA-P050", /Nothing says when/, visit(replace('name="visit-consent"', 'name="visit-consent" error-from="message"'))],
@@ -75,6 +83,9 @@ test("a summary's link leads to the field it is about", () => {
     ["a group, not a control", "FORMA-P051", /'topic', which is not a field/, request(replace('for="topic-access"', 'for="topic"'))],
     ["a section", "FORMA-P051", /'request', which is not a field/, request(replace('for="details"', 'for="request"'))],
     ["the summary itself", "FORMA-P051", /'request-problems', which is not a field/, request(replace('for="details"', 'for="request-problems"'))],
+    ["another field's words", "FORMA-P051", /says 'topicMessage' and leads to 'details', whose own message says 'detailsMessage'/, request(replace('when-from="detailsRefused" text-from="detailsMessage"></form-summary-item>', 'when-from="detailsRefused" text-from="topicMessage"></form-summary-item>'))],
+    ["a refused field with no item", "FORMA-P051", /'detailsRefused'\) and the form's summary has no item/, request(text => text.replace(/<form-summary-item for="details"[\s\S]*?<\/form-summary-item>/, ""))],
+    ["a summary that shows for one field only", "FORMA-P051", /stays hidden when only another is refused/, request(replace('when-from="requestRefused"', 'when-from="topicRefused"'))],
     ["one state for two fields", "FORMA-P051", /Two fields show their message for 'topicRefused'/, request(text => text.replaceAll("detailsRefused", "topicRefused"))]
   ]), []);
 });
@@ -99,13 +110,22 @@ test("what a common form needs can be said: consent, a note, a link, one-time co
   assert.match(css, /\)::after \{ content: "\\a0\*"; content: "\\a0\*" \/ ""; \}/);
 });
 
+test("a page laid out against its language, and a number field that asks for a code, are refused", () => {
+  assert.deepEqual(refused([
+    ["Arabic from left to right", "FORMA-P054", /laid out from left to right/, visit(replace(' dir="rtl"', ""))],
+    ["a postal code as a number", "FORMA-P055", /'postal-code', which is not a quantity/, also('<form-field id="post" event="settings:email" name="post" type="number" autocomplete="postal-code" label="Postal code"></form-field>')]
+  ]), []);
+  // Said aloud, or in Latin letters, the direction is the author's choice.
+  assert.equal(compile(visit(replace('dir="rtl"', 'dir="ltr"'))).code, 0);
+});
+
 // A page written by hand may know what a rule cannot see, so there the same findings warn, and these say nothing.
 test("ordinary HTML with Limen's lists, controls outside a form and radios that are events of their own draws no finding", () => {
   const dir = mkdtempSync(path.join(os.tmpdir(), "forma-answers-"));
   const check = body => {
     writeFileSync(path.join(dir, "index.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>T</title></head><body>${body}</body></html>`);
     writeFileSync(path.join(dir, "policy.json"), JSON.stringify({ schema: "forma.presentation-policy/1", registry: {}, stylesheets: [], scripts: [], exceptions: [] }));
-    return run(dir, "check", "index.html").diagnostics.filter(d => /FORMA-P0(29|39|5\d)/.test(d.id)).map(d => `${d.severity} ${d.id}`);
+    return run(dir, "check", "index.html").diagnostics.filter(d => /FORMA-P0(29|38|39|5\d)/.test(d.id)).map(d => `${d.severity} ${d.id}`);
   };
   const box = (attributes, words) => `<label><input ${attributes}>${words}</label>`;
   const [quiet, loud] = [[
@@ -115,6 +135,8 @@ test("ordinary HTML with Limen's lists, controls outside a form and radios that 
     `<form data-event="save"><template data-if="x">${box('type="text" data-event="q"', "Q")}</template><template data-if="y">${box('type="text" data-event="q"', "Q")}</template></form>`,
     `<form data-event="save">${box('type="radio" name="m" data-event="mode:fix"', "Fix")}${box('type="radio" name="m" data-event="mode:mark"', "Mark")}</form>`,
     `<form data-event="save"><div class="forma-field"><label for="p">P</label><input id="p" required><template data-if="bad"><p class="forma-validation-message">Differ.</p></template></div><div class="forma-field"><label for="r">R</label><input id="r" required><template data-if="bad"><p class="forma-validation-message">Differ.</p></template></div></form>`,
+    // A script may fill a select, and a hidden field is not typed into.
+    '<label for="s">S</label><select id="s"></select><form data-event="save"><input type="hidden" name="csrf" value="x"></form>',
     '<label for="s">S</label><select id="s" required data-bind-value="chosen"><option value="a">A</option></select>'
   ], [
     [`<form data-event="save">${box('type="text" data-event="q"', "A")}${box('type="text" data-event="q"', "B")}</form>`, ["warning FORMA-P039"]],
