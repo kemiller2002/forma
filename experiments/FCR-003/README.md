@@ -102,9 +102,47 @@ tests hold every view projected in every characterization scenario to it, and Li
 the page to it. Four events were sent from two places with different arguments, which a contract cannot
 state; each now has its own name.
 
-## Finding 5, open: Studio nests lists, which Limen does not support
+## Finding 5, closed: Studio nested lists, which Limen does not support
 
-Each row of the Layout panel contains two more lists (`contentFields`, `propertyChoices`). Limen's protocol
-says a list item holds only simple values. The 0.9.1 kernel happens to render them. Forma reports the six
-bindings (P034). The fix is in Studio, not Forma: choose an item in the page structure and edit it in one
-panel, as the Flow canvas already works. That changes how people use the Layout screen, so it waits for the owner.
+Each row of the Layout panel contained two more lists (`contentFields`, `propertyChoices`). Limen's protocol
+says a list item holds only simple values; the 0.9.1 kernel happens to render them. Forma reported the six
+bindings (P034). The page structure is now a list to choose from and one panel edits the chosen item, as the
+Flow canvas already works. This changes how people use the Layout screen; it was decided under the owner's
+instruction of 2026-12-27 to make decisions where necessary and is theirs to confirm at the Studio pull request.
+Focus used to fall to the page after Remove. It now stays on Remove, for the neighbouring item, except when
+the last item goes: Limen has no way to move focus.
+
+## The editor on Forma alone (2026-12-27, Forma 2.2.0 candidate)
+
+| | 2.1.1 | 2.2.0 candidate |
+| --- | --- | --- |
+| Findings by Forma's checker on the built editor | 100 | 2, both known |
+| Stylesheets of its own | 2 (239 lines) | 0 |
+| Classes that are not Forma's | 21 | 0 |
+| Bindings the view contract cannot state | 6 | 0 |
+
+Every other class the editor had needed a piece Forma did not have, or already had one Studio had missed. The
+missing pieces are in Forma 2.2.0: toolbar, item list with a second line, a selected state for ordinary
+buttons, secondary text, diagram editing affordances, diagram geometry as attributes, icon files.
+
+The two findings that remain are the download buttons (P024). They act through a script because Limen cannot
+save a file. They are listed with that reason in Studio's `src/kernel/forma.known.json`.
+
+Checked: Studio's engine tests, 135 passed (7 new); its Chromium suite, 80 passed; no sideways scroll at 1440 or
+390 px, light and dark. Every accessible name, role and event of the old page was compared with the new one:
+four `role="toolbar"` became `role="group"`, because they never had a toolbar's arrow keys, and the icon choices
+became a list. What looks different: selected buttons are tinted, the selection ring takes the accent colour, the
+handles are larger, the header has a rule, the inspector is 20rem wide instead of 22rem, and the Layout panel.
+
+Not done: this is not released or merged. Studio can install 2.2.0 only once it is published, so the change is
+kept here as `studio-editor-2.2.0.patch`, which applies to forma-studio pull request #45. It leaves out
+`vendor/forma`, which `scripts/sync-forma.mjs` writes, and the engine tests' golden files (`FORMA_STUDIO_UPDATE_GOLDEN=1`), and its policy digests must be recorded again
+(`npm run forma:pin`) against the published release. Firefox and WebKit are not tested: the editor relies on
+Chromium 133 or later. No screen reader was used.
+
+## Consumer gate
+
+The first gate for these pages was a script in Studio. Two consumers would have needed two copies, so it is now
+Forma's: `forma-presentation check --known FILE` and `forma-presentation pin`. A page with old findings is held
+to having no new ones, the list can only shrink on purpose, and it cannot excuse a pin or an approval.
+Someone who can edit the workflow or the policy can still switch it off.
