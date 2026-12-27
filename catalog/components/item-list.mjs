@@ -81,6 +81,18 @@ ${icons.map(iconChoice("Star")).join("\n")}
 </forma-item-list>`
     },
     {
+      id: "choices-with-detail",
+      interaction: still,
+      title: "Items to choose, each with a second line",
+      description: "The second line says where the item sits. It is part of the button, so it is part of its name; keep it short.",
+      html: `<forma-item-list class="forma-component-tag">
+  <ol class="forma-item-list" role="list" aria-label="Page structure">
+    <li><button type="button" class="forma-item-list__action" aria-current="true"><span class="forma-item-list__text"><strong class="forma-item-list__title">Heading: Your details</strong><span class="forma-item-list__meta">On the page</span></span></button></li>
+    <li><button type="button" class="forma-item-list__action"><span class="forma-item-list__text"><strong class="forma-item-list__title">Text field: Email</strong><span class="forma-item-list__meta">Inside Contact details</span></span></button></li>
+  </ol>
+</forma-item-list>`
+    },
+    {
       id: "records",
       interaction: still,
       title: "Records to read, with one command each",

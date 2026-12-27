@@ -13,7 +13,7 @@ What the Forma Studio editor and HelixNote pilots found missing (FCR-003, FCR-00
 
 - **Side navigation (`forma-side-nav`).** A vertical list of destinations with groups, folding levels, counts and unavailable entries. The current destination has a bar and heavier text, not color alone.
 - **Toolbar (`forma-toolbar`)**: a wrapping row of commands with a title, named groups and separators. Native tab order.
-- **Item list (`forma-item-list`)**: rows that are full-width buttons or links, or are only read, with optional trailing controls; `data-forma-arrange="grid"` makes an icon picker.
+- **Item list (`forma-item-list`)**: rows that are full-width buttons or links, or are only read, with optional trailing controls and a second line of supporting text; `data-forma-arrange="grid"` makes an icon picker.
 - **A selected state for ordinary buttons.** A button with `aria-pressed="true"` or `aria-current` in `forma-actions`, a command group, a toolbar or an item list has a 3px border and a tint. **Changed look** for such buttons in `forma-actions` and command groups.
 - **`forma-secondary-text`**: supporting text on any element.
 - **Fixed: the workspace shell kept space for a part that is absent or hidden**, and stacked by the window's width, not its own.
@@ -26,6 +26,7 @@ What the Forma Studio editor and HelixNote pilots found missing (FCR-003, FCR-00
 - **The strict form library** takes radio groups, checkbox groups, text areas and a validation summary whose links go to the fields it names. The compiler is unchanged; `LAY-FORM-SECTIONED` admits a third message above the sections.
 - **`img.forma-icon`** shows an icon from its file, for a page that chooses the icon while it runs.
 - **Fixed: a choice card's supporting text was read as part of the option's name.** The patterns now name each option by its label alone. A `--when-invalid` message now works inside a choice group. A link to a field keeps its label, or the group's question, in view.
+- **`forma-presentation check --known FILE`** holds a page that still has old findings to having no new ones. The list must match exactly and give a reason for each; it cannot excuse a pin or an approval. **`forma-presentation pin`** records the digests of the files a policy names after an upgrade.
 - **Checker.** New: FORMA-P029 refuses a radio group whose radios have different names, or none, since a browser then takes two answers. FORMA-P004 accepts every custom property a component's own rules read. It used to credit a property only to the class it is named after, so it refused `--forma-diagram-h` on Forma's own workflow output. FORMA-P021 accepts a bound `aria-label` on a form control, and asks for no label on a control that is both `aria-hidden` and out of the tab order. FORMA-P012 accepts any flow container for the classes that only arrange content (stack, cluster, grid, container, surface).
 
 ## 2.1.1

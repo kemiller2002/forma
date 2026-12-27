@@ -3,8 +3,8 @@
   "profile": "forma-strict-source/1",
   "compiler": "0.1.0",
   "forma": "2.2.0",
-  "registrySha256": "d3736ff1dabcfeb9fa86d182895d8d045c0c818787b34cd4daa7df1d711f5ac3",
-  "policySha256": "701462eea45299d90ee8f813f1a77a030a088e335d464f54021859ba08fcf214",
+  "registrySha256": "e1ea8e2843c9dd052fa1391753ecf1af32aa1911d5ec956612b167da33e61739",
+  "policySha256": "6740038974ebc0169fa72bb27a4423e59eb949146707f005c37b429591df6a70",
   "libraries": [
     {
       "path": "../../../compositions/form-sectioned.forma",

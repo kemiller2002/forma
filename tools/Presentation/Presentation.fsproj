@@ -19,6 +19,8 @@
     <Compile Include="Layout.fs" />
     <Compile Include="Extension.fs" />
     <Compile Include="Policy.fs" />
+    <Compile Include="Known.fs" />
+    <Compile Include="Pin.fs" />
     <Compile Include="FormRules.fs" />
     <Compile Include="Validate.fs" />
     <Compile Include="Expand.fs" />

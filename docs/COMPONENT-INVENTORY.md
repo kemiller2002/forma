@@ -8,8 +8,8 @@ checker (`npm run catalog:check`) fails when a canonical pattern or a public
 `.forma-*` block class is missing from this list.
 
 - Public components: **195** in **18** families
-- Rendered examples on the documentation site: **861** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **310** live demos with **800** declared, outcome-tested actions (**217** of them use the documentation site's own demonstration script, which is not part of the package); **161** static specimens (rendered inert and labelled); **390** examples render no action control
+- Rendered examples on the documentation site: **862** (each component: canonical Basic + scenario examples + mobile examples)
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **310** live demos with **800** declared, outcome-tested actions (**217** of them use the documentation site's own demonstration script, which is not part of the package); **162** static specimens (rendered inert and labelled); **390** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
 - Requirement-defined components not yet implemented: **17**
 
@@ -53,7 +53,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Hierarchical choice | `<forma-hierarchical-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs | hierarchical-multi-choice, hierarchy-tree, choice-group, disclosure |
 | Hierarchical multi-choice | `<forma-hierarchical-multi-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | generic only | hierarchical-choice, multi-choice, checkbox, hierarchy-tree |
 | Image choice | `<forma-image-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | generic only | choice-group, multi-choice, segmented-control, select |
-| Item list | `<forma-item-list>` | Selection and choice | implemented | complete | 5 | 1 | yes | yes | yes | editor-controls.spec.mjs | choice-group, toggle-tile, master-detail, hierarchy-tree, task-list |
+| Item list | `<forma-item-list>` | Selection and choice | implemented | complete | 6 | 1 | yes | yes | yes | editor-controls.spec.mjs | choice-group, toggle-tile, master-detail, hierarchy-tree, task-list |
 | Multi-choice | `<forma-multi-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | generic only | choice-group, checkbox, hierarchical-multi-choice, image-choice, special-choice |
 | Segmented control | `<forma-segmented-control>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | core-controls-motion.spec.mjs, value-change-motion.spec.mjs | choice-group, tabs, select, switch, multi-choice |
 | Toggle tile | `<forma-toggle-tile>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | breadth-capabilities.spec.mjs | button, choice-group, segmented-control |

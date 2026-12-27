@@ -429,6 +429,7 @@ Additive. Check these when upgrading:
 - `--forma-workspace-inspector: 0px` for an absent inspector is no longer needed. A key-value row with one label and one value is now flex, so a local `grid-template-columns` on it has no effect.
 - If you copied the choice card markup, add `aria-labelledby` and `aria-describedby` as `patterns/choice-group.html` now shows.
 - A policy that pins the strict form library needs its new SHA-256.
+- The checker refuses a `role="radiogroup"` whose radios have different names, or none (FORMA-P029).
 - An editor that draws its own diagram selection, handles or guides can use Forma's: put `data-forma-editing` on the figure. Leave it, the handles and the guides out of an export. `patterns/variants/diagram-editing.html` shows every part.
 - `data-forma-diagram-x` and its siblings rely on typed `attr()`. In a browser without it the nodes stack at the canvas origin, though the relationship list still reads correctly. Exports keep inline custom properties and do not depend on it.
 
@@ -446,6 +447,15 @@ To check or compile pages with the installed release:
 npx forma-presentation check site-dist --registry node_modules/@echelon-foundry/design-system/dist/presentation/registry.json --policy forma.policy.json
 npx forma-presentation compile site/index.forma --lib node_modules/@echelon-foundry/design-system/compositions/marketing.forma --registry node_modules/@echelon-foundry/design-system/dist/presentation/registry.json --policy forma.policy.json --out site-dist
 ```
+
+From 2.2.0, a page that still has old findings can be held to having no new ones. List each with its reason and pass the list with `--known`:
+
+```json
+{ "schema": "forma.known-findings/1",
+  "findings": [{ "rule": "FORMA-P024", "file": "index.html", "message": "Button has no effect: it is not a form submit or reset and has no declared action.", "count": 2, "reason": "Two download buttons act through a script. Goes when Limen can save a file." }] }
+```
+
+The list must match exactly. A new finding fails, and so does an entry whose finding has gone. `file` is the page's path below the directory that was checked. Pins, approvals and stray files cannot be listed. After an upgrade, `forma-presentation pin forma.policy.json --registry … --asset-root site-dist` records the new digests; review that change like any other.
 
 The command needs the .NET SDK 10.0 and builds the tool the first time it runs. The policy is the consumer's own file: it names the registry's SHA-256, the stylesheets and scripts the pages may load, and, for the strict profile, the libraries they may use (`docs/STRICT-PROFILE.md`).
 

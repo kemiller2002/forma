@@ -4,7 +4,7 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "6e6eec965b9712524fc3ae164006d9c6d70d0609bfe189e355a7a3a105a03483"
+      "sha256": "4dbcb3c3884e81517ae57e1a81f1c8849d146fc274ea3d66d3b359f9223a2578"
     },
     {
       "path": "dist/marketing.css",
@@ -3629,6 +3629,7 @@
       "tags": [
         "h3",
         "p",
+        "span",
         "strong"
       ],
       "patterns": [

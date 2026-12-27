@@ -97,6 +97,18 @@ for (const width of widths) {
   });
 }
 
+for (const width of [320, 1280]) test(`a button row keeps its second line under its title, in the button's own color, at ${width}px`, async ({ page }) => {
+  await open(page, width);
+  await page.locator("#outline").evaluate(list => list.insertAdjacentHTML("afterend", `<ol class="forma-item-list" role="list" id="detailed">${["true", "false"].map(current => `<li><button type="button" class="forma-item-list__action" aria-current="${current}"><span class="forma-item-list__text"><strong class="forma-item-list__title">Responsive grid page-1-responsive-grid</strong><span class="forma-item-list__meta">On the page. Declares an alignment group: its items share a start edge.</span></span></button></li>`).join("")}</ol>`));
+  const parts = await page.locator("#detailed button").evaluateAll(all => all.map(el => {
+    const [title, meta] = [el.querySelector("strong"), el.querySelector(".forma-item-list__meta")];
+    const [b, t, m] = [el, title, meta].map(part => part.getBoundingClientRect());
+    const style = part => getComputedStyle(part);
+    return { under: m.top >= t.bottom - 0.5, aligned: Math.abs(m.left - t.left) < 0.5, inside: m.right <= b.right && m.bottom <= b.bottom, sameColor: style(meta).color === style(el).color && style(title).color === style(el).color, lighter: Number(style(meta).fontWeight) < Number(style(title).fontWeight), whole: el.scrollWidth <= el.clientWidth };
+  }));
+  expect(parts).toEqual(Array(2).fill({ under: true, aligned: true, inside: true, sameColor: true, lighter: true, whole: true }));
+});
+
 const selected = ["on", "link-on", "command-on", "action-on", "item-on", "toggle-on", "primary-on", "quiet-on", "icon-on"];
 const unselected = ["off", "plain", "link-off", "command-off", "action-off", "item-off", "toggle-off", "outside"];
 
