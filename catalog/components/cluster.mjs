@@ -33,6 +33,18 @@ export default {
   },
   examples: [
     {
+      id: "message-entry",
+      interaction: { kind: "static", reasons: ["application-behavior"] },
+      title: "An input that takes the rest of the row",
+      description: "`data-forma-grow` on the input fills what the button leaves. In a narrow panel the button takes the next line.",
+      html: `<forma-cluster class="forma-component-tag">
+  <div class="forma-cluster">
+    <input data-forma-grow type="text" aria-label="Message to your care team">
+    <button type="button">Send</button>
+  </div>
+</forma-cluster>`
+    },
+    {
       id: "form-actions",
       interaction: {
         kind: "live",
@@ -120,12 +132,15 @@ export default {
   ],
   api: {
     attributes: [
+      { name: "data-forma-grow", on: "a child of .forma-cluster", values: "present", default: "absent", description: "The child takes the free space of its line." },
       { name: "role", on: ".forma-cluster", values: "group | toolbar", default: "none", description: "Optional. Use group with aria-label to name a set of related controls. toolbar implies arrow-key navigation, which the application must implement; Forma does not." },
       { name: "aria-label", on: ".forma-cluster", values: "string", default: "—", description: "Names the group when a role is present." },
       { name: "style", on: ".forma-cluster", values: "--forma-cluster-space: <length>", default: "—", description: "Inline override of the cluster gap for one instance." },
       { name: "data-density", on: "surrounding .forma-stack", values: "relaxed | standard | compact | analytical", default: "—", description: "Appears on the surrounding stack in the metadata example. It does not change the cluster gap." }
     ],
     hooks: {
+      "data-forma-grow": "On one child of a cluster or a [[toolbar]]: it takes the free space of its line.",
+      "--forma-grow-min": "The width at which the growing child takes a line of its own. Default 12rem.",
       "forma-cluster": "Wrapping flex row with centered cross-axis alignment and one gap for items and lines.",
       "role": "`role=\"list\"` on a `ul` or `ol` that carries this class: the list is a layout, so it shows no markers, margin or indent, and the role keeps its list semantics. Without the role a list keeps its markers.",
       "--forma-cluster-space": "Gap between items and between wrapped lines. Default `--forma-primitive-spacing-3` (0.75rem). This is the effective gap.",

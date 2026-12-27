@@ -1,0 +1,47 @@
+<div class="forma-app-shell" data-forma-fill="viewport">
+  <a class="forma-skip-link" href="#shell-nav-main">Skip to main content</a>
+  <header class="forma-app-shell__header">
+    <p><strong>Health record</strong></p>
+    <div class="forma-app-shell__header-end"><button type="button" aria-pressed="false">Dark theme</button><a class="forma-button" href="#account">Account</a></div>
+  </header>
+  <aside class="forma-app-shell__nav" aria-label="Primary navigation">
+    <p>Viewing Alex Rivera</p>
+    <button type="button" class="forma-side-nav__toggle" aria-expanded="false" aria-controls="shell-nav-sections">Browse sections</button>
+    <nav class="forma-side-nav" id="shell-nav-sections" aria-label="Sections">
+      <div class="forma-side-nav__group">
+        <p class="forma-side-nav__label" id="shell-nav-record">Record</p>
+        <ul class="forma-side-nav__list" aria-labelledby="shell-nav-record">
+          <li><button type="button" class="forma-side-nav__link" aria-current="true">Overview</button></li>
+          <li><button type="button" class="forma-side-nav__link">Symptoms <span class="forma-side-nav__meta">3</span></button></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+  <main class="forma-app-shell__main" id="shell-nav-main" tabindex="-1">
+    <h1>Overview</h1>
+    <ul class="forma-grid" role="list" aria-label="Record statistics">
+      <li><button type="button" class="forma-metric-card" aria-pressed="true"><span class="forma-metric-card__label">Symptoms</span> <span class="forma-metric-card__value">3</span></button></li>
+      <li><a class="forma-metric-card" href="#medications"><span class="forma-metric-card__label">Medications</span> <span class="forma-metric-card__value">2</span> <span class="forma-metric-card__context">1 active</span></a></li>
+    </ul>
+    <div class="forma-grid"><button type="button" class="forma-metric-card"><span class="forma-metric-card__value">1</span> <span class="forma-metric-card__label">Allergy</span></button></div>
+    <dl class="forma-key-value-list" data-forma-arrange="grid" aria-label="Counts"><div><dt>Documents</dt><dd>4</dd></div><div><dt>Lab results</dt><dd>12</dd></div></dl>
+    <ul class="forma-item-list" data-forma-rows="separated" role="list" aria-label="Recent entries">
+      <li class="forma-item-list__row"><div class="forma-item-list__text"><h2 class="forma-item-list__title">Headache</h2><p class="forma-item-list__body">Worse in the morning</p><p class="forma-item-list__meta">Since 1 March 2027</p></div><div class="forma-item-list__trailing"><span class="forma-badge">Approved</span><button type="button" aria-label="Correct Headache">Correct</button></div></li>
+      <li class="forma-item-list__row"><span class="forma-item-list__text"><strong class="forma-item-list__title">Nausea</strong> <span class="forma-item-list__body">After meals</span></span></li>
+    </ul>
+    <ol class="forma-conversation__turns" aria-label="Conversation"><li class="forma-turn" data-forma-speaker="user"><div class="forma-turn__content"><p>You: fatigue since 1 August</p></div></li></ol>
+    <pre class="forma-preserved-text">SUMMARY
+
+One symptom is recorded.</pre>
+    <p class="forma-preserved-text">Dictated note, first line
+Second line</p>
+    <div class="forma-preserved-text">Message, first line
+Second line</div>
+    <div class="forma-cluster"><input data-forma-grow type="text" aria-label="Message"><button type="button">Send</button></div>
+    <div class="forma-toolbar" role="group" aria-label="Search records"><input data-forma-grow type="search" aria-label="Search"><button type="button">Search</button></div>
+  </main>
+</div>
+<div class="forma-app-shell">
+  <nav class="forma-app-shell__nav" aria-label="Documentation"><details class="forma-side-nav__fold"><summary>Browse sections</summary><div class="forma-side-nav"><ul class="forma-side-nav__list"><li><a class="forma-side-nav__link" href="#guides" aria-current="page">Guides</a></li></ul></div></details></nav>
+  <aside class="forma-app-shell__nav" aria-label="Reference"><details class="forma-side-nav__fold"><summary>Browse sections</summary><nav class="forma-side-nav" aria-label="Reference sections"><ul class="forma-side-nav__list"><li><a class="forma-side-nav__link" href="#api" aria-current="page">API</a></li></ul></nav></details></aside>
+</div>

@@ -34,6 +34,18 @@ export default {
   basicInteraction: still,
   examples: [
     {
+      id: "search-records",
+      interaction: { kind: "static", reasons: ["application-behavior"] },
+      title: "Search in a toolbar",
+      description: "`data-forma-grow` on the input takes the space the command leaves.",
+      html: `<forma-toolbar class="forma-component-tag">
+  <div class="forma-toolbar" role="group" aria-label="Search records">
+    <input data-forma-grow type="search" aria-label="Search records">
+    <button type="button">Search</button>
+  </div>
+</forma-toolbar>`
+    },
+    {
       id: "canvas-tools",
       interaction: still,
       title: "Canvas tools with three groups",
@@ -114,8 +126,9 @@ export default {
       { name: "disabled", on: "button", values: "boolean", default: "absent", description: "The command is unavailable and leaves the tab order." }
     ],
     hooks: {
+      "data-forma-grow": "On one child, such as a search input: it takes the free space of its line.",
       "forma-toolbar": "The wrapping row. Use it on a `header`, `nav`, `section` or a `div` with `role=\"group\"`.",
-      "forma-toolbar__title": "A heading or a line of text at the start. It takes the free space of its line, so what follows sits at the end.",
+      "forma-toolbar__title": "A heading or a line of text at the start. It takes the free space of its line, so what follows sits at the end. A heading keeps the size of its level; other text is 1.25rem.",
       "forma-toolbar__group": "Related controls held closer together. Give it `role=\"group\"` and a name.",
       "aria-pressed": "`true` on a button in the toolbar draws the selected state: a 3px border and a tint.",
       "aria-current": "Any value but `false` on a button or `a.forma-button` in the toolbar draws the same selected state.",

@@ -26,6 +26,27 @@ export default {
   basicInteraction: { kind: "static", reasons: ["placeholder-navigation"] },
   examples: [
     {
+      id: "application-controls",
+      interaction: { kind: "static", reasons: ["placeholder-navigation"] },
+      title: "Page-wide controls at the end of the header",
+      description: "The product name starts the bar and the account controls end it. On a phone the controls take the next line, still at the end. `data-forma-fill` gives the shell the height of the window, as an application that renders into its own root element needs.",
+      html: `<forma-app-shell class="forma-component-tag">
+  <div class="forma-app-shell" data-forma-fill="viewport">
+    <header class="forma-app-shell__header">
+      <p><strong>Northwind Support</strong></p>
+      <div class="forma-app-shell__header-end">
+        <a class="forma-button" href="#app-shell-application-controls-help">Help</a>
+        <a class="forma-button" href="#app-shell-application-controls-account">Marcus Okafor</a>
+      </div>
+    </header>
+    <section class="forma-app-shell__main" aria-labelledby="app-shell-application-controls-title">
+      <h2 id="app-shell-application-controls-title">Cases</h2>
+      <p>Twelve open cases are assigned to you.</p>
+    </section>
+  </div>
+</forma-app-shell>`
+    },
+    {
       id: "alert-present",
       interaction: { kind: "static", reasons: ["placeholder-navigation"] },
       title: "A page-level alert in the alerts region",
@@ -172,6 +193,7 @@ export default {
   ],
   api: {
     attributes: [
+      { name: "data-forma-fill", on: ".forma-app-shell", values: "viewport", default: "absent", description: "At least one viewport tall. Only needed when the shell is inside another element that fills the page." },
       { name: "aria-label", on: "nav, aside, section.forma-app-shell__alerts", values: "string", default: "—", description: "Names each landmark so a page with several navigation or complementary regions can tell them apart." },
       { name: "aria-live", on: "section.forma-app-shell__alerts", values: "polite", default: "—", description: "Announces a message the application inserts. The region exists from page load, so it is registered before anything is inserted. An urgent message carries `role=\"alert\"` itself." },
       { name: "aria-current", on: ".forma-app-shell__nav a", values: "page", default: "absent", description: "Marks the current destination; the application sets it." },
@@ -179,6 +201,8 @@ export default {
       { name: "href", on: "a.forma-skip-link", values: "#id of the main region", default: "—", description: "The skip link's target." }
     ],
     hooks: {
+      "forma-app-shell__header-end": "Inside the header: controls at the end of the bar. They wrap as one group.",
+      "data-forma-fill": "`viewport` makes the shell at least as tall as the viewport when it is not the `body` or its direct child, for example inside the root element an application renders into.",
       "forma-app-shell": "The page grid with named areas header, alerts, nav, main, rail and footer.",
       "forma-app-shell__header": "The header across the top: a wrapping flex row with a bottom border.",
       "forma-app-shell__alerts": "The alerts region under the header: a grid of messages, with no padding while it is empty.",
