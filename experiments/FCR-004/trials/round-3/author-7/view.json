@@ -1,0 +1,107 @@
+{
+  "view": {
+    "enviada": "boolean",
+    "enviando": "boolean",
+    "envioFallido": "boolean",
+    "hayErrores": "boolean",
+    "confirmacionTexto": "string",
+    "envioFallidoTexto": "string",
+    "botonTexto": "string",
+    "comentariosQuedan": "string",
+    "comentariosAviso": "string",
+    "centroError": "boolean",
+    "centroMensaje": "string",
+    "localidadError": "boolean",
+    "localidadMensaje": "string",
+    "tipoError": "boolean",
+    "tipoMensaje": "string",
+    "nivelError": "boolean",
+    "nivelMensaje": "string",
+    "alumnosError": "boolean",
+    "alumnosMensaje": "string",
+    "adultosError": "boolean",
+    "adultosMensaje": "string",
+    "actividadError": "boolean",
+    "actividadMensaje": "string",
+    "fechaError": "boolean",
+    "fechaMensaje": "string",
+    "alternativaError": "boolean",
+    "alternativaMensaje": "string",
+    "horaError": "boolean",
+    "horaMensaje": "string",
+    "comentariosError": "boolean",
+    "comentariosMensaje": "string",
+    "nombreError": "boolean",
+    "nombreMensaje": "string",
+    "correoError": "boolean",
+    "correoMensaje": "string",
+    "telefonoError": "boolean",
+    "telefonoMensaje": "string"
+  },
+  "events": {
+    "visita:enviar": {},
+    "visita:centro": {
+      "value": true
+    },
+    "visita:localidad": {
+      "value": true
+    },
+    "visita:tipo": {
+      "value": true
+    },
+    "visita:nivel": {
+      "value": true
+    },
+    "visita:alumnos": {
+      "value": true
+    },
+    "visita:adultos": {
+      "value": true
+    },
+    "visita:actividad": {
+      "value": true
+    },
+    "visita:fecha": {
+      "value": true
+    },
+    "visita:alternativa": {
+      "value": true
+    },
+    "visita:hora": {
+      "value": true
+    },
+    "visita:idioma": {
+      "value": true
+    },
+    "visita:necesidad-silla": {
+      "value": true
+    },
+    "visita:necesidad-signos": {
+      "value": true
+    },
+    "visita:necesidad-bucle": {
+      "value": true
+    },
+    "visita:necesidad-tranquilo": {
+      "value": true
+    },
+    "visita:necesidad-almuerzo": {
+      "value": true
+    },
+    "visita:comentarios": {
+      "value": true
+    },
+    "visita:nombre": {
+      "value": true
+    },
+    "visita:correo": {
+      "value": true
+    },
+    "visita:telefono": {
+      "value": true
+    },
+    "visita:programa": {
+      "value": true
+    }
+  }
+}

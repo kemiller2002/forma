@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Register yourself and your pet with Millbrook Vets before your first visit.">
+<title>Register with Millbrook Vets</title>
+<link rel="stylesheet" href="forma/all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1 tabindex="-1" data-focus-target="title">Register with Millbrook Vets</h1><p data-bind-hidden="registered">Tell us about you and your pet. It takes about 5 minutes. We'll call you within 2 working days to arrange your first visit.</p><div class="forma-stack forma-form-lead" data-bind-hidden="registered">
+<div class="forma-alert" data-state="attention"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p><strong>Is your pet ill or injured now?</strong></p><p>Do not use this form.</p>
+    
+<p><a class="forma-form-link" href="tel:+441632960184">Call us on 01632 960 184, day or night.</a></p>
+
+  </div></div>
+
+<p>Fill in every field unless it is marked optional.</p>
+</div></header>
+<template data-if="registered">
+<section class="forma-stack" id="registered-region" tabindex="-1" data-focus-target="registered" aria-labelledby="registered"><div role="status"><h2 id="registered">Thank you, you're registered</h2><p data-text="registeredText"></p></div>
+    
+<h3>What happens next</h3>
+
+    
+<dl class="forma-key-value-list">
+      
+<div><dt>Your mobile number</dt><dd data-text="mobileGiven"></dd></div>
+
+    </dl>
+
+    
+<ul class="forma-form-list">
+      
+<li>We'll call you within 2 working days to arrange your first visit.</li>
+
+      
+<li>If you gave a previous vet, we'll ask them for your pet's records.</li>
+
+      
+<li>Bring any vaccination or microchip paperwork to your first visit.</li>
+
+    </ul>
+
+    
+<p><a class="forma-form-link" href="index.html">Back to the Millbrook Vets home page</a></p>
+
+  </section>
+</template>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="register:send" data-bind-hidden="registered">
+
+  
+  
+  
+  
+<template data-if="refused"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="problems" aria-labelledby="problems"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="problems">Please check your answers</h2><p data-text="problemCount"></p><ul class="forma-validation-summary__list">
+    
+<template data-if="nameRefused"><li><a href="#full-name"><span data-text="nameMessage"></span></a></li></template>
+
+    
+<template data-if="emailRefused"><li><a href="#email"><span data-text="emailMessage"></span></a></li></template>
+
+    
+<template data-if="mobileRefused"><li><a href="#mobile"><span data-text="mobileMessage"></span></a></li></template>
+
+    
+<template data-if="addressRefused"><li><a href="#address"><span data-text="addressMessage"></span></a></li></template>
+
+    
+<template data-if="petNameRefused"><li><a href="#pet-name"><span data-text="petNameMessage"></span></a></li></template>
+
+    
+<template data-if="animalRefused"><li><a href="#animal"><span data-text="animalMessage"></span></a></li></template>
+
+    
+<template data-if="sexRefused"><li><a href="#sex-female"><span data-text="sexMessage"></span></a></li></template>
+
+    
+<template data-if="ageRefused"><li><a href="#age"><span data-text="ageMessage"></span></a></li></template>
+
+    
+<template data-if="weightRefused"><li><a href="#weight"><span data-text="weightMessage"></span></a></li></template>
+
+    
+<template data-if="neuteredRefused"><li><a href="#neutered-yes"><span data-text="neuteredMessage"></span></a></li></template>
+
+    
+<template data-if="microchipRefused"><li><a href="#microchip"><span data-text="microchipMessage"></span></a></li></template>
+
+    
+<template data-if="vaccinatedRefused"><li><a href="#vaccinated-recent"><span data-text="vaccinatedMessage"></span></a></li></template>
+
+    
+<template data-if="ownerRefused"><li><a href="#owner"><span data-text="ownerMessage"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  
+<template data-if="emailKnown"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">We already have a client with this email address.</h2><p data-text="emailKnownText"></p></div></div></template>
+
+  
+<template data-if="sendFailed"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">We couldn't send your registration.</h2><p data-text="sendFailedText"></p></div></div></template>
+
+  
+<section class="forma-stack" aria-labelledby="your-details"><h2 id="your-details">Your details</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="full-name">Full name</label><input id="full-name" name="full-name" data-event="register:name" autocomplete="name" aria-required="true" aria-describedby="full-name-refused" data-bind-aria-invalid="nameRefused"><template data-if="nameRefused"><p class="forma-validation-message" id="full-name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="nameMessage"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="email">Email address</label><input type="text" inputmode="email" id="email" name="email" data-event="register:email" autocomplete="email" aria-required="true" aria-describedby="email-refused" data-bind-aria-invalid="emailRefused"><template data-if="emailRefused"><p class="forma-validation-message" id="email-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="emailMessage"></span></p></template></div>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="mobile">Mobile number</label><span class="forma-field__description" id="mobile-description">We'll text appointment reminders to this number</span><input type="tel" id="mobile" name="mobile" data-event="register:mobile" autocomplete="tel" aria-required="true" aria-describedby="mobile-description mobile-refused" data-bind-aria-invalid="mobileRefused"><template data-if="mobileRefused"><p class="forma-validation-message" id="mobile-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="mobileMessage"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="address">Address</label><span class="forma-field__description" id="address-description">Include your postcode</span><textarea id="address" name="address" data-event="register:address" rows="3" autocomplete="street-address" aria-required="true" aria-describedby="address-description address-refused" data-bind-aria-invalid="addressRefused"></textarea><template data-if="addressRefused"><p class="forma-validation-message" id="address-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="addressMessage"></span></p></template></div>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="call-time" aria-required="true" aria-labelledby="call-time-legend" aria-describedby="call-time-description"><legend class="forma-choice-group__legend" id="call-time-legend">Best time to call you</legend><p class="forma-selection-guidance" id="call-time-description">We're open 8am to 6:30pm, Monday to Friday</p>
+      
+<label class="forma-choice"><input type="radio" id="call-morning" name="call-time" data-event="register:call-time" value="morning" aria-labelledby="call-morning-label"><span class="forma-choice__content"><strong id="call-morning-label">Morning</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="call-afternoon" name="call-time" data-event="register:call-time" value="afternoon" aria-labelledby="call-afternoon-label"><span class="forma-choice__content"><strong id="call-afternoon-label">Afternoon</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="call-any" name="call-time" data-event="register:call-time" value="any" checked aria-labelledby="call-any-label"><span class="forma-choice__content"><strong id="call-any-label">Any time</strong></span></label>
+
+    </fieldset>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="your-pet"><h2 id="your-pet">Your pet</h2>
+
+    
+<p>You can add more pets when we call you.</p>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="pet-name">Pet's name</label><input id="pet-name" name="pet-name" data-event="register:pet-name" autocomplete="off" aria-required="true" aria-describedby="pet-name-refused" data-bind-aria-invalid="petNameRefused"><template data-if="petNameRefused"><p class="forma-validation-message" id="pet-name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="petNameMessage"></span></p></template></div>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="animal">Type of animal</label><span class="forma-select"><select class="forma-select__input" id="animal" name="animal" data-event="register:animal" aria-required="true" aria-describedby="animal-refused" data-bind-aria-invalid="animalRefused">
+      <option value="">Choose an animal</option>
+      <option value="dog">Dog</option>
+      <option value="cat">Cat</option>
+      <option value="rabbit">Rabbit</option>
+      <option value="small-rodent">Guinea pig or hamster</option>
+      <option value="bird">Bird</option>
+      <option value="other">Other</option>
+    </select><span class="forma-select__indicator" aria-hidden="true"></span></span><template data-if="animalRefused"><p class="forma-validation-message" id="animal-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="animalMessage"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="breed">Breed (optional)</label><span class="forma-field__description" id="breed-description">If you're not sure, put your best guess or "mixed"</span><input id="breed" name="breed" data-event="register:breed" autocomplete="off" aria-describedby="breed-description"></div>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="sex" aria-required="true" aria-labelledby="sex-legend" aria-describedby="sex-refused" data-bind-aria-invalid="sexRefused"><legend class="forma-choice-group__legend" id="sex-legend">Sex</legend>
+      
+<label class="forma-choice"><input type="radio" id="sex-female" name="sex" data-event="register:sex" value="female" aria-labelledby="sex-female-label"><span class="forma-choice__content"><strong id="sex-female-label">Female</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="sex-male" name="sex" data-event="register:sex" value="male" aria-labelledby="sex-male-label"><span class="forma-choice__content"><strong id="sex-male-label">Male</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="sex-unsure" name="sex" data-event="register:sex" value="unsure" aria-labelledby="sex-unsure-label"><span class="forma-choice__content"><strong id="sex-unsure-label">Not sure</strong></span></label>
+
+    <template data-if="sexRefused"><p class="forma-validation-message" id="sex-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="sexMessage"></span></p></template></fieldset>
+
+    
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="age">Age in years</label><span class="forma-field__description" id="age-description">Your best guess is fine. For a pet under 1, enter 0.</span><input type="text" inputmode="numeric" id="age" name="age" data-event="register:age" autocomplete="off" aria-required="true" aria-describedby="age-description age-refused" data-bind-aria-invalid="ageRefused"><template data-if="ageRefused"><p class="forma-validation-message" id="age-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="ageMessage"></span></p></template></div>
+
+    
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="weight">Weight in kilograms (optional)</label><span class="forma-field__description" id="weight-description">For example, 4.5</span><input type="text" inputmode="decimal" id="weight" name="weight" data-event="register:weight" autocomplete="off" aria-describedby="weight-description weight-refused" data-bind-aria-invalid="weightRefused"><template data-if="weightRefused"><p class="forma-validation-message" id="weight-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="weightMessage"></span></p></template></div>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="neutered" aria-required="true" aria-labelledby="neutered-legend" aria-describedby="neutered-refused" data-bind-aria-invalid="neuteredRefused"><legend class="forma-choice-group__legend" id="neutered-legend">Has your pet been neutered?</legend>
+      
+<label class="forma-choice"><input type="radio" id="neutered-yes" name="neutered" data-event="register:neutered" value="yes" aria-labelledby="neutered-yes-label"><span class="forma-choice__content"><strong id="neutered-yes-label">Yes</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="neutered-no" name="neutered" data-event="register:neutered" value="no" aria-labelledby="neutered-no-label"><span class="forma-choice__content"><strong id="neutered-no-label">No</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="neutered-unsure" name="neutered" data-event="register:neutered" value="unsure" aria-labelledby="neutered-unsure-label"><span class="forma-choice__content"><strong id="neutered-unsure-label">Not sure</strong></span></label>
+
+    <template data-if="neuteredRefused"><p class="forma-validation-message" id="neutered-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="neuteredMessage"></span></p></template></fieldset>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="microchip">Microchip number (optional)</label><span class="forma-field__description" id="microchip-description">15 digits. You can find it on your pet's microchip paperwork.</span><input type="text" inputmode="numeric" id="microchip" name="microchip" data-event="register:microchip" autocomplete="off" aria-describedby="microchip-description microchip-refused" data-bind-aria-invalid="microchipRefused"><template data-if="microchipRefused"><p class="forma-validation-message" id="microchip-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="microchipMessage"></span></p></template></div>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="health"><h2 id="health">Health and history</h2>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="vaccinated" aria-required="true" aria-labelledby="vaccinated-legend" aria-describedby="vaccinated-refused" data-bind-aria-invalid="vaccinatedRefused"><legend class="forma-choice-group__legend" id="vaccinated-legend">When were your pet's last vaccinations?</legend>
+      
+<label class="forma-choice"><input type="radio" id="vaccinated-recent" name="vaccinated" data-event="register:vaccinated" value="within-12-months" aria-labelledby="vaccinated-recent-label"><span class="forma-choice__content"><strong id="vaccinated-recent-label">In the last 12 months</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="vaccinated-older" name="vaccinated" data-event="register:vaccinated" value="over-12-months" aria-labelledby="vaccinated-older-label"><span class="forma-choice__content"><strong id="vaccinated-older-label">More than 12 months ago</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="vaccinated-never" name="vaccinated" data-event="register:vaccinated" value="never" aria-labelledby="vaccinated-never-label"><span class="forma-choice__content"><strong id="vaccinated-never-label">Never</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="vaccinated-unsure" name="vaccinated" data-event="register:vaccinated" value="unsure" aria-labelledby="vaccinated-unsure-label"><span class="forma-choice__content"><strong id="vaccinated-unsure-label">Not sure</strong></span></label>
+
+    <template data-if="vaccinatedRefused"><p class="forma-validation-message" id="vaccinated-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="vaccinatedMessage"></span></p></template></fieldset>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="previous-vet">Previous vet practice (optional)</label><span class="forma-field__description" id="previous-vet-description">Name and town. We'll ask them for your pet's records.</span><input id="previous-vet" name="previous-vet" data-event="register:previous-vet" autocomplete="off" aria-describedby="previous-vet-description"></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="health-notes">Health problems, medicines or allergies (optional)</label><span class="forma-field__description" id="health-notes-description">Tell us about anything we should know before the first visit</span><textarea id="health-notes" name="health-notes" data-event="register:health-notes" rows="4" autocomplete="off" aria-describedby="health-notes-description"></textarea></div>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="heard">How did you hear about us? (optional)</label><span class="forma-select"><select class="forma-select__input" id="heard" name="heard" data-event="register:heard">
+      <option value="">Choose an answer</option>
+      <option value="friend">Friend or family</option>
+      <option value="search">Online search</option>
+      <option value="social">Social media</option>
+      <option value="passing">Walked or drove past</option>
+      <option value="vet">Another vet</option>
+      <option value="other">Other</option>
+    </select><span class="forma-select__indicator" aria-hidden="true"></span></span></div>
+
+    
+<div class="forma-field"><label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="owner" name="owner" data-event="register:owner" value="yes" aria-required="true" aria-labelledby="owner-label" aria-describedby="owner-refused" data-bind-aria-invalid="ownerRefused"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="owner-label">I am the owner of this pet, or have the owner's permission to register it</span></span></label><template data-if="ownerRefused"><p class="forma-validation-message" id="owner-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="ownerMessage"></span></p></template></div>
+
+    
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="tips" name="tips" data-event="register:tips" value="yes" aria-labelledby="tips-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="tips-label">Send me pet care tips and offers by email. You can stop these at any time.</span></span></label>
+
+    
+<p>We use your details to look after your pet and contact you about their care.</p>
+
+    
+<p><a class="forma-form-link" href="privacy.html">Read our privacy notice.</a></p>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+    
+<button type="submit" data-forma-variant="primary" data-bind-disabled="sending" data-text="registerWords">Register</button>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>

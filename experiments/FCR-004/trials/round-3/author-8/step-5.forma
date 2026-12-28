@@ -1,0 +1,78 @@
+<form-sectioned lang="en-GB" title="Check your answers before you apply" step="Step 5 of 5: Check your answers" event="check:submit" done-from="submitted" required-note="Questions marked with an asterisk (*) must be answered.">
+  <form-confirmation slot="confirmation" id="application-submitted" heading="Application submitted" text-from="submittedText">
+    <form-facts>
+      <form-fact label="Your reference" value-from="reference"></form-fact>
+    </form-facts>
+    <form-subheading text="What happens next"></form-subheading>
+    <form-confirmation-when when-from="toHome">
+      <form-note text="We'll check your photo and proof within 5 working days. If everything is in order, your pass will be posted to your home address."></form-note>
+    </form-confirmation-when>
+    <form-confirmation-when when-from="toCentre">
+      <form-note text="We'll check your photo and proof within 5 working days. If everything is in order, your pass will be ready to collect from the travel centre below. We'll email you when it arrives."></form-note>
+      <form-facts>
+      <form-fact label="Travel centre" value-from="travelCentreName"></form-fact>
+      </form-facts>
+    </form-confirmation-when>
+  </form-confirmation>
+  <form-summary id="problems" when-from="hasProblems" title="There is a problem">
+    <form-summary-item for="declaration" when-from="declarationRefused" text-from="declarationError"></form-summary-item>
+  </form-summary>
+  <form-section id="about-you" heading="About you">
+    <form-facts>
+      <form-fact label="First name" value-from="firstName"></form-fact>
+      <form-fact label="Last name" value-from="lastName"></form-fact>
+      <form-fact label="Date of birth" value-from="birthDate"></form-fact>
+      <form-fact label="Email address" value-from="email"></form-fact>
+      <form-fact label="Have you had a student travel pass before?" value-from="hadPass"></form-fact>
+      <form-fact-when when-from="hadPassYes" label="Previous pass number" value-from="previousNumber"></form-fact-when>
+    </form-facts>
+    <form-link label="Change About you" href="page.html"></form-link>
+  </form-section>
+  <form-section id="study-or-training" heading="Study or training">
+    <form-facts>
+      <form-fact label="What are you doing?" value-from="study"></form-fact>
+      <form-fact-when when-from="isSchool" label="School name" value-from="schoolName"></form-fact-when>
+      <form-fact-when when-from="isSchool" label="Year group" value-from="yearGroup"></form-fact-when>
+      <form-fact-when when-from="isCollege" label="College or university name" value-from="collegeName"></form-fact-when>
+      <form-fact-when when-from="isCollege" label="Course end date" value-from="courseEnd"></form-fact-when>
+      <form-fact-when when-from="isCollege" label="Student ID number" value-from="studentId"></form-fact-when>
+      <form-fact-when when-from="isApprentice" label="Employer name" value-from="employerName"></form-fact-when>
+      <form-fact-when when-from="isApprentice" label="Training provider" value-from="trainingProvider"></form-fact-when>
+      <form-fact-when when-from="isApprentice" label="Apprenticeship end date" value-from="apprenticeshipEnd"></form-fact-when>
+      <form-fact-when when-from="isSchool" label="Proof that you attend this school" value-from="proofNames"></form-fact-when>
+      <form-fact-when when-from="isCollege" label="Proof of enrolment" value-from="proofNames"></form-fact-when>
+      <form-fact-when when-from="isApprentice" label="Proof of apprenticeship" value-from="proofNames"></form-fact-when>
+    </form-facts>
+    <form-link label="Change Study or training" href="step-2.html"></form-link>
+  </form-section>
+  <form-section id="your-photo" heading="Your photo">
+    <form-facts>
+      <form-fact label="Photo of your face" value-from="photoName"></form-fact>
+      <form-fact label="This is a photo of me, taken in the last 6 months" value-from="photoRecent"></form-fact>
+    </form-facts>
+    <form-link label="Change Your photo" href="step-3.html"></form-link>
+  </form-section>
+  <form-section id="delivery" heading="Delivery">
+    <form-facts>
+      <form-fact label="Where should we send your pass?" value-from="delivery"></form-fact>
+      <form-fact-when when-from="toHome" label="Address line 1" value-from="address1"></form-fact-when>
+      <form-fact-when when-from="toHome" label="Address line 2" value-from="address2"></form-fact-when>
+      <form-fact-when when-from="toHome" label="Town or city" value-from="town"></form-fact-when>
+      <form-fact-when when-from="toHome" label="Postcode" value-from="postcode"></form-fact-when>
+      <form-fact-when when-from="toCentre" label="Travel centre" value-from="travelCentreName"></form-fact-when>
+      <form-fact-when when-from="under18" label="Parent or guardian's full name" value-from="guardianName"></form-fact-when>
+      <form-fact-when when-from="under18" label="Parent or guardian's phone number" value-from="guardianPhone"></form-fact-when>
+    </form-facts>
+    <form-link label="Change Delivery" href="step-4.html"></form-link>
+  </form-section>
+  <form-section id="declare" heading="Declaration">
+    <form-agreement id="declaration" label="The information I have given is correct. I understand my pass can be cancelled if it is not." name="declaration" event="check:declaration" value="yes" checked-from="declared" error-when="declarationRefused" error-from="declarationError"></form-agreement>
+  </form-section>
+  <form-actions>
+    <form-submit label="Submit application" pending-from="submitting" label-from="submitLabel"></form-submit>
+    <form-cancel label="Back" href="step-4.html"></form-cancel>
+    <form-save label="Save and finish later" event="check:save" pending-from="saving"></form-save>
+    <form-message when-from="saved" announce="status" tone="ok" title="Your application is saved" text="Use the link in our email to continue within 14 days." text-from="savedText"></form-message>
+    <form-message when-from="submitFailed" announce="alert" tone="blocked" text="We could not submit your application. Your answers are saved. Try again in a few minutes."></form-message>
+  </form-actions>
+</form-sectioned>

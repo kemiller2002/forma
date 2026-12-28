@@ -1,0 +1,325 @@
+{
+ "view": {
+  "notEligible": "boolean",
+  "notEligibleText": "string",
+  "hasProblems": "boolean",
+  "firstNameRefused": "boolean",
+  "firstNameError": "string",
+  "lastNameRefused": "boolean",
+  "lastNameError": "string",
+  "birthDayRefused": "boolean",
+  "birthDayError": "string",
+  "birthMonthRefused": "boolean",
+  "birthMonthError": "string",
+  "birthYearRefused": "boolean",
+  "birthYearError": "string",
+  "emailRefused": "boolean",
+  "emailError": "string",
+  "hadPassRefused": "boolean",
+  "hadPassError": "string",
+  "previousNumberRefused": "boolean",
+  "previousNumberError": "string",
+  "firstName": "string",
+  "lastName": "string",
+  "birthDay": "string",
+  "birthMonth": "string",
+  "birthYear": "string",
+  "email": "string",
+  "hadPassYes": "boolean",
+  "hadPassNo": "boolean",
+  "previousNumber": "string",
+  "studyRefused": "boolean",
+  "studyError": "string",
+  "schoolNameRefused": "boolean",
+  "schoolNameError": "string",
+  "yearGroupRefused": "boolean",
+  "yearGroupError": "string",
+  "schoolProofRefused": "boolean",
+  "schoolProofError": "string",
+  "collegeNameRefused": "boolean",
+  "collegeNameError": "string",
+  "courseEndMonthRefused": "boolean",
+  "courseEndMonthError": "string",
+  "courseEndYearRefused": "boolean",
+  "courseEndYearError": "string",
+  "collegeProofRefused": "boolean",
+  "collegeProofError": "string",
+  "employerNameRefused": "boolean",
+  "employerNameError": "string",
+  "trainingProviderRefused": "boolean",
+  "trainingProviderError": "string",
+  "apprenticeshipEndMonthRefused": "boolean",
+  "apprenticeshipEndMonthError": "string",
+  "apprenticeshipEndYearRefused": "boolean",
+  "apprenticeshipEndYearError": "string",
+  "apprenticeshipProofRefused": "boolean",
+  "apprenticeshipProofError": "string",
+  "studyKinds": {
+   "list": {
+    "id": "string",
+    "value": "string",
+    "label": "string",
+    "chosen": "boolean"
+   }
+  },
+  "confirmChange": "boolean",
+  "isSchool": "boolean",
+  "schoolName": "string",
+  "year11": "boolean",
+  "year12": "boolean",
+  "year13": "boolean",
+  "schoolProofFiles": {
+   "list": {
+    "id": "string",
+    "name": "string",
+    "size": "string",
+    "state": "string",
+    "tone": "string",
+    "sending": "boolean",
+    "progress": "number",
+    "failed": "boolean",
+    "error": "string",
+    "canRetry": "boolean"
+   }
+  },
+  "schoolProofClear": "string",
+  "schoolProofFull": "boolean",
+  "schoolProofStatus": "string",
+  "isCollege": "boolean",
+  "collegeName": "string",
+  "courseEndMonth": "string",
+  "courseEndYear": "string",
+  "studentId": "string",
+  "collegeProofFiles": {
+   "list": {
+    "id": "string",
+    "name": "string",
+    "size": "string",
+    "state": "string",
+    "tone": "string",
+    "sending": "boolean",
+    "progress": "number",
+    "failed": "boolean",
+    "error": "string",
+    "canRetry": "boolean"
+   }
+  },
+  "collegeProofClear": "string",
+  "collegeProofFull": "boolean",
+  "collegeProofStatus": "string",
+  "isApprentice": "boolean",
+  "employerName": "string",
+  "trainingProvider": "string",
+  "apprenticeshipEndMonth": "string",
+  "apprenticeshipEndYear": "string",
+  "apprenticeshipProofFiles": {
+   "list": {
+    "id": "string",
+    "name": "string",
+    "size": "string",
+    "state": "string",
+    "tone": "string",
+    "sending": "boolean",
+    "progress": "number",
+    "failed": "boolean",
+    "error": "string",
+    "canRetry": "boolean"
+   }
+  },
+  "apprenticeshipProofClear": "string",
+  "apprenticeshipProofFull": "boolean",
+  "apprenticeshipProofStatus": "string",
+  "saving": "boolean",
+  "saved": "boolean",
+  "savedText": "string",
+  "photoRefused": "boolean",
+  "photoError": "string",
+  "recentRefused": "boolean",
+  "recentError": "string",
+  "photos": {
+   "list": {
+    "id": "string",
+    "name": "string",
+    "size": "string",
+    "state": "string",
+    "tone": "string",
+    "sending": "boolean",
+    "progress": "number",
+    "failed": "boolean",
+    "error": "string",
+    "canRetry": "boolean"
+   }
+  },
+  "photoClear": "string",
+  "photoStatus": "string",
+  "photoRecent": "string",
+  "deliveryRefused": "boolean",
+  "deliveryError": "string",
+  "address1Refused": "boolean",
+  "address1Error": "string",
+  "townRefused": "boolean",
+  "townError": "string",
+  "postcodeRefused": "boolean",
+  "postcodeError": "string",
+  "travelCentreRefused": "boolean",
+  "travelCentreError": "string",
+  "guardianNameRefused": "boolean",
+  "guardianNameError": "string",
+  "guardianPhoneRefused": "boolean",
+  "guardianPhoneError": "string",
+  "toHome": "boolean",
+  "toCentre": "boolean",
+  "address1": "string",
+  "address2": "string",
+  "town": "string",
+  "postcode": "string",
+  "travelCentre": "string",
+  "under18": "boolean",
+  "guardianName": "string",
+  "guardianPhone": "string",
+  "submitted": "boolean",
+  "submittedText": "string",
+  "reference": "string",
+  "travelCentreName": "string",
+  "declarationRefused": "boolean",
+  "declarationError": "string",
+  "birthDate": "string",
+  "hadPass": "string",
+  "study": "string",
+  "yearGroup": "string",
+  "courseEnd": "string",
+  "apprenticeshipEnd": "string",
+  "proofNames": "string",
+  "photoName": "string",
+  "delivery": "string",
+  "declared": "boolean",
+  "submitting": "boolean",
+  "submitLabel": "string",
+  "submitFailed": "boolean"
+ },
+ "events": {
+  "about:continue": {},
+  "about:first-name": {
+   "value": true
+  },
+  "about:last-name": {
+   "value": true
+  },
+  "about:birth-day": {
+   "value": true
+  },
+  "about:birth-month": {
+   "value": true
+  },
+  "about:birth-year": {
+   "value": true
+  },
+  "about:email": {
+   "value": true
+  },
+  "about:had-pass": {
+   "value": true
+  },
+  "about:previous-number": {
+   "value": true
+  },
+  "study:continue": {},
+  "study:kind": {
+   "value": true,
+   "item": "studyKinds"
+  },
+  "study:change-confirm": {},
+  "study:change-cancel": {},
+  "study:school-name": {
+   "value": true
+  },
+  "study:year-group": {
+   "value": true
+  },
+  "study:school-proof-retry": {
+   "item": "schoolProofFiles"
+  },
+  "study:school-proof-remove": {
+   "item": "schoolProofFiles"
+  },
+  "study:college-name": {
+   "value": true
+  },
+  "study:course-end-month": {
+   "value": true
+  },
+  "study:course-end-year": {
+   "value": true
+  },
+  "study:student-id": {
+   "value": true
+  },
+  "study:college-proof-retry": {
+   "item": "collegeProofFiles"
+  },
+  "study:college-proof-remove": {
+   "item": "collegeProofFiles"
+  },
+  "study:employer-name": {
+   "value": true
+  },
+  "study:training-provider": {
+   "value": true
+  },
+  "study:apprenticeship-end-month": {
+   "value": true
+  },
+  "study:apprenticeship-end-year": {
+   "value": true
+  },
+  "study:apprenticeship-proof-retry": {
+   "item": "apprenticeshipProofFiles"
+  },
+  "study:apprenticeship-proof-remove": {
+   "item": "apprenticeshipProofFiles"
+  },
+  "study:save": {},
+  "photo:continue": {},
+  "photo:retry": {
+   "item": "photos"
+  },
+  "photo:remove": {
+   "item": "photos"
+  },
+  "photo:recent": {
+   "value": true
+  },
+  "photo:save": {},
+  "delivery:continue": {},
+  "delivery:where": {
+   "value": true
+  },
+  "delivery:address-1": {
+   "value": true
+  },
+  "delivery:address-2": {
+   "value": true
+  },
+  "delivery:town": {
+   "value": true
+  },
+  "delivery:postcode": {
+   "value": true
+  },
+  "delivery:travel-centre": {
+   "value": true
+  },
+  "delivery:guardian-name": {
+   "value": true
+  },
+  "delivery:guardian-phone": {
+   "value": true
+  },
+  "delivery:save": {},
+  "check:submit": {},
+  "check:declaration": {
+   "value": true
+  },
+  "check:save": {}
+ }
+}

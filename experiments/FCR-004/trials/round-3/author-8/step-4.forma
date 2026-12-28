@@ -1,0 +1,43 @@
+<form-sectioned lang="en-GB" title="Delivery" step="Step 4 of 5: Delivery" event="delivery:continue" required-note="Questions marked with an asterisk (*) must be answered.">
+  <form-summary id="problems" when-from="hasProblems" title="There is a problem">
+    <form-summary-item for="deliver-home" when-from="deliveryRefused" text-from="deliveryError"></form-summary-item>
+    <form-summary-item for="address-1" when-from="address1Refused" text-from="address1Error"></form-summary-item>
+    <form-summary-item for="town" when-from="townRefused" text-from="townError"></form-summary-item>
+    <form-summary-item for="postcode" when-from="postcodeRefused" text-from="postcodeError"></form-summary-item>
+    <form-summary-item for="travel-centre" when-from="travelCentreRefused" text-from="travelCentreError"></form-summary-item>
+    <form-summary-item for="guardian-name" when-from="guardianNameRefused" text-from="guardianNameError"></form-summary-item>
+    <form-summary-item for="guardian-phone" when-from="guardianPhoneRefused" text-from="guardianPhoneError"></form-summary-item>
+  </form-summary>
+  <form-section id="where" heading="Getting your pass">
+    <form-radio-group id="delivery" legend="Where should we send your pass?" description="The questions that follow depend on your answer." app-required error-when="deliveryRefused" error-from="deliveryError">
+      <form-radio id="deliver-home" label="To my home address" name="delivery" event="delivery:where" value="home" checked-from="toHome"></form-radio>
+      <form-radio id="deliver-centre" label="To a travel centre, for me to collect" name="delivery" event="delivery:where" value="centre" checked-from="toCentre"></form-radio>
+    </form-radio-group>
+    <form-when when-from="toHome">
+      <form-field id="address-1" label="Address line 1" name="address1" event="delivery:address-1" autocomplete="address-line1" app-required value-from="address1" error-when="address1Refused" error-from="address1Error"></form-field>
+      <form-field id="address-2" label="Address line 2 (optional)" name="address2" event="delivery:address-2" autocomplete="address-line2" value-from="address2"></form-field>
+      <form-field id="town" label="Town or city" name="town" event="delivery:town" autocomplete="address-level2" app-required value-from="town" error-when="townRefused" error-from="townError"></form-field>
+      <form-field id="postcode" label="Postcode" name="postcode" event="delivery:postcode" autocomplete="postal-code" size="short" app-required value-from="postcode" error-when="postcodeRefused" error-from="postcodeError"></form-field>
+    </form-when>
+    <form-when when-from="toCentre">
+      <form-select id="travel-centre" label="Choose a travel centre" name="travelCentre" event="delivery:travel-centre" description="Bring photo ID when you collect your pass." app-required value-from="travelCentre" error-when="travelCentreRefused" error-from="travelCentreError">
+        <option value="">Choose one</option>
+        <option value="central">Central Station</option>
+        <option value="harbour">Harbour Street</option>
+        <option value="northgate">Northgate Interchange</option>
+        <option value="university">University Quarter</option>
+      </form-select>
+    </form-when>
+    <form-when when-from="under18">
+      <form-note text="Because you are under 18, we need the details of a parent or guardian."></form-note>
+      <form-field id="guardian-name" label="Parent or guardian's full name" name="guardianName" event="delivery:guardian-name" app-required value-from="guardianName" error-when="guardianNameRefused" error-from="guardianNameError"></form-field>
+      <form-field id="guardian-phone" label="Parent or guardian's phone number" name="guardianPhone" event="delivery:guardian-phone" type="tel" app-required value-from="guardianPhone" error-when="guardianPhoneRefused" error-from="guardianPhoneError"></form-field>
+    </form-when>
+  </form-section>
+  <form-actions>
+    <form-submit label="Continue"></form-submit>
+    <form-cancel label="Back" href="step-3.html"></form-cancel>
+    <form-save label="Save and finish later" event="delivery:save" pending-from="saving"></form-save>
+    <form-message when-from="saved" announce="status" tone="ok" title="Your application is saved" text="Use the link in our email to continue within 14 days." text-from="savedText"></form-message>
+  </form-actions>
+</form-sectioned>

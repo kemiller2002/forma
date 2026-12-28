@@ -1,0 +1,101 @@
+<form-sectioned lang="es" title="Solicitar una visita escolar" event="visita:enviar" done-from="enviada"
+  description="Solicite una visita guiada al Museo de la Ciencia para un grupo de su centro."
+  summary="Rellene este formulario para solicitar una visita guiada al Museo de la Ciencia para un grupo de su centro. Tardará unos 5 minutos. Le confirmaremos la reserva por correo electrónico en un plazo de 3 días laborables."
+  required-note="Todos los campos son obligatorios, salvo los marcados como «opcional».">
+
+  <form-confirmation slot="confirmation" id="confirmacion" heading="Hemos recibido su solicitud" text-from="confirmacionTexto">
+    <form-subheading text="Qué ocurre ahora"></form-subheading>
+    <form-steps>
+      <form-list-item text="Comprobaremos la disponibilidad de la fecha que ha elegido."></form-list-item>
+      <form-list-item text="Le escribiremos en un plazo de 3 días laborables para confirmar la visita."></form-list-item>
+      <form-list-item text="Si la fecha no está disponible, le propondremos una alternativa."></form-list-item>
+    </form-steps>
+    <form-notice text="La visita no está confirmada hasta que reciba nuestro correo."></form-notice>
+    <form-link label="Solicitar otra visita" href="page.html"></form-link>
+  </form-confirmation>
+
+  <form-alert when-from="envioFallido" title="No hemos podido enviar su solicitud." text-from="envioFallidoTexto"></form-alert>
+
+  <form-summary id="errores" when-from="hayErrores" title="Hay errores en el formulario" intro="Revise los siguientes campos:">
+    <form-summary-item for="centro" when-from="centroError" text-from="centroMensaje"></form-summary-item>
+    <form-summary-item for="localidad" when-from="localidadError" text-from="localidadMensaje"></form-summary-item>
+    <form-summary-item for="tipo-publico" when-from="tipoError" text-from="tipoMensaje"></form-summary-item>
+    <form-summary-item for="nivel" when-from="nivelError" text-from="nivelMensaje"></form-summary-item>
+    <form-summary-item for="alumnos" when-from="alumnosError" text-from="alumnosMensaje"></form-summary-item>
+    <form-summary-item for="adultos" when-from="adultosError" text-from="adultosMensaje"></form-summary-item>
+    <form-summary-item for="actividad-cuerpo" when-from="actividadError" text-from="actividadMensaje"></form-summary-item>
+    <form-summary-item for="fecha" when-from="fechaError" text-from="fechaMensaje"></form-summary-item>
+    <form-summary-item for="alternativa" when-from="alternativaError" text-from="alternativaMensaje"></form-summary-item>
+    <form-summary-item for="hora-0930" when-from="horaError" text-from="horaMensaje"></form-summary-item>
+    <form-summary-item for="comentarios" when-from="comentariosError" text-from="comentariosMensaje"></form-summary-item>
+    <form-summary-item for="nombre" when-from="nombreError" text-from="nombreMensaje"></form-summary-item>
+    <form-summary-item for="correo" when-from="correoError" text-from="correoMensaje"></form-summary-item>
+    <form-summary-item for="telefono" when-from="telefonoError" text-from="telefonoMensaje"></form-summary-item>
+  </form-summary>
+
+  <form-section id="su-centro" heading="Su centro">
+    <form-field id="centro" label="Nombre del centro" name="centro" event="visita:centro" autocomplete="organization" app-required error-when="centroError" error-from="centroMensaje"></form-field>
+    <form-field id="localidad" label="Localidad" name="localidad" event="visita:localidad" autocomplete="address-level2" app-required error-when="localidadError" error-from="localidadMensaje"></form-field>
+    <form-radio-group id="tipo" legend="Tipo de centro" app-required error-when="tipoError" error-from="tipoMensaje">
+      <form-radio id="tipo-publico" label="Público" name="tipo" event="visita:tipo" value="publico"></form-radio>
+      <form-radio id="tipo-concertado" label="Concertado" name="tipo" event="visita:tipo" value="concertado"></form-radio>
+      <form-radio id="tipo-privado" label="Privado" name="tipo" event="visita:tipo" value="privado"></form-radio>
+    </form-radio-group>
+  </form-section>
+
+  <form-section id="el-grupo" heading="El grupo">
+    <form-select id="nivel" label="Nivel educativo" name="nivel" event="visita:nivel" size="medium" app-required error-when="nivelError" error-from="nivelMensaje">
+      <option value="">Seleccione un nivel</option>
+      <option value="primaria-1-2">1.º y 2.º de Primaria</option>
+      <option value="primaria-3-4">3.º y 4.º de Primaria</option>
+      <option value="primaria-5-6">5.º y 6.º de Primaria</option>
+      <option value="eso-1-2">1.º y 2.º de ESO</option>
+      <option value="eso-3-4">3.º y 4.º de ESO</option>
+      <option value="bachillerato">Bachillerato</option>
+      <option value="fp">Formación Profesional</option>
+    </form-select>
+    <form-field id="alumnos" label="Número de alumnos" name="alumnos" event="visita:alumnos" type="text" inputmode="numeric" size="short" description="Entre 10 y 30. Si su grupo es mayor, envíe una solicitud por cada grupo." app-required error-when="alumnosError" error-from="alumnosMensaje"></form-field>
+    <form-field id="adultos" label="Número de acompañantes adultos" name="adultos" event="visita:adultos" type="text" inputmode="numeric" size="short" description="Se necesita al menos un adulto por cada 15 alumnos." app-required error-when="adultosError" error-from="adultosMensaje"></form-field>
+  </form-section>
+
+  <form-section id="la-visita" heading="La visita">
+    <form-radio-group id="actividad" legend="Actividad" app-required error-when="actividadError" error-from="actividadMensaje">
+      <form-radio id="actividad-cuerpo" label="El cuerpo humano" description="Recorrido por la sala de anatomía con modelos interactivos." name="actividad" event="visita:actividad" value="cuerpo"></form-radio>
+      <form-radio id="actividad-energia" label="Energía en movimiento" description="Experimentos sencillos sobre electricidad y magnetismo." name="actividad" event="visita:actividad" value="energia"></form-radio>
+      <form-radio id="actividad-solar" label="Un viaje por el sistema solar" description="Sesión en el planetario y visita a la sala del espacio." name="actividad" event="visita:actividad" value="solar"></form-radio>
+    </form-radio-group>
+    <form-field id="fecha" label="Fecha preferida" name="fecha" event="visita:fecha" type="text" size="medium" autocomplete="off" description="De martes a viernes, con un mínimo de 14 días de antelación." app-required error-when="fechaError" error-from="fechaMensaje"></form-field>
+    <form-field id="alternativa" label="Fecha alternativa (opcional)" name="alternativa" event="visita:alternativa" type="text" size="medium" autocomplete="off" description="Por si la primera fecha no está disponible." error-when="alternativaError" error-from="alternativaMensaje"></form-field>
+    <form-radio-group id="hora" legend="Hora de inicio" description="La visita dura 90 minutos." app-required error-when="horaError" error-from="horaMensaje">
+      <form-radio id="hora-0930" label="9:30" name="hora" event="visita:hora" value="9:30"></form-radio>
+      <form-radio id="hora-1100" label="11:00" name="hora" event="visita:hora" value="11:00"></form-radio>
+      <form-radio id="hora-1230" label="12:30" name="hora" event="visita:hora" value="12:30"></form-radio>
+    </form-radio-group>
+    <form-radio-group id="idioma" legend="Idioma de la visita" app-required>
+      <form-radio id="idioma-castellano" label="Castellano" name="idioma" event="visita:idioma" value="es" checked></form-radio>
+      <form-radio id="idioma-ingles" label="Inglés" name="idioma" event="visita:idioma" value="en"></form-radio>
+      <form-radio id="idioma-frances" label="Francés" name="idioma" event="visita:idioma" value="fr"></form-radio>
+    </form-radio-group>
+    <form-checkbox-group id="necesidades" legend="Necesidades del grupo (opcional)" description="Marque todas las que correspondan.">
+      <form-checkbox id="necesidad-silla" label="Acceso en silla de ruedas" name="necesidad-silla" event="visita:necesidad-silla" value="si"></form-checkbox>
+      <form-checkbox id="necesidad-signos" label="Intérprete de lengua de signos" name="necesidad-signos" event="visita:necesidad-signos" value="si"></form-checkbox>
+      <form-checkbox id="necesidad-bucle" label="Bucle magnético para audífonos" name="necesidad-bucle" event="visita:necesidad-bucle" value="si"></form-checkbox>
+      <form-checkbox id="necesidad-tranquilo" label="Espacio tranquilo para descansar" name="necesidad-tranquilo" event="visita:necesidad-tranquilo" value="si"></form-checkbox>
+      <form-checkbox id="necesidad-almuerzo" label="Zona para comer el almuerzo" name="necesidad-almuerzo" event="visita:necesidad-almuerzo" value="si"></form-checkbox>
+    </form-checkbox-group>
+    <form-textarea id="comentarios" label="Comentarios (opcional)" name="comentarios" event="visita:comentarios" rows="4" live description="Cuéntenos cualquier otra cosa que debamos saber. No incluya nombres ni datos médicos de los alumnos." count-from="comentariosQuedan" count-said-from="comentariosAviso" error-when="comentariosError" error-from="comentariosMensaje"></form-textarea>
+  </form-section>
+
+  <form-section id="contacto" heading="Persona de contacto">
+    <form-field id="nombre" label="Nombre y apellidos" name="nombre" event="visita:nombre" autocomplete="name" app-required error-when="nombreError" error-from="nombreMensaje"></form-field>
+    <form-field id="correo" label="Correo electrónico" name="correo" event="visita:correo" type="text" inputmode="email" autocomplete="email" description="Le enviaremos aquí la confirmación." app-required error-when="correoError" error-from="correoMensaje"></form-field>
+    <form-field id="telefono" label="Teléfono" name="telefono" event="visita:telefono" type="tel" inputmode="tel" autocomplete="tel" size="medium" description="Por ejemplo, 612 345 678." app-required error-when="telefonoError" error-from="telefonoMensaje"></form-field>
+    <form-checkbox id="programa" label="Quiero recibir por correo electrónico el programa educativo del museo" name="programa" event="visita:programa" value="si"></form-checkbox>
+    <form-note text="Usaremos sus datos solo para gestionar esta solicitud."></form-note>
+    <form-link label="Consulte nuestra política de privacidad." href="politica-de-privacidad.html"></form-link>
+  </form-section>
+
+  <form-actions>
+    <form-submit label="Enviar solicitud" pending-from="enviando" label-from="botonTexto"></form-submit>
+  </form-actions>
+</form-sectioned>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Study or training</title>
+<link rel="stylesheet" href="all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1 tabindex="-1" data-focus-target="title">Study or training</h1><p class="forma-secondary-text">Step 2 of 5: Study or training</p><p class="forma-secondary-text">Questions marked with an asterisk (*) must be answered.</p></header>
+
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="study:continue">
+
+  
+<template data-if="hasProblems"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="problems" aria-labelledby="problems"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="problems">There is a problem</h2><ul class="forma-validation-summary__list">
+    
+<template data-if="studyRefused"><li><a href="#study"><span data-text="studyError"></span></a></li></template>
+
+    
+<template data-if="schoolNameRefused"><li><a href="#school-name"><span data-text="schoolNameError"></span></a></li></template>
+
+    
+<template data-if="yearGroupRefused"><li><a href="#year-11"><span data-text="yearGroupError"></span></a></li></template>
+
+    
+<template data-if="schoolProofRefused"><li><a href="#school-proof"><span data-text="schoolProofError"></span></a></li></template>
+
+    
+<template data-if="collegeNameRefused"><li><a href="#college-name"><span data-text="collegeNameError"></span></a></li></template>
+
+    
+<template data-if="courseEndMonthRefused"><li><a href="#course-end-month"><span data-text="courseEndMonthError"></span></a></li></template>
+
+    
+<template data-if="courseEndYearRefused"><li><a href="#course-end-year"><span data-text="courseEndYearError"></span></a></li></template>
+
+    
+<template data-if="collegeProofRefused"><li><a href="#college-proof"><span data-text="collegeProofError"></span></a></li></template>
+
+    
+<template data-if="employerNameRefused"><li><a href="#employer-name"><span data-text="employerNameError"></span></a></li></template>
+
+    
+<template data-if="trainingProviderRefused"><li><a href="#training-provider"><span data-text="trainingProviderError"></span></a></li></template>
+
+    
+<template data-if="apprenticeshipEndMonthRefused"><li><a href="#apprenticeship-end-month"><span data-text="apprenticeshipEndMonthError"></span></a></li></template>
+
+    
+<template data-if="apprenticeshipEndYearRefused"><li><a href="#apprenticeship-end-year"><span data-text="apprenticeshipEndYearError"></span></a></li></template>
+
+    
+<template data-if="apprenticeshipProofRefused"><li><a href="#apprenticeship-proof"><span data-text="apprenticeshipProofError"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  
+<section class="forma-stack" aria-labelledby="course"><h2 id="course">Your course or apprenticeship</h2>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="study" tabindex="-1" data-focus-target="study" aria-required="true" aria-labelledby="study-legend" aria-describedby="study-description study-refused" data-bind-aria-invalid="studyRefused"><legend class="forma-choice-group__legend" id="study-legend">What are you doing?</legend><p class="forma-selection-guidance" id="study-description">The questions that follow depend on your answer.</p><template data-each="studyKinds" data-key="id"><label class="forma-choice"><input type="radio" name="study" data-event="study:kind" data-bind-value="value" data-bind-checked="chosen"><span class="forma-choice__content"><strong data-text="label"></strong></span></label></template><template data-if="studyRefused"><p class="forma-validation-message" id="study-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="studyError"></span></p></template></fieldset>
+
+    
+<template data-if="confirmChange"><div class="forma-stack">
+      
+<template data-if="confirmChange"><div class="forma-alert" data-state="attention" role="alert"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>Changing this will remove the proof you added.</p><p><button type="button" data-event="study:change-confirm">Change and remove proof</button></p></div></div></template>
+
+      
+<div class="forma-actions"><button type="button" data-event="study:change-cancel">Keep my answer</button></div>
+
+    </div></template>
+
+    
+<template data-if="isSchool"><div class="forma-stack">
+      
+<div class="forma-field"><label class="forma-field__label" for="school-name">School name</label><input id="school-name" name="schoolName" data-event="study:school-name" data-on="input" data-bind-value="schoolName" autocomplete="organization" aria-required="true" aria-describedby="school-name-refused" data-bind-aria-invalid="schoolNameRefused"><template data-if="schoolNameRefused"><p class="forma-validation-message" id="school-name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="schoolNameError"></span></p></template></div>
+
+      
+<fieldset class="forma-choice-group" role="radiogroup" id="year-group" aria-required="true" aria-labelledby="year-group-legend" aria-describedby="year-group-refused" data-bind-aria-invalid="yearGroupRefused"><legend class="forma-choice-group__legend" id="year-group-legend">Year group</legend>
+        
+<label class="forma-choice"><input type="radio" id="year-11" name="yearGroup" data-event="study:year-group" data-bind-checked="year11" value="11" aria-labelledby="year-11-label"><span class="forma-choice__content"><strong id="year-11-label">Year 11</strong></span></label>
+
+        
+<label class="forma-choice"><input type="radio" id="year-12" name="yearGroup" data-event="study:year-group" data-bind-checked="year12" value="12" aria-labelledby="year-12-label"><span class="forma-choice__content"><strong id="year-12-label">Year 12</strong></span></label>
+
+        
+<label class="forma-choice"><input type="radio" id="year-13" name="yearGroup" data-event="study:year-group" data-bind-checked="year13" value="13" aria-labelledby="year-13-label"><span class="forma-choice__content"><strong id="year-13-label">Year 13</strong></span></label>
+
+      <template data-if="yearGroupRefused"><p class="forma-validation-message" id="year-group-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="yearGroupError"></span></p></template></fieldset>
+
+      
+<div class="forma-field"><label class="forma-field__label" for="school-proof">Proof that you attend this school</label><span class="forma-field__description" id="school-proof-description">A letter from the school dated in the last 3 months. PDF, JPG or PNG, up to 10 MB each. You can add 2 files.</span><div class="forma-file-upload"><label class="forma-button forma-file-upload__choose">Choose files<input type="file" id="school-proof" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple data-files-input="school-proof" data-focus-target="school-proof" data-bind-value="schoolProofClear" data-bind-disabled="schoolProofFull" aria-required="true" aria-describedby="school-proof-description school-proof-refused" data-bind-aria-invalid="schoolProofRefused"></label><ul class="forma-file-upload__queue" aria-label="Proof that you attend this school"><template data-each="schoolProofFiles" data-key="id"><li><div><strong data-text="name"></strong><small data-text="size"></small><span class="forma-status-lozenge" data-bind-data-state="tone" data-text="state"></span><template data-if="sending"><progress max="100" data-bind-value="progress" data-bind-aria-label="name"></progress></template><template data-if="failed"><p class="forma-validation-message"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="error"></span></p></template></div><div class="forma-actions"><template data-if="canRetry"><button type="button" data-event="study:school-proof-retry">Try again<span class="forma-visually-hidden"> <span data-text="name"></span></span></button></template><button type="button" data-event="study:school-proof-remove">Remove<span class="forma-visually-hidden"> <span data-text="name"></span></span></button></div></li></template></ul></div><p class="forma-visually-hidden" role="status" data-text="schoolProofStatus"></p><template data-if="schoolProofRefused"><p class="forma-validation-message" id="school-proof-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="schoolProofError"></span></p></template></div>
+
+    </div></template>
+
+    
+<template data-if="isCollege"><div class="forma-stack">
+      
+<div class="forma-field"><label class="forma-field__label" for="college-name">College or university name</label><input id="college-name" name="collegeName" data-event="study:college-name" data-on="input" data-bind-value="collegeName" autocomplete="organization" aria-required="true" aria-describedby="college-name-refused" data-bind-aria-invalid="collegeNameRefused"><template data-if="collegeNameRefused"><p class="forma-validation-message" id="college-name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="collegeNameError"></span></p></template></div>
+
+      
+<div class="forma-form-row">
+        
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="course-end-month">Course end month</label><span class="forma-field__description" id="course-end-month-description">For example, 6 2028. Your pass will last until then, or until you turn 26 if that is sooner.</span><input inputmode="numeric" id="course-end-month" name="courseEndMonth" data-event="study:course-end-month" data-on="input" data-bind-value="courseEndMonth" aria-required="true" aria-describedby="course-end-month-description course-end-month-refused" data-bind-aria-invalid="courseEndMonthRefused"><template data-if="courseEndMonthRefused"><p class="forma-validation-message" id="course-end-month-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="courseEndMonthError"></span></p></template></div>
+
+        
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="course-end-year">Course end year</label><input inputmode="numeric" id="course-end-year" name="courseEndYear" data-event="study:course-end-year" data-on="input" data-bind-value="courseEndYear" aria-required="true" aria-describedby="course-end-year-refused" data-bind-aria-invalid="courseEndYearRefused"><template data-if="courseEndYearRefused"><p class="forma-validation-message" id="course-end-year-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="courseEndYearError"></span></p></template></div>
+
+      </div>
+
+      
+<div class="forma-field"><label class="forma-field__label" for="student-id">Student ID number (optional)</label><input id="student-id" name="studentId" data-event="study:student-id" data-on="input" data-bind-value="studentId"></div>
+
+      
+<div class="forma-field"><label class="forma-field__label" for="college-proof">Proof of enrolment</label><span class="forma-field__description" id="college-proof-description">An enrolment letter or a photo of your current student card. PDF, JPG or PNG, up to 10 MB each. You can add 2 files.</span><div class="forma-file-upload"><label class="forma-button forma-file-upload__choose">Choose files<input type="file" id="college-proof" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple data-files-input="college-proof" data-focus-target="college-proof" data-bind-value="collegeProofClear" data-bind-disabled="collegeProofFull" aria-required="true" aria-describedby="college-proof-description college-proof-refused" data-bind-aria-invalid="collegeProofRefused"></label><ul class="forma-file-upload__queue" aria-label="Proof of enrolment"><template data-each="collegeProofFiles" data-key="id"><li><div><strong data-text="name"></strong><small data-text="size"></small><span class="forma-status-lozenge" data-bind-data-state="tone" data-text="state"></span><template data-if="sending"><progress max="100" data-bind-value="progress" data-bind-aria-label="name"></progress></template><template data-if="failed"><p class="forma-validation-message"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="error"></span></p></template></div><div class="forma-actions"><template data-if="canRetry"><button type="button" data-event="study:college-proof-retry">Try again<span class="forma-visually-hidden"> <span data-text="name"></span></span></button></template><button type="button" data-event="study:college-proof-remove">Remove<span class="forma-visually-hidden"> <span data-text="name"></span></span></button></div></li></template></ul></div><p class="forma-visually-hidden" role="status" data-text="collegeProofStatus"></p><template data-if="collegeProofRefused"><p class="forma-validation-message" id="college-proof-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="collegeProofError"></span></p></template></div>
+
+    </div></template>
+
+    
+<template data-if="isApprentice"><div class="forma-stack">
+      
+<div class="forma-field"><label class="forma-field__label" for="employer-name">Employer name</label><input id="employer-name" name="employerName" data-event="study:employer-name" data-on="input" data-bind-value="employerName" autocomplete="organization" aria-required="true" aria-describedby="employer-name-refused" data-bind-aria-invalid="employerNameRefused"><template data-if="employerNameRefused"><p class="forma-validation-message" id="employer-name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="employerNameError"></span></p></template></div>
+
+      
+<div class="forma-field"><label class="forma-field__label" for="training-provider">Training provider</label><input id="training-provider" name="trainingProvider" data-event="study:training-provider" data-on="input" data-bind-value="trainingProvider" aria-required="true" aria-describedby="training-provider-refused" data-bind-aria-invalid="trainingProviderRefused"><template data-if="trainingProviderRefused"><p class="forma-validation-message" id="training-provider-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="trainingProviderError"></span></p></template></div>
+
+      
+<div class="forma-form-row">
+        
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="apprenticeship-end-month">Apprenticeship end month</label><span class="forma-field__description" id="apprenticeship-end-month-description">For example, 6 2028. Your pass will last until then, or until you turn 26 if that is sooner.</span><input inputmode="numeric" id="apprenticeship-end-month" name="apprenticeshipEndMonth" data-event="study:apprenticeship-end-month" data-on="input" data-bind-value="apprenticeshipEndMonth" aria-required="true" aria-describedby="apprenticeship-end-month-description apprenticeship-end-month-refused" data-bind-aria-invalid="apprenticeshipEndMonthRefused"><template data-if="apprenticeshipEndMonthRefused"><p class="forma-validation-message" id="apprenticeship-end-month-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="apprenticeshipEndMonthError"></span></p></template></div>
+
+        
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="apprenticeship-end-year">Apprenticeship end year</label><input inputmode="numeric" id="apprenticeship-end-year" name="apprenticeshipEndYear" data-event="study:apprenticeship-end-year" data-on="input" data-bind-value="apprenticeshipEndYear" aria-required="true" aria-describedby="apprenticeship-end-year-refused" data-bind-aria-invalid="apprenticeshipEndYearRefused"><template data-if="apprenticeshipEndYearRefused"><p class="forma-validation-message" id="apprenticeship-end-year-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="apprenticeshipEndYearError"></span></p></template></div>
+
+      </div>
+
+      
+<div class="forma-field"><label class="forma-field__label" for="apprenticeship-proof">Proof of apprenticeship</label><span class="forma-field__description" id="apprenticeship-proof-description">Your apprenticeship agreement or a letter from your employer. PDF, JPG or PNG, up to 10 MB each. You can add 2 files.</span><div class="forma-file-upload"><label class="forma-button forma-file-upload__choose">Choose files<input type="file" id="apprenticeship-proof" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple data-files-input="apprenticeship-proof" data-focus-target="apprenticeship-proof" data-bind-value="apprenticeshipProofClear" data-bind-disabled="apprenticeshipProofFull" aria-required="true" aria-describedby="apprenticeship-proof-description apprenticeship-proof-refused" data-bind-aria-invalid="apprenticeshipProofRefused"></label><ul class="forma-file-upload__queue" aria-label="Proof of apprenticeship"><template data-each="apprenticeshipProofFiles" data-key="id"><li><div><strong data-text="name"></strong><small data-text="size"></small><span class="forma-status-lozenge" data-bind-data-state="tone" data-text="state"></span><template data-if="sending"><progress max="100" data-bind-value="progress" data-bind-aria-label="name"></progress></template><template data-if="failed"><p class="forma-validation-message"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="error"></span></p></template></div><div class="forma-actions"><template data-if="canRetry"><button type="button" data-event="study:apprenticeship-proof-retry">Try again<span class="forma-visually-hidden"> <span data-text="name"></span></span></button></template><button type="button" data-event="study:apprenticeship-proof-remove">Remove<span class="forma-visually-hidden"> <span data-text="name"></span></span></button></div></li></template></ul></div><p class="forma-visually-hidden" role="status" data-text="apprenticeshipProofStatus"></p><template data-if="apprenticeshipProofRefused"><p class="forma-validation-message" id="apprenticeship-proof-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="apprenticeshipProofError"></span></p></template></div>
+
+    </div></template>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+    
+<button type="submit" data-forma-variant="primary">Continue</button>
+
+    
+<a class="forma-button" href="page.html">Back</a>
+
+    
+<button type="button" data-event="study:save" data-bind-disabled="saving">Save and finish later</button>
+
+    
+<template data-if="saved"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p><strong>Your application is saved</strong></p><p>Use the link in our email to continue within 14 days.</p><p data-text="savedText"></p></div></div></template>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>

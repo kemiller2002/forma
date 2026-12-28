@@ -1,0 +1,59 @@
+{
+  "schema": "forma.build-manifest/1",
+  "profile": "forma-strict-source/1",
+  "compiler": "0.1.0",
+  "forma": "2.2.0",
+  "registrySha256": "e8d45eab8ad40f2ee32fbe4cffe59d535785c50e6a13233a232660f30cfb3215",
+  "policySha256": "c63af4c0ad95637afc4c1cc31b74b0d4adff7770a4e624022c2ca013ff3a626f",
+  "libraries": [
+    {
+      "path": "node_modules/@echelon-foundry/design-system/compositions/form-sectioned.forma",
+      "sha256": "4214ef2ef5faafb47957c7d2fc0c96fcab55149759885c833f76b3b7030a507e"
+    }
+  ],
+  "sources": [
+    {
+      "path": "page.forma",
+      "sha256": "784920ac8dc088ee9f7b336959e76a6f67d348b08d171676f044d586aa9bb647"
+    },
+    {
+      "path": "step-2.forma",
+      "sha256": "1864b9995369474de0b1030e762bf0584ea71b0d72f793c94f0100a3eae6bce9"
+    },
+    {
+      "path": "step-3.forma",
+      "sha256": "1e71a4e8d9e3ec7b322291fc3959df822c64b830793fc3462105a20fd5fd8058"
+    },
+    {
+      "path": "step-4.forma",
+      "sha256": "aa6d455c4b9f1dc963305fa07ab12d1d460dea330716150abbca4e6b41345a8b"
+    },
+    {
+      "path": "step-5.forma",
+      "sha256": "9ed956da2fcbada3d8707e97e7dbc26f163376f009820d0d4c8fa1b596e302a0"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "page.html",
+      "sha256": "f43d7d34f324f2157e14c4a5bb1f198843838cb88552e5a93cd76dca42b8eef7"
+    },
+    {
+      "path": "step-2.html",
+      "sha256": "d4bdc4ba76cce69bda8a13f3b00e526bb6ea477f6792ee764a8aa0a8f2af8a4a"
+    },
+    {
+      "path": "step-3.html",
+      "sha256": "5aa7c675c4139281b1f91a921f4e2135e7ec468d1a293c6208686d54f22c6bf6"
+    },
+    {
+      "path": "step-4.html",
+      "sha256": "426b9f77904458f2194e668a3356731835d7b802fc1b7e5500bbdc71c4643e1f"
+    },
+    {
+      "path": "step-5.html",
+      "sha256": "bb21a4db9a1a167b324c64b1351b9a957c92d96f67c2f23d2848e9d44c61bd7b"
+    }
+  ],
+  "assets": []
+}
