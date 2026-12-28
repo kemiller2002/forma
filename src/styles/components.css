@@ -93,12 +93,6 @@
   .forma-form > section.forma-stack:not(:first-child), .forma-form > template + section.forma-stack { padding-block-start: var(--forma-primitive-spacing-3, 0.75rem); }
   .forma-form > section.forma-stack { --forma-stack-space: var(--forma-form-question-gap, var(--forma-primitive-spacing-5, 1.5rem)); }
 
-  /* Long compound words break at a syllable and not at any letter, where the browser can tell a long word from
-     a short one and the page says its language. */
-  @supports (hyphenate-limit-chars: 12 5 5) {
-    .forma-form { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
-  }
-
   /* What the application says of the form has one size of title, whether it is a message or a summary. */
   .forma-form :is(.forma-alert__title, .forma-validation-summary__title) { font-size: 1rem; font-weight: 700; line-height: 1.35; letter-spacing: 0; font-family: var(--forma-primitive-font-family-sans, system-ui, sans-serif); }
   /* A message that stands with its words in a stack, as in a form: beside a question, or on a row of its own among the actions. */
