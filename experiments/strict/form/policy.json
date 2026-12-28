@@ -3,19 +3,19 @@
   "profile": "forma-strict-source/1",
   "registry": {
     "forma": "2.2.0",
-    "sha256": "df779089459c3cda9e85d020db6383fe938f94dbac39cb46f63372d005c81716"
+    "sha256": "a758562829fed4ffe2310391e1e95a9edd21ad9c832a8c761ae496f8238e9b54"
   },
   "libraries": [
     {
       "href": "../../../compositions/form-sectioned.forma",
-      "sha256": "b0365db553bb01dc64c16885f4b674dc595d531f7cac25d08f7ba847ce08fd1f"
+      "sha256": "f3a7a5df4a207a4285582a185364df14d1513c558a5f721cb9baf0843fa340ef"
     }
   ],
   "images": [],
   "stylesheets": [
     {
       "href": "../../../../dist/all.css",
-      "sha256": "2970a5a1365b2ce02982dd8cf6549132e209a8f9de90fcd9d08d516910c73b29"
+      "sha256": "38e0b2b2c7edf478a77a7f1c1d00c1102eae09b5fd09d87ec3b1e581943e7bc2"
     },
     {
       "href": "../../../../dist/brands/example-harbor.css",

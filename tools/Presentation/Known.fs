@@ -24,12 +24,15 @@ let private load (path: string) : Entry list =
 /// page's author writes says nothing about those.
 let private excusable (rule: string) = rule.StartsWith "FORMA-P" && not (rule.StartsWith "FORMA-P04" || rule.StartsWith "FORMA-P09")
 
-/// The page as the list names it: below the directory that was checked, or the file's own name.
+/// The page as the list names it: below the directory that was checked, or the file's own name. Files named
+/// alike go by the path they were given: one's fixed finding must not excuse the other's new one.
 let private pageName (inputs: string list) (file: string) =
     inputs
     |> List.tryFind (fun input -> Directory.Exists input && Path.GetFullPath(file).StartsWith(Path.GetFullPath(input).TrimEnd('/', '\\') + string Path.DirectorySeparatorChar))
     |> Option.map (fun input -> Path.GetRelativePath(input, file).Replace('\\', '/'))
-    |> Option.defaultWith (fun () -> Path.GetFileName file |> string)
+    |> Option.defaultWith (fun () ->
+        let name (path: string) = Path.GetFileName path |> string
+        if (inputs |> List.filter (fun input -> name input = name file)).Length > 1 then file.Replace('\\', '/') else name file)
 
 /// The findings that remain once the listed ones are set aside, and how many were.
 let apply (path: string) (inputs: string list) (diagnostics: Diagnostic list) : Diagnostic list * int =
