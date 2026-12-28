@@ -23,7 +23,11 @@ let private pagesIn (root: string) : string list =
     |> List.ofArray
 
 let private checkFile (ctx: Context) (path: string) : Diagnostic list =
-    let ctx = { ctx with AssetRoot = ctx.AssetRoot |> Option.orElse (Path.GetDirectoryName(Path.GetFullPath path) |> Option.ofObj) }
+    let folder = Path.GetDirectoryName(Path.GetFullPath path) |> Option.ofObj
+    let root = ctx.AssetRoot |> Option.orElse folder |> Option.map (Path.GetFullPath >> Path.TrimEndingDirectorySeparator)
+    // A page outside the asset root says nothing about where its site will sit, so its addresses are read as written.
+    let below = Option.map2 (fun (root: string) (folder: string) -> Path.GetRelativePath(root, folder) |> slashed) root folder
+    let ctx = { ctx with AssetRoot = root; PageFolder = below |> Option.filter (fun path -> path <> ".." && not (path.StartsWith "../") && not (Path.IsPathRooted path)) }
     validate ctx (parse path (Files.readText path))
 
 /// A deploy directory: every HTML file is checked and every stylesheet must be named by the policy.

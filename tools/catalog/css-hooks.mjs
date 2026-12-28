@@ -105,6 +105,12 @@ const readsByRoot = css =>
     })
     .reduce((index, { root, reads }) => index.set(root, new Set([...(index.get(root) ?? []), ...reads])), new Map());
 
+// Custom properties a rule declares with no component class in its selector.
+const tokenNames = css =>
+  [...stripComments(css).matchAll(/([^{};]+)\{([^{}]*)\}/g)]
+    .filter(match => !match[1].trim().startsWith("@") && classesIn(match[1]).length === 0)
+    .flatMap(match => [...match[2].matchAll(/(--forma-[a-z0-9-]+)\s*:/g)].map(item => item[1]));
+
 const consumedCustomProperties = css =>
   [...new Set([...stripComments(css).matchAll(/var\(\s*(--forma-[a-z0-9-]+)/g)].map(match => match[1]))];
 
@@ -115,7 +121,7 @@ const groupBy = (items, key) =>
 
 const classKind = name => (name.includes("--") ? "modifier" : name.includes("__") ? "element" : "root");
 
-// Builds an immutable index: root -> { elements, modifiers, attributes, customProperties, inputs }.
+// Builds an immutable index: root -> { elements, modifiers, attributes, customProperties, inputs, reads }.
 export const buildHookIndex = css => {
   const records = hookRecords(css);
   const declared = customPropertyRecords(css);
@@ -147,7 +153,8 @@ export const buildHookIndex = css => {
       modifiers: classNames.filter(name => classKind(name) === "modifier"),
       attributes,
       customProperties,
-      inputs: sortedUnique([...(reads.get(root) ?? [])].filter(isComponentInput))
+      inputs: sortedUnique([...(reads.get(root) ?? [])].filter(isComponentInput)),
+      reads: sortedUnique([...(reads.get(root) ?? [])])
     })];
   });
 
@@ -156,6 +163,8 @@ export const buildHookIndex = css => {
     classes: new Set(records.filter(record => record.kind === "class").map(record => record.name)),
     attributeNames: new Set([...records.filter(record => record.kind === "attribute").map(record => record.name), ...childAttributes(css)]),
     customProperties: new Set(propertyNames),
+    // Declared outside every component (:root, themes, the site shell): design tokens, never a component's own input.
+    tokens: new Set(tokenNames(css)),
     byRoot: new Map(entries)
   });
 };

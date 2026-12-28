@@ -4,11 +4,11 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "ca5d2fe6c760db372beac5574cd5d61edd229f1f60378d9a771583feaab41576"
+      "sha256": "e16ece495aca53caee0882a2c06646ffc1ce0d97d3f23b9433679691dbd7ff7c"
     },
     {
       "path": "dist/marketing.css",
-      "sha256": "067433849c3bc4194cd35a318a0665b1e83b9e1e6556154c410925e23325505a"
+      "sha256": "ac063c3743d7b65f5c6b82856d1a6b39217cbc0b834daa512a4f4532c4f03363"
     }
   ],
   "classes": {
@@ -2352,6 +2352,7 @@
       ],
       "patterns": [
         "docs.html",
+        "documentation-layout-fold.html",
         "documentation-layout.html"
       ]
     },
@@ -2376,6 +2377,7 @@
       ],
       "patterns": [
         "docs.html",
+        "documentation-layout-fold.html",
         "documentation-layout.html"
       ]
     },
@@ -2388,6 +2390,7 @@
       ],
       "patterns": [
         "docs.html",
+        "documentation-layout-fold.html",
         "documentation-layout.html"
       ]
     },
@@ -2400,7 +2403,19 @@
       ],
       "patterns": [
         "docs.html",
+        "documentation-layout-fold.html",
         "documentation-layout.html"
+      ]
+    },
+    "forma-doc__nav-fold": {
+      "kind": "element",
+      "root": "forma-doc",
+      "source": "css",
+      "tags": [
+        "details"
+      ],
+      "patterns": [
+        "documentation-layout-fold.html"
       ]
     },
     "forma-emphasis-budget": {
@@ -3280,6 +3295,7 @@
         "figure"
       ],
       "patterns": [
+        "frame-document.html",
         "frame.html"
       ]
     },
@@ -3291,6 +3307,7 @@
         "div"
       ],
       "patterns": [
+        "frame-document.html",
         "frame.html"
       ]
     },
@@ -4934,12 +4951,15 @@
       "root": "forma-prose",
       "source": "css",
       "tags": [
-        "article"
+        "article",
+        "div",
+        "header",
+        "section"
       ],
       "patterns": [
         "callout.html",
         "docs.html",
-        "documentation-layout.html"
+        "documentation-layout-fold.html"
       ]
     },
     "forma-provenance-trail": {
@@ -6251,8 +6271,8 @@
       ],
       "patterns": [
         "docs.html",
-        "documentation-layout.html",
-        "index.html"
+        "documentation-layout-fold.html",
+        "documentation-layout.html"
       ]
     },
     "forma-skeleton": {
@@ -8528,6 +8548,14 @@
         ]
       }
     },
+    "data-forma-fit": {
+      "source": "css",
+      "on": {
+        "forma-frame": [
+          "document"
+        ]
+      }
+    },
     "data-forma-form-layout": {
       "source": "pattern",
       "on": {
@@ -9840,6 +9868,9 @@
     "--forma-cluster-space": [
       "forma-cluster"
     ],
+    "--forma-command-space": [
+      "forma-command-group"
+    ],
     "--forma-container-width": [
       "forma-app-shell",
       "forma-container",
@@ -10060,6 +10091,9 @@
     "--forma-grid-warning": [
       "forma-character-grid"
     ],
+    "--forma-grow-min": [
+      "forma-cluster"
+    ],
     "--forma-icon-size": [
       "forma-icon"
     ],
@@ -10069,11 +10103,35 @@
     "--forma-item-list-min": [
       "forma-item-list"
     ],
+    "--forma-key-value-min": [
+      "forma-key-value-list"
+    ],
+    "--forma-landmark-space": [
+      "forma-landmark-region"
+    ],
+    "--forma-ledger-cell-space": [
+      "forma-dense-ledger"
+    ],
     "--forma-master-detail-back": [
       "forma-master-detail"
     ],
+    "--forma-measure": [
+      "forma-measure"
+    ],
     "--forma-mosaic-space": [
       "forma-mosaic"
+    ],
+    "--forma-navigation-space": [
+      "forma-navigation-shell"
+    ],
+    "--forma-navigation-width": [
+      "forma-navigation-shell"
+    ],
+    "--forma-priority-min": [
+      "forma-priority-stack"
+    ],
+    "--forma-priority-space": [
+      "forma-priority-stack"
     ],
     "--forma-progress-circle-size": [
       "forma-progress-circle"
@@ -10092,6 +10150,15 @@
     ],
     "--forma-responsive-grid-space": [
       "forma-responsive-grid"
+    ],
+    "--forma-reveal-char-ms": [
+      "forma-character-grid"
+    ],
+    "--forma-reveal-line-ms": [
+      "forma-character-grid"
+    ],
+    "--forma-reveal-max-ms": [
+      "forma-character-grid"
     ],
     "--forma-section-space": [
       "forma-section"
@@ -10206,6 +10273,15 @@
     ],
     "--forma-toolbar-group-gap": [
       "forma-toolbar"
+    ],
+    "--forma-workspace-inspector": [
+      "forma-workspace-shell"
+    ],
+    "--forma-workspace-nav": [
+      "forma-workspace-shell"
+    ],
+    "--forma-workspace-space": [
+      "forma-workspace-shell"
     ]
   },
   "layouts": [

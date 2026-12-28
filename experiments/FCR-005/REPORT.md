@@ -55,3 +55,48 @@ Each is left visible in the pilot. None was worked around.
 ### Not checked
 
 Firefox and WebKit for the site, forced colours, 200% text, a screen reader, and the live site. axe ran on 9 of 61 pages. The checker's pages exclude the print demos by design.
+
+## Second round: the gaps fixed in Forma
+
+All eight gaps from the first round are fixed in Forma, plus three found by looking at the page. The pilot was rebuilt on the result. It has no local class, stylesheet or workaround.
+
+| Measure | First round | Now |
+| --- | ---: | ---: |
+| Findings on 61 pages | 244 (59 errors, 185 warnings) | 0 |
+| Policies needed for one site | 3, rewritten per depth | 1, in the repository |
+| Folio browser test | failed (one column shown) | passes in Chromium, Firefox and WebKit |
+| Site conformance | 0 failures | 0 failures in 10,564 checks, 133 unknown (external links) |
+| axe, 9 page types, wide and phone, light and dark | 0 | 0 |
+| Print and other non-page files | unchanged | 166 byte-identical (the site manifest differs only in its build time) |
+
+### What changed in Forma
+
+1. A documentation page with no outline has two columns; the article takes the room.
+2. `data-forma-fit="document"` on `forma-frame`: 4 by 3, at least 24rem tall, at most 80% of the viewport. Framed pages have no browser border.
+3. `forma-doc__nav-fold`: `details` inside the documentation navigation. It folds below 48rem and always shows from there. The 2.2.0 side-navigation class could not be reused: it needs an application shell and its CSS is not in the marketing-only bundle. The mechanism is the same.
+4. Breadcrumbs keep their own list layout in a site.
+5. The checker resolves stylesheet and script addresses from the page's folder. An address that climbs out of the site, or that a browser could read differently, is refused.
+6. `--forma-key-value-min` and every other custom property that a component documents and reads are now in the registry.
+7. Prose is accepted on `div`, `section` and `header`. It stays refused on lists, forms and tables, so it is a pattern variant and not a layout class.
+8. An eyebrow above a prose heading sits close to it; the section's space goes above the eyebrow.
+9. A documentation rail longer than the screen shows a shade at the edge where more links follow.
+10. The head of a documentation page that is not prose has the spacing of a prose head.
+11. The four facts fit one row once the third column is gone. No change was needed.
+
+### Behaviour to know before upgrading
+
+A nested page that spells an address as the policy does, but reaches another file, now fails when the policy pins a digest. It passed before, although a browser would not load the pinned file.
+
+### Still open
+
+- Lists of 38 other application components also gain the site's list indent or item gap inside `forma-site` (grid, item list, side navigation, pagination, timeline and others). Only breadcrumbs were fixed.
+- `<base href>` is not reported by the checker. On such a page addresses are compared as text, as before.
+- The catalog refuses `iframe` in examples, so the document frame is shown in the pattern only.
+
+### Change to Folio's own conformance collector
+
+Its label rule read closed navigation as links with no label. The collector now opens folded navigation, measures it and closes it again. The rule is unchanged.
+
+### Not checked
+
+Folio's full `npm test` (it stops at a Ghostscript comparison that unmodified code also fails here), 200% text and forced colours on the Folio site, and a screen reader.

@@ -151,6 +151,7 @@ export default {
       { name: "data-state", on: ".forma-status-lozenge", values: "ok | attention | unknown | blocked", default: "—", description: "Outcome glyph for the file's status lozenge; always paired with text." }
     ],
     hooks: {
+      "aria-required": "Set to `true` on the input of a `forma-field` where the application, not the browser, checks that a file was chosen: the question is marked like a required one in a form with `data-forma-required`.",
       "forma-file-upload": "Root grid (1rem gap) around the drop area and queue.",
       "forma-file-upload__drop": "Dashed-border selection area on the secondary surface. A `.forma-button` inside is the visible chooser; a nested `input[type=file]` is visually hidden but remains in the accessibility tree.",
       "forma-file-upload__choose": "A `label.forma-button` outside the drop area whose `input[type=file]` covers it, unseen: a press, a dropped file and a key all reach the browser's control, and focus shows on the button. Used by `form-files` in strict pages.",

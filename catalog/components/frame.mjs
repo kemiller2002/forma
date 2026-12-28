@@ -18,6 +18,7 @@ export default {
     characteristics: [
       "Default ratio is 16 / 9; any ratio is set with `--forma-frame-ratio`.",
       "Media is cropped from the center; nothing overflows the frame.",
+      "An embedded page (`iframe`) has no browser border. `data-forma-fit=\"document\"` gives it a height for reading instead of a proportion.",
       "The figure has no margin, so it sits flush in stacks and grids."
     ]
   },
@@ -104,13 +105,15 @@ export default {
       "forma-frame": "Figure wrapper with zero margin. Declares the ratio variable.",
       "forma-frame__media": "Box with `aspect-ratio: var(--forma-frame-ratio)` and hidden overflow.",
       "data-forma-size": "Width of the frame: `thumbnail` (5rem), `small` (12rem) or `medium` (20rem), never wider than its column. Without it the frame fills its column. The ratio still comes from `--forma-frame-ratio`.",
-      "--forma-frame-ratio": "Aspect ratio of the media box. Default 16 / 9."
+      "data-forma-fit": "`document`: the frame shows a page to read, not a picture to crop. 4 by 3, at least 24rem tall and at most 80% of the viewport's height. Set `--forma-frame-ratio` for another proportion within those limits.",
+      "--forma-frame-ratio": "Aspect ratio of the media box. Default 16 / 9, or 4 / 3 for an embedded document."
     },
     keyboard: [],
     events: [],
     form: "Not a form control."
   },
   states: [
+    { name: "Document", how: "data-forma-fit=\"document\" with an iframe", description: "The page inside is readable at every width and scrolls in its own box." },
     { name: "Framed", how: "img, video, iframe or svg as a direct child of .forma-frame__media", description: "Media fills the box and is cropped with object-fit: cover." }
   ],
   accessibility: {
@@ -122,6 +125,7 @@ export default {
     consumer: [
       "Provide alt text that describes what matters in the image, accounting for any cropping.",
       "Do not frame media whose meaning depends on its edges; cover cropping can remove it.",
+      "Give every `iframe` a `title` that names the page inside, and offer a link that opens it on its own.",
       "Give video captions and controls through the native video element."
     ]
   },

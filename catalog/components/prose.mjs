@@ -18,6 +18,8 @@ export default {
     characteristics: [
       "Maximum width is `--forma-layout-measure`; lists and paragraphs share it.",
       "Direct `h1`, `h2` and `h3` children get fixed rhythm; a heading that is the first child has no top margin.",
+      "An eyebrow directly above an `h2` or `h3` belongs to it: the section's space goes above the eyebrow.",
+      "Any container of running text can carry it: `article`, `section`, `header` or `div`.",
       "Direct figures, code samples and `pre` elements get block margins.",
       "Links are underlined and thicken on hover; in print, external links show their URL after the text."
     ]
