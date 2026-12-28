@@ -7,11 +7,11 @@ the component catalog (`catalog/components/*.mjs`), the canonical patterns
 checker (`npm run catalog:check`) fails when a canonical pattern or a public
 `.forma-*` block class is missing from this list.
 
-- Public components: **195** in **18** families
-- Rendered examples on the documentation site: **871** (each component: canonical Basic + scenario examples + mobile examples)
-- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **310** live demos with **800** declared, outcome-tested actions (**217** of them use the documentation site's own demonstration script, which is not part of the package); **169** static specimens (rendered inert and labelled); **392** examples render no action control
+- Public components: **196** in **18** families
+- Rendered examples on the documentation site: **877** (each component: canonical Basic + scenario examples + mobile examples)
+- Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **311** live demos with **803** declared, outcome-tested actions (**218** of them use the documentation site's own demonstration script, which is not part of the package); **174** static specimens (rendered inert and labelled); **392** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
-- Requirement-defined components not yet implemented: **20**
+- Requirement-defined components not yet implemented: **17**
 
 ## How the inventory was established
 
@@ -76,7 +76,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Scope trail | `<forma-scope-trail>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | generic only | hierarchy-tree, spatial-canvas, provenance-trail, pagination |
 | Side navigation | `<forma-side-nav>` | Navigation | implemented | complete | 5 | 1 | yes | yes | yes | side-nav.spec.mjs | navigation-shell, workspace-shell, tabs |
 | Skip link | `<forma-skip-link>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | marketing-distribution.test.mjs, marketing.spec.mjs, p0-components-wi0074.spec.mjs | marketing-shell, site-header, visually-hidden |
-| Tabs | `<forma-tabs>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.test.mjs | segmented-control, navigation-shell, wizard, disclosure |
+| Tabs | `<forma-tabs>` | Navigation | implemented | complete | 4 | 1 | yes | yes | yes | component-defects.test.mjs | segmented-control, navigation-shell, wizard, disclosure |
 | Wizard | `<forma-wizard>` | Navigation | implemented | complete | 3 | 1 | yes | yes | yes | operational-mobile.spec.mjs | survey-progress, steps, readiness-checklist, tabs |
 | Alert | `<forma-alert>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | generic only | toast, callout, operation-status, fault-banner |
 | Batch outcome | `<forma-batch-outcome>` | Feedback and status | implemented | complete | 3 | 1 | yes | yes | yes | application-ui.spec.mjs | operation-status, progress-bar, approval-quorum |
@@ -110,7 +110,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Fault reference | `<forma-fault-reference>` | Faults and recovery | implemented | complete | 3 | 1 | yes | yes | yes | generic only | identifier, fault-details, fault |
 | Fault summary | `<forma-fault-summary>` | Faults and recovery | implemented | complete | 3 | 1 | yes | yes | yes | aegis-faults.spec.mjs | validation-summary, fault-inline, fault |
 | Recovery actions | `<forma-recovery-actions>` | Faults and recovery | implemented | complete | 3 | 1 | yes | yes | yes | generic only | button, command-group, fault, fault-blocking |
-| Action menu | `<forma-menu>` | Overlays and disclosure | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs, surface-fade.spec.mjs | popover, overflow-command-disclosure, command-group, command-palette, select |
+| Action menu | `<forma-menu>` | Overlays and disclosure | implemented | complete | 4 | 1 | yes | yes | yes | component-defects.spec.mjs, surface-fade.spec.mjs | popover, overflow-command-disclosure, command-group, command-palette, select |
 | Dialog | `<forma-dialog>` | Overlays and disclosure | implemented | complete | 3 | 1 | yes | yes | yes | css-source.test.mjs, overlay-motion.spec.mjs | flyout, popover, fault-blocking, button, toast |
 | Disclosure | `<forma-disclosure>` | Overlays and disclosure | implemented | complete | 3 | 1 | yes | yes | yes | progressive-motion.spec.mjs | overview-disclosure, overflow-command-disclosure, tabs, popover |
 | Flyout | `<forma-flyout>` | Overlays and disclosure | implemented | complete | 3 | 1 | yes | yes | yes | css-source.test.mjs, flyout-containment.spec.mjs, overlay-motion.spec.mjs | dialog, sidebar, split-pane, popover, mobile-action-bar |
@@ -219,6 +219,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Steps | `<forma-steps>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | marketing-containment.spec.mjs | wizard, timeline, entry-index, code-sample |
 | Theme choice | `<forma-theme-choice>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | nav-disclosure.spec.mjs, theme-bootstrap.spec.mjs | site-header, select, segmented-control |
 | Icon | `<forma-icon>` | Utilities | implemented | complete | 4 | 1 | yes | yes | yes | icons.test.mjs, icons.spec.mjs | button, status-lozenge, visually-hidden |
+| Print-only content | `<forma-print-only>` | Utilities | implemented | complete | 3 | 1 | yes | yes | yes | generic only | visually-hidden, text-roles |
 | Text roles | `<forma-text-roles>` | Utilities | implemented | complete | 5 | 1 | yes | yes | yes | generic only | section-heading, hero, prose, callout |
 | Visually hidden | `<forma-visually-hidden>` | Utilities | implemented | complete | 4 | 1 | yes | yes | yes | generic only | skip-link, tooltip, text-roles |
 
@@ -241,7 +242,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 - **Attention and verification** (`/components/verification/`, 3): Visual Engineering contracts for first-glance priority, bounded emphasis, and recognize-verify-act flows.
 - **Security posture** (`/components/security/`, 9): Security results, evidence, exceptions and unknowns presented with explicit text state rather than color-only pass/fail.
 - **Site and editorial** (`/components/site/`, 16): The brand-neutral marketing and documentation presentation family: shell, header, hero, sections, cards, prose and footer.
-- **Utilities** (`/components/utilities/`, 3): Small structural helpers: visually hidden text, text roles and other composition aids.
+- **Utilities** (`/components/utilities/`, 4): Small structural helpers: visually hidden text, text roles and other composition aids.
 
 ## Required but not implemented
 
@@ -254,9 +255,6 @@ These appear in requirements but have no markup contract yet, so they have no ca
 | Multiselect | Selection and choice | P1 | requirements/COMPONENT-CATALOG.md §2 Multiselect (.forma-multiselect) | — |
 | Date picker and time picker | Form inputs | P1 | requirements/COMPONENT-CATALOG.md §2 Date picker, Time and date-time | date-time-field and date-range use native inputs and pickers. |
 | Side navigation compact rail and responsive drawer | Navigation | P1 | requirements/COMPONENT-CATALOG.md §4 Side navigation (.forma-side-nav) | side-nav covers groups, nesting, current location and unavailable destinations. An icon-only rail and a drawer mode are not built; navigation-shell folds the whole navigation at narrow widths. |
-| Vertical tabs | Navigation | P1 | HelixNote pilot, 2026-12-27 (one place, on every topic screen) | A tab list in a side column scrolls sideways and can hide the selected tab. Wanted: aria-orientation="vertical" on forma-tabs__list. The arrow keys that go with it are application behavior. |
-| Menu opened by the application | Overlays and disclosure | P1 | HelixNote pilot, 2026-12-27 (one place) | menu opens with the browser's popover. An application that owns the open state has no Forma form for the panel. |
-| Print-only content | Utilities | P2 | HelixNote pilot, 2026-12-27 (one place) | Content shown only in print, with the rest of the page left out of the print. |
 | Toolbar: roving focus and overflow | Actions | P1 | requirements/COMPONENT-CATALOG.md §4 Toolbar (.forma-toolbar) | toolbar is the wrapping row, groups, title and separators with native tab order. Arrow-key roving focus and collapse into an overflow menu need application behavior and are not provided. |
 | Context menu | Overlays and disclosure | P1 | requirements/COMPONENT-CATALOG.md §5 Context menu (.forma-context-menu) | — |
 | Drawer / sheet (nonmodal, bottom) | Overlays and disclosure | P1 | requirements/COMPONENT-CATALOG.md §5 Drawer / sheet | flyout is the modal left/right baseline. |
@@ -317,3 +315,4 @@ Recorded from reading every pattern and its CSS during the catalog upgrade (WI-0
 | security-evidence-chain, security-posture | Default figure margin is not reset (about 40px inset at 320px); the posture blockers list has a border but no padding. | src/styles/components.css |
 | security family | requirements/TUTELA-SECURITY-RESULTS.md names classes that do not exist (forma-unknown-result, forma-exception-status, forma-evidence-chain, forma-boundary-map). | requirements/TUTELA-SECURITY-RESULTS.md |
 | marketing family | requirements/MARKETING-PRESENTATION.md mentions a hover lift that the CSS does not implement (the text looks stale). | requirements/MARKETING-PRESENTATION.md |
+| menu, popover | Firefox (seen in 155): while the surface is open in one of its flipped positions, its own color, background and border keep the old values when the theme changes. The items in it do change. Closing and opening it again corrects it. This is how Firefox handles `position-try-fallbacks`; Chromium and WebKit are not affected. | src/styles/components.css (position-try-fallbacks of .forma-popover, .forma-menu) |

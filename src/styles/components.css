@@ -831,6 +831,31 @@
     background: var(--forma-color-surface-secondary, #eeeeee);
   }
 
+  /* Without `popover` the application owns the open state: it puts the menu in
+     the page, or takes `hidden` off it. The host ties the menu to the button
+     before it. Fixed placement keeps it clear of a scrolling or clipping
+     parent, and the browser flips it at the window's edges. */
+  .forma-menu:not([popover]) {
+    position: absolute;
+    z-index: 8;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+    margin: 0;
+    opacity: 1;
+  }
+
+  .forma-menu__host { position: relative; display: inline-block; max-inline-size: 100%; }
+
+  @supports (anchor-scope: all) and (position-area: block-end) {
+    .forma-menu__host { position: static; anchor-scope: --forma-menu-host; }
+    .forma-menu__host > :where(button, .forma-button) { anchor-name: --forma-menu-host; }
+    .forma-menu__host > .forma-menu:not([popover]) {
+      position: fixed;
+      inset: auto;
+      position-anchor: --forma-menu-host;
+    }
+  }
+
   /* Tooltip / contextual hint (MOT-018, FORMA-MOT-004) ----------------- */
   /*
    * A supplemental hint attached to a native button. popovertarget opens it
@@ -1543,6 +1568,45 @@
   .forma-tabs__list [aria-selected="true"]::after { scale: 1 1; }
 
   .forma-tabs__panel { padding-block: 1.25rem; }
+
+  /* Vertical: the tabs stack and wrap their words, so none is hidden, and the
+     mark moves to the start edge. Beside its panels the list is a side column
+     where both fit, and stands above them where they do not. */
+  .forma-tabs:has(> .forma-tabs__list[aria-orientation="vertical"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--forma-primitive-spacing-4, 1rem) var(--forma-primitive-spacing-5, 1.5rem);
+  }
+  .forma-tabs:has(> .forma-tabs__list[aria-orientation="vertical"]) > * { flex: 1 0 100%; min-inline-size: 0; max-inline-size: 100%; }
+  .forma-tabs:has(> .forma-tabs__list[aria-orientation="vertical"]) > .forma-tabs__list { flex: 1 1 12rem; }
+  .forma-tabs:has(> .forma-tabs__list[aria-orientation="vertical"]) > .forma-tabs__panel { flex: 999 1 min(100%, 20rem); padding-block: 0 1.25rem; }
+  .forma-tabs:has(> .forma-tabs__list[aria-orientation="vertical"]) > .forma-tabs__panel > :first-child { margin-block-start: 0; }
+
+  .forma-tabs__list[aria-orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+    overflow: visible;
+    border-block-end: 0;
+    border-inline-start: 1px solid var(--forma-color-border-functional, #555555);
+  }
+  .forma-tabs__list[aria-orientation="vertical"] [role="tab"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.5ch;
+    max-inline-size: 100%;
+    text-align: start;
+    translate: none;
+  }
+  .forma-tabs__list[aria-orientation="vertical"] [role="tab"]::after {
+    inset-block: 0;
+    inset-inline: 0 auto;
+    inline-size: 3px;
+    block-size: auto;
+    scale: 1 0;
+  }
+  .forma-tabs__list[aria-orientation="vertical"] [aria-selected="true"]::after { scale: 1 1; }
 
   .forma-tabs__panel[data-forma-motion-entry] {
     opacity: 1;
@@ -8397,6 +8461,30 @@
   /* Controls share one height. A status beside them keeps its own. */
   .forma-item-list__trailing > :where(:not(button, .forma-button, select, input, .forma-component-tag, dialog, [popover])) { align-self: center; margin-block: 0; margin-inline-end: var(--forma-primitive-spacing-2, 0.5rem); }
   .forma-item-list__trailing > :where(button, .forma-button) { --forma-command-inline: 0.75rem; min-inline-size: 2.75rem; padding-inline: 0.75rem; }
+
+  /* Print-only content --------------------------------------------------- */
+  /* On paper the block is the whole document: the boxes that hold it are taken
+     away with their size, padding and paint, and everything beside it is left
+     out. A hidden block changes nothing, so the page then prints as usual. */
+  @media not print {
+    .forma-print-only { display: none !important; }
+  }
+  @media print {
+    /* Ink on paper, whatever theme the screen has. */
+    .forma-print-only {
+      color-scheme: light;
+      --forma-color-text-primary: CanvasText;
+      --forma-color-text-secondary: CanvasText;
+      --forma-color-text-muted: CanvasText;
+      --forma-color-surface-primary: Canvas;
+      --forma-color-surface-secondary: Canvas;
+      --forma-color-text-on-secondary-surface: CanvasText;
+      --forma-color-border-functional: CanvasText;
+      color: CanvasText;
+    }
+    body:has(.forma-print-only:not([hidden], [hidden] *)) :not(.forma-print-only, .forma-print-only *) { display: none !important; }
+    body:has(.forma-print-only:not([hidden], [hidden] *)) :has(.forma-print-only:not([hidden], [hidden] *)) { display: contents !important; }
+  }
 
   /* Selected button ------------------------------------------------------ */
   /* An ordinary button or button-styled link that is pressed or current, in a

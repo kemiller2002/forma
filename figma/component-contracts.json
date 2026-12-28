@@ -1979,6 +1979,16 @@
         "nodeUrl": null,
         "status": "requires-published-figma-component"
       }
+    },
+    {
+      "id": "print-only",
+      "figmaName": "Forma / Print-only content",
+      "source": "patterns/print-only.html",
+      "codeConnect": {
+        "id": "Forma/print-only",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
     }
   ]
 }

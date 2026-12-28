@@ -4,7 +4,7 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "5e3b7cd8ef9c138d05d412a033072f88dcb71bfbdc2317c6044a55f02ea7b18f"
+      "sha256": "881ef7d282729bf0deb4a7f0299fd1b9aca181896e63e4c57a17b347fe589f3f"
     },
     {
       "path": "dist/marketing.css",
@@ -3915,8 +3915,21 @@
         "div"
       ],
       "patterns": [
+        "menu-application.html",
         "menu.html"
       ]
+    },
+    "forma-menu__host": {
+      "kind": "element",
+      "root": "forma-menu",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "menu-application.html"
+      ],
+      "detached": true
     },
     "forma-menu__list": {
       "kind": "element",
@@ -3926,6 +3939,7 @@
         "ul"
       ],
       "patterns": [
+        "menu-application.html",
         "menu.html"
       ]
     },
@@ -4588,7 +4602,8 @@
         "pre"
       ],
       "patterns": [
-        "app-shell-navigation.html"
+        "app-shell-navigation.html",
+        "print-only.html"
       ]
     },
     "forma-preview-surface": {
@@ -4688,6 +4703,17 @@
       ],
       "patterns": [
         "price.html"
+      ]
+    },
+    "forma-print-only": {
+      "kind": "root",
+      "root": "forma-print-only",
+      "source": "css",
+      "tags": [
+        "article"
+      ],
+      "patterns": [
+        "print-only.html"
       ]
     },
     "forma-priority-stack": {
@@ -6966,6 +6992,7 @@
         "section"
       ],
       "patterns": [
+        "tabs-vertical.html",
         "tabs.html"
       ]
     },
@@ -6977,6 +7004,7 @@
         "div"
       ],
       "patterns": [
+        "tabs-vertical.html",
         "tabs.html"
       ]
     },
@@ -6988,6 +7016,7 @@
         "section"
       ],
       "patterns": [
+        "tabs-vertical.html",
         "tabs.html"
       ]
     },

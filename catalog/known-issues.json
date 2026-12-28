@@ -115,6 +115,11 @@
       "component": "marketing family",
       "issue": "requirements/MARKETING-PRESENTATION.md mentions a hover lift that the CSS does not implement (the text looks stale).",
       "location": "requirements/MARKETING-PRESENTATION.md"
+    },
+    {
+      "component": "menu, popover",
+      "issue": "Firefox (seen in 155): while the surface is open in one of its flipped positions, its own color, background and border keep the old values when the theme changes. The items in it do change. Closing and opening it again corrects it. This is how Firefox handles `position-try-fallbacks`; Chromium and WebKit are not affected.",
+      "location": "src/styles/components.css (position-try-fallbacks of .forma-popover, .forma-menu)"
     }
   ]
 }
