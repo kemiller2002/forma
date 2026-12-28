@@ -28,3 +28,5 @@ Round 1 ended with no page passing. The library is being changed, so round 2 use
 | brief-4.md | `15bde4bf473ca3fb88771df36e49205835cec2f40b0e451c68c40a7888184583` |
 | brief-5.md | `a93170d1b6395f1d766888fe02dbbceffdb8b028f14501d0b9d5bb77b4bd369e` |
 | brief-6.md | `183c36e0c93f52475b1f6d8c25f66d61fef952e039ffda3aac2c58bd04ed6eb3` |
+
+Frozen for round 2: commit `8f6d082b4f850caf8bd9c85f6b5d7610b5e00618`, package SHA-256 `25938f853040decb1891d9060838f60bc273c442ce257775c0b08ac9d35ff154`. The authors work from the packed package.
