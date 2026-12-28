@@ -3483,6 +3483,20 @@
     block-size: 100%;
     object-fit: cover;
   }
+  .forma-frame__media > iframe { border: 0; }
+  /*
+   * A page shown inside the page (opt-in). A document is read, not cropped to a proportion: on a narrow column
+   * 16 by 9 leaves a strip a few lines tall. The box is 4 by 3, never shorter than 24rem, and never taller than
+   * most of the viewport, so there is always page around it to scroll by.
+   */
+  .forma-frame[data-forma-fit="document"] { --forma-frame-ratio: 4 / 3; }
+  .forma-frame[data-forma-fit="document"] > .forma-frame__media {
+    inline-size: 100%; /* definite, so the limits below bound the height and never narrow the box through its ratio */
+    min-block-size: min(24rem, 80vh);
+    min-block-size: min(24rem, 80svh);
+    max-block-size: 80vh;
+    max-block-size: 80svh;
+  }
 
   .forma-measure {
     --forma-measure: 65ch;

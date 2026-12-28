@@ -902,6 +902,11 @@
   .forma-prose > :where(h2) { margin-block: var(--forma-space-8) var(--forma-space-5); max-inline-size: none; }
   .forma-prose > :where(h3) { margin-block: var(--forma-space-7) var(--forma-space-3); }
   .forma-prose > :where(h2, h3):first-child { margin-block-start: 0; }
+  /* An eyebrow and the heading under it are one title: the section's space
+     goes above the eyebrow, and the eyebrow keeps its own small gap below. */
+  .forma-prose > .forma-eyebrow + :where(h2, h3) { margin-block-start: 0; }
+  .forma-prose > * + .forma-eyebrow:has(+ h2) { margin-block-start: var(--forma-space-8); }
+  .forma-prose > * + .forma-eyebrow:has(+ h3) { margin-block-start: var(--forma-space-7); }
   .forma-prose :where(p, li) { color: var(--forma-tone-text); }
   .forma-prose > :where(figure, pre, .forma-code) { margin-block: var(--forma-layout-block-space); }
 

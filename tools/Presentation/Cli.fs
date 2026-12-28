@@ -120,7 +120,7 @@ let trust (args: Args) : (Context * Diagnostic list) option =
                 [ finding "FORMA-P040" Error (origin policyPath) "" "presentation-policy/1#pins" (sprintf "The policy pins registry %s but the registry supplied is %s." policy.RegistrySha256 registry.Digest)
                       "Upgrade the policy pin together with the Forma release, in a reviewed change." ]
             else []
-        let ctx = { Registry = registry; Policy = policy; Today = DateTime.UtcNow.ToString "yyyy-MM-dd"; AssetRoot = one args "--asset-root" }
+        let ctx = { Registry = registry; Policy = policy; Today = DateTime.UtcNow.ToString "yyyy-MM-dd"; AssetRoot = one args "--asset-root"; PageFolder = None }
         Some(ctx, declared @ pin "--registry-sha256" registry.Digest "Registry" registryPath @ pin "--policy-sha256" policy.Digest "Policy" policyPath)
     | _ -> None
 
