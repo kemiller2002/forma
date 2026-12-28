@@ -37,8 +37,8 @@ test("the sectioned form compiles under the strict profile, verifies, and is wri
   // The form and its submit are the application's: an event, and a state the engine projects.
   assert.match(html, /<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="settings:save">/);
   assert.match(html, /<button type="submit" data-forma-variant="primary" data-bind-disabled="saving">Save changes<\/button>/);
-  assert.match(html, /<template data-if="refused"><div class="forma-alert" data-state="blocked" role="alert">/);
-  assert.match(html, /<template data-if="saved"><div class="forma-alert" data-state="ok" role="status">/);
+  assert.match(html, /<template data-if="refused"><div class="forma-alert" data-state="blocked" role="alert" tabindex="-1" data-focus-target="refused">/);
+  assert.match(html, /<template data-if="saved"><div class="forma-alert" data-state="ok" role="status" tabindex="-1" data-focus-target="saved">/);
 });
 
 test("a control comes from a composition, and a parameter takes only what the composition lists", () => {
