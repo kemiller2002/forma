@@ -1,0 +1,27 @@
+<form-sectioned title="Your garden plot" step="Step 2 of 3: the plot" required-note="Questions marked * need an answer." event="plot:next" lang="en" description="One step of several, whose questions open with the answers the application holds.">
+  <form-section id="which" heading="Which plot">
+    <form-field id="plot-name" event="plot:name" name="plot-name" label="Name of the plot" size="medium" value-from="plotName"></form-field>
+    <form-field id="plot-phone" event="plot:phone" name="plot-phone" label="Telephone" type="tel" size="medium" value-from="plotPhone"></form-field>
+    <form-field id="plot-start" event="plot:start" name="plot-start" label="First day" type="date" size="short" value-from="plotStart"></form-field>
+    <form-select id="plot-area" event="plot:area" name="plot-area" label="Side of the garden" size="medium" value-from="plotArea">
+      <option value="">Choose a side</option>
+      <option value="north">North</option>
+      <option value="south">South</option>
+    </form-select>
+    <form-select-list id="plot-neighbour" event="plot:neighbour" name="plot-neighbour" label="Next to" each="neighbours" key="id" value-from="id" label-from="words" chosen-from="chosen" prompt="Nobody in particular" size="medium"></form-select-list>
+  </form-section>
+  <form-section id="how" heading="How you work it">
+    <form-radio-group id="plot-tools" legend="Tools">
+      <form-radio id="plot-spade" event="plot:tools" name="plot-tools" value="spade" label="I borrow the shared ones" checked-from="plotSpade"></form-radio>
+      <form-radio id="plot-own" event="plot:tools" name="plot-tools" value="own" label="I bring my own" checked-from="plotOwn"></form-radio>
+    </form-radio-group>
+    <form-textarea id="plot-notes" event="plot:notes" name="plot-notes" label="What you will grow" rows="4" live value-from="plotNotes"></form-textarea>
+    <form-checkbox id="plot-news" event="plot:news" name="plot-news" value="yes" label="Send me the seed list" checked-from="plotNews"></form-checkbox>
+    <form-consent id="plot-rules" event="plot:rules" name="plot-rules" value="yes" label="I water in the evening" error="Tell us that you water in the evening." checked-from="plotRules"></form-consent>
+    <form-button event="plot:forget" label="Empty this step"></form-button>
+  </form-section>
+  <form-actions>
+    <form-submit label="Next"></form-submit>
+    <form-cancel href="archive.html" label="Back"></form-cancel>
+  </form-actions>
+</form-sectioned>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="One step of several, whose questions open with the answers the application holds.">
+<title>Your garden plot</title>
+<link rel="stylesheet" href="../../../../dist/all.css"><link rel="stylesheet" href="../../../../dist/brands/example-harbor.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1 tabindex="-1" data-focus-target="title">Your garden plot</h1><p class="forma-secondary-text">Step 2 of 3: the plot</p><p class="forma-secondary-text">Questions marked * need an answer.</p></header>
+
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="plot:next">
+
+  
+<section class="forma-stack" aria-labelledby="which"><h2 id="which">Which plot</h2>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="plot-name">Name of the plot</label><input id="plot-name" name="plot-name" data-event="plot:name" data-on="input" data-bind-value="plotName"></div>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="plot-phone">Telephone</label><input type="tel" id="plot-phone" name="plot-phone" data-event="plot:phone" data-on="input" data-bind-value="plotPhone"></div>
+
+    
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="plot-start">First day</label><input type="date" id="plot-start" name="plot-start" data-event="plot:start" data-on="input" data-bind-value="plotStart"></div>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="plot-area">Side of the garden</label><span class="forma-select"><select class="forma-select__input" id="plot-area" name="plot-area" data-event="plot:area" data-bind-value="plotArea">
+      <option value="">Choose a side</option>
+      <option value="north">North</option>
+      <option value="south">South</option>
+    </select><span class="forma-select__indicator" aria-hidden="true"></span></span></div>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="plot-neighbour">Next to</label><span class="forma-select"><select class="forma-select__input" id="plot-neighbour" name="plot-neighbour" data-event="plot:neighbour"><option value="">Nobody in particular</option><template data-each="neighbours" data-key="id"><option data-bind-value="id" data-bind-selected="chosen" data-text="words"></option></template></select><span class="forma-select__indicator" aria-hidden="true"></span></span></div>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="how"><h2 id="how">How you work it</h2>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="plot-tools" aria-labelledby="plot-tools-legend"><legend class="forma-choice-group__legend" id="plot-tools-legend">Tools</legend>
+      
+<label class="forma-choice"><input type="radio" id="plot-spade" name="plot-tools" data-event="plot:tools" data-bind-checked="plotSpade" value="spade" aria-labelledby="plot-spade-label"><span class="forma-choice__content"><strong id="plot-spade-label">I borrow the shared ones</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="plot-own" name="plot-tools" data-event="plot:tools" data-bind-checked="plotOwn" value="own" aria-labelledby="plot-own-label"><span class="forma-choice__content"><strong id="plot-own-label">I bring my own</strong></span></label>
+
+    </fieldset>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="plot-notes">What you will grow</label><textarea id="plot-notes" name="plot-notes" data-event="plot:notes" data-on="input" data-bind-value="plotNotes" rows="4"></textarea></div>
+
+    
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="plot-news" name="plot-news" data-event="plot:news" data-bind-checked="plotNews" value="yes" aria-labelledby="plot-news-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="plot-news-label">Send me the seed list</span></span></label>
+
+    
+<div class="forma-field"><label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="plot-rules" name="plot-rules" data-event="plot:rules" data-bind-checked="plotRules" value="yes" required aria-labelledby="plot-rules-label" aria-describedby="plot-rules-error"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="plot-rules-label">I water in the evening</span></span></label><p class="forma-validation-message forma-validation-message--when-invalid" id="plot-rules-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>Tell us that you water in the evening.</p></div>
+
+    
+<div class="forma-actions"><button type="button" data-event="plot:forget">Empty this step</button></div>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+    
+<button type="submit" data-forma-variant="primary">Next</button>
+
+    
+<a class="forma-button" href="archive.html">Back</a>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+<script type="module" src="../app/main.js"></script>
+</body>
+</html>

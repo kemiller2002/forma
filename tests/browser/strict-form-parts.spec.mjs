@@ -171,12 +171,16 @@ test("when it is done, what happened and what comes next take the form's place",
   await open(page);
   await complete(page);
   await book(page).click();
-  const done = page.getByRole("region", { name: "Your outing is booked" });
+  const done = page.getByRole("region", { name: "Thank you, Ida Holm" });
   await expect(done).toBeVisible();
   await expect(page.locator("form")).toBeHidden();
   await expect(done.getByRole("status")).toContainText("We have kept the seats");
+  // What was said for the questions goes with them; what the application has nothing for has no row and no step.
+  await expect(page.getByText("Questions marked *")).toBeHidden();
+  await expect(page.getByText("Before you begin")).toBeHidden();
+  await expect(done.getByRole("heading", { level: 3 })).toHaveText("What happens next");
+  await expect(done.getByRole("listitem")).toHaveText(["Bring the reference with you."]);
   await expect(done.locator("dt, dd")).toHaveText(["Reference", "OUT-2041", "Seats", "12"]);
-  await expect(done.getByRole("listitem")).toHaveCount(2);
   await expect(done.getByRole("link", { name: "Go to your settings" })).toBeVisible();
   await expect(done).toBeFocused();
   await accessible(page);

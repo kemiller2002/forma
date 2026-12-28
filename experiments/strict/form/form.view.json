@@ -1,5 +1,5 @@
 {
-  "doc": "The sectioned form fixture. Checked against the compiled pages by Forma (FORMA-P034) and by Limen's own view-contract tooling, and against app/engine.js in tests/browser/strict-form-limen.spec.mjs.",
+  "doc": "Shipped as an example. The sectioned form fixture. Checked against the compiled pages by Forma (FORMA-P034) and by Limen's own view-contract tooling, and against app/engine.js in tests/browser/strict-form-limen.spec.mjs.",
   "view": {
     "saving": "boolean",
     "refused": "boolean",
@@ -124,6 +124,25 @@
         "wrong": "boolean",
         "again": "boolean",
         "progress": "number"
+      }
+    },
+    "problemCount": "string",
+    "bookedHeading": "string",
+    "coachWords": "string",
+    "plotName": "string",
+    "plotPhone": "string",
+    "plotStart": "string",
+    "plotNotes": "string",
+    "plotArea": "string",
+    "plotSpade": "boolean",
+    "plotOwn": "boolean",
+    "plotNews": "boolean",
+    "plotRules": "boolean",
+    "neighbours": {
+      "list": {
+        "id": "string",
+        "words": "string",
+        "chosen": "boolean"
       }
     }
   },
@@ -271,6 +290,36 @@
     },
     "archive:remove-letter": {
       "item": "letters"
+    },
+    "trip:forget": {},
+    "plot:next": {},
+    "plot:forget": {},
+    "plot:name": {
+      "value": true
+    },
+    "plot:phone": {
+      "value": true
+    },
+    "plot:start": {
+      "value": true
+    },
+    "plot:notes": {
+      "value": true
+    },
+    "plot:area": {
+      "value": true
+    },
+    "plot:neighbour": {
+      "value": true
+    },
+    "plot:tools": {
+      "value": true
+    },
+    "plot:news": {
+      "value": true
+    },
+    "plot:rules": {
+      "value": true
     }
   }
 }

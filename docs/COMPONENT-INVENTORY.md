@@ -11,7 +11,7 @@ checker (`npm run catalog:check`) fails when a canonical pattern or a public
 - Rendered examples on the documentation site: **878** (each component: canonical Basic + scenario examples + mobile examples)
 - Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **311** live demos with **803** declared, outcome-tested actions (**218** of them use the documentation site's own demonstration script, which is not part of the package); **175** static specimens (rendered inert and labelled); **392** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
-- Requirement-defined components not yet implemented: **18**
+- Requirement-defined components not yet implemented: **23**
 
 ## How the inventory was established
 
@@ -37,7 +37,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Combobox | `<forma-combobox>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | generic only | select, search, text-field, command-palette |
 | Date and time field | `<forma-date-time-field>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | generic only | date-range, text-field, numeric-stepper |
 | Date range | `<forma-date-range>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | mobile.spec.mjs | date-time-field, range-entry, segmented-control |
-| File upload queue | `<forma-file-upload>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | generic only | status-lozenge, progress-bar, operation-status, composer |
+| File upload queue | `<forma-file-upload>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | strict-form-files.spec.mjs | status-lozenge, progress-bar, operation-status, composer |
 | Form | `<forma-form>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | design-contract.test.mjs, type-roles.spec.mjs | form-row, validation-message, validation-summary, button |
 | Numeric stepper | `<forma-numeric-stepper>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | generic only | slider, range-entry, text-field, allocation |
 | Range entry | `<forma-range-entry>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | generic only | date-range, numeric-stepper, slider |
@@ -46,7 +46,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Select | `<forma-select>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | physics-motion.spec.mjs, selection-alignment.spec.mjs, strict-form-limen.spec.mjs, strict-form.spec.mjs | combobox, choice-group, segmented-control, multi-choice |
 | Slider | `<forma-slider>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | core-controls-motion.spec.mjs | numeric-stepper, range-entry, ordinal-scale, allocation |
 | Switch | `<forma-switch>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | core-controls-motion.spec.mjs, physics-motion.spec.mjs, progressive-motion.spec.mjs, selection-alignment.spec.mjs, switch.spec.mjs, value-change-motion.spec.mjs | checkbox, binary-choice, segmented-control, multi-choice |
-| Text field | `<forma-text-field>` | Form inputs | implemented | complete | 5 | 1 | yes | yes | yes | pattern-contrast.spec.mjs, strict-form-modes.spec.mjs, strict-form.spec.mjs, type-roles.spec.mjs | textarea, date-time-field, numeric-stepper, search, validation-message |
+| Text field | `<forma-text-field>` | Form inputs | implemented | complete | 5 | 1 | yes | yes | yes | pattern-contrast.spec.mjs, strict-form-files.spec.mjs, strict-form-modes.spec.mjs, strict-form.spec.mjs, type-roles.spec.mjs | textarea, date-time-field, numeric-stepper, search, validation-message |
 | Textarea | `<forma-textarea>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | generic only | text-field, composer, validation-message |
 | Chip | `<forma-chip>` | Selection and choice | implemented | complete | 4 | 1 | yes | yes | yes | p0-components-css.test.mjs, p0-components.spec.mjs | badge, status-lozenge, active-filter-summary, multi-choice |
 | Choice group | `<forma-choice-group>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | assessment-motion.spec.mjs, selection-alignment.spec.mjs, strict-form-modes.spec.mjs, strict-form.spec.mjs | multi-choice, image-choice, segmented-control, ordinal-scale, binary-choice |
@@ -95,7 +95,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Spinner | `<forma-spinner>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | ais-001.spec.mjs, loading-progress.spec.mjs | progress-bar, skeleton, operation-status |
 | Start-up screen | `<forma-startup>` | Feedback and status | implemented | complete | 5 | 1 | yes | yes | yes | ais-001.spec.mjs | app-identity, spinner, fault-blocking, skeleton |
 | State survivability | `<forma-state-survivability>` | Feedback and status | implemented | complete | 3 | 1 | yes | yes | yes | visual-engineering-semantics.spec.mjs | operation-status, status-lozenge, freshness, security-state-matrix |
-| Status lozenge | `<forma-status-lozenge>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | application-ui.spec.mjs, color-contract.spec.mjs, editor-controls.spec.mjs, forced-colors-projection.spec.mjs, layout-reliability.spec.mjs, value-change-motion.spec.mjs | badge, operation-status, state-survivability, diagnostic-status |
+| Status lozenge | `<forma-status-lozenge>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | application-ui.spec.mjs, color-contract.spec.mjs, editor-controls.spec.mjs, forced-colors-projection.spec.mjs, layout-reliability.spec.mjs, strict-form-files.spec.mjs, value-change-motion.spec.mjs | badge, operation-status, state-survivability, diagnostic-status |
 | Task list | `<forma-task-list>` | Feedback and status | implemented | complete | 3 | 1 | yes | yes | yes | application-ui.spec.mjs | work-queue, readiness-checklist, alert, status-lozenge |
 | Toast | `<forma-toast>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | generic only | alert, popover, fault-notification, dialog |
 | Validation message | `<forma-validation-message>` | Feedback and status | implemented | complete | 4 | 1 | yes | yes | yes | generic only | validation-summary, text-field, question, alert |
@@ -255,7 +255,12 @@ These appear in requirements but have no markup contract yet, so they have no ca
 | Multiselect | Selection and choice | P1 | requirements/COMPONENT-CATALOG.md §2 Multiselect (.forma-multiselect) | — |
 | Date picker and time picker | Form inputs | P1 | requirements/COMPONENT-CATALOG.md §2 Date picker, Time and date-time | date-time-field and date-range use native inputs and pickers. |
 | Side navigation compact rail and responsive drawer | Navigation | P1 | requirements/COMPONENT-CATALOG.md §4 Side navigation (.forma-side-nav) | side-nav covers groups, nesting, current location and unavailable destinations. An icon-only rail and a drawer mode are not built; navigation-shell folds the whole navigation at narrow widths. |
-| File upload in a strict form | Form inputs | P1 | FCR-004 held-out forms, 2026-12-28 (two of three asked for files) | forma-file-upload is the browser's own control for a page that posts its form. compositions/form-sectioned.forma has no composition for it. A file does not travel with a field's event: the composition must be made for, and tested with, Limen's files and transfer capabilities (0.9.1: data-files-input, opaque file ids). |
+| Strict form: a section shown only sometimes | Form inputs | P1 | FCR-004 held-out forms, round 2, 2026-12-28 | form-when holds questions inside a section. LAY-FORM-SECTIONED puts every template of the form before the first section, so a section with its heading cannot be conditional yet. |
+| Strict form: a date in three parts | Form inputs | P1 | FCR-004 held-out forms, round 2, 2026-12-28 | Day, month and year as one group with one answer, one error and one summary item. A text field with a written pattern is the present way. |
+| Strict form: a unit or currency mark beside a field | Form inputs | P1 | FCR-004 held-out forms, round 2, 2026-12-28 | The label or the description names the unit today. |
+| Strict form: marking optional questions instead of required ones | Form inputs | P1 | FCR-004 held-out forms, round 2, 2026-12-28 | Needs a word from the author on each optional question and a rule that no question is left unmarked. A checkbox group cannot carry the required mark either: its role takes no aria-required. |
+| Strict form: a link inside a sentence | Form inputs | P1 | FCR-004 held-out forms, round 2, 2026-12-28 | Notes, descriptions and consents are plain text; form-link stands on a line of its own. |
+| Strict form: a message for work in progress | Form inputs | P1 | FCR-004 held-out forms, round 2, 2026-12-28 | form-message has the tones ok, attention, blocked, unknown and none; a running state is words only. |
 | Toolbar: roving focus and overflow | Actions | P1 | requirements/COMPONENT-CATALOG.md §4 Toolbar (.forma-toolbar) | toolbar is the wrapping row, groups, title and separators with native tab order. Arrow-key roving focus and collapse into an overflow menu need application behavior and are not provided. |
 | Context menu | Overlays and disclosure | P1 | requirements/COMPONENT-CATALOG.md §5 Context menu (.forma-context-menu) | — |
 | Drawer / sheet (nonmodal, bottom) | Overlays and disclosure | P1 | requirements/COMPONENT-CATALOG.md §5 Drawer / sheet | flyout is the modal left/right baseline. |

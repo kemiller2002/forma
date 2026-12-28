@@ -84,6 +84,11 @@
     "tools/Presentation/cli.mjs",
     "contracts/layouts",
     "docs/STRICT-PROFILE.md",
+    "experiments/strict/form/source",
+    "experiments/strict/form/app",
+    "experiments/strict/form/form.view.json",
+    "experiments/strict/form/policy.json",
+    "catalog/planned.json",
     "docs/LAYOUT-CONTRACTS.md"
   ],
   "scripts": {

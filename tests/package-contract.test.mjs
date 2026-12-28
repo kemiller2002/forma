@@ -156,6 +156,16 @@ test("the package carries the presentation tool, its registry, the layout contra
   assert.ok(fs.existsSync("compositions/form-sectioned.forma"));
 });
 
+test("every file the strict profile's guide names is in the package, or is a link to the repository", () => {
+  const files = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { encoding: "utf8" }))[0].files.map(file => file.path);
+  const guide = fs.readFileSync("docs/STRICT-PROFILE.md", "utf8");
+  const named = [...guide.replace(/\[[^\]]*\]\(https:[^)]*\)/g, "").matchAll(/`((?:compositions|contracts|catalog|dist\/presentation|docs|examples|experiments|patterns|tests|tools)\/[^`\s*]+)`/g)].map(match => match[1]);
+  const linked = [...guide.matchAll(/github\.com\/kemiller2002\/forma\/blob\/main\/([^)]+)\)/g)].map(match => match[1]);
+  assert.ok(named.length > 5);
+  assert.deepEqual(named.filter(name => !files.some(file => file === name || file.startsWith(`${name.replace(/\/$/, "")}/`))), []);
+  assert.deepEqual(linked.filter(name => !fs.existsSync(name)), []);
+});
+
 test("package version is the newest documented release and its notes are final", () => {
   const { version } = JSON.parse(fs.readFileSync("package.json", "utf8"));
   const changelog = releaseHeadings("CHANGELOG.md");

@@ -5,7 +5,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["index", "saved", "request", "visit", "trip", "archive"];
+const PAGES = ["index", "saved", "request", "visit", "trip", "archive", "plot"];
 const WIDTHS = [320, 390, 768, 1280, 1440];
 const url = name => `/experiments/strict/form/out/${name}.html`;
 
@@ -24,9 +24,10 @@ const geometry = () => {
     root: box(root),
     // FS-R1: the label a control is named by, where it sits, and the control it sits by.
     fields: [...root.querySelectorAll("input:not([type=checkbox], [type=radio]), select, textarea")].map(control => {
+      // A file question has the question above and the words of its button around it.
       const label = control.labels[0];
       const words = label.querySelector(".forma-field__label") ?? label;
-      return { id: control.id, named: control.labels.length, label: box(words), control: box(control), paired: control.closest(".forma-form-row") !== null, visible: words.getBoundingClientRect().height > 0 };
+      return { id: control.id, named: control.type === "file" ? control.labels.length - 1 : control.labels.length, label: box(words), control: box(control), paired: control.closest(".forma-form-row") !== null, visible: words.getBoundingClientRect().height > 0 };
     }),
     checks: [...root.querySelectorAll("input[type=checkbox], input[type=radio]")].map(control => ({ id: control.id, named: control.labels.length, row: box(control.labels[0]), spill: control.labels[0].scrollWidth - control.labels[0].clientWidth })),
     groups: [...root.querySelectorAll("fieldset.forma-choice-group")].map(group => ({ id: group.id, legend: box(group.querySelector("legend")), indent: (range => { range.selectNodeContents(group.querySelector("legend")); const [words, row] = [range.getClientRects()[0], group.querySelector("label").getBoundingClientRect()]; return document.dir === "rtl" ? row.right - words.right : words.left - row.left; })(document.createRange()), rows: [...group.querySelectorAll("label")].map(box) })),

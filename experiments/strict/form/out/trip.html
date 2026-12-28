@@ -11,7 +11,7 @@
 <main>
 <div class="forma-container">
 <div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
-<header><h1>Plan a class outing</h1><p>Tell us who is coming and how you will travel.</p><p class="forma-secondary-text">Questions marked * need an answer before we can book.</p><div class="forma-stack forma-form-lead">
+<header><h1 tabindex="-1" data-focus-target="title">Plan a class outing</h1><p data-bind-hidden="booked">Tell us who is coming and how you will travel.</p><p class="forma-secondary-text" data-bind-hidden="booked">Questions marked * need an answer before we can book.</p><div class="forma-stack forma-form-lead" data-bind-hidden="booked">
 <div class="forma-alert" data-state="unknown"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p><strong>Before you begin</strong></p><p>Have these to hand:</p>
     
 <ul class="forma-form-list">
@@ -29,7 +29,7 @@
   </div></div>
 </div></header>
 <template data-if="booked">
-<section class="forma-stack" id="booked-region" tabindex="-1" data-focus-target="booked" aria-labelledby="booked"><div role="status"><h2 id="booked">Your outing is booked</h2><p data-text="bookedText"></p></div>
+<section class="forma-stack" id="booked-region" tabindex="-1" data-focus-target="booked" aria-labelledby="booked"><div role="status"><h2 id="booked" data-text="bookedHeading">Your outing is booked</h2><p data-text="bookedText"></p></div>
     
 <dl class="forma-key-value-list">
       
@@ -38,17 +38,23 @@
       
 <div><dt>Seats</dt><dd data-text="seats"></dd></div>
 
+      
+<template data-if="byCoach"><div><dt>Coach</dt><dd data-text="coachWords"></dd></div></template>
+
     </dl>
 
     
-<ul class="forma-form-list">
+<h3>What happens next</h3>
+
+    
+<ol class="forma-form-list">
       
-<li>We send the coach times two days before.</li>
+<template data-if="byCoach"><li>We send the coach times two days before.</li></template>
 
       
 <li>Bring the reference with you.</li>
 
-    </ul>
+    </ol>
 
     
 <p><a class="forma-form-link" href="index.html">Go to your settings</a></p>
@@ -60,7 +66,7 @@
   
   
   
-<template data-if="tripRefused"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="trip-problems" aria-labelledby="trip-problems"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="trip-problems">Some answers need another look</h2><ul class="forma-validation-summary__list">
+<template data-if="tripRefused"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="trip-problems" aria-labelledby="trip-problems"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="trip-problems" data-text="problemCount">Some answers need another look</h2><p>Each line leads to its question.</p><ul class="forma-validation-summary__list">
     
 <template data-if="teacherRefused"><li><a href="#teacher"><span data-text="teacherMessage"></span></a></li></template>
 
@@ -191,10 +197,13 @@
   
 <div class="forma-actions">
     
-<template data-if="kept"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>Your answers are kept for a week.</p><p data-text="keptText"></p></div></div></template>
+<template data-if="kept"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p><strong>Kept for later</strong></p><p>Your answers are kept for a week.</p><p data-text="keptText"></p><p><button type="button" data-event="trip:forget">Forget them</button></p></div></div></template>
 
     
-<button type="submit" data-forma-variant="primary" data-bind-disabled="sending" data-text="sendWords">Book the outing</button>
+<template data-if="closed"><div class="forma-alert" data-state="attention" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>Bookings are closed, so this cannot be sent.</p></div></div></template>
+
+    
+<button type="submit" data-forma-variant="primary" data-bind-disabled="sending" data-bind-hidden="closed" data-text="sendWords">Book the outing</button>
 
     
 <button type="button" data-event="trip:keep" data-bind-disabled="sending">Keep for later</button>

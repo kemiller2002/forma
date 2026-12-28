@@ -90,6 +90,7 @@
   /* A form in sections. A label is nearer its own control than the question above it, and a section further
      still from the one before. */
   .forma-form:has(> section.forma-stack) { gap: var(--forma-form-gap, var(--forma-primitive-spacing-6, 2rem)); }
+  .forma-form > section.forma-stack:not(:first-child), .forma-form > template + section.forma-stack { padding-block-start: var(--forma-primitive-spacing-3, 0.75rem); }
   .forma-form > section.forma-stack { --forma-stack-space: var(--forma-form-question-gap, var(--forma-primitive-spacing-5, 1.5rem)); }
 
   /* Long compound words break at a syllable and not at any letter, where the browser can tell a long word from
@@ -107,7 +108,7 @@
 
   /* What is said before the first question, under the form's title. */
   .forma-form-lead { margin-block-start: var(--forma-primitive-spacing-4, 1rem); }
-  .forma-form-link { display: inline-flex; align-items: center; min-block-size: 1.5rem; max-inline-size: 100%; }
+  .forma-form-link { display: inline-flex; align-items: center; min-block-size: 2.75rem; max-inline-size: 100%; }
   .forma-form-list { margin: 0; padding-inline-start: 1.25rem; }
   .forma-form-list > li + li { margin-block-start: var(--forma-primitive-spacing-1, 0.25rem); }
 

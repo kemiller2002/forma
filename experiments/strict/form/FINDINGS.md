@@ -166,3 +166,13 @@ Two authors of FCR-004's held-out forms could not say conditional questions, rep
 | Two conditional parts on one state were not compared with each other | FORMA-P029, P039 and P050 compare what is on the page together, and leave exclusive branches alone |
 
 Not covered: a file upload, a character limit the browser enforces, a description on a question in a row, and hyphenation, which was not checked in a browser.
+
+## Files, and answers put back (2026-12-28)
+
+| Found | Done |
+|---|---|
+| The capability packs of Limen 0.9.1 carry a file honestly: it is chosen in the browser's control, named to the engine by an opaque id, and sent by that id with progress | `form-files`; `source/archive.forma` with a real server in three browsers (`tests/browser/strict-form-files.spec.mjs`) |
+| The browser's control goes on naming a file that the application refused or removed, and will not report the same file twice | The engine projects an empty text to its value at every answer. FORMA-P056 asks for it on a strict page |
+| No ordinary question could show an answer the application holds, so a step gone back to opened empty | `value-from`, `checked-from`, `chosen-from`; `source/plot.forma` (`tests/browser/strict-form-answers.spec.mjs`) |
+| A bound field that reports only when it is left is written over while someone types | FORMA-P057 |
+| A half-typed date holds the form although nobody asked for it | Not solved: Limen asks the browser about the whole form. Documented; a text field is the way round |

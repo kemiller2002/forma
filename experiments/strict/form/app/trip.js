@@ -35,6 +35,7 @@ const inGroup = (state, id, change) => ({ ...state, groups: state.groups.map(ite
 const steps = {
   "trip:send": state => ({ ...state, checked: true, outcome: any(problems(state)) ? "refused" : state.asked.slow ? "sending" : state.asked.refuse || "booked" }),
   "trip:keep": state => ({ ...state, checked: false, outcome: "kept" }),
+  "trip:forget": state => ({ ...state, outcome: "" }),
   "trip:days-again": state => ({ ...state, days: LATER, answers: { ...state.answers, "trip:day": "" } }),
   "trip:group-add": state => ({ ...state, groups: [...state.groups, group(`g${state.next}`)], next: state.next + 1, groupNews: `Group ${state.groups.length + 1} added.` }),
   "trip:group-remove": (state, { key }) => ({ ...state, groups: state.groups.filter(({ id }) => id !== key), groupNews: `${title(state.groups, key)} removed.` }),
@@ -51,9 +52,11 @@ export const project = state => {
   const { answers, groups, outcome } = state;
   const wrong = state.checked && outcome === "refused" ? problems(state) : { teacher: "", day: "", stop: "", walk: "", seats: "", rules: "", counts: {} };
   const said = name => ({ [`${name}Refused`]: wrong[name] !== "", [`${name}Message`]: wrong[name] });
+  const wrongs = [...Object.entries(wrong).filter(([name]) => name !== "counts").map(([, words]) => words), ...Object.values(wrong.counts)].filter(Boolean).length;
   const typed = (answers["trip:remarks"] ?? "").length;
   return {
     sending: outcome === "sending", sendWords: outcome === "sending" ? "Booking…" : "Book the outing",
+    problemCount: `${wrongs} ${wrongs === 1 ? "answer needs" : "answers need"} another look`, bookedHeading: `Thank you, ${(answers["trip:teacher"] ?? "").trim()}`, coachWords: STOPS.find(({ id }) => id === answers["trip:stop"])?.words ?? "",
     booked: outcome === "booked", bookedText: "We have kept the seats for your class.", reference: "OUT-2041", seats: String(seats(groups)),
     tripRefused: outcome === "refused", full: outcome === "full", fullText: "Someone else took the last coach.",
     closed: outcome === "closed", closedText: "We open again in August.", broken: outcome === "broken", brokenText: "Nothing was booked. Try again in a few minutes.",

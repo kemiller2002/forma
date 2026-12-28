@@ -109,6 +109,24 @@ test("a hand-written form is warned of a file its events cannot carry, and a pla
   assert.deepEqual(check('<form data-event="a"><label>F<input type="file" name="f"></label></form>'), ["warning FORMA-P056"]);
 });
 
+const PLOT = read("experiments/strict/form/source/plot.forma");
+const plot = change => ({ ...bound, source: change(PLOT) });
+test("every kind of question can show an answer the application holds, and none is written over while someone types", () => {
+  const built = compile(plot(text => text));
+  assert.equal(built.code, 0, built.text);
+  const html = readFileSync(path.join(built.dir, "out/index.html"), "utf8");
+  const tag = id => html.match(new RegExp(`<(?:input|textarea|select)[^>]* id="${id}"[^>]*>`))[0];
+  assert.deepEqual(["plot-name", "plot-start", "plot-notes"].filter(id => !/data-on="input"/.test(tag(id)) || !/data-bind-value=/.test(tag(id))), []);
+  assert.deepEqual(["plot-own", "plot-news", "plot-rules"].filter(id => !/data-bind-checked=/.test(tag(id))), []);
+  // A question with nothing to bring back is written as before.
+  assert.doesNotMatch(html.match(/<input[^>]* id="plot-name"[^>]*>/)[0], /maxlength| value=/);
+  assert.deepEqual(refused([
+    ["a text area that reports only when it is left", "FORMA-P057", /can be overwritten/, plot(replace(" live value-from", " value-from"))],
+    ["a stored answer the application does not project", "FORMA-P034", /'plotColour'/, plot(replace('value-from="plotName"', 'value-from="plotColour"'))],
+    ["a choice of a list told by a key of the page", "FORMA-P037", /'plotOwn'/, plot(replace('chosen-from="chosen"', 'chosen-from="plotOwn"'))]
+  ]), []);
+});
+
 // Three authors were sent to `find` and `describe`; without --registry both printed the usage text and nothing else.
 const tool = (...args) => spawnSync("dotnet", [dll, ...args], { encoding: "utf8", cwd: os.tmpdir() });
 test("find and describe work with no registry named, and say what a strict page can have", () => {

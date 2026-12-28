@@ -379,6 +379,15 @@ let private limits (judge: Judge) (all: Element list) =
           elif control.Tag = "input" && not (List.contains (kind control) [ ""; "text"; "search"; "tel"; "url"; "email"; "password" ]) then
               refuse (sprintf "A field of type '%s' has no length, so a browser ignores its limit." (kind control)) "Leave the limit out, or use type=\"text\"." ]
 
+/// FORMA-P057, on a strict page. Limen writes a bound value at every answer of the engine. A field that reports only
+/// when it is left is written over with what the engine knew before, under the hands of whoever is typing.
+let private overwritten (judge: Judge) (all: Element list) =
+    if not judge.Strict then []
+    else
+        all
+        |> List.filter (fun e -> has "data-bind-value" e && has "data-event" e && attr "data-on" e <> Some "input" && (e.Tag = "textarea" || (isControl e && e.Tag = "input" && not (isTick e) && kind e <> "file")))
+        |> List.map (fun e -> report judge "FORMA-P057" Error "limen/bindings#form" e "The application writes this field and hears of it only when it is left, so what is being typed can be overwritten." "Report at every key: data-on=\"input\" (on a form-textarea, `live`).")
+
 let findings (segment: Element -> string) (strict: bool) (all: Element list) : Diagnostic list =
     let judge = { Segment = segment; Strict = strict }
-    [ answers; events; questions; messages; outcomes; summaries; takenNames; sections; direction; codes; files; limits ] |> List.collect (fun rule -> rule judge all)
+    [ answers; events; questions; messages; outcomes; summaries; takenNames; sections; direction; codes; files; limits; overwritten ] |> List.collect (fun rule -> rule judge all)

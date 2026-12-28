@@ -6,6 +6,7 @@ import { filesCapability } from "../../../../node_modules/@echelon-foundry/limen
 import { transferCapability } from "../../../../node_modules/@echelon-foundry/limen/dist/capabilities/transfer/index.js";
 import { createTransport } from "./engine.js";
 import * as trip from "./trip.js";
+import * as plot from "./plot.js";
 import * as archive from "./archive.js";
 
 // trip.html and archive.html have engines of their own; their address may ask for a state to show.
@@ -14,7 +15,9 @@ const engine = location.pathname.endsWith("/trip.html")
   ? { ...trip, initial: { ...trip.initial, asked: { refuse: asked.get("refuse") ?? "", days: asked.get("days") ?? "", slow: asked.has("slow") } } }
   : location.pathname.endsWith("/archive.html")
     ? { ...archive, initial: { ...archive.initial, address: asked.get("to") ?? "/nowhere" } }
-    : undefined;
+    : location.pathname.endsWith("/plot.html")
+      ? { ...plot, initial: asked.has("saved") ? plot.saved : plot.initial }
+      : undefined;
 // The transfer pack sends a file by the id the files pack gave it, so it is handed that pack.
 const files = filesCapability();
 
