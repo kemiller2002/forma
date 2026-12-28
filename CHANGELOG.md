@@ -7,6 +7,21 @@ published as GitHub release tarballs
 and to npm. Earlier releases are described in `docs/CONSUMING-FORMA.md` and
 `HANDOFF.md`.
 
+## 2.2.1
+
+Fixes to the workflow editor, the conformance helpers and the site CSS action. No class, attribute, token or style changes. In this package only the documentation changes.
+
+- **`@echelon-foundry/forma-workflow` 2.1.1**
+  - Fixed: a half-filled form, the cursor and open sections were lost when the editor refused an entry, zoomed or took an update from the host.
+  - Fixed: moving the editor on the page lost the document and the undo history. Taking it out and putting it back now keeps the edited document, without its history.
+  - Fixed: an instance id with unsafe characters is now replaced, and two editors given the same id no longer share a document.
+- **`@echelon-foundry/forma-conformance` 0.4.0**
+  - **The overflow check can fail where it passed before.** A page that answers with an HTTP error, or that shows nothing, is now `UNKNOWN`, not a pass. Pass `{ errorPage: true }` to `measureOverflow` or `expectNoOverflow` to test a site's own error page.
+- **The `check-site-css` action**
+  - **It may report `PALETTE-COPY` for the first time.** Its default named a file that Forma no longer ships, so copied palette values were not found. It now reads `assets/forma/forma-marketing.css` and fails if that file is missing. An empty `forma` input skips the palette check.
+
+In the Forma repository, `render-check` fails on a page or style sheet that does not load and on a page that shows nothing, and the design validator refuses a `rows` value that is not a whole number from 2 to 20.
+
 ## 2.2.0
 
 What the Forma Studio editor and HelixNote pilots found missing (FCR-003, FCR-002). Additive: no class, attribute or token is removed or renamed.

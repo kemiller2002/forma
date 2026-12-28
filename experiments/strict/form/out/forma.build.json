@@ -2,9 +2,9 @@
   "schema": "forma.build-manifest/1",
   "profile": "forma-strict-source/1",
   "compiler": "0.1.0",
-  "forma": "2.2.0",
-  "registrySha256": "c19b1ca47d50e406fcbfe289058cf4413a48a1ba302ca6b61cc27da019d2d715",
-  "policySha256": "484e85893ff5828c46268428ec397e8c78cb0e5bdad2173620e7867d947e7f2e",
+  "forma": "2.2.1",
+  "registrySha256": "0ba2a3b30262806e462184de8a94b0986d7ae42afb7ef6ba2457f02166b6cf28",
+  "policySha256": "b2f4635630ccc82fe345d2df239e5343d9a152f25372178de8f2507c851c84c1",
   "libraries": [
     {
       "path": "../../../compositions/form-sectioned.forma",

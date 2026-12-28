@@ -410,7 +410,7 @@ Run these checks in CI:
   The palette check compares against `assets/forma/forma-marketing.css`. Set the
   action's `forma` input if the file is installed elsewhere; the check fails if
   the file does not exist. An empty `forma` input skips the palette check, with a
-  notice in the log. In releases 1.0.0 to 2.1.1 the action's default named
+  notice in the log. In releases 1.0.0 to 2.2.0 the action's default named
   a file that Forma no longer ships, so copied palette values were not reported
   unless `forma` was set. After upgrading, a site may see `PALETTE-COPY`
   findings for the first time.

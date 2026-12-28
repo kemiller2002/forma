@@ -419,6 +419,14 @@ It exits 1 on any error. The installed package is the source of truth: its token
 
 Application-owned properties such as `--causa-*` are never reported. Keep `forma-color` for color-role pairing rules; the two validators agree on the color namespace.
 
+## 2.2.1
+
+Nothing to change in pages. Check these when upgrading:
+
+- A build that pins the presentation registry's SHA-256 needs the new one.
+- With `@echelon-foundry/forma-conformance` 0.4.0, a test of a page that answers with an HTTP error needs `{ errorPage: true }`.
+- The `check-site-css` action fails if `assets/forma/forma-marketing.css` does not exist. Set its `forma` input to where the file is, or to an empty string to skip the palette check. It may report `PALETTE-COPY` for the first time.
+
 ## 2.2.0
 
 Additive. Check these when upgrading:
