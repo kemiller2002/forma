@@ -151,3 +151,18 @@ for (const theme of ["light", "dark"]) for (const width of [390, 1280]) {
     expect(violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)])).toEqual([]);
   });
 }
+
+test("a folding arrow points down or up in either direction, never sideways", async ({ page }) => {
+  await open(page, { width: 390 });
+  const drawn = await page.evaluate(() => {
+    document.querySelector("main").insertAdjacentHTML("beforeend", '<header class="forma-site-header" data-forma-nav="disclosure"><nav class="forma-site-nav" aria-label="Site"><details class="forma-site-nav__disclosure" id="site"><summary class="forma-site-nav__toggle">Menu</summary></details></nav></header>');
+    return ["ltr", "rtl"].map(dir => {
+      document.documentElement.dir = dir;
+      return ["#toggle", "#fold > summary", "#site > summary"].map(selector => {
+        const { borderLeftWidth, borderRightWidth, borderBottomWidth } = getComputedStyle(document.querySelector(selector), "::after");
+        return [borderLeftWidth === "0px", borderRightWidth !== "0px", borderBottomWidth !== "0px"];
+      });
+    });
+  });
+  expect(drawn).toEqual(Array(2).fill(Array(3).fill([true, true, true])));
+});

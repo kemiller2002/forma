@@ -4,6 +4,7 @@
 /// built only from compositions, has none.
 module Forma.Presentation.FormAnswers
 
+open System.Linq
 open Forma.Presentation.Html
 open Forma.Presentation.Diagnostics
 
@@ -37,6 +38,20 @@ let rec private settled (where: string) (el: Element) : (string * Element) list 
             let inside = if child.Tag = "template" then sprintf "%s/%d" where index else where
             (inside, child) :: settled inside child)
 
+/// Each box and radio with the question it answers: the nearest radiogroup, else the innermost group. A
+/// radiogroup divided into smaller groups ("Popular", "Other") is one question.
+let rec private owned (owner: Element option) (el: Element) : (Element * Element option) list =
+    childElements el
+    |> List.collect (fun child ->
+        let whole (e: Element) = attr "role" e = Some "radiogroup"
+        let owner = if whole child || (isGroup child && not (owner |> Option.exists whole)) then Some child else owner
+        (if isTick child then [ child, owner ] else []) @ owned owner child)
+
+/// The questions of a form that are asked in a group, each with the conditional it stands in and its choices.
+let private questionGroups (form: Element) =
+    let choices = owned None form |> List.choose (fun (tick, owner) -> owner |> Option.map (fun o -> o, tick)) |> List.toSeq |> fun pairs -> pairs.ToLookup(fst, snd, HashIdentity.Reference)
+    settled "" form |> List.filter (snd >> isGroup) |> List.map (fun (where, group) -> where, group, List.ofSeq choices.[group]) |> List.filter (fun (_, _, inside) -> not inside.IsEmpty)
+
 /// FORMA-P029, across groups. A browser lets one radio of each name in a form be chosen, so a name used by two
 /// questions makes the second answer clear the first. And of two radios marked as chosen, the last one is.
 let private answers (judge: Judge) (all: Element list) =
@@ -46,9 +61,8 @@ let private answers (judge: Judge) (all: Element list) =
         all
         |> List.filter (fun e -> e.Tag = "form")
         |> List.collect (fun form ->
-            settled "" form
-            |> List.filter (fun (_, e) -> isGroup e && not (descendants e |> List.exists isGroup))
-            |> List.collect (fun (where, group) -> descendants group |> List.filter (fun r -> isRadio r && not (has "data-bind-name" r)) |> List.choose (attr "name") |> List.distinct |> List.map (fun name -> (where, name), group))
+            questionGroups form
+            |> List.collect (fun (where, group, inside) -> inside |> List.filter (fun r -> isRadio r && not (has "data-bind-name" r)) |> List.choose (attr "name") |> List.distinct |> List.map (fun name -> (where, name), group))
             |> repeated fst
             |> List.map (fun ((_, name), uses) ->
                 refuse (snd uses.[1]) (sprintf "Two questions of this form name their radios '%s', so answering one clears the other." name) "Give each question's radios a name of their own."))
@@ -89,12 +103,12 @@ let private events (judge: Judge) (all: Element list) =
             |> List.map (fun ((_, name, value), same) -> refuse (snd same.[1]) (sprintf "Two boxes named '%s' have the value '%s', so what was ticked cannot be told from the answer." (Option.defaultValue "" name) value) "Give each box its own value.")
         // One name, or one event, in two groups of choices: the engine hears both questions as one.
         let mixed =
-            let groups = within |> List.filter (fun (_, e) -> isGroup e && not (descendants e |> List.exists isGroup))
-            let grouped = groups |> List.map (fun (where, group) -> where, group, descendants group)
+            let grouped = questionGroups form
             // A box or radio outside every group is a question of its own. By hand, boxes may be grouped in a
             // way this cannot see, so there only a group's own name is compared. Boxes that stand alone may share an
             // event: their values tell them apart, or the rule above refuses them.
-            let alone = within |> List.filter (fun (_, c) -> isTick c && not (grouped |> List.exists (fun (_, _, inside) -> inside |> List.exists (fun d -> obj.ReferenceEquals(d, c))))) |> List.map (fun (where, c) -> where, c, [ c ])
+            let inGroups = System.Collections.Generic.HashSet(owned None form |> List.filter (snd >> Option.isSome) |> List.map fst, HashIdentity.Reference)
+            let alone = within |> List.filter (fun (_, c) -> isTick c && not (inGroups.Contains c)) |> List.map (fun (where, c) -> where, c, [ c ])
             let uses (compared: Element list -> bool) (pick: Element -> string option) (wanted: Element -> bool) =
                 grouped @ alone
                 |> List.collect (fun (where, question, inside) -> inside |> List.filter (fun c -> wanted c && not (has "data-key" c)) |> List.choose pick |> List.distinct |> List.map (fun used -> (where, used), question))
@@ -115,9 +129,10 @@ let private events (judge: Judge) (all: Element list) =
                 |> List.map (snd >> List.choose (attr "data-event") >> List.distinct)
                 |> List.filter (fun sent -> sent.Length > 1)
                 |> List.map (fun sent -> refuse group (sprintf "The radios of one question send different events (%s), so the engine hears its answers as answers to different questions." (quoted sent)) "Give every radio of the question the same event."))
+        // A button that closes a dialog, or belongs to another form, does not send this one.
         let submits =
             within
-            |> List.filter (fun (_, b) -> not (has "data-event" b) && ((b.Tag = "button" && List.contains (kind b) [ ""; "submit" ]) || (b.Tag = "input" && kind b = "submit")))
+            |> List.filter (fun (_, b) -> not (has "data-event" b || has "form" b || (attr "formmethod" b |> Option.exists (fun m -> m.ToLowerInvariant() = "dialog"))) && ((b.Tag = "button" && List.contains (kind b) [ ""; "submit" ]) || (b.Tag = "input" && kind b = "submit")))
             |> repeated (fun (where, b) -> where, attr "name" b |> Option.defaultValue "")
             |> List.map (fun (_, both) -> refuse (snd both.[1]) "Two buttons submit this form and nothing says which was pressed." "Give each a name; Limen sends the name of the button that was pressed.")
         submitsAlone @ told @ alike @ mixed @ changed @ submits
@@ -278,8 +293,10 @@ let private sections (judge: Judge) (all: Element list) =
 /// FORMA-P054: a language written from right to left on a page laid out from left to right.
 let private direction (judge: Judge) (all: Element list) =
     let rightToLeft = set [ "ar"; "he"; "fa"; "ur"; "yi"; "ps"; "dv"; "sd"; "ug"; "ckb" ]
+    // The direction may stand on the body instead: then only the title, which nobody sees laid out, is without it.
+    let directed (e: Element) = has "dir" e || has "data-bind-dir" e
     all
-    |> List.filter (fun e -> e.Tag = "html" && not (has "dir" e || has "data-bind-dir" e))
+    |> List.filter (fun e -> e.Tag = "html" && not (directed e || childElements e |> List.exists (fun c -> c.Tag = "body" && directed c)))
     |> List.filter (attr "lang" >> Option.exists (fun lang -> let parts = lang.ToLowerInvariant().Split '-' in rightToLeft.Contains parts.[0] && not (Array.contains "latn" parts)))
     |> List.map (fun e -> report judge "FORMA-P054" (graded judge) obligations e (sprintf "The page is in '%s', which is written from right to left, and is laid out from left to right." (attr "lang" e |> Option.defaultValue "")) "Add dir=\"rtl\".")
 

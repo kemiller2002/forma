@@ -26,15 +26,15 @@ What the Forma Studio editor and HelixNote pilots found missing (FCR-003, FCR-00
 - **The strict form library** takes radio groups, checkbox groups, text areas and a validation summary whose links go to the fields it names. The compiler is unchanged; `LAY-FORM-SECTIONED` admits a third message above the sections.
 - **The strict form library after an independent attack.** New: `form-consent`, `form-note`, `form-link`; time, month and date-time fields; `inputmode`; more `autocomplete` tokens; `dir`; a name for a submit button. **`form-sectioned` 3.0.0 requires `lang`.**
 - **Required controls can be marked**: `data-forma-required="marked"` on a `forma-form` draws an asterisk beside each required label. Screen readers are not told twice.
-- **Fixed: right-to-left pages.** The mark of a choice card covered its words, and the arrows of a select and a folding side-navigation level pointed sideways.
+- **Fixed: right-to-left pages.** The mark of a choice card covered its words, and the arrows of a select and of the folding site header menu pointed sideways.
 - **Fixed: a long word in a link button** (`a.forma-button` in `forma-actions` or `forma-cluster`) ran off a narrow screen.
 - **Side navigation folds** in a `forma-app-shell` narrower than 48rem: with `forma-side-nav__toggle`, where the application sets `aria-expanded`, or with `forma-side-nav__fold`, a `details` that needs no script. Its links may be buttons and its labels paragraphs. Elsewhere it always shows.
 - **`forma-preserved-text`** keeps the line breaks of a text, wraps it, and sets it in the reading font.
-- **Item lists**: `data-forma-rows="separated"` draws a line between rows, and `forma-item-list__body` holds a main line of text below the title. **Fixed:** a status in the trailing part was stretched to the height of the buttons beside it.
+- **Item lists**: `data-forma-rows="separated"` draws a line between rows, and `forma-item-list__body` holds a main line of text below the title. A status in the trailing part keeps its own height beside buttons.
 - **`forma-metric-card` works on buttons and links**, with pressed and current states.
 - **App shell**: `forma-app-shell__header-end` puts controls at the end of the bar, and `data-forma-fill="viewport"` fills the window when the shell is not directly in `body`.
 - **Smaller**: `data-forma-grow` lets an input take the rest of its row; `data-forma-arrange="grid"` sets a key-value list in columns; a `forma-turn` needs no visible speaker.
-- **Fixed: a toolbar shrank its title.** An `h1`, `h2` or `h3` title now keeps the size of its heading level, so existing toolbar titles may grow.
+- **A toolbar title keeps the size of its heading level**; one that is not a heading is 1.25rem.
 - **Fixed: page margins and button padding took the room of words** in a narrow column and with enlarged text. The page container's side margin is now at most 8% of its width, and a button's side padding at most 5% of the window's. Nothing changes at ordinary sizes.
 - **`img.forma-icon`** shows an icon from its file, for a page that chooses the icon while it runs.
 - **Fixed: a choice card's supporting text was read as part of the option's name.** The patterns now name each option by its label alone. A `--when-invalid` message now works inside a choice group. A link to a field keeps its label, or the group's question, in view.

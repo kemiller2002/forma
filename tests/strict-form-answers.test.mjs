@@ -125,7 +125,7 @@ test("ordinary HTML with Limen's lists, controls outside a form and radios that 
   const check = body => {
     writeFileSync(path.join(dir, "index.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>T</title></head><body>${body}</body></html>`);
     writeFileSync(path.join(dir, "policy.json"), JSON.stringify({ schema: "forma.presentation-policy/1", registry: {}, stylesheets: [], scripts: [], exceptions: [] }));
-    return run(dir, "check", "index.html").diagnostics.filter(d => /FORMA-P0(29|38|39|5\d)/.test(d.id)).map(d => `${d.severity} ${d.id}`);
+    return run(dir, "check", "index.html").diagnostics.filter(d => /FORMA-P0(28|29|38|39|5\d)/.test(d.id)).map(d => `${d.severity} ${d.id}`);
   };
   const box = (attributes, words) => `<label><input ${attributes}>${words}</label>`;
   const [quiet, loud] = [[
@@ -135,6 +135,12 @@ test("ordinary HTML with Limen's lists, controls outside a form and radios that 
     `<form data-event="save"><template data-if="x">${box('type="text" data-event="q"', "Q")}</template><template data-if="y">${box('type="text" data-event="q"', "Q")}</template></form>`,
     `<form data-event="save">${box('type="radio" name="m" data-event="mode:fix"', "Fix")}${box('type="radio" name="m" data-event="mode:mark"', "Mark")}</form>`,
     `<form data-event="save"><div class="forma-field"><label for="p">P</label><input id="p" required><template data-if="bad"><p class="forma-validation-message">Differ.</p></template></div><div class="forma-field"><label for="r">R</label><input id="r" required><template data-if="bad"><p class="forma-validation-message">Differ.</p></template></div></form>`,
+    // A browser reads a space as the T between a date and a time, and a follow-up question may sit inside a group.
+    '<label>When<input type="datetime-local" value="2026-01-02 10:00"></label>',
+    `<div role="radiogroup" aria-label="Q">${box('type="radio" name="q" value="a"', "A")}${box('type="radio" name="q" value="b"', "B")}<div role="radiogroup" aria-label="More">${box('type="radio" name="r" value="a"', "A")}${box('type="radio" name="r" value="b"', "B")}</div></div>`,
+    // One question in two groups; a button that only closes the dialog; a button of another form.
+    `<form><fieldset role="radiogroup"><legend>Plan</legend>${["ab", "cd"].map(set => `<fieldset class="forma-choice-group"><legend>${set}</legend>${[...set].map(v => box(`type="radio" name="plan" value="${v}"`, v)).join("")}</fieldset>`).join("")}</fieldset></form>`,
+    '<form data-event="save"><button>Save</button><button formmethod="dialog">Cancel</button><button form="other">Send</button></form>',
     // A script may fill a select, and a hidden field is not typed into.
     '<label for="s">S</label><select id="s"></select><form data-event="save"><input type="hidden" name="csrf" value="x"></form>',
     '<label for="s">S</label><select id="s" required data-bind-value="chosen"><option value="a">A</option></select>'
@@ -145,4 +151,9 @@ test("ordinary HTML with Limen's lists, controls outside a form and radios that 
   assert.ok(registry);
   assert.deepEqual(quiet.map(check), quiet.map(() => []));
   loud.forEach(([body, expected]) => assert.deepEqual(check(body), expected));
+  const arabic = body => {
+    writeFileSync(path.join(dir, "index.html"), `<!doctype html><html lang="ar"><head><meta charset="utf-8"><title>T</title></head>${body}</html>`);
+    return run(dir, "check", "index.html").diagnostics.filter(d => d.id === "FORMA-P054").length;
+  };
+  assert.deepEqual(['<body dir="rtl"><h1>x</h1></body>', "<body><h1>x</h1></body>"].map(arabic), [0, 1]);
 });

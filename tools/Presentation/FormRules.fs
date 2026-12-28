@@ -30,17 +30,18 @@ let private described (segment: Element -> string) (all: Element list) =
 // edge of an address is dropped (measured in Chromium, Firefox and WebKit). A password written into
 // the page is a secret anyone can read in its source.
 let private values (segment: Element -> string) (all: Element list) =
+    let isDate (value: string) = fst (System.DateTime.TryParseExact(value, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None))
     let changed (kind: string) (value: string) : string option =
         let matches (pattern: string) = System.Text.RegularExpressions.Regex.IsMatch(value, pattern)
         match kind with
         | "password" -> Some "is a password written into the page, where anyone who opens its source reads it"
-        | "date" when not (matches "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" && fst (System.DateTime.TryParseExact(value, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None))) ->
+        | "date" when not (matches "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" && isDate value) ->
             Some "is not a date written yyyy-mm-dd, so a browser shows the field empty"
         | "number" when not (matches "^-?([0-9]+|[0-9]*\\.[0-9]+)([eE][-+]?[0-9]+)?$") -> Some "is not a number as a browser reads one (digits, an optional point, no comma, sign or space), so a browser shows the field empty"
         // A month field with no picker (Firefox, Safari) is a text field, and takes the same format.
         | "time" when not (matches "^([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]{1,3})?)?$") -> Some "is not a time written hh:mm, in 24 hours, so a browser shows the field empty"
         | "month" when not (matches "^[0-9]{4}-(0[1-9]|1[0-2])$") -> Some "is not a month written yyyy-mm, so a browser shows the field empty"
-        | "datetime-local" when not (matches "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$") -> Some "is not written yyyy-mm-ddThh:mm, so a browser shows the field empty"
+        | "datetime-local" when not (matches "^[0-9]{4}-[0-9]{2}-[0-9]{2}[T ]([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]{1,3})?)?$" && isDate (value.Substring(0, 10))) -> Some "is not a date and time written yyyy-mm-ddThh:mm, so a browser shows the field empty"
         | "text" | "search" | "tel" | "url" | "email" when value.Contains '\n' || value.Contains '\r' -> Some "holds a line break, which a browser removes from a one-line field"
         | "url" | "email" when value <> value.Trim() -> Some "begins or ends with a space, which a browser removes"
         | _ -> None
@@ -71,10 +72,13 @@ let private unheard (segment: Element -> string) (strict: bool) (all: Element li
 // A browser lets one radio of each name be chosen. A group whose radios differ in name, or have none,
 // therefore takes two answers to one question, and nothing on the page says so.
 let private twoAnswers (segment: Element -> string) (all: Element list) =
+    let isGroup (e: Element) = attr "role" e = Some "radiogroup"
+    // A radiogroup inside another, such as a follow-up question, is a question of its own.
+    let rec own (group: Element) = childElements group |> List.collect (fun c -> if isGroup c then [] else c :: own c)
     all
-    |> List.filter (attr "role" >> (=) (Some "radiogroup"))
+    |> List.filter isGroup
     |> List.collect (fun group ->
-        let radios = descendants group |> List.filter (fun c -> c.Tag = "input" && (attr "type" c |> Option.map _.ToLowerInvariant()) = Some "radio" && not (has "data-bind-name" c))
+        let radios = own group |> List.filter (fun c -> c.Tag = "input" && (attr "type" c |> Option.map _.ToLowerInvariant()) = Some "radio" && not (has "data-bind-name" c))
         let names = radios |> List.map (attr "name" >> Option.defaultValue "") |> List.distinct
         if radios.Length < 2 || (names.Length = 1 && names.Head <> "") then []
         else

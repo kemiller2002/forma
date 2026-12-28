@@ -309,7 +309,7 @@
     inline-size: 0.45em;
     block-size: 0.45em;
     border-block-end: calc(var(--forma-shape-border-width) * 2) solid currentColor;
-    border-inline-end: calc(var(--forma-shape-border-width) * 2) solid currentColor;
+    border-right: calc(var(--forma-shape-border-width) * 2) solid currentColor; /* a drawn shape: the same in either direction */
     translate: 0 -0.15em;
     rotate: 45deg;
   }
