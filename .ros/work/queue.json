@@ -2302,10 +2302,10 @@
       "description": null,
       "tags": [],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-12-28T03:02:26Z",
-      "updatedAt": "2026-12-28T03:02:26Z",
+      "updatedAt": "2026-12-28T03:02:31Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",
