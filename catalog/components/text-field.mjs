@@ -164,6 +164,7 @@ export default {
       { name: "aria-invalid", on: "input", values: "true", default: "absent", description: "Set by the application when a submitted or checked value is rejected, together with a linked [[validation-message]]." }
     ],
     hooks: {
+      "aria-required": "Set to `true` where the application, not the browser, checks that there is an answer: the question is marked like a required one in a form with `data-forma-required`, and the form is not held.",
       "forma-field": "Root grid for one field: label, optional description, control and optional validation message stacked with a 0.5rem gap.",
       "forma-field__label": "Visible label text (0.9375rem, weight 650). Put it on the `label` element itself.",
       "forma-field__affix": "A `div` that joins a prefix or suffix to the control inside one border: put it between the label and any error, holding the control and one or two affix texts.",

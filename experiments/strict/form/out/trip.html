@@ -11,7 +11,7 @@
 <main>
 <div class="forma-container">
 <div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
-<header><h1>Plan a class outing</h1><p>Tell us who is coming and how you will travel.</p>
+<header><h1>Plan a class outing</h1><p>Tell us who is coming and how you will travel.</p><p class="forma-secondary-text">Questions marked * need an answer before we can book.</p><div class="forma-stack forma-form-lead">
 <div class="forma-alert" data-state="unknown"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p><strong>Before you begin</strong></p><p>Have these to hand:</p>
     
 <ul class="forma-form-list">
@@ -27,9 +27,9 @@
 <p><a class="forma-form-link" href="tel:+15550100">Rather talk? Call the outings desk</a></p>
 
   </div></div>
-<p class="forma-secondary-text">Questions marked * need an answer before we can book.</p></header>
+</div></header>
 <template data-if="booked">
-<section class="forma-stack" id="booked-region" tabindex="-1" aria-labelledby="booked"><div role="status"><h2 id="booked">Your outing is booked</h2><p data-text="bookedText"></p></div>
+<section class="forma-stack" id="booked-region" tabindex="-1" data-focus-target="booked" aria-labelledby="booked"><div role="status"><h2 id="booked">Your outing is booked</h2><p data-text="bookedText"></p></div>
     
 <dl class="forma-key-value-list">
       
@@ -60,7 +60,7 @@
   
   
   
-<template data-if="tripRefused"><div class="forma-validation-summary" role="alert" tabindex="-1" aria-labelledby="trip-problems"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="trip-problems">Some answers need another look</h2><ul class="forma-validation-summary__list">
+<template data-if="tripRefused"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="trip-problems" aria-labelledby="trip-problems"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="trip-problems">Some answers need another look</h2><ul class="forma-validation-summary__list">
     
 <template data-if="teacherRefused"><li><a href="#teacher"><span data-text="teacherMessage"></span></a></li></template>
 
@@ -116,7 +116,7 @@
 <section class="forma-stack" aria-labelledby="when"><h2 id="when">When and how</h2>
 
     
-<fieldset class="forma-choice-group" role="radiogroup" id="day" tabindex="-1" aria-required="true" aria-labelledby="day-legend" aria-describedby="day-refused" data-bind-aria-invalid="dayRefused"><legend class="forma-choice-group__legend" id="day-legend">Which day suits you?</legend><template data-if="noDays"><p role="status">No day is free just now.</p></template><template data-each="days" data-key="id"><label class="forma-choice"><input type="radio" name="day" data-event="trip:day" data-bind-value="id" data-bind-checked="chosen"><span class="forma-choice__content"><strong data-text="words"></strong></span></label></template><template data-if="dayRefused"><p class="forma-validation-message" id="day-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="dayMessage"></span></p></template></fieldset>
+<fieldset class="forma-choice-group" role="radiogroup" id="day" tabindex="-1" data-focus-target="day" aria-required="true" aria-labelledby="day-legend" aria-describedby="day-refused" data-bind-aria-invalid="dayRefused"><legend class="forma-choice-group__legend" id="day-legend">Which day suits you?</legend><template data-if="noDays"><p role="status">No day is free just now.</p></template><template data-each="days" data-key="id"><label class="forma-choice"><input type="radio" name="day" data-event="trip:day" data-bind-value="id" data-bind-checked="chosen"><span class="forma-choice__content"><strong data-text="words"></strong></span></label></template><template data-if="dayRefused"><p class="forma-validation-message" id="day-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="dayMessage"></span></p></template></fieldset>
 
     
 <div class="forma-actions"><button type="button" data-event="trip:days-again" data-bind-disabled="sending">Look for days again</button></div>
@@ -155,12 +155,12 @@
 <section class="forma-stack" aria-labelledby="groups"><h2 id="groups">The groups</h2>
 
     
-<div class="forma-form-sets forma-stack"><template data-each="groups" data-key="id"><fieldset class="forma-form-set forma-stack"><legend class="forma-form-set__title" data-text="title"></legend>
+<div class="forma-form-sets forma-stack"><template data-each="groups" data-key="id"><fieldset class="forma-form-set forma-stack" data-focus-target="groups-item" data-bind-data-focus-key="id"><legend class="forma-form-set__title" data-text="title"></legend>
       
-<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" data-bind-for="nameId">Group name</label><input name="group-name" data-bind-value="name" data-event="trip:group-name" data-bind-id="nameId"></div>
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" data-bind-for="nameId">Group name</label><input name="group-name" data-bind-value="name" data-on="input" data-event="trip:group-name" data-bind-id="nameId"></div>
 
       
-<div class="forma-field" data-forma-size="short"><label class="forma-field__label" data-bind-for="countId">Children</label><input inputmode="numeric" name="group-count" data-bind-value="count" data-event="trip:group-count" data-bind-id="countId" aria-required="true" data-bind-aria-describedby="countMessageId" data-bind-aria-invalid="countRefused"><template data-if="countRefused"><p class="forma-validation-message" data-bind-id="countMessageId"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="countMessage"></span></p></template></div>
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" data-bind-for="countId">Children</label><input inputmode="numeric" name="group-count" data-event="trip:group-count" data-bind-id="countId" aria-required="true" data-bind-aria-describedby="countMessageId" data-bind-aria-invalid="countRefused"><template data-if="countRefused"><p class="forma-validation-message" data-bind-id="countMessageId"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="countMessage"></span></p></template></div>
 
       
 <div class="forma-field" data-forma-size="medium"><label class="forma-field__label" data-bind-for="lunchId">Lunch</label><span class="forma-select"><select class="forma-select__input" name="group-lunch" data-event="trip:group-lunch" data-bind-id="lunchId">
@@ -168,10 +168,10 @@
         <option value="ours">We provide it</option>
       </select><span class="forma-select__indicator" aria-hidden="true"></span></span></div>
 
-    <div class="forma-actions"><button type="button" data-event="trip:group-remove" data-bind-disabled="only">Remove<span class="forma-visually-hidden">: <span data-text="title"></span></span></button></div></fieldset></template><p class="forma-visually-hidden" role="status" data-text="groupNews"></p><div class="forma-actions"><button type="button" data-event="trip:group-add" data-bind-disabled="groupsFull">Add a group</button></div></div>
+    <div class="forma-actions"><button type="button" data-event="trip:group-remove" data-bind-disabled="only">Remove<span class="forma-visually-hidden"> <span data-text="title"></span></span></button></div></fieldset></template><p class="forma-visually-hidden" role="status" data-text="groupNews"></p><div class="forma-actions"><button type="button" data-focus-target="groups-add" data-event="trip:group-add" data-bind-disabled="groupsFull">Add a group</button></div></div>
 
     
-<div class="forma-field"><label class="forma-field__label" for="seats">Seats needed</label><span class="forma-field__description" id="seats-description">At most 60 for one outing.</span><output class="forma-field__figure" id="seats" tabindex="-1" data-text="seats" aria-describedby="seats-description seats-refused"></output><template data-if="seatsRefused"><p class="forma-validation-message" id="seats-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="seatsMessage"></span></p></template></div>
+<div class="forma-field"><label class="forma-field__label" for="seats">Seats needed</label><span class="forma-field__description" id="seats-description">At most 60 for one outing.</span><output class="forma-field__figure" id="seats" tabindex="-1" data-focus-target="seats" data-text="seats" aria-describedby="seats-description seats-refused"></output><template data-if="seatsRefused"><p class="forma-validation-message" id="seats-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="seatsMessage"></span></p></template></div>
 
   
 </section>

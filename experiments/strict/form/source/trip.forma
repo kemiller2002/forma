@@ -54,7 +54,7 @@
   <form-section id="groups" heading="The groups">
     <form-rows each="groups" key="id" title-from="title" add-label="Add a group" add-event="trip:group-add" add-off-from="groupsFull" remove-label="Remove" remove-event="trip:group-remove" remove-off-from="only" status-from="groupNews">
       <form-row-field id-from="nameId" event="trip:group-name" name="group-name" label="Group name" size="medium" value-from="name"></form-row-field>
-      <form-row-field id-from="countId" event="trip:group-count" name="group-count" label="Children" inputmode="numeric" size="short" value-from="count" error-when="countRefused" error-from="countMessage" error-id-from="countMessageId" app-required></form-row-field>
+      <form-row-field id-from="countId" event="trip:group-count" name="group-count" label="Children" inputmode="numeric" size="short" error-when="countRefused" error-from="countMessage" error-id-from="countMessageId" app-required></form-row-field>
       <form-row-select id-from="lunchId" event="trip:group-lunch" name="group-lunch" label="Lunch" size="medium">
         <option value="own">They bring their own</option>
         <option value="ours">We provide it</option>

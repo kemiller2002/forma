@@ -16,7 +16,7 @@ export default {
   category: "forms",
   behavior: "Native HTML",
   summary: "A semantic, responsive native form contract with aligned fields, explicit submit/reset commands, native validation and observable script-free feedback.",
-  owns: ["forma-form"],
+  owns: ["forma-form", "forma-form-set", "forma-form-sets", "forma-form-link", "forma-form-list", "forma-form-lead"],
   purpose: {
     description: "Form is the end-to-end composition for collecting and submitting related data. It combines [[form-row]], [[text-field]], [[select]], [[textarea]], [[checkbox]], [[choice-group]], [[switch]], [[date-time-field]], [[validation-message]] and [[button]] without replacing their native semantics. The optional Forma design contract validates this structure before rendering; hand-authored HTML remains equally supported.",
     useWhen: [
@@ -203,6 +203,7 @@ export default {
       { name: "aria-busy", on: "form.forma-form", values: "true", default: "absent", description: "Marks a submission in flight: progress cursor on the form. Pair it with `<fieldset disabled>` around the fields (the browser then refuses edits and resubmission) and a pending submit button; the application removes all three when the work finishes." }
     ],
     hooks: {
+      "--forma-form-row-gap": "See form row. A row in a section takes back the space below its last field, so that the section's own follows it.",
       "data-forma-required": "`marked` puts an asterisk after the label of each required control. The control already says it is required, so the mark is not read twice; explain the asterisk in a note at the start of the form.",
       "aria-busy": "Pending selector: `.forma-form[aria-busy=\"true\"]` sets the progress cursor; the disabled fieldset does the rest natively.",
       "forma-form": "Form root: a min-width-zero grid with semantic vertical spacing, container context and an optional maximum measure.",
@@ -213,6 +214,7 @@ export default {
       "forma-form-set": "A `fieldset` for one item of a repeated set of questions.",
       "forma-form-set__title": "Its `legend`: the item's name.",
       "forma-form-sets": "The sets, with the button that adds one after them. No styling of its own.",
+      "forma-form-lead": "What is said before the first question, under the form's title.",
       "forma-form-link": "A link on a line of its own, at least 24px high.",
       "forma-form-list": "A list of words in a form or its notice."
     },

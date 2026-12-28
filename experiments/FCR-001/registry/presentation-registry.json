@@ -4,7 +4,7 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "38e0b2b2c7edf478a77a7f1c1d00c1102eae09b5fd09d87ec3b1e581943e7bc2"
+      "sha256": "9496bbb631b29251216e21121008282ef1a83cf635dc6b4d5b957fdbb50e7f55"
     },
     {
       "path": "dist/marketing.css",
@@ -3199,6 +3199,13 @@
         "form-required-marked.html",
         "form.html"
       ]
+    },
+    "forma-form-lead": {
+      "kind": "root",
+      "root": "forma-form-lead",
+      "source": "css",
+      "tags": [],
+      "patterns": []
     },
     "forma-form-link": {
       "kind": "root",
@@ -9935,7 +9942,9 @@
     ],
     "--forma-form-row-gap": [
       "forma-field",
-      "forma-form-row"
+      "forma-form",
+      "forma-form-row",
+      "forma-stack"
     ],
     "--forma-form-row-min": [
       "forma-form-row"

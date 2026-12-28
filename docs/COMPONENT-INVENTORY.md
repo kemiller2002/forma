@@ -11,7 +11,7 @@ checker (`npm run catalog:check`) fails when a canonical pattern or a public
 - Rendered examples on the documentation site: **871** (each component: canonical Basic + scenario examples + mobile examples)
 - Example interaction (UI-LAYOUT-INTERACTION@1.0.0 ULI-A03/A09): **310** live demos with **800** declared, outcome-tested actions (**217** of them use the documentation site's own demonstration script, which is not part of the package); **169** static specimens (rendered inert and labelled); **392** examples render no action control
 - Compositions: **5** (Operations dashboard, Form with validation, Keyboard and focus, Mobile settings, Overlay interaction)
-- Requirement-defined components not yet implemented: **20**
+- Requirement-defined components not yet implemented: **21**
 
 ## How the inventory was established
 
@@ -26,14 +26,14 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 
 | Component | Tag | Category | Implementation | Documentation | Examples | Mobile | HTML shown | Accessibility | API | Dedicated tests | Related |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Button | `<forma-button>` | Actions | implemented | complete | 6 | 1 | yes | yes | yes | presentation-extension.test.mjs, release-guard.test.mjs, render-check.test.mjs, container-fill.spec.mjs, marketing.spec.mjs, render-check-contrast.spec.mjs, strict-form.spec.mjs | toolbar, command-group, overflow-command-disclosure, menu, mobile-action-bar, cta |
+| Button | `<forma-button>` | Actions | implemented | complete | 6 | 1 | yes | yes | yes | presentation-extension.test.mjs, release-guard.test.mjs, render-check.test.mjs, container-fill.spec.mjs, marketing.spec.mjs, render-check-contrast.spec.mjs, strict-form-modes.spec.mjs, strict-form.spec.mjs | toolbar, command-group, overflow-command-disclosure, menu, mobile-action-bar, cta |
 | Command group | `<forma-command-group>` | Actions | implemented | complete | 3 | 1 | yes | yes | yes | generic only | button, toolbar, overflow-command-disclosure, menu, collection-toolbar, command-palette |
 | Icon button | `<forma-icon-button>` | Actions | implemented | complete | 4 | 1 | yes | yes | yes | p0-components-css.test.mjs, p0-components.spec.mjs | button, icon, chip |
 | Mobile action bar | `<forma-mobile-action-bar>` | Actions | implemented | complete | 3 | 1 | yes | yes | yes | generic only | button, command-group, overflow-command-disclosure, flyout |
 | Overflow command disclosure | `<forma-overflow-command-disclosure>` | Actions | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs | command-group, menu, disclosure, mobile-action-bar |
 | Toolbar | `<forma-toolbar>` | Actions | implemented | complete | 5 | 1 | yes | yes | yes | editor-controls.spec.mjs | command-group, collection-toolbar, button, overflow-command-disclosure, separator |
 | Button stepper | `<forma-button-stepper>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | generic only | numeric-stepper, slider, button |
-| Checkbox | `<forma-checkbox>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | core-controls-motion.spec.mjs, physics-motion.spec.mjs, selection-alignment.spec.mjs, strict-form.spec.mjs | switch, multi-choice, binary-choice, choice-group |
+| Checkbox | `<forma-checkbox>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | core-controls-motion.spec.mjs, physics-motion.spec.mjs, selection-alignment.spec.mjs, strict-form-modes.spec.mjs, strict-form.spec.mjs | switch, multi-choice, binary-choice, choice-group |
 | Combobox | `<forma-combobox>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | generic only | select, search, text-field, command-palette |
 | Date and time field | `<forma-date-time-field>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | generic only | date-range, text-field, numeric-stepper |
 | Date range | `<forma-date-range>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | mobile.spec.mjs | date-time-field, range-entry, segmented-control |
@@ -46,10 +46,10 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Select | `<forma-select>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | physics-motion.spec.mjs, selection-alignment.spec.mjs, strict-form-limen.spec.mjs, strict-form.spec.mjs | combobox, choice-group, segmented-control, multi-choice |
 | Slider | `<forma-slider>` | Form inputs | implemented | complete | 3 | 1 | yes | yes | yes | core-controls-motion.spec.mjs | numeric-stepper, range-entry, ordinal-scale, allocation |
 | Switch | `<forma-switch>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | core-controls-motion.spec.mjs, physics-motion.spec.mjs, progressive-motion.spec.mjs, selection-alignment.spec.mjs, switch.spec.mjs, value-change-motion.spec.mjs | checkbox, binary-choice, segmented-control, multi-choice |
-| Text field | `<forma-text-field>` | Form inputs | implemented | complete | 5 | 1 | yes | yes | yes | pattern-contrast.spec.mjs, strict-form.spec.mjs, type-roles.spec.mjs | textarea, date-time-field, numeric-stepper, search, validation-message |
+| Text field | `<forma-text-field>` | Form inputs | implemented | complete | 5 | 1 | yes | yes | yes | pattern-contrast.spec.mjs, strict-form-modes.spec.mjs, strict-form.spec.mjs, type-roles.spec.mjs | textarea, date-time-field, numeric-stepper, search, validation-message |
 | Textarea | `<forma-textarea>` | Form inputs | implemented | complete | 4 | 1 | yes | yes | yes | generic only | text-field, composer, validation-message |
 | Chip | `<forma-chip>` | Selection and choice | implemented | complete | 4 | 1 | yes | yes | yes | p0-components-css.test.mjs, p0-components.spec.mjs | badge, status-lozenge, active-filter-summary, multi-choice |
-| Choice group | `<forma-choice-group>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | assessment-motion.spec.mjs, selection-alignment.spec.mjs, strict-form.spec.mjs | multi-choice, image-choice, segmented-control, ordinal-scale, binary-choice |
+| Choice group | `<forma-choice-group>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | assessment-motion.spec.mjs, selection-alignment.spec.mjs, strict-form-modes.spec.mjs, strict-form.spec.mjs | multi-choice, image-choice, segmented-control, ordinal-scale, binary-choice |
 | Hierarchical choice | `<forma-hierarchical-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | component-defects.spec.mjs | hierarchical-multi-choice, hierarchy-tree, choice-group, disclosure |
 | Hierarchical multi-choice | `<forma-hierarchical-multi-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | generic only | hierarchical-choice, multi-choice, checkbox, hierarchy-tree |
 | Image choice | `<forma-image-choice>` | Selection and choice | implemented | complete | 3 | 1 | yes | yes | yes | generic only | choice-group, multi-choice, segmented-control, select |
@@ -120,7 +120,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Bounded overflow | `<forma-bounded-overflow>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | dense-ledger, comparison-grid, data-grid, code-sample |
 | Cluster | `<forma-cluster>` | Layout primitives | implemented | complete | 5 | 1 | yes | yes | yes | generic only | stack, command-group, status-lozenge, switcher |
 | Container | `<forma-container>` | Layout primitives | implemented | complete | 5 | 1 | yes | yes | yes | css-source.test.mjs, container-fill.spec.mjs, round-4-defects.spec.mjs | measure, section, marketing-shell, prose |
-| Form row | `<forma-form-row>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | text-field, date-time-field, grid, stack, validation-message |
+| Form row | `<forma-form-row>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | strict-form.spec.mjs | text-field, date-time-field, grid, stack, validation-message |
 | Frame | `<forma-frame>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | workflow-package.test.mjs, strict-editorial.spec.mjs | grid, diagram, image-choice |
 | Grid | `<forma-grid>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | generic only | responsive-grid, mosaic, dashboard-grid, card-grid, character-grid |
 | Landmark region | `<forma-landmark-region>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | workspace-shell, navigation-shell, site-header, alert |
@@ -220,7 +220,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Theme choice | `<forma-theme-choice>` | Site and editorial | implemented | complete | 3 | 1 | yes | yes | yes | nav-disclosure.spec.mjs, theme-bootstrap.spec.mjs | site-header, select, segmented-control |
 | Icon | `<forma-icon>` | Utilities | implemented | complete | 4 | 1 | yes | yes | yes | icons.test.mjs, icons.spec.mjs | button, status-lozenge, visually-hidden |
 | Text roles | `<forma-text-roles>` | Utilities | implemented | complete | 5 | 1 | yes | yes | yes | generic only | section-heading, hero, prose, callout |
-| Visually hidden | `<forma-visually-hidden>` | Utilities | implemented | complete | 4 | 1 | yes | yes | yes | generic only | skip-link, tooltip, text-roles |
+| Visually hidden | `<forma-visually-hidden>` | Utilities | implemented | complete | 4 | 1 | yes | yes | yes | strict-form-modes.spec.mjs | skip-link, tooltip, text-roles |
 
 ## Categories
 
@@ -254,6 +254,7 @@ These appear in requirements but have no markup contract yet, so they have no ca
 | Multiselect | Selection and choice | P1 | requirements/COMPONENT-CATALOG.md §2 Multiselect (.forma-multiselect) | — |
 | Date picker and time picker | Form inputs | P1 | requirements/COMPONENT-CATALOG.md §2 Date picker, Time and date-time | date-time-field and date-range use native inputs and pickers. |
 | Side navigation compact rail and responsive drawer | Navigation | P1 | requirements/COMPONENT-CATALOG.md §4 Side navigation (.forma-side-nav) | side-nav covers groups, nesting, current location and unavailable destinations. An icon-only rail and a drawer mode are not built; navigation-shell folds the whole navigation at narrow widths. |
+| File upload in a strict form | Form inputs | P1 | FCR-004 held-out forms, 2026-12-28 (two of three asked for files) | forma-file-upload is the browser's own control for a page that posts its form. compositions/form-sectioned.forma has no composition for it. A file does not travel with a field's event: the composition must be made for, and tested with, Limen's files and transfer capabilities (0.9.1: data-files-input, opaque file ids). |
 | Vertical tabs | Navigation | P1 | HelixNote pilot, 2026-12-27 (one place, on every topic screen) | A tab list in a side column scrolls sideways and can hide the selected tab. Wanted: aria-orientation="vertical" on forma-tabs__list. The arrow keys that go with it are application behavior. |
 | Menu opened by the application | Overlays and disclosure | P1 | HelixNote pilot, 2026-12-27 (one place) | menu opens with the browser's popover. An application that owns the open state has no Forma form for the panel. |
 | Print-only content | Utilities | P2 | HelixNote pilot, 2026-12-27 (one place) | Content shown only in print, with the rest of the page left out of the print. |

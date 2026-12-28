@@ -115,6 +115,7 @@ export default {
       { name: "aria-describedby", on: "fieldset", values: "id", default: "—", description: "Links guidance or a validation message to the whole group." }
     ],
     hooks: {
+      "aria-required": "Set to `true` where the application, not the browser, checks that there is an answer: the question is marked like a required one in a form with `data-forma-required`, and the form is not held.",
       "forma-choice-group": "The fieldset: border and padding reset, options stacked in a grid with a small gap.",
       "forma-choice-group__legend": "The question, set in bold at body size above the options.",
       "forma-choice": "One option card (a label): bordered, padded to make room for the drawn indicator, whole card clickable. Checked cards get an accent border and secondary surface.",

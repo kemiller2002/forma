@@ -3,12 +3,12 @@
   "profile": "forma-strict-source/1",
   "compiler": "0.1.0",
   "forma": "2.2.0",
-  "registrySha256": "a758562829fed4ffe2310391e1e95a9edd21ad9c832a8c761ae496f8238e9b54",
-  "policySha256": "0902fdd079c39ff59dc0db8beeff6520aba5d5d32a7c09a3ba8e410b3d589db6",
+  "registrySha256": "5c772bfae4ebe332174438bc74241d00cd8b2b803783c967742e75eee42b1e70",
+  "policySha256": "0a80fe62f50acae9e85e963106ebd4a1360f4f55712ec0a15c4b930292811254",
   "libraries": [
     {
       "path": "../../../compositions/form-sectioned.forma",
-      "sha256": "f3a7a5df4a207a4285582a185364df14d1513c558a5f721cb9baf0843fa340ef"
+      "sha256": "13787302472beebbe99136dd832209e269fdc122779ac6b713e9edee8ab777e8"
     }
   ],
   "sources": [
@@ -30,7 +30,7 @@
     },
     {
       "path": "source/trip.forma",
-      "sha256": "b2b040fc6a0937035c8d68c11e8adbedcebfe5f68937aba0c2d5b182bcefd0b5"
+      "sha256": "04ecbaa2b7e6c9f4536b21cb7d4d56b7bf170d84f25b9ce534d9c680d3971ff5"
     }
   ],
   "outputs": [
@@ -44,7 +44,7 @@
     },
     {
       "path": "request.html",
-      "sha256": "8ac1c362ac9c24a9fda8d194b94972a6a0195a2ad246fc0e90c449790dc793fd"
+      "sha256": "38dd0ec2a3586bdee5ab586e90b9a15bd0d9dfe7b7e4b7d5e76bd57e6f168db2"
     },
     {
       "path": "visit.html",
@@ -52,7 +52,7 @@
     },
     {
       "path": "trip.html",
-      "sha256": "a730385596989a97430fabf3f9db29103a53090a6cd12b3bd7b9b2e0dc532cb6"
+      "sha256": "28350cfae6dfa202df0580595810b9fc02752289cc398a41e48c9788d0c805d2"
     }
   ],
   "assets": []

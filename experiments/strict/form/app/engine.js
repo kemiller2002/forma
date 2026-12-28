@@ -43,12 +43,13 @@ export const createTransport = (observe, engine = { initial, transition, project
     async start() {},
     async dispatch(message) {
       if (message.kind === "Event") { state = Object.freeze(engine.transition(state, message.event)); observe(message.event, state); }
+      const effects = message.kind === "Event" ? (engine.effects ?? (() => []))(state, message.event) : [];
       // Accepting the host's offer negotiates the protocol revision it speaks. From 1.2 the kernel sends a
       // checkbox's state (`checked`); to an engine that does not answer, a ticked and a cleared box look alike.
       const handshake = message.kind === "Initialize" && message.handshake !== undefined
-        ? { handshake: { kind: "Accepted", protocol: message.handshake.protocol, contract: message.handshake.contract, capabilities: [] } }
+        ? { handshake: { kind: "Accepted", protocol: message.handshake.protocol, contract: message.handshake.contract, capabilities: message.handshake.capabilities } }
         : {};
-      return { view: engine.project(state), effects: [], cancellations: [], ...handshake };
+      return { view: engine.project(state), effects, cancellations: [], ...handshake };
     }
   };
 };

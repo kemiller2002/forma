@@ -3,19 +3,19 @@
   "profile": "forma-strict-source/1",
   "registry": {
     "forma": "2.2.0",
-    "sha256": "a758562829fed4ffe2310391e1e95a9edd21ad9c832a8c761ae496f8238e9b54"
+    "sha256": "5c772bfae4ebe332174438bc74241d00cd8b2b803783c967742e75eee42b1e70"
   },
   "libraries": [
     {
       "href": "../../../compositions/form-sectioned.forma",
-      "sha256": "f3a7a5df4a207a4285582a185364df14d1513c558a5f721cb9baf0843fa340ef"
+      "sha256": "13787302472beebbe99136dd832209e269fdc122779ac6b713e9edee8ab777e8"
     }
   ],
   "images": [],
   "stylesheets": [
     {
       "href": "../../../../dist/all.css",
-      "sha256": "38e0b2b2c7edf478a77a7f1c1d00c1102eae09b5fd09d87ec3b1e581943e7bc2"
+      "sha256": "9496bbb631b29251216e21121008282ef1a83cf635dc6b4d5b957fdbb50e7f55"
     },
     {
       "href": "../../../../dist/brands/example-harbor.css",
@@ -25,7 +25,7 @@
   "scripts": [
     {
       "href": "../app/main.js",
-      "sha256": "a415f16d87307f07c9cd97164bff2f69c25bf4a2fafdd0fc60f552e827fa6e84"
+      "sha256": "3660bd35432a3fe34988d5c49c5e01c730034112c1aca3262813b731b032848d"
     }
   ],
   "viewContract": "form.view.json",

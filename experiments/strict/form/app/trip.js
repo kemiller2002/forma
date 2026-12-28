@@ -9,7 +9,7 @@ const LIMIT = 200;
 
 const group = id => ({ id, name: "", count: "" });
 export const initial = Object.freeze({
-  answers: {}, groups: [group("g1")], next: 2, groupNews: "", days: DAYS, checked: false, outcome: "",
+  answers: {}, groups: [group("g1")], next: 2, groupNews: "", days: DAYS, checked: false, outcome: "", moves: 0,
   // What an address can ask the page to show, for a test: ?refuse=full, closed or broken; ?days=none; ?slow.
   asked: { refuse: "", days: "", slow: false }
 });
@@ -44,7 +44,7 @@ const steps = {
   "trip:rules": (state, { name, checked }) => ({ ...state, answers: { ...state.answers, [name]: checked } })
 };
 const kept = (state, { name, value }) => ({ ...state, answers: { ...state.answers, [name]: value ?? "" } });
-export const transition = (state, event) => (steps[event.name] ?? kept)(state, event);
+export const transition = (state, event) => ({ ...(steps[event.name] ?? kept)(state, event), moves: state.moves + 1 });
 
 // Pure: what the page shows of a state.
 export const project = state => {
@@ -61,12 +61,24 @@ export const project = state => {
     ...["teacher", "day", "stop", "walk", "seats", "rules"].map(said).reduce((all, one) => ({ ...all, ...one }), {}),
     days: (state.asked.days === "none" ? [] : state.days).map(day => ({ ...day, chosen: answers["trip:day"] === day.id })), noDays: state.asked.days === "none",
     byCoach: answers["trip:travel"] === "coach", onFoot: answers["trip:travel"] === "foot", stops: STOPS, longWalk: (whole(answers["trip:walk"]) ?? 0) > 45,
-    groups: groups.map(({ id, name, count }) => ({
-      id, title: title(groups, id), name, count, only: groups.length === 1, nameId: `${id}-name`, countId: `${id}-count`, lunchId: `${id}-lunch`,
+    groups: groups.map(({ id, name }) => ({
+      id, title: title(groups, id), name, only: groups.length === 1, nameId: `${id}-name`, countId: `${id}-count`, lunchId: `${id}-lunch`,
       countRefused: Boolean(wrong.counts[id]), countMessage: wrong.counts[id] ?? "", countMessageId: `${id}-count-message`
     })),
     groupProblems: groups.filter(({ id }) => wrong.counts[id]).map(({ id }) => ({ id, address: `#${id}-count`, words: `${title(groups, id)}: ${wrong.counts[id]}` })),
     groupsFull: groups.length >= 5, groupNews: state.groupNews,
     remarksCount: `${typed} of ${LIMIT} characters`, remarksSaid: typed > LIMIT ? "Too long: shorten your remarks." : typed > LIMIT - 20 ? "Fewer than 20 characters left." : ""
   };
+};
+
+// Pure: where focus goes after an event, as a request to Limen's focus capability. The view is shown before it runs.
+const to = (name, key) => ({ target: { name, ...(key ? { key } : {}) } });
+const moves = {
+  "trip:send": ({ outcome }) => outcome === "refused" ? { operation: "focus", ...to("trip-problems"), preventScroll: false } : outcome === "booked" ? { operation: "focus", ...to("booked"), preventScroll: false } : null,
+  "trip:group-add": ({ groups }) => ({ operation: "focusFirst", scope: to("groups-item", groups.at(-1).id).target }),
+  "trip:group-remove": () => ({ operation: "focus", ...to("groups-add"), preventScroll: false })
+};
+export const effects = (state, event) => {
+  const request = (moves[event.name] ?? (() => null))(state);
+  return request === null ? [] : [{ kind: "Capability", correlationId: `focus-${state.moves}`, capability: "limen.focus", version: 1, request }];
 };

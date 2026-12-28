@@ -3,8 +3,8 @@
   "profile": "forma-strict-source/1",
   "compiler": "0.1.0",
   "forma": "2.2.0",
-  "registrySha256": "a758562829fed4ffe2310391e1e95a9edd21ad9c832a8c761ae496f8238e9b54",
-  "policySha256": "a87c41e6422e4e5f215ed70a81813512e07755d5f61ffafd445086b7b2383f8e",
+  "registrySha256": "5c772bfae4ebe332174438bc74241d00cd8b2b803783c967742e75eee42b1e70",
+  "policySha256": "19d559fad0d23b8767ce13cbebc6ca5978436d6cec7c1afbc50a1a28fc1a2e6a",
   "libraries": [
     {
       "path": "../../../compositions/editorial-narrative.forma",

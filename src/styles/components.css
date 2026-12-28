@@ -99,15 +99,20 @@
   }
 
   /* What the application says of the form has one size of title, whether it is a message or a summary. */
-  .forma-form .forma-alert__title { font-size: 1rem; line-height: 1.35; letter-spacing: 0; font-family: var(--forma-primitive-font-family-sans, system-ui, sans-serif); }
+  .forma-form :is(.forma-alert__title, .forma-validation-summary__title) { font-size: 1rem; font-weight: 700; line-height: 1.35; letter-spacing: 0; font-family: var(--forma-primitive-font-family-sans, system-ui, sans-serif); }
   /* A message that stands with its words in a stack, as in a form: beside a question, or on a row of its own among the actions. */
   .forma-alert > .forma-stack { --forma-stack-space: var(--forma-primitive-spacing-2, 0.5rem); align-self: center; }
   .forma-alert > .forma-stack > p { margin: 0; }
   .forma-actions > .forma-alert { flex: 1 1 100%; }
 
+  /* What is said before the first question, under the form's title. */
+  .forma-form-lead { margin-block-start: var(--forma-primitive-spacing-4, 1rem); }
   .forma-form-link { display: inline-flex; align-items: center; min-block-size: 1.5rem; max-inline-size: 100%; }
   .forma-form-list { margin: 0; padding-inline-start: 1.25rem; }
   .forma-form-list > li + li { margin-block-start: var(--forma-primitive-spacing-1, 0.25rem); }
+
+  /* A row of fields ends each field with its own space; the section's follows it. */
+  .forma-form > section.forma-stack > .forma-form-row { margin-block-end: calc(-1 * var(--forma-form-row-gap, var(--forma-primitive-spacing-4, 1rem))); }
 
   /* One item of a repeated set of questions, under its own name. */
   .forma-form-set {
