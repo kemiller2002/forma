@@ -100,3 +100,7 @@ Its label rule read closed navigation as links with no label. The collector now 
 ### Not checked
 
 Folio's full `npm test` (it stops at a Ghostscript comparison that unmodified code also fails here), 200% text and forced colours on the Folio site, and a screen reader.
+
+## The change
+
+`folio-site-2.2.0.patch` applies to Folio at `f3502ed`. It is not a pull request: it waits for the 2.2.0 release, the two packages in `package.json`, and a work item in Folio.
