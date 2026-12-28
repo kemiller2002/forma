@@ -42,6 +42,7 @@ What the Forma Studio editor and HelixNote pilots found missing (FCR-003, FCR-00
 - **Documentation pages**: `forma-doc__nav-fold` folds the navigation on a phone, `data-forma-fit="document"` shows a whole page in `forma-frame`, and prose is accepted on `div`, `section` and `header`. 17 documented custom properties are now in the registry.
 - **Fixed:** a documentation page with no outline kept an empty third column; framed pages kept the browser's border; breadcrumbs shifted inside a site; an eyebrow stood too far from its heading.
 - **Fixed:** inside `forma-site`, component lists (grid, item list, timeline, pagination and others) keep their own indent, gaps and width. Plain lists are unchanged.
+- **Fixed:** in Firefox a click aimed at the radio or checkbox inside a choice card, as test tools and agents make, could miss it. The unseen control now has the size and place of its mark.
 - **Checker:** a policy's asset address is matched by the file it reaches, so one policy serves pages at any depth. A nested page whose address matches the policy's text but reaches another file now fails when a digest is pinned.
 - **Vertical tabs**: `aria-orientation="vertical"` on `forma-tabs__list`. The application still handles the arrow keys.
 - **A menu the application opens**: `forma-menu` without `popover`, inside `forma-menu__host`, is open while it is present and not `hidden`.

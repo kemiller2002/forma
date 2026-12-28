@@ -248,6 +248,17 @@
     background: var(--forma-color-surface-primary, #fafafa);
   }
 
+  /* The unseen input has the size and the place of the mark. A single pixel could fall between two in Firefox, and a
+     click aimed at the control then met the card. */
+  .forma-choice input {
+    inset-block-start: 50%;
+    inset-inline-start: 1rem;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    margin: -0.5625rem 0 0;
+    cursor: inherit;
+  }
+
   .forma-choice:has(input[type="checkbox"])::before { border-radius: 0.2rem; }
 
   .forma-choice:has(input:checked) {
