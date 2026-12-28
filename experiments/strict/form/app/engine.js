@@ -36,18 +36,19 @@ const project = state => ({ saving: state.saving, refused: state.refused, messag
   requestRefused: Object.values(state.problems).some(Boolean), topicRefused: state.problems.topic !== "", topicMessage: state.problems.topic,
   detailsRefused: state.problems.details !== "", detailsMessage: state.problems.details, channelRefused: state.problems.channel !== "", channelMessage: state.problems.channel });
 
-export const createTransport = observe => {
-  let state = initial;
+// The kernel's side of an engine: any pure transition and projection, or the ones above.
+export const createTransport = (observe, engine = { initial, transition, project }) => {
+  let state = engine.initial;
   return {
     async start() {},
     async dispatch(message) {
-      if (message.kind === "Event") { state = Object.freeze(transition(state, message.event)); observe(message.event, state); }
+      if (message.kind === "Event") { state = Object.freeze(engine.transition(state, message.event)); observe(message.event, state); }
       // Accepting the host's offer negotiates the protocol revision it speaks. From 1.2 the kernel sends a
       // checkbox's state (`checked`); to an engine that does not answer, a ticked and a cleared box look alike.
       const handshake = message.kind === "Initialize" && message.handshake !== undefined
         ? { handshake: { kind: "Accepted", protocol: message.handshake.protocol, contract: message.handshake.contract, capabilities: [] } }
         : {};
-      return { view: project(state), effects: [], cancellations: [], ...handshake };
+      return { view: engine.project(state), effects: [], cancellations: [], ...handshake };
     }
   };
 };

@@ -14,7 +14,77 @@
     "detailsRefused": "boolean",
     "detailsMessage": "string",
     "channelRefused": "boolean",
-    "channelMessage": "string"
+    "channelMessage": "string",
+    "sending": "boolean",
+    "booked": "boolean",
+    "tripRefused": "boolean",
+    "full": "boolean",
+    "closed": "boolean",
+    "broken": "boolean",
+    "kept": "boolean",
+    "teacherRefused": "boolean",
+    "dayRefused": "boolean",
+    "stopRefused": "boolean",
+    "walkRefused": "boolean",
+    "seatsRefused": "boolean",
+    "rulesRefused": "boolean",
+    "noDays": "boolean",
+    "byCoach": "boolean",
+    "onFoot": "boolean",
+    "longWalk": "boolean",
+    "groupsFull": "boolean",
+    "sendWords": "string",
+    "bookedText": "string",
+    "reference": "string",
+    "seats": "string",
+    "fullText": "string",
+    "closedText": "string",
+    "brokenText": "string",
+    "keptText": "string",
+    "teacherMessage": "string",
+    "dayMessage": "string",
+    "stopMessage": "string",
+    "walkMessage": "string",
+    "seatsMessage": "string",
+    "rulesMessage": "string",
+    "groupNews": "string",
+    "remarksCount": "string",
+    "remarksSaid": "string",
+    "days": {
+      "list": {
+        "id": "string",
+        "words": "string",
+        "chosen": "boolean"
+      }
+    },
+    "stops": {
+      "list": {
+        "id": "string",
+        "words": "string"
+      }
+    },
+    "groups": {
+      "list": {
+        "id": "string",
+        "title": "string",
+        "name": "string",
+        "count": "string",
+        "nameId": "string",
+        "countId": "string",
+        "lunchId": "string",
+        "countMessage": "string",
+        "countMessageId": "string",
+        "only": "boolean",
+        "countRefused": "boolean"
+      }
+    },
+    "groupProblems": {
+      "list": {
+        "id": "string",
+        "address": "string",
+        "words": "string"
+      }
+    }
   },
   "events": {
     "settings:save": {},
@@ -97,6 +167,47 @@
     },
     "visit:consent": {
       "value": true
-    }
+    },
+    "trip:send": {},
+    "trip:teacher": {
+      "value": true
+    },
+    "trip:room": {
+      "value": true
+    },
+    "trip:planned": {
+      "value": true
+    },
+    "trip:day": {
+      "value": true
+    },
+    "trip:days-again": {},
+    "trip:travel": {
+      "value": true
+    },
+    "trip:stop": {
+      "value": true
+    },
+    "trip:walk": {
+      "value": true
+    },
+    "trip:group-add": {},
+    "trip:group-remove": {},
+    "trip:group-name": {
+      "value": true
+    },
+    "trip:group-count": {
+      "value": true
+    },
+    "trip:group-lunch": {
+      "value": true
+    },
+    "trip:remarks": {
+      "value": true
+    },
+    "trip:rules": {
+      "value": true
+    },
+    "trip:keep": {}
   }
 }

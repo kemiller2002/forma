@@ -2,7 +2,7 @@
 // motion (FCR-R16, FCR-R119, FS-R4). Each compiled page is loaded as built, in every browser the suite runs in.
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["index", "saved", "request", "visit"];
+const PAGES = ["index", "saved", "request", "visit", "trip"];
 const url = name => `/experiments/strict/form/out/${name}.html`;
 
 // Pure, in the page: what does not fit, as names.

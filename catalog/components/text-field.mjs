@@ -168,7 +168,11 @@ export default {
       "forma-field__label": "Visible label text (0.9375rem, weight 650). Put it on the `label` element itself.",
       "forma-field__affix": "A `div` that joins a prefix or suffix to the control inside one border: put it between the label and any error, holding the control and one or two affix texts.",
       "forma-field__affix-text": "The prefix or suffix text (a currency sign, a unit). It is tinted and does not shrink. Mark it `aria-hidden` and name the unit in the label.",
-      "forma-field__description": "Supporting guidance in secondary text color at 0.8125rem; referenced by aria-describedby."
+      "forma-field__description": "Supporting guidance in secondary text color at 0.8125rem; referenced by aria-describedby.",
+      "forma-field__figure": "An amount the application worked out, on an `output` in the place of a control.",
+      "data-forma-size": "On the field: `short` (a count, a code) or `medium` (a name, an address line) sets the width of the control. `full`, or no attribute, fills the column. Below 30rem every control fills it.",
+      "--forma-field-short": "Width of a `short` control. Default 10rem.",
+      "--forma-field-medium": "Width of a `medium` control. Default 20rem."
     },
     keyboard: [
       { keys: "Tab / Shift+Tab", action: "Moves focus to and from the input. Disabled inputs are skipped; read-only inputs are focusable." },

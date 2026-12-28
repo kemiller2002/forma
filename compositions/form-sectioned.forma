@@ -3,8 +3,20 @@
      language is required: without it a screen reader guesses how to speak the page. Behaviour is the application's, through Limen: the form and each control name an
      event, and what is pending, refused or saved is projected by the engine. Limen does not send a form's
      fields with its submit event; each control fires its own event on change and again on submit, so every
-     control composition requires one. -->
-<composition name="form-sectioned" version="3.0.0" params="title event lang summary? required-note? dir:ltr|rtl? description? brand? theme?">
+     control composition requires one.
+
+     Who checks an answer. `required` is the browser's: under Limen 0.9.1 the form is not sent, and the engine is not
+     told, until the browser finds every control valid, whatever `novalidate` or `formnovalidate` say. `app-required`
+     marks and announces the question the same way and leaves the check to the application, so that its own summary
+     (form-summary) can answer. The types email, url, number, date, time and month are checked by the browser too: with
+     an application's summary, use type text and an `inputmode`. form-save is outside all of this and can send a half-filled form.
+
+     What Forma does not offer here: a file upload. Limen has no file capability, so a file chosen on the page could
+     never reach the engine. It is recorded as a gap in catalog/planned.json. Record it in your own work; do not imitate it.
+
+     `done-from` is the state in which the form is over: the form is hidden and what stands in the confirmation slot
+     takes its place. -->
+<composition name="form-sectioned" version="3.1.0" params="title event lang done-from? summary? required-note? dir:ltr|rtl? description? brand? theme?">
 <html lang="{lang}" dir="{dir}" data-forma-brand="{brand}" data-forma-theme="{theme}">
 <head>
 <meta charset="utf-8">
@@ -16,9 +28,10 @@
 <body>
 <main>
 <div class="forma-container">
-<div class="forma-measure forma-stack" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
-<header><h1>{title}</h1><p when="summary">{summary}</p><p class="forma-secondary-text" when="required-note">{required-note}</p></header>
-<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="{event}">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1>{title}</h1><p when="summary">{summary}</p><slot name="notice" content="components" allow="form-notice form-note form-list form-link"></slot><p class="forma-secondary-text" when="required-note">{required-note}</p></header>
+<template data-if="{done-from}" when="confirmation"><slot name="confirmation" content="components" allow="form-confirmation"></slot></template>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="{event}" data-bind-hidden="{done-from}">
 <slot content="components" allow="form-alert form-summary form-outcome form-section form-actions"></slot>
 </form>
 </div>
@@ -29,30 +42,55 @@
 </html>
 </composition>
 
-<composition name="form-section" version="1.2.0" params="id heading">
+<composition name="form-section" version="1.3.0" params="id heading">
 <section class="forma-stack" aria-labelledby="{id}"><h2 id="{id}">{heading}</h2>
-<slot content="components" allow="form-field form-textarea form-select form-radio-group form-checkbox form-checkbox-group form-consent form-note form-link"></slot>
+<slot content="components" allow="form-field form-textarea form-select form-select-list form-pair form-radio-group form-radio-list form-checkbox form-checkbox-group form-consent form-agreement form-figure form-rows form-button form-when form-message form-notice form-note form-list form-link form-facts"></slot>
 </section>
+</composition>
+
+<!-- Questions that are asked only while a state is true. Give each its own names, events, ids and error state, also
+     when two of these are never shown together: a refusal must be false while its question is not on the page. -->
+<composition name="form-when" version="1.0.0" params="when-from">
+<template data-if="{when-from}"><div class="forma-stack"><slot content="components" allow="form-field form-textarea form-select form-select-list form-pair form-radio-group form-radio-list form-checkbox form-checkbox-group form-consent form-agreement form-figure form-rows form-button form-when form-message form-notice form-note form-list form-link form-facts"></slot></div></template>
+</composition>
+
+<!-- Two short questions side by side, one above the other where there is no room. -->
+<composition name="form-pair" version="1.0.0" params="">
+<div class="forma-form-row"><slot content="components" allow="form-field form-select"></slot></div>
 </composition>
 
 <!-- error-when and error-from go together: the state that refuses the field and the words that say why. With one
      of them alone the page is refused (FORMA-P023, FORMA-P050), never written without the message. -->
-<composition name="form-field" version="2.2.0" params="id label name event type:text|email|tel|url|password|number|date|time|month|datetime-local|search? inputmode:text|numeric|decimal|tel|email|url|search? description? autocomplete:name|honorific-prefix|given-name|additional-name|family-name|honorific-suffix|nickname|email|tel|tel-national|url|username|current-password|new-password|one-time-code|organization|organization-title|street-address|address-line1|address-line2|address-line3|address-level1|address-level2|postal-code|country|country-name|bday|cc-name|cc-number|cc-exp|cc-csc|off? value? error? error-when? error-from? required:flag">
-<div class="forma-field"><label class="forma-field__label" for="{id}">{label}</label><span class="forma-field__description" id="{id}-description" when="description">{description}</span><input type="{type}" inputmode="{inputmode}" id="{id}" name="{name}" data-event="{event}" value="{value}" autocomplete="{autocomplete}" required="{required}" aria-describedby="{id}-description?description {id}-error?error {id}-refused?error-when" data-bind-aria-invalid="{error-when}"><p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error" when="error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p><template data-if="{error-when}" when="error-from"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></div>
+<composition name="form-field" version="2.3.0" params="id label name event size:short|medium|full? type:text|email|tel|url|password|number|date|time|month|datetime-local|search? inputmode:text|numeric|decimal|tel|email|url|search? description? autocomplete:name|honorific-prefix|given-name|additional-name|family-name|honorific-suffix|nickname|email|tel|tel-national|url|username|current-password|new-password|one-time-code|organization|organization-title|street-address|address-line1|address-line2|address-line3|address-level1|address-level2|postal-code|country|country-name|bday|cc-name|cc-number|cc-exp|cc-csc|off? value? error? error-when? error-from? required:flag app-required:flag">
+<div class="forma-field" data-forma-size="{size}"><label class="forma-field__label" for="{id}">{label}</label><span class="forma-field__description" id="{id}-description" when="description">{description}</span><input type="{type}" inputmode="{inputmode}" id="{id}" name="{name}" data-event="{event}" value="{value}" autocomplete="{autocomplete}" required="{required}" aria-required="true" when-aria-required="app-required" aria-describedby="{id}-description?description {id}-error?error {id}-refused?error-when" data-bind-aria-invalid="{error-when}"><p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error" when="error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p><template data-if="{error-when}" when="error-from"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></div>
 </composition>
 
-<composition name="form-select" version="2.2.0" params="id label name event description? autocomplete:country|country-name|address-level1|honorific-prefix|language|sex|bday-day|bday-month|bday-year|cc-type|off? error? error-when? error-from? required:flag">
-<div class="forma-field"><label class="forma-field__label" for="{id}">{label}</label><span class="forma-field__description" id="{id}-description" when="description">{description}</span><span class="forma-select"><select class="forma-select__input" id="{id}" name="{name}" data-event="{event}" autocomplete="{autocomplete}" required="{required}" aria-describedby="{id}-description?description {id}-error?error {id}-refused?error-when" data-bind-aria-invalid="{error-when}"><slot content="options"></slot></select><span class="forma-select__indicator" aria-hidden="true"></span></span><p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error" when="error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p><template data-if="{error-when}" when="error-from"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></div>
+<composition name="form-select" version="2.3.0" params="id label name event size:short|medium|full? description? autocomplete:country|country-name|address-level1|honorific-prefix|language|sex|bday-day|bday-month|bday-year|cc-type|off? error? error-when? error-from? required:flag app-required:flag">
+<div class="forma-field" data-forma-size="{size}"><label class="forma-field__label" for="{id}">{label}</label><span class="forma-field__description" id="{id}-description" when="description">{description}</span><span class="forma-select"><select class="forma-select__input" id="{id}" name="{name}" data-event="{event}" autocomplete="{autocomplete}" required="{required}" aria-required="true" when-aria-required="app-required" aria-describedby="{id}-description?description {id}-error?error {id}-refused?error-when" data-bind-aria-invalid="{error-when}"><slot content="options"></slot></select><span class="forma-select__indicator" aria-hidden="true"></span></span><p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error" when="error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p><template data-if="{error-when}" when="error-from"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></div>
+</composition>
+
+<!-- A select whose choices the application supplies, a list in its view: each item has the key, the value and the words.
+     `prompt` is the first option and means no answer. When a chosen item leaves the list the browser goes back to the
+     prompt and tells nobody, so the application drops that answer with the item. -->
+<composition name="form-select-list" version="1.0.0" params="id label name event each key value-from label-from prompt size:short|medium|full? description? error? error-when? error-from? required:flag app-required:flag">
+<div class="forma-field" data-forma-size="{size}"><label class="forma-field__label" for="{id}">{label}</label><span class="forma-field__description" id="{id}-description" when="description">{description}</span><span class="forma-select"><select class="forma-select__input" id="{id}" name="{name}" data-event="{event}" required="{required}" aria-required="true" when-aria-required="app-required" aria-describedby="{id}-description?description {id}-error?error {id}-refused?error-when" data-bind-aria-invalid="{error-when}"><option value="">{prompt}</option><template data-each="{each}" data-key="{key}"><option data-bind-value="{value-from}" data-text="{label-from}"></option></template></select><span class="forma-select__indicator" aria-hidden="true"></span></span><p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error" when="error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p><template data-if="{error-when}" when="error-from"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></div>
 </composition>
 
 <composition name="form-checkbox" version="2.0.0" params="id label name event value? description? checked:flag">
 <label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="{id}" name="{name}" data-event="{event}" value="{value}" checked="{checked}" aria-labelledby="{id}-label" aria-describedby="{id}-description" when-aria-describedby="description"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="{id}-label">{label}</span><span class="forma-checkbox__description" id="{id}-description" when="description">{description}</span></span></label>
 </composition>
 
-<!-- A box that must be ticked before the form is sent. A link to what is agreed to is a form-link beside it, not
+<!-- A box that must be ticked before the form is sent, held by the browser: while it is not ticked nothing reaches the
+     application, not even a refusal of the other answers. Where the application answers with its own summary, use
+     form-agreement. A link to what is agreed to is a form-link beside it, not
      part of its label, where pressing it would also tick the box. -->
 <composition name="form-consent" version="1.0.0" params="id label name event error value? description? error-when? error-from?">
 <div class="forma-field"><label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="{id}" name="{name}" data-event="{event}" value="{value}" required aria-labelledby="{id}-label" aria-describedby="{id}-description?description {id}-error {id}-refused?error-when" data-bind-aria-invalid="{error-when}"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="{id}-label">{label}</span><span class="forma-checkbox__description" id="{id}-description" when="description">{description}</span></span></label><p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p><template data-if="{error-when}" when="error-from"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></div>
+</composition>
+
+<!-- The same box, checked by the application: the form is sent without it, and the application refuses it (error-when). -->
+<composition name="form-agreement" version="1.0.0" params="id label name event error-when error-from value? description?">
+<div class="forma-field"><label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="{id}" name="{name}" data-event="{event}" value="{value}" aria-required="true" aria-labelledby="{id}-label" aria-describedby="{id}-description?description {id}-refused" data-bind-aria-invalid="{error-when}"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="{id}-label">{label}</span><span class="forma-checkbox__description" id="{id}-description" when="description">{description}</span></span></label><template data-if="{error-when}"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></div>
 </composition>
 
 <composition name="form-note" version="1.0.0" params="text">
@@ -60,18 +98,91 @@
 </composition>
 
 <composition name="form-link" version="1.0.0" params="label href">
-<p><a href="{href}">{label}</a></p>
+<p><a class="forma-form-link" href="{href}">{label}</a></p>
 </composition>
 
-<composition name="form-textarea" version="1.0.0" params="id label name event description? rows:2|3|4|6|8|12? autocomplete:street-address|off? value? error? error-when? error-from? required:flag">
-<div class="forma-field"><label class="forma-field__label" for="{id}">{label}</label><span class="forma-field__description" id="{id}-description" when="description">{description}</span><textarea id="{id}" name="{name}" data-event="{event}" rows="{rows}" autocomplete="{autocomplete}" required="{required}" aria-describedby="{id}-description?description {id}-error?error {id}-refused?error-when" data-bind-aria-invalid="{error-when}">{value}</textarea><p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error" when="error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p><template data-if="{error-when}" when="error-from"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></div>
+<!-- What must be seen before or among the questions, on a surface of its own. It is always there and is not announced;
+     what the application shows later is a form-message. -->
+<composition name="form-notice" version="1.0.0" params="text title? tone:attention|unknown">
+<div class="forma-alert" data-state="{tone}"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p when="title"><strong>{title}</strong></p><p>{text}</p><slot content="components" allow="form-list form-link"></slot></div></div>
+</composition>
+
+<!-- A message the application shows beside a question, or beside the buttons. `alert` interrupts a screen reader and is
+     for danger; `status` waits. It has no heading, so it does not appear among the form's sections. -->
+<composition name="form-message" version="1.0.0" params="when-from announce:alert|status tone:ok|attention|blocked text text-from? link-label? link-href?">
+<template data-if="{when-from}"><div class="forma-alert" data-state="{tone}" role="{announce}"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>{text}</p><p data-text="{text-from}" when="text-from"></p><p when="link-label"><a class="forma-form-link" href="{link-href}">{link-label}</a></p></div></div></template>
+</composition>
+
+<composition name="form-list" version="1.0.0" params="">
+<ul class="forma-form-list"><slot content="components" allow="form-list-item"></slot></ul>
+</composition>
+
+<composition name="form-list-item" version="1.0.0" params="text">
+<li>{text}</li>
+</composition>
+
+<!-- An amount the application works out. It is announced when it changes, which is when an answer is finished, not at each
+     key: Limen reports a field on change. It can be refused like an answer, and a form-summary-item may lead to it. -->
+<composition name="form-figure" version="1.0.0" params="id label value-from description? error-when? error-from?">
+<div class="forma-field"><label class="forma-field__label" for="{id}">{label}</label><span class="forma-field__description" id="{id}-description" when="description">{description}</span><output class="forma-field__figure" id="{id}" tabindex="-1" data-text="{value-from}" aria-describedby="{id}-description?description {id}-refused?error-when"></output><template data-if="{error-when}" when="error-from"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></div>
+</composition>
+
+<!-- Facts the application supplies, each under its name. -->
+<composition name="form-facts" version="1.0.0" params="">
+<dl class="forma-key-value-list"><slot content="components" allow="form-fact"></slot></dl>
+</composition>
+
+<composition name="form-fact" version="1.0.0" params="label value-from">
+<div><dt>{label}</dt><dd data-text="{value-from}"></dd></div>
+</composition>
+
+<!-- What takes the form's place when it is over (form-sectioned done-from). It is announced as it appears. Its section can
+     take focus: an application that moves focus sends it to `{id}-region`. -->
+<composition name="form-confirmation" version="1.0.0" params="id heading text-from">
+<section class="forma-stack" id="{id}-region" tabindex="-1" aria-labelledby="{id}"><div role="status"><h2 id="{id}">{heading}</h2><p data-text="{text-from}"></p></div><slot content="components" allow="form-facts form-notice form-note form-list form-link"></slot></section>
+</composition>
+
+<!-- An action on the questions that does not send the form: ask for the choices again, clear an answer. -->
+<composition name="form-button" version="1.0.0" params="label event off-from?">
+<div class="forma-actions"><button type="button" data-event="{event}" data-bind-disabled="{off-from}">{label}</button></div>
+</composition>
+
+<!-- The same questions asked for each item of a list the application holds, with a button to add one and one to remove
+     each. Every event inside carries the item's key. Inside, all *-from parameters name fields of the item, not of the
+     page: `id-from` and `error-id-from` are ids the application makes unique (such as leg-3-miles). What was typed stays
+     with its item when others come and go. `title-from` names an item ("Journey 2") and is part of its remove button's name.
+     When an item is removed its button goes with it, and focus with that: say what happened in `status-from`. -->
+<composition name="form-rows" version="1.0.0" params="each key title-from add-label add-event remove-label remove-event add-off-from? remove-off-from? status-from?">
+<div class="forma-form-sets forma-stack"><template data-each="{each}" data-key="{key}"><fieldset class="forma-form-set forma-stack"><legend class="forma-form-set__title" data-text="{title-from}"></legend><slot content="components" allow="form-row-field form-row-select"></slot><div class="forma-actions"><button type="button" data-event="{remove-event}" data-bind-disabled="{remove-off-from}">{remove-label}<span class="forma-visually-hidden">: <span data-text="{title-from}"></span></span></button></div></fieldset></template><p class="forma-visually-hidden" role="status" data-text="{status-from}" when="status-from"></p><div class="forma-actions"><button type="button" data-event="{add-event}" data-bind-disabled="{add-off-from}">{add-label}</button></div></div>
+</composition>
+
+<composition name="form-row-field" version="1.0.0" params="id-from label name event value-from? size:short|medium|full? error-when? error-from? error-id-from? required:flag app-required:flag type:text|email|tel|url|number|date|time|month? inputmode:text|numeric|decimal|tel|email|url?">
+<div class="forma-field" data-forma-size="{size}"><label class="forma-field__label" data-bind-for="{id-from}">{label}</label><input type="{type}" inputmode="{inputmode}" name="{name}" data-bind-value="{value-from}" data-event="{event}" data-bind-id="{id-from}" required="{required}" aria-required="true" when-aria-required="app-required" data-bind-aria-describedby="{error-id-from}" data-bind-aria-invalid="{error-when}"><template data-if="{error-when}" when="error-from"><p class="forma-validation-message" data-bind-id="{error-id-from}"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></div>
+</composition>
+
+<composition name="form-row-select" version="1.0.0" params="id-from label name event size:short|medium|full? error-when? error-from? error-id-from? required:flag app-required:flag">
+<div class="forma-field" data-forma-size="{size}"><label class="forma-field__label" data-bind-for="{id-from}">{label}</label><span class="forma-select"><select class="forma-select__input" name="{name}" data-event="{event}" data-bind-id="{id-from}" required="{required}" aria-required="true" when-aria-required="app-required" data-bind-aria-describedby="{error-id-from}" data-bind-aria-invalid="{error-when}"><slot content="options"></slot></select><span class="forma-select__indicator" aria-hidden="true"></span></span><template data-if="{error-when}" when="error-from"><p class="forma-validation-message" data-bind-id="{error-id-from}"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></div>
+</composition>
+
+<!-- With `count-from` (words the application writes, such as "120 of 300 characters") the field is reported at every key, so
+     the count keeps up. The count is read with the field and not announced as it moves; what should be announced, near
+     the limit say, goes in `count-said-from`, which the application changes seldom. -->
+<composition name="form-textarea" version="1.1.0" params="id label name event count-from? count-said-from? description? rows:2|3|4|6|8|12? autocomplete:street-address|off? value? error? error-when? error-from? required:flag app-required:flag">
+<div class="forma-field"><label class="forma-field__label" for="{id}">{label}</label><span class="forma-field__description" id="{id}-description" when="description">{description}</span><textarea id="{id}" name="{name}" data-event="{event}" data-on="input" when-data-on="count-from" rows="{rows}" autocomplete="{autocomplete}" required="{required}" aria-required="true" when-aria-required="app-required" aria-describedby="{id}-description?description {id}-count?count-from {id}-error?error {id}-refused?error-when" data-bind-aria-invalid="{error-when}">{value}</textarea><span class="forma-field__description" id="{id}-count" data-text="{count-from}" when="count-from"></span><span class="forma-visually-hidden" role="status" data-text="{count-said-from}" when="count-said-from"></span><p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error" when="error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p><template data-if="{error-when}" when="error-from"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></div>
 </composition>
 
 <!-- One answer of a few. A composition cannot hand a parameter to the ones inside it, so every form-radio of a
      group is given the same name (FORMA-P029) and event (FORMA-P039); `required` on any one of them makes the group required.
      A link to the group (form-summary-item) names its first radio, which is what takes focus. -->
-<composition name="form-radio-group" version="1.0.0" params="id legend description? error? error-when? error-from?">
-<fieldset class="forma-choice-group" role="radiogroup" id="{id}" aria-labelledby="{id}-legend" aria-describedby="{id}-description?description {id}-error?error {id}-refused?error-when" data-bind-aria-invalid="{error-when}"><legend class="forma-choice-group__legend" id="{id}-legend">{legend}</legend><p class="forma-selection-guidance" id="{id}-description" when="description">{description}</p><slot content="components" allow="form-radio"></slot><p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error" when="error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p><template data-if="{error-when}" when="error-from"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></fieldset>
+<composition name="form-radio-group" version="1.1.0" params="id legend description? error? error-when? error-from? app-required:flag">
+<fieldset class="forma-choice-group" role="radiogroup" id="{id}" aria-required="true" when-aria-required="app-required" aria-labelledby="{id}-legend" aria-describedby="{id}-description?description {id}-error?error {id}-refused?error-when" data-bind-aria-invalid="{error-when}"><legend class="forma-choice-group__legend" id="{id}-legend">{legend}</legend><p class="forma-selection-guidance" id="{id}-description" when="description">{description}</p><slot content="components" allow="form-radio"></slot><p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error" when="error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p><template data-if="{error-when}" when="error-from"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></fieldset>
+</composition>
+
+<!-- Choices the application supplies, a list in its view: each item has the key, the value and the words. `checked-from` is an
+     item's own yes or no; given, the application says which is chosen at every answer, and can clear it. `empty-when` and
+     `empty-text` say that there is nothing to choose. A form-summary-item names the group itself. -->
+<composition name="form-radio-list" version="1.0.0" params="id legend name event each key value-from label-from checked-from? description? empty-when? empty-text? error? error-when? error-from? required:flag app-required:flag">
+<fieldset class="forma-choice-group" role="radiogroup" id="{id}" tabindex="-1" aria-required="true" when-aria-required="app-required" aria-labelledby="{id}-legend" aria-describedby="{id}-description?description {id}-error?error {id}-refused?error-when" data-bind-aria-invalid="{error-when}"><legend class="forma-choice-group__legend" id="{id}-legend">{legend}</legend><p class="forma-selection-guidance" id="{id}-description" when="description">{description}</p><template data-if="{empty-when}" when="empty-text"><p role="status">{empty-text}</p></template><template data-each="{each}" data-key="{key}"><label class="forma-choice"><input type="radio" name="{name}" data-event="{event}" data-bind-value="{value-from}" data-bind-checked="{checked-from}" required="{required}"><span class="forma-choice__content"><strong data-text="{label-from}"></strong></span></label></template><p class="forma-validation-message forma-validation-message--when-invalid" id="{id}-error" when="error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>{error}</p><template data-if="{error-when}" when="error-from"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></fieldset>
 </composition>
 
 <composition name="form-radio" version="1.0.0" params="id label name event value description? checked:flag required:flag">
@@ -84,13 +195,21 @@
 <fieldset class="forma-choice-group" id="{id}" aria-describedby="{id}-description?description {id}-refused?error-when"><legend class="forma-choice-group__legend">{legend}</legend><p class="forma-selection-guidance" id="{id}-description" when="description">{description}</p><slot content="components" allow="form-checkbox"></slot><template data-if="{error-when}" when="error-from"><p class="forma-validation-message" id="{id}-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="{error-from}"></span></p></template></fieldset>
 </composition>
 
-<composition name="form-actions" version="1.0.0" params="">
-<div class="forma-actions"><slot content="components" allow="form-submit form-cancel"></slot></div>
+<composition name="form-actions" version="1.1.0" params="">
+<div class="forma-actions"><slot content="components" allow="form-submit form-save form-cancel form-message"></slot></div>
 </composition>
 
-<!-- With two ways to send a form, each is given a name: Limen sends the name of the button that was pressed. -->
-<composition name="form-submit" version="2.1.0" params="label pending-from? name?">
-<button type="submit" name="{name}" data-forma-variant="primary" data-bind-disabled="{pending-from}">{label}</button>
+<!-- With two ways to send a form, each is given a name: Limen sends the name of the button that was pressed.
+     `label-from` is the button's words from the application, for "Sending" while it is pending. -->
+<composition name="form-submit" version="2.2.0" params="label pending-from? label-from? name?">
+<button type="submit" name="{name}" data-forma-variant="primary" data-bind-disabled="{pending-from}" data-text="{label-from}">{label}</button>
+</composition>
+
+<!-- Keep an unfinished form. It fires an event of its own and does not submit, because Limen checks the form's validity on
+     every submit: nothing typed holds it up, a required question or a half-typed date included. Each answer has
+     reached the application by then, as its field reports it on change. -->
+<composition name="form-save" version="1.0.0" params="label event pending-from? label-from?">
+<button type="button" data-event="{event}" data-bind-disabled="{pending-from}" data-text="{label-from}">{label}</button>
 </composition>
 
 <composition name="form-cancel" version="1.0.0" params="label href">
@@ -107,10 +226,16 @@
 
 <!-- The refused fields, above the first section, each a link to its control. An item takes the same two keys as
      the field's own message, so the two cannot disagree. -->
-<composition name="form-summary" version="1.0.0" params="id when-from title">
-<template data-if="{when-from}"><div class="forma-validation-summary" role="alert" tabindex="-1" aria-labelledby="{id}"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="{id}">{title}</h2><ul class="forma-validation-summary__list"><slot content="components" allow="form-summary-item"></slot></ul></div></div></template>
+<composition name="form-summary" version="1.1.0" params="id when-from title">
+<template data-if="{when-from}"><div class="forma-validation-summary" role="alert" tabindex="-1" aria-labelledby="{id}"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="{id}">{title}</h2><ul class="forma-validation-summary__list"><slot content="components" allow="form-summary-item form-summary-list"></slot></ul></div></div></template>
 </composition>
 
 <composition name="form-summary-item" version="1.0.0" params="for when-from text-from">
 <template data-if="{when-from}"><li><a href="#{for}"><span data-text="{text-from}"></span></a></li></template>
+</composition>
+
+<!-- An item for each refused answer in a list (form-rows): the application gives the list, with each item's address
+     ("#leg-3-miles", the control's id) and words. -->
+<composition name="form-summary-list" version="1.0.0" params="each key href-from text-from">
+<template data-each="{each}" data-key="{key}"><li><a data-bind-href="{href-from}"><span data-text="{text-from}"></span></a></li></template>
 </composition>

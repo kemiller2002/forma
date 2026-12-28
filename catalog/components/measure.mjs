@@ -75,7 +75,8 @@ export default {
     ],
     hooks: {
       "forma-measure": "Sets `inline-size: min(100%, var(--forma-measure))`. No other styling.",
-      "--forma-measure": "Maximum line length. Default 65ch."
+      "--forma-measure": "Maximum line length. Default 65ch.",
+      "data-forma-align": "`center` places the column in the middle of its container. Its text still starts at its start edge."
     },
     keyboard: [],
     events: [],

@@ -208,7 +208,13 @@ export default {
       "forma-form": "Form root: a min-width-zero grid with semantic vertical spacing, container context and an optional maximum measure.",
       "forma-form__outcome": "Native fragment-targeted status. Hidden until it is the current URL target, then shown with a non-colour border cue.",
       "--forma-form-gap": "Space between heading, field layouts, action group and feedback.",
-      "--forma-form-max": "Maximum inline measure of the form; defaults to 64rem."
+      "--forma-form-max": "Maximum inline measure of the form; defaults to 64rem.",
+      "--forma-form-question-gap": "Space between the questions of a section in a form made of sections. Default `--forma-primitive-spacing-5` (1.5rem).",
+      "forma-form-set": "A `fieldset` for one item of a repeated set of questions.",
+      "forma-form-set__title": "Its `legend`: the item's name.",
+      "forma-form-sets": "The sets, with the button that adds one after them. No styling of its own.",
+      "forma-form-link": "A link on a line of its own, at least 24px high.",
+      "forma-form-list": "A list of words in a form or its notice."
     },
     keyboard: [
       { keys: "Tab / Shift+Tab", action: "Moves through native controls and actions in DOM order." },
