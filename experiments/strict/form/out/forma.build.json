@@ -3,12 +3,12 @@
   "profile": "forma-strict-source/1",
   "compiler": "0.1.0",
   "forma": "2.2.0",
-  "registrySha256": "01644aee58bec18d5e465c6801f9eae5f10db5e97ad13b38135f1db382fb1827",
-  "policySha256": "a408750882b95229d17b140dc3ae00acde03e866386ec45a3fc8d762c68ba26b",
+  "registrySha256": "4249ac7b98fcd32f3f572a1ce51afdb5fd1617b2573c0cf33cbb6177c07b5c4d",
+  "policySha256": "cd22879be2abcdccffa58da67d5d98e4353e14ee2d8e6482cf8509f2b5bac73a",
   "libraries": [
     {
       "path": "../../../compositions/form-sectioned.forma",
-      "sha256": "13787302472beebbe99136dd832209e269fdc122779ac6b713e9edee8ab777e8"
+      "sha256": "99aa1c649b7e92212e646df77b3a635e38a7c3d6ee17ae3eb03207c59ada5afa"
     }
   ],
   "sources": [
@@ -31,6 +31,10 @@
     {
       "path": "source/trip.forma",
       "sha256": "04ecbaa2b7e6c9f4536b21cb7d4d56b7bf170d84f25b9ce534d9c680d3971ff5"
+    },
+    {
+      "path": "source/archive.forma",
+      "sha256": "6fab3f4aacf7f98a2c9f28beb4090153cca8623e1c3c1023844d109b48c5c319"
     }
   ],
   "outputs": [
@@ -53,6 +57,10 @@
     {
       "path": "trip.html",
       "sha256": "28350cfae6dfa202df0580595810b9fc02752289cc398a41e48c9788d0c805d2"
+    },
+    {
+      "path": "archive.html",
+      "sha256": "c7b0cc652dc4bbe308111383cbe0b139ccb9b8744745c4ce14b9150ecf33fc21"
     }
   ],
   "assets": []

@@ -350,6 +350,35 @@ let private codes (judge: Judge) (all: Element list) =
     |> List.choose (fun e -> attr "autocomplete" e |> Option.bind (fun a -> a.ToLowerInvariant().Split ' ' |> Array.tryFind codes.Contains) |> Option.map (fun code -> e, code))
     |> List.map (fun (e, code) -> report judge "FORMA-P055" (graded judge) obligations e (sprintf "A number field asks for '%s', which is not a quantity: letters, spaces and leading zeros are lost." code) "Use type=\"text\", with inputmode=\"numeric\" when it is all digits.")
 
+/// FORMA-P056: a file in a form that Limen sends. No File crosses Limen's boundary with an event: the engine hears
+/// of a file only through the files capability, which reads inputs named by data-files-input.
+let private files (judge: Judge) (all: Element list) =
+    let warn = report judge "FORMA-P056" (graded judge) "limen/bindings#form"
+    [ for form in all |> List.filter (fun e -> e.Tag = "form" && has "data-event" e) do
+          let chosen = settled [] form |> List.filter (fun (_, e) -> e.Tag = "input" && kind e = "file")
+          for _, input in chosen do
+              if not (has "data-files-input" input) then
+                  warn input "A file chosen here never reaches the engine: an event carries the browser's made-up path, not the file." "Name the input with data-files-input and use Limen's files capability (form-files)."
+              else
+                  if has "data-event" input then
+                      warn input (sprintf "This file input also sends '%s', with the browser's made-up path as its value." (attr "data-event" input |> Option.defaultValue "")) "Leave the event out; the files capability reports what was chosen."
+                  if judge.Strict && not (has "data-bind-value" input) then
+                      warn input "The browser goes on naming a chosen file here, also when the application has refused or removed it." "Bind the input's value to a text that is always empty."
+                  if has "required" input && has "data-bind-value" input then
+                      warn input "The application empties this input, so a browser finds it unanswered every time and the form can never be sent." "Leave out `required` and let the application answer (app-required)."
+          for name, both in chosen |> together (snd >> attr "data-files-input") |> List.filter (fst >> Option.isSome) do
+              warn (snd both.[1]) (sprintf "Two file inputs are both called '%s', so what was chosen in one is heard as chosen in the other." (Option.defaultValue "" name)) "Give each input a name of its own." ]
+
+/// FORMA-P052: a limit that a browser ignores.
+let private limits (judge: Judge) (all: Element list) =
+    [ for control in all |> List.filter (fun e -> (e.Tag = "input" || e.Tag = "textarea") && has "maxlength" e) do
+          let limit = attr "maxlength" control |> Option.defaultValue ""
+          let refuse message fix = report judge "FORMA-P052" (graded judge) obligations control message fix
+          if limit = "" || limit |> Seq.exists (System.Char.IsAsciiDigit >> not) || Seq.forall ((=) '0') limit then
+              refuse (sprintf "The limit '%s' is not a whole number above zero, so a browser ignores it or accepts nothing." limit) "Write the most characters the field takes, such as 200."
+          elif control.Tag = "input" && not (List.contains (kind control) [ ""; "text"; "search"; "tel"; "url"; "email"; "password" ]) then
+              refuse (sprintf "A field of type '%s' has no length, so a browser ignores its limit." (kind control)) "Leave the limit out, or use type=\"text\"." ]
+
 let findings (segment: Element -> string) (strict: bool) (all: Element list) : Diagnostic list =
     let judge = { Segment = segment; Strict = strict }
-    [ answers; events; questions; messages; outcomes; summaries; takenNames; sections; direction; codes ] |> List.collect (fun rule -> rule judge all)
+    [ answers; events; questions; messages; outcomes; summaries; takenNames; sections; direction; codes; files; limits ] |> List.collect (fun rule -> rule judge all)

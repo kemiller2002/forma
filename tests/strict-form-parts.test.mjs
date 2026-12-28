@@ -78,10 +78,42 @@ test("a hand-written form may share an event between two branches, and may keep 
   assert.deepEqual(check(`<form data-event="a">${label("q")}<template data-if="x">${label("q")}</template></form>`), ["warning FORMA-P039"]);
 });
 
+const ARCHIVE = read("experiments/strict/form/source/archive.forma");
+const archive = (change = text => text, library = LIBRARY) => ({ ...bound, library, source: change(ARCHIVE) });
+test("a file question reaches the application, and the page does not claim a file the application has not listed", () => {
+  const built = compile(archive());
+  assert.equal(built.code, 0, built.text);
+  const html = readFileSync(path.join(built.dir, "out/index.html"), "utf8");
+  assert.match(html, /<input type="file" id="pictures"[^>]* multiple/);
+  assert.doesNotMatch(html.match(/<input type="file" id="permission"[^>]*>/)[0], / multiple| data-event| name=/);
+  const library = (from, to) => archive(text => text, replace(from, to)(LIBRARY));
+  assert.deepEqual(refused([
+    ["an input the files capability does not know", "FORMA-P056", /never reaches the engine/, library(' data-files-input="{id}"', "")],
+    ["an event with the browser's made-up path", "FORMA-P056", /made-up path as its value/, library('data-files-input="{id}"', 'data-files-input="{id}" data-event="archive:place"')],
+    ["a browser's own claim", "FORMA-P056", /goes on naming a chosen file/, library('data-files-input="{id}" data-focus-target="{id}" data-bind-value="{clear-from}"', 'data-files-input="{id}" data-focus-target="{id}"')],
+    ["a required input that is always emptied", "FORMA-P056", /can never be sent/, library('<input type="file"', '<input type="file" required')],
+    ["two inputs with one name", "FORMA-P056", /both called 'one'/, archive(text => replace("</form-when>", "")(replace('<form-when when-from="othersPictures">', "")(text)), replace('data-files-input="{id}"', 'data-files-input="one"')(LIBRARY))],
+    ["a refused file question with no item", "FORMA-P051", /'permissionRefused'\) and the form's summary has no item/, archive(without(/<form-summary-item for="permission"[^>]*><\/form-summary-item>/))],
+    ["no list", "FORMA-C004", /needs 'each'/, archive(replace(' each="pictures"', ""))],
+    ["a limit that is no number", "FORMA-P052", /'many' is not a whole number/, archive(replace('maxlength="60"', 'maxlength="many"'))],
+    ["a limit on a date", "FORMA-P052", /'date' has no length/, archive(replace('maxlength="60"', 'maxlength="60" type="date"'))]
+  ]), []);
+});
+
+test("a hand-written form is warned of a file its events cannot carry, and a plain upload form is not", () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "forma-files-"));
+  writeFileSync(path.join(dir, "policy.json"), JSON.stringify({ schema: "forma.presentation-policy/1", registry: {}, stylesheets: [], scripts: [], exceptions: [] }));
+  const check = body => { writeFileSync(path.join(dir, "index.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>T</title></head><body>${body}</body></html>`); return run(dir, "check", "index.html").diagnostics.filter(d => /FORMA-P0(38|52|56)/.test(d.id)).map(d => `${d.severity} ${d.id}`); };
+  assert.deepEqual(check('<form action="/up" method="post" enctype="multipart/form-data"><label>F<input type="file" name="f" required></label></form>'), []);
+  assert.deepEqual(check('<form data-event="a"><label>F<input type="file" name="f" data-files-input="f"></label></form>'), []);
+  assert.deepEqual(check('<form data-event="a"><label>F<input type="file" name="f"></label></form>'), ["warning FORMA-P056"]);
+});
+
 // Three authors were sent to `find` and `describe`; without --registry both printed the usage text and nothing else.
 const tool = (...args) => spawnSync("dotnet", [dll, ...args], { encoding: "utf8", cwd: os.tmpdir() });
 test("find and describe work with no registry named, and say what a strict page can have", () => {
-  assert.match(tool("find", "file").stdout, /^forma-file-upload[^\n]*\n(?: {4}[^\n]*\n)*? {4}strict profile: no composition writes this/m);
+  assert.match(tool("find", "file").stdout, /^ {4}strict profile: .*form-files/m);
+  assert.match(tool("find", "slider").stdout, /strict profile: no composition writes this/);
   assert.match(tool("find", "select").stdout, /^ {4}strict profile: .*form-select-list/m);
   assert.match(tool("find", "each", "item").stdout, /^form-rows {2}\(strict composition, compositions\/form-sectioned\.forma\)/m, "a composition is found by what the library says of it");
   assert.match(tool("find", "zzzqqq").stdout, /^No component mentions zzzqqq/);

@@ -1,0 +1,22 @@
+<form-sectioned title="Lend a picture to the town archive" summary="We copy it and send it back." required-note="Questions marked * need an answer." event="archive:send" done-from="lent" lang="en" description="A loan to an archive, with files that the application sends and lists.">
+  <form-confirmation slot="confirmation" id="lent" heading="Thank you for the loan" text-from="lentText"></form-confirmation>
+  <form-summary id="archive-problems" when-from="archiveRefused" title="This is not finished yet">
+    <form-summary-item for="place" when-from="placeRefused" text-from="placeMessage"></form-summary-item>
+    <form-summary-item for="pictures" when-from="picturesRefused" text-from="picturesMessage"></form-summary-item>
+    <form-summary-item for="permission" when-from="permissionRefused" text-from="permissionMessage"></form-summary-item>
+  </form-summary>
+  <form-section id="what" heading="The pictures">
+    <form-field id="place" event="archive:place" name="place" label="Where were they taken?" size="medium" maxlength="60" error-when="placeRefused" error-from="placeMessage" app-required></form-field>
+    <form-files id="pictures" label="Copies of the pictures" choose-label="Choose pictures" description="PNG or JPEG, up to 1 MB each. At most four." accept="image/png,image/jpeg" multiple clear-from="noFile" off-from="picturesFull" each="pictures" key="id" name-from="name" size-from="size" state-from="words" tone-from="tone" sending-when="sending" progress-from="progress" file-error-when="wrong" file-error-from="problem" retry-when="again" retry-label="Send again" retry-event="archive:again" remove-label="Remove" remove-event="archive:remove" status-from="picturesNews" error-when="picturesRefused" error-from="picturesMessage" app-required></form-files>
+  </form-section>
+  <form-section id="whose" heading="Whose they are">
+    <form-radio-group id="owner" legend="Are the pictures yours?">
+      <form-radio id="owner-me" event="archive:owner" name="owner" value="me" label="Yes, they are mine"></form-radio>
+      <form-radio id="owner-other" event="archive:owner" name="owner" value="other" label="They belong to someone else"></form-radio>
+    </form-radio-group>
+    <form-when when-from="othersPictures">
+      <form-files id="permission" label="The owner's letter" choose-label="Choose the letter" description="One PDF, up to 1 MB." accept="application/pdf" clear-from="noFile" each="letters" key="id" name-from="name" size-from="size" state-from="words" tone-from="tone" remove-label="Remove" remove-event="archive:remove-letter" status-from="lettersNews" error-when="permissionRefused" error-from="permissionMessage" app-required></form-files>
+    </form-when>
+  </form-section>
+  <form-actions><form-submit label="Lend the pictures"></form-submit></form-actions>
+</form-sectioned>

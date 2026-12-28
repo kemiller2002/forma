@@ -42,6 +42,13 @@ export const createTransport = (observe, engine = { initial, transition, project
   return {
     async start() {},
     async dispatch(message) {
+      // An engine that hears more than events (archive.js) answers every message with a state, effects and cancellations.
+      if (engine.step !== undefined && message.kind !== "Initialize") {
+        const answer = engine.step(state, message);
+        state = Object.freeze(answer.state);
+        observe(message.kind === "Event" ? message.event : { name: message.kind, fact: message.fact }, state);
+        return { view: engine.project(state), effects: answer.effects, cancellations: answer.cancellations };
+      }
       if (message.kind === "Event") { state = Object.freeze(engine.transition(state, message.event)); observe(message.event, state); }
       const effects = message.kind === "Event" ? (engine.effects ?? (() => []))(state, message.event) : [];
       // Accepting the host's offer negotiates the protocol revision it speaks. From 1.2 the kernel sends a

@@ -120,7 +120,9 @@ With the application's own checks, a `type` of email, url, number, date, time or
 
 **Afterwards.** `done-from` on `form-sectioned` is the state in which the form is over: it is hidden, and the `form-confirmation` in `slot="confirmation"` stands in its place.
 
-**Not offered: a file upload.** A file does not travel with a field's event. It needs Limen's `files` and `transfer` capabilities, and no composition is made or tested for them yet. It is on the list of planned components (`catalog/planned.json`). Say in your own work that it is missing.
+**Files.** `form-files` is a question answered with one file, or several with `multiple`. The kernel needs Limen's `filesCapability()` and `transferCapability({ files })`; the engine hears a `Selected` fact for the input named by the question's id, with an opaque id, name, size and kind for each file. What stands in the list under the button is what the engine projects, never what the browser holds: `clear-from` names a text that is always empty, which empties the browser's own control at every answer. The engine checks kind and size (`accept` only sorts the browser's window), sends a file with the transfer capability, projects its state in words and a mark, and releases a file that is removed. A send that timed out may have arrived: say that, and offer to send again. A file is lost when the page is left; an engine that must keep one sends it first.
+
+**Limits on length.** `maxlength` stops the browser at that many characters, also a longer text that is pasted, without a word. Where that would lose something, leave it out, count with `count-from` and refuse with `error-from`.
 
 ## Slot grammars
 
@@ -231,10 +233,10 @@ Owner direction of 2026-12-23. The strict profile is to be a small thing that ho
 - The build manifest is not signed. Verification no longer trusts its lists, but it trusts the sources the manifest names: someone who can change both a source and the manifest between build and verification is rebuilding, not tampering, and is held only to the strict rules.
 - The contract says figures stand between sections; the checker does not enforce that.
 - The differential corpus is 240 pages from one seed and one library. It finds differences of the kinds its fragments can express; it is not a proof. It compares parsing, not what scripts, styles or user agents do afterwards.
-- Two libraries: the editorial narrative (six compositions) and the sectioned form (thirty-eight). Navigation and application patterns have none.
+- Two libraries: the editorial narrative (six compositions) and the sectioned form (thirty-nine). Navigation and application patterns have none.
 - The form library's behaviour is the application's, through Limen: the form and every control name an event, and what is pending or refused is projected by the engine. It is tested against the real kernel with a JavaScript test engine (`experiments/strict/form/app`); no F# engine compiled to WebAssembly has driven it.
 - Under the strict profile a page with bindings and no view contract is refused (FORMA-P035), and so is a named control with no event of its own inside a bound form (FORMA-P038): Limen does not send a form's fields with its submit event.
-- A strict form is also refused when two answers cannot be told apart (FORMA-P029, P039), a message can never be read, two show for one state, or the form gives way to nothing (P050), a summary leads to the wrong field (P051), a question cannot be answered as asked (P052), or a control takes the name of a form part Limen uses (P053). What the words say, and what a state means, are not judged.
+- A strict form is also refused when two answers cannot be told apart (FORMA-P029, P039), a message can never be read, two show for one state, or the form gives way to nothing (P050), a chosen file that never reaches the application, or a page that goes on naming one the application removed (P056), a summary leads to the wrong field (P051), a question cannot be answered as asked (P052), or a control takes the name of a form part Limen uses (P053). What the words say, and what a state means, are not judged.
 - Library approval is a digest in the policy. There is no approver, expiry or revocation record for a library yet, as presentation extensions have.
 - A link or image may point at any `https` host; the policy restricts schemes, not origins.
 - No consumer build, CI gate or Studio export uses it (FCR-R129, R131, R132).

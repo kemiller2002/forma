@@ -140,7 +140,7 @@
      screen reader the control is required, so the mark has an empty text
      alternative; the page says in its own words what the mark means. */
   .forma-form[data-forma-required="marked"] :is(
-    .forma-field:has(> :required, > .forma-select > :required, > [aria-required="true"], > .forma-select > [aria-required="true"]) > .forma-field__label,
+    .forma-field:has(> :required, > .forma-select > :required, > [aria-required="true"], > .forma-select > [aria-required="true"], > .forma-file-upload [aria-required="true"]) > .forma-field__label,
     .forma-choice-group:has(> .forma-choice > [type="radio"]:required) > .forma-choice-group__legend,
     .forma-choice-group[aria-required="true"] > .forma-choice-group__legend,
     .forma-checkbox:has(> :required, > [aria-required="true"]) .forma-checkbox__label
@@ -2399,6 +2399,41 @@
     block-size: 1px;
     opacity: 0;
   }
+
+  /*
+   * The chooser of a file question: the browser's control covers the button, unseen, so that a press, a drop and a
+   * key all reach it, and its own words for what was chosen ("photo.jpg") never stand beside the application's list.
+   */
+  .forma-file-upload__choose {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    max-inline-size: 100%;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .forma-file-upload__choose input[type="file"] {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .forma-file-upload__choose:has(:focus-visible) {
+    outline: 3px solid var(--forma-color-focus-gap, #fafafa);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--forma-color-focus-ring, #161616);
+  }
+
+  .forma-file-upload__choose:has(:disabled) { opacity: 0.62; cursor: not-allowed; }
+
+  .forma-field .forma-file-upload__queue:not(:has(li)) { display: none; }
+  .forma-field .forma-file-upload__queue li { grid-template-columns: minmax(0, 1fr) auto; }
+  .forma-field .forma-file-upload__queue li > div:first-child { display: grid; gap: 0.375rem; justify-items: start; overflow-wrap: anywhere; }
 
   .forma-file-upload__queue {
     margin: 0;

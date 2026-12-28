@@ -5,7 +5,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["index", "saved", "request", "visit", "trip"];
+const PAGES = ["index", "saved", "request", "visit", "trip", "archive"];
 const WIDTHS = [320, 390, 768, 1280, 1440];
 const url = name => `/experiments/strict/form/out/${name}.html`;
 

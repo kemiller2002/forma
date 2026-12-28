@@ -83,6 +83,48 @@
         "address": "string",
         "words": "string"
       }
+    },
+    "lent": "boolean",
+    "archiveRefused": "boolean",
+    "placeRefused": "boolean",
+    "picturesRefused": "boolean",
+    "permissionRefused": "boolean",
+    "othersPictures": "boolean",
+    "picturesFull": "boolean",
+    "lentText": "string",
+    "noFile": "string",
+    "placeMessage": "string",
+    "picturesMessage": "string",
+    "permissionMessage": "string",
+    "picturesNews": "string",
+    "lettersNews": "string",
+    "pictures": {
+      "list": {
+        "id": "string",
+        "name": "string",
+        "size": "string",
+        "words": "string",
+        "tone": "string",
+        "problem": "string",
+        "sending": "boolean",
+        "wrong": "boolean",
+        "again": "boolean",
+        "progress": "number"
+      }
+    },
+    "letters": {
+      "list": {
+        "id": "string",
+        "name": "string",
+        "size": "string",
+        "words": "string",
+        "tone": "string",
+        "problem": "string",
+        "sending": "boolean",
+        "wrong": "boolean",
+        "again": "boolean",
+        "progress": "number"
+      }
     }
   },
   "events": {
@@ -213,6 +255,22 @@
     "trip:rules": {
       "value": true
     },
-    "trip:keep": {}
+    "trip:keep": {},
+    "archive:send": {},
+    "archive:place": {
+      "value": true
+    },
+    "archive:owner": {
+      "value": true
+    },
+    "archive:again": {
+      "item": "pictures"
+    },
+    "archive:remove": {
+      "item": "pictures"
+    },
+    "archive:remove-letter": {
+      "item": "letters"
+    }
   }
 }

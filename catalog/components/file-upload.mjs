@@ -153,6 +153,7 @@ export default {
     hooks: {
       "forma-file-upload": "Root grid (1rem gap) around the drop area and queue.",
       "forma-file-upload__drop": "Dashed-border selection area on the secondary surface. A `.forma-button` inside is the visible chooser; a nested `input[type=file]` is visually hidden but remains in the accessibility tree.",
+      "forma-file-upload__choose": "A `label.forma-button` outside the drop area whose `input[type=file]` covers it, unseen: a press, a dropped file and a key all reach the browser's control, and focus shows on the button. Used by `form-files` in strict pages.",
       "forma-file-upload__queue": "Unstyled list of files. Each `li` is a three-column grid (name and size, progress, status or action) that stacks below 48rem; `small` holds secondary text."
     },
     keyboard: [
@@ -181,7 +182,7 @@ export default {
       "Give each progress element an accessible name that includes the file name.",
       "Announce completed, failed and unknown outcomes (for example with a polite live region or [[toast]]), without announcing every progress tick.",
       "Validate type and size in the application and explain rejections in the row text.",
-      "Verify that keyboard focus on the visually hidden file input is visible; Forma does not currently draw a focus indicator on the Choose files label.",
+      "In the drop area, verify that keyboard focus on the visually hidden file input is visible; Forma draws a focus indicator on `forma-file-upload__choose` only.",
       "When adding a drop zone, keep the Choose files path and announce files added by drop."
     ]
   },
