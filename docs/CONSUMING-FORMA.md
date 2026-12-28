@@ -428,10 +428,9 @@ Additive. Check these when upgrading:
 - A button with `aria-pressed="true"` or `aria-current` in `forma-actions` or a command group now looks selected. Remove local styling for it.
 - `--forma-workspace-inspector: 0px` for an absent inspector is no longer needed. A key-value row with one label and one value is now flex, so a local `grid-template-columns` on it has no effect.
 - If you copied the choice card markup, add `aria-labelledby` and `aria-describedby` as `patterns/choice-group.html` now shows.
-- A policy that pins the strict form library needs its new SHA-256. Its pages must give `lang`, and mark their required fields; say what the mark means with `required-note`.
+- A policy that pins the strict form library needs its new SHA-256. Its pages must give `lang`. The library now marks required fields with an asterisk; say what it means with `required-note`.
 - A strict form may now be refused for answers, messages and summary links that never worked (FORMA-P039, P050 to P052), for a right-to-left language with no `dir` (P054) and for a number field that asks for a code (P055). In other pages these warn.
 - The checker refuses a `role="radiogroup"` whose radios have different names, or none, two groups of one form that share a name, and two radios marked as chosen (FORMA-P029). It refuses a control in a Limen form named after a part of the form, such as `reportValidity` (FORMA-P053).
-- A toolbar title that is an `h1`, `h2` or `h3` keeps its heading level's size, so it may be larger than before.
 - If you moved the padding of `forma-choice` with `padding-left`, use `padding-inline-start`.
 - An editor that draws its own diagram selection, handles or guides can use Forma's: put `data-forma-editing` on the figure. Leave it, the handles and the guides out of an export. `patterns/variants/diagram-editing.html` shows every part.
 - `data-forma-diagram-x` and its siblings rely on typed `attr()`. In a browser without it the nodes stack at the canvas origin, though the relationship list still reads correctly. Exports keep inline custom properties and do not depend on it.
@@ -458,7 +457,7 @@ From 2.2.0, a page that still has old findings can be held to having no new ones
   "findings": [{ "rule": "FORMA-P024", "file": "index.html", "message": "Button has no effect: it is not a form submit or reset and has no declared action.", "count": 2, "reason": "Two download buttons act through a script. Goes when Limen can save a file." }] }
 ```
 
-The list must match exactly. A new finding fails, and so does an entry whose finding has gone. `file` is the page's path below the directory that was checked. Pins, approvals and stray files cannot be listed. After an upgrade, `forma-presentation pin forma.policy.json --registry … --asset-root site-dist` records the new digests; review that change like any other.
+The list must match exactly. A new finding fails, and so does an entry whose finding has gone. `file` is the page's path below the directory that was checked. For a page checked as a file it is the file's name, or the path given when two files share a name. Pins, approvals and stray files cannot be listed. After an upgrade, `forma-presentation pin forma.policy.json --registry … --asset-root site-dist` records the new digests; review that change like any other.
 
 The command needs the .NET SDK 10.0 and builds the tool the first time it runs. The policy is the consumer's own file: it names the registry's SHA-256, the stylesheets and scripts the pages may load, and, for the strict profile, the libraries they may use (`docs/STRICT-PROFILE.md`).
 

@@ -58,6 +58,19 @@ test("the list must match exactly: more, fewer or none of a finding all fail", (
   assert.deepEqual(ids(unnamed, [{ ...entry, file: "index.html" }]), [3, "FORMA-P049", "FORMA-P021"]);
 });
 
+test("two pages checked as files, and named alike, are listed by the path given", () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "forma-known-"));
+  const at = name => path.join(dir, name);
+  const page = extra => canonical.replace("</main>", `${extra}</main>`);
+  ["a", "b"].forEach(name => { mkdirSync(at(name)); writeFileSync(at(`${name}/index.html`), page(name === "a" ? unnamed : "")); });
+  writeFileSync(at("policy.json"), json(unpinned));
+  const listed = file => {
+    writeFileSync(at("known.json"), json({ schema: "forma.known-findings/1", findings: [{ ...entry, file }] }));
+    return spawnSync("dotnet", [dll, "check", "a/index.html", "b/index.html", "--registry", registry, "--policy", "policy.json", "--known", "known.json"], { cwd: dir, encoding: "utf8" }).status;
+  };
+  assert.deepEqual(["a/index.html", "b/index.html", "index.html"].map(listed), [0, 3, 3]);
+});
+
 test("an entry gives a reason, and cannot excuse a pin, an approval or a stray file", () => {
   assert.match(check(unnamed, [{ ...entry, reason: " " }]).errors[0][1], /gives no reason/);
   for (const rule of ["FORMA-P040", "FORMA-P044", "FORMA-P094", "FORMA-S007"])

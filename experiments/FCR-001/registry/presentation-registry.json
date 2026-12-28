@@ -4,11 +4,11 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "5e3b7cd8ef9c138d05d412a033072f88dcb71bfbdc2317c6044a55f02ea7b18f"
+      "sha256": "34d2446c2f0fe629515dfc860dfe4031cd9681bf263d0d37defc3bf1f125f568"
     },
     {
       "path": "dist/marketing.css",
-      "sha256": "5b61b3cc35d8b2140b3019ef1779972c47db0d05abdeb38556c7e04b2901c6e0"
+      "sha256": "067433849c3bc4194cd35a318a0665b1e83b9e1e6556154c410925e23325505a"
     }
   ],
   "classes": {

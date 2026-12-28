@@ -1,7 +1,7 @@
 # Rendering workflows to HTML
 
 Forma renders a workflow to standards-based HTML with its public diagram
-contract (`.forma-diagram*`, contract 2.1.0). Static output is HTML and CSS only.
+contract (`.forma-diagram*`, contract 2.2.0). Static output is HTML and CSS only.
 Forma Studio is never involved.
 
 ## Fragment
