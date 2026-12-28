@@ -18,3 +18,13 @@ Fresh holdouts for the layout family LAY-FORM-SECTIONED, as FCR-R48, R81 and R12
 | brief-1.md | `34e9b41dba3f970a6eb19fa8fb07216b10bc0e44f62c3d860f71fcdd18e76bf6` |
 | brief-2.md | `384975da5a80157e6fd1b5352243c2f488d09fcbca8d985eef871d96c2eaa861` |
 | brief-3.md | `eccd5d27e9c676eaaead76868c3eb054fbbbca03542f0202d4415913dfc5661d` |
+
+## Round 2, set before its trials
+
+Round 1 ended with no page passing. The library is being changed, so round 2 uses three new briefs from another isolated writer, told only which three domains to avoid. The rules above hold. File upload is known to be missing (Limen has no file support) and counts against a page that needs it.
+
+| Brief | SHA-256 |
+| --- | --- |
+| brief-4.md | `15bde4bf473ca3fb88771df36e49205835cec2f40b0e451c68c40a7888184583` |
+| brief-5.md | `a93170d1b6395f1d766888fe02dbbceffdb8b028f14501d0b9d5bb77b4bd369e` |
+| brief-6.md | `183c36e0c93f52475b1f6d8c25f66d61fef952e039ffda3aac2c58bd04ed6eb3` |
