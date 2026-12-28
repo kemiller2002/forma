@@ -204,3 +204,23 @@ test("a short answer has a short field, a question is nearer its own control tha
   await page.setViewportSize({ width: 390, height: 900 });
   expect(await page.evaluate(() => document.querySelector("#room").getBoundingClientRect().width / document.querySelector("form").getBoundingClientRect().width)).toBeGreaterThan(0.98);
 });
+
+test("a form that can no longer be sent says so beside its buttons and has no Send; a message there may offer an action", async ({ page }) => {
+  await open(page, "?refuse=closed");
+  await complete(page);
+  await page.getByRole("button", { name: "Keep for later" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Kept for later" })).toBeVisible();
+  await page.getByRole("button", { name: "Forget them" }).click();
+  await expect(page.getByText("Kept for later")).toHaveCount(0);
+  await book(page).click();
+  await expect(page.getByText("Bookings are closed, so this cannot be sent.")).toBeVisible();
+  await expect(book(page)).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Keep for later" })).toBeVisible();
+});
+
+test("the summary's title counts what is wrong", async ({ page }) => {
+  await open(page);
+  await book(page).click();
+  await expect(page.getByRole("alert").getByRole("heading")).toHaveText("4 answers need another look");
+  await expect(page.getByRole("alert")).toContainText("Each line leads to its question.");
+});
