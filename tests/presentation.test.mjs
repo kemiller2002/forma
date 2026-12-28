@@ -386,6 +386,9 @@ test("content placed directly in main with no page frame is refused", () => {
   const check = (name, body) => { const file = path.join(directory, name); writeFileSync(file, canonical.replace(/<body[^>]*>[\s\S]*<\/body>/, `<body><main>${body}</main></body>`)); return run(["check", file, ...trust(f1Policy)]).ids.filter(id => id === "FORMA-P026").length; };
   assert.equal(check("bare.html", '<div class="forma-stack"><h1>Title</h1></div>'), 1);
   assert.equal(check("framed.html", '<div class="forma-container forma-stack"><h1>Title</h1></div>'), 0);
+  // A class on main that only arranges its content adds no space at the edge; one that frames it does.
+  const own = (name, classes) => { const file = path.join(directory, name); writeFileSync(file, canonical.replace(/<body[^>]*>[\s\S]*<\/body>/, `<body><main class="${classes}"><h1>Title</h1></main></body>`)); return run(["check", file, ...trust(f1Policy)]).ids.filter(id => id === "FORMA-P026").length; };
+  assert.deepEqual(["forma-stack", "forma-grid forma-measure", "forma-container", "forma-container forma-stack"].map((classes, index) => own(`own-${index}.html`, classes)), [1, 1, 0, 0]);
 });
 
 // find searches the catalog's words, not only class names (WI-0095): round-3 authors

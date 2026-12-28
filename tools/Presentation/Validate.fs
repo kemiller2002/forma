@@ -369,7 +369,11 @@ let private semanticFindings (routed: bool) (doc: Document) (scope: Scope) (el: 
             child.Tag = "template" || has "data-forma-fill" child
             || (classes child |> List.exists (fun c -> List.contains c [ "forma-container"; "forma-site"; "forma-app-shell"; "forma-section"; "forma-startup" ]))
         let unframed = childElements el |> List.filter (framed >> not)
-        if el.Tag = "main" && not (scope.Path.Contains "forma-") && not (List.isEmpty unframed) then
+        // A class that only arranges what is inside main supplies no gutter either, so it does not count as a frame.
+        let arranging = [ "forma-stack"; "forma-cluster"; "forma-grid"; "forma-measure" ]
+        let ownFrame = classes el |> List.exists (fun c -> c.StartsWith "forma-" && not (List.contains c arranging))
+        let shell = (let at = scope.Path.LastIndexOf " > " in if at < 0 then "" else scope.Path.Substring(0, at)).Contains "forma-"
+        if el.Tag = "main" && not ownFrame && not shell && not (List.isEmpty unframed) then
             [ finding "FORMA-P026" Error unframed.Head.Origin scope.Path "forma/page-frame" "Content sits directly in <main> with no page frame, so it touches the edge of the screen." "Wrap the content of <main> in an element with class forma-container (data-forma-width sets its width), or use the site or application shell."
               |> withExamples [ "patterns/container.html" ] ]
         else []
