@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
+import { sharesOf } from "./pattern-shares.mjs";
 
 const root = process.cwd();
 const css = fs.readFileSync(path.join(root, "dist", "all.css"), "utf8");
@@ -114,11 +115,18 @@ async function mobileMetrics(page) {
   });
 }
 
+const shares = sharesOf(patterns);
+
+test("the shares hold every canonical pattern once", () => {
+  expect(patterns.length).toBeGreaterThan(0);
+  expect(shares.flat()).toEqual(patterns);
+});
+
 for (const viewport of viewports) {
-  test(`all canonical patterns reflow on ${viewport.name} (${viewport.width}px)`, async ({ page }) => {
+  shares.forEach((share, index) => test(`all canonical patterns reflow on ${viewport.name} (${viewport.width}px, ${index + 1}/${shares.length})`, async ({ page }) => {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
 
-    for (const file of patterns) {
+    for (const file of share) {
       const source = fs.readFileSync(path.join(root, "patterns", file), "utf8");
       await page.setContent(documentFor(source));
       await exposeNativeState(page);
@@ -134,7 +142,7 @@ for (const viewport of viewports) {
         `${file} has undersized standalone touch targets at ${viewport.width}px: ${JSON.stringify(metrics.tooSmall)}`
       ).toEqual([]);
     }
-  });
+  }));
 }
 
 test("date range bounding box stays inside a constrained parent", async ({ page }) => {
