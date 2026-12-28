@@ -377,7 +377,8 @@ let private semanticFindings (routed: bool) (doc: Document) (scope: Scope) (el: 
         let ownFrame = classes el |> List.exists (fun c -> c.StartsWith "forma-" && not (List.contains c arranging))
         let shell = (let at = scope.Path.LastIndexOf " > " in if at < 0 then "" else scope.Path.Substring(0, at)).Contains "forma-"
         if el.Tag = "main" && not ownFrame && not shell && not (List.isEmpty unframed) then
-            [ finding "FORMA-P026" Error unframed.Head.Origin scope.Path "forma/page-frame" "Content sits directly in <main> with no page frame, so it touches the edge of the screen." "Wrap the content of <main> in an element with class forma-container (data-forma-width sets its width), or use the site or application shell."
+            // The bare main has always been refused. One that carries a layout class passed until 2.2.0, so it is told, not refused.
+            [ finding "FORMA-P026" (if classes el |> List.exists (fun c -> c.StartsWith "forma-") then Warning else Error) unframed.Head.Origin scope.Path "forma/page-frame" "Content sits directly in <main> with no page frame, so it touches the edge of the screen." "Wrap the content of <main> in an element with class forma-container (data-forma-width sets its width), or use the site or application shell."
               |> withExamples [ "patterns/container.html" ] ]
         else []
     image @ listSelect @ name @ unplain @ duplicate @ dangling @ dead @ gutter

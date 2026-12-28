@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Sperrmüll abholen lassen</title>
+<link rel="stylesheet" href="forma/all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1>Sperrmüll abholen lassen</h1><p>Melden Sie hier Ihren Sperrmüll an. Wir holen ihn kostenlos an der Straße ab. Pro Haushalt sind zwei Abholungen im Jahr möglich.</p><p class="forma-secondary-text">Alle Angaben sind erforderlich, außer sie sind mit „freiwillig“ gekennzeichnet.</p></header>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="abholungAnmelden">
+
+
+  
+<template data-if="angabenPruefen"><div class="forma-validation-summary" role="alert" tabindex="-1" aria-labelledby="pruefen-titel"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="pruefen-titel">Bitte prüfen Sie Ihre Angaben</h2><ul class="forma-validation-summary__list">
+    
+<template data-if="strasseFehlt"><li><a href="#strasse"><span data-text="strasseMeldung"></span></a></li></template>
+
+    
+<template data-if="hausnummerFalsch"><li><a href="#hausnummer"><span data-text="hausnummerMeldung"></span></a></li></template>
+
+    
+<template data-if="plzFalsch"><li><a href="#plz"><span data-text="plzMeldung"></span></a></li></template>
+
+    
+<template data-if="rolleFehlt"><li><a href="#rolle-mieter"><span data-text="rolleMeldung"></span></a></li></template>
+
+    
+<template data-if="sofasFalsch"><li><a href="#anzahl-sofas"><span data-text="sofasMeldung"></span></a></li></template>
+
+    
+<template data-if="bettenFalsch"><li><a href="#anzahl-betten"><span data-text="bettenMeldung"></span></a></li></template>
+
+    
+<template data-if="schraenkeFalsch"><li><a href="#anzahl-schraenke"><span data-text="schraenkeMeldung"></span></a></li></template>
+
+    
+<template data-if="tischeFalsch"><li><a href="#anzahl-tische"><span data-text="tischeMeldung"></span></a></li></template>
+
+    
+<template data-if="teppicheFalsch"><li><a href="#anzahl-teppiche"><span data-text="teppicheMeldung"></span></a></li></template>
+
+    
+<template data-if="geraeteFalsch"><li><a href="#anzahl-geraete"><span data-text="geraeteMeldung"></span></a></li></template>
+
+    
+<template data-if="andereFalsch"><li><a href="#anzahl-andere"><span data-text="andereMeldung"></span></a></li></template>
+
+    
+<template data-if="bemerkungZuLang"><li><a href="#bemerkung"><span data-text="bemerkungMeldung"></span></a></li></template>
+
+    
+<template data-if="terminFalsch"><li><a href="#termin-1"><span data-text="terminMeldung"></span></a></li></template>
+
+    
+<template data-if="stellplatzFehlt"><li><a href="#stellplatz-gehweg"><span data-text="stellplatzMeldung"></span></a></li></template>
+
+    
+<template data-if="nameFehlt"><li><a href="#name"><span data-text="nameMeldung"></span></a></li></template>
+
+    
+<template data-if="emailFalsch"><li><a href="#email"><span data-text="emailMeldung"></span></a></li></template>
+
+    
+<template data-if="telefonFalsch"><li><a href="#telefon"><span data-text="telefonMeldung"></span></a></li></template>
+
+    
+<template data-if="gelesenFehlt"><li><a href="#gelesen"><span data-text="gelesenMeldung"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  <!-- The layout takes three messages in all, so the three refusals share one alert: its fixed title is the technical
+       fault's; for the other two the application puts their own heading and text, in order, in ablehnungText. -->
+  
+<template data-if="anmeldungAbgelehnt"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">Ihre Anmeldung wurde nicht gesendet</h2><p data-text="ablehnungText"></p></div></div></template>
+
+  
+<template data-if="angemeldet"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">✓</div><div><h2 class="forma-alert__title">Ihre Abholung ist angemeldet.</h2><p data-text="angemeldetText"></p></div></div></template>
+
+
+  
+<section class="forma-stack" aria-labelledby="nicht-mitgenommen"><h2 id="nicht-mitgenommen">Das nehmen wir nicht mit</h2>
+
+    
+<p>Bauschutt und Renovierungsabfälle</p>
+
+    
+<p>Farben, Lacke und andere Schadstoffe</p>
+
+    
+<p>Autoreifen und Autoteile</p>
+
+    
+<p>Müllsäcke und Kartons mit Kleinteilen</p>
+
+    
+<p>Diese Abfälle können Sie am Wertstoffhof in der Industriestraße 12 abgeben.</p>
+
+  
+</section>
+
+
+  
+<section class="forma-stack" aria-labelledby="abholadresse"><h2 id="abholadresse">Abholadresse</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="strasse">Straße</label><input type="text" id="strasse" name="strasse" data-event="strasseGeaendert" aria-describedby="strasse-refused" data-bind-aria-invalid="strasseFehlt"><template data-if="strasseFehlt"><p class="forma-validation-message" id="strasse-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="strasseMeldung"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="hausnummer">Hausnummer</label><span class="forma-field__description" id="hausnummer-description">Zum Beispiel 14 oder 14 a</span><input type="text" id="hausnummer" name="hausnummer" data-event="hausnummerGeaendert" aria-describedby="hausnummer-description hausnummer-refused" data-bind-aria-invalid="hausnummerFalsch"><template data-if="hausnummerFalsch"><p class="forma-validation-message" id="hausnummer-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="hausnummerMeldung"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="plz">Postleitzahl</label><span class="forma-field__description" id="plz-description">Fünf Ziffern, zum Beispiel 48231</span><input type="text" inputmode="numeric" id="plz" name="plz" data-event="plzGeaendert" autocomplete="postal-code" aria-describedby="plz-description plz-refused" data-bind-aria-invalid="plzFalsch"><template data-if="plzFalsch"><p class="forma-validation-message" id="plz-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="plzMeldung"></span></p></template></div>
+
+    
+<p>Ort: Auental</p>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="rolle" aria-labelledby="rolle-legend" aria-describedby="rolle-refused" data-bind-aria-invalid="rolleFehlt"><legend class="forma-choice-group__legend" id="rolle-legend">Sie melden den Sperrmüll an als</legend>
+      
+<label class="forma-choice"><input type="radio" id="rolle-mieter" name="rolle" data-event="rolleGewaehlt" value="mieter" aria-labelledby="rolle-mieter-label"><span class="forma-choice__content"><strong id="rolle-mieter-label">Mieterin oder Mieter</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="rolle-eigentuemer" name="rolle" data-event="rolleGewaehlt" value="eigentuemer" aria-labelledby="rolle-eigentuemer-label"><span class="forma-choice__content"><strong id="rolle-eigentuemer-label">Eigentümerin oder Eigentümer</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="rolle-verwaltung" name="rolle" data-event="rolleGewaehlt" value="verwaltung" aria-labelledby="rolle-verwaltung-label"><span class="forma-choice__content"><strong id="rolle-verwaltung-label">Hausverwaltung</strong></span></label>
+
+    <template data-if="rolleFehlt"><p class="forma-validation-message" id="rolle-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="rolleMeldung"></span></p></template></fieldset>
+
+  
+</section>
+
+
+  
+<section class="forma-stack" aria-labelledby="sperrmuell"><h2 id="sperrmuell">Ihr Sperrmüll</h2>
+
+    
+<p>Was sollen wir abholen?</p>
+
+    
+<p>Geben Sie für jede Art die Anzahl der Stücke an. Insgesamt sind höchstens 12 Stücke möglich.</p>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="anzahl-sofas">Sofas und Sessel</label><input type="text" inputmode="numeric" id="anzahl-sofas" name="anzahl-sofas" data-event="sofasGeaendert" value="0" aria-describedby="anzahl-sofas-refused" data-bind-aria-invalid="sofasFalsch"><template data-if="sofasFalsch"><p class="forma-validation-message" id="anzahl-sofas-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="sofasMeldung"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="anzahl-betten">Matratzen und Bettgestelle</label><input type="text" inputmode="numeric" id="anzahl-betten" name="anzahl-betten" data-event="bettenGeaendert" value="0" aria-describedby="anzahl-betten-refused" data-bind-aria-invalid="bettenFalsch"><template data-if="bettenFalsch"><p class="forma-validation-message" id="anzahl-betten-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="bettenMeldung"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="anzahl-schraenke">Schränke und Regale</label><input type="text" inputmode="numeric" id="anzahl-schraenke" name="anzahl-schraenke" data-event="schraenkeGeaendert" value="0" aria-describedby="anzahl-schraenke-refused" data-bind-aria-invalid="schraenkeFalsch"><template data-if="schraenkeFalsch"><p class="forma-validation-message" id="anzahl-schraenke-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="schraenkeMeldung"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="anzahl-tische">Tische und Stühle</label><input type="text" inputmode="numeric" id="anzahl-tische" name="anzahl-tische" data-event="tischeGeaendert" value="0" aria-describedby="anzahl-tische-refused" data-bind-aria-invalid="tischeFalsch"><template data-if="tischeFalsch"><p class="forma-validation-message" id="anzahl-tische-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="tischeMeldung"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="anzahl-teppiche">Teppiche</label><input type="text" inputmode="numeric" id="anzahl-teppiche" name="anzahl-teppiche" data-event="teppicheGeaendert" value="0" aria-describedby="anzahl-teppiche-refused" data-bind-aria-invalid="teppicheFalsch"><template data-if="teppicheFalsch"><p class="forma-validation-message" id="anzahl-teppiche-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="teppicheMeldung"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="anzahl-geraete">Große Elektrogeräte, zum Beispiel Waschmaschinen</label><input type="text" inputmode="numeric" id="anzahl-geraete" name="anzahl-geraete" data-event="geraeteGeaendert" value="0" aria-describedby="anzahl-geraete-refused" data-bind-aria-invalid="geraeteFalsch"><template data-if="geraeteFalsch"><p class="forma-validation-message" id="anzahl-geraete-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="geraeteMeldung"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="anzahl-andere">Andere Möbel</label><input type="text" inputmode="numeric" id="anzahl-andere" name="anzahl-andere" data-event="andereGeaendert" value="0" aria-describedby="anzahl-andere-refused" data-bind-aria-invalid="andereFalsch"><template data-if="andereFalsch"><p class="forma-validation-message" id="anzahl-andere-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="andereMeldung"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="bemerkung">Bemerkung (freiwillig)</label><span class="forma-field__description" id="bemerkung-description">Zum Beispiel: Das Sofa ist länger als zwei Meter.</span><textarea id="bemerkung" name="bemerkung" data-event="bemerkungGeaendert" rows="4" aria-describedby="bemerkung-description bemerkung-refused" data-bind-aria-invalid="bemerkungZuLang"></textarea><template data-if="bemerkungZuLang"><p class="forma-validation-message" id="bemerkung-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="bemerkungMeldung"></span></p></template></div>
+
+  
+</section>
+
+
+  
+<section class="forma-stack" aria-labelledby="termin"><h2 id="termin">Termin</h2>
+
+    <!-- Example data: the library has no repeated choice, so the service's dates have to be written at compile time. -->
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="abholtag" aria-labelledby="abholtag-legend" aria-describedby="abholtag-description abholtag-refused" data-bind-aria-invalid="terminFalsch"><legend class="forma-choice-group__legend" id="abholtag-legend">Wählen Sie einen Abholtag</legend><p class="forma-selection-guidance" id="abholtag-description">Wir kommen zwischen 6 und 15 Uhr.</p>
+      
+<label class="forma-choice"><input type="radio" id="termin-1" name="abholtag" data-event="terminGewaehlt" value="2027-01-12" aria-labelledby="termin-1-label"><span class="forma-choice__content"><strong id="termin-1-label">Dienstag, 12. Januar 2027</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="termin-2" name="abholtag" data-event="terminGewaehlt" value="2027-01-14" aria-labelledby="termin-2-label"><span class="forma-choice__content"><strong id="termin-2-label">Donnerstag, 14. Januar 2027</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="termin-3" name="abholtag" data-event="terminGewaehlt" value="2027-01-19" aria-labelledby="termin-3-label"><span class="forma-choice__content"><strong id="termin-3-label">Dienstag, 19. Januar 2027</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="termin-4" name="abholtag" data-event="terminGewaehlt" value="2027-01-21" aria-labelledby="termin-4-label"><span class="forma-choice__content"><strong id="termin-4-label">Donnerstag, 21. Januar 2027</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="termin-5" name="abholtag" data-event="terminGewaehlt" value="2027-01-26" aria-labelledby="termin-5-label"><span class="forma-choice__content"><strong id="termin-5-label">Dienstag, 26. Januar 2027</strong></span></label>
+
+    <template data-if="terminFalsch"><p class="forma-validation-message" id="abholtag-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="terminMeldung"></span></p></template></fieldset>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="stellplatz" aria-labelledby="stellplatz-legend" aria-describedby="stellplatz-description stellplatz-refused" data-bind-aria-invalid="stellplatzFehlt"><legend class="forma-choice-group__legend" id="stellplatz-legend">Wo stellen Sie den Sperrmüll hin?</legend><p class="forma-selection-guidance" id="stellplatz-description">Stellen Sie den Sperrmüll frühestens am Vorabend ab 18 Uhr hinaus. Der Gehweg muss frei bleiben.</p>
+      
+<label class="forma-choice"><input type="radio" id="stellplatz-gehweg" name="stellplatz" data-event="stellplatzGewaehlt" value="gehweg" aria-labelledby="stellplatz-gehweg-label"><span class="forma-choice__content"><strong id="stellplatz-gehweg-label">Am Gehweg direkt vor dem Haus</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="stellplatz-strasse" name="stellplatz" data-event="stellplatzGewaehlt" value="strasse" aria-labelledby="stellplatz-strasse-label"><span class="forma-choice__content"><strong id="stellplatz-strasse-label">An der nächsten befahrbaren Straße</strong></span></label>
+
+    <template data-if="stellplatzFehlt"><p class="forma-validation-message" id="stellplatz-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="stellplatzMeldung"></span></p></template></fieldset>
+
+  
+</section>
+
+
+  
+<section class="forma-stack" aria-labelledby="kontakt"><h2 id="kontakt">Kontakt</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="name">Vor- und Nachname</label><input type="text" id="name" name="name" data-event="nameGeaendert" autocomplete="name" aria-describedby="name-refused" data-bind-aria-invalid="nameFehlt"><template data-if="nameFehlt"><p class="forma-validation-message" id="name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="nameMeldung"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="email">E-Mail-Adresse</label><span class="forma-field__description" id="email-description">An diese Adresse senden wir die Bestätigung.</span><input type="text" inputmode="email" id="email" name="email" data-event="emailGeaendert" autocomplete="email" aria-describedby="email-description email-refused" data-bind-aria-invalid="emailFalsch"><template data-if="emailFalsch"><p class="forma-validation-message" id="email-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="emailMeldung"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="telefon">Telefonnummer (freiwillig)</label><span class="forma-field__description" id="telefon-description">Nur für Rückfragen am Abholtag</span><input type="tel" id="telefon" name="telefon" data-event="telefonGeaendert" autocomplete="tel" aria-describedby="telefon-description telefon-refused" data-bind-aria-invalid="telefonFalsch"><template data-if="telefonFalsch"><p class="forma-validation-message" id="telefon-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="telefonMeldung"></span></p></template></div>
+
+    
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="erinnerung" name="erinnerung" data-event="erinnerungGeaendert" value="ja" aria-labelledby="erinnerung-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="erinnerung-label">Erinnern Sie mich am Tag vor der Abholung per E-Mail</span></span></label>
+
+    
+<fieldset class="forma-choice-group" id="gelesen-gruppe" aria-describedby="gelesen-gruppe-refused"><legend class="forma-choice-group__legend">Das nehmen wir nicht mit</legend>
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="gelesen" name="gelesen" data-event="gelesenGeaendert" value="gelesen" aria-labelledby="gelesen-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="gelesen-label">Ich habe gelesen, was nicht mitgenommen wird</span></span></label>
+
+    <template data-if="gelesenFehlt"><p class="forma-validation-message" id="gelesen-gruppe-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="gelesenMeldung"></span></p></template></fieldset>
+
+    
+<p>Wir nutzen Ihre Angaben nur für diese Abholung und löschen sie nach 12 Monaten.</p>
+
+    
+<p><a href="datenschutz.html">Datenschutzerklärung</a></p>
+
+  
+</section>
+
+
+  
+<div class="forma-actions">
+    
+<button type="submit" data-forma-variant="primary" data-bind-disabled="wirdGesendet">Abholung verbindlich anmelden</button>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>
