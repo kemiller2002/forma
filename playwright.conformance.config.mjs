@@ -9,6 +9,7 @@ export default defineConfig({
   testDir: "./tests",
   testMatch: [
     "site-browser/ui-conformance-helpers.spec.mjs",
+    "site-browser/ui-conformance-declared-groups.spec.mjs",
     "site-browser/catalog-interactions.spec.mjs",
     "site-browser/catalog-alignment.spec.mjs",
     "site-browser/forma-geometry.spec.mjs",

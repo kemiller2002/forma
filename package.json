@@ -134,7 +134,7 @@
     "workflow:validate": "dotnet run --project src/workflow/Forma.Workflow.Cli -c Release -- validate examples/workflows/forma/workflows/*.forma-workflow.json",
     "design:validate": "node tools/design-contract/cli.mjs validate examples/design/valid/*.forma-design.json",
     "test:workflow-package": "node --test tests/workflow-package.test.mjs",
-    "test:workflow-browser": "playwright test tests/browser/workflow-static.spec.mjs tests/browser/workflow-embed.spec.mjs",
+    "test:workflow-browser": "playwright test tests/browser/workflow-static.spec.mjs tests/browser/workflow-embed.spec.mjs tests/browser/workflow-embed-lifecycle.spec.mjs",
     "workflow:check": "npm run workflow:test && npm run workflow:build && npm run test:workflow-package && npm run test:workflow-browser",
     "test:machine": "playwright test tests/browser/machine-operability.spec.mjs",
     "ui:conformance": "npm run site:build && npm run catalog:check && npm run test:package && playwright test --config=playwright.conformance.config.mjs",
