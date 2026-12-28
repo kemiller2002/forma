@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "b0053ff2ee6ede7672afa5ae",
-        "recordedAt": "2026-12-28T00:24:18.000Z",
+        "id": "5cdcf7068075dc7bcc950ed5",
+        "recordedAt": "2026-12-28T03:45:11.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "0999509415b60ffb5953145f1f042ebcd8cf99d4",
+        "commit": "72217dc0e0cfcac5c233cb64b72ef3fbcfa1817e",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "0999509415b60ffb5953145f1f042ebcd8cf99d4",
-        "summary": "Forma 2.2.0 complete on the branch: strict form library attacked twice and fixed, the parts HelixNote's live page needed, check --known and pin. Studio's editor runs on it with 2 findings, HelixNote's trial page with 6. Browser conformance passes locally.",
-        "nextAction": "When pull request 238 is merged and 2.2.0 is published, apply the Studio change with real pins.",
+        "remoteCommit": "72217dc0e0cfcac5c233cb64b72ef3fbcfa1817e",
+        "summary": "Forma 2.2.0: release review fixes, HelixNote and Folio gaps, and the strict form library 3.1.0 with files, stored answers, steps and confirmation. FCR-004: three rounds of unseen briefs, none passed; 18 of 45, 32 of 44, 37 of 44 requirements met.",
+        "nextAction": "Owner merges pull request 238 to release 2.2.0; then push the Studio adoption. Before the form family can qualify: photo preview, bound words in confirmation lines, leave warning, new briefs.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
