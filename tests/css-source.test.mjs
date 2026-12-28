@@ -52,3 +52,22 @@ test("mobile ordinal labels override desktop top alignment", () => {
   assert.equal(mobile.declarations.find(item => item.property === "align-self").value, "center");
   assert.ok(rules.indexOf(mobile) > rules.indexOf(desktop));
 });
+
+test("the page frame is the same with and without the marketing layer", () => {
+  const frame = (file) => flattenCss(parseCss(fs.readFileSync(file, "utf8"))).rules
+    .filter(({ selector }) => /\.forma-container(?![\w-])/.test(selector))
+    .map(({ selector, context, declarations }) => ({
+      selector,
+      context: context.filter(({ name }) => name !== "layer").map(({ name, prelude }) => `${name} ${prelude}`),
+      // components.css may not have the marketing layout roles, so it falls back to the primitive each one is set from.
+      declarations: declarations.map(({ property, value }) => `${property}: ${value.replace(/var\((--forma-layout-[\w-]+), var\(--forma-primitive-[\w-]+\)\)/g, "var($1)")}`)
+    }));
+  const framed = frame("src/styles/components.css");
+  assert.ok(framed.length >= 8);
+  assert.deepEqual(framed, frame("src/marketing/layouts.css"));
+
+  const roles = fs.readFileSync("src/marketing/roles.css", "utf8");
+  const fallbacks = [...fs.readFileSync("src/styles/components.css", "utf8").matchAll(/var\((--forma-layout-(?:width-[a-z]+|gutter)), var\((--forma-primitive-[\w-]+)\)\)/g)];
+  assert.ok(fallbacks.length > 0);
+  fallbacks.forEach(([, role, primitive]) => assert.ok(roles.includes(`${role}: var(${primitive});`), `${role} is not set from ${primitive}`));
+});

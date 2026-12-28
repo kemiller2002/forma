@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Demander une carte de stationnement résident</title>
+<link rel="stylesheet" href="forma/all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1>Demander une carte de stationnement résident</h1><div class="forma-stack forma-form-lead">
+<p>Cette carte vous permet de stationner dans votre zone de résidence pendant un an. Elle coûte 45 € par an pour un véhicule. Vous ne payez rien aujourd'hui : nous vous enverrons un lien de paiement si votre demande est acceptée.</p>
+
+<p>Préparez votre certificat d'immatriculation (carte grise) et un justificatif de domicile de moins de trois mois. Comptez environ 5 minutes.</p>
+
+<p>Tous les champs sont obligatoires, sauf ceux marqués « facultatif ».</p>
+</div></header>
+<template data-if="envoyee">
+<section class="forma-stack" id="confirmation-region" tabindex="-1" data-focus-target="confirmation" aria-labelledby="confirmation"><div role="status"><h2 id="confirmation">Votre demande a bien été envoyée</h2><p data-text="confirmationTexte"></p></div>
+    
+<p>Et maintenant ?</p>
+
+    
+<ul class="forma-form-list">
+      
+<li>Nous vérifions vos documents sous 5 jours ouvrés.</li>
+
+      
+<li>Si tout est en ordre, vous recevez un lien pour payer 45 €.</li>
+
+      
+<li>Votre carte est valable dès le paiement.</li>
+
+    </ul>
+
+    
+<p>En attendant, votre véhicule doit respecter les règles de stationnement payant.</p>
+
+    
+<p><a class="forma-form-link" href="accueil.html">Retour à l'accueil</a></p>
+
+  </section>
+</template>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="demande:envoyer" data-bind-hidden="envoyee">
+
+  
+  
+  
+
+  
+
+  
+<template data-if="refusee"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="resume" aria-labelledby="resume"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="resume">Votre demande n'a pas été envoyée</h2><ul class="forma-validation-summary__list">
+    
+<template data-if="prenomRefuse"><li><a href="#prenom"><span data-text="prenomErreur"></span></a></li></template>
+
+    
+<template data-if="nomRefuse"><li><a href="#nom"><span data-text="nomErreur"></span></a></li></template>
+
+    
+<template data-if="emailRefuse"><li><a href="#email"><span data-text="emailErreur"></span></a></li></template>
+
+    
+<template data-if="telephoneRefuse"><li><a href="#telephone"><span data-text="telephoneErreur"></span></a></li></template>
+
+    
+<template data-if="rueRefuse"><li><a href="#rue"><span data-text="rueErreur"></span></a></li></template>
+
+    
+<template data-if="codePostalRefuse"><li><a href="#code-postal"><span data-text="codePostalErreur"></span></a></li></template>
+
+    
+<template data-if="zoneRefuse"><li><a href="#zone"><span data-text="zoneErreur"></span></a></li></template>
+
+    
+<template data-if="emmenagementRefuse"><li><a href="#emmenagement"><span data-text="emmenagementErreur"></span></a></li></template>
+
+    
+<template data-if="immatriculationRefuse"><li><a href="#immatriculation"><span data-text="immatriculationErreur"></span></a></li></template>
+
+    
+<template data-if="modeleRefuse"><li><a href="#modele"><span data-text="modeleErreur"></span></a></li></template>
+
+    
+<template data-if="proprietaireRefuse"><li><a href="#proprietaire-moi"><span data-text="proprietaireErreur"></span></a></li></template>
+
+    
+<template data-if="declarationRefuse"><li><a href="#declaration"><span data-text="declarationErreur"></span></a></li></template>
+
+  </ul></div></div></template>
+
+
+  
+<section class="forma-stack" aria-labelledby="s-coordonnees"><h2 id="s-coordonnees">Vos coordonnées</h2>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="civilite" aria-labelledby="civilite-legend"><legend class="forma-choice-group__legend" id="civilite-legend">Civilité (facultatif)</legend>
+      
+<label class="forma-choice"><input type="radio" id="civilite-madame" name="civilite" data-event="demande:civilite" value="madame" aria-labelledby="civilite-madame-label"><span class="forma-choice__content"><strong id="civilite-madame-label">Madame</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="civilite-monsieur" name="civilite" data-event="demande:civilite" value="monsieur" aria-labelledby="civilite-monsieur-label"><span class="forma-choice__content"><strong id="civilite-monsieur-label">Monsieur</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="civilite-sans" name="civilite" data-event="demande:civilite" value="sans-reponse" aria-labelledby="civilite-sans-label"><span class="forma-choice__content"><strong id="civilite-sans-label">Je préfère ne pas répondre</strong></span></label>
+
+    </fieldset>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="prenom">Prénom</label><input id="prenom" name="prenom" data-event="demande:prenom" autocomplete="given-name" aria-required="true" aria-describedby="prenom-refused" data-bind-aria-invalid="prenomRefuse"><template data-if="prenomRefuse"><p class="forma-validation-message" id="prenom-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="prenomErreur"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="nom">Nom</label><span class="forma-field__description" id="nom-description">Tel qu'il figure sur votre certificat d'immatriculation.</span><input id="nom" name="nom" data-event="demande:nom" autocomplete="family-name" aria-required="true" aria-describedby="nom-description nom-refused" data-bind-aria-invalid="nomRefuse"><template data-if="nomRefuse"><p class="forma-validation-message" id="nom-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="nomErreur"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="email">Adresse e-mail</label><span class="forma-field__description" id="email-description">Nous vous enverrons la réponse à cette adresse.</span><input type="text" inputmode="email" id="email" name="email" data-event="demande:email" autocomplete="email" aria-required="true" aria-describedby="email-description email-refused" data-bind-aria-invalid="emailRefuse"><template data-if="emailRefuse"><p class="forma-validation-message" id="email-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="emailErreur"></span></p></template></div>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="telephone">Téléphone (facultatif)</label><span class="forma-field__description" id="telephone-description">Pour vous joindre si un document est illisible. Exemple : 06 12 34 56 78</span><input type="tel" inputmode="tel" id="telephone" name="telephone" data-event="demande:telephone" autocomplete="tel" aria-describedby="telephone-description telephone-refused" data-bind-aria-invalid="telephoneRefuse"><template data-if="telephoneRefuse"><p class="forma-validation-message" id="telephone-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="telephoneErreur"></span></p></template></div>
+
+  
+</section>
+
+
+  
+<section class="forma-stack" aria-labelledby="s-domicile"><h2 id="s-domicile">Votre domicile</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="rue">Numéro et rue</label><span class="forma-field__description" id="rue-description">Exemple : 12 bis, rue des Tanneurs</span><input id="rue" name="rue" data-event="demande:rue" autocomplete="address-line1" aria-required="true" aria-describedby="rue-description rue-refused" data-bind-aria-invalid="rueRefuse"><template data-if="rueRefuse"><p class="forma-validation-message" id="rue-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="rueErreur"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="complement">Complément d'adresse (facultatif)</label><span class="forma-field__description" id="complement-description">Bâtiment, étage, appartement</span><input id="complement" name="complement" data-event="demande:complement" autocomplete="address-line2" aria-describedby="complement-description"></div>
+
+    
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="code-postal">Code postal</label><input type="text" inputmode="numeric" id="code-postal" name="code-postal" data-event="demande:code-postal" autocomplete="postal-code" aria-required="true" aria-describedby="code-postal-refused" data-bind-aria-invalid="codePostalRefuse"><template data-if="codePostalRefuse"><p class="forma-validation-message" id="code-postal-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="codePostalErreur"></span></p></template></div>
+
+    
+<dl class="forma-key-value-list">
+<div><dt>Commune</dt><dd data-text="commune"></dd></div>
+</dl>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="zone">Zone de stationnement</label><span class="forma-field__description" id="zone-description">La zone est indiquée sur les panneaux de votre rue.</span><span class="forma-select"><select class="forma-select__input" id="zone" name="zone" data-event="demande:zone" aria-required="true" aria-describedby="zone-description zone-refused" data-bind-aria-invalid="zoneRefuse">
+      <option value="">Choisissez une zone</option>
+      <option value="A">Zone A : Centre historique</option>
+      <option value="B">Zone B : Gare</option>
+      <option value="C">Zone C : Les Halles</option>
+      <option value="D">Zone D : Quai Nord</option>
+      <option value="E">Zone E : Faubourg Saint-Luc</option>
+      <option value="F">Zone F : Hôpital</option>
+    </select><span class="forma-select__indicator" aria-hidden="true"></span></span><template data-if="zoneRefuse"><p class="forma-validation-message" id="zone-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="zoneErreur"></span></p></template></div>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="emmenagement">Date d'emménagement</label><span class="forma-field__description" id="emmenagement-description">Exemple : 15/09/2025</span><input type="text" id="emmenagement" name="emmenagement" data-event="demande:emmenagement" autocomplete="off" aria-required="true" aria-describedby="emmenagement-description emmenagement-refused" data-bind-aria-invalid="emmenagementRefuse"><template data-if="emmenagementRefuse"><p class="forma-validation-message" id="emmenagement-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="emmenagementErreur"></span></p></template></div>
+
+  
+</section>
+
+
+  
+<section class="forma-stack" aria-labelledby="s-vehicule"><h2 id="s-vehicule">Votre véhicule</h2>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="immatriculation">Numéro d'immatriculation</label><span class="forma-field__description" id="immatriculation-description">Exemple : AB-123-CD</span><input id="immatriculation" name="immatriculation" data-event="demande:immatriculation" autocomplete="off" aria-required="true" aria-describedby="immatriculation-description immatriculation-refused" data-bind-aria-invalid="immatriculationRefuse"><template data-if="immatriculationRefuse"><p class="forma-validation-message" id="immatriculation-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="immatriculationErreur"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="modele">Marque et modèle</label><span class="forma-field__description" id="modele-description">Exemple : Renault Clio</span><input id="modele" name="modele" data-event="demande:modele" aria-required="true" aria-describedby="modele-description modele-refused" data-bind-aria-invalid="modeleRefuse"><template data-if="modeleRefuse"><p class="forma-validation-message" id="modele-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="modeleErreur"></span></p></template></div>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="proprietaire" aria-required="true" aria-labelledby="proprietaire-legend" aria-describedby="proprietaire-refused" data-bind-aria-invalid="proprietaireRefuse"><legend class="forma-choice-group__legend" id="proprietaire-legend">À qui appartient ce véhicule ?</legend>
+      
+<label class="forma-choice"><input type="radio" id="proprietaire-moi" name="proprietaire" data-event="demande:proprietaire" value="moi" aria-labelledby="proprietaire-moi-label"><span class="forma-choice__content"><strong id="proprietaire-moi-label">À moi</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="proprietaire-employeur" name="proprietaire" data-event="demande:proprietaire" value="employeur" aria-labelledby="proprietaire-employeur-label"><span class="forma-choice__content"><strong id="proprietaire-employeur-label">À mon employeur (véhicule de fonction)</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="proprietaire-location" name="proprietaire" data-event="demande:proprietaire" value="location" aria-labelledby="proprietaire-location-label"><span class="forma-choice__content"><strong id="proprietaire-location-label">À une société de location (location longue durée)</strong></span></label>
+
+    <template data-if="proprietaireRefuse"><p class="forma-validation-message" id="proprietaire-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="proprietaireErreur"></span></p></template></fieldset>
+
+    
+<template data-if="vehiculeEmployeur"><div class="forma-alert" data-state="attention" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>Joignez aussi une attestation de votre employeur indiquant que vous utilisez ce véhicule à titre personnel. Vous pouvez l'ajouter avec votre certificat d'immatriculation.</p></div></div></template>
+
+  
+</section>
+
+
+  
+<section class="forma-stack" aria-labelledby="s-justificatifs"><h2 id="s-justificatifs">Vos justificatifs</h2>
+
+    
+<div class="forma-alert" data-state="unknown"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p><strong>L'ajout de fichiers n'est pas encore disponible sur cette page.</strong></p><p>Documents à fournir :</p>
+      
+<ul class="forma-form-list">
+        
+<li>Certificat d'immatriculation. PDF, JPG ou PNG, 5 Mo maximum par fichier. Une photo nette suffit.</li>
+
+        
+<li>Justificatif de domicile. Facture d'énergie, d'eau ou d'internet, ou quittance de loyer, de moins de trois mois. PDF, JPG ou PNG, 5 Mo maximum.</li>
+
+      </ul>
+
+    </div></div>
+
+  
+</section>
+
+
+  
+<section class="forma-stack" aria-labelledby="s-declaration"><h2 id="s-declaration">Déclaration</h2>
+
+    
+<div class="forma-field"><label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="declaration" name="declaration" data-event="demande:declaration" value="oui" aria-required="true" aria-labelledby="declaration-label" aria-describedby="declaration-refused" data-bind-aria-invalid="declarationRefuse"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="declaration-label">Je certifie que les informations fournies sont exactes et que ce véhicule stationne habituellement à mon domicile.</span></span></label><template data-if="declarationRefuse"><p class="forma-validation-message" id="declaration-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="declarationErreur"></span></p></template></div>
+
+    
+<p>Vos données sont utilisées uniquement par le service Stationnement pour traiter votre demande. Elles sont conservées pendant deux ans.</p>
+
+    
+<p><a class="forma-form-link" href="vos-droits.html">En savoir plus sur vos droits</a></p>
+
+  
+</section>
+
+
+  
+<div class="forma-actions">
+    
+<template data-if="dejaCarte"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>Une carte existe déjà pour ce véhicule</p><p data-text="dejaCarteTexte"></p></div></div></template>
+
+    
+<template data-if="panne"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>Nous n'avons pas pu envoyer votre demande</p><p data-text="panneTexte"></p></div></div></template>
+
+    
+<button type="submit" data-forma-variant="primary" data-bind-disabled="envoiEnCours" data-text="envoyerLibelle">Envoyer ma demande</button>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<form-sectioned title="Plan a class outing" summary="Tell us who is coming and how you will travel." required-note="Questions marked * need an answer before we can book." event="trip:send" done-from="booked" lang="en" description="A class outing request that uses conditional questions, repeated rows, projected choices and a total.">
+  <form-notice slot="notice" tone="unknown" title="Before you begin" text="Have these to hand:">
+    <form-list>
+      <form-list-item text="the class list"></form-list-item>
+      <form-list-item text="the name of an adult who can be reached on the day"></form-list-item>
+    </form-list>
+    <form-link href="tel:+15550100" label="Rather talk? Call the outings desk"></form-link>
+  </form-notice>
+  <form-confirmation slot="confirmation" id="booked" heading="Your outing is booked" heading-from="bookedHeading" text-from="bookedText">
+    <form-facts>
+      <form-fact label="Reference" value-from="reference"></form-fact>
+      <form-fact label="Seats" value-from="seats"></form-fact>
+      <form-fact-when when-from="byCoach" label="Coach" value-from="coachWords"></form-fact-when>
+    </form-facts>
+    <form-subheading text="What happens next"></form-subheading>
+    <form-steps>
+      <form-list-item-when when-from="byCoach" text="We send the coach times two days before."></form-list-item-when>
+      <form-list-item text="Bring the reference with you."></form-list-item>
+    </form-steps>
+    <form-link href="index.html" label="Go to your settings"></form-link>
+  </form-confirmation>
+  <form-summary id="trip-problems" when-from="tripRefused" title="Some answers need another look" title-from="problemCount" intro="Each line leads to its question.">
+    <form-summary-item for="teacher" when-from="teacherRefused" text-from="teacherMessage"></form-summary-item>
+    <form-summary-item for="day" when-from="dayRefused" text-from="dayMessage"></form-summary-item>
+    <form-summary-item for="coach-stop" when-from="stopRefused" text-from="stopMessage"></form-summary-item>
+    <form-summary-item for="walk-minutes" when-from="walkRefused" text-from="walkMessage"></form-summary-item>
+    <form-summary-list each="groupProblems" key="id" href-from="address" text-from="words"></form-summary-list>
+    <form-summary-item for="seats" when-from="seatsRefused" text-from="seatsMessage"></form-summary-item>
+    <form-summary-item for="rules" when-from="rulesRefused" text-from="rulesMessage"></form-summary-item>
+  </form-summary>
+  <form-alert when-from="full" title="That day is full" text-from="fullText"></form-alert>
+  <form-alert when-from="closed" title="Bookings are closed" text-from="closedText"></form-alert>
+  <form-alert when-from="broken" title="We could not reach the booking desk" text-from="brokenText"></form-alert>
+  <form-section id="who" heading="Who is asking">
+    <form-field id="teacher" event="trip:teacher" name="teacher" label="Your name" autocomplete="name" size="medium" error-when="teacherRefused" error-from="teacherMessage" app-required></form-field>
+    <form-pair>
+      <form-field id="room" event="trip:room" name="room" label="Room" inputmode="numeric" size="short"></form-field>
+      <form-field id="planned" event="trip:planned" name="planned" type="date" label="Date you asked the parents" size="short"></form-field>
+    </form-pair>
+  </form-section>
+  <form-section id="when" heading="When and how">
+    <form-radio-list id="day" legend="Which day suits you?" event="trip:day" name="day" each="days" key="id" value-from="id" label-from="words" checked-from="chosen" empty-when="noDays" empty-text="No day is free just now." error-when="dayRefused" error-from="dayMessage" app-required></form-radio-list>
+    <form-button label="Look for days again" event="trip:days-again" off-from="sending"></form-button>
+    <form-radio-group id="travel" legend="How will you get there?">
+      <form-radio id="travel-coach" event="trip:travel" name="travel" value="coach" label="By coach"></form-radio>
+      <form-radio id="travel-foot" event="trip:travel" name="travel" value="foot" label="On foot"></form-radio>
+    </form-radio-group>
+    <form-when when-from="byCoach">
+      <form-select-list id="coach-stop" event="trip:stop" name="coach-stop" label="Where should the coach stop?" each="stops" key="id" value-from="id" label-from="words" prompt="Choose a stop" size="medium" error-when="stopRefused" error-from="stopMessage" app-required></form-select-list>
+    </form-when>
+    <form-when when-from="onFoot">
+      <form-field id="walk-minutes" event="trip:walk" name="walk-minutes" label="Minutes on foot" inputmode="numeric" size="short" error-when="walkRefused" error-from="walkMessage" app-required></form-field>
+      <form-message when-from="longWalk" announce="alert" tone="attention" text="That is a long way for small legs. Please speak to us before you set out." link-label="Call the outings desk" link-href="tel:+15550100"></form-message>
+    </form-when>
+  </form-section>
+  <form-section id="groups" heading="The groups">
+    <form-rows each="groups" key="id" title-from="title" add-label="Add a group" add-event="trip:group-add" add-off-from="groupsFull" remove-label="Remove" remove-event="trip:group-remove" remove-off-from="only" status-from="groupNews">
+      <form-row-field id-from="nameId" event="trip:group-name" name="group-name" label="Group name" size="medium" value-from="name"></form-row-field>
+      <form-row-field id-from="countId" event="trip:group-count" name="group-count" label="Children" inputmode="numeric" size="short" error-when="countRefused" error-from="countMessage" error-id-from="countMessageId" app-required></form-row-field>
+      <form-row-select id-from="lunchId" event="trip:group-lunch" name="group-lunch" label="Lunch" size="medium">
+        <option value="own">They bring their own</option>
+        <option value="ours">We provide it</option>
+      </form-row-select>
+    </form-rows>
+    <form-figure id="seats" label="Seats needed" value-from="seats" description="At most 60 for one outing." error-when="seatsRefused" error-from="seatsMessage"></form-figure>
+  </form-section>
+  <form-section id="last" heading="Anything else">
+    <form-textarea id="remarks" event="trip:remarks" name="remarks" label="Remarks" rows="3" live count-from="remarksCount" count-said-from="remarksSaid"></form-textarea>
+    <form-agreement id="rules" event="trip:rules" name="rules" value="yes" label="An adult stays with every group" error-when="rulesRefused" error-from="rulesMessage"></form-agreement>
+  </form-section>
+  <form-actions>
+    <form-message when-from="kept" announce="status" tone="ok" title="Kept for later" text="Your answers are kept for a week." text-from="keptText" action-label="Forget them" action-event="trip:forget"></form-message>
+    <form-message when-from="closed" announce="status" tone="attention" text="Bookings are closed, so this cannot be sent."></form-message>
+    <form-submit pending-from="sending" gone-from="closed" label="Book the outing" label-from="sendWords"></form-submit>
+    <form-save event="trip:keep" pending-from="sending" label="Keep for later"></form-save>
+  </form-actions>
+</form-sectioned>

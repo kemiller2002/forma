@@ -1,6 +1,6 @@
 {
   "name": "@echelon-foundry/design-system",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "private": false,
   "type": "module",
   "description": "Zero-component-runtime, brand-neutral HTML and CSS design system.",
@@ -84,6 +84,10 @@
     "tools/Presentation/cli.mjs",
     "contracts/layouts",
     "docs/STRICT-PROFILE.md",
+    "experiments/strict/form/source",
+    "experiments/strict/form/form.view.json",
+    "experiments/strict/form/policy.json",
+    "catalog/planned.json",
     "docs/LAYOUT-CONTRACTS.md"
   ],
   "scripts": {
@@ -94,7 +98,7 @@
     "runtime:build": "node tools/build-runtime.mjs",
     "theme:build": "node tools/theme-bootstrap/build.mjs",
     "test:theme": "node --test tests/theme-bootstrap.test.mjs && playwright test tests/browser/theme-bootstrap.spec.mjs --project=chromium",
-    "test:presentation": "dotnet build tools/Presentation -c Release --nologo -v q && FORMA_PRESENTATION_BUILT=1 node --test tests/presentation.test.mjs tests/render-check.test.mjs tests/capability-status.test.mjs tests/presentation-extension.test.mjs tests/layout-family.test.mjs tests/strict-profile.test.mjs tests/strict-profile-pipeline.test.mjs tests/strict-profile-round7.test.mjs tests/strict-profile-round8.test.mjs tests/strict-form.test.mjs tests/differential.test.mjs",
+    "test:presentation": "dotnet build tools/Presentation -c Release --nologo -v q && FORMA_PRESENTATION_BUILT=1 node --test tests/presentation.test.mjs tests/presentation-known.test.mjs tests/render-check.test.mjs tests/capability-status.test.mjs tests/presentation-extension.test.mjs tests/layout-family.test.mjs tests/strict-profile.test.mjs tests/strict-profile-pipeline.test.mjs tests/strict-profile-round7.test.mjs tests/strict-profile-round8.test.mjs tests/strict-form.test.mjs tests/strict-form-answers.test.mjs tests/strict-form-parts.test.mjs tests/differential.test.mjs",
     "test:tokens": "node --test tests/token-compiler.test.mjs tests/token-validator.test.mjs",
     "tokens:validate": "dotnet run --project tools/TokenValidator/TokenValidator.fsproj -c Release -- --self",
     "test:browser": "playwright test",
@@ -111,7 +115,7 @@
     "site:mobile": "playwright test --config=playwright.site.config.mjs",
     "pack:verify": "npm run build && npm pack --dry-run",
     "test:package": "node --test tests/package-contract.test.mjs tests/conformance-package.test.mjs",
-    "test:css": "node --test tests/region-queries.test.mjs tests/brand-neutrality.test.mjs tests/breakpoints.test.mjs tests/css-source.test.mjs tests/dist-css.test.mjs tests/contrast-pairs.test.mjs tests/nontext-contrast.test.mjs tests/diagram-contract.test.mjs tests/p0-components-css.test.mjs tests/p0-components-wi0074-css.test.mjs",
+    "test:css": "node --test tests/region-queries.test.mjs tests/brand-neutrality.test.mjs tests/breakpoints.test.mjs tests/css-source.test.mjs tests/dist-css.test.mjs tests/contrast-pairs.test.mjs tests/nontext-contrast.test.mjs tests/diagram-contract.test.mjs tests/p0-components-css.test.mjs tests/p0-components-wi0074-css.test.mjs tests/editor-controls-css.test.mjs",
     "test:contrast": "node --test tests/contrast-pairs.test.mjs && playwright test tests/browser/pattern-contrast.spec.mjs --project=chromium",
     "brands:build": "dotnet run --project tools/BrandCompiler/BrandCompiler.fsproj -- brands dist/brands",
     "color:build": "node tools/color-contract/build.mjs",

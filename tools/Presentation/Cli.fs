@@ -23,13 +23,18 @@ let usage =
   check     PATH... --registry FILE --policy FILE           validate HTML files or deploy directories
   compile   SOURCE... --lib FILE... --registry FILE --policy FILE --out DIR
   verify    --manifest FILE [--lib FILE...] --registry FILE --policy FILE
+  pin       POLICY --registry FILE [--asset-root DIR]       record the digests of the files the policy names, after an upgrade
   probe     SOURCE... --registry FILE --policy FILE       print each source that compiles, with its page and tree
-  describe  CLASS --registry FILE                           one component's classes, attributes and patterns
-  find      TERM... --registry FILE [--guide FILE]          components whose name (or, with --guide, catalog text) holds every TERM
+  describe  CLASS | COMPOSITION [--registry FILE]          one component's classes, attributes and patterns, or one shipped
+                                                           composition's parameters and slots
+  find      TERM... [--registry FILE] [--guide FILE]        components and strict compositions whose text holds every TERM
+                                                           (both commands use the package's own registry and guide by default)
 
   --profile strict         require the strict component-first profile (forma-strict-source/1): the policy must
                            claim it and pin its libraries; check, which validates authored HTML, cannot satisfy it
   --json                   machine-readable output (forma.diagnostics/1)
+  --known FILE             findings not fixed yet, each with a reason (forma.known-findings/1); the list must match
+                           exactly, so a new finding and an entry whose finding has gone both fail (check only)
   --audit                  report findings but exit 0 (check only)
   --registry-sha256 HEX    pin supplied by the protected build
   --policy-sha256 HEX      pin supplied by the protected build
@@ -51,7 +56,7 @@ let rec parseArgs (args: string list) (acc: Args) : Args =
         parseArgs rest { acc with Options = acc.Options.Add(name, existing @ [ value ]) }
     | value :: rest -> parseArgs rest { acc with Positional = value :: acc.Positional }
 
-let private valued = set [ "--registry"; "--policy"; "--out"; "--manifest"; "--lib"; "--profile"; "--registry-sha256"; "--policy-sha256"; "--asset-root"; "--hooks"; "--patterns"; "--layouts"; "--guide" ]
+let private valued = set [ "--registry"; "--policy"; "--out"; "--manifest"; "--lib"; "--profile"; "--registry-sha256"; "--policy-sha256"; "--asset-root"; "--known"; "--hooks"; "--patterns"; "--layouts"; "--guide" ]
 let private repeatable = set [ "--lib"; "--patterns"; "--layouts" ]
 
 /// What is wrong with the options as given, if anything. An option the tool does not know was dropped
@@ -61,7 +66,7 @@ let private trusting = set [ "--registry"; "--policy"; "--registry-sha256"; "--p
 /// What each command reads. An option that belongs to another command was accepted and ignored, as an
 /// unknown one had been (eighth round).
 let private reads =
-    Map.ofList [ "check", trusting.Add "--audit"; "compile", trusting.Add "--out"; "verify", trusting.Add "--manifest"; "probe", trusting
+    Map.ofList [ "check", trusting + set [ "--audit"; "--known" ]; "pin", set [ "--registry"; "--asset-root" ]; "compile", trusting.Add "--out"; "verify", trusting.Add "--manifest"; "probe", trusting
                  "registry", set [ "--hooks"; "--patterns"; "--layouts"; "--out"; "--json" ]
                  "describe", set [ "--registry"; "--json" ]; "find", set [ "--registry"; "--guide"; "--json" ] ]
 
@@ -117,7 +122,7 @@ let trust (args: Args) : (Context * Diagnostic list) option =
                 [ finding "FORMA-P040" Error (origin policyPath) "" "presentation-policy/1#pins" (sprintf "The policy pins registry %s but the registry supplied is %s." policy.RegistrySha256 registry.Digest)
                       "Upgrade the policy pin together with the Forma release, in a reviewed change." ]
             else []
-        let ctx = { Registry = registry; Policy = policy; Today = DateTime.UtcNow.ToString "yyyy-MM-dd"; AssetRoot = one args "--asset-root" }
+        let ctx = { Registry = registry; Policy = policy; Today = DateTime.UtcNow.ToString "yyyy-MM-dd"; AssetRoot = one args "--asset-root"; PageFolder = None }
         Some(ctx, declared @ pin "--registry-sha256" registry.Digest "Registry" registryPath @ pin "--policy-sha256" policy.Digest "Policy" policyPath)
     | _ -> None
 

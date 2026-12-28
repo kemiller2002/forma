@@ -86,3 +86,11 @@ Round 5 ran under `HOLDOUT-PROTOCOL-ROUND-5.md`; results in `experiments/breadth
 | FCR-R84 | Registered | Revalidation triggers are in the round-5 protocol. |
 
 Unchanged: R54, R57, R60 to R63, R65 to R67, R69 to R79, R82.
+
+## Corrected on 2026-12-28
+
+An audit (`experiments/READINESS-AUDIT-2026-12-28.md`) found three rows above too simple:
+
+- **FCR-R81** is partly met. No fresh holdout followed the later enhancements until `experiments/FCR-004`.
+- **FCR-R60**: `RLP-001` holds a blind review, of other arms. Conventional CSS scored highest there.
+- **FCR-R70** has one baseline: the Studio route in FCR-001.

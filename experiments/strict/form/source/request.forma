@@ -1,0 +1,27 @@
+<form-sectioned title="Ask for support" summary="We answer within one working day." required-note="Fields marked * are required." event="request:send" lang="en" description="A support request built under the strict profile.">
+  <form-summary id="request-problems" when-from="requestRefused" title="Some answers need your attention">
+    <form-summary-item for="topic-access" when-from="topicRefused" text-from="topicMessage"></form-summary-item>
+    <form-summary-item for="details" when-from="detailsRefused" text-from="detailsMessage"></form-summary-item>
+    <form-summary-item for="channel-email" when-from="channelRefused" text-from="channelMessage"></form-summary-item>
+  </form-summary>
+  <form-outcome when-from="saved" title="Sent" text-from="savedMessage"></form-outcome>
+  <form-section id="request" heading="Your request">
+    <form-radio-group id="topic" legend="What is it about?" description="Choose the closest one." error="Choose what your request is about." error-when="topicRefused" error-from="topicMessage">
+      <form-radio id="topic-access" event="request:topic" name="topic" value="access" label="Access" description="Signing in, permissions and locked accounts." required></form-radio>
+      <form-radio id="topic-billing" event="request:topic" name="topic" value="billing" label="Billing" description="Invoices, payment methods and refunds."></form-radio>
+      <form-radio id="topic-fault" event="request:topic" name="topic" value="fault" label="Something does not work"></form-radio>
+    </form-radio-group>
+    <form-textarea id="details" event="request:details" name="details" label="What happened" description="Say what you did, what you expected and what you saw." rows="6" error="Say what happened." error-when="detailsRefused" error-from="detailsMessage" required></form-textarea>
+    <form-field id="since" event="request:since" name="since" type="date" label="Since when"></form-field>
+  </form-section>
+  <form-section id="contact" heading="Reaching you">
+    <form-checkbox-group id="channel" legend="How may we answer?" description="Choose at least one." error-when="channelRefused" error-from="channelMessage">
+      <form-checkbox id="channel-email" event="request:channel-email" name="channel" value="email" label="Email" description="To the address on your account."></form-checkbox>
+      <form-checkbox id="channel-phone" event="request:channel-phone" name="channel" value="phone" label="Telephone"></form-checkbox>
+    </form-checkbox-group>
+  </form-section>
+  <form-actions>
+    <form-submit pending-from="saving" label="Send request"></form-submit>
+    <form-cancel label="Cancel" href="index.html"></form-cancel>
+  </form-actions>
+</form-sectioned>

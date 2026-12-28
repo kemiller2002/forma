@@ -2,33 +2,73 @@
   "schema": "forma.build-manifest/1",
   "profile": "forma-strict-source/1",
   "compiler": "0.1.0",
-  "forma": "2.1.1",
-  "registrySha256": "5e3ccdc8a87b320b6c34e363e8c9b467f6cd003cc87214dc4e51062494931c2d",
-  "policySha256": "885c3ddf82167c28a4caee4e74d6675aee717b1778073f10a98e7ed026ac9d3a",
+  "forma": "2.2.0",
+  "registrySha256": "c19b1ca47d50e406fcbfe289058cf4413a48a1ba302ca6b61cc27da019d2d715",
+  "policySha256": "484e85893ff5828c46268428ec397e8c78cb0e5bdad2173620e7867d947e7f2e",
   "libraries": [
     {
       "path": "../../../compositions/form-sectioned.forma",
-      "sha256": "48c05d0d9e8c9283c1203cabe6cda9b152865dd516cac0f36ded1dac5e67faae"
+      "sha256": "71a9fac4fadc9f6a1cf22afe6745d2bf4aa0f64a54a88ae5ef49daaeed99753d"
     }
   ],
   "sources": [
     {
       "path": "source/index.forma",
-      "sha256": "32f69a29c2f59c93e3c40ed942786bc7ccb4506e717d7716b34a0f208795d8ee"
+      "sha256": "d8fd006d8f7235177500204b4846d427c0362a5f1dce5c5d8f6f455a6ad661b5"
     },
     {
       "path": "source/saved.forma",
-      "sha256": "4259216915395cc2df5a4e55764d03c061720ad796cdd219bf769ac83cba2dc9"
+      "sha256": "df98a5d3dae15e2f498589e72bf07086e2a26de3600ba16704c8b6907c7ba36b"
+    },
+    {
+      "path": "source/request.forma",
+      "sha256": "f8cef6391658e6a10209234de02d7c38d06e6ca7908b3b20db81f9b036c8ddb6"
+    },
+    {
+      "path": "source/visit.forma",
+      "sha256": "c46332281ddecc42e7d2e5b309843b07bb67fa83f8b508b12f7769878c318c2a"
+    },
+    {
+      "path": "source/trip.forma",
+      "sha256": "afd0910bd540282172e6a3f96bb5262b0c2b3855b906e6d91c9864063fdbf52c"
+    },
+    {
+      "path": "source/archive.forma",
+      "sha256": "6fab3f4aacf7f98a2c9f28beb4090153cca8623e1c3c1023844d109b48c5c319"
+    },
+    {
+      "path": "source/plot.forma",
+      "sha256": "af37b335b0bc893e769d3e2676860624db346bba26c9f97486122e4ffb2bce59"
     }
   ],
   "outputs": [
     {
       "path": "index.html",
-      "sha256": "358b59c051906c2b89b9694b5b51a85d4dce46e15917d37929ac5cf678b9f950"
+      "sha256": "58ec683009a7a1b0c5d5b04ab105f3d0076fbff185987cc0d91a61f8e4082306"
     },
     {
       "path": "saved.html",
-      "sha256": "5cd38d3244e97042904ba2346070d741f5356b8ee5b45535f938ae29bf1f7b22"
+      "sha256": "802cf5bcdd5f1ce2c9ba7f27008b9c511f4cc028a2c2b8160622ec9491df3dda"
+    },
+    {
+      "path": "request.html",
+      "sha256": "112721a807d36f9fe97cd5d2ef8c5949328c0024953333f46042ca32ceeb5d14"
+    },
+    {
+      "path": "visit.html",
+      "sha256": "26eaf57ab785e2cd2909b87f8067430d85c8a7bd28b30278c6eb8663a5ac80a2"
+    },
+    {
+      "path": "trip.html",
+      "sha256": "19bc7cce96a5c6fca12b8b4ffc7cc7539191375e4ef5640041e16e3c14666973"
+    },
+    {
+      "path": "archive.html",
+      "sha256": "7a1b951dd9365b15bd55cac62b83fc15de403082b86f190138551174b5c5c9f0"
+    },
+    {
+      "path": "plot.html",
+      "sha256": "87f43d80492f9c3335fd45b37c0b8a1080fc850c719e480020edbab0f4918a62"
     }
   ],
   "assets": []

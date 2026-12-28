@@ -1,0 +1,101 @@
+{
+  "view": {
+    "registered": "boolean",
+    "refused": "boolean",
+    "nameRefused": "boolean",
+    "emailRefused": "boolean",
+    "mobileRefused": "boolean",
+    "addressRefused": "boolean",
+    "petNameRefused": "boolean",
+    "animalRefused": "boolean",
+    "sexRefused": "boolean",
+    "ageRefused": "boolean",
+    "weightRefused": "boolean",
+    "neuteredRefused": "boolean",
+    "microchipRefused": "boolean",
+    "vaccinatedRefused": "boolean",
+    "ownerRefused": "boolean",
+    "emailKnown": "boolean",
+    "sendFailed": "boolean",
+    "sending": "boolean",
+    "registeredText": "string",
+    "mobileGiven": "string",
+    "problemCount": "string",
+    "nameMessage": "string",
+    "emailMessage": "string",
+    "mobileMessage": "string",
+    "addressMessage": "string",
+    "petNameMessage": "string",
+    "animalMessage": "string",
+    "sexMessage": "string",
+    "ageMessage": "string",
+    "weightMessage": "string",
+    "neuteredMessage": "string",
+    "microchipMessage": "string",
+    "vaccinatedMessage": "string",
+    "ownerMessage": "string",
+    "emailKnownText": "string",
+    "sendFailedText": "string",
+    "registerWords": "string"
+  },
+  "events": {
+    "register:send": {},
+    "register:name": {
+      "value": true
+    },
+    "register:email": {
+      "value": true
+    },
+    "register:mobile": {
+      "value": true
+    },
+    "register:address": {
+      "value": true
+    },
+    "register:call-time": {
+      "value": true
+    },
+    "register:pet-name": {
+      "value": true
+    },
+    "register:animal": {
+      "value": true
+    },
+    "register:breed": {
+      "value": true
+    },
+    "register:sex": {
+      "value": true
+    },
+    "register:age": {
+      "value": true
+    },
+    "register:weight": {
+      "value": true
+    },
+    "register:neutered": {
+      "value": true
+    },
+    "register:microchip": {
+      "value": true
+    },
+    "register:vaccinated": {
+      "value": true
+    },
+    "register:previous-vet": {
+      "value": true
+    },
+    "register:health-notes": {
+      "value": true
+    },
+    "register:heard": {
+      "value": true
+    },
+    "register:owner": {
+      "value": true
+    },
+    "register:tips": {
+      "value": true
+    }
+  }
+}

@@ -16,7 +16,9 @@ type Context =
       Policy: Policy
       Today: string
       /// Directory that relative asset references resolve against; None skips digest checks.
-      AssetRoot: string option }
+      AssetRoot: string option
+      /// The folder of the page being checked, as a path below AssetRoot, when it lies there.
+      PageFolder: string option }
 
 /// What an element inherits from its ancestors.
 type private Scope =
@@ -34,7 +36,9 @@ type private Scope =
 
 type private Document =
     { Ids: Map<string, int>
-      LabelTargets: Set<string> }
+      LabelTargets: Set<string>
+      /// Item fields that a label's `for` is bound to: in a row, the control whose id is bound to the same field is its control.
+      BoundLabelTargets: Set<string> }
 
 let private urlAttributes = set [ "href"; "src"; "action"; "formaction"; "poster"; "cite"; "data" ]
 let private safeSchemes = set [ "http"; "https"; "mailto"; "tel" ]
@@ -267,19 +271,20 @@ let private assetFindings (ctx: Context) (scope: Scope) (el: Element) : Diagnost
                 [ finding "FORMA-P041" Error el.Origin scope.Path "presentation-policy/1#assets" (sprintf "Asset '%s' does not match its pinned digest." reference) "Reinstall the pinned release; do not edit installed assets." ]
             else []
         | _ -> []
+    let names = namesPinned ctx.PageFolder
     match el.Tag with
     | "style" ->
         [ finding "FORMA-P005" Error el.Origin scope.Path "presentation-policy/1#styles" "Style elements are not allowed." "Appearance lives in the pinned stylesheets named by the policy." ]
     | "script" ->
-        match attr "src" el |> Option.bind (fun src -> ctx.Policy.Scripts |> List.tryFind (fun s -> s.Href = src)) with
+        match attr "src" el |> Option.bind (fun src -> ctx.Policy.Scripts |> List.tryFind (fun s -> names src s)) with
         | Some asset -> digest asset asset.Href
         | None ->
             [ finding "FORMA-P006" Error el.Origin scope.Path "presentation-policy/1#scripts" "This script is not named by the policy." "Only the pinned Limen kernel and scripts listed in the policy may load. Behaviour belongs to the application engine." ]
     | "link" when attr "rel" el |> Option.exists (fun rel -> rel.ToLowerInvariant().Split(' ') |> Array.contains "stylesheet") ->
         let href = attr "href" el |> Option.defaultValue ""
-        let fromExtension = extensions ctx |> List.tryFind (fun x -> x.StylesheetHref = href) |> Option.map (fun x -> { Href = x.StylesheetHref; Sha256 = x.StylesheetSha256 })
-        match ctx.Policy.Stylesheets |> List.tryFind (fun s -> s.Href = href) |> Option.orElse fromExtension with
-        | Some asset -> digest asset href
+        let fromExtension = extensions ctx |> List.map (fun x -> { Href = x.StylesheetHref; Sha256 = x.StylesheetSha256 }) |> List.tryFind (names href)
+        match ctx.Policy.Stylesheets |> List.tryFind (fun s -> names href s) |> Option.orElse fromExtension with
+        | Some asset -> digest asset asset.Href
         | None ->
             [ finding "FORMA-P009" Error el.Origin scope.Path "presentation-policy/1#stylesheets" (sprintf "Stylesheet '%s' is not named by the policy." href) "Pages load only the pinned Forma and brand stylesheets."
               |> withAlternatives (ctx.Policy.Stylesheets |> List.map (fun s -> s.Href)) ]
@@ -308,8 +313,15 @@ let private semanticFindings (routed: bool) (doc: Document) (scope: Scope) (el: 
             let labelled =
                 scope.InLabel
                 || (attr "id" el |> Option.exists doc.LabelTargets.Contains)
-                || [ "aria-label"; "aria-labelledby" ] |> List.exists (fun n -> attr n el |> Option.exists (fun v -> v.Trim() <> ""))
-            if labelled || List.contains kind [ "hidden"; "submit"; "reset"; "button" ] then []
+                || (attr "data-bind-id" el |> Option.exists doc.BoundLabelTargets.Contains)
+                || [ "aria-label"; "aria-labelledby"; "data-bind-aria-label" ] |> List.exists (fun n -> attr n el |> Option.exists (fun v -> v.Trim() <> ""))
+            // Nobody reaches a control that is hidden from assistive technology and out of the tab order (a script's
+            // data channel), so it has no name to give. Both must be fixed in the source, not bound.
+            let unreachable =
+                attr "aria-hidden" el = Some "true"
+                && (attr "tabindex" el |> Option.exists (fun t -> t.Trim().StartsWith "-"))
+                && not (has "data-bind-aria-hidden" el || has "data-bind-tabindex" el)
+            if labelled || unreachable || List.contains kind [ "hidden"; "submit"; "reset"; "button" ] then []
             else [ finding "FORMA-P021" Error el.Origin scope.Path a11y (sprintf "<%s> has no label." el.Tag) "Associate a <label for> with the control's id, as the Forma field pattern does." |> withExamples [ "patterns/field.html" ] ]
         | _ -> []
     // An id is compared and referenced as written, and a browser decodes it first and splits references on
@@ -336,7 +348,7 @@ let private semanticFindings (routed: bool) (doc: Document) (scope: Scope) (el: 
             @ (match attr "href" el |> Option.map fragmentAddress with | Some h when h.StartsWith "#" && h.Length > 1 && (not routed || (not (h.StartsWith "#/") && not (h.StartsWith "#!"))) -> [ "href", h.Substring 1 ] | _ -> [])
         targets
         |> List.filter (fun (_, id) -> not (doc.Ids.ContainsKey id))
-        |> List.map (fun (n, id) -> finding "FORMA-P023" Error el.Origin scope.Path a11y (sprintf "%s refers to '%s', which does not exist in this document." n id) "Point at an existing id.")
+        |> List.map (fun (n, id) -> finding "FORMA-P023" Error el.Origin scope.Path a11y (sprintf "%s refers to '%s', which does not exist in this document." n id) (if id.EndsWith "-refused" then "Point at an existing id. In a form composition, error-when also needs error-from: the words it shows." else "Point at an existing id."))
     let dead =
         let bound = [ "data-event"; "data-rich-event"; "popovertarget"; "commandfor"; "disabled"; "data-bind-href"; "data-dialog" ] |> List.exists (fun n -> has n el)
         // An empty href reloads the current page. That is the declared outcome of the start-up
@@ -363,8 +375,13 @@ let private semanticFindings (routed: bool) (doc: Document) (scope: Scope) (el: 
             child.Tag = "template" || has "data-forma-fill" child
             || (classes child |> List.exists (fun c -> List.contains c [ "forma-container"; "forma-site"; "forma-app-shell"; "forma-section"; "forma-startup" ]))
         let unframed = childElements el |> List.filter (framed >> not)
-        if el.Tag = "main" && not (scope.Path.Contains "forma-") && not (List.isEmpty unframed) then
-            [ finding "FORMA-P026" Error unframed.Head.Origin scope.Path "forma/page-frame" "Content sits directly in <main> with no page frame, so it touches the edge of the screen." "Wrap the content of <main> in an element with class forma-container (data-forma-width sets its width), or use the site or application shell."
+        // A class that only arranges what is inside main supplies no gutter either, so it does not count as a frame.
+        let arranging = [ "forma-stack"; "forma-cluster"; "forma-grid"; "forma-measure" ]
+        let ownFrame = classes el |> List.exists (fun c -> c.StartsWith "forma-" && not (List.contains c arranging))
+        let shell = (let at = scope.Path.LastIndexOf " > " in if at < 0 then "" else scope.Path.Substring(0, at)).Contains "forma-"
+        if el.Tag = "main" && not ownFrame && not shell && not (List.isEmpty unframed) then
+            // The bare main has always been refused. One that carries a layout class passed until 2.2.0, so it is told, not refused.
+            [ finding "FORMA-P026" (if classes el |> List.exists (fun c -> c.StartsWith "forma-") then Warning else Error) unframed.Head.Origin scope.Path "forma/page-frame" "Content sits directly in <main> with no page frame, so it touches the edge of the screen." "Wrap the content of <main> in an element with class forma-container (data-forma-width sets its width), or use the site or application shell."
               |> withExamples [ "patterns/container.html" ] ]
         else []
     image @ listSelect @ name @ unplain @ duplicate @ dangling @ dead @ gutter
@@ -415,9 +432,12 @@ let private extensionFindings (ctx: Context) (tops: Element list) : Diagnostic l
 let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
     let tops = nodes |> List.choose (function Element e -> Some e | _ -> None)
     let all = tops |> List.collect (fun e -> e :: descendants e)
+    // A base element changes what every address on the page is relative to, so none is resolved from its folder.
+    let ctx = if all |> List.exists (fun e -> e.Tag = "base") then { ctx with PageFolder = None } else ctx
     let doc =
         { Ids = all |> List.choose (attr "id") |> List.countBy id |> Map.ofList
-          LabelTargets = all |> List.filter (fun e -> e.Tag = "label") |> List.choose (attr "for") |> Set.ofList }
+          LabelTargets = all |> List.filter (fun e -> e.Tag = "label") |> List.choose (attr "for") |> Set.ofList
+          BoundLabelTargets = all |> List.filter (fun e -> e.Tag = "label") |> List.choose (attr "data-bind-for") |> Set.ofList }
     let scope = { Path = ""; Roots = Set.empty; ExtensionRoots = Set.empty; InForm = false; InLabel = false; Conditional = false; Fields = Set.empty; InItem = false }
     let unverified =
         match ctx.Policy.View, all |> List.tryFind (fun e -> e.Attrs |> List.exists (fun (n, _) -> n = "data-event" || n = "data-text" || n = "data-if" || n = "data-each" || n.StartsWith "data-bind-")) with
@@ -428,61 +448,5 @@ let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
                   "Limen bindings are present but the policy names no view contract, so binding names are not verified."
                   "Add a <page>.view.json (Limen docs/28) and name it in the policy." ]
         | _ -> []
-    // A label names its control with everything in it. A description written inside the label, and also
-    // named as the description, is read as part of the name and then again as the description: "Region" was
-    // announced as its label, its description and its value together (found by rendering the sectioned form).
-    let described =
-        all
-        |> List.filter (fun e -> e.Tag = "label")
-        |> List.collect (fun label ->
-            let inside = descendants label
-            let ids = inside |> List.choose (attr "id") |> Set.ofList
-            inside
-            |> List.filter (fun c ->
-                List.contains c.Tag [ "input"; "select"; "textarea" ]
-                && not ([ "aria-label"; "aria-labelledby" ] |> List.exists (fun n -> attr n c |> Option.exists (fun v -> v.Trim() <> "")))
-                && ((attr "aria-describedby" c |> Option.defaultValue "").Split([| ' '; '\t'; '\n' |], System.StringSplitOptions.RemoveEmptyEntries) |> Array.exists ids.Contains
-                    // A description that nothing refers to is still words inside the label.
-                    || inside |> List.exists (fun d -> classes d |> List.exists (fun cl -> cl.StartsWith "forma-" && cl.EndsWith "__description"))))
-            |> List.map (fun c ->
-                finding "FORMA-P027" Error c.Origin (segment c) "forma/accessibility-obligations" (sprintf "<%s> is named by a label that also holds its description, so the description is read as part of its name and then again." c.Tag)
-                    "Give the label's words an id and name the control with aria-labelledby, as Forma's select, checkbox and switch patterns do."))
-    // A browser changes a written value that is not in its field type's own format, and says nothing: a
-    // date not written yyyy-mm-dd and a number with a comma are emptied, and a space or line break at the
-    // edge of an address is dropped (measured in Chromium, Firefox and WebKit). A password written into
-    // the page is a secret anyone can read in its source.
-    let values =
-        let changed (kind: string) (value: string) : string option =
-            let matches (pattern: string) = System.Text.RegularExpressions.Regex.IsMatch(value, pattern)
-            match kind with
-            | "password" -> Some "is a password written into the page, where anyone who opens its source reads it"
-            | "date" when not (matches "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" && fst (System.DateTime.TryParseExact(value, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None))) ->
-                Some "is not a date written yyyy-mm-dd, so a browser shows the field empty"
-            | "number" when not (matches "^-?([0-9]+|[0-9]*\\.[0-9]+)([eE][-+]?[0-9]+)?$") -> Some "is not a number as a browser reads one (digits, an optional point, no comma, sign or space), so a browser shows the field empty"
-            | "text" | "search" | "tel" | "url" | "email" when value.Contains '\n' || value.Contains '\r' -> Some "holds a line break, which a browser removes from a one-line field"
-            | "url" | "email" when value <> value.Trim() -> Some "begins or ends with a space, which a browser removes"
-            | _ -> None
-        all
-        |> List.filter (fun e -> e.Tag = "input")
-        |> List.collect (fun e ->
-            match attr "value" e with
-            | Some value when value <> "" ->
-                changed ((attr "type" e |> Option.defaultValue "text").ToLowerInvariant()) (decoded value)
-                |> Option.map (fun why -> finding "FORMA-P028" Error e.Origin (segment e) "forma/accessibility-obligations" (sprintf "The value \"%s\" %s." (if attr "type" e = Some "password" then "…" else value) why) "Write the value in the form its field type takes, or leave it out.")
-                |> Option.toList
-            | _ -> [])
-    // Limen does not send a form's fields with its submit event: each control fires its own event, on change
-    // and again when the form is submitted (kernel 0.9.1, "submit flush"). A named control with no event of
-    // its own inside a form that has one is typed into and never reaches the engine.
-    let unheard =
-        all
-        |> List.filter (fun e -> e.Tag = "form" && has "data-event" e)
-        |> List.collect (fun form ->
-            descendants form
-            |> List.filter (fun c -> List.contains c.Tag [ "input"; "select"; "textarea" ] && has "name" c && not (has "data-event" c) && not (List.contains (attr "type" c |> Option.defaultValue "") [ "submit"; "reset"; "button"; "image" ]))
-            |> List.map (fun c ->
-                finding "FORMA-P038" (if ctx.Policy.Profile = "forma-strict-source/1" then Error else Warning) c.Origin (segment c) "limen/bindings#form"
-                    (sprintf "<%s name=\"%s\"> is in a form that sends '%s' but has no event of its own, so under Limen what is typed into it never reaches the engine." c.Tag (attr "name" c |> Option.defaultValue "") (attr "data-event" form |> Option.defaultValue ""))
-                    "Give the control a data-event the view contract declares; Limen fires it on change and again on submit."))
     let layouts = Layout.findings ctx.Registry.Forma (ctx.Registry.Layouts |> List.map Layout.parse) segment all
-    unverified @ extensionFindings ctx tops @ layouts @ described @ values @ unheard @ (tops |> List.collect (walk ctx doc scope))
+    unverified @ extensionFindings ctx tops @ layouts @ FormRules.findings segment (ctx.Policy.Profile = "forma-strict-source/1") all @ FormAnswers.findings segment (ctx.Policy.Profile = "forma-strict-source/1") all @ (tops |> List.collect (walk ctx doc scope))

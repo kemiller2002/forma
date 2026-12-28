@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Apply to rent Flat 3, 28 Mariner Street, Portsea.">
+<title>Who will live there</title>
+<link rel="stylesheet" href="forma/all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1>Who will live there</h1><p>Step 4 of 6: Who will live there</p><p class="forma-secondary-text">You must answer the questions marked *.</p><div class="forma-stack forma-form-lead">
+<p>You are applying for: Flat 3, 28 Mariner Street, Portsea, PO1 3XX. £1,150 a month. Available from 1 February 2027.</p>
+
+<p><a class="forma-form-link" href="step-3.html">Back</a></p>
+</div></header>
+<template data-if="homeLet">
+<section class="forma-stack" id="home-let-region" tabindex="-1" data-focus-target="home-let" aria-labelledby="home-let"><div role="status"><h2 id="home-let">This home is no longer available</h2><p data-text="homeLetText"></p></div>
+    
+<p><a class="forma-form-link" href="homes.html">See available homes</a></p>
+
+  </section>
+</template>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="step-4:submit" data-bind-hidden="homeLet">
+
+  
+  
+  
+  
+<template data-if="step4Problem"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="step-4-problem" aria-labelledby="step-4-problem"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="step-4-problem">There is a problem</h2><ul class="forma-validation-summary__list">
+    
+<template data-if="adult2NameRefused"><li><a href="#adult-2-name"><span data-text="adult2NameMessage"></span></a></li></template>
+
+    
+<template data-if="adult2EmailRefused"><li><a href="#adult-2-email"><span data-text="adult2EmailMessage"></span></a></li></template>
+
+    
+<template data-if="adult3NameRefused"><li><a href="#adult-3-name"><span data-text="adult3NameMessage"></span></a></li></template>
+
+    
+<template data-if="adult3EmailRefused"><li><a href="#adult-3-email"><span data-text="adult3EmailMessage"></span></a></li></template>
+
+    
+<template data-if="adult4NameRefused"><li><a href="#adult-4-name"><span data-text="adult4NameMessage"></span></a></li></template>
+
+    
+<template data-if="adult4EmailRefused"><li><a href="#adult-4-email"><span data-text="adult4EmailMessage"></span></a></li></template>
+
+    
+<template data-if="adultsRefused"><li><a href="#adults"><span data-text="adultsMessage"></span></a></li></template>
+
+    
+<template data-if="childCountRefused"><li><a href="#child-count"><span data-text="childCountMessage"></span></a></li></template>
+
+    
+<template data-if="petsRefused"><li><a href="#pets-yes"><span data-text="petsMessage"></span></a></li></template>
+
+    
+<template data-if="petsDetailRefused"><li><a href="#pets-detail"><span data-text="petsDetailMessage"></span></a></li></template>
+
+    
+<template data-if="supportRefused"><li><a href="#support"><span data-text="supportMessage"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  
+<section class="forma-stack" aria-labelledby="people"><h2 id="people">Adults and children</h2>
+
+    
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="adults">How many adults will live there, including you?</label><span class="forma-field__description" id="adults-description">Adults are people aged 18 or over</span><input type="text" inputmode="numeric" id="adults" name="adults" data-event="step-4:adults" aria-required="true" aria-describedby="adults-description adults-refused" data-bind-aria-invalid="adultsRefused"><template data-if="adultsRefused"><p class="forma-validation-message" id="adults-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="adultsMessage"></span></p></template></div>
+
+    
+<template data-if="hasOtherAdults"><div class="forma-stack">
+      
+<p>We will email each person a link to their own application.</p>
+
+      
+<template data-if="hasAdult2"><div class="forma-stack">
+        
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="adult-2-name">Adult 2: full name</label><input type="text" id="adult-2-name" name="adult-2-name" data-event="step-4:adult-2-name" aria-required="true" aria-describedby="adult-2-name-refused" data-bind-aria-invalid="adult2NameRefused"><template data-if="adult2NameRefused"><p class="forma-validation-message" id="adult-2-name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="adult2NameMessage"></span></p></template></div>
+
+        
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="adult-2-email">Adult 2: email address</label><input type="text" inputmode="email" id="adult-2-email" name="adult-2-email" data-event="step-4:adult-2-email" aria-required="true" aria-describedby="adult-2-email-refused" data-bind-aria-invalid="adult2EmailRefused"><template data-if="adult2EmailRefused"><p class="forma-validation-message" id="adult-2-email-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="adult2EmailMessage"></span></p></template></div>
+
+      </div></template>
+
+      
+<template data-if="hasAdult3"><div class="forma-stack">
+        
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="adult-3-name">Adult 3: full name</label><input type="text" id="adult-3-name" name="adult-3-name" data-event="step-4:adult-3-name" aria-required="true" aria-describedby="adult-3-name-refused" data-bind-aria-invalid="adult3NameRefused"><template data-if="adult3NameRefused"><p class="forma-validation-message" id="adult-3-name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="adult3NameMessage"></span></p></template></div>
+
+        
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="adult-3-email">Adult 3: email address</label><input type="text" inputmode="email" id="adult-3-email" name="adult-3-email" data-event="step-4:adult-3-email" aria-required="true" aria-describedby="adult-3-email-refused" data-bind-aria-invalid="adult3EmailRefused"><template data-if="adult3EmailRefused"><p class="forma-validation-message" id="adult-3-email-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="adult3EmailMessage"></span></p></template></div>
+
+      </div></template>
+
+      
+<template data-if="hasAdult4"><div class="forma-stack">
+        
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="adult-4-name">Adult 4: full name</label><input type="text" id="adult-4-name" name="adult-4-name" data-event="step-4:adult-4-name" aria-required="true" aria-describedby="adult-4-name-refused" data-bind-aria-invalid="adult4NameRefused"><template data-if="adult4NameRefused"><p class="forma-validation-message" id="adult-4-name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="adult4NameMessage"></span></p></template></div>
+
+        
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="adult-4-email">Adult 4: email address</label><input type="text" inputmode="email" id="adult-4-email" name="adult-4-email" data-event="step-4:adult-4-email" aria-required="true" aria-describedby="adult-4-email-refused" data-bind-aria-invalid="adult4EmailRefused"><template data-if="adult4EmailRefused"><p class="forma-validation-message" id="adult-4-email-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="adult4EmailMessage"></span></p></template></div>
+
+      </div></template>
+
+    </div></template>
+
+    
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="child-count">How many children will live there?</label><input type="text" inputmode="numeric" id="child-count" name="child-count" data-event="step-4:child-count" aria-required="true" aria-describedby="child-count-refused" data-bind-aria-invalid="childCountRefused"><template data-if="childCountRefused"><p class="forma-validation-message" id="child-count-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="childCountMessage"></span></p></template></div>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="pets-section"><h2 id="pets-section">Pets</h2>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="pets" aria-required="true" aria-labelledby="pets-legend" aria-describedby="pets-refused" data-bind-aria-invalid="petsRefused"><legend class="forma-choice-group__legend" id="pets-legend">Will you have any pets?</legend>
+      
+<label class="forma-choice"><input type="radio" id="pets-yes" name="pets" data-event="step-4:pets" value="yes" aria-labelledby="pets-yes-label"><span class="forma-choice__content"><strong id="pets-yes-label">Yes</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="pets-no" name="pets" data-event="step-4:pets" value="no" aria-labelledby="pets-no-label"><span class="forma-choice__content"><strong id="pets-no-label">No</strong></span></label>
+
+    <template data-if="petsRefused"><p class="forma-validation-message" id="pets-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="petsMessage"></span></p></template></fieldset>
+
+    
+<template data-if="hasPets"><div class="forma-stack">
+      
+<div class="forma-field"><label class="forma-field__label" for="pets-detail">Tell us about your pets</label><span class="forma-field__description" id="pets-detail-description">Type, breed, age and how many</span><textarea id="pets-detail" name="pets-detail" data-event="step-4:pets-detail" data-on="input" rows="4" aria-required="true" aria-describedby="pets-detail-description pets-detail-count pets-detail-refused" data-bind-aria-invalid="petsDetailRefused"></textarea><span class="forma-field__description" id="pets-detail-count" data-text="petsDetailCount"></span><span class="forma-visually-hidden" role="status" data-text="petsDetailCountSaid"></span><template data-if="petsDetailRefused"><p class="forma-validation-message" id="pets-detail-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="petsDetailMessage"></span></p></template></div>
+
+    </div></template>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="support-section"><h2 id="support-section">Support</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="support">Do you need any changes or support because of a disability or health condition? (optional)</label><span class="forma-field__description" id="support-description">This will not affect the decision on your application</span><textarea id="support" name="support" data-event="step-4:support" data-on="input" rows="4" aria-describedby="support-description support-count support-refused" data-bind-aria-invalid="supportRefused"></textarea><span class="forma-field__description" id="support-count" data-text="supportCount"></span><span class="forma-visually-hidden" role="status" data-text="supportCountSaid"></span><template data-if="supportRefused"><p class="forma-validation-message" id="support-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="supportMessage"></span></p></template></div>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+    
+<button type="submit" name="continue" data-forma-variant="primary" data-bind-disabled="saving">Save and continue</button>
+
+    
+<button type="button" data-event="application:save-for-later" data-bind-disabled="saving">Save and finish later</button>
+
+    
+<template data-if="saveFailed"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>We could not save your answers. Check your connection and try again.</p></div></div></template>
+
+    
+<template data-if="savedForLater"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>Your application is saved</p><p data-text="savedText"></p></div></div></template>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>

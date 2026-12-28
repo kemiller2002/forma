@@ -1,0 +1,17 @@
+<!-- Required controls marked by Forma: the page explains the mark, in its own language, before the first of them. -->
+<p class="forma-secondary-text">Fields marked * are required.</p>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" action="/subscribe">
+  <div class="forma-field">
+    <label class="forma-field__label" for="required-marked-name">Name</label>
+    <input id="required-marked-name" name="name" autocomplete="name" required>
+  </div>
+  <div class="forma-field">
+    <label class="forma-field__label" for="required-marked-nickname">Nickname</label>
+    <input id="required-marked-nickname" name="nickname" autocomplete="nickname">
+  </div>
+  <div class="forma-field">
+    <label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="required-marked-terms" name="terms" value="agreed" required aria-labelledby="required-marked-terms-label" aria-describedby="required-marked-terms-error"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="required-marked-terms-label">I agree to the terms</span></span></label>
+    <p class="forma-validation-message forma-validation-message--when-invalid" id="required-marked-terms-error"><span class="forma-validation-message__mark" aria-hidden="true">!</span>Tick the box to go on.</p>
+  </div>
+  <div class="forma-actions"><button type="submit">Subscribe</button></div>
+</form>

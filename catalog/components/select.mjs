@@ -128,6 +128,7 @@ export default {
       { name: "aria-hidden", on: ".forma-select__indicator", values: "true", default: "—", description: "Required on the indicator so the decorative chevron is not announced." }
     ],
     hooks: {
+      "aria-required": "Set to `true` where the application, not the browser, checks that there is an answer: the question is marked like a required one in a form with `data-forma-required`, and the form is not held.",
       "forma-select-field": "Root `label` grid holding label text, the select wrapper and the description with a 0.5rem gap. Wrapping makes the label text name the select.",
       "forma-select": "Positioning wrapper for the native select and the indicator. Carries the motion scope.",
       "forma-select__input": "The native select: full width with shrinkable intrinsic sizing for narrow containers and enlarged text, 44px minimum height, `appearance: none`, inline-end padding for the indicator, dimmed with a not-allowed cursor when disabled.",

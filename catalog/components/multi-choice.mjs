@@ -47,8 +47,8 @@ export default {
       <span class="forma-choice__content"><strong>Billing</strong></span>
     </label>
     <label class="forma-choice">
-      <input type="checkbox" name="multi-choice-maximum-reached-topics" value="security" disabled>
-      <span class="forma-choice__content"><strong>Security advisories</strong><span>Limit reached</span></span>
+      <input type="checkbox" name="multi-choice-maximum-reached-topics" value="security" disabled aria-labelledby="multi-choice-maximum-reached-topics-security-label" aria-describedby="multi-choice-maximum-reached-topics-security-description">
+      <span class="forma-choice__content"><strong id="multi-choice-maximum-reached-topics-security-label">Security advisories</strong><span id="multi-choice-maximum-reached-topics-security-description">Limit reached</span></span>
     </label>
     <p class="forma-selection-status" data-forma-state="valid" aria-live="polite">3 of 3 selected. Limit reached.</p>
   </fieldset>
@@ -71,8 +71,8 @@ export default {
       <span class="forma-choice__content"><strong>Team wiki</strong></span>
     </label>
     <label class="forma-choice forma-choice--exclusive">
-      <input type="checkbox" name="multi-choice-exclusive-selected-tools" value="none" checked>
-      <span class="forma-choice__content"><strong>I don't use any of these</strong><span>Exclusive option</span></span>
+      <input type="checkbox" name="multi-choice-exclusive-selected-tools" value="none" checked aria-labelledby="multi-choice-exclusive-selected-tools-none-label" aria-describedby="multi-choice-exclusive-selected-tools-none-description">
+      <span class="forma-choice__content"><strong id="multi-choice-exclusive-selected-tools-none-label">I don't use any of these</strong><span id="multi-choice-exclusive-selected-tools-none-description">Exclusive option</span></span>
     </label>
     <p class="forma-selection-status" data-forma-state="valid" aria-live="polite">1 selected: I don't use any of these.</p>
   </fieldset>
@@ -104,8 +104,8 @@ export default {
       <span class="forma-choice__content"><strong>Tuesday</strong></span>
     </label>
     <label class="forma-choice">
-      <input type="checkbox" name="multi-choice-mobile-range-rule-days" value="wed">
-      <span class="forma-choice__content"><strong>Wednesday</strong><span>Afternoon session only</span></span>
+      <input type="checkbox" name="multi-choice-mobile-range-rule-days" value="wed" aria-labelledby="multi-choice-mobile-range-rule-days-wed-label" aria-describedby="multi-choice-mobile-range-rule-days-wed-description">
+      <span class="forma-choice__content"><strong id="multi-choice-mobile-range-rule-days-wed-label">Wednesday</strong><span id="multi-choice-mobile-range-rule-days-wed-description">Afternoon session only</span></span>
     </label>
     <label class="forma-choice">
       <input type="checkbox" name="multi-choice-mobile-range-rule-days" value="thu">
@@ -158,6 +158,7 @@ export default {
       "State the rule in `forma-selection-guidance` and link it to the fieldset with aria-describedby.",
       "Update `forma-selection-status` text after each change; keep it concise so the live announcement is short.",
       "Enforce minimum, maximum and exclusivity in application code and explain any disabled option.",
+      "Where an option has supporting text, name the input by its primary label with aria-labelledby and describe it by the supporting text with aria-describedby.",
       "Label exclusive options in text (\"Exclusive option\"), not only with the dashed border."
     ]
   },

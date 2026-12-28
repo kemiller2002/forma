@@ -2,26 +2,26 @@
   <legend class="forma-choice-group__legend">Which environment is most representative?</legend>
 
   <label class="forma-choice">
-    <input type="radio" name="environment" value="cloud" required>
+    <input type="radio" name="environment" value="cloud" required aria-labelledby="environment-cloud-label" aria-describedby="environment-cloud-description">
     <span class="forma-choice__content">
-      <strong>Cloud</strong>
-      <span>Primarily hosted cloud infrastructure.</span>
+      <strong id="environment-cloud-label">Cloud</strong>
+      <span id="environment-cloud-description">Primarily hosted cloud infrastructure.</span>
     </span>
   </label>
 
   <label class="forma-choice">
-    <input type="radio" name="environment" value="hybrid">
+    <input type="radio" name="environment" value="hybrid" aria-labelledby="environment-hybrid-label" aria-describedby="environment-hybrid-description">
     <span class="forma-choice__content">
-      <strong>Hybrid</strong>
-      <span>Cloud and on-premises infrastructure.</span>
+      <strong id="environment-hybrid-label">Hybrid</strong>
+      <span id="environment-hybrid-description">Cloud and on-premises infrastructure.</span>
     </span>
   </label>
 
   <label class="forma-choice">
-    <input type="radio" name="environment" value="on-premises">
+    <input type="radio" name="environment" value="on-premises" aria-labelledby="environment-on-premises-label" aria-describedby="environment-on-premises-description">
     <span class="forma-choice__content">
-      <strong>On-premises</strong>
-      <span>Primarily locally hosted infrastructure.</span>
+      <strong id="environment-on-premises-label">On-premises</strong>
+      <span id="environment-on-premises-description">Primarily locally hosted infrastructure.</span>
     </span>
   </label>
 </fieldset>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Apply to rent Flat 3, 28 Mariner Street, Portsea.">
+<title>Where you live now</title>
+<link rel="stylesheet" href="forma/all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1>Where you live now</h1><p>Step 2 of 6: Where you live now</p><p class="forma-secondary-text">You must answer the questions marked *.</p><div class="forma-stack forma-form-lead">
+<p>You are applying for: Flat 3, 28 Mariner Street, Portsea, PO1 3XX. £1,150 a month. Available from 1 February 2027.</p>
+
+<p><a class="forma-form-link" href="step-1.html">Back</a></p>
+</div></header>
+<template data-if="homeLet">
+<section class="forma-stack" id="home-let-region" tabindex="-1" data-focus-target="home-let" aria-labelledby="home-let"><div role="status"><h2 id="home-let">This home is no longer available</h2><p data-text="homeLetText"></p></div>
+    
+<p><a class="forma-form-link" href="homes.html">See available homes</a></p>
+
+  </section>
+</template>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="step-2:submit" data-bind-hidden="homeLet">
+
+  
+  
+  
+  
+<template data-if="step2Problem"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="step-2-problem" aria-labelledby="step-2-problem"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="step-2-problem">There is a problem</h2><ul class="forma-validation-summary__list">
+    
+<template data-if="address1Refused"><li><a href="#address-1"><span data-text="address1Message"></span></a></li></template>
+
+    
+<template data-if="townRefused"><li><a href="#town"><span data-text="townMessage"></span></a></li></template>
+
+    
+<template data-if="postcodeRefused"><li><a href="#postcode"><span data-text="postcodeMessage"></span></a></li></template>
+
+    
+<template data-if="movedInRefused"><li><a href="#moved-in"><span data-text="movedInMessage"></span></a></li></template>
+
+    
+<template data-if="livingSituationRefused"><li><a href="#living-situation-private"><span data-text="livingSituationMessage"></span></a></li></template>
+
+    
+<template data-if="landlordNameRefused"><li><a href="#landlord-name"><span data-text="landlordNameMessage"></span></a></li></template>
+
+    
+<template data-if="landlordEmailRefused"><li><a href="#landlord-email"><span data-text="landlordEmailMessage"></span></a></li></template>
+
+    
+<template data-if="currentRentRefused"><li><a href="#current-rent"><span data-text="currentRentMessage"></span></a></li></template>
+
+    
+<template data-if="situationDetailRefused"><li><a href="#situation-detail"><span data-text="situationDetailMessage"></span></a></li></template>
+
+    
+<template data-each="previousProblems" data-key="id"><li><a data-bind-href="href"><span data-text="message"></span></a></li></template>
+
+    
+<template data-if="addressCoverRefused"><li><a href="#address-cover"><span data-text="addressCoverMessage"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  
+<section class="forma-stack" aria-labelledby="address"><h2 id="address">Your current address</h2>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="address-1">Address line 1</label><input type="text" id="address-1" name="address-1" data-event="step-2:address-1" autocomplete="address-line1" aria-required="true" aria-describedby="address-1-refused" data-bind-aria-invalid="address1Refused"><template data-if="address1Refused"><p class="forma-validation-message" id="address-1-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="address1Message"></span></p></template></div>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="address-2">Address line 2 (optional)</label><input type="text" id="address-2" name="address-2" data-event="step-2:address-2" autocomplete="address-line2"></div>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="town">Town or city</label><input type="text" id="town" name="town" data-event="step-2:town" autocomplete="address-level2" aria-required="true" aria-describedby="town-refused" data-bind-aria-invalid="townRefused"><template data-if="townRefused"><p class="forma-validation-message" id="town-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="townMessage"></span></p></template></div>
+
+    
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="postcode">Postcode</label><input type="text" id="postcode" name="postcode" data-event="step-2:postcode" autocomplete="postal-code" aria-required="true" aria-describedby="postcode-refused" data-bind-aria-invalid="postcodeRefused"><template data-if="postcodeRefused"><p class="forma-validation-message" id="postcode-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="postcodeMessage"></span></p></template></div>
+
+    
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="moved-in">When did you move in?</label><span class="forma-field__description" id="moved-in-description">For example, 6 2022</span><input type="text" id="moved-in" name="moved-in" data-event="step-2:moved-in" aria-required="true" aria-describedby="moved-in-description moved-in-refused" data-bind-aria-invalid="movedInRefused"><template data-if="movedInRefused"><p class="forma-validation-message" id="moved-in-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="movedInMessage"></span></p></template></div>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="living"><h2 id="living">Your living situation</h2>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="living-situation" aria-required="true" aria-labelledby="living-situation-legend" aria-describedby="living-situation-refused" data-bind-aria-invalid="livingSituationRefused"><legend class="forma-choice-group__legend" id="living-situation-legend">What is your living situation?</legend>
+      
+<label class="forma-choice"><input type="radio" id="living-situation-private" name="living-situation" data-event="step-2:living-situation" value="private" aria-labelledby="living-situation-private-label"><span class="forma-choice__content"><strong id="living-situation-private-label">I rent from a private landlord or agent</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="living-situation-social" name="living-situation" data-event="step-2:living-situation" value="social" aria-labelledby="living-situation-social-label"><span class="forma-choice__content"><strong id="living-situation-social-label">I rent from a council or housing association</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="living-situation-own" name="living-situation" data-event="step-2:living-situation" value="own" aria-labelledby="living-situation-own-label"><span class="forma-choice__content"><strong id="living-situation-own-label">I own my home</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="living-situation-family" name="living-situation" data-event="step-2:living-situation" value="family" aria-labelledby="living-situation-family-label"><span class="forma-choice__content"><strong id="living-situation-family-label">I live with family or friends</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="living-situation-other" name="living-situation" data-event="step-2:living-situation" value="other" aria-labelledby="living-situation-other-label"><span class="forma-choice__content"><strong id="living-situation-other-label">Something else</strong></span></label>
+
+    <template data-if="livingSituationRefused"><p class="forma-validation-message" id="living-situation-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="livingSituationMessage"></span></p></template></fieldset>
+
+    
+<template data-if="isRenting"><div class="forma-stack">
+      
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="landlord-name">Landlord or agent's name</label><input type="text" id="landlord-name" name="landlord-name" data-event="step-2:landlord-name" aria-required="true" aria-describedby="landlord-name-refused" data-bind-aria-invalid="landlordNameRefused"><template data-if="landlordNameRefused"><p class="forma-validation-message" id="landlord-name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="landlordNameMessage"></span></p></template></div>
+
+      
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="landlord-email">Landlord or agent's email address</label><span class="forma-field__description" id="landlord-email-description">We will not contact them until we have told you</span><input type="text" inputmode="email" id="landlord-email" name="landlord-email" data-event="step-2:landlord-email" aria-required="true" aria-describedby="landlord-email-description landlord-email-refused" data-bind-aria-invalid="landlordEmailRefused"><template data-if="landlordEmailRefused"><p class="forma-validation-message" id="landlord-email-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="landlordEmailMessage"></span></p></template></div>
+
+      
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="current-rent">Your current rent each month, in pounds (£)</label><input type="text" inputmode="decimal" id="current-rent" name="current-rent" data-event="step-2:current-rent" aria-required="true" aria-describedby="current-rent-refused" data-bind-aria-invalid="currentRentRefused"><template data-if="currentRentRefused"><p class="forma-validation-message" id="current-rent-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="currentRentMessage"></span></p></template></div>
+
+    </div></template>
+
+    
+<template data-if="isOtherSituation"><div class="forma-stack">
+      
+<div class="forma-field"><label class="forma-field__label" for="situation-detail">Tell us about your living situation</label><textarea id="situation-detail" name="situation-detail" data-event="step-2:situation-detail" data-on="input" rows="4" aria-required="true" aria-describedby="situation-detail-count situation-detail-refused" data-bind-aria-invalid="situationDetailRefused"></textarea><span class="forma-field__description" id="situation-detail-count" data-text="situationDetailCount"></span><span class="forma-visually-hidden" role="status" data-text="situationDetailCountSaid"></span><template data-if="situationDetailRefused"><p class="forma-validation-message" id="situation-detail-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="situationDetailMessage"></span></p></template></div>
+
+    </div></template>
+
+    
+<template data-if="needsPreviousAddresses"><div class="forma-stack">
+      
+<p>Previous addresses. Add your earlier addresses until they cover the last 3 years.</p>
+
+      
+<div class="forma-form-sets forma-stack"><template data-each="previousAddresses" data-key="id"><fieldset class="forma-form-set forma-stack" data-focus-target="previousAddresses-item" data-bind-data-focus-key="id"><legend class="forma-form-set__title" data-text="title"></legend>
+        
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" data-bind-for="address1Id">Address line 1</label><input type="text" name="previous-address-1" data-bind-value="address1" data-on="input" data-event="step-2:previous-address-1" data-bind-id="address1Id" aria-required="true" data-bind-aria-describedby="address1MessageId" data-bind-aria-invalid="address1Refused"><template data-if="address1Refused"><p class="forma-validation-message" data-bind-id="address1MessageId"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="address1Message"></span></p></template></div>
+
+        
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" data-bind-for="townId">Town or city</label><input type="text" name="previous-town" data-bind-value="town" data-on="input" data-event="step-2:previous-town" data-bind-id="townId" aria-required="true" data-bind-aria-describedby="townMessageId" data-bind-aria-invalid="townRefused"><template data-if="townRefused"><p class="forma-validation-message" data-bind-id="townMessageId"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="townMessage"></span></p></template></div>
+
+        
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" data-bind-for="postcodeId">Postcode</label><input type="text" name="previous-postcode" data-bind-value="postcode" data-on="input" data-event="step-2:previous-postcode" data-bind-id="postcodeId" aria-required="true" data-bind-aria-describedby="postcodeMessageId" data-bind-aria-invalid="postcodeRefused"><template data-if="postcodeRefused"><p class="forma-validation-message" data-bind-id="postcodeMessageId"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="postcodeMessage"></span></p></template></div>
+
+        
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" data-bind-for="movedInId">Moved in (month and year, like 6 2022)</label><input type="text" name="previous-moved-in" data-bind-value="movedIn" data-on="input" data-event="step-2:previous-moved-in" data-bind-id="movedInId" aria-required="true" data-bind-aria-describedby="movedInMessageId" data-bind-aria-invalid="movedInRefused"><template data-if="movedInRefused"><p class="forma-validation-message" data-bind-id="movedInMessageId"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="movedInMessage"></span></p></template></div>
+
+        
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" data-bind-for="movedOutId">Moved out (month and year, like 5 2024)</label><input type="text" name="previous-moved-out" data-bind-value="movedOut" data-on="input" data-event="step-2:previous-moved-out" data-bind-id="movedOutId" aria-required="true" data-bind-aria-describedby="movedOutMessageId" data-bind-aria-invalid="movedOutRefused"><template data-if="movedOutRefused"><p class="forma-validation-message" data-bind-id="movedOutMessageId"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="movedOutMessage"></span></p></template></div>
+
+      <div class="forma-actions"><button type="button" data-event="step-2:remove-address">Remove this address<span class="forma-visually-hidden"> <span data-text="title"></span></span></button></div></fieldset></template><p class="forma-visually-hidden" role="status" data-text="previousAddressesStatus"></p><div class="forma-actions"><button type="button" data-focus-target="previousAddresses-add" data-event="step-2:add-address" data-bind-disabled="previousAddressesFull">Add another address</button></div></div>
+
+      
+<div class="forma-field"><label class="forma-field__label" for="address-cover">Time covered so far</label><output class="forma-field__figure" id="address-cover" tabindex="-1" data-focus-target="address-cover" data-text="addressCover" aria-describedby="address-cover-refused"></output><template data-if="addressCoverRefused"><p class="forma-validation-message" id="address-cover-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="addressCoverMessage"></span></p></template></div>
+
+    </div></template>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+    
+<button type="submit" name="continue" data-forma-variant="primary" data-bind-disabled="saving">Save and continue</button>
+
+    
+<button type="button" data-event="application:save-for-later" data-bind-disabled="saving">Save and finish later</button>
+
+    
+<template data-if="saveFailed"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>We could not save your answers. Check your connection and try again.</p></div></div></template>
+
+    
+<template data-if="savedForLater"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>Your application is saved</p><p data-text="savedText"></p></div></div></template>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>

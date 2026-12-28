@@ -20,10 +20,23 @@ export default {
     characteristics: [
       "Label column is `minmax(7rem, 0.35fr)`; the value column takes the remaining width and can shrink to zero, so long values wrap instead of overflowing.",
       "Each row has a subtle bottom rule, so pairs stay visually grouped when values wrap onto several lines.",
-      "Below 30rem each row becomes a single column with the label directly above its value."
+      "In a region or on a screen narrower than 30rem, and in any other column narrower than 16rem, each row stacks the label above its value."
     ]
   },
   examples: [
+    {
+      id: "counts",
+      title: "Counts in columns",
+      description: "Short values read faster side by side. Each label sits over its value, and the columns are as many as fit.",
+      html: `<forma-key-value-list class="forma-component-tag">
+  <dl class="forma-key-value-list" data-forma-arrange="grid" aria-label="Record counts">
+    <div><dt>Symptoms</dt><dd>3</dd></div>
+    <div><dt>Medications</dt><dd>2</dd></div>
+    <div><dt>Allergies</dt><dd>1</dd></div>
+    <div><dt>Documents</dt><dd>14</dd></div>
+  </dl>
+</forma-key-value-list>`
+    },
     {
       id: "record-details",
       interaction: { kind: "static", reasons: ["placeholder-navigation"] },
@@ -82,10 +95,13 @@ export default {
   ],
   api: {
     attributes: [
+      { name: "data-forma-arrange", on: ".forma-key-value-list", values: "grid", default: "absent", description: "Short values in columns, such as counts." },
       { name: "datetime", on: "time", values: "ISO date or date-time", default: "—", description: "Machine-readable form of a date value; the visible text stays human-formatted." },
       { name: "aria-labelledby", on: "wrapping section", values: "id of a heading", default: "—", description: "Names the section that contains the list when the list has a visible heading." }
     ],
     hooks: {
+      "data-forma-arrange": "`grid` puts each label over its value, in equal columns.",
+      "--forma-key-value-min": "Smallest column width in the grid. Default 8rem.",
       "forma-key-value-list": "The native `dl`. Each direct `div` child is a label/value row laid out as a two-column grid with a subtle bottom rule."
     },
     keyboard: [
@@ -95,8 +111,8 @@ export default {
     form: "Not a form control. Display values only; editable fields need real form controls."
   },
   states: [
-    { name: "Two-column rows", how: "viewport > 30rem", description: "Label column `minmax(7rem, 0.35fr)` beside a flexible value column." },
-    { name: "Stacked rows", how: "viewport < 30rem", description: "Label above value in a single column." },
+    { name: "Two-column rows", how: "region or viewport of 30rem or more, and a row of 16rem or more", description: "Label column `minmax(7rem, 0.35fr)` beside a flexible value column." },
+    { name: "Stacked rows", how: "region or viewport narrower than 30rem, or a row narrower than 16rem", description: "Label above value in a single column." },
     { name: "Missing or unknown value", how: "application text in the dd", description: "Written as words (Not set, Unknown); Forma adds no special styling." }
   ],
   accessibility: {
@@ -114,12 +130,13 @@ export default {
   },
   responsive: [
     "Two columns above 30rem: `minmax(7rem, 0.35fr) minmax(0, 1fr)` with a 1rem gap.",
-    "Below 30rem each row stacks into one column with a 0.25rem gap.",
+    "In a region or on a screen narrower than 30rem each row stacks into one column with a 0.25rem gap.",
+    "In a narrow column that is not a region, such as a panel of the application's own, a row stacks when it is narrower than 16rem. A `div` that holds anything but one `dt` and one `dd` keeps its columns until the 30rem rule.",
     "Long labels wrap within the label column; long values wrap within the value column.",
     "The value `dd` keeps the browser's default inline-start margin, so values are indented by the user agent's default at every width."
   ],
   motion: [
-    "No animation: the layout switch at 30rem is instant and nothing transitions."
+    "No animation: the layout switch is instant and nothing transitions."
   ],
   guidance: {
     do: [

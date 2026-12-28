@@ -1,0 +1,440 @@
+{
+ "view": {
+  "homeLet": "boolean",
+  "homeLetText": "string",
+  "fullNameRefused": "boolean",
+  "fullNameMessage": "string",
+  "dateOfBirthRefused": "boolean",
+  "dateOfBirthMessage": "string",
+  "emailRefused": "boolean",
+  "emailMessage": "string",
+  "mobileRefused": "boolean",
+  "mobileMessage": "string",
+  "contactByRefused": "boolean",
+  "contactByMessage": "string",
+  "saveEmailRefused": "boolean",
+  "saveEmailMessage": "string",
+  "saveNeedsEmail": "boolean",
+  "step1Problem": "boolean",
+  "saving": "boolean",
+  "saveFailed": "boolean",
+  "savedForLater": "boolean",
+  "savedText": "string",
+  "address1Refused": "boolean",
+  "address1Message": "string",
+  "townRefused": "boolean",
+  "townMessage": "string",
+  "postcodeRefused": "boolean",
+  "postcodeMessage": "string",
+  "movedInRefused": "boolean",
+  "movedInMessage": "string",
+  "livingSituationRefused": "boolean",
+  "livingSituationMessage": "string",
+  "landlordNameRefused": "boolean",
+  "landlordNameMessage": "string",
+  "landlordEmailRefused": "boolean",
+  "landlordEmailMessage": "string",
+  "currentRentRefused": "boolean",
+  "currentRentMessage": "string",
+  "isRenting": "boolean",
+  "situationDetailCount": "string",
+  "situationDetailCountSaid": "string",
+  "situationDetailRefused": "boolean",
+  "situationDetailMessage": "string",
+  "isOtherSituation": "boolean",
+  "previousAddresses": {
+   "list": {
+    "id": "string",
+    "title": "string",
+    "address1Id": "string",
+    "address1": "string",
+    "address1Refused": "boolean",
+    "address1Message": "string",
+    "address1MessageId": "string",
+    "townId": "string",
+    "town": "string",
+    "townRefused": "boolean",
+    "townMessage": "string",
+    "townMessageId": "string",
+    "postcodeId": "string",
+    "postcode": "string",
+    "postcodeRefused": "boolean",
+    "postcodeMessage": "string",
+    "postcodeMessageId": "string",
+    "movedInId": "string",
+    "movedIn": "string",
+    "movedInRefused": "boolean",
+    "movedInMessage": "string",
+    "movedInMessageId": "string",
+    "movedOutId": "string",
+    "movedOut": "string",
+    "movedOutRefused": "boolean",
+    "movedOutMessage": "string",
+    "movedOutMessageId": "string"
+   }
+  },
+  "previousProblems": {
+   "list": {
+    "id": "string",
+    "href": "string",
+    "message": "string"
+   }
+  },
+  "previousAddressesFull": "boolean",
+  "previousAddressesStatus": "string",
+  "addressCover": "string",
+  "addressCoverRefused": "boolean",
+  "addressCoverMessage": "string",
+  "needsPreviousAddresses": "boolean",
+  "step2Problem": "boolean",
+  "workSituationRefused": "boolean",
+  "workSituationMessage": "string",
+  "employerRefused": "boolean",
+  "employerMessage": "string",
+  "jobTitleRefused": "boolean",
+  "jobTitleMessage": "string",
+  "contractRefused": "boolean",
+  "contractMessage": "string",
+  "contractEndRefused": "boolean",
+  "contractEndMessage": "string",
+  "isFixedTerm": "boolean",
+  "salaryRefused": "boolean",
+  "salaryMessage": "string",
+  "isEmployed": "boolean",
+  "businessRefused": "boolean",
+  "businessMessage": "string",
+  "tradingTimeRefused": "boolean",
+  "tradingTimeMessage": "string",
+  "profitRefused": "boolean",
+  "profitMessage": "string",
+  "isSelfEmployed": "boolean",
+  "universityRefused": "boolean",
+  "universityMessage": "string",
+  "courseEndRefused": "boolean",
+  "courseEndMessage": "string",
+  "isStudent": "boolean",
+  "pensionRefused": "boolean",
+  "pensionMessage": "string",
+  "isRetired": "boolean",
+  "otherIncomeRefused": "boolean",
+  "otherIncomeMessage": "string",
+  "otherIncomeAmountRefused": "boolean",
+  "otherIncomeAmountMessage": "string",
+  "otherIncomeSourceRefused": "boolean",
+  "otherIncomeSourceMessage": "string",
+  "hasOtherIncome": "boolean",
+  "guarantorRefused": "boolean",
+  "guarantorMessage": "string",
+  "guarantorNameRefused": "boolean",
+  "guarantorNameMessage": "string",
+  "guarantorEmailRefused": "boolean",
+  "guarantorEmailMessage": "string",
+  "guarantorRelationshipRefused": "boolean",
+  "guarantorRelationshipMessage": "string",
+  "hasGuarantor": "boolean",
+  "noGuarantor": "boolean",
+  "asksGuarantor": "boolean",
+  "step3Problem": "boolean",
+  "adult2NameRefused": "boolean",
+  "adult2NameMessage": "string",
+  "adult2EmailRefused": "boolean",
+  "adult2EmailMessage": "string",
+  "hasAdult2": "boolean",
+  "adult3NameRefused": "boolean",
+  "adult3NameMessage": "string",
+  "adult3EmailRefused": "boolean",
+  "adult3EmailMessage": "string",
+  "hasAdult3": "boolean",
+  "adult4NameRefused": "boolean",
+  "adult4NameMessage": "string",
+  "adult4EmailRefused": "boolean",
+  "adult4EmailMessage": "string",
+  "hasAdult4": "boolean",
+  "adultsRefused": "boolean",
+  "adultsMessage": "string",
+  "hasOtherAdults": "boolean",
+  "childCountRefused": "boolean",
+  "childCountMessage": "string",
+  "petsRefused": "boolean",
+  "petsMessage": "string",
+  "petsDetailCount": "string",
+  "petsDetailCountSaid": "string",
+  "petsDetailRefused": "boolean",
+  "petsDetailMessage": "string",
+  "hasPets": "boolean",
+  "supportCount": "string",
+  "supportCountSaid": "string",
+  "supportRefused": "boolean",
+  "supportMessage": "string",
+  "step4Problem": "boolean",
+  "moveDateRefused": "boolean",
+  "moveDateMessage": "string",
+  "stayRefused": "boolean",
+  "stayMessage": "string",
+  "anythingElseCount": "string",
+  "anythingElseCountSaid": "string",
+  "anythingElseRefused": "boolean",
+  "anythingElseMessage": "string",
+  "step5Problem": "boolean",
+  "answerName": "string",
+  "answerBirth": "string",
+  "answerEmail": "string",
+  "answerMobile": "string",
+  "answerContactBy": "string",
+  "answerAddress": "string",
+  "answerMovedIn": "string",
+  "answerSituation": "string",
+  "answerLandlordName": "string",
+  "answerLandlordEmail": "string",
+  "answerRent": "string",
+  "answerSituationDetail": "string",
+  "answerPrevious1": "string",
+  "hasPreviousAddress1": "boolean",
+  "answerPrevious2": "string",
+  "hasPreviousAddress2": "boolean",
+  "answerPrevious3": "string",
+  "hasPreviousAddress3": "boolean",
+  "answerPrevious4": "string",
+  "hasPreviousAddress4": "boolean",
+  "answerPrevious5": "string",
+  "hasPreviousAddress5": "boolean",
+  "answerPrevious6": "string",
+  "hasPreviousAddress6": "boolean",
+  "answerWork": "string",
+  "answerEmployer": "string",
+  "answerJobTitle": "string",
+  "answerContract": "string",
+  "answerContractEnd": "string",
+  "answerSalary": "string",
+  "answerBusiness": "string",
+  "answerTrading": "string",
+  "answerProfit": "string",
+  "answerUniversity": "string",
+  "answerCourseEnd": "string",
+  "answerPension": "string",
+  "answerOtherIncome": "string",
+  "answerOtherAmount": "string",
+  "answerOtherSource": "string",
+  "answerGuarantor": "string",
+  "answerGuarantorName": "string",
+  "answerGuarantorEmail": "string",
+  "answerGuarantorRelationship": "string",
+  "answerAdults": "string",
+  "answerAdult2Name": "string",
+  "answerAdult2Email": "string",
+  "answerAdult3Name": "string",
+  "answerAdult3Email": "string",
+  "answerAdult4Name": "string",
+  "answerAdult4Email": "string",
+  "answerChildren": "string",
+  "answerPets": "string",
+  "answerPetsDetail": "string",
+  "answerSupport": "string",
+  "answerMoveDate": "string",
+  "answerStay": "string",
+  "answerAnythingElse": "string",
+  "declarationRefused": "boolean",
+  "declarationMessage": "string",
+  "sentText": "string",
+  "applicationSent": "boolean",
+  "sendFailed": "boolean",
+  "sendOff": "boolean",
+  "checkProblem": "boolean",
+  "sendFailedText": "string",
+  "sendLabel": "string"
+ },
+ "events": {
+  "application:start": {},
+  "step-1:full-name": {
+   "value": true
+  },
+  "step-1:date-of-birth": {
+   "value": true
+  },
+  "step-1:email": {
+   "value": true
+  },
+  "step-1:mobile": {
+   "value": true
+  },
+  "step-1:contact-by-email": {
+   "value": true
+  },
+  "step-1:contact-by-phone": {
+   "value": true
+  },
+  "step-1:contact-by-text": {
+   "value": true
+  },
+  "step-1:save-email": {
+   "value": true
+  },
+  "application:email-link": {},
+  "application:save-for-later": {},
+  "step-1:submit": {},
+  "step-2:address-1": {
+   "value": true
+  },
+  "step-2:address-2": {
+   "value": true
+  },
+  "step-2:town": {
+   "value": true
+  },
+  "step-2:postcode": {
+   "value": true
+  },
+  "step-2:moved-in": {
+   "value": true
+  },
+  "step-2:living-situation": {
+   "value": true
+  },
+  "step-2:landlord-name": {
+   "value": true
+  },
+  "step-2:landlord-email": {
+   "value": true
+  },
+  "step-2:current-rent": {
+   "value": true
+  },
+  "step-2:situation-detail": {
+   "value": true
+  },
+  "step-2:previous-address-1": {
+   "item": "previousAddresses",
+   "value": true
+  },
+  "step-2:previous-town": {
+   "item": "previousAddresses",
+   "value": true
+  },
+  "step-2:previous-postcode": {
+   "item": "previousAddresses",
+   "value": true
+  },
+  "step-2:previous-moved-in": {
+   "item": "previousAddresses",
+   "value": true
+  },
+  "step-2:previous-moved-out": {
+   "item": "previousAddresses",
+   "value": true
+  },
+  "step-2:add-address": {},
+  "step-2:remove-address": {
+   "item": "previousAddresses"
+  },
+  "step-2:submit": {},
+  "step-3:work-situation": {
+   "value": true
+  },
+  "step-3:employer": {
+   "value": true
+  },
+  "step-3:job-title": {
+   "value": true
+  },
+  "step-3:contract": {
+   "value": true
+  },
+  "step-3:contract-end": {
+   "value": true
+  },
+  "step-3:salary": {
+   "value": true
+  },
+  "step-3:business": {
+   "value": true
+  },
+  "step-3:trading-time": {
+   "value": true
+  },
+  "step-3:profit": {
+   "value": true
+  },
+  "step-3:university": {
+   "value": true
+  },
+  "step-3:course-end": {
+   "value": true
+  },
+  "step-3:pension": {
+   "value": true
+  },
+  "step-3:other-income": {
+   "value": true
+  },
+  "step-3:other-income-amount": {
+   "value": true
+  },
+  "step-3:other-income-source": {
+   "value": true
+  },
+  "step-3:guarantor": {
+   "value": true
+  },
+  "step-3:guarantor-name": {
+   "value": true
+  },
+  "step-3:guarantor-email": {
+   "value": true
+  },
+  "step-3:guarantor-relationship": {
+   "value": true
+  },
+  "step-3:submit": {},
+  "step-4:adult-2-name": {
+   "value": true
+  },
+  "step-4:adult-2-email": {
+   "value": true
+  },
+  "step-4:adult-3-name": {
+   "value": true
+  },
+  "step-4:adult-3-email": {
+   "value": true
+  },
+  "step-4:adult-4-name": {
+   "value": true
+  },
+  "step-4:adult-4-email": {
+   "value": true
+  },
+  "step-4:adults": {
+   "value": true
+  },
+  "step-4:child-count": {
+   "value": true
+  },
+  "step-4:pets": {
+   "value": true
+  },
+  "step-4:pets-detail": {
+   "value": true
+  },
+  "step-4:support": {
+   "value": true
+  },
+  "step-4:submit": {},
+  "step-5:move-date": {
+   "value": true
+  },
+  "step-5:stay": {
+   "value": true
+  },
+  "step-5:anything-else": {
+   "value": true
+  },
+  "step-5:submit": {},
+  "check:declaration": {
+   "value": true
+  },
+  "check:marketing": {
+   "value": true
+  },
+  "check:submit": {}
+ }
+}

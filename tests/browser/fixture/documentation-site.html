@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation site</title>
+  <link rel="stylesheet" href="/dist/all.css">
+  <link rel="stylesheet" href="/dist/marketing.css">
+</head>
+<body class="forma-site" data-forma-layout="documentation">
+<a class="forma-skip-link" href="#main">Skip to content</a>
+<main class="forma-site__main">
+  <div class="forma-doc" id="plain">
+    <nav class="forma-doc__nav" aria-label="Components">
+      <details class="forma-doc__nav-fold">
+        <summary>Browse components</summary>
+        <p class="forma-eyebrow forma-doc__heading">Page</p>
+        <ul><li><a href="#sheet">Sheet</a></li><li><a href="#columns" aria-current="page">Columns</a></li><li><a href="#sidebar">Sidebar</a></li></ul>
+        <p class="forma-eyebrow forma-doc__heading">Evidence</p>
+        <ul><li><a href="#table">Table</a></li><li><a href="#figure">Figure with a caption that is long</a></li></ul>
+      </details>
+    </nav>
+    <article class="forma-doc__content" id="main" tabindex="-1">
+      <nav class="forma-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="#home">Overview</a></li><li><a href="#components">Components</a></li><li><span aria-current="page">Columns</span></li></ol></nav>
+      <h1>Columns</h1>
+      <section class="forma-prose" id="notes" aria-label="Notes">
+        <p>Text before the section.</p>
+        <p class="forma-eyebrow">Evidence</p>
+        <h2>Tested behavior</h2>
+        <p>Two columns from 40rem.</p>
+        <h2>Without an eyebrow</h2>
+        <p>More text.</p>
+      </section>
+      <figure class="forma-frame" id="document" data-forma-fit="document"><div class="forma-frame__media"><iframe title="Printed page" src="/tests/browser/fixture/print-page.html"></iframe></div><figcaption>The printed page</figcaption></figure>
+      <figure class="forma-frame" id="ratio"><div class="forma-frame__media"><iframe title="Printed page at 16 by 9" src="/tests/browser/fixture/print-page.html"></iframe></div></figure>
+    </article>
+  </div>
+  <div class="forma-doc" id="outlined">
+    <nav class="forma-doc__nav" aria-label="Guides"><ul><li><a href="#a">Install</a></li><li><a href="#b">Upgrade</a></li></ul></nav>
+    <article class="forma-doc__content forma-prose"><h2>Install</h2><p>With an outline beside it.</p></article>
+    <nav class="forma-doc__aside" aria-label="On this page"><ul><li><a href="#c">Verify</a></li></ul></nav>
+  </div>
+</main>
+</body>
+</html>

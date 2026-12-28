@@ -56,6 +56,14 @@ export default {
 </forma-icon>`
     },
     {
+      id: "icon-file",
+      title: "Icon shown from its file",
+      description: "`img.forma-icon` shows a file from `dist/icons`, for a page that chooses the icon while it runs. An image cannot take the text color, so it is black on a light plate in every theme; prefer inline SVG where the icon is known when the page is written.",
+      html: `<forma-icon class="forma-component-tag">
+  <p><img class="forma-icon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='10.3' cy='10.3' r='6.2'/%3E%3Cpath d='M15 15L20.5 20.5'/%3E%3C/svg%3E" alt="" width="24" height="24"> Search</p>
+</forma-icon>`
+    },
+    {
       id: "mobile-icon-action",
       interaction: {
         kind: "live",

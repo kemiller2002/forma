@@ -2,11 +2,13 @@
 // Each case is a pure transformation of a passing fixture plus the diagnostic it must raise.
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { buildHookIndex } from "../tools/catalog/css-hooks.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const experiment = path.join(root, "experiments/FCR-001");
@@ -161,6 +163,43 @@ test("deploy directory: every page is checked and unlisted stylesheets are refus
   writeFileSync(path.join(dir, "site.css"), ".made-up{color:red}");
   const result = run(["check", dir, ...trust(f1Policy)], dir);
   assert.ok(result.ids.includes("FORMA-P002") && result.ids.includes("FORMA-P044"));
+});
+
+test("one pinned file is recognized from pages at every depth, and only that file", () => {
+  const dir = workspace();
+  const [sheet, script] = [".site{}", "export {};"];
+  const digest = text => createHash("sha256").update(text).digest("hex");
+  mkdirSync(path.join(dir, "assets"));
+  mkdirSync(path.join(dir, "guides/first/assets"), { recursive: true });
+  writeFileSync(path.join(dir, "assets/site.css"), sheet);
+  writeFileSync(path.join(dir, "assets/runtime.js"), script);
+  const policy = path.join(workspace(), "policy.json");
+  writeFileSync(policy, JSON.stringify({ ...JSON.parse(read(f1Policy)), stylesheets: [{ href: "assets/site.css", sha256: digest(sheet) }], scripts: [{ href: "assets/runtime.js", sha256: digest(script) }] }));
+  const bare = canonical.replace(/<link[^>]*rel="stylesheet"[^>]*>/g, "").replace(/<script[^>]*><\/script>/g, "");
+  const put = (file, href, src) => { mkdirSync(path.dirname(path.join(dir, file)), { recursive: true }); writeFileSync(path.join(dir, file), bare.replace("</head>", `<link rel="stylesheet" href="${href}"><script type="module" src="${src}"></script></head>`)); };
+  const assets = (target = dir, ...extra) => run(["check", target, ...trust(policy), ...extra], dir).ids.filter(id => /P006|P009|P041|P044/.test(id)).sort();
+  put("index.html", "assets/site.css", "./assets/runtime.js");
+  put("guides/index.html", "../assets/site.css", "../assets/runtime.js");
+  put("guides/first/index.html", "../../assets/site.css", "../../assets/runtime.js");
+  assert.deepEqual(assets(), []);
+  // A single page is judged the same way when the site's folder is named.
+  assert.deepEqual(assets(path.join(dir, "guides/first/index.html"), "--asset-root", dir), []);
+  // From a nested page the policy's own spelling names another file; so do these. None is the pinned one.
+  const refused = (href, src) => { put("guides/first/index.html", href, src); return assets(); };
+  assert.deepEqual(refused("assets/site.css", "assets/runtime.js"), ["FORMA-P006", "FORMA-P009"]);
+  assert.deepEqual(refused("../../assets/other.css", "../../assets/other.js"), ["FORMA-P006", "FORMA-P009"]);
+  assert.deepEqual(refused(`../../../${path.basename(dir)}/assets/site.css`, "../../../assets/runtime.js"), ["FORMA-P006", "FORMA-P009"]);
+  for (const spelling of ["//example.com/../../../assets/site.css", "https://example.com/assets/site.css", "../../assets/site.css?v=2", "../../assets/%73ite.css", "..\\..\\assets\\site.css", "../..//assets/site.css", "/assets/site.css", " ../../assets/site.css"])
+    assert.deepEqual(refused(spelling, "../../assets/runtime.js"), ["FORMA-P009"], spelling);
+  // A base element moves every address, so the page's own folder no longer says where they lead.
+  put("guides/first/index.html", "../../assets/site.css", "../../assets/runtime.js");
+  const page = path.join(dir, "guides/first/index.html");
+  writeFileSync(page, read(page).replace("<head>", '<head><base href="https://example.com/">'));
+  assert.deepEqual(assets(), ["FORMA-P006", "FORMA-P009"]);
+  // The right address does not excuse the wrong contents.
+  put("guides/first/index.html", "../../assets/site.css", "../../assets/runtime.js");
+  writeFileSync(path.join(dir, "assets/site.css"), ".site{color:red}");
+  assert.deepEqual(assets(), ["FORMA-P041", "FORMA-P041", "FORMA-P041"]);
 });
 
 test("exceptions: self-approved and expired exceptions are refused; a reviewed one is reported", () => {
@@ -320,11 +359,98 @@ test("a select with list-driven options and a bound value is warned about unless
   assert.equal(check("selected.html", 'data-bind-value="id" data-bind-selected="chosen" data-text="label"'), 0);
 });
 
+test("a component accepts every input its own rules read, and still refuses design tokens", () => {
+  const styles = declaration => checkHtml(canonical.replace("</main>", `<figure class="forma-diagram"><div class="forma-diagram__canvas"><article class="forma-diagram-node" style="${declaration}">x</article><div class="forma-diagram-group" style="${declaration}">x</div></div></figure></main>`)).ids.filter(id => id === "FORMA-P004").length;
+  assert.equal(styles("--forma-diagram-x: 1rem; --forma-diagram-h: 5rem; --forma-diagram-stroke: #333333"), 0);
+  assert.equal(styles("--forma-color-surface-primary: #ff0000"), 2);
+  assert.equal(styles("--forma-tile-gap: 1rem"), 2);
+});
+
+test("a prefix match in the stylesheet does not limit an attribute to that prefix", () => {
+  const values = value => checkHtml(canonical.replace("</main>", `<figure class="forma-diagram"><article class="forma-diagram-node" data-forma-diagram-fill="${value}">x</article></figure></main>`)).ids.filter(id => ["FORMA-P010", "FORMA-P011"].includes(id)).length;
+  assert.equal(values("#e8f0ff"), 0);
+  assert.equal(values("var(--forma-color-accent-primary)"), 0);
+});
+
+test("a control nobody can reach needs no label; either half alone still does", () => {
+  const unlabelled = attributes => checkHtml(canonical.replace("</main>", `<textarea ${attributes}></textarea></main>`)).ids.filter(id => id === "FORMA-P021").length;
+  assert.equal(unlabelled('aria-hidden="true" tabindex="-1"'), 0);
+  assert.equal(unlabelled('aria-hidden="true"'), 1);
+  assert.equal(unlabelled('tabindex="-1"'), 1);
+  assert.equal(unlabelled('aria-hidden="true" tabindex="-1" data-bind-aria-hidden="closed"'), 1);
+});
+
+test("a radio group takes one answer: its radios share one name", () => {
+  const refused = names => checkHtml(canonical.replace("</main>", `<div role="radiogroup" aria-label="Size">${names.map(name => `<label><input type="radio"${name}>x</label>`).join("")}</div></main>`)).ids.filter(id => id === "FORMA-P029").length;
+  assert.equal(refused([' name="size"', ' name="size"']), 0);
+  assert.equal(refused([' name="size"', ' name="sise"']), 1);
+  assert.equal(refused([' name="size"', ' name="Size"']), 1);
+  assert.equal(refused(["", ""]), 1);
+  assert.equal(refused([' name="size"', ""]), 1);
+  assert.equal(refused([' name="size"']), 0);
+});
+
+test("a form control may take its name from a binding, as a button may; a blank binding names nothing", () => {
+  const unnamed = control => checkHtml(canonical.replace("</main>", `${control}</main>`)).ids.filter(id => id === "FORMA-P021").length;
+  for (const control of [name => `<input type="text"${name}>`, name => `<select${name}></select>`, name => `<textarea${name}></textarea>`]) {
+    assert.equal(unnamed(control(' data-bind-aria-label="searchLabel"')), 0);
+    assert.equal(unnamed(control(' data-bind-aria-label=" "')), 1);
+    assert.equal(unnamed(control(' data-bind-value="search"')), 1);
+  }
+});
+
+test("layout classes fit any flow container; a class whose element carries meaning does not", () => {
+  const misplaced = html => checkHtml(canonical.replace("</main>", `${html}</main>`)).report.diagnostics.filter(d => d.id === "FORMA-P012").map(d => d.message.match(/'([^']+)' is on <([^>]+)>/).slice(1).join(" on "));
+  const allowed = [["stack", "form"], ["stack", "fieldset"], ["stack", "ul"], ["surface", "form"], ["surface", "div"], ["cluster", "form"], ["grid", "div"]];
+  for (const [name, tag] of allowed) assert.deepEqual(misplaced(`<${tag} class="forma-${name}"></${tag}>`), [], `${name} on ${tag}`);
+  const refused = [["stack", "table"], ["surface", "span"], ["alert", "aside"], ["toast", "aside"], ["empty-state", "div"], ["status-lozenge", "p"]];
+  for (const [name, tag] of refused) assert.deepEqual(misplaced(`<${tag} class="forma-${name}"></${tag}>`), [`forma-${name} on ${tag}`]);
+});
+
+test("prose fits the containers a page writes running text in, not a list or a table", () => {
+  const misplaced = tag => checkHtml(canonical.replace("</main>", `<${tag} class="forma-prose"></${tag}></main>`)).ids.includes("FORMA-P012");
+  assert.deepEqual(["article", "div", "section", "header", "ul", "table", "form", "p"].map(misplaced), [false, false, false, false, true, true, true, true]);
+});
+
+test("every custom property a component documents and reads can be set on it", async () => {
+  const { properties } = JSON.parse(read(registry));
+  const css = ["dist/all.css", "dist/marketing.css"].map(file => read(path.join(root, file))).join("\n");
+  const index = buildHookIndex(css);
+  const pages = readdirSync(path.join(root, "catalog/components")).filter(file => file.endsWith(".mjs"));
+  const entries = await Promise.all(pages.map(async file => ({ file, hooks: Object.keys((await import(path.join(root, "catalog/components", file))).default.api?.hooks ?? {}) })));
+  const unknown = entries.flatMap(({ file, hooks }) => {
+    const roots = hooks.filter(hook => index.byRoot.has(hook));
+    return hooks.filter(hook => hook.startsWith("--") && !index.tokens.has(hook))
+      .filter(hook => roots.some(name => index.byRoot.get(name).reads.includes(hook)) && !(properties[hook] ?? []).some(name => roots.includes(name)))
+      .map(hook => `${file} ${hook}`);
+  });
+  assert.deepEqual(unknown, []);
+  assert.ok(!checkHtml(canonical.replace("</main>", '<dl class="forma-key-value-list" data-forma-arrange="grid" style="--forma-key-value-min: 14rem"><div><dt>Pages</dt><dd>4</dd></div></dl></main>')).ids.includes("FORMA-P004"));
+  // A design token is not a component's input, however often a component reads it.
+  assert.ok(checkHtml(canonical.replace("</main>", '<dl class="forma-key-value-list" style="--forma-color-border-subtle: red"><div><dt>Pages</dt><dd>4</dd></div></dl></main>')).ids.includes("FORMA-P004"));
+});
+
+test("every class declared for any flow container exists, once, with a reason", () => {
+  const { classes } = JSON.parse(read(path.join(root, "tools/presentation-registry/layout-elements.json")));
+  const known = JSON.parse(read(registry)).classes;
+  assert.equal(new Set(classes.map(item => item.class)).size, classes.length);
+  for (const item of classes) { assert.ok(known[item.class], item.class); assert.ok(item.reason.length > 20, item.class); }
+});
+
+test("a part whose component class only arrives at run time is still refused", () => {
+  const part = own => checkHtml(canonical.replace("</main>", `<figure class="forma-diagram"><div ${own}><p class="forma-diagram-node__kind">Task</p></div></figure></main>`)).ids;
+  assert.ok(part('data-bind-class="classes"').includes("FORMA-P003"));
+  assert.ok(!part('class="forma-diagram-node" data-bind-aria-pressed="pressed"').includes("FORMA-P003"));
+});
+
 test("content placed directly in main with no page frame is refused", () => {
   const directory = workspace();
   const check = (name, body) => { const file = path.join(directory, name); writeFileSync(file, canonical.replace(/<body[^>]*>[\s\S]*<\/body>/, `<body><main>${body}</main></body>`)); return run(["check", file, ...trust(f1Policy)]).ids.filter(id => id === "FORMA-P026").length; };
   assert.equal(check("bare.html", '<div class="forma-stack"><h1>Title</h1></div>'), 1);
   assert.equal(check("framed.html", '<div class="forma-container forma-stack"><h1>Title</h1></div>'), 0);
+  // A class on main that only arranges its content adds no space at the edge; one that frames it does.
+  const own = (name, classes) => { const file = path.join(directory, name); writeFileSync(file, canonical.replace(/<body[^>]*>[\s\S]*<\/body>/, `<body><main class="${classes}"><h1>Title</h1></main></body>`)); return run(["check", file, ...trust(f1Policy)]).ids.filter(id => id === "FORMA-P026").length; };
+  assert.deepEqual(["forma-stack", "forma-grid forma-measure", "forma-container", "forma-container forma-stack"].map((classes, index) => own(`own-${index}.html`, classes)), [1, 1, 0, 0]);
 });
 
 // find searches the catalog's words, not only class names (WI-0095): round-3 authors

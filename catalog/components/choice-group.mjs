@@ -34,16 +34,16 @@ export default {
   <fieldset class="forma-choice-group" aria-describedby="choice-group-validation-error-message">
     <legend class="forma-choice-group__legend">How should we contact you about this order?</legend>
     <label class="forma-choice">
-      <input type="radio" name="choice-group-validation-error-contact" value="email" required>
-      <span class="forma-choice__content"><strong>Email</strong><span>Order updates to the address on your account.</span></span>
+      <input type="radio" name="choice-group-validation-error-contact" value="email" required aria-labelledby="choice-group-validation-error-contact-email-label" aria-describedby="choice-group-validation-error-contact-email-description">
+      <span class="forma-choice__content"><strong id="choice-group-validation-error-contact-email-label">Email</strong><span id="choice-group-validation-error-contact-email-description">Order updates to the address on your account.</span></span>
     </label>
     <label class="forma-choice">
-      <input type="radio" name="choice-group-validation-error-contact" value="sms">
-      <span class="forma-choice__content"><strong>Text message</strong><span>Delivery-day updates only. Carrier rates may apply.</span></span>
+      <input type="radio" name="choice-group-validation-error-contact" value="sms" aria-labelledby="choice-group-validation-error-contact-sms-label" aria-describedby="choice-group-validation-error-contact-sms-description">
+      <span class="forma-choice__content"><strong id="choice-group-validation-error-contact-sms-label">Text message</strong><span id="choice-group-validation-error-contact-sms-description">Delivery-day updates only. Carrier rates may apply.</span></span>
     </label>
     <label class="forma-choice">
-      <input type="radio" name="choice-group-validation-error-contact" value="none">
-      <span class="forma-choice__content"><strong>No updates</strong><span>Check the order page yourself.</span></span>
+      <input type="radio" name="choice-group-validation-error-contact" value="none" aria-labelledby="choice-group-validation-error-contact-none-label" aria-describedby="choice-group-validation-error-contact-none-description">
+      <span class="forma-choice__content"><strong id="choice-group-validation-error-contact-none-label">No updates</strong><span id="choice-group-validation-error-contact-none-description">Check the order page yourself.</span></span>
     </label>
     <p class="forma-validation-message" id="choice-group-validation-error-message">
       <span class="forma-validation-message__mark" aria-hidden="true">!</span>
@@ -60,16 +60,16 @@ export default {
   <fieldset class="forma-choice-group">
     <legend class="forma-choice-group__legend">Support plan</legend>
     <label class="forma-choice">
-      <input type="radio" name="choice-group-unavailable-option-plan" value="standard" checked>
-      <span class="forma-choice__content"><strong>Standard</strong><span>Business-hours response within one working day.</span></span>
+      <input type="radio" name="choice-group-unavailable-option-plan" value="standard" checked aria-labelledby="choice-group-unavailable-option-plan-standard-label" aria-describedby="choice-group-unavailable-option-plan-standard-description">
+      <span class="forma-choice__content"><strong id="choice-group-unavailable-option-plan-standard-label">Standard</strong><span id="choice-group-unavailable-option-plan-standard-description">Business-hours response within one working day.</span></span>
     </label>
     <label class="forma-choice">
-      <input type="radio" name="choice-group-unavailable-option-plan" value="priority">
-      <span class="forma-choice__content"><strong>Priority</strong><span>Response within four hours, every day.</span></span>
+      <input type="radio" name="choice-group-unavailable-option-plan" value="priority" aria-labelledby="choice-group-unavailable-option-plan-priority-label" aria-describedby="choice-group-unavailable-option-plan-priority-description">
+      <span class="forma-choice__content"><strong id="choice-group-unavailable-option-plan-priority-label">Priority</strong><span id="choice-group-unavailable-option-plan-priority-description">Response within four hours, every day.</span></span>
     </label>
     <label class="forma-choice">
-      <input type="radio" name="choice-group-unavailable-option-plan" value="dedicated" disabled>
-      <span class="forma-choice__content"><strong>Dedicated engineer</strong><span>Unavailable: requires an Enterprise contract.</span></span>
+      <input type="radio" name="choice-group-unavailable-option-plan" value="dedicated" disabled aria-labelledby="choice-group-unavailable-option-plan-dedicated-label" aria-describedby="choice-group-unavailable-option-plan-dedicated-description">
+      <span class="forma-choice__content"><strong id="choice-group-unavailable-option-plan-dedicated-label">Dedicated engineer</strong><span id="choice-group-unavailable-option-plan-dedicated-description">Unavailable: requires an Enterprise contract.</span></span>
     </label>
   </fieldset>
 </forma-choice-group>`
@@ -91,12 +91,12 @@ export default {
   <fieldset class="forma-choice-group">
     <legend class="forma-choice-group__legend">What should happen to your shared files when you leave the workspace?</legend>
     <label class="forma-choice">
-      <input type="radio" name="choice-group-mobile-long-options-files" value="transfer">
-      <span class="forma-choice__content"><strong>Transfer ownership to the workspace administrator</strong><span>Collaborators keep access. You lose access on your last day.</span></span>
+      <input type="radio" name="choice-group-mobile-long-options-files" value="transfer" aria-labelledby="choice-group-mobile-long-options-files-transfer-label" aria-describedby="choice-group-mobile-long-options-files-transfer-description">
+      <span class="forma-choice__content"><strong id="choice-group-mobile-long-options-files-transfer-label">Transfer ownership to the workspace administrator</strong><span id="choice-group-mobile-long-options-files-transfer-description">Collaborators keep access. You lose access on your last day.</span></span>
     </label>
     <label class="forma-choice">
-      <input type="radio" name="choice-group-mobile-long-options-files" value="export">
-      <span class="forma-choice__content"><strong>Export a copy to my personal account, then delete</strong><span>Collaborators lose access after 30 days.</span></span>
+      <input type="radio" name="choice-group-mobile-long-options-files" value="export" aria-labelledby="choice-group-mobile-long-options-files-export-label" aria-describedby="choice-group-mobile-long-options-files-export-description">
+      <span class="forma-choice__content"><strong id="choice-group-mobile-long-options-files-export-label">Export a copy to my personal account, then delete</strong><span id="choice-group-mobile-long-options-files-export-description">Collaborators lose access after 30 days.</span></span>
     </label>
   </fieldset>
 </forma-choice-group>`
@@ -110,9 +110,12 @@ export default {
       { name: "required", on: "input", values: "boolean", default: "absent", description: "Native constraint on the group; set it on one radio." },
       { name: "checked", on: "input", values: "boolean", default: "absent", description: "Initial selection." },
       { name: "disabled", on: "input", values: "boolean", default: "absent", description: "Makes an option unselectable and dims its card." },
+      { name: "aria-labelledby", on: "input", values: "id of the primary label", default: "—", description: "Names an option that has supporting text by its primary label alone. The card is one `<label>`, so without this the supporting text is read as part of the name." },
+      { name: "aria-describedby", on: "input", values: "id of the supporting text", default: "—", description: "Has the supporting text read as the option's description." },
       { name: "aria-describedby", on: "fieldset", values: "id", default: "—", description: "Links guidance or a validation message to the whole group." }
     ],
     hooks: {
+      "aria-required": "Set to `true` where the application, not the browser, checks that there is an answer: the question is marked like a required one in a form with `data-forma-required`, and the form is not held.",
       "forma-choice-group": "The fieldset: border and padding reset, options stacked in a grid with a small gap.",
       "forma-choice-group__legend": "The question, set in bold at body size above the options.",
       "forma-choice": "One option card (a label): bordered, padded to make room for the drawn indicator, whole card clickable. Checked cards get an accent border and secondary surface.",
@@ -138,6 +141,7 @@ export default {
     { name: "Selected", how: ":checked", description: "Filled dot in the indicator, accent border and secondary surface. Forced-colors mode uses Highlight and HighlightText." },
     { name: "Focus", how: ":focus-visible on the radio", description: "Two-tone focus ring around the card." },
     { name: "Disabled", how: "disabled attribute", description: "Card at reduced opacity with a not-allowed cursor; skipped by arrow keys." },
+    { name: "Invalid (native)", how: "`forma-validation-message--when-invalid` on a message inside the group", description: "Hidden until the browser marks a required radio invalid at submit, then shown; hidden again once an option is chosen." },
     { name: "Invalid (application)", how: "validation message linked with aria-describedby", description: "Forma has no invalid styling on the group; the application renders the message." }
   ],
   accessibility: {
@@ -150,6 +154,7 @@ export default {
     consumer: [
       "Write the question in the legend; keep option labels short and put detail in the supporting text.",
       "Link validation or guidance to the fieldset with aria-describedby.",
+      "Where an option has supporting text, point the input's aria-labelledby at the primary label and its aria-describedby at the supporting text, as the pattern does.",
       "Explain disabled options in their description.",
       "Keep option order meaningful but never let position imply a score or recommendation."
     ]

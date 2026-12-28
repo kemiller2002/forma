@@ -1,0 +1,46 @@
+<form-sectioned lang="en-GB" title="Apply for a student travel pass" step="Step 1 of 5: About you" event="about:continue" done-from="notEligible" summary="Get a third off bus and tram fares if you are 16 to 25 and studying full time or doing an apprenticeship. The pass is free. It takes about 10 minutes to apply." required-note="Questions marked with an asterisk (*) must be answered.">
+  <form-note slot="notice" text="You will need:"></form-note>
+  <form-list slot="notice">
+    <form-list-item text="a photo of your face, taken in the last 6 months"></form-list-item>
+    <form-list-item text="proof of your course or apprenticeship, such as an enrolment letter"></form-list-item>
+  </form-list>
+  <form-confirmation slot="confirmation" id="not-eligible" heading="You cannot get a student travel pass" text-from="notEligibleText">
+    <form-link label="Child pass" href="child-pass.html"></form-link>
+    <form-link label="Other tickets" href="other-tickets.html"></form-link>
+    <form-link label="Change your date of birth" href="page.html"></form-link>
+  </form-confirmation>
+  <form-summary id="problems" when-from="hasProblems" title="There is a problem">
+    <form-summary-item for="first-name" when-from="firstNameRefused" text-from="firstNameError"></form-summary-item>
+    <form-summary-item for="last-name" when-from="lastNameRefused" text-from="lastNameError"></form-summary-item>
+    <form-summary-item for="birth-day" when-from="birthDayRefused" text-from="birthDayError"></form-summary-item>
+    <form-summary-item for="birth-month" when-from="birthMonthRefused" text-from="birthMonthError"></form-summary-item>
+    <form-summary-item for="birth-year" when-from="birthYearRefused" text-from="birthYearError"></form-summary-item>
+    <form-summary-item for="email" when-from="emailRefused" text-from="emailError"></form-summary-item>
+    <form-summary-item for="had-pass-yes" when-from="hadPassRefused" text-from="hadPassError"></form-summary-item>
+    <form-summary-item for="previous-number" when-from="previousNumberRefused" text-from="previousNumberError"></form-summary-item>
+  </form-summary>
+  <form-section id="your-name" heading="Your name">
+    <form-field id="first-name" label="First name" name="firstName" event="about:first-name" description="As you want it printed on your pass" autocomplete="given-name" app-required value-from="firstName" error-when="firstNameRefused" error-from="firstNameError"></form-field>
+    <form-field id="last-name" label="Last name" name="lastName" event="about:last-name" autocomplete="family-name" app-required value-from="lastName" error-when="lastNameRefused" error-from="lastNameError"></form-field>
+  </form-section>
+  <form-section id="date-of-birth" heading="Date of birth">
+    <form-pair>
+      <form-field id="birth-day" label="Day of birth" name="birthDay" event="about:birth-day" inputmode="numeric" size="short" description="For example, 27 3 2008" app-required value-from="birthDay" error-when="birthDayRefused" error-from="birthDayError"></form-field>
+      <form-field id="birth-month" label="Month of birth" name="birthMonth" event="about:birth-month" inputmode="numeric" size="short" app-required value-from="birthMonth" error-when="birthMonthRefused" error-from="birthMonthError"></form-field>
+      <form-field id="birth-year" label="Year of birth" name="birthYear" event="about:birth-year" inputmode="numeric" size="short" app-required value-from="birthYear" error-when="birthYearRefused" error-from="birthYearError"></form-field>
+    </form-pair>
+  </form-section>
+  <form-section id="contact" heading="Email and previous pass">
+    <form-field id="email" label="Email address" name="email" event="about:email" type="text" inputmode="email" autocomplete="email" description="We'll send updates about your application here" app-required value-from="email" error-when="emailRefused" error-from="emailError"></form-field>
+    <form-radio-group id="had-pass" legend="Have you had a student travel pass before?" app-required error-when="hadPassRefused" error-from="hadPassError">
+      <form-radio id="had-pass-yes" label="Yes" name="hadPass" event="about:had-pass" value="yes" checked-from="hadPassYes"></form-radio>
+      <form-radio id="had-pass-no" label="No" name="hadPass" event="about:had-pass" value="no" checked-from="hadPassNo"></form-radio>
+    </form-radio-group>
+    <form-when when-from="hadPassYes">
+      <form-field id="previous-number" label="Previous pass number (optional)" name="previousNumber" event="about:previous-number" inputmode="numeric" size="medium" description="8 digits, on the front of the pass. Leave blank if you no longer have it." value-from="previousNumber" error-when="previousNumberRefused" error-from="previousNumberError"></form-field>
+    </form-when>
+  </form-section>
+  <form-actions>
+    <form-submit label="Continue"></form-submit>
+  </form-actions>
+</form-sectioned>

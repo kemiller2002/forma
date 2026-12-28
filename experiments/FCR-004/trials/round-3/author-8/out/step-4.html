@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Delivery</title>
+<link rel="stylesheet" href="all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1 tabindex="-1" data-focus-target="title">Delivery</h1><p class="forma-secondary-text">Step 4 of 5: Delivery</p><p class="forma-secondary-text">Questions marked with an asterisk (*) must be answered.</p></header>
+
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="delivery:continue">
+
+  
+<template data-if="hasProblems"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="problems" aria-labelledby="problems"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="problems">There is a problem</h2><ul class="forma-validation-summary__list">
+    
+<template data-if="deliveryRefused"><li><a href="#deliver-home"><span data-text="deliveryError"></span></a></li></template>
+
+    
+<template data-if="address1Refused"><li><a href="#address-1"><span data-text="address1Error"></span></a></li></template>
+
+    
+<template data-if="townRefused"><li><a href="#town"><span data-text="townError"></span></a></li></template>
+
+    
+<template data-if="postcodeRefused"><li><a href="#postcode"><span data-text="postcodeError"></span></a></li></template>
+
+    
+<template data-if="travelCentreRefused"><li><a href="#travel-centre"><span data-text="travelCentreError"></span></a></li></template>
+
+    
+<template data-if="guardianNameRefused"><li><a href="#guardian-name"><span data-text="guardianNameError"></span></a></li></template>
+
+    
+<template data-if="guardianPhoneRefused"><li><a href="#guardian-phone"><span data-text="guardianPhoneError"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  
+<section class="forma-stack" aria-labelledby="where"><h2 id="where">Getting your pass</h2>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="delivery" aria-required="true" aria-labelledby="delivery-legend" aria-describedby="delivery-description delivery-refused" data-bind-aria-invalid="deliveryRefused"><legend class="forma-choice-group__legend" id="delivery-legend">Where should we send your pass?</legend><p class="forma-selection-guidance" id="delivery-description">The questions that follow depend on your answer.</p>
+      
+<label class="forma-choice"><input type="radio" id="deliver-home" name="delivery" data-event="delivery:where" data-bind-checked="toHome" value="home" aria-labelledby="deliver-home-label"><span class="forma-choice__content"><strong id="deliver-home-label">To my home address</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="deliver-centre" name="delivery" data-event="delivery:where" data-bind-checked="toCentre" value="centre" aria-labelledby="deliver-centre-label"><span class="forma-choice__content"><strong id="deliver-centre-label">To a travel centre, for me to collect</strong></span></label>
+
+    <template data-if="deliveryRefused"><p class="forma-validation-message" id="delivery-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="deliveryError"></span></p></template></fieldset>
+
+    
+<template data-if="toHome"><div class="forma-stack">
+      
+<div class="forma-field"><label class="forma-field__label" for="address-1">Address line 1</label><input id="address-1" name="address1" data-event="delivery:address-1" data-on="input" data-bind-value="address1" autocomplete="address-line1" aria-required="true" aria-describedby="address-1-refused" data-bind-aria-invalid="address1Refused"><template data-if="address1Refused"><p class="forma-validation-message" id="address-1-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="address1Error"></span></p></template></div>
+
+      
+<div class="forma-field"><label class="forma-field__label" for="address-2">Address line 2 (optional)</label><input id="address-2" name="address2" data-event="delivery:address-2" data-on="input" data-bind-value="address2" autocomplete="address-line2"></div>
+
+      
+<div class="forma-field"><label class="forma-field__label" for="town">Town or city</label><input id="town" name="town" data-event="delivery:town" data-on="input" data-bind-value="town" autocomplete="address-level2" aria-required="true" aria-describedby="town-refused" data-bind-aria-invalid="townRefused"><template data-if="townRefused"><p class="forma-validation-message" id="town-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="townError"></span></p></template></div>
+
+      
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="postcode">Postcode</label><input id="postcode" name="postcode" data-event="delivery:postcode" data-on="input" data-bind-value="postcode" autocomplete="postal-code" aria-required="true" aria-describedby="postcode-refused" data-bind-aria-invalid="postcodeRefused"><template data-if="postcodeRefused"><p class="forma-validation-message" id="postcode-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="postcodeError"></span></p></template></div>
+
+    </div></template>
+
+    
+<template data-if="toCentre"><div class="forma-stack">
+      
+<div class="forma-field"><label class="forma-field__label" for="travel-centre">Choose a travel centre</label><span class="forma-field__description" id="travel-centre-description">Bring photo ID when you collect your pass.</span><span class="forma-select"><select class="forma-select__input" id="travel-centre" name="travelCentre" data-event="delivery:travel-centre" data-bind-value="travelCentre" aria-required="true" aria-describedby="travel-centre-description travel-centre-refused" data-bind-aria-invalid="travelCentreRefused">
+        <option value="">Choose one</option>
+        <option value="central">Central Station</option>
+        <option value="harbour">Harbour Street</option>
+        <option value="northgate">Northgate Interchange</option>
+        <option value="university">University Quarter</option>
+      </select><span class="forma-select__indicator" aria-hidden="true"></span></span><template data-if="travelCentreRefused"><p class="forma-validation-message" id="travel-centre-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="travelCentreError"></span></p></template></div>
+
+    </div></template>
+
+    
+<template data-if="under18"><div class="forma-stack">
+      
+<p>Because you are under 18, we need the details of a parent or guardian.</p>
+
+      
+<div class="forma-field"><label class="forma-field__label" for="guardian-name">Parent or guardian's full name</label><input id="guardian-name" name="guardianName" data-event="delivery:guardian-name" data-on="input" data-bind-value="guardianName" aria-required="true" aria-describedby="guardian-name-refused" data-bind-aria-invalid="guardianNameRefused"><template data-if="guardianNameRefused"><p class="forma-validation-message" id="guardian-name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="guardianNameError"></span></p></template></div>
+
+      
+<div class="forma-field"><label class="forma-field__label" for="guardian-phone">Parent or guardian's phone number</label><input type="tel" id="guardian-phone" name="guardianPhone" data-event="delivery:guardian-phone" data-on="input" data-bind-value="guardianPhone" aria-required="true" aria-describedby="guardian-phone-refused" data-bind-aria-invalid="guardianPhoneRefused"><template data-if="guardianPhoneRefused"><p class="forma-validation-message" id="guardian-phone-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="guardianPhoneError"></span></p></template></div>
+
+    </div></template>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+    
+<button type="submit" data-forma-variant="primary">Continue</button>
+
+    
+<a class="forma-button" href="step-3.html">Back</a>
+
+    
+<button type="button" data-event="delivery:save" data-bind-disabled="saving">Save and finish later</button>
+
+    
+<template data-if="saved"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p><strong>Your application is saved</strong></p><p>Use the link in our email to continue within 14 days.</p><p data-text="savedText"></p></div></div></template>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>

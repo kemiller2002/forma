@@ -26,6 +26,19 @@ export default {
   basicInteraction: { kind: "static", reasons: ["placeholder-navigation"] },
   examples: [
     {
+      id: "card-as-control",
+      interaction: { kind: "static", reasons: ["application-behavior"] },
+      title: "The whole card is a button or a link",
+      description: "Each card filters the list below, so it is one button. `aria-pressed` marks the chosen filter. The last card leads to another page, so it is a link. The parts are spans, because a button holds only text-level content.",
+      html: `<forma-metric-card class="forma-component-tag">
+  <div class="forma-responsive-grid" role="group" aria-label="Filter by status">
+    <button type="button" class="forma-metric-card" aria-pressed="true"><span class="forma-metric-card__label">Open</span> <span class="forma-metric-card__value">12</span></button>
+    <button type="button" class="forma-metric-card" aria-pressed="false"><span class="forma-metric-card__label">Waiting</span> <span class="forma-metric-card__value">3</span></button>
+    <a class="forma-metric-card" href="#metric-card-card-as-control-closed"><span class="forma-metric-card__label">Closed this month</span> <span class="forma-metric-card__value">48</span> <span class="forma-metric-card__context">All closed cases</span></a>
+  </div>
+</forma-metric-card>`
+    },
+    {
       id: "unknown-value",
       title: "Value not available",
       description: "The metric source is unavailable. The card shows the word Unknown instead of zero or a dash, and a sentence says why, so a missing number is never read as a real one.",
@@ -99,11 +112,14 @@ export default {
   ],
   api: {
     attributes: [
+      { name: "aria-pressed", on: "button.forma-metric-card", values: "true | false", default: "absent", description: "The card is the chosen filter. The application sets it." },
       { name: "aria-labelledby", on: "article.forma-metric-card", values: "id of .forma-metric-card__label", default: "—", description: "Names the card by its label when several cards appear together." },
       { name: "datetime", on: "time", values: "ISO date-time", default: "—", description: "Machine-readable update time in freshness context." },
       { name: "href", on: "a", values: "URL", default: "—", description: "Optional link to the records behind the value." }
     ],
     hooks: {
+      "aria-pressed": "`true` on a card that is a button: a 3px border and a tint.",
+      "aria-current": "Any value but `false` on a card that is a link or button draws the same selected state.",
       "forma-metric-card": "The card root, usually an `article`. Bordered grid with 1.25rem padding and 0.5rem gaps; shrinkable to zero width.",
       "forma-metric-card__label": "The metric's label in secondary text color, 0.8125rem, semibold.",
       "forma-metric-card__value": "The value in the display font at `clamp(2rem, 8vw, 3.5rem)`, line-height 1."

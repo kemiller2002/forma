@@ -4764,20 +4764,20 @@
         "EXE-20261221T172100257Z-b76aca32"
       ],
       "latestCheckpoint": {
-        "id": "b77c57fd8163ef54ec50db0b",
-        "recordedAt": "2026-12-23T22:40:03.000Z",
+        "id": "5cdcf7068075dc7bcc950ed5",
+        "recordedAt": "2026-12-28T03:45:11.000Z",
         "executionId": "EXE-20261221T172100257Z-b76aca32",
         "repository": "echelon-design-system",
         "branch": "claude/relaxed-johnson-wkgogn",
-        "commit": "b794130a85bfed626eadb84219fc847c03ffc874",
+        "commit": "72217dc0e0cfcac5c233cb64b72ef3fbcfa1817e",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/forma"
         },
         "remoteBranch": "claude/relaxed-johnson-wkgogn",
-        "remoteCommit": "b794130a85bfed626eadb84219fc847c03ffc874",
-        "summary": "Studio pilot finding 1: the 2.0.0 package could not be used by a consumer (no tool, registry, contracts or marketing library). Fixed as 2.1.0 on the branch and proven by installing the packed tarball into an empty project and compiling Studio's route. npm publishing still fails with E404 (owner's token).",
-        "nextAction": "Owner merges PR 236 to release 2.1.0; then pin it in Studio and switch the marketing site to the compiled page.",
+        "remoteCommit": "72217dc0e0cfcac5c233cb64b72ef3fbcfa1817e",
+        "summary": "Forma 2.2.0: release review fixes, HelixNote and Folio gaps, and the strict form library 3.1.0 with files, stored answers, steps and confirmation. FCR-004: three rounds of unseen briefs, none passed; 18 of 45, 32 of 44, 37 of 44 requirements met.",
+        "nextAction": "Owner merges pull request 238 to release 2.2.0; then push the Studio adoption. Before the form family can qualify: photo preview, bound words in confirmation lines, leave warning, new briefs.",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"

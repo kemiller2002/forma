@@ -50,8 +50,12 @@ const dismissUnrelatedPopovers = async (page, control) => {
       .filter(popover => popover.getAttribute("popover") !== "manual" && !popover.contains(node) && !controlled.includes(popover.id)).length;
   }).catch(() => 0);
   for (let remaining = await unrelatedOpen(); remaining > 0; remaining = await unrelatedOpen()) {
-    await page.keyboard.press("Escape");
-    await expect.poll(unrelatedOpen).toBeLessThan(remaining);
+    // The pointer still rests on the trigger. A pending show-on-hover can reopen the tooltip just after Escape
+    // closed it, so a person presses Escape again; it must stay closed once that has passed.
+    await expect(async () => {
+      await page.keyboard.press("Escape");
+      expect(await unrelatedOpen()).toBeLessThan(remaining);
+    }).toPass({ timeout: 5000 });
   }
 };
 

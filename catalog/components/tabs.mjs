@@ -18,6 +18,7 @@ export default {
     ],
     characteristics: [
       "The tab list scrolls horizontally inside itself when tabs overflow; tabs never wrap or shrink.",
+      "A vertical list (`aria-orientation=\"vertical\"`) shows every tab at once and wraps long names.",
       "Each tab is at least 44px tall.",
       "Selection is shown by position cue (a 3px underline) and a surface change, not color alone.",
       "The motion scope defaults to the light preset; the pattern states it explicitly with `data-forma-motion-weight=\"light\"`."
@@ -108,6 +109,33 @@ export default {
 </forma-tabs>`
     },
     {
+      id: "vertical-tabs",
+      interaction: {
+        kind: "live",
+        demo: true,
+        actions: [
+          { role: "tab", name: "Symptoms", expect: { attribute: { name: "aria-selected", value: "true" } } },
+          { role: "tab", name: "Medications", expect: { attribute: { name: "aria-selected", value: "true" } } },
+          { role: "tab", name: "Overview", expect: { attribute: { name: "aria-selected", value: "true" } } }
+        ]
+      },
+      title: "Vertical tabs",
+      description: "`aria-orientation=\"vertical\"` stacks the tabs, so all of them can be seen and long names wrap. The list stands beside the panel where both fit, and above it where they do not. The application moves focus with the Up and Down arrows.",
+      html: `<forma-tabs class="forma-component-tag">
+  <section class="forma-tabs" aria-labelledby="tabs-vertical-example-heading">
+    <h2 id="tabs-vertical-example-heading">Migraine follow-up</h2>
+    <div class="forma-tabs__list" role="tablist" aria-orientation="vertical" aria-labelledby="tabs-vertical-example-heading">
+      <button type="button" role="tab" id="tabs-vertical-example-tab-overview" aria-selected="true" aria-controls="tabs-vertical-example-panel-overview">Overview</button>
+      <button type="button" role="tab" id="tabs-vertical-example-tab-symptoms" aria-selected="false" aria-controls="tabs-vertical-example-panel-symptoms" tabindex="-1">Symptoms</button>
+      <button type="button" role="tab" id="tabs-vertical-example-tab-medications" aria-selected="false" aria-controls="tabs-vertical-example-panel-medications" tabindex="-1">Medications</button>
+    </div>
+    <section class="forma-tabs__panel" id="tabs-vertical-example-panel-overview" role="tabpanel" aria-labelledby="tabs-vertical-example-tab-overview"><p>Next visit on 4 June.</p></section>
+    <section class="forma-tabs__panel" id="tabs-vertical-example-panel-symptoms" role="tabpanel" aria-labelledby="tabs-vertical-example-tab-symptoms" hidden><p>Headache, nausea and light sensitivity.</p></section>
+    <section class="forma-tabs__panel" id="tabs-vertical-example-panel-medications" role="tabpanel" aria-labelledby="tabs-vertical-example-tab-medications" hidden><p>Ibuprofen 400 mg.</p></section>
+  </section>
+</forma-tabs>`
+    },
+    {
       id: "mobile-scrolling-list",
       interaction: {
         kind: "live",
@@ -152,6 +180,7 @@ export default {
       { name: "aria-selected", on: "tab", values: "true | false", default: "—", description: "Set by the application. Forma draws the selected treatment from aria-selected=\"true\"." },
       { name: "aria-controls", on: "tab", values: "id of its panel", default: "—", description: "Links each tab to its panel. Every referenced panel must exist in the DOM." },
       { name: "aria-labelledby", on: "tabpanel", values: "id of its tab", default: "—", description: "Names the panel after its tab." },
+      { name: "aria-orientation", on: "tablist", values: "horizontal | vertical", default: "horizontal", description: "`vertical` stacks the tabs. It also tells screen readers that Up and Down move between them, so the application must do that." },
       { name: "aria-label", on: "tablist", values: "string", default: "—", description: "Names the set of tabs." },
       { name: "tabindex", on: "tab", values: "-1 on unselected tabs", default: "0 (native button)", description: "Roving tab stop written by the application so Tab enters the list once, at the selected tab." },
       { name: "hidden", on: "tabpanel", values: "boolean", default: "absent", description: "Hides inactive panels. The application toggles it with selection." },
@@ -160,6 +189,7 @@ export default {
     hooks: {
       "forma-tabs": "Root section and motion scope.",
       "forma-tabs__list": "The tablist: a flex row with a bottom rule that scrolls horizontally when tabs overflow.",
+      "aria-orientation": "`vertical` on `.forma-tabs__list` stacks the tabs and moves the selected mark to the start edge.",
       "forma-tabs__panel": "A tab panel with vertical padding.",
       "data-forma-motion-weight": "Presentation-only perceived mass for the underline and tab settle: light (default here), standard or heavy. Never encodes importance.",
       "data-forma-motion-entry": "Presence attribute on `.forma-tabs__panel`. When the panel is inserted or un-hidden it starts at zero opacity and 0.25rem lower, then settles into place."
@@ -167,7 +197,7 @@ export default {
     keyboard: [
       { keys: "Tab / Shift+Tab", action: "Native: moves focus to and from the tab list. With application roving tabindex, only the selected tab is a stop; then Tab moves into the panel." },
       { keys: "Enter / Space", action: "Native button activation. The application selects the focused tab in response." },
-      { keys: "Left / Right Arrow, Home, End", action: "Not native. The application must move focus between tabs and, for automatic activation, select on focus." }
+      { keys: "Left / Right Arrow (Up / Down in a vertical list), Home, End", action: "Not native. The application must move focus between tabs and, for automatic activation, select on focus." }
     ],
     events: [
       { name: "click", description: "Native click on a tab button; the application updates aria-selected, tabindex, hidden and the URL." }
@@ -196,6 +226,7 @@ export default {
   },
   responsive: [
     "The tab list scrolls inline (`overflow-x: auto`, thin scrollbar) instead of wrapping.",
+    "A vertical list takes a side column of about 12rem beside the panel; where the panel would get less than about 20rem it stands above the panel.",
     "Tabs keep their intrinsic width; long labels widen the tab rather than truncating.",
     "No breakpoints; the same structure is used at every width."
   ],

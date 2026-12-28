@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Solicite una visita guiada al Museo de la Ciencia para un grupo de su centro.">
+<title>Solicitar una visita escolar</title>
+<link rel="stylesheet" href="forma/all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1 tabindex="-1" data-focus-target="title">Solicitar una visita escolar</h1><p data-bind-hidden="enviada">Rellene este formulario para solicitar una visita guiada al Museo de la Ciencia para un grupo de su centro. Tardará unos 5 minutos. Le confirmaremos la reserva por correo electrónico en un plazo de 3 días laborables.</p><p class="forma-secondary-text" data-bind-hidden="enviada">Todos los campos son obligatorios, salvo los marcados como «opcional».</p></header>
+<template data-if="enviada">
+<section class="forma-stack" id="confirmacion-region" tabindex="-1" data-focus-target="confirmacion" aria-labelledby="confirmacion"><div role="status"><h2 id="confirmacion">Hemos recibido su solicitud</h2><p data-text="confirmacionTexto"></p></div>
+    
+<h3>Qué ocurre ahora</h3>
+
+    
+<ol class="forma-form-list">
+      
+<li>Comprobaremos la disponibilidad de la fecha que ha elegido.</li>
+
+      
+<li>Le escribiremos en un plazo de 3 días laborables para confirmar la visita.</li>
+
+      
+<li>Si la fecha no está disponible, le propondremos una alternativa.</li>
+
+    </ol>
+
+    
+<div class="forma-alert"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>La visita no está confirmada hasta que reciba nuestro correo.</p></div></div>
+
+    
+<p><a class="forma-form-link" href="page.html">Solicitar otra visita</a></p>
+
+  </section>
+</template>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="visita:enviar" data-bind-hidden="enviada">
+
+
+  
+
+  
+<template data-if="envioFallido"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">No hemos podido enviar su solicitud.</h2><p data-text="envioFallidoTexto"></p></div></div></template>
+
+
+  
+<template data-if="hayErrores"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="errores" aria-labelledby="errores"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="errores">Hay errores en el formulario</h2><p>Revise los siguientes campos:</p><ul class="forma-validation-summary__list">
+    
+<template data-if="centroError"><li><a href="#centro"><span data-text="centroMensaje"></span></a></li></template>
+
+    
+<template data-if="localidadError"><li><a href="#localidad"><span data-text="localidadMensaje"></span></a></li></template>
+
+    
+<template data-if="tipoError"><li><a href="#tipo-publico"><span data-text="tipoMensaje"></span></a></li></template>
+
+    
+<template data-if="nivelError"><li><a href="#nivel"><span data-text="nivelMensaje"></span></a></li></template>
+
+    
+<template data-if="alumnosError"><li><a href="#alumnos"><span data-text="alumnosMensaje"></span></a></li></template>
+
+    
+<template data-if="adultosError"><li><a href="#adultos"><span data-text="adultosMensaje"></span></a></li></template>
+
+    
+<template data-if="actividadError"><li><a href="#actividad-cuerpo"><span data-text="actividadMensaje"></span></a></li></template>
+
+    
+<template data-if="fechaError"><li><a href="#fecha"><span data-text="fechaMensaje"></span></a></li></template>
+
+    
+<template data-if="alternativaError"><li><a href="#alternativa"><span data-text="alternativaMensaje"></span></a></li></template>
+
+    
+<template data-if="horaError"><li><a href="#hora-0930"><span data-text="horaMensaje"></span></a></li></template>
+
+    
+<template data-if="comentariosError"><li><a href="#comentarios"><span data-text="comentariosMensaje"></span></a></li></template>
+
+    
+<template data-if="nombreError"><li><a href="#nombre"><span data-text="nombreMensaje"></span></a></li></template>
+
+    
+<template data-if="correoError"><li><a href="#correo"><span data-text="correoMensaje"></span></a></li></template>
+
+    
+<template data-if="telefonoError"><li><a href="#telefono"><span data-text="telefonoMensaje"></span></a></li></template>
+
+  </ul></div></div></template>
+
+
+  
+<section class="forma-stack" aria-labelledby="su-centro"><h2 id="su-centro">Su centro</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="centro">Nombre del centro</label><input id="centro" name="centro" data-event="visita:centro" autocomplete="organization" aria-required="true" aria-describedby="centro-refused" data-bind-aria-invalid="centroError"><template data-if="centroError"><p class="forma-validation-message" id="centro-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="centroMensaje"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="localidad">Localidad</label><input id="localidad" name="localidad" data-event="visita:localidad" autocomplete="address-level2" aria-required="true" aria-describedby="localidad-refused" data-bind-aria-invalid="localidadError"><template data-if="localidadError"><p class="forma-validation-message" id="localidad-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="localidadMensaje"></span></p></template></div>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="tipo" aria-required="true" aria-labelledby="tipo-legend" aria-describedby="tipo-refused" data-bind-aria-invalid="tipoError"><legend class="forma-choice-group__legend" id="tipo-legend">Tipo de centro</legend>
+      
+<label class="forma-choice"><input type="radio" id="tipo-publico" name="tipo" data-event="visita:tipo" value="publico" aria-labelledby="tipo-publico-label"><span class="forma-choice__content"><strong id="tipo-publico-label">Público</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="tipo-concertado" name="tipo" data-event="visita:tipo" value="concertado" aria-labelledby="tipo-concertado-label"><span class="forma-choice__content"><strong id="tipo-concertado-label">Concertado</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="tipo-privado" name="tipo" data-event="visita:tipo" value="privado" aria-labelledby="tipo-privado-label"><span class="forma-choice__content"><strong id="tipo-privado-label">Privado</strong></span></label>
+
+    <template data-if="tipoError"><p class="forma-validation-message" id="tipo-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="tipoMensaje"></span></p></template></fieldset>
+
+  
+</section>
+
+
+  
+<section class="forma-stack" aria-labelledby="el-grupo"><h2 id="el-grupo">El grupo</h2>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="nivel">Nivel educativo</label><span class="forma-select"><select class="forma-select__input" id="nivel" name="nivel" data-event="visita:nivel" aria-required="true" aria-describedby="nivel-refused" data-bind-aria-invalid="nivelError">
+      <option value="">Seleccione un nivel</option>
+      <option value="primaria-1-2">1.º y 2.º de Primaria</option>
+      <option value="primaria-3-4">3.º y 4.º de Primaria</option>
+      <option value="primaria-5-6">5.º y 6.º de Primaria</option>
+      <option value="eso-1-2">1.º y 2.º de ESO</option>
+      <option value="eso-3-4">3.º y 4.º de ESO</option>
+      <option value="bachillerato">Bachillerato</option>
+      <option value="fp">Formación Profesional</option>
+    </select><span class="forma-select__indicator" aria-hidden="true"></span></span><template data-if="nivelError"><p class="forma-validation-message" id="nivel-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="nivelMensaje"></span></p></template></div>
+
+    
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="alumnos">Número de alumnos</label><span class="forma-field__description" id="alumnos-description">Entre 10 y 30. Si su grupo es mayor, envíe una solicitud por cada grupo.</span><input type="text" inputmode="numeric" id="alumnos" name="alumnos" data-event="visita:alumnos" aria-required="true" aria-describedby="alumnos-description alumnos-refused" data-bind-aria-invalid="alumnosError"><template data-if="alumnosError"><p class="forma-validation-message" id="alumnos-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="alumnosMensaje"></span></p></template></div>
+
+    
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="adultos">Número de acompañantes adultos</label><span class="forma-field__description" id="adultos-description">Se necesita al menos un adulto por cada 15 alumnos.</span><input type="text" inputmode="numeric" id="adultos" name="adultos" data-event="visita:adultos" aria-required="true" aria-describedby="adultos-description adultos-refused" data-bind-aria-invalid="adultosError"><template data-if="adultosError"><p class="forma-validation-message" id="adultos-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="adultosMensaje"></span></p></template></div>
+
+  
+</section>
+
+
+  
+<section class="forma-stack" aria-labelledby="la-visita"><h2 id="la-visita">La visita</h2>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="actividad" aria-required="true" aria-labelledby="actividad-legend" aria-describedby="actividad-refused" data-bind-aria-invalid="actividadError"><legend class="forma-choice-group__legend" id="actividad-legend">Actividad</legend>
+      
+<label class="forma-choice"><input type="radio" id="actividad-cuerpo" name="actividad" data-event="visita:actividad" value="cuerpo" aria-labelledby="actividad-cuerpo-label" aria-describedby="actividad-cuerpo-description"><span class="forma-choice__content"><strong id="actividad-cuerpo-label">El cuerpo humano</strong><span id="actividad-cuerpo-description">Recorrido por la sala de anatomía con modelos interactivos.</span></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="actividad-energia" name="actividad" data-event="visita:actividad" value="energia" aria-labelledby="actividad-energia-label" aria-describedby="actividad-energia-description"><span class="forma-choice__content"><strong id="actividad-energia-label">Energía en movimiento</strong><span id="actividad-energia-description">Experimentos sencillos sobre electricidad y magnetismo.</span></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="actividad-solar" name="actividad" data-event="visita:actividad" value="solar" aria-labelledby="actividad-solar-label" aria-describedby="actividad-solar-description"><span class="forma-choice__content"><strong id="actividad-solar-label">Un viaje por el sistema solar</strong><span id="actividad-solar-description">Sesión en el planetario y visita a la sala del espacio.</span></span></label>
+
+    <template data-if="actividadError"><p class="forma-validation-message" id="actividad-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="actividadMensaje"></span></p></template></fieldset>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="fecha">Fecha preferida</label><span class="forma-field__description" id="fecha-description">De martes a viernes, con un mínimo de 14 días de antelación.</span><input type="text" id="fecha" name="fecha" data-event="visita:fecha" autocomplete="off" aria-required="true" aria-describedby="fecha-description fecha-refused" data-bind-aria-invalid="fechaError"><template data-if="fechaError"><p class="forma-validation-message" id="fecha-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="fechaMensaje"></span></p></template></div>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="alternativa">Fecha alternativa (opcional)</label><span class="forma-field__description" id="alternativa-description">Por si la primera fecha no está disponible.</span><input type="text" id="alternativa" name="alternativa" data-event="visita:alternativa" autocomplete="off" aria-describedby="alternativa-description alternativa-refused" data-bind-aria-invalid="alternativaError"><template data-if="alternativaError"><p class="forma-validation-message" id="alternativa-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="alternativaMensaje"></span></p></template></div>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="hora" aria-required="true" aria-labelledby="hora-legend" aria-describedby="hora-description hora-refused" data-bind-aria-invalid="horaError"><legend class="forma-choice-group__legend" id="hora-legend">Hora de inicio</legend><p class="forma-selection-guidance" id="hora-description">La visita dura 90 minutos.</p>
+      
+<label class="forma-choice"><input type="radio" id="hora-0930" name="hora" data-event="visita:hora" value="9:30" aria-labelledby="hora-0930-label"><span class="forma-choice__content"><strong id="hora-0930-label">9:30</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="hora-1100" name="hora" data-event="visita:hora" value="11:00" aria-labelledby="hora-1100-label"><span class="forma-choice__content"><strong id="hora-1100-label">11:00</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="hora-1230" name="hora" data-event="visita:hora" value="12:30" aria-labelledby="hora-1230-label"><span class="forma-choice__content"><strong id="hora-1230-label">12:30</strong></span></label>
+
+    <template data-if="horaError"><p class="forma-validation-message" id="hora-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="horaMensaje"></span></p></template></fieldset>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="idioma" aria-required="true" aria-labelledby="idioma-legend"><legend class="forma-choice-group__legend" id="idioma-legend">Idioma de la visita</legend>
+      
+<label class="forma-choice"><input type="radio" id="idioma-castellano" name="idioma" data-event="visita:idioma" value="es" checked aria-labelledby="idioma-castellano-label"><span class="forma-choice__content"><strong id="idioma-castellano-label">Castellano</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="idioma-ingles" name="idioma" data-event="visita:idioma" value="en" aria-labelledby="idioma-ingles-label"><span class="forma-choice__content"><strong id="idioma-ingles-label">Inglés</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="idioma-frances" name="idioma" data-event="visita:idioma" value="fr" aria-labelledby="idioma-frances-label"><span class="forma-choice__content"><strong id="idioma-frances-label">Francés</strong></span></label>
+
+    </fieldset>
+
+    
+<fieldset class="forma-choice-group" id="necesidades" aria-describedby="necesidades-description"><legend class="forma-choice-group__legend">Necesidades del grupo (opcional)</legend><p class="forma-selection-guidance" id="necesidades-description">Marque todas las que correspondan.</p>
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="necesidad-silla" name="necesidad-silla" data-event="visita:necesidad-silla" value="si" aria-labelledby="necesidad-silla-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="necesidad-silla-label">Acceso en silla de ruedas</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="necesidad-signos" name="necesidad-signos" data-event="visita:necesidad-signos" value="si" aria-labelledby="necesidad-signos-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="necesidad-signos-label">Intérprete de lengua de signos</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="necesidad-bucle" name="necesidad-bucle" data-event="visita:necesidad-bucle" value="si" aria-labelledby="necesidad-bucle-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="necesidad-bucle-label">Bucle magnético para audífonos</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="necesidad-tranquilo" name="necesidad-tranquilo" data-event="visita:necesidad-tranquilo" value="si" aria-labelledby="necesidad-tranquilo-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="necesidad-tranquilo-label">Espacio tranquilo para descansar</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="necesidad-almuerzo" name="necesidad-almuerzo" data-event="visita:necesidad-almuerzo" value="si" aria-labelledby="necesidad-almuerzo-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="necesidad-almuerzo-label">Zona para comer el almuerzo</span></span></label>
+
+    </fieldset>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="comentarios">Comentarios (opcional)</label><span class="forma-field__description" id="comentarios-description">Cuéntenos cualquier otra cosa que debamos saber. No incluya nombres ni datos médicos de los alumnos.</span><textarea id="comentarios" name="comentarios" data-event="visita:comentarios" data-on="input" rows="4" aria-describedby="comentarios-description comentarios-count comentarios-refused" data-bind-aria-invalid="comentariosError"></textarea><span class="forma-field__description" id="comentarios-count" data-text="comentariosQuedan"></span><span class="forma-visually-hidden" role="status" data-text="comentariosAviso"></span><template data-if="comentariosError"><p class="forma-validation-message" id="comentarios-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="comentariosMensaje"></span></p></template></div>
+
+  
+</section>
+
+
+  
+<section class="forma-stack" aria-labelledby="contacto"><h2 id="contacto">Persona de contacto</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="nombre">Nombre y apellidos</label><input id="nombre" name="nombre" data-event="visita:nombre" autocomplete="name" aria-required="true" aria-describedby="nombre-refused" data-bind-aria-invalid="nombreError"><template data-if="nombreError"><p class="forma-validation-message" id="nombre-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="nombreMensaje"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="correo">Correo electrónico</label><span class="forma-field__description" id="correo-description">Le enviaremos aquí la confirmación.</span><input type="text" inputmode="email" id="correo" name="correo" data-event="visita:correo" autocomplete="email" aria-required="true" aria-describedby="correo-description correo-refused" data-bind-aria-invalid="correoError"><template data-if="correoError"><p class="forma-validation-message" id="correo-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="correoMensaje"></span></p></template></div>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="telefono">Teléfono</label><span class="forma-field__description" id="telefono-description">Por ejemplo, 612 345 678.</span><input type="tel" inputmode="tel" id="telefono" name="telefono" data-event="visita:telefono" autocomplete="tel" aria-required="true" aria-describedby="telefono-description telefono-refused" data-bind-aria-invalid="telefonoError"><template data-if="telefonoError"><p class="forma-validation-message" id="telefono-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="telefonoMensaje"></span></p></template></div>
+
+    
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="programa" name="programa" data-event="visita:programa" value="si" aria-labelledby="programa-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="programa-label">Quiero recibir por correo electrónico el programa educativo del museo</span></span></label>
+
+    
+<p>Usaremos sus datos solo para gestionar esta solicitud.</p>
+
+    
+<p><a class="forma-form-link" href="politica-de-privacidad.html">Consulte nuestra política de privacidad.</a></p>
+
+  
+</section>
+
+
+  
+<div class="forma-actions">
+    
+<button type="submit" data-forma-variant="primary" data-bind-disabled="enviando" data-text="botonTexto">Enviar solicitud</button>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>

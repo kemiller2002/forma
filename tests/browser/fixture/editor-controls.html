@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-forma-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor controls fixture</title>
+<link rel="stylesheet" href="/dist/all.css">
+<style>
+  body { margin: 0; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1rem; }
+  .narrow { inline-size: 15rem; max-inline-size: 100%; }
+  .tight { inline-size: 9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Editor controls</h1>
+  <header class="forma-toolbar" id="titled">
+    <h2 class="forma-toolbar__title" id="title">Workflow editor</h2>
+    <div class="forma-actions" id="titled-actions"><button type="button">Open</button><button type="button">Save</button></div>
+  </header>
+  <div class="forma-toolbar" id="grouped" role="group" aria-label="Canvas commands">
+    <div class="forma-toolbar__group" id="tools" role="group" aria-label="Tool"><button type="button" id="on" aria-pressed="true">Select</button><button type="button" id="off" aria-pressed="false">Connect</button><button type="button" id="plain">Pan</button></div>
+    <div class="forma-separator" id="rule" role="separator" aria-orientation="vertical"></div>
+    <button type="button" class="forma-icon-button" id="icon-on" aria-pressed="true" aria-label="Snap to grid"><span aria-hidden="true">#</span></button>
+    <button type="button" id="primary-on" data-forma-variant="primary" aria-pressed="true">Preview</button>
+    <button type="button" id="quiet-on" data-forma-variant="quiet" aria-pressed="true">Guides</button>
+    <button type="button" id="long">A command with a label that is much longer than a narrow row can hold on one line</button>
+  </div>
+  <nav class="forma-toolbar" id="documents" aria-label="Open documents"><a class="forma-button" id="link-on" href="#documents" aria-current="page">Intake</a><a class="forma-button" id="link-off" href="#documents" aria-current="false">Review</a></nav>
+  <div class="narrow"><div class="forma-toolbar" id="narrow-toolbar" role="group" aria-label="Narrow commands"><p class="forma-toolbar__title">Notes</p><button type="button">Earlier</button><button type="button">Later</button><button type="button">Remove</button></div></div>
+  <section class="forma-command-group" aria-labelledby="group-label"><h2 class="forma-command-group__label" id="group-label">Edit</h2><div class="forma-command-group__commands"><button type="button" id="command-on" aria-pressed="true">Bold</button><button type="button" id="command-off" aria-pressed="false">Italic</button></div></section>
+  <div class="forma-actions"><button type="button" id="action-on" aria-pressed="true">Watch</button><button type="button" id="action-off">Archive</button></div>
+  <p><button type="button" id="outside" aria-pressed="true">Outside any row</button></p>
+
+  <ol class="forma-item-list" id="outline" role="list" aria-label="Steps">
+    <li class="forma-item-list__row" id="row-1"><button type="button" class="forma-item-list__action" id="item-off">Receive application</button><span class="forma-item-list__trailing"><button type="button" id="toggle-off" aria-pressed="false" aria-label="Add Receive application">±</button></span></li>
+    <li class="forma-item-list__row" id="row-2"><button type="button" class="forma-item-list__action" id="item-on" aria-current="true">Check eligibility</button><span class="forma-item-list__trailing"><button type="button" id="toggle-on" aria-pressed="true" aria-label="Add Check eligibility">±</button></span></li>
+    <li id="row-text"><span class="forma-item-list__text">Archive, not configured</span></li>
+    <li id="row-long"><button type="button" class="forma-item-list__action">Ask for the missing documents and wait for the applicant's reply before the decision is written</button></li>
+  </ol>
+  <div class="narrow"><ol class="forma-item-list" role="list" aria-label="Sections"><li class="forma-item-list__row" id="crowded"><button type="button" class="forma-item-list__action">Findings</button><span class="forma-item-list__trailing"><button type="button">Move earlier</button><button type="button">Move later</button></span></li></ol></div>
+  <div><ul class="forma-item-list" role="list" aria-label="Records"><li class="forma-item-list__row" id="record-row"><div class="forma-item-list__text"><h3 class="forma-item-list__title">Letter from the cardiology clinic about the follow-up</h3><span class="forma-status-lozenge" data-state="unknown">Not reviewed</span><p class="forma-item-list__meta">Added 4 March 2027</p></div><div class="forma-item-list__trailing"><button type="button" aria-label="View letter">View</button></div></li><li class="forma-item-list__row"><div class="forma-item-list__text"><p class="forma-item-list__title">Headache</p><p class="forma-item-list__meta">Since 1 March 2027</p></div></li></ul><p class="forma-secondary-text">Two records.</p></div>
+  <section class="forma-surface" aria-label="Records on a surface"><ul class="forma-item-list" role="list" aria-label="Surface records"><li class="forma-item-list__row" id="surface-row"><div class="forma-item-list__text"><h3 class="forma-item-list__title">Letter from the cardiology clinic about the follow-up</h3><span class="forma-status-lozenge" data-state="unknown">Not reviewed</span><p class="forma-item-list__meta">Added 4 March 2027</p></div><div class="forma-item-list__trailing"><button type="button" aria-label="View letter">View</button></div></li><li class="forma-item-list__row"><div class="forma-item-list__text"><p class="forma-item-list__title">Headache</p><p class="forma-item-list__meta">Since 1 March 2027</p></div></li></ul><p class="forma-secondary-text">Two records.</p></section>
+  <ul class="forma-item-list" id="icons" data-forma-arrange="grid" role="list" aria-label="Icons"></ul>
+
+  <div id="shells"></div>
+
+  <div class="tight" id="tight"><dl class="forma-key-value-list"><div><dt>Responsibility</dt><dd>Administration</dd></div></dl></div>
+  <div class="narrow" id="column"><dl class="forma-key-value-list"><div><dt>Reference</dt><dd>GR-2027-000114</dd></div></dl></div>
+  <div style="inline-size: 17rem; max-inline-size: 100%" id="wide-enough"><dl class="forma-key-value-list"><div><dt>Owner</dt><dd>Regional office</dd></div></dl></div>
+  <div style="max-inline-size: 60rem" id="roomy"><dl class="forma-key-value-list"><div><dt>Owner</dt><dd>Regional office</dd></div><div id="two-values"><dt>Phones</dt><dd>One</dd><dd>Two</dd></div></dl></div>
+</main>
+<template id="icon"><li><button type="button" class="forma-item-list__action"><img class="forma-item-list__icon" alt="" width="24" height="24"><span></span></button></li></template>
+<script type="module">
+  // Fixture data only; Forma itself ships no script for these components.
+  const names = ["bell", "calendar", "archive", "attachment", "bank", "bookmark", "arrow-left", "arrow-right"];
+  const choice = index => {
+    const item = document.getElementById("icon").content.cloneNode(true);
+    const name = names[index % names.length];
+    item.querySelector("button").setAttribute("aria-pressed", String(index === 2));
+    item.querySelector("img").src = `/dist/icons/${name}.svg`;
+    item.querySelector("span").textContent = index === 5 ? "Bookmark for a saved application" : name;
+    return item;
+  };
+  document.getElementById("icons").append(...Array.from({ length: 84 }, (_, index) => choice(index)));
+  // Every combination of parts, in a region of each width.
+  const part = (name, tag) => `<${tag} class="forma-workspace-shell__${name}" data-part="${name}">${name}</${tag}>`;
+  const shell = (id, { landmark = true, navigation = true, inspector = true, hidden = false } = {}) => `<div class="forma-workspace-shell" id="${id}">${[
+    landmark ? part("landmark", "div") : "", navigation ? part("navigation", "div") : "", part("primary", "div"),
+    inspector ? part("inspector", "div") : hidden ? part("inspector", "div").replace("<div", "<div hidden") : ""].join("")}</div>`;
+  const all = prefix => [
+    shell(`${prefix}-all`), shell(`${prefix}-no-inspector`, { inspector: false }), shell(`${prefix}-hidden-inspector`, { inspector: false, hidden: true }),
+    shell(`${prefix}-no-navigation`, { navigation: false }), shell(`${prefix}-primary`, { navigation: false, inspector: false }),
+    shell(`${prefix}-only-primary`, { landmark: false, navigation: false, inspector: false }), shell(`${prefix}-no-landmark`, { landmark: false }),
+    `<div class="forma-workspace-shell" id="${prefix}-wrapped">${part("primary", "div")}<forma-surface class="forma-component-tag">${part("inspector", "div")}</forma-surface></div>`,
+    `<div class="forma-workspace-shell" id="${prefix}-nested">${part("navigation", "div")}<div class="forma-workspace-shell__primary" data-part="primary">${shell(`${prefix}-inner`)}</div></div>`
+  ].join("");
+  document.getElementById("shells").innerHTML = `<div id="wide">${all("wide")}</div><div class="forma-container" style="--forma-container-width: 40rem"><div>${all("region")}</div></div>`;
+  document.documentElement.dataset.ready = "true";
+</script>
+</body>
+</html>

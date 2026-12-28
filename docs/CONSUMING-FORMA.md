@@ -419,6 +419,25 @@ It exits 1 on any error. The installed package is the source of truth: its token
 
 Application-owned properties such as `--causa-*` are never reported. Keep `forma-color` for color-role pairing rules; the two validators agree on the color namespace.
 
+## 2.2.0
+
+Additive. Check these when upgrading:
+
+- A build that pins the presentation registry's SHA-256 needs the new one.
+- Exported workflow documents gain a page frame, so their content is inset and at most 75rem wide. Regenerate any committed export. The release they name is now the one that made them, not 0.4.0.
+- A button with `aria-pressed="true"` or `aria-current` in `forma-actions` or a command group now looks selected. Remove local styling for it.
+- `--forma-workspace-inspector: 0px` for an absent inspector is no longer needed. A key-value row with one label and one value is now flex, so a local `grid-template-columns` on it has no effect.
+- If you copied the choice card markup, add `aria-labelledby` and `aria-describedby` as `patterns/choice-group.html` now shows.
+- A policy that pins the strict form library needs its new SHA-256. Its pages must give `lang`. The library now marks required fields with an asterisk; say what it means with `required-note`.
+- A strict form may now be refused for answers, messages and summary links that never worked (FORMA-P039, P050 to P052), for a right-to-left language with no `dir` (P054) and for a number field that asks for a code (P055). In other pages these warn.
+- A strict form may also be refused when two messages share a state, a template can never show, or a hidden form has no replacement (P050); when a chosen file never reaches the application (P056); and when the application overwrites a field while someone types (P057). Two conditional parts on one state may not share a name or event (P029, P039). Use `app-required` when the application checks the answers.
+- A nested page whose asset address matches the policy's text but reaches another file now fails when the policy pins a digest.
+- `<main>` with only a class that arranges its content, such as `forma-stack`, gets a FORMA-P026 warning.
+- The checker refuses a `role="radiogroup"` whose radios have different names, or none, two groups of one form that share a name, and two radios marked as chosen (FORMA-P029). It refuses a control in a Limen form named after a part of the form, such as `reportValidity` (FORMA-P053).
+- If you moved the padding of `forma-choice` with `padding-left`, use `padding-inline-start`.
+- An editor that draws its own diagram selection, handles or guides can use Forma's: put `data-forma-editing` on the figure. Leave it, the handles and the guides out of an export. `patterns/variants/diagram-editing.html` shows every part.
+- `data-forma-diagram-x` and its siblings rely on typed `attr()`. In a browser without it the nodes stack at the canvas origin, though the relationship list still reads correctly. Exports keep inline custom properties and do not depend on it.
+
 ## 2.1.1
 
 Nothing to change. `forma-presentation` now exits 6 with a message when the .NET SDK is missing, instead of exiting 1 silently.
@@ -433,6 +452,15 @@ To check or compile pages with the installed release:
 npx forma-presentation check site-dist --registry node_modules/@echelon-foundry/design-system/dist/presentation/registry.json --policy forma.policy.json
 npx forma-presentation compile site/index.forma --lib node_modules/@echelon-foundry/design-system/compositions/marketing.forma --registry node_modules/@echelon-foundry/design-system/dist/presentation/registry.json --policy forma.policy.json --out site-dist
 ```
+
+From 2.2.0, a page that still has old findings can be held to having no new ones. List each with its reason and pass the list with `--known`:
+
+```json
+{ "schema": "forma.known-findings/1",
+  "findings": [{ "rule": "FORMA-P024", "file": "index.html", "message": "Button has no effect: it is not a form submit or reset and has no declared action.", "count": 2, "reason": "Two download buttons act through a script. Goes when Limen can save a file." }] }
+```
+
+The list must match exactly. A new finding fails, and so does an entry whose finding has gone. `file` is the page's path below the directory that was checked. For a page checked as a file it is the file's name, or the path given when two files share a name. Pins, approvals and stray files cannot be listed. After an upgrade, `forma-presentation pin forma.policy.json --registry … --asset-root site-dist` records the new digests; review that change like any other.
 
 The command needs the .NET SDK 10.0 and builds the tool the first time it runs. The policy is the consumer's own file: it names the registry's SHA-256, the stylesheets and scripts the pages may load, and, for the strict profile, the libraries they may use (`docs/STRICT-PROFILE.md`).
 

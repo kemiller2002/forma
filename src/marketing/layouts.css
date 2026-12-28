@@ -37,7 +37,9 @@
 
   .forma-site__main:focus { outline: none; }
 
-  /* Containers constrain a region inside the page width. */
+  /* Containers constrain a region inside the page width. components.css has the
+     same rules for pages without this layer (tests/css-source.test.mjs keeps
+     the two equal); a site that loads only this layer needs them here. */
   .forma-container {
     inline-size: min(100%, var(--forma-container-width, var(--forma-layout-width-standard)));
     margin-inline: auto;
@@ -48,7 +50,7 @@
      edge. Inside the site shell, an application shell or another container
      the parent already supplies it. */
   :where(body, main:not(.forma-site__main, .forma-app-shell__main)) > .forma-container {
-    inline-size: min(100% - 2 * var(--forma-layout-gutter), var(--forma-container-width, var(--forma-layout-width-standard)));
+    inline-size: min(100% - 2 * min(8%, var(--forma-layout-gutter)), var(--forma-container-width, var(--forma-layout-width-standard)));
   }
   /* Under a plain main the first and last container also stay off the top
      and bottom edges. Containers between them are spaced by their own
@@ -74,7 +76,7 @@
     padding-block: var(--forma-layout-gutter);
     /* Outside a page shell nothing supplies an inline gutter, so the fill
        keeps one itself and the content never touches the viewport edge. */
-    inline-size: min(100% - 2 * var(--forma-layout-gutter), var(--forma-container-width, var(--forma-layout-width-standard)));
+    inline-size: min(100% - 2 * min(8%, var(--forma-layout-gutter)), var(--forma-container-width, var(--forma-layout-width-standard)));
   }
 
   @media print {
@@ -152,7 +154,9 @@
      Three regions with different roles cannot share one minimum size, so
      the grid regroups by the width of the main region (a container):
      one column, then navigation + article (outline follows the article),
-     then all three. Source order and reading order never change. */
+     then all three. The third column exists only when the page has an outline;
+     without one the article takes the room. Source order and reading order
+     never change. */
   .forma-site__main { container: forma-main / inline-size; }
 
   .forma-doc {
@@ -170,6 +174,12 @@
 
   .forma-doc__content { --forma-type-size-h1: var(--forma-type-size-h2); }
 
+  /* The head of a page whose content is not prose: the title and the
+     introduction keep the distance a prose title has. */
+  .forma-doc__content > .forma-breadcrumbs { margin-block-end: var(--forma-space-4); }
+  .forma-doc__content:not(.forma-prose) > :where(h1) { margin-block-end: var(--forma-space-6); }
+  .forma-doc__content:not(.forma-prose) > :where(h1) + .forma-lead { margin-block-end: var(--forma-space-7); }
+
   /* Under a masthead that scrolls away, sticky rails need no header clearance. */
   .forma-site:has(> .forma-site-header[data-forma-variant="editorial"]) .forma-doc {
     --forma-layout-header-offset: var(--forma-space-4);
@@ -181,7 +191,7 @@
   }
 
   @container forma-main (inline-size >= 72rem) {
-    .forma-doc { grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr) minmax(10rem, 14rem); }
+    .forma-doc:has(> .forma-doc__aside) { grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr) minmax(10rem, 14rem); }
     .forma-doc__aside { grid-column: 3; }
   }
 
@@ -226,11 +236,78 @@
       inset-block-start: var(--forma-layout-header-offset);
       max-block-size: calc(100vh - var(--forma-layout-header-offset) - 1rem);
       overflow: auto;
+      /* A rail longer than the screen scrolls, and many systems hide the
+         scrollbar until it moves. A shade at the edge says there is more: the
+         two shades stay with the box, and the two grounds painted over
+         them scroll with the content, so each shade shows only while rows are
+         hidden past that edge. */
+      background:
+        linear-gradient(var(--forma-tone-background) 50%, transparent) top / 100% 2.5rem no-repeat local,
+        linear-gradient(transparent, var(--forma-tone-background) 50%) bottom / 100% 2.5rem no-repeat local,
+        linear-gradient(color-mix(in srgb, var(--forma-tone-text) 28%, transparent), transparent) top / 100% 0.75rem no-repeat scroll,
+        linear-gradient(transparent, color-mix(in srgb, var(--forma-tone-text) 28%, transparent)) bottom / 100% 0.75rem no-repeat scroll;
+    }
+  }
+
+  /*
+   * Folding the navigation above the article (opt-in, no script): details
+   * inside the nav, around the lists.
+   *
+   *   nav.forma-doc__nav > details.forma-doc__nav-fold > summary + lists
+   *
+   * Below 48rem the lists stay folded until the reader opens them, then read
+   * as one column. From 48rem the navigation stands beside the article and
+   * always shows, with no control. A browser that cannot show closed details
+   * keeps the summary. The side navigation of an application folds the same
+   * way (forma-side-nav__fold); that rule needs an application shell and its
+   * own layer, and a site may load this layer alone.
+   */
+  .forma-doc__nav-fold > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--forma-space-2);
+    box-sizing: border-box;
+    min-block-size: var(--forma-layout-target-min);
+    padding-inline: var(--forma-space-3);
+    border: var(--forma-shape-border-width) solid var(--forma-tone-rule-strong);
+    border-radius: var(--forma-shape-radius);
+    color: var(--forma-tone-text);
+    font-size: var(--forma-type-size-small);
+    font-weight: var(--forma-type-weight-strong);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .forma-doc__nav-fold > summary::-webkit-details-marker { display: none; }
+
+  .forma-doc__nav-fold > summary::after {
+    content: "";
+    flex: none;
+    inline-size: 0.45em;
+    block-size: 0.45em;
+    border-block-end: calc(var(--forma-shape-border-width) * 2) solid currentColor;
+    border-right: calc(var(--forma-shape-border-width) * 2) solid currentColor; /* a drawn shape: the same in either direction */
+    translate: 0 -0.15em;
+    rotate: 45deg;
+  }
+
+  .forma-doc__nav-fold[open] > summary::after {
+    translate: 0 0.15em;
+    rotate: -135deg;
+  }
+
+  .forma-doc__nav-fold[open] > summary { margin-block-end: var(--forma-space-4); }
+
+  @supports selector(::details-content) {
+    @container forma-doc (inline-size >= 48rem) {
+      .forma-doc__nav-fold > summary { display: none; }
+      .forma-doc__nav-fold::details-content { content-visibility: visible; block-size: auto; }
     }
   }
 
   @container forma-doc (inline-size < 48rem) {
-    .forma-doc__nav :where(ul) {
+    .forma-doc__nav:where(:not(:has(> .forma-doc__nav-fold))) :where(ul) {
       display: flex;
       flex-wrap: wrap;
       gap: 0 var(--forma-space-1);
@@ -238,12 +315,12 @@
       border-block-end: var(--forma-shape-border-width) solid var(--forma-tone-rule);
     }
 
-    .forma-doc__nav :where(a) {
+    .forma-doc__nav:where(:not(:has(> .forma-doc__nav-fold))) :where(a) {
       margin-inline-start: 0;
       border-inline-start: 0;
       border-block-end: calc(var(--forma-shape-border-width) * 2) solid transparent;
     }
 
-    .forma-doc__nav :where(a[aria-current]) { border-block-end-color: var(--forma-tone-rule-strong); }
+    .forma-doc__nav:where(:not(:has(> .forma-doc__nav-fold))) :where(a[aria-current]) { border-block-end-color: var(--forma-tone-rule-strong); }
   }
 }

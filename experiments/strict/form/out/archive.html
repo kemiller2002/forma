@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A loan to an archive, with files that the application sends and lists.">
+<title>Lend a picture to the town archive</title>
+<link rel="stylesheet" href="../../../../dist/all.css"><link rel="stylesheet" href="../../../../dist/brands/example-harbor.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1 tabindex="-1" data-focus-target="title">Lend a picture to the town archive</h1><p data-bind-hidden="lent">We copy it and send it back.</p><p class="forma-secondary-text" data-bind-hidden="lent">Questions marked * need an answer.</p></header>
+<template data-if="lent">
+<section class="forma-stack" id="lent-region" tabindex="-1" data-focus-target="lent" aria-labelledby="lent"><div role="status"><h2 id="lent">Thank you for the loan</h2><p data-text="lentText"></p></div></section>
+</template>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="archive:send" data-bind-hidden="lent">
+
+  
+  
+<template data-if="archiveRefused"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="archive-problems" aria-labelledby="archive-problems"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="archive-problems">This is not finished yet</h2><ul class="forma-validation-summary__list">
+    
+<template data-if="placeRefused"><li><a href="#place"><span data-text="placeMessage"></span></a></li></template>
+
+    
+<template data-if="picturesRefused"><li><a href="#pictures"><span data-text="picturesMessage"></span></a></li></template>
+
+    
+<template data-if="permissionRefused"><li><a href="#permission"><span data-text="permissionMessage"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  
+<section class="forma-stack" aria-labelledby="what"><h2 id="what">The pictures</h2>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="place">Where were they taken?</label><input id="place" name="place" data-event="archive:place" maxlength="60" aria-required="true" aria-describedby="place-refused" data-bind-aria-invalid="placeRefused"><template data-if="placeRefused"><p class="forma-validation-message" id="place-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="placeMessage"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="pictures">Copies of the pictures</label><span class="forma-field__description" id="pictures-description">PNG or JPEG, up to 1 MB each. At most four.</span><div class="forma-file-upload"><label class="forma-button forma-file-upload__choose">Choose pictures<input type="file" id="pictures" accept="image/png,image/jpeg" multiple data-files-input="pictures" data-focus-target="pictures" data-bind-value="noFile" data-bind-disabled="picturesFull" aria-required="true" aria-describedby="pictures-description pictures-refused" data-bind-aria-invalid="picturesRefused"></label><ul class="forma-file-upload__queue" aria-label="Copies of the pictures"><template data-each="pictures" data-key="id"><li><div><strong data-text="name"></strong><small data-text="size"></small><span class="forma-status-lozenge" data-bind-data-state="tone" data-text="words"></span><template data-if="sending"><progress max="100" data-bind-value="progress" data-bind-aria-label="name"></progress></template><template data-if="wrong"><p class="forma-validation-message"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="problem"></span></p></template></div><div class="forma-actions"><template data-if="again"><button type="button" data-event="archive:again">Send again<span class="forma-visually-hidden"> <span data-text="name"></span></span></button></template><button type="button" data-event="archive:remove">Remove<span class="forma-visually-hidden"> <span data-text="name"></span></span></button></div></li></template></ul></div><p class="forma-visually-hidden" role="status" data-text="picturesNews"></p><template data-if="picturesRefused"><p class="forma-validation-message" id="pictures-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="picturesMessage"></span></p></template></div>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="whose"><h2 id="whose">Whose they are</h2>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="owner" aria-labelledby="owner-legend"><legend class="forma-choice-group__legend" id="owner-legend">Are the pictures yours?</legend>
+      
+<label class="forma-choice"><input type="radio" id="owner-me" name="owner" data-event="archive:owner" value="me" aria-labelledby="owner-me-label"><span class="forma-choice__content"><strong id="owner-me-label">Yes, they are mine</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="owner-other" name="owner" data-event="archive:owner" value="other" aria-labelledby="owner-other-label"><span class="forma-choice__content"><strong id="owner-other-label">They belong to someone else</strong></span></label>
+
+    </fieldset>
+
+    
+<template data-if="othersPictures"><div class="forma-stack">
+      
+<div class="forma-field"><label class="forma-field__label" for="permission">The owner's letter</label><span class="forma-field__description" id="permission-description">One PDF, up to 1 MB.</span><div class="forma-file-upload"><label class="forma-button forma-file-upload__choose">Choose the letter<input type="file" id="permission" accept="application/pdf" data-files-input="permission" data-focus-target="permission" data-bind-value="noFile" aria-required="true" aria-describedby="permission-description permission-refused" data-bind-aria-invalid="permissionRefused"></label><ul class="forma-file-upload__queue" aria-label="The owner's letter"><template data-each="letters" data-key="id"><li><div><strong data-text="name"></strong><small data-text="size"></small><span class="forma-status-lozenge" data-bind-data-state="tone" data-text="words"></span></div><div class="forma-actions"><button type="button" data-event="archive:remove-letter">Remove<span class="forma-visually-hidden"> <span data-text="name"></span></span></button></div></li></template></ul></div><p class="forma-visually-hidden" role="status" data-text="lettersNews"></p><template data-if="permissionRefused"><p class="forma-validation-message" id="permission-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="permissionMessage"></span></p></template></div>
+
+    </div></template>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+<button type="submit" data-forma-variant="primary">Lend the pictures</button>
+</div>
+
+
+</form>
+</div>
+</div>
+</main>
+<script type="module" src="../app/main.js"></script>
+</body>
+</html>
