@@ -5,7 +5,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["index", "saved", "request", "visit"];
+const PAGES = ["index", "saved", "request", "visit", "trip"];
 const WIDTHS = [320, 390, 768, 1280, 1440];
 const url = name => `/experiments/strict/form/out/${name}.html`;
 
@@ -13,7 +13,10 @@ const url = name => `/experiments/strict/form/out/${name}.html`;
 const geometry = () => {
   const root = document.querySelector("[data-layout-id]");
   const box = element => { const r = element.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right }; };
-  const controls = [...root.querySelectorAll("input, select, textarea, button, a[href]")];
+  // What a conditional has not shown, or is hidden, is not on the page; a disabled button takes no focus.
+  const controls = [...root.querySelectorAll("input, select, textarea, button:enabled, a[href]")];
+  // A radio the application supplies has no id of its own: it is known by its question.
+  const known = control => control.id || (control.type === "radio" ? control.name : "") || control.textContent.trim();
   return {
     claim: [document.querySelectorAll("[data-layout-id]").length, root.getAttribute("data-layout-id"), root.getAttribute("data-layout-version")],
     styled: getComputedStyle(root).display,
@@ -23,11 +26,11 @@ const geometry = () => {
     fields: [...root.querySelectorAll("input:not([type=checkbox], [type=radio]), select, textarea")].map(control => {
       const label = control.labels[0];
       const words = label.querySelector(".forma-field__label") ?? label;
-      return { id: control.id, named: control.labels.length, label: box(words), control: box(control), visible: words.getBoundingClientRect().height > 0 };
+      return { id: control.id, named: control.labels.length, label: box(words), control: box(control), paired: control.closest(".forma-form-row") !== null, visible: words.getBoundingClientRect().height > 0 };
     }),
     checks: [...root.querySelectorAll("input[type=checkbox], input[type=radio]")].map(control => ({ id: control.id, named: control.labels.length, row: box(control.labels[0]), spill: control.labels[0].scrollWidth - control.labels[0].clientWidth })),
-    groups: [...root.querySelectorAll("fieldset")].map(group => ({ id: group.id, legend: box(group.querySelector("legend")), indent: (range => { range.selectNodeContents(group.querySelector("legend")); const [words, row] = [range.getClientRects()[0], group.querySelector("label").getBoundingClientRect()]; return document.dir === "rtl" ? row.right - words.right : words.left - row.left; })(document.createRange()), rows: [...group.querySelectorAll("label")].map(box) })),
-    order: controls.map(control => control.id || control.textContent.trim()),
+    groups: [...root.querySelectorAll("fieldset.forma-choice-group")].map(group => ({ id: group.id, legend: box(group.querySelector("legend")), indent: (range => { range.selectNodeContents(group.querySelector("legend")); const [words, row] = [range.getClientRects()[0], group.querySelector("label").getBoundingClientRect()]; return document.dir === "rtl" ? row.right - words.right : words.left - row.left; })(document.createRange()), rows: [...group.querySelectorAll("label")].map(box) })),
+    order: controls.map(known),
     regions: [...root.querySelector("form").children].map(child => ({ tag: child.tagName.toLowerCase(), ...box(child) }))
   };
 };
@@ -64,7 +67,8 @@ for (const name of PAGES) {
       // One column: no field starts beside another, and each region starts below the one before.
       [...seen.fields].sort((a, b) => a.control.top - b.control.top).slice(1).forEach((field, index, rest) => {
         const before = index === 0 ? null : rest[index - 1];
-        if (before) expect(field.label.top, `${field.id} is below ${before.id}`).toBeGreaterThanOrEqual(before.control.bottom - 0.5);
+        // Two fields of a pair may stand side by side.
+        if (before && !(before.paired && field.paired)) expect(field.label.top, `${field.id} is below ${before.id}`).toBeGreaterThanOrEqual(before.control.bottom - 0.5);
       });
       seen.regions.slice(1).forEach((region, index) => expect(region.top, `${region.tag} follows ${seen.regions[index].tag}`).toBeGreaterThanOrEqual(seen.regions[index].bottom - 0.5));
     });
@@ -80,16 +84,16 @@ for (const name of PAGES) {
     const visited = [];
     for (let step = 0; step < seen.order.length + 12 && visited.at(-1) !== seen.order.at(-1); step += 1) {
       await page.keyboard.press("Tab");
-      const at = await page.evaluate(() => document.activeElement === document.body ? "" : document.activeElement.id || document.activeElement.textContent.trim());
+      const at = await page.evaluate(() => document.activeElement === document.body ? "" : document.activeElement.id || (document.activeElement.type === "radio" ? document.activeElement.name : "") || document.activeElement.textContent.trim());
       if (at && at !== visited.at(-1)) visited.push(at);
     }
-    const expected = seen.order.filter(item => visited.includes(item));
+    const expected = seen.order.filter((item, index, all) => visited.includes(item) && all.indexOf(item) === index);
     expect(visited, "focus order is source order").toEqual(expected);
     // A radio group is one stop, not one for each radio; every other control is its own.
-    const radios = await page.evaluate(() => [...document.querySelectorAll("input[type=radio]")].map(({ id, name }) => ({ id, name })));
+    const radios = await page.evaluate(() => [...document.querySelectorAll("input[type=radio]")].map(({ id, name }) => ({ id: id || name, name })));
     const passed = radios.filter(({ id }) => !visited.includes(id)).map(({ id }) => id);
     [...new Set(radios.map(radio => radio.name))].forEach(group => expect(radios.some(({ id, name }) => name === group && visited.includes(id)), `the ${group} group is reached`).toBe(true));
-    if (browserName !== "webkit") expect(visited).toEqual(seen.order.filter(item => !passed.includes(item)));
+    if (browserName !== "webkit") expect(visited).toEqual(seen.order.filter((item, index, all) => !passed.includes(item) && all.indexOf(item) === index));
     // FS-R1 by the accessibility tree: each control is found by the words of its label.
     const labels = await page.evaluate(() => [...document.querySelectorAll("input, select, textarea")].map(control => (control.labels[0].querySelector(".forma-field__label, .forma-checkbox__label, .forma-choice__content > strong") ?? control.labels[0]).textContent.trim()));
     for (const label of labels) await expect(page.getByLabel(label, { exact: true }).first()).toBeVisible();

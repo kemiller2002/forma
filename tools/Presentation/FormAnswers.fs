@@ -27,15 +27,29 @@ let private isMessage (el: Element) = List.contains "forma-validation-message" (
 let private quoted (values: string list) = values |> List.map (sprintf "'%s'") |> String.concat ", "
 let private repeated key items = items |> List.groupBy key |> List.filter (fun (_, same) -> List.length same > 1)
 
-/// What is on the page once, with the conditional each part stands in. A row of a list is left out: Limen sends
-/// its key with every event. Parts of two conditionals are not compared: they may never be shown together.
-let rec private settled (where: string) (el: Element) : (string * Element) list =
+/// The same, for parts that each stand somewhere in conditionals: only parts that are on the page together count.
+/// A part is there with those of its own conditional and of every one around it.
+let private together (key: (string list * 'part) -> 'key) (items: (string list * 'part) list) =
+    let within (outer: string list) (inner: string list) = List.length outer <= List.length inner && List.truncate outer.Length inner = outer
+    items
+    |> List.groupBy key
+    |> List.collect (fun (shared, same) ->
+        let places = same |> List.map fst |> List.distinct
+        places
+        |> List.filter (fun place -> not (places |> List.exists (fun other -> other <> place && within place other)))
+        |> List.map (fun place -> shared, same |> List.filter (fun (where, _) -> within where place)))
+    |> List.filter (fun (_, present) -> present.Length > 1)
+
+/// What is on the page once, with the states of the conditionals each part stands in, outermost first. A row of a
+/// list is left out: Limen sends its key with every event. Parts of conditionals on different states are not
+/// compared: they may never be shown together. Two conditionals on one state are shown together.
+let rec private settled (where: string list) (el: Element) : (string list * Element) list =
     childElements el
     |> List.indexed
     |> List.collect (fun (index, child) ->
         if has "data-each" child || has "data-key" child then []
         else
-            let inside = if child.Tag = "template" then sprintf "%s/%d" where index else where
+            let inside = if child.Tag = "template" then where @ [ attr "data-if" child |> Option.defaultValue (string index) ] else where
             (inside, child) :: settled inside child)
 
 /// Each box and radio with the question it answers: the nearest radiogroup, else the innermost group. A
@@ -50,7 +64,7 @@ let rec private owned (owner: Element option) (el: Element) : (Element * Element
 /// The questions of a form that are asked in a group, each with the conditional it stands in and its choices.
 let private questionGroups (form: Element) =
     let choices = owned None form |> List.choose (fun (tick, owner) -> owner |> Option.map (fun o -> o, tick)) |> List.toSeq |> fun pairs -> pairs.ToLookup(fst, snd, HashIdentity.Reference)
-    settled "" form |> List.filter (snd >> isGroup) |> List.map (fun (where, group) -> where, group, List.ofSeq choices.[group]) |> List.filter (fun (_, _, inside) -> not inside.IsEmpty)
+    settled [] form |> List.filter (snd >> isGroup) |> List.map (fun (where, group) -> where, group, List.ofSeq choices.[group]) |> List.filter (fun (_, _, inside) -> not inside.IsEmpty)
 
 /// FORMA-P029, across groups. A browser lets one radio of each name in a form be chosen, so a name used by two
 /// questions makes the second answer clear the first. And of two radios marked as chosen, the last one is.
@@ -62,10 +76,10 @@ let private answers (judge: Judge) (all: Element list) =
         |> List.filter (fun e -> e.Tag = "form")
         |> List.collect (fun form ->
             questionGroups form
-            |> List.collect (fun (where, group, inside) -> inside |> List.filter (fun r -> isRadio r && not (has "data-bind-name" r)) |> List.choose (attr "name") |> List.distinct |> List.map (fun name -> (where, name), group))
-            |> repeated fst
-            |> List.map (fun ((_, name), uses) ->
-                refuse (snd uses.[1]) (sprintf "Two questions of this form name their radios '%s', so answering one clears the other." name) "Give each question's radios a name of their own."))
+            |> List.collect (fun (where, group, inside) -> inside |> List.filter (fun r -> isRadio r && not (has "data-bind-name" r)) |> List.choose (attr "name") |> List.distinct |> List.map (fun name -> where, (name, group)))
+            |> together (snd >> fst)
+            |> List.map (fun (name, uses) ->
+                refuse (snd (snd uses.[1])) (sprintf "Two questions of this form name their radios '%s', so answering one clears the other." name) "Give each question's radios a name of their own."))
     let chosen =
         groups
         |> List.collect (fun group -> descendants group |> List.filter (fun r -> isRadio r && has "checked" r) |> repeated (attr "name") |> List.map (fun (_, both) -> both.[1]))
@@ -78,13 +92,13 @@ let private events (judge: Judge) (all: Element list) =
     let refuse = report judge "FORMA-P039" (graded judge) "limen/bindings#form"
     let ofForm (form: Element) =
         let own = attr "data-event" form
-        let within = settled "" form
+        let within = settled [] form
         let heard = within |> List.filter (fun (_, e) -> isControl e && has "data-event" e)
         let submitsAlone = heard |> List.map snd |> List.filter (fun c -> attr "data-event" c = own) |> List.map (fun c -> refuse c (sprintf "This control sends '%s', the form's own event, so a change to it reaches the engine as if the form had been sent." (Option.defaultValue "" own)) "Give the control an event of its own.")
         let told =
             heard
-            |> repeated (fun (where, c) -> where, attr "data-event" c)
-            |> List.collect (fun ((_, event), same) ->
+            |> together (snd >> attr "data-event")
+            |> List.collect (fun (event, same) ->
                 let controls = same |> List.map snd
                 let event = Option.defaultValue "" event
                 if controls |> List.exists (isTick >> not) then
@@ -98,9 +112,9 @@ let private events (judge: Judge) (all: Element list) =
         let alike =
             within
             |> List.filter (fun (_, c) -> c.Tag = "input" && kind c = "checkbox" && has "name" c && not (has "data-bind-value" c || has "data-bind-name" c))
-            |> repeated (fun (where, c) -> where, attr "name" c, attr "value" c |> Option.defaultValue "on")
+            |> together (fun (_, c) -> attr "name" c, attr "value" c |> Option.defaultValue "on")
             |> List.filter (fun (_, same) -> same |> List.map (snd >> attr "data-event") |> List.distinct |> List.length > 1)
-            |> List.map (fun ((_, name, value), same) -> refuse (snd same.[1]) (sprintf "Two boxes named '%s' have the value '%s', so what was ticked cannot be told from the answer." (Option.defaultValue "" name) value) "Give each box its own value.")
+            |> List.map (fun ((name, value), same) -> refuse (snd same.[1]) (sprintf "Two boxes named '%s' have the value '%s', so what was ticked cannot be told from the answer." (Option.defaultValue "" name) value) "Give each box its own value.")
         // One name, or one event, in two groups of choices: the engine hears both questions as one.
         let mixed =
             let grouped = questionGroups form
@@ -111,10 +125,10 @@ let private events (judge: Judge) (all: Element list) =
             let alone = within |> List.filter (fun (_, c) -> isTick c && not (inGroups.Contains c)) |> List.map (fun (where, c) -> where, c, [ c ])
             let uses (compared: Element list -> bool) (pick: Element -> string option) (wanted: Element -> bool) =
                 grouped @ alone
-                |> List.collect (fun (where, question, inside) -> inside |> List.filter (fun c -> wanted c && not (has "data-key" c)) |> List.choose pick |> List.distinct |> List.map (fun used -> (where, used), question))
-                |> repeated fst
-                |> List.filter (snd >> List.map snd >> compared)
-                |> List.map (fun ((_, used), both) -> used, snd both.[1])
+                |> List.collect (fun (where, question, inside) -> inside |> List.filter (fun c -> wanted c && not (has "data-key" c)) |> List.choose pick |> List.distinct |> List.map (fun used -> where, (used, question)))
+                |> together (snd >> fst)
+                |> List.filter (snd >> List.map (snd >> snd) >> compared)
+                |> List.map (fun (used, both) -> used, snd (snd both.[1]))
             (uses (fun both -> judge.Strict || List.exists isGroup both) (attr "name") (fun c -> isTick c && not (isRadio c) && not (has "data-bind-name" c))
              |> List.map (fun (name, group) -> refuse group (sprintf "Two questions of this form name their boxes '%s', so what was ticked in one is sent as ticked in the other." name) "Give each question's boxes a name of their own."))
             @ (uses (List.exists isGroup) (attr "data-event") isTick
@@ -133,7 +147,7 @@ let private events (judge: Judge) (all: Element list) =
         let submits =
             within
             |> List.filter (fun (_, b) -> not (has "data-event" b || has "form" b || (attr "formmethod" b |> Option.exists (fun m -> m.ToLowerInvariant() = "dialog"))) && ((b.Tag = "button" && List.contains (kind b) [ ""; "submit" ]) || (b.Tag = "input" && kind b = "submit")))
-            |> repeated (fun (where, b) -> where, attr "name" b |> Option.defaultValue "")
+            |> together (snd >> attr "name" >> Option.defaultValue "")
             |> List.map (fun (_, both) -> refuse (snd both.[1]) "Two buttons submit this form and nothing says which was pressed." "Give each a name; Limen sends the name of the button that was pressed.")
         submitsAlone @ told @ alike @ mixed @ changed @ submits
     all |> List.filter (fun e -> e.Tag = "form" && has "data-event" e) |> List.collect ofForm
@@ -191,6 +205,8 @@ let private messages (judge: Judge) (all: Element list) =
               warn el "This message has a mark and no words." "Say what is wrong: write the words, or bind them (error-from)."
           if el.Tag = "template" && not (has "data-if" el || has "data-each" el) && descendants el |> List.exists isMessage then
               warn el "Nothing says when this message shows, so it never does." "Name the state that shows it (error-when)."
+          elif judge.Strict && el.Tag = "template" && not (has "data-if" el || has "data-each" el) then
+              warn el "Nothing says when this part shows, so it never does." "Name the state that shows it."
           // Outside a strict page the application may list its problems as words.
           if List.contains "forma-validation-summary" (classes el) && not (descendants el |> List.exists (fun d -> d.Tag = "a" || (not judge.Strict && d.Tag = "li"))) then
               warn el "This summary links to no field, so it says something is wrong and not what." "Give it an item for each field that can be refused."
@@ -198,6 +214,25 @@ let private messages (judge: Judge) (all: Element list) =
               let whenInvalid = childElements el |> List.filter (classes >> List.contains "forma-validation-message--when-invalid")
               if not whenInvalid.IsEmpty && not (descendants el |> List.exists (fun d -> isControl d && canBeInvalid d && not (isRadio d && marked el d))) then
                   warn whenInvalid.Head "This message shows when the browser finds the field invalid, and it never will: any answer is accepted, or none." "Make the field required, or have the application refuse it (error-when and error-from)." ]
+
+/// FORMA-P050 for the form as a whole, on a strict page: each message has a state of its own, and a form that is
+/// over gives way to something.
+let private outcomes (judge: Judge) (all: Element list) =
+    let warn = report judge "FORMA-P050" (graded judge) obligations
+    if not judge.Strict then []
+    else
+        [ for form in all |> List.filter (fun e -> e.Tag = "form") do
+              for state, both in childElements form |> List.filter (fun c -> c.Tag = "template" && has "data-if" c) |> repeated (attr "data-if") do
+                  warn both.[1] (sprintf "Two messages of this form show for '%s', so it says two things at once." (Option.defaultValue "" state)) "Give each message a state of its own, or make them one."
+              match attr "data-bind-hidden" form with
+              | Some over when not (all |> List.exists (fun e -> e.Tag = "template" && attr "data-if" e = Some over && not (childElements e).IsEmpty && not (descendants form |> List.exists (fun d -> obj.ReferenceEquals(d, e))))) ->
+                  warn form (sprintf "The form is hidden for '%s' and nothing takes its place." over) "Say what happened and what comes next (a form-confirmation in the confirmation slot)."
+              | _ -> () ]
+
+/// Every part that stands in a row of a list: its states and words are fields of the item, not of the page.
+let private inRows (all: Element list) =
+    let rows = all |> List.filter (fun e -> e.Tag = "template" && has "data-each" e) |> List.collect descendants
+    fun (el: Element) -> rows |> List.exists (fun r -> obj.ReferenceEquals(r, el))
 
 /// The states that show a question's own message.
 let private refusals (question: Element) =
@@ -220,25 +255,30 @@ let rec private links (state: string option) (el: Element) : (string option * El
 
 /// FORMA-P051: a summary's link leads to the field it is about.
 let private summaries (judge: Judge) (all: Element list) =
-    let asked = all |> List.filter isQuestion
+    let inRow = inRows all
+    let asked = all |> List.filter (fun e -> isQuestion e && not (inRow e))
+    // An output is no control, and may still be refused: a total that is too high. A group whose choices the
+    // application supplies has no first choice to name. Either can take focus when it says so.
+    let leadsTo (el: Element) = isControl el || (has "tabindex" el && (el.Tag = "output" || (isGroup el && descendants el |> List.exists (fun d -> d.Tag = "template" && has "data-each" d))))
     let warn = report judge "FORMA-P051" (graded judge) obligations
     let link (state: string option, a: Element) =
         match attr "href" a with
         | Some href when href.StartsWith "#" && href.Length > 1 ->
             let id = href.Substring 1
             match all |> List.tryFind (fun e -> attr "id" e = Some id) with
-            | Some target when judge.Strict && not (isControl target) ->
+            | Some target when judge.Strict && not (leadsTo target) ->
                 [ warn a (sprintf "This item leads to '%s', which is not a field, so nothing there can be corrected." id) "Name the field's own control; for a group of choices, its first." ]
             | Some target ->
                 // The innermost question that holds the target: a checkbox may be a field inside a group.
-                let marks = (asked |> List.filter (fun q -> descendants q |> List.exists (fun d -> attr "id" d = Some id)) |> List.collect refusals) @ (attr "data-bind-aria-invalid" target |> Option.toList)
+                let holds (q: Element) = q :: descendants q |> List.exists (fun d -> attr "id" d = Some id)
+                let marks = (asked |> List.filter holds |> List.collect refusals) @ (attr "data-bind-aria-invalid" target |> Option.toList)
                 match state with
                 | Some state when (judge.Strict || not marks.IsEmpty) && not (List.contains state marks) ->
                     [ warn a (sprintf "This item shows for '%s' and leads to '%s', %s." state id (if marks.IsEmpty then "which never says it was refused" else sprintf "whose own message shows for %s" (quoted (List.distinct marks))))
                           "Give the item the same state as the message of the field it leads to." ]
                 | _ ->
                     // The item repeats the field's message; another field's words send a person to mend the wrong thing.
-                    let own = asked |> List.filter (fun q -> descendants q |> List.exists (fun d -> attr "id" d = Some id)) |> List.collect wordsOf |> List.filter (fst >> (=) state) |> List.map snd
+                    let own = asked |> List.filter holds |> List.collect wordsOf |> List.filter (fst >> (=) state) |> List.map snd
                     let said = a :: descendants a |> List.choose (attr "data-text")
                     if judge.Strict && not own.IsEmpty && not said.IsEmpty && not (said |> List.exists (fun words -> List.contains words own)) then
                         [ warn a (sprintf "This item says %s and leads to '%s', whose own message says %s." (quoted said) id (quoted own)) "Give the item the same words as the message of the field it leads to." ]
@@ -258,9 +298,10 @@ let private summaries (judge: Judge) (all: Element list) =
                       let states = links None shown |> List.choose fst |> List.distinct
                       if items.Length > 1 && attr "data-if" shown |> Option.exists (fun s -> List.contains s (childElements shown |> List.collect (links None) |> List.choose fst)) then
                           warn shown (sprintf "This summary shows for '%s', the state of one of its fields, so it stays hidden when only another is refused." (attr "data-if" shown |> Option.defaultValue "")) "Give the summary a state of its own, true when any field is refused."
-                      for question in parts |> List.filter isQuestion do
+                      let listed = descendants shown |> List.exists (fun d -> d.Tag = "template" && has "data-each" d)
+                      for question in parts |> List.filter (fun q -> isQuestion q && not (inRow q && listed)) do
                           for state in refusals question |> List.filter (fun s -> not (List.contains s states)) do
-                              warn question (sprintf "This field can be refused ('%s') and the form's summary has no item for it." state) "Add an item for it to the summary." ]
+                              warn question (sprintf "This field can be refused ('%s') and the form's summary has no item for it." state) (if inRow question then "Add a list of items to the summary for the rows' refusals (form-summary-list)." else "Add an item for it to the summary.") ]
     // Two fields that belong together, such as a password and its repeat, may share a state on a page written
     // by hand. In a strict page a state is a field's own, so that a summary can say which one is wrong.
     let shared =
@@ -311,4 +352,4 @@ let private codes (judge: Judge) (all: Element list) =
 
 let findings (segment: Element -> string) (strict: bool) (all: Element list) : Diagnostic list =
     let judge = { Segment = segment; Strict = strict }
-    [ answers; events; questions; messages; summaries; takenNames; sections; direction; codes ] |> List.collect (fun rule -> rule judge all)
+    [ answers; events; questions; messages; outcomes; summaries; takenNames; sections; direction; codes ] |> List.collect (fun rule -> rule judge all)

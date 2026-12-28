@@ -1,6 +1,6 @@
 # The strict component-first profile
 
-FCR-R125 to R130 of `RQ-FORMA-2026-A005`; decision `DF-FORMA-2026-0006` (accepted 2026-12-22). Rules FORMA-S001 to S007. Status: implemented in the presentation tool for one family, the editorial narrative. Nothing is certified, and no consumer uses it.
+FCR-R125 to R130 of `RQ-FORMA-2026-A005`; decision `DF-FORMA-2026-0006` (accepted 2026-12-22). Rules FORMA-S001 to S007. Status, 2026-12-28: implemented in the presentation tool, with two families: the editorial narrative (`compositions/editorial-narrative.forma`) and the sectioned form (`compositions/form-sectioned.forma`). Nothing is certified, and no consumer uses it.
 
 ## Two profiles
 
@@ -38,6 +38,89 @@ A strict page is a `.forma` source made of compositions:
   <narrative-closing><p>Sources: the 1894 survey.</p></narrative-closing>
 </editorial-narrative>
 ```
+
+## Building a page, from an installed package
+
+`forma-presentation` is the package's command (it needs the .NET SDK 10.0). In what follows, `FORMA` is `node_modules/@echelon-foundry/design-system`. The registry is `FORMA/dist/presentation/registry.json`, the libraries are in `FORMA/compositions`, the stylesheets in `FORMA/dist`.
+
+```sh
+# What is there. Both use the package's own registry unless --registry names another.
+npx forma-presentation find date                 # components and strict compositions; says so when there is nothing
+npx forma-presentation describe form-field       # a composition: its parameters, what each takes, its slots
+npx forma-presentation describe forma-field      # a component: its classes, attributes and patterns
+
+# Write the digests of every file policy.json names, after an upgrade or a change.
+npx forma-presentation pin policy.json --registry FORMA/dist/presentation/registry.json
+
+npx forma-presentation compile source/index.forma --out out \
+  --registry FORMA/dist/presentation/registry.json --policy policy.json
+npx forma-presentation verify --manifest out/forma.build.json --profile strict \
+  --registry FORMA/dist/presentation/registry.json --policy policy.json
+```
+
+`find` says under each component which compositions write it, or that a strict page cannot have it. A gap is recorded, not imitated.
+
+A page that is styled and run names its files in the policy, beside what is shown above:
+
+```json
+{
+  "stylesheets": [ { "href": "forma/all.css", "sha256": "…" } ],
+  "scripts": [ { "href": "app/main.js", "sha256": "…" } ],
+  "viewContract": "form.view.json"
+}
+```
+
+A stylesheet's and a script's `href` is written into the page as it stands. The build does not copy the file: put it where the page will ask for it. `check`, `compile` and `verify` take `--asset-root DIR` to find such files and compare their digests.
+
+### The view contract
+
+A page with bindings needs one: Limen's JSON, which lists what the application projects and which events it hears. `viewContract` names it, relative to the policy.
+
+```json
+{
+  "view": {
+    "refused": "boolean",
+    "message": "string",
+    "total": "number",
+    "journeys": { "list": { "id": "string", "title": "string", "milesId": "string" } }
+  },
+  "events": {
+    "claim:send": {},
+    "claim:month": { "value": true },
+    "claim:miles": { "item": "journeys", "value": true }
+  }
+}
+```
+
+- `view`: each key is `string`, `number`, `boolean`, `scalar` (any of the three) or a list with the fields of its items. A state (`when-from`, `error-when`, `pending-from`) is a boolean.
+- `events`: `value` says the event carries a control's value; `item` names the list whose rows send it, so it carries the item's key.
+- Forma refuses a name that is not in it (FORMA-P034), and a page's key used inside a row (FORMA-P037). It does not judge the kinds; Limen's own `checkPage` (`@echelon-foundry/limen`, `dist/tooling/view-contract.js`) does.
+
+## Forms
+
+`compositions/form-sectioned.forma` says in its comments what each composition is for; `describe` prints them. `experiments/strict/form/source/trip.forma` uses most of them. What an author needs to decide:
+
+**Who checks an answer.** Under Limen 0.9.1 a form is not sent, and the application hears nothing of it, until the browser finds every control valid. `novalidate` and `formnovalidate` change nothing, so the library does not offer them.
+
+| Wanted | Use |
+| --- | --- |
+| The browser holds the form until the question is answered, in its own words | `required`, with `error` for Forma's words; `form-consent` for a box |
+| The application answers, with its summary (`form-summary`) | `app-required` on each question; `form-agreement` for a box. Marked and announced alike |
+| Keep an unfinished form | `form-save`, beside `form-submit`. It is an event, not a submit, so nothing typed holds it up |
+
+With the application's own checks, a `type` of email, url, number, date, time or month is still checked by the browser: a half-typed date holds the form in the browser's words. Use `type="text"` with an `inputmode` where that matters.
+
+**What shows only sometimes.** `form-when` holds questions asked while a state is true. Each question has its own event and its own error state, false while the question is not on the page. A refusal has an item in the summary all the same.
+
+**Lists.** `form-rows` repeats questions for each item, with buttons to add and remove. `form-radio-list` and `form-select-list` take their choices from the application. Inside a row, a `*-from` parameter names a field of the item; the application gives each control's id, and the summary's items for rows come from a list of its own (`form-summary-list`).
+
+**Where a message stands.** Above the first section: `form-summary`, `form-alert` and `form-outcome`, one for each distinct state, at most eight. Beside a question or beside the buttons: `form-message`. On a long page say "saved" beside the button that was pressed. Always there: `form-notice`, also before the first section with `slot="notice"`.
+
+**Focus** is the application's to move, through Limen's focus capability (`@echelon-foundry/limen/capabilities/focus`, given to the kernel as `focusCapability()`). The library marks what can be named: a `form-summary`, `form-confirmation`, `form-figure` or `form-radio-list` by its id; the add button of `form-rows` by `{each}-add`; an item's questions by `{each}-item` with the item's key. After a refusal, focus the summary; when the form is over, the confirmation; after a new row, its first question (`focusFirst`); after a removed row, the add button, because focus goes with the button that was pressed. `experiments/strict/form/app/trip.js` does all four. Messages are announced as they appear, so an application that moves no focus is not silent.
+
+**Afterwards.** `done-from` on `form-sectioned` is the state in which the form is over: it is hidden, and the `form-confirmation` in `slot="confirmation"` stands in its place.
+
+**Not offered: a file upload.** A file does not travel with a field's event. It needs Limen's `files` and `transfer` capabilities, and no composition is made or tested for them yet. It is on the list of planned components (`catalog/planned.json`). Say in your own work that it is missing.
 
 ## Slot grammars
 
@@ -148,10 +231,10 @@ Owner direction of 2026-12-23. The strict profile is to be a small thing that ho
 - The build manifest is not signed. Verification no longer trusts its lists, but it trusts the sources the manifest names: someone who can change both a source and the manifest between build and verification is rebuilding, not tampering, and is held only to the strict rules.
 - The contract says figures stand between sections; the checker does not enforce that.
 - The differential corpus is 240 pages from one seed and one library. It finds differences of the kinds its fragments can express; it is not a proof. It compares parsing, not what scripts, styles or user agents do afterwards.
-- Two libraries: the editorial narrative (six compositions) and the sectioned form (nineteen). Navigation and application patterns have none.
+- Two libraries: the editorial narrative (six compositions) and the sectioned form (thirty-eight). Navigation and application patterns have none.
 - The form library's behaviour is the application's, through Limen: the form and every control name an event, and what is pending or refused is projected by the engine. It is tested against the real kernel with a JavaScript test engine (`experiments/strict/form/app`); no F# engine compiled to WebAssembly has driven it.
 - Under the strict profile a page with bindings and no view contract is refused (FORMA-P035), and so is a named control with no event of its own inside a bound form (FORMA-P038): Limen does not send a form's fields with its submit event.
-- A strict form is also refused when two answers cannot be told apart (FORMA-P029, P039), a message can never be read (P050), a summary leads to the wrong field (P051), a question cannot be answered as asked (P052), or a control takes the name of a form part Limen uses (P053). What the words say, and what a state means, are not judged.
+- A strict form is also refused when two answers cannot be told apart (FORMA-P029, P039), a message can never be read, two show for one state, or the form gives way to nothing (P050), a summary leads to the wrong field (P051), a question cannot be answered as asked (P052), or a control takes the name of a form part Limen uses (P053). What the words say, and what a state means, are not judged.
 - Library approval is a digest in the policy. There is no approver, expiry or revocation record for a library yet, as presentation extensions have.
 - A link or image may point at any `https` host; the policy restricts schemes, not origins.
 - No consumer build, CI gate or Studio export uses it (FCR-R129, R131, R132).

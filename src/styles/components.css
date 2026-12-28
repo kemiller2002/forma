@@ -53,7 +53,7 @@
   }
 
   .forma-form-row > .forma-field {
-    grid-row: span 4;
+    grid-row: span 5;
     grid-template-rows: subgrid;
     row-gap: 0;
     margin-block-end: var(--forma-form-row-gap, var(--forma-primitive-spacing-4, 1rem));
@@ -63,6 +63,8 @@
   .forma-form-row > .forma-field > .forma-field__description { grid-row: 2; margin-block-start: var(--forma-primitive-spacing-2, 0.5rem); }
   .forma-form-row > .forma-field > :not(.forma-field__label, .forma-field__description, .forma-validation-message) { grid-row: 3; margin-block-start: var(--forma-primitive-spacing-2, 0.5rem); }
   .forma-form-row > .forma-field > .forma-validation-message { grid-row: 4; margin-block-start: var(--forma-primitive-spacing-2, 0.5rem); }
+  /* The browser's message and the application's can both be shown; each has a row. */
+  .forma-form-row > .forma-field > .forma-validation-message--when-invalid ~ .forma-validation-message { grid-row: 5; }
   /* WebKit lets a select's longest option add scrollable overflow through
      the subgrid, so a 320px form scrolled sideways by the option's width
      (LRP-001; Safari is the primary iPad target). Layout containment keeps
@@ -85,6 +87,44 @@
 
   .forma-form > :where(h1, h2, h3, p) { margin-block: 0; }
 
+  /* A form in sections. A label is nearer its own control than the question above it, and a section further
+     still from the one before. */
+  .forma-form:has(> section.forma-stack) { gap: var(--forma-form-gap, var(--forma-primitive-spacing-6, 2rem)); }
+  .forma-form > section.forma-stack { --forma-stack-space: var(--forma-form-question-gap, var(--forma-primitive-spacing-5, 1.5rem)); }
+
+  /* Long compound words break at a syllable and not at any letter, where the browser can tell a long word from
+     a short one and the page says its language. */
+  @supports (hyphenate-limit-chars: 12 5 5) {
+    .forma-form { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+  }
+
+  /* What the application says of the form has one size of title, whether it is a message or a summary. */
+  .forma-form :is(.forma-alert__title, .forma-validation-summary__title) { font-size: 1rem; font-weight: 700; line-height: 1.35; letter-spacing: 0; font-family: var(--forma-primitive-font-family-sans, system-ui, sans-serif); }
+  /* A message that stands with its words in a stack, as in a form: beside a question, or on a row of its own among the actions. */
+  .forma-alert > .forma-stack { --forma-stack-space: var(--forma-primitive-spacing-2, 0.5rem); align-self: center; }
+  .forma-alert > .forma-stack > p { margin: 0; }
+  .forma-actions > .forma-alert { flex: 1 1 100%; }
+
+  /* What is said before the first question, under the form's title. */
+  .forma-form-lead { margin-block-start: var(--forma-primitive-spacing-4, 1rem); }
+  .forma-form-link { display: inline-flex; align-items: center; min-block-size: 1.5rem; max-inline-size: 100%; }
+  .forma-form-list { margin: 0; padding-inline-start: 1.25rem; }
+  .forma-form-list > li + li { margin-block-start: var(--forma-primitive-spacing-1, 0.25rem); }
+
+  /* A row of fields ends each field with its own space; the section's follows it. */
+  .forma-form > section.forma-stack > .forma-form-row { margin-block-end: calc(-1 * var(--forma-form-row-gap, var(--forma-primitive-spacing-4, 1rem))); }
+
+  /* One item of a repeated set of questions, under its own name. */
+  .forma-form-set {
+    --forma-stack-space: var(--forma-primitive-spacing-4, 1rem);
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--forma-primitive-spacing-4, 1rem);
+    border: 1px solid var(--forma-color-border-subtle, #d8d8d8);
+  }
+  .forma-form-sets { min-inline-size: 0; }
+  .forma-form-set__title { padding-inline: var(--forma-primitive-spacing-1, 0.25rem); color: var(--forma-color-text-primary, #161616); font-weight: 700; line-height: 1.4; }
+
   /* Native constraint validation owns validity. The recovery text is in the
      DOM and programmatically associated from first render, but appears only
      after the browser marks the control user-invalid. */
@@ -100,9 +140,10 @@
      screen reader the control is required, so the mark has an empty text
      alternative; the page says in its own words what the mark means. */
   .forma-form[data-forma-required="marked"] :is(
-    .forma-field:has(> :required, > .forma-select > :required) > .forma-field__label,
+    .forma-field:has(> :required, > .forma-select > :required, > [aria-required="true"], > .forma-select > [aria-required="true"]) > .forma-field__label,
     .forma-choice-group:has(> .forma-choice > [type="radio"]:required) > .forma-choice-group__legend,
-    .forma-checkbox:has(> :required) .forma-checkbox__label
+    .forma-choice-group[aria-required="true"] > .forma-choice-group__legend,
+    .forma-checkbox:has(> :required, > [aria-required="true"]) .forma-checkbox__label
   )::after { content: "\a0*"; content: "\a0*" / ""; }
 
   /* GET submission to the declared fragment is a real, script-free outcome.
@@ -126,6 +167,16 @@
     inline-size: 100%;
     max-inline-size: 100%;
   }
+
+  /* A control as wide as its answer: a count or a code, a name or a date. Its label and messages keep the
+     column, and on a narrow screen so does the control. */
+  @media (width >= 30rem) {
+    .forma-field[data-forma-size="short"] > :is(input, select, .forma-select) { inline-size: min(100%, var(--forma-field-short, 10rem)); }
+    .forma-field[data-forma-size="medium"] > :is(input, select, .forma-select) { inline-size: min(100%, var(--forma-field-medium, 20rem)); }
+  }
+
+  /* What the application worked out, under its name like an answer. */
+  .forma-field__figure { color: var(--forma-color-text-primary, #161616); font-size: 1.25rem; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; }
 
   .forma-field__label {
     color: var(--forma-color-text-primary, #161616);
@@ -3557,6 +3608,7 @@
     --forma-measure: 65ch;
     inline-size: min(100%, var(--forma-measure));
   }
+  .forma-measure[data-forma-align="center"] { margin-inline: auto; }
 
   @media (width < 30rem) {
     .forma-sidebar {

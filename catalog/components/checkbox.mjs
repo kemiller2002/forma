@@ -136,6 +136,7 @@ export default {
       { name: "aria-describedby", on: "input", values: "id of .forma-checkbox__description", default: "—", description: "Links the supporting description." }
     ],
     hooks: {
+      "aria-required": "Set to `true` where the application, not the browser, checks that there is an answer: the question is marked like a required one in a form with `data-forma-required`, and the form is not held.",
       "forma-checkbox": "Root label element: an inline grid of box and text that makes the whole row the hit target, at least 44px tall.",
       "data-forma-mixed": "On the input: present with any value but `false` draws the partly selected state, a dash in a filled box, for a \"select all\" that stands for some of its rows. Takes a true/false value directly. The input's `indeterminate` property draws the same and also tells assistive technology; set it where the application can, and say the count in the label either way.",
       "forma-checkbox__input": "The native checkbox, transparent and stretched over the row.",

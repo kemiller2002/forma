@@ -25,8 +25,10 @@ let usage =
   verify    --manifest FILE [--lib FILE...] --registry FILE --policy FILE
   pin       POLICY --registry FILE [--asset-root DIR]       record the digests of the files the policy names, after an upgrade
   probe     SOURCE... --registry FILE --policy FILE       print each source that compiles, with its page and tree
-  describe  CLASS --registry FILE                           one component's classes, attributes and patterns
-  find      TERM... --registry FILE [--guide FILE]          components whose name (or, with --guide, catalog text) holds every TERM
+  describe  CLASS | COMPOSITION [--registry FILE]          one component's classes, attributes and patterns, or one shipped
+                                                           composition's parameters and slots
+  find      TERM... [--registry FILE] [--guide FILE]        components and strict compositions whose text holds every TERM
+                                                           (both commands use the package's own registry and guide by default)
 
   --profile strict         require the strict component-first profile (forma-strict-source/1): the policy must
                            claim it and pin its libraries; check, which validates authored HTML, cannot satisfy it

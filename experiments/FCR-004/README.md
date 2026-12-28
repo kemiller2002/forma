@@ -21,7 +21,7 @@ Fresh holdouts for the layout family LAY-FORM-SECTIONED, as FCR-R48, R81 and R12
 
 ## Round 2, set before its trials
 
-Round 1 ended with no page passing. The library is being changed, so round 2 uses three new briefs from another isolated writer, told only which three domains to avoid. The rules above hold. File upload is known to be missing (Limen has no file support) and counts against a page that needs it.
+Round 1 ended with no page passing. The library is being changed, so round 2 uses three new briefs from another isolated writer, told only which three domains to avoid. The rules above hold. File upload is known to be missing from the library (Limen has file support; Forma has no composition for it) and counts against a page that needs it.
 
 | Brief | SHA-256 |
 | --- | --- |

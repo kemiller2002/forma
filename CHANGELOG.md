@@ -36,6 +36,8 @@ What the Forma Studio editor and HelixNote pilots found missing (FCR-003, FCR-00
 - **Smaller**: `data-forma-grow` lets an input take the rest of its row; `data-forma-arrange="grid"` sets a key-value list in columns; a `forma-turn` needs no visible speaker.
 - **A toolbar title keeps the size of its heading level**; one that is not a heading is 1.25rem.
 - **Fixed: page margins and button padding took the room of words** in a narrow column and with enlarged text. The page container's side margin is now at most 8% of its width, and a button's side padding at most 5% of the window's. Nothing changes at ordinary sizes.
+- **Strict form library 3.1.0**: conditional questions, repeated rows, choices from the application, totals, character counts, notices, live messages, side-by-side fields, field sizes, saving for later and a confirmation. Forms sit in a centered column with more space between questions. File upload is not in it yet.
+- **`find` and `describe`** need no `--registry` and cover the strict compositions.
 - **Vertical tabs**: `aria-orientation="vertical"` on `forma-tabs__list`. The application still handles the arrow keys.
 - **A menu the application opens**: `forma-menu` without `popover`, inside `forma-menu__host`, is open while it is present and not `hidden`.
 - **`forma-print-only`**: content that is not on the screen and is the whole document on paper.

@@ -2,7 +2,7 @@
 // motion (FCR-R16, FCR-R119, FS-R4). Each compiled page is loaded as built, in every browser the suite runs in.
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["index", "saved", "request", "visit"];
+const PAGES = ["index", "saved", "request", "visit", "trip"];
 const url = name => `/experiments/strict/form/out/${name}.html`;
 
 // Pure, in the page: what does not fit, as names.
@@ -17,7 +17,7 @@ const misfits = () => {
     outside: shown.filter(element => !element.matches(".forma-visually-hidden, .forma-visually-hidden *")).filter(element => { const box = element.getBoundingClientRect(); return box.width > 1 && (box.right > edge + 0.5 || box.left < -0.5); }).map(name),
     cut: read.filter(element => element.scrollWidth > element.clientWidth + 1 && getComputedStyle(element).display !== "inline").map(name),
     // Two lines of the form never lie over each other: compare what follows with what is above it.
-    covered: [...root.querySelectorAll(".forma-field, .forma-choice-group")].filter(element => element.checkVisibility()).flatMap((element, index, all) => index > 0 && !all[index - 1].contains(element) && element.getBoundingClientRect().top < all[index - 1].getBoundingClientRect().bottom - 0.5 ? [name(element)] : []),
+    covered: [...root.querySelectorAll(".forma-field, .forma-choice-group")].filter(element => element.checkVisibility()).flatMap((element, index, all) => index > 0 && !all[index - 1].contains(element) && element.getBoundingClientRect().left < all[index - 1].getBoundingClientRect().right - 0.5 && element.getBoundingClientRect().top < all[index - 1].getBoundingClientRect().bottom - 0.5 ? [name(element)] : []),
     small: [...root.querySelectorAll("button, a.forma-button, select, input:not([type=checkbox], [type=radio], [type=hidden])")].filter(element => element.checkVisibility() && element.getBoundingClientRect().height < 43.5).map(name)
   };
 };

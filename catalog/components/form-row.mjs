@@ -126,7 +126,7 @@ export default {
       { name: "aria-describedby", on: "the control", values: "id list", default: "—", description: "Links the description and, when shown, the validation message, in reading order." }
     ],
     hooks: {
-      "forma-form-row": "Grid of peer fields. Columns `repeat(auto-fit, minmax(min(100%, var(--forma-form-row-min)), 1fr))`; each direct `.forma-field` spans four subgrid rows (label, description, control, validation message).",
+      "forma-form-row": "Grid of peer fields. Columns `repeat(auto-fit, minmax(min(100%, var(--forma-form-row-min)), 1fr))`; each direct `.forma-field` spans five subgrid rows (label, description, control, the browser's message, the application's message).",
       "--forma-form-row-min": "Minimum column width before fields wrap to a new row. Default 14rem.",
       "--forma-form-row-gap": "Space between columns and between wrapped rows of fields. Default `--forma-primitive-spacing-4` (1rem)."
     },

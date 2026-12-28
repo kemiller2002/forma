@@ -4,7 +4,7 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "203ada9c7b04efac819d5bd095d55665da87a655745b27e60eb06a9f9e15f668"
+      "sha256": "70914dea0de202e4611172bba734cf96272fa33da12302b5690c0dc84d6bfae6"
     },
     {
       "path": "dist/marketing.css",
@@ -2956,6 +2956,13 @@
       ],
       "detached": true
     },
+    "forma-field__figure": {
+      "kind": "element",
+      "root": "forma-field",
+      "source": "css",
+      "tags": [],
+      "patterns": []
+    },
     "forma-field__label": {
       "kind": "element",
       "root": "forma-field",
@@ -3193,6 +3200,27 @@
         "form.html"
       ]
     },
+    "forma-form-lead": {
+      "kind": "root",
+      "root": "forma-form-lead",
+      "source": "css",
+      "tags": [],
+      "patterns": []
+    },
+    "forma-form-link": {
+      "kind": "root",
+      "root": "forma-form-link",
+      "source": "css",
+      "tags": [],
+      "patterns": []
+    },
+    "forma-form-list": {
+      "kind": "root",
+      "root": "forma-form-list",
+      "source": "css",
+      "tags": [],
+      "patterns": []
+    },
     "forma-form-row": {
       "kind": "root",
       "root": "forma-form-row",
@@ -3204,6 +3232,27 @@
         "form-row.html",
         "form.html"
       ]
+    },
+    "forma-form-set": {
+      "kind": "root",
+      "root": "forma-form-set",
+      "source": "css",
+      "tags": [],
+      "patterns": []
+    },
+    "forma-form-set__title": {
+      "kind": "element",
+      "root": "forma-form-set",
+      "source": "css",
+      "tags": [],
+      "patterns": []
+    },
+    "forma-form-sets": {
+      "kind": "root",
+      "root": "forma-form-sets",
+      "source": "css",
+      "tags": [],
+      "patterns": []
     },
     "forma-form__outcome": {
       "kind": "element",
@@ -7858,6 +7907,9 @@
         "forma-character-grid": [
           "end"
         ],
+        "forma-measure": [
+          "center"
+        ],
         "forma-site-header": [
           "center"
         ]
@@ -9426,6 +9478,10 @@
           "large",
           "small"
         ],
+        "forma-field": [
+          "medium",
+          "short"
+        ],
         "forma-frame": [
           "medium",
           "small",
@@ -9888,6 +9944,14 @@
     "--forma-drag-y": [
       "forma-ranking"
     ],
+    "--forma-field-medium": [
+      "forma-field",
+      "forma-select"
+    ],
+    "--forma-field-short": [
+      "forma-field",
+      "forma-select"
+    ],
     "--forma-flyout-closed-x": [
       "forma-flyout"
     ],
@@ -9898,14 +9962,21 @@
       "forma-focus-stage"
     ],
     "--forma-form-gap": [
-      "forma-form"
+      "forma-form",
+      "forma-stack"
     ],
     "--forma-form-max": [
       "forma-form"
     ],
+    "--forma-form-question-gap": [
+      "forma-form",
+      "forma-stack"
+    ],
     "--forma-form-row-gap": [
       "forma-field",
-      "forma-form-row"
+      "forma-form",
+      "forma-form-row",
+      "forma-stack"
     ],
     "--forma-form-row-min": [
       "forma-form-row"
@@ -10350,6 +10421,16 @@
           "description": "The form\u0027s title and an optional summary."
         },
         {
+          "name": "confirmation",
+          "elements": [
+            "template"
+          ],
+          "min": 0,
+          "max": 1,
+          "firstHeading": "h2",
+          "description": "What takes the form\u0027s place when it is over, mounted by the application while the form is hidden."
+        },
+        {
           "name": "form",
           "elements": [
             "form"
@@ -10366,9 +10447,9 @@
                 "template"
               ],
               "min": 0,
-              "max": 3,
+              "max": 8,
               "position": "first",
-              "description": "What the application says of the form as a whole, mounted by the application above the first section: that it was refused, which fields need attention, or that it was saved."
+              "description": "What the application says of the form as a whole, mounted by the application above the first section: that it was refused and why, which fields need attention, or that it was saved. One for each distinct state (FORMA-P050)."
             },
             {
               "name": "section",
@@ -10435,7 +10516,7 @@
         {
           "id": "FS-S3",
           "kind": "static",
-          "statement": "Exactly one form follows the title, and nothing else is a child of the root.",
+          "statement": "Exactly one form follows the title, with at most one confirmation between them, and nothing else is a child of the root.",
           "enforcedBy": "FORMA-P062, FORMA-P063"
         },
         {

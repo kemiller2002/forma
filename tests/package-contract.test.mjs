@@ -151,6 +151,9 @@ test("the package carries the presentation tool, its registry, the layout contra
   assert.equal(pkg.bin["forma-presentation"], "./tools/Presentation/cli.mjs");
   assert.equal(pkg.exports["./presentation/registry.json"], "./dist/presentation/registry.json");
   assert.equal(JSON.parse(fs.readFileSync("dist/presentation/registry.json", "utf8")).forma, pkg.version);
+  // What `find` and `describe` read when no registry is named.
+  assert.ok(Object.keys(JSON.parse(fs.readFileSync("dist/presentation/guide.json", "utf8"))).length > 0);
+  assert.ok(fs.existsSync("compositions/form-sectioned.forma"));
 });
 
 test("package version is the newest documented release and its notes are final", () => {

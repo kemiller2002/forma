@@ -34,7 +34,9 @@ type private Scope =
 
 type private Document =
     { Ids: Map<string, int>
-      LabelTargets: Set<string> }
+      LabelTargets: Set<string>
+      /// Item fields that a label's `for` is bound to: in a row, the control whose id is bound to the same field is its control.
+      BoundLabelTargets: Set<string> }
 
 let private urlAttributes = set [ "href"; "src"; "action"; "formaction"; "poster"; "cite"; "data" ]
 let private safeSchemes = set [ "http"; "https"; "mailto"; "tel" ]
@@ -308,6 +310,7 @@ let private semanticFindings (routed: bool) (doc: Document) (scope: Scope) (el: 
             let labelled =
                 scope.InLabel
                 || (attr "id" el |> Option.exists doc.LabelTargets.Contains)
+                || (attr "data-bind-id" el |> Option.exists doc.BoundLabelTargets.Contains)
                 || [ "aria-label"; "aria-labelledby"; "data-bind-aria-label" ] |> List.exists (fun n -> attr n el |> Option.exists (fun v -> v.Trim() <> ""))
             // Nobody reaches a control that is hidden from assistive technology and out of the tab order (a script's
             // data channel), so it has no name to give. Both must be fixed in the source, not bound.
@@ -428,7 +431,8 @@ let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
     let all = tops |> List.collect (fun e -> e :: descendants e)
     let doc =
         { Ids = all |> List.choose (attr "id") |> List.countBy id |> Map.ofList
-          LabelTargets = all |> List.filter (fun e -> e.Tag = "label") |> List.choose (attr "for") |> Set.ofList }
+          LabelTargets = all |> List.filter (fun e -> e.Tag = "label") |> List.choose (attr "for") |> Set.ofList
+          BoundLabelTargets = all |> List.filter (fun e -> e.Tag = "label") |> List.choose (attr "data-bind-for") |> Set.ofList }
     let scope = { Path = ""; Roots = Set.empty; ExtensionRoots = Set.empty; InForm = false; InLabel = false; Conditional = false; Fields = Set.empty; InItem = false }
     let unverified =
         match ctx.Policy.View, all |> List.tryFind (fun e -> e.Attrs |> List.exists (fun (n, _) -> n = "data-event" || n = "data-text" || n = "data-if" || n = "data-each" || n.StartsWith "data-bind-")) with
