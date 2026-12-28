@@ -231,3 +231,20 @@ Twelve of the fifteen gaps above were filled in Forma 2.2.0 and used in the same
 | axe, renders with a finding | 28 | 28 (heading order, HelixNote's own, and the print document) |
 
 The six left are ids repeated across branches (4), the inline theme script (1) and a validation title on an `h3` (1). What "Not checked" lists above is still not checked, so this is evidence that Forma has the parts, not that HelixNote is ready to change over.
+
+### Third round: the last gaps, and the checks that were missing
+
+Forma gained vertical tabs, a menu the application opens, and content for paper only. The trial page now uses them. It has no style sheet of its own and no inline style. The engine was the application's real one, published to WebAssembly; only its API was scripted.
+
+| Check | Result |
+| --- | --- |
+| Strict checker | 1 error (the application's own inline script), 5 warnings |
+| Firefox and WebKit, desktop and phone, 68 renders | no overflow, no clipped content, no console error |
+| Forced colors; 200% text on a phone, 43 renders | no overflow; one Forma fault found and fixed |
+| Keyboard, 14 views | every stop shows a focus mark; the menu opens, is reached and closes |
+| Report printed to PDF from Chromium | only the report, in dark ink; one Forma fault found and fixed |
+| The application's own interface, conformance and contrast tests | original page 74 of 74; rewritten page 59 of 74 with the tests unchanged; 74 of 74 with new selectors, the new version number and the header fix |
+
+Of the 15 failures with unchanged tests, 11 looked for classes or a version that the rewrite changed. Four were one real Forma fault, header controls of unequal height. The renders were made before the last Forma fixes; the keyboard walk, the PDF and the adapted tests were repeated after them.
+
+Not checked: the real API, real devices, a screen reader, printing from Firefox or WebKit, and one of the application's test files. The trial is a local copy; the application itself is unchanged and still needs its own work before a cutover.

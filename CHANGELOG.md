@@ -36,6 +36,10 @@ What the Forma Studio editor and HelixNote pilots found missing (FCR-003, FCR-00
 - **Smaller**: `data-forma-grow` lets an input take the rest of its row; `data-forma-arrange="grid"` sets a key-value list in columns; a `forma-turn` needs no visible speaker.
 - **A toolbar title keeps the size of its heading level**; one that is not a heading is 1.25rem.
 - **Fixed: page margins and button padding took the room of words** in a narrow column and with enlarged text. The page container's side margin is now at most 8% of its width, and a button's side padding at most 5% of the window's. Nothing changes at ordinary sizes.
+- **Vertical tabs**: `aria-orientation="vertical"` on `forma-tabs__list`. The application still handles the arrow keys.
+- **A menu the application opens**: `forma-menu` without `popover`, inside `forma-menu__host`, is open while it is present and not `hidden`.
+- **`forma-print-only`**: content that is not on the screen and is the whole document on paper.
+- **Fixed:** notice text broke inside words at 200% text on a phone; header controls did not share their edges; the folded navigation button had no space after it. Known: in Firefox an open menu that opens upward keeps its old surface color when the theme changes.
 - **`img.forma-icon`** shows an icon from its file, for a page that chooses the icon while it runs.
 - **Fixed: a choice card's supporting text was read as part of the option's name.** The patterns now name each option by its label alone. A `--when-invalid` message now works inside a choice group. A link to a field keeps its label, or the group's question, in view.
 - **`forma-presentation check --known FILE`** holds a page that still has old findings to having no new ones. The list must match exactly and give a reason for each; it cannot excuse a pin or an approval. **`forma-presentation pin`** records the digests of the files a policy names after an upgrade.
