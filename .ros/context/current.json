@@ -4,7 +4,7 @@
   "repository": "echelon-design-system",
   "actor": "claude-code",
   "startedAt": "2026-09-22T05:56:29.390Z",
-  "updatedAt": "2026-12-28T23:31:53Z",
+  "updatedAt": "2026-12-28T23:32:00Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -4829,13 +4829,44 @@
     {
       "id": "WI-0098",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-28T23:31:53Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "packages/workflow/src/forma-workflow.js"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/workflow-embed-delete-key.spec.mjs"
+        }
+      ],
+      "updatedAt": "2026-12-28T23:32:00Z",
       "telemetryExecutionIds": [
         "EXE-20261228T233154752Z-08860d1d"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "ef2f842cfdc5976d4def858b",
+        "recordedAt": "2026-12-28T23:31:57Z",
+        "executionId": "EXE-20261228T233154752Z-08860d1d",
+        "repository": "echelon-design-system",
+        "branch": "claude/delete-key-on-buttons",
+        "commit": "b1743b70a0046dcfe0970a3285581757e03428d3",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma"
+        },
+        "remoteBranch": "claude/delete-key-on-buttons",
+        "remoteCommit": "b1743b70a0046dcfe0970a3285581757e03428d3",
+        "summary": "Delete and Backspace act only while an object has focus; browser tests pass",
+        "nextAction": "Complete",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-28T23:32:00Z",
+      "conclusion": "Delete and Backspace act only while an object has focus; browser tests pass"
     }
   ]
 }
