@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tell Brightwell Cleaning about your workplace and get a price within one working day.">
+<title>Get a quote for office cleaning</title>
+<link rel="stylesheet" href="forma/all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1>Get a quote for office cleaning</h1><p>Tell us about your workplace and we will send you a price within one working day. It takes about 3 minutes and there is no obligation.</p><p class="forma-secondary-text">Fields are required unless marked "optional".</p><div class="forma-stack forma-form-lead">
+<p>Prefer to talk? Call 01 555 0148, Monday to Friday, 8am to 6pm.</p>
+
+<p><a class="forma-form-link" href="tel:+35315550148">Call 01 555 0148</a></p>
+</div></header>
+<template data-if="sent">
+<section class="forma-stack" id="request-sent-region" tabindex="-1" data-focus-target="request-sent" aria-labelledby="request-sent"><div role="status"><h2 id="request-sent">Thanks. We've got your request</h2><p data-text="sentText"></p></div>
+    
+<p>What you asked for</p>
+
+    
+<dl class="forma-key-value-list">
+      
+<div><dt>Type of workplace</dt><dd data-text="sentWorkplace"></dd></div>
+
+      
+<div><dt>Approximate size</dt><dd data-text="sentSize"></dd></div>
+
+      
+<div><dt>Services</dt><dd data-text="sentServices"></dd></div>
+
+      
+<div><dt>How often</dt><dd data-text="sentFrequency"></dd></div>
+
+      
+<div><dt>Ideal start date</dt><dd data-text="sentStart"></dd></div>
+
+    </dl>
+
+    
+<p><a class="forma-form-link" href="page.html">Send another request</a></p>
+
+  </section>
+</template>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="quote:send" data-bind-hidden="sent">
+
+
+  
+  
+
+  
+
+  
+<template data-if="refused"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="check-answers" aria-labelledby="check-answers"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="check-answers">Check your answers. Every field listed here needs your attention.</h2><ul class="forma-validation-summary__list">
+    
+<template data-if="workplaceRefused"><li><a href="#workplace"><span data-text="workplaceError"></span></a></li></template>
+
+    
+<template data-if="eircodeRefused"><li><a href="#eircode"><span data-text="eircodeError"></span></a></li></template>
+
+    
+<template data-if="sizeRefused"><li><a href="#size-100"><span data-text="sizeError"></span></a></li></template>
+
+    
+<template data-if="toiletsRefused"><li><a href="#toilets"><span data-text="toiletsError"></span></a></li></template>
+
+    
+<template data-if="servicesRefused"><li><a href="#service-regular"><span data-text="servicesError"></span></a></li></template>
+
+    
+<template data-if="frequencyRefused"><li><a href="#often-weekday"><span data-text="frequencyError"></span></a></li></template>
+
+    
+<template data-if="startRefused"><li><a href="#start"><span data-text="startError"></span></a></li></template>
+
+    
+<template data-if="messageRefused"><li><a href="#message"><span data-text="messageError"></span></a></li></template>
+
+    
+<template data-if="personRefused"><li><a href="#person"><span data-text="personError"></span></a></li></template>
+
+    
+<template data-if="companyRefused"><li><a href="#company"><span data-text="companyError"></span></a></li></template>
+
+    
+<template data-if="emailRefused"><li><a href="#email"><span data-text="emailError"></span></a></li></template>
+
+    
+<template data-if="phoneRefused"><li><a href="#phone"><span data-text="phoneError"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  
+<template data-if="areaNotCovered"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">We don't cover your area yet</h2><p data-text="areaText"></p></div></div></template>
+
+  
+<template data-if="sendFailed"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">We couldn't send your request</h2><p data-text="sendFailedText"></p></div></div></template>
+
+
+  
+<section class="forma-stack" aria-labelledby="your-workplace"><h2 id="your-workplace">Your workplace</h2>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="workplace">Type of workplace</label><span class="forma-select"><select class="forma-select__input" id="workplace" name="workplace" data-event="quote:workplace" aria-required="true" aria-describedby="workplace-refused" data-bind-aria-invalid="workplaceRefused">
+      <option value="">Select a type</option>
+      <option value="office">Office</option>
+      <option value="practice">Medical or dental practice</option>
+      <option value="shop">Shop or showroom</option>
+      <option value="school">School or childcare</option>
+      <option value="warehouse">Warehouse or light industrial</option>
+      <option value="other">Other</option>
+    </select><span class="forma-select__indicator" aria-hidden="true"></span></span><template data-if="workplaceRefused"><p class="forma-validation-message" id="workplace-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="workplaceError"></span></p></template></div>
+
+    
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="eircode">Eircode</label><span class="forma-field__description" id="eircode-description">For example, D02 X285. We use this to check we cover your area</span><input id="eircode" name="eircode" data-event="quote:eircode" autocomplete="postal-code" aria-required="true" aria-describedby="eircode-description eircode-refused" data-bind-aria-invalid="eircodeRefused"><template data-if="eircodeRefused"><p class="forma-validation-message" id="eircode-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="eircodeError"></span></p></template></div>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="size" aria-required="true" aria-labelledby="size-legend" aria-describedby="size-description size-refused" data-bind-aria-invalid="sizeRefused"><legend class="forma-choice-group__legend" id="size-legend">Approximate size</legend><p class="forma-selection-guidance" id="size-description">A typical two-bedroom apartment is about 75 m²</p>
+      
+<label class="forma-choice"><input type="radio" id="size-100" name="size" data-event="quote:size" value="up-to-100" aria-labelledby="size-100-label"><span class="forma-choice__content"><strong id="size-100-label">Up to 100 m²</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="size-300" name="size" data-event="quote:size" value="101-300" aria-labelledby="size-300-label"><span class="forma-choice__content"><strong id="size-300-label">101 to 300 m²</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="size-1000" name="size" data-event="quote:size" value="301-1000" aria-labelledby="size-1000-label"><span class="forma-choice__content"><strong id="size-1000-label">301 to 1,000 m²</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="size-over" name="size" data-event="quote:size" value="over-1000" aria-labelledby="size-over-label"><span class="forma-choice__content"><strong id="size-over-label">Over 1,000 m²</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="size-unsure" name="size" data-event="quote:size" value="unsure" aria-labelledby="size-unsure-label"><span class="forma-choice__content"><strong id="size-unsure-label">I'm not sure</strong></span></label>
+
+    <template data-if="sizeRefused"><p class="forma-validation-message" id="size-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="sizeError"></span></p></template></fieldset>
+
+    
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="toilets">Number of toilets</label><input inputmode="numeric" id="toilets" name="toilets" data-event="quote:toilets" aria-required="true" aria-describedby="toilets-refused" data-bind-aria-invalid="toiletsRefused"><template data-if="toiletsRefused"><p class="forma-validation-message" id="toilets-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="toiletsError"></span></p></template></div>
+
+  
+</section>
+
+
+  
+<section class="forma-stack" aria-labelledby="what-you-need"><h2 id="what-you-need">What you need</h2>
+
+    
+<fieldset class="forma-choice-group" id="services" aria-describedby="services-description services-refused"><legend class="forma-choice-group__legend">Which services do you need?</legend><p class="forma-selection-guidance" id="services-description">Select all that apply</p>
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="service-regular" name="service-regular" data-event="quote:service-regular" value="yes" aria-labelledby="service-regular-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="service-regular-label">Regular cleaning</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="service-deep" name="service-deep" data-event="quote:service-deep" value="yes" aria-labelledby="service-deep-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="service-deep-label">One-off deep clean</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="service-window" name="service-window" data-event="quote:service-window" value="yes" aria-labelledby="service-window-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="service-window-label">Window cleaning</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="service-carpet" name="service-carpet" data-event="quote:service-carpet" value="yes" aria-labelledby="service-carpet-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="service-carpet-label">Carpet cleaning</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="service-washroom" name="service-washroom" data-event="quote:service-washroom" value="yes" aria-labelledby="service-washroom-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="service-washroom-label">Washroom supplies</span></span></label>
+
+    <template data-if="servicesRefused"><p class="forma-validation-message" id="services-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="servicesError"></span></p></template></fieldset>
+
+    
+<template data-if="regularCleaning"><div class="forma-stack">
+      
+<fieldset class="forma-choice-group" role="radiogroup" id="often" aria-required="true" aria-labelledby="often-legend" aria-describedby="often-refused" data-bind-aria-invalid="frequencyRefused"><legend class="forma-choice-group__legend" id="often-legend">How often do you need cleaning?</legend>
+        
+<label class="forma-choice"><input type="radio" id="often-weekday" name="often" data-event="quote:often" value="weekday" aria-labelledby="often-weekday-label"><span class="forma-choice__content"><strong id="often-weekday-label">Every weekday</strong></span></label>
+
+        
+<label class="forma-choice"><input type="radio" id="often-2-3" name="often" data-event="quote:often" value="2-3-weekly" aria-labelledby="often-2-3-label"><span class="forma-choice__content"><strong id="often-2-3-label">2 or 3 times a week</strong></span></label>
+
+        
+<label class="forma-choice"><input type="radio" id="often-week" name="often" data-event="quote:often" value="weekly" aria-labelledby="often-week-label"><span class="forma-choice__content"><strong id="often-week-label">Once a week</strong></span></label>
+
+        
+<label class="forma-choice"><input type="radio" id="often-fortnight" name="often" data-event="quote:often" value="fortnightly" aria-labelledby="often-fortnight-label"><span class="forma-choice__content"><strong id="often-fortnight-label">Once every two weeks</strong></span></label>
+
+      <template data-if="frequencyRefused"><p class="forma-validation-message" id="often-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="frequencyError"></span></p></template></fieldset>
+
+    </div></template>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="time" aria-required="true" aria-labelledby="time-legend"><legend class="forma-choice-group__legend" id="time-legend">Best time for cleaning</legend>
+      
+<label class="forma-choice"><input type="radio" id="time-before" name="time" data-event="quote:time" value="before-8" aria-labelledby="time-before-label"><span class="forma-choice__content"><strong id="time-before-label">Before 8am</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="time-day" name="time" data-event="quote:time" value="day" aria-labelledby="time-day-label"><span class="forma-choice__content"><strong id="time-day-label">During the day</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="time-after" name="time" data-event="quote:time" value="after-6" aria-labelledby="time-after-label"><span class="forma-choice__content"><strong id="time-after-label">After 6pm</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="time-any" name="time" data-event="quote:time" value="any" checked aria-labelledby="time-any-label"><span class="forma-choice__content"><strong id="time-any-label">No preference</strong></span></label>
+
+    </fieldset>
+
+    
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="start">Ideal start date (optional)</label><input type="date" id="start" name="start" data-event="quote:start" aria-describedby="start-refused" data-bind-aria-invalid="startRefused"><template data-if="startRefused"><p class="forma-validation-message" id="start-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="startError"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="message">Anything else we should know? (optional)</label><span class="forma-field__description" id="message-description">For example parking, alarms or areas that need special care</span><textarea id="message" name="message" data-event="quote:message" data-on="input" rows="4" aria-describedby="message-description message-count message-refused" data-bind-aria-invalid="messageRefused"></textarea><span class="forma-field__description" id="message-count" data-text="messageCount"></span><span class="forma-visually-hidden" role="status" data-text="messageCountSaid"></span><template data-if="messageRefused"><p class="forma-validation-message" id="message-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="messageError"></span></p></template></div>
+
+  
+</section>
+
+
+  
+<section class="forma-stack" aria-labelledby="your-details"><h2 id="your-details">Your details</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="person">Your name</label><input id="person" name="person" data-event="quote:person" autocomplete="name" aria-required="true" aria-describedby="person-refused" data-bind-aria-invalid="personRefused"><template data-if="personRefused"><p class="forma-validation-message" id="person-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="personError"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="company">Company name</label><input id="company" name="company" data-event="quote:company" autocomplete="organization" aria-required="true" aria-describedby="company-refused" data-bind-aria-invalid="companyRefused"><template data-if="companyRefused"><p class="forma-validation-message" id="company-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="companyError"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="email">Work email</label><span class="forma-field__description" id="email-description">We will send your quote here</span><input inputmode="email" id="email" name="email" data-event="quote:email" autocomplete="email" aria-required="true" aria-describedby="email-description email-refused" data-bind-aria-invalid="emailRefused"><template data-if="emailRefused"><p class="forma-validation-message" id="email-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="emailError"></span></p></template></div>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="phone">Phone number (optional)</label><span class="forma-field__description" id="phone-description">Only if you are happy for us to call</span><input type="tel" id="phone" name="phone" data-event="quote:phone" autocomplete="tel" aria-describedby="phone-description phone-refused" data-bind-aria-invalid="phoneRefused"><template data-if="phoneRefused"><p class="forma-validation-message" id="phone-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="phoneError"></span></p></template></div>
+
+    
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="offers" name="offers" data-event="quote:offers" value="yes" aria-labelledby="offers-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="offers-label">Email me cleaning tips and offers, about once a month (optional)</span></span></label>
+
+    
+<p>We use your details to prepare your quote.</p>
+
+    
+<p><a class="forma-form-link" href="privacy.html">Read our privacy notice</a></p>
+
+  
+</section>
+
+
+  
+<div class="forma-actions">
+    
+<button type="submit" data-forma-variant="primary" data-bind-disabled="sending" data-text="sendLabel">Get my quote</button>
+
+    
+<template data-if="sending"><div class="forma-alert" data-state="attention" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>Sending your request</p></div></div></template>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>

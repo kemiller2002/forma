@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Apply to rent Flat 3, 28 Mariner Street, Portsea.">
+<title>Check your answers</title>
+<link rel="stylesheet" href="forma/all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1>Check your answers</h1><p>Step 6 of 6: Check and send</p><p class="forma-secondary-text">You must tick the box marked *.</p><div class="forma-stack forma-form-lead">
+<p>You are applying for: Flat 3, 28 Mariner Street, Portsea, PO1 3XX. £1,150 a month. Available from 1 February 2027.</p>
+
+<p><a class="forma-form-link" href="step-5.html">Back</a></p>
+</div></header>
+<template data-if="applicationSent">
+<section class="forma-stack" id="sent-region" tabindex="-1" data-focus-target="sent" aria-labelledby="sent"><div role="status"><h2 id="sent">Application sent</h2><p data-text="sentText"></p></div>
+    
+<div class="forma-alert" data-state="attention"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p><strong>What happens next</strong></p><p>We will contact you within 2 working days. If the landlord would like to go ahead, we will ask for your permission to run a credit check and ask for proof of your identity and income.</p></div></div>
+
+    
+<p>You do not need to pay anything now. Do not send money to anyone who contacts you about this home before you have heard from us.</p>
+
+    
+<p><a class="forma-form-link" href="application.pdf">Download a copy (PDF)</a></p>
+
+  </section>
+</template>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="check:submit" data-bind-hidden="applicationSent">
+
+  
+  
+  
+  
+<template data-if="checkProblem"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="check-problem" aria-labelledby="check-problem"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="check-problem">There is a problem</h2><ul class="forma-validation-summary__list">
+    
+<template data-if="declarationRefused"><li><a href="#declaration"><span data-text="declarationMessage"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  
+<template data-if="homeLet"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">This home is no longer available</h2><p data-text="homeLetText"></p></div></div></template>
+
+  
+<template data-if="sendFailed"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">We could not send your application</h2><p data-text="sendFailedText"></p></div></div></template>
+
+  
+<section class="forma-stack" aria-labelledby="check-1"><h2 id="check-1">Your details</h2>
+
+    
+<dl class="forma-key-value-list">
+      
+<div><dt>Full name</dt><dd data-text="answerName"></dd></div>
+
+      
+<div><dt>Date of birth</dt><dd data-text="answerBirth"></dd></div>
+
+      
+<div><dt>Email address</dt><dd data-text="answerEmail"></dd></div>
+
+      
+<div><dt>Mobile number</dt><dd data-text="answerMobile"></dd></div>
+
+      
+<div><dt>How should we contact you?</dt><dd data-text="answerContactBy"></dd></div>
+
+    </dl>
+
+    
+<p><a class="forma-form-link" href="step-1.html?return=check">Change your details</a></p>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="check-2"><h2 id="check-2">Where you live now</h2>
+
+    
+<dl class="forma-key-value-list">
+      
+<div><dt>Current address</dt><dd data-text="answerAddress"></dd></div>
+
+      
+<div><dt>When did you move in?</dt><dd data-text="answerMovedIn"></dd></div>
+
+      
+<div><dt>What is your living situation?</dt><dd data-text="answerSituation"></dd></div>
+
+    </dl>
+
+    
+<template data-if="isRenting"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Landlord or agent's name</dt><dd data-text="answerLandlordName"></dd></div>
+
+        
+<div><dt>Landlord or agent's email address</dt><dd data-text="answerLandlordEmail"></dd></div>
+
+        
+<div><dt>Your current rent each month</dt><dd data-text="answerRent"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<template data-if="isOtherSituation"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Tell us about your living situation</dt><dd data-text="answerSituationDetail"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<template data-if="hasPreviousAddress1"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Previous address 1</dt><dd data-text="answerPrevious1"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<template data-if="hasPreviousAddress2"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Previous address 2</dt><dd data-text="answerPrevious2"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<template data-if="hasPreviousAddress3"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Previous address 3</dt><dd data-text="answerPrevious3"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<template data-if="hasPreviousAddress4"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Previous address 4</dt><dd data-text="answerPrevious4"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<template data-if="hasPreviousAddress5"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Previous address 5</dt><dd data-text="answerPrevious5"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<template data-if="hasPreviousAddress6"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Previous address 6</dt><dd data-text="answerPrevious6"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<p><a class="forma-form-link" href="step-2.html?return=check">Change where you live now</a></p>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="check-3"><h2 id="check-3">Your income</h2>
+
+    
+<dl class="forma-key-value-list">
+      
+<div><dt>What is your work situation?</dt><dd data-text="answerWork"></dd></div>
+
+    </dl>
+
+    
+<template data-if="isEmployed"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Employer's name</dt><dd data-text="answerEmployer"></dd></div>
+
+        
+<div><dt>Job title</dt><dd data-text="answerJobTitle"></dd></div>
+
+        
+<div><dt>Type of contract</dt><dd data-text="answerContract"></dd></div>
+
+      </dl>
+
+      
+<template data-if="isFixedTerm"><div class="forma-stack">
+        
+<dl class="forma-key-value-list">
+          
+<div><dt>When does your contract end?</dt><dd data-text="answerContractEnd"></dd></div>
+
+        </dl>
+
+      </div></template>
+
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Yearly salary before tax</dt><dd data-text="answerSalary"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<template data-if="isSelfEmployed"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>What does your business do?</dt><dd data-text="answerBusiness"></dd></div>
+
+        
+<div><dt>How long have you been self-employed?</dt><dd data-text="answerTrading"></dd></div>
+
+        
+<div><dt>Average yearly profit before tax</dt><dd data-text="answerProfit"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<template data-if="isStudent"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>University or college</dt><dd data-text="answerUniversity"></dd></div>
+
+        
+<div><dt>When does your course end?</dt><dd data-text="answerCourseEnd"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<template data-if="isRetired"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Yearly pension income before tax</dt><dd data-text="answerPension"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<dl class="forma-key-value-list">
+      
+<div><dt>Do you have any other income?</dt><dd data-text="answerOtherIncome"></dd></div>
+
+    </dl>
+
+    
+<template data-if="hasOtherIncome"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Other income each month</dt><dd data-text="answerOtherAmount"></dd></div>
+
+        
+<div><dt>Where does it come from?</dt><dd data-text="answerOtherSource"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<template data-if="asksGuarantor"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Do you have someone who could be your guarantor?</dt><dd data-text="answerGuarantor"></dd></div>
+
+      </dl>
+
+      
+<template data-if="hasGuarantor"><div class="forma-stack">
+        
+<dl class="forma-key-value-list">
+          
+<div><dt>Guarantor's full name</dt><dd data-text="answerGuarantorName"></dd></div>
+
+          
+<div><dt>Guarantor's email address</dt><dd data-text="answerGuarantorEmail"></dd></div>
+
+          
+<div><dt>Relationship to you</dt><dd data-text="answerGuarantorRelationship"></dd></div>
+
+        </dl>
+
+      </div></template>
+
+    </div></template>
+
+    
+<p><a class="forma-form-link" href="step-3.html?return=check">Change your income</a></p>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="check-4"><h2 id="check-4">Who will live there</h2>
+
+    
+<dl class="forma-key-value-list">
+      
+<div><dt>How many adults will live there, including you?</dt><dd data-text="answerAdults"></dd></div>
+
+    </dl>
+
+    
+<template data-if="hasAdult2"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Adult 2: full name</dt><dd data-text="answerAdult2Name"></dd></div>
+
+        
+<div><dt>Adult 2: email address</dt><dd data-text="answerAdult2Email"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<template data-if="hasAdult3"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Adult 3: full name</dt><dd data-text="answerAdult3Name"></dd></div>
+
+        
+<div><dt>Adult 3: email address</dt><dd data-text="answerAdult3Email"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<template data-if="hasAdult4"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Adult 4: full name</dt><dd data-text="answerAdult4Name"></dd></div>
+
+        
+<div><dt>Adult 4: email address</dt><dd data-text="answerAdult4Email"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<dl class="forma-key-value-list">
+      
+<div><dt>How many children will live there?</dt><dd data-text="answerChildren"></dd></div>
+
+      
+<div><dt>Will you have any pets?</dt><dd data-text="answerPets"></dd></div>
+
+    </dl>
+
+    
+<template data-if="hasPets"><div class="forma-stack">
+      
+<dl class="forma-key-value-list">
+        
+<div><dt>Tell us about your pets</dt><dd data-text="answerPetsDetail"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+    
+<dl class="forma-key-value-list">
+      
+<div><dt>Do you need any changes or support because of a disability or health condition?</dt><dd data-text="answerSupport"></dd></div>
+
+    </dl>
+
+    
+<p><a class="forma-form-link" href="step-4.html?return=check">Change who will live there</a></p>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="check-5"><h2 id="check-5">Your move</h2>
+
+    
+<dl class="forma-key-value-list">
+      
+<div><dt>When would you like to move in?</dt><dd data-text="answerMoveDate"></dd></div>
+
+      
+<div><dt>How long would you like to stay?</dt><dd data-text="answerStay"></dd></div>
+
+      
+<div><dt>Is there anything else you want us to know?</dt><dd data-text="answerAnythingElse"></dd></div>
+
+    </dl>
+
+    
+<p><a class="forma-form-link" href="step-5.html?return=check">Change your move</a></p>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="send"><h2 id="send">Send your application</h2>
+
+    
+<div class="forma-field"><label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="declaration" name="declaration" data-event="check:declaration" value="yes" aria-required="true" aria-labelledby="declaration-label" aria-describedby="declaration-refused" data-bind-aria-invalid="declarationRefused"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="declaration-label">The information I have given is true and complete.</span></span></label><template data-if="declarationRefused"><p class="forma-validation-message" id="declaration-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="declarationMessage"></span></p></template></div>
+
+    
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="marketing" name="marketing" data-event="check:marketing" value="yes" aria-labelledby="marketing-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="marketing-label">Email me about similar homes. You can unsubscribe at any time.</span></span></label>
+
+    
+<p>We will ask for your permission before we run a credit check.</p>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+    
+<button type="submit" name="send" data-forma-variant="primary" data-bind-disabled="sendOff" data-text="sendLabel">Send application</button>
+
+    
+<button type="button" data-event="application:save-for-later" data-bind-disabled="sendOff">Save and finish later</button>
+
+    
+<template data-if="homeLet"><div class="forma-alert" data-state="attention" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>You can use your answers to apply for another home.</p><p><a class="forma-form-link" href="homes.html">See available homes</a></p></div></div></template>
+
+    
+<template data-if="saveFailed"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>We could not save your answers. Check your connection and try again.</p></div></div></template>
+
+    
+<template data-if="savedForLater"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>Your application is saved</p><p data-text="savedText"></p></div></div></template>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>

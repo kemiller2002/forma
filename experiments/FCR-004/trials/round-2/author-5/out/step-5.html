@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Apply to rent Flat 3, 28 Mariner Street, Portsea.">
+<title>Your move</title>
+<link rel="stylesheet" href="forma/all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1>Your move</h1><p>Step 5 of 6: Your move</p><p class="forma-secondary-text">You must answer the questions marked *.</p><div class="forma-stack forma-form-lead">
+<p>You are applying for: Flat 3, 28 Mariner Street, Portsea, PO1 3XX. £1,150 a month. Available from 1 February 2027.</p>
+
+<p><a class="forma-form-link" href="step-4.html">Back</a></p>
+</div></header>
+<template data-if="homeLet">
+<section class="forma-stack" id="home-let-region" tabindex="-1" data-focus-target="home-let" aria-labelledby="home-let"><div role="status"><h2 id="home-let">This home is no longer available</h2><p data-text="homeLetText"></p></div>
+    
+<p><a class="forma-form-link" href="homes.html">See available homes</a></p>
+
+  </section>
+</template>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="step-5:submit" data-bind-hidden="homeLet">
+
+  
+  
+  
+  
+<template data-if="step5Problem"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="step-5-problem" aria-labelledby="step-5-problem"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="step-5-problem">There is a problem</h2><ul class="forma-validation-summary__list">
+    
+<template data-if="moveDateRefused"><li><a href="#move-date"><span data-text="moveDateMessage"></span></a></li></template>
+
+    
+<template data-if="stayRefused"><li><a href="#stay-6"><span data-text="stayMessage"></span></a></li></template>
+
+    
+<template data-if="anythingElseRefused"><li><a href="#anything-else"><span data-text="anythingElseMessage"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  
+<section class="forma-stack" aria-labelledby="move"><h2 id="move">Dates and length of stay</h2>
+
+    
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="move-date">When would you like to move in?</label><span class="forma-field__description" id="move-date-description">The home is available from 1 February 2027. For example, 15 2 2027</span><input type="text" id="move-date" name="move-date" data-event="step-5:move-date" aria-required="true" aria-describedby="move-date-description move-date-refused" data-bind-aria-invalid="moveDateRefused"><template data-if="moveDateRefused"><p class="forma-validation-message" id="move-date-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="moveDateMessage"></span></p></template></div>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="stay" aria-required="true" aria-labelledby="stay-legend" aria-describedby="stay-refused" data-bind-aria-invalid="stayRefused"><legend class="forma-choice-group__legend" id="stay-legend">How long would you like to stay?</legend>
+      
+<label class="forma-choice"><input type="radio" id="stay-6" name="stay" data-event="step-5:stay" value="6" aria-labelledby="stay-6-label"><span class="forma-choice__content"><strong id="stay-6-label">6 months</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="stay-12" name="stay" data-event="step-5:stay" value="12" aria-labelledby="stay-12-label"><span class="forma-choice__content"><strong id="stay-12-label">12 months</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="stay-over-12" name="stay" data-event="step-5:stay" value="over-12" aria-labelledby="stay-over-12-label"><span class="forma-choice__content"><strong id="stay-over-12-label">More than 12 months</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="stay-not-sure" name="stay" data-event="step-5:stay" value="not-sure" aria-labelledby="stay-not-sure-label"><span class="forma-choice__content"><strong id="stay-not-sure-label">Not sure</strong></span></label>
+
+    <template data-if="stayRefused"><p class="forma-validation-message" id="stay-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="stayMessage"></span></p></template></fieldset>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="more"><h2 id="more">Anything else</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="anything-else">Is there anything else you want us to know? (optional)</label><textarea id="anything-else" name="anything-else" data-event="step-5:anything-else" data-on="input" rows="6" aria-describedby="anything-else-count anything-else-refused" data-bind-aria-invalid="anythingElseRefused"></textarea><span class="forma-field__description" id="anything-else-count" data-text="anythingElseCount"></span><span class="forma-visually-hidden" role="status" data-text="anythingElseCountSaid"></span><template data-if="anythingElseRefused"><p class="forma-validation-message" id="anything-else-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="anythingElseMessage"></span></p></template></div>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+    
+<button type="submit" name="continue" data-forma-variant="primary" data-bind-disabled="saving">Save and continue</button>
+
+    
+<button type="button" data-event="application:save-for-later" data-bind-disabled="saving">Save and finish later</button>
+
+    
+<template data-if="saveFailed"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>We could not save your answers. Check your connection and try again.</p></div></div></template>
+
+    
+<template data-if="savedForLater"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>Your application is saved</p><p data-text="savedText"></p></div></div></template>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>

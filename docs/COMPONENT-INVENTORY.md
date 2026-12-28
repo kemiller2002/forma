@@ -122,7 +122,7 @@ Columns: *Examples* counts the canonical Basic example plus scenario examples; *
 | Container | `<forma-container>` | Layout primitives | implemented | complete | 5 | 1 | yes | yes | yes | css-source.test.mjs, container-fill.spec.mjs, round-4-defects.spec.mjs | measure, section, marketing-shell, prose |
 | Form row | `<forma-form-row>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | strict-form.spec.mjs | text-field, date-time-field, grid, stack, validation-message |
 | Frame | `<forma-frame>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | workflow-package.test.mjs, documentation-site.spec.mjs, strict-editorial.spec.mjs | grid, diagram, image-choice |
-| Grid | `<forma-grid>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | generic only | responsive-grid, mosaic, dashboard-grid, card-grid, character-grid |
+| Grid | `<forma-grid>` | Layout primitives | implemented | complete | 4 | 1 | yes | yes | yes | site-component-lists.spec.mjs | responsive-grid, mosaic, dashboard-grid, card-grid, character-grid |
 | Landmark region | `<forma-landmark-region>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | workspace-shell, navigation-shell, site-header, alert |
 | Measure | `<forma-measure>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | prose, container, stack |
 | Mosaic | `<forma-mosaic>` | Layout primitives | implemented | complete | 3 | 1 | yes | yes | yes | generic only | responsive-grid, grid, card-grid |

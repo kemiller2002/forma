@@ -430,6 +430,9 @@ Additive. Check these when upgrading:
 - If you copied the choice card markup, add `aria-labelledby` and `aria-describedby` as `patterns/choice-group.html` now shows.
 - A policy that pins the strict form library needs its new SHA-256. Its pages must give `lang`. The library now marks required fields with an asterisk; say what it means with `required-note`.
 - A strict form may now be refused for answers, messages and summary links that never worked (FORMA-P039, P050 to P052), for a right-to-left language with no `dir` (P054) and for a number field that asks for a code (P055). In other pages these warn.
+- A strict form may also be refused when two messages share a state, a template can never show, or a hidden form has no replacement (P050); when a chosen file never reaches the application (P056); and when the application overwrites a field while someone types (P057). Two conditional parts on one state may not share a name or event (P029, P039). Use `app-required` when the application checks the answers.
+- A nested page whose asset address matches the policy's text but reaches another file now fails when the policy pins a digest.
+- `<main>` with only a class that arranges its content, such as `forma-stack`, gets a FORMA-P026 warning.
 - The checker refuses a `role="radiogroup"` whose radios have different names, or none, two groups of one form that share a name, and two radios marked as chosen (FORMA-P029). It refuses a control in a Limen form named after a part of the form, such as `reportValidity` (FORMA-P053).
 - If you moved the padding of `forma-choice` with `padding-left`, use `padding-inline-start`.
 - An editor that draws its own diagram selection, handles or guides can use Forma's: put `data-forma-editing` on the figure. Leave it, the handles and the guides out of an export. `patterns/variants/diagram-editing.html` shows every part.

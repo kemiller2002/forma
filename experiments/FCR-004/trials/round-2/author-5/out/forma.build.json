@@ -1,0 +1,75 @@
+{
+  "schema": "forma.build-manifest/1",
+  "profile": "forma-strict-source/1",
+  "compiler": "0.1.0",
+  "forma": "2.2.0",
+  "registrySha256": "01644aee58bec18d5e465c6801f9eae5f10db5e97ad13b38135f1db382fb1827",
+  "policySha256": "b6a964a9d23d20e6124fd0d9f33f2e6da69f0d57b424ce8c6342f7bcc1079549",
+  "libraries": [
+    {
+      "path": "node_modules/@echelon-foundry/design-system/compositions/form-sectioned.forma",
+      "sha256": "13787302472beebbe99136dd832209e269fdc122779ac6b713e9edee8ab777e8"
+    }
+  ],
+  "sources": [
+    {
+      "path": "page.forma",
+      "sha256": "9e33af0dee89dd4312357b1a23b2321d9e4b2f813ce7ec14e31e29fdee258434"
+    },
+    {
+      "path": "step-1.forma",
+      "sha256": "2ef2b6e964b85dfc0cbd8187e25ae464aeb21ad137ed77cfcb581f7873d3db60"
+    },
+    {
+      "path": "step-2.forma",
+      "sha256": "bd7bc4514cdad38f8aadb92f6b56e4cc3bbf83be44b7ff09041231a069abf023"
+    },
+    {
+      "path": "step-3.forma",
+      "sha256": "bdea8b5d45eb5b3a6faafca4bdaaf2d54312ea4f5cb8cfca7bc66b363cb17bc6"
+    },
+    {
+      "path": "step-4.forma",
+      "sha256": "72e60d7fce48f65ccc259e8025abb1f9d75b07e7aa08d083c0163f33a481ea91"
+    },
+    {
+      "path": "step-5.forma",
+      "sha256": "bcf0630614171233a5a7a68ed8607ce9e2a20a2c12d9e5ec891683b34c663e3a"
+    },
+    {
+      "path": "check.forma",
+      "sha256": "983e2d06f7cfd5408183ae34ad8fe8ace5453d725f0105f54c3093ba89389fac"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "page.html",
+      "sha256": "75a36772b553d87d2ca11872104be84f2fce4127dbdff01964ec6616d0a6a2b2"
+    },
+    {
+      "path": "step-1.html",
+      "sha256": "90e12c5206a83863506bdde8bb3622bd5075e2b332b539d91b4f7c995d7e32cc"
+    },
+    {
+      "path": "step-2.html",
+      "sha256": "b9683d5eb3b493769af2930b4f0a4733e88549a8fc43222f36839f9236bc5ec6"
+    },
+    {
+      "path": "step-3.html",
+      "sha256": "9bd67a0dc69ab7192f2ab35a025dca9355428e907ce8ac23f17c63e434ee182e"
+    },
+    {
+      "path": "step-4.html",
+      "sha256": "16ebaec57bcf6a6f05e4ae2f9ed381c3b906c80088b1bbbf35512126e2431539"
+    },
+    {
+      "path": "step-5.html",
+      "sha256": "096451e4472438e4b2afea924cdb1b095133faace24e370b0f95cd738653abec"
+    },
+    {
+      "path": "check.html",
+      "sha256": "a368a541fd7af6a651faf1d88b1845f903c17059958ff843f4e8f4dd1f9213b7"
+    }
+  ],
+  "assets": []
+}

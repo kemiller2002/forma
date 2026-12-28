@@ -1,0 +1,92 @@
+<form-sectioned lang="fr" title="Demander une carte de stationnement résident" event="demande:envoyer" done-from="envoyee">
+  <form-note slot="notice" text="Cette carte vous permet de stationner dans votre zone de résidence pendant un an. Elle coûte 45 € par an pour un véhicule. Vous ne payez rien aujourd'hui : nous vous enverrons un lien de paiement si votre demande est acceptée."></form-note>
+  <form-note slot="notice" text="Préparez votre certificat d'immatriculation (carte grise) et un justificatif de domicile de moins de trois mois. Comptez environ 5 minutes."></form-note>
+  <form-note slot="notice" text="Tous les champs sont obligatoires, sauf ceux marqués « facultatif »."></form-note>
+
+  <form-confirmation slot="confirmation" id="confirmation" heading="Votre demande a bien été envoyée" text-from="confirmationTexte">
+    <form-note text="Et maintenant ?"></form-note>
+    <form-list>
+      <form-list-item text="Nous vérifions vos documents sous 5 jours ouvrés."></form-list-item>
+      <form-list-item text="Si tout est en ordre, vous recevez un lien pour payer 45 €."></form-list-item>
+      <form-list-item text="Votre carte est valable dès le paiement."></form-list-item>
+    </form-list>
+    <form-note text="En attendant, votre véhicule doit respecter les règles de stationnement payant."></form-note>
+    <form-link label="Retour à l'accueil" href="accueil.html"></form-link>
+  </form-confirmation>
+
+  <form-summary id="resume" when-from="refusee" title="Votre demande n'a pas été envoyée">
+    <form-summary-item for="prenom" when-from="prenomRefuse" text-from="prenomErreur"></form-summary-item>
+    <form-summary-item for="nom" when-from="nomRefuse" text-from="nomErreur"></form-summary-item>
+    <form-summary-item for="email" when-from="emailRefuse" text-from="emailErreur"></form-summary-item>
+    <form-summary-item for="telephone" when-from="telephoneRefuse" text-from="telephoneErreur"></form-summary-item>
+    <form-summary-item for="rue" when-from="rueRefuse" text-from="rueErreur"></form-summary-item>
+    <form-summary-item for="code-postal" when-from="codePostalRefuse" text-from="codePostalErreur"></form-summary-item>
+    <form-summary-item for="zone" when-from="zoneRefuse" text-from="zoneErreur"></form-summary-item>
+    <form-summary-item for="emmenagement" when-from="emmenagementRefuse" text-from="emmenagementErreur"></form-summary-item>
+    <form-summary-item for="immatriculation" when-from="immatriculationRefuse" text-from="immatriculationErreur"></form-summary-item>
+    <form-summary-item for="modele" when-from="modeleRefuse" text-from="modeleErreur"></form-summary-item>
+    <form-summary-item for="proprietaire-moi" when-from="proprietaireRefuse" text-from="proprietaireErreur"></form-summary-item>
+    <form-summary-item for="declaration" when-from="declarationRefuse" text-from="declarationErreur"></form-summary-item>
+  </form-summary>
+
+  <form-section id="s-coordonnees" heading="Vos coordonnées">
+    <form-radio-group id="civilite" legend="Civilité (facultatif)">
+      <form-radio id="civilite-madame" label="Madame" name="civilite" event="demande:civilite" value="madame"></form-radio>
+      <form-radio id="civilite-monsieur" label="Monsieur" name="civilite" event="demande:civilite" value="monsieur"></form-radio>
+      <form-radio id="civilite-sans" label="Je préfère ne pas répondre" name="civilite" event="demande:civilite" value="sans-reponse"></form-radio>
+    </form-radio-group>
+    <form-field id="prenom" label="Prénom" name="prenom" event="demande:prenom" autocomplete="given-name" app-required error-when="prenomRefuse" error-from="prenomErreur"></form-field>
+    <form-field id="nom" label="Nom" name="nom" event="demande:nom" autocomplete="family-name" description="Tel qu'il figure sur votre certificat d'immatriculation." app-required error-when="nomRefuse" error-from="nomErreur"></form-field>
+    <form-field id="email" label="Adresse e-mail" name="email" event="demande:email" type="text" inputmode="email" autocomplete="email" description="Nous vous enverrons la réponse à cette adresse." app-required error-when="emailRefuse" error-from="emailErreur"></form-field>
+    <form-field id="telephone" label="Téléphone (facultatif)" name="telephone" event="demande:telephone" type="tel" inputmode="tel" autocomplete="tel" size="medium" description="Pour vous joindre si un document est illisible. Exemple : 06 12 34 56 78" error-when="telephoneRefuse" error-from="telephoneErreur"></form-field>
+  </form-section>
+
+  <form-section id="s-domicile" heading="Votre domicile">
+    <form-field id="rue" label="Numéro et rue" name="rue" event="demande:rue" autocomplete="address-line1" description="Exemple : 12 bis, rue des Tanneurs" app-required error-when="rueRefuse" error-from="rueErreur"></form-field>
+    <form-field id="complement" label="Complément d'adresse (facultatif)" name="complement" event="demande:complement" autocomplete="address-line2" description="Bâtiment, étage, appartement"></form-field>
+    <form-field id="code-postal" label="Code postal" name="code-postal" event="demande:code-postal" type="text" inputmode="numeric" autocomplete="postal-code" size="short" app-required error-when="codePostalRefuse" error-from="codePostalErreur"></form-field>
+    <form-facts><form-fact label="Commune" value-from="commune"></form-fact></form-facts>
+    <form-select id="zone" label="Zone de stationnement" name="zone" event="demande:zone" description="La zone est indiquée sur les panneaux de votre rue." app-required error-when="zoneRefuse" error-from="zoneErreur">
+      <option value="">Choisissez une zone</option>
+      <option value="A">Zone A : Centre historique</option>
+      <option value="B">Zone B : Gare</option>
+      <option value="C">Zone C : Les Halles</option>
+      <option value="D">Zone D : Quai Nord</option>
+      <option value="E">Zone E : Faubourg Saint-Luc</option>
+      <option value="F">Zone F : Hôpital</option>
+    </form-select>
+    <form-field id="emmenagement" label="Date d'emménagement" name="emmenagement" event="demande:emmenagement" type="text" size="medium" autocomplete="off" description="Exemple : 15/09/2025" app-required error-when="emmenagementRefuse" error-from="emmenagementErreur"></form-field>
+  </form-section>
+
+  <form-section id="s-vehicule" heading="Votre véhicule">
+    <form-field id="immatriculation" label="Numéro d'immatriculation" name="immatriculation" event="demande:immatriculation" size="medium" autocomplete="off" description="Exemple : AB-123-CD" app-required error-when="immatriculationRefuse" error-from="immatriculationErreur"></form-field>
+    <form-field id="modele" label="Marque et modèle" name="modele" event="demande:modele" description="Exemple : Renault Clio" app-required error-when="modeleRefuse" error-from="modeleErreur"></form-field>
+    <form-radio-group id="proprietaire" legend="À qui appartient ce véhicule ?" app-required error-when="proprietaireRefuse" error-from="proprietaireErreur">
+      <form-radio id="proprietaire-moi" label="À moi" name="proprietaire" event="demande:proprietaire" value="moi"></form-radio>
+      <form-radio id="proprietaire-employeur" label="À mon employeur (véhicule de fonction)" name="proprietaire" event="demande:proprietaire" value="employeur"></form-radio>
+      <form-radio id="proprietaire-location" label="À une société de location (location longue durée)" name="proprietaire" event="demande:proprietaire" value="location"></form-radio>
+    </form-radio-group>
+    <form-message when-from="vehiculeEmployeur" announce="status" tone="attention" text="Joignez aussi une attestation de votre employeur indiquant que vous utilisez ce véhicule à titre personnel. Vous pouvez l'ajouter avec votre certificat d'immatriculation."></form-message>
+  </form-section>
+
+  <form-section id="s-justificatifs" heading="Vos justificatifs">
+    <form-notice tone="unknown" title="L'ajout de fichiers n'est pas encore disponible sur cette page." text="Documents à fournir :">
+      <form-list>
+        <form-list-item text="Certificat d'immatriculation. PDF, JPG ou PNG, 5 Mo maximum par fichier. Une photo nette suffit."></form-list-item>
+        <form-list-item text="Justificatif de domicile. Facture d'énergie, d'eau ou d'internet, ou quittance de loyer, de moins de trois mois. PDF, JPG ou PNG, 5 Mo maximum."></form-list-item>
+      </form-list>
+    </form-notice>
+  </form-section>
+
+  <form-section id="s-declaration" heading="Déclaration">
+    <form-agreement id="declaration" label="Je certifie que les informations fournies sont exactes et que ce véhicule stationne habituellement à mon domicile." name="declaration" event="demande:declaration" value="oui" error-when="declarationRefuse" error-from="declarationErreur"></form-agreement>
+    <form-note text="Vos données sont utilisées uniquement par le service Stationnement pour traiter votre demande. Elles sont conservées pendant deux ans."></form-note>
+    <form-link label="En savoir plus sur vos droits" href="vos-droits.html"></form-link>
+  </form-section>
+
+  <form-actions>
+    <form-message when-from="dejaCarte" announce="alert" tone="blocked" text="Une carte existe déjà pour ce véhicule" text-from="dejaCarteTexte"></form-message>
+    <form-message when-from="panne" announce="alert" tone="blocked" text="Nous n'avons pas pu envoyer votre demande" text-from="panneTexte"></form-message>
+    <form-submit label="Envoyer ma demande" pending-from="envoiEnCours" label-from="envoyerLibelle"></form-submit>
+  </form-actions>
+</form-sectioned>

@@ -173,11 +173,43 @@
   .forma-site :where(li + li) { margin-block-start: 0.45em; }
   /* Only prose lists take the reading measure; classed lists are structure. */
   .forma-site :where(ul:not([class]), ol:not([class])) > li { max-inline-size: var(--forma-layout-measure); }
-  /* Breadcrumbs are one line of places, not a prose list: they keep the
-     component layer's own list and row, with no indent and no step down. */
-  .forma-site .forma-breadcrumbs :where(ol, li) {
-    margin: revert-layer;
-    padding: revert-layer;
+  /*
+   * The list defaults above are for prose. A list that a component lays out
+   * (a trail, a menu, a grid, a timeline) keeps the component layer's own
+   * indent, gaps and width; a plain list inside one of its items is prose
+   * again. A new component with a list joins both lists below, and
+   * tests/browser/site-component-lists.spec.mjs names any that is missing.
+   */
+  .forma-site :where(
+    .forma-active-filter-summary__items, .forma-agenda__list, .forma-approval-quorum__list,
+    .forma-avatar-group, .forma-batch-outcome__groups, .forma-batch-outcome__items, .forma-chip-list,
+    .forma-conversation__turns, .forma-fault-summary__list, .forma-file-upload__queue, .forma-fork__branches,
+    .forma-grid, .forma-hierarchy__tree, .forma-item-list, .forma-lane-board__items, .forma-menu__list,
+    .forma-obligation-list, .forma-pagination__pages, .forma-path-summary__steps, .forma-ranking__list,
+    .forma-readiness-checklist__items, .forma-side-nav__list, .forma-task-list__items, .forma-tile-row,
+    .forma-timeline, .forma-understanding__items, .forma-validation-summary__list, .forma-wizard__steps,
+    .forma-work-queue__list, .forma-app-shell__nav ul, .forma-app-shell__nav ol, .forma-breadcrumbs ol,
+    .forma-evidence-age ul, .forma-hierarchy-tree ul, .forma-hierarchy__tree ul, .forma-provenance-trail ol,
+    .forma-scope-trail ol, .forma-security-blockers ul, .forma-security-evidence-chain ol,
+    .forma-security-trend ul
+  ) {
+    margin-block: revert-layer;
+    padding-inline-start: revert-layer;
+  }
+  .forma-site :where(
+    .forma-active-filter-summary__items, .forma-agenda__list, .forma-approval-quorum__list,
+    .forma-avatar-group, .forma-batch-outcome__groups, .forma-batch-outcome__items, .forma-chip-list,
+    .forma-conversation__turns, .forma-fault-summary__list, .forma-file-upload__queue, .forma-fork__branches,
+    .forma-grid, .forma-hierarchy__tree, .forma-item-list, .forma-lane-board__items, .forma-menu__list,
+    .forma-obligation-list, .forma-pagination__pages, .forma-path-summary__steps, .forma-ranking__list,
+    .forma-readiness-checklist__items, .forma-side-nav__list, .forma-task-list__items, .forma-tile-row,
+    .forma-timeline, .forma-understanding__items, .forma-validation-summary__list, .forma-wizard__steps,
+    .forma-work-queue__list, .forma-app-shell__nav ul, .forma-app-shell__nav ol, .forma-breadcrumbs ol,
+    .forma-evidence-age ul, .forma-hierarchy-tree ul, .forma-hierarchy__tree ul, .forma-provenance-trail ol,
+    .forma-scope-trail ol, .forma-security-blockers ul, .forma-security-evidence-chain ol,
+    .forma-security-trend ul
+  ) > li {
+    margin-block-start: revert-layer;
     max-inline-size: revert-layer;
   }
   .forma-site :where(strong, b) { font-weight: var(--forma-type-weight-strong); }

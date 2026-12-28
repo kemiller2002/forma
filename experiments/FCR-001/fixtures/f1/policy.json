@@ -2,12 +2,12 @@
   "schema": "forma.presentation-policy/1",
   "registry": {
     "forma": "1.6.0",
-    "sha256": "e8d45eab8ad40f2ee32fbe4cffe59d535785c50e6a13233a232660f30cfb3215"
+    "sha256": "e686075035755974c1cba79fc8117c3ae03baf2e1597a634232cb539f109ea19"
   },
   "stylesheets": [
     {
       "href": "assets/forma/forma-marketing.css",
-      "sha256": "378a3ece1da0a726c000460d83613023b56b653b183c3df0d18e6c73d880e05c"
+      "sha256": "f0836db2e7a491c1b4654ed787c40200e6a84a265622087872b1f1af516b6d7a"
     },
     {
       "href": "assets/theme/echelon-marketing.css",

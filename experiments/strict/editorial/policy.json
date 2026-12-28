@@ -3,7 +3,7 @@
   "profile": "forma-strict-source/1",
   "registry": {
     "forma": "2.2.0",
-    "sha256": "e8d45eab8ad40f2ee32fbe4cffe59d535785c50e6a13233a232660f30cfb3215"
+    "sha256": "e686075035755974c1cba79fc8117c3ae03baf2e1597a634232cb539f109ea19"
   },
   "libraries": [
     {
@@ -24,7 +24,7 @@
   "stylesheets": [
     {
       "href": "../../../../dist/all.css",
-      "sha256": "fe6220e68e509c9f9fa77948fec21d3edaa5d4ecaaac9fe06bf0368d58d39411"
+      "sha256": "72bb4ad717bb5aee2e55f8d53a5ed315b82905892613a0cf542a371d179b226b"
     },
     {
       "href": "../../../../dist/brands/example-harbor.css",
