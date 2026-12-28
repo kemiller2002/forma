@@ -26,7 +26,7 @@ What the Forma Studio editor and HelixNote pilots found missing (FCR-003, FCR-00
 - **The strict form library** takes radio groups, checkbox groups, text areas and a validation summary whose links go to the fields it names. The compiler is unchanged; `LAY-FORM-SECTIONED` admits a third message above the sections.
 - **The strict form library after an independent attack.** New: `form-consent`, `form-note`, `form-link`; time, month and date-time fields; `inputmode`; more `autocomplete` tokens; `dir`; a name for a submit button. **`form-sectioned` 3.0.0 requires `lang`.**
 - **Required controls can be marked**: `data-forma-required="marked"` on a `forma-form` draws an asterisk beside each required label. Screen readers are not told twice.
-- **Fixed: right-to-left pages.** The mark of a choice card covered its words, and the arrows of a select and of the folding site header menu pointed sideways.
+- **Fixed: right-to-left pages.** The mark of a choice card covered its words, and the arrows of a select and of the folding site header menu pointed sideways. The site header menu arrow pointed sideways too.
 - **Fixed: a long word in a link button** (`a.forma-button` in `forma-actions` or `forma-cluster`) ran off a narrow screen.
 - **Side navigation folds** in a `forma-app-shell` narrower than 48rem: with `forma-side-nav__toggle`, where the application sets `aria-expanded`, or with `forma-side-nav__fold`, a `details` that needs no script. Its links may be buttons and its labels paragraphs. Elsewhere it always shows.
 - **`forma-preserved-text`** keeps the line breaks of a text, wraps it, and sets it in the reading font.
