@@ -33,7 +33,7 @@ Limits of this evidence:
 ## What was built
 
 - `source/index.forma`: the route.
-- `helixnote-auth.view.json`: view contract with the engine's keys (`checking`, `signedOut`, `signedIn`, `announcement`, `loginGoogleUrl`, `loginMicrosoftUrl`) and the `key` event.
+- `sign-in.view.json`: view contract with a key for each the engine projects (`checking`, `signedOut`, `signedIn`, `announcement`, `signInUrlA`, `signInUrlB`) and the `key` event.
 - `policy.json`: pinned registry and stylesheets; one script, `main.js`.
 - `harness/limen-run.mjs`: serves the compiled page with the real Limen kernel and a stand-in engine, and records what a person gets.
 - `results/baseline/`: the live page's two states. `results/generated/`: the generated route's five states.
@@ -42,7 +42,7 @@ Shared changes this pilot needed:
 
 | Change | Where | Why |
 | --- | --- | --- |
-| `data-forma-fill="viewport"` on `.forma-container` | Forma CSS, catalog, tests | The live page centres its card with local CSS (`.hn-auth`). Forma had no single-task page. |
+| `data-forma-fill="viewport"` on `.forma-container` | Forma CSS, catalog, tests | The live page centres its card with local CSS. Forma had no single-task page. |
 | Empty `href` allowed as the start-up screen's reload action | validator (`FORMA-P024`) | The validator refused Forma's own canonical pattern (`patterns/startup.html`). Still an error anywhere else. |
 | Optional parameter inside a `style` value is left out when not given | expander | An omitted width parameter produced `style="--forma-container-width: "`. Found by the F2 fixture test. |
 | `task-main` 1.1.0 (`fill`, `max`), `app-page` 1.1.0 (head slot), new `startup`, `pending-main`, `action-row`, `bound-link`, `host-setting` | `experiments/FCR-001/compositions/application.forma` | Compositions the route uses. |
@@ -124,13 +124,13 @@ npm run test:presentation
 
 ## The whole live page against 2.1.1 (2026-12-27)
 
-A baseline for the signed-in views, not a migration. HelixNote at `b43b14e`, page `ui/HelixNote.Ui.Browser/wwwroot/index.html` (1,361 lines), checked with the released 2.1.1 tool, `check --audit`, compatibility profile. HelixNote was read, not changed. HelixNote is a private repository and this one is public, so the raw result, which lists its page structure, is not kept here.
+A baseline for the signed-in views, not a migration. HelixNote at `b43b14e`, its one page (1,361 lines), checked with the released 2.1.1 tool, `check --audit`, compatibility profile. HelixNote was read, not changed. HelixNote is a private repository and this one is public, so the raw result, which lists its page structure, is not kept here.
 
 292 findings. 8 are policy findings: HelixNote has no policy, so its stylesheets and scripts are unnamed. The rest:
 
 | Rule | Count | Meaning |
 | --- | --- | --- |
-| P002 | 221 | 44 local `hn-*` classes |
+| P002 | 221 | 44 local classes |
 | P012 | 56 | a Forma class on an element its patterns do not use |
 | P022 | 4 | ids repeated across conditional branches |
 | P021 | 2 | an input with no label the checker accepts |
@@ -140,10 +140,10 @@ What the local classes stand for, by use:
 
 | Local classes | Uses | Forma today |
 | --- | --- | --- |
-| `hn-muted` (secondary text line) | 92 | gap: no standalone text role |
-| `hn-list`, `hn-row`, `hn-row__head` | 52 | gap: list rows with a title, a secondary line and a trailing control. Studio's `studio-list` needs the same |
-| `hn-stat*`, `hn-stats` | 26 | `forma-metric-card` exists, but not as a button |
-| `hn-nav*`, `hn-planned`, `hn-tabs`, sidebar and shell | about 20 | shells exist; `forma-side-nav` is planned and not built |
+| Secondary text line | 92 | gap: no standalone text role |
+| List, row and row heading | 52 | gap: list rows with a title, a secondary line and a trailing control. Studio's `studio-list` needs the same |
+| Statistics | 26 | `forma-metric-card` exists, but not as a button |
+| Navigation, tabs, sidebar and shell | about 20 | shells exist; `forma-side-nav` is planned and not built |
 | the rest (identity, chat, account menu, toast placement, print) | about 30 | not mapped yet |
 
 Most P012 findings are layout classes on native elements that suit them (`forma-stack` or `forma-surface` on `<form>`, `<fieldset>` and `<ul>`). They are warnings drawn from what Forma's own patterns happen to use, not faults in HelixNote.
@@ -174,7 +174,7 @@ The one policy finding is the inline script that sets the theme before first pai
 
 `app.css` is not loaded and no CSS was added. The rewritten page was given to the owner and is not kept here. All 992 `data-*` attributes are the same, in the same order and inside the same templates. Ids, names, ARIA attributes and the 490 runs of text are the same. The only differences are 19 added `role="list"`, which the item-list pattern asks for, and the removed stylesheet link. Some elements changed to the ones the patterns use, for example `aside` to `div` on a toast.
 
-`hn-muted` (92 uses), the list rows and the navigation, the three largest groups in the baseline, now have a Forma part.
+Muted text (92 uses), the list rows and the navigation, the three largest groups in the baseline, now have a Forma part.
 
 ### Gaps
 

@@ -460,8 +460,8 @@
         "checking": false,
         "signedOut": true,
         "signedIn": false,
-        "loginGoogleUrl": "http://localhost:5002/auth/login-google",
-        "loginMicrosoftUrl": "http://localhost:5002/auth/login-microsoft"
+        "signInUrlA": "http://localhost:5002/auth/sign-in-a",
+        "signInUrlB": "http://localhost:5002/auth/sign-in-b"
       },
       "widths": [
         {
@@ -486,11 +486,11 @@
             "links": [
               {
                 "text": "Sign in with Google",
-                "href": "http://localhost:5002/auth/login-google"
+                "href": "http://localhost:5002/auth/sign-in-a"
               },
               {
                 "text": "Sign in with Microsoft",
-                "href": "http://localhost:5002/auth/login-microsoft"
+                "href": "http://localhost:5002/auth/sign-in-b"
               }
             ],
             "viewport": {
@@ -569,11 +569,11 @@
             "links": [
               {
                 "text": "Sign in with Google",
-                "href": "http://localhost:5002/auth/login-google"
+                "href": "http://localhost:5002/auth/sign-in-a"
               },
               {
                 "text": "Sign in with Microsoft",
-                "href": "http://localhost:5002/auth/login-microsoft"
+                "href": "http://localhost:5002/auth/sign-in-b"
               }
             ],
             "viewport": {

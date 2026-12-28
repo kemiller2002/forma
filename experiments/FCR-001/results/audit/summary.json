@@ -3,7 +3,7 @@
   "mode": "audit (dry-run, read-only; empty policy so every stylesheet and script is reported)",
   "registrySha256": "e0f382d957e88c33ac327eef40267a02e410ff959cd42a5b36cb9837c8152ea8",
   "sources": {
-    "helixnote": "helix-note-application@b43b14e ui/HelixNote.Ui.Browser/wwwroot/index.html",
+    "helixnote": "HelixNote (private repository), application page",
     "aevor": "aevor-virtual@4807a28 src/kernel/index.html",
     "studio-site": "forma-studio@8cf78de site-dist/index.html (built)"
   },
@@ -22,20 +22,7 @@
       },
       "foreignClassUses": 221,
       "foreignClassesDistinct": 44,
-      "topForeignClasses": {
-        "hn-muted": 92,
-        "hn-list": 19,
-        "hn-row": 18,
-        "hn-row__head": 15,
-        "hn-stat": 8,
-        "hn-stat__label": 8,
-        "hn-stat__value": 8,
-        "hn-nav__link": 5,
-        "hn-avatar": 3,
-        "hn-auth": 2,
-        "hn-identity": 2,
-        "hn-identity__row": 2
-      }
+      "note": "Only counts are kept: HelixNote is a private repository."
     },
     "aevor": {
       "errors": 580,

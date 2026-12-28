@@ -1,1 +1,1 @@
-{"announcement": "", "checking": false, "signedOut": true, "signedIn": false, "loginGoogleUrl": "http://localhost:5002/auth/login-google", "loginMicrosoftUrl": "http://localhost:5002/auth/login-microsoft"}
+{"announcement": "", "checking": false, "signedOut": true, "signedIn": false, "signInUrlA": "http://localhost:5002/auth/sign-in-a", "signInUrlB": "http://localhost:5002/auth/sign-in-b"}

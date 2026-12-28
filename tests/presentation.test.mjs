@@ -330,7 +330,7 @@ test("FCR-002 HelixNote sign-in: start-up, session check and signed-out states c
   assert.ok(!/<style/.test(html) && !/class="[^"]*\bhn-/.test(html));
   assert.deepEqual([...new Set([...html.matchAll(/ style="([^"]*)"/g)].map(m => m[1]))], ["--forma-container-width: 28rem"]);
   const mutated = (from, to) => { writeFileSync(path.join(dir, "index.forma"), replace(from, to)(read(path.join(pilot, "source/index.forma")))); return compile().ids; };
-  assert.ok(mutated('href-from="loginGoogleUrl"', 'href-from="loginGitHubUrl"').includes("FORMA-P034"));
+  assert.ok(mutated('href-from="signInUrlA"', 'href-from="signInUrlC"').includes("FORMA-P034"));
   assert.ok(mutated('max="28rem"', 'max="28rem; position: fixed"').includes("FORMA-P004"));
 });
 

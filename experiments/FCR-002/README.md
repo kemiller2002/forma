@@ -5,7 +5,7 @@ The second pilot of `RQ-FORMA-2026-A005`: HelixNote's sign-in, loading and faile
 | Path | What it is |
 | --- | --- |
 | `source/index.forma` | The route's source |
-| `helixnote-auth.view.json` | The engine's view keys and events for these states |
+| `sign-in.view.json` | The engine's view keys and events for these states |
 | `policy.json` | Registry and stylesheet pins, permitted script |
 | `states/` | Projections used for the checks |
 | `harness/limen-run.mjs` | Renders the compiled page with Limen and a stand-in engine |
@@ -17,3 +17,5 @@ The second pilot of `RQ-FORMA-2026-A005`: HelixNote's sign-in, loading and faile
 The compositions are shared with FCR-001: `experiments/FCR-001/compositions/application.forma`.
 
 HelixNote itself is not changed by this pilot.
+
+HelixNote is a private repository, so local names and the two sign-in link names are stand-ins, in the source and in the recorded results. Nothing else in the results was changed.

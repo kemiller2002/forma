@@ -6,7 +6,7 @@
     "signInPending": "boolean",
     "signInMessage": "string",
     "announcement": "string",
-    "loginGoogleUrl": "string",
+    "signInUrlA": "string",
     "providers": {
       "list": {
         "id": "string",

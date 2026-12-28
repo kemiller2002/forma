@@ -102,7 +102,7 @@ test("Limen's view-contract check passes the compiled form, and its contract par
   // Limen does not define.
   // The earlier application fixtures: the sign-in field once had no event, and both contracts used kinds Limen
   // does not define. Only what is kept in the repository is read; their compiled copies are built, not kept.
-  ["experiments/FCR-001/fixtures/f2/signin.view.json", "experiments/FCR-002/helixnote-auth.view.json"].forEach(view => {
+  ["experiments/FCR-001/fixtures/f2/signin.view.json", "experiments/FCR-002/sign-in.view.json"].forEach(view => {
     const contract = parseViewContract(JSON.parse(readFileSync(path.join(root, view), "utf8")));
     assert.equal(contract.ok, true, `${view}: ${JSON.stringify(contract.errors)}`);
   });

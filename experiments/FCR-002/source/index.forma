@@ -12,8 +12,8 @@
       <h1 id="sign-in-title">HelixNote</h1>
       <p>Sign in to access your health information</p>
       <action-row>
-        <bound-link href-from="loginGoogleUrl">Sign in with Google</bound-link>
-        <bound-link href-from="loginMicrosoftUrl">Sign in with Microsoft</bound-link>
+        <bound-link href-from="signInUrlA">Sign in with Google</bound-link>
+        <bound-link href-from="signInUrlB">Sign in with Microsoft</bound-link>
       </action-row>
     </surface>
   </task-main>
