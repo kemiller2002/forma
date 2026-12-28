@@ -3239,6 +3239,7 @@
         "figure"
       ],
       "patterns": [
+        "frame-document.html",
         "frame.html"
       ]
     },
@@ -3250,6 +3251,7 @@
         "div"
       ],
       "patterns": [
+        "frame-document.html",
         "frame.html"
       ]
     },
