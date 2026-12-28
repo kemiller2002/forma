@@ -173,6 +173,13 @@
   .forma-site :where(li + li) { margin-block-start: 0.45em; }
   /* Only prose lists take the reading measure; classed lists are structure. */
   .forma-site :where(ul:not([class]), ol:not([class])) > li { max-inline-size: var(--forma-layout-measure); }
+  /* Breadcrumbs are one line of places, not a prose list: they keep the
+     component layer's own list and row, with no indent and no step down. */
+  .forma-site .forma-breadcrumbs :where(ol, li) {
+    margin: revert-layer;
+    padding: revert-layer;
+    max-inline-size: revert-layer;
+  }
   .forma-site :where(strong, b) { font-weight: var(--forma-type-weight-strong); }
   .forma-site :where(img, svg, video, canvas, picture) { max-inline-size: 100%; block-size: auto; }
   .forma-site :where(code, kbd, samp, pre) { font-family: var(--forma-type-family-mono); font-size: 0.9em; }

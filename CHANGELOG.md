@@ -38,6 +38,9 @@ What the Forma Studio editor and HelixNote pilots found missing (FCR-003, FCR-00
 - **Fixed: page margins and button padding took the room of words** in a narrow column and with enlarged text. The page container's side margin is now at most 8% of its width, and a button's side padding at most 5% of the window's. Nothing changes at ordinary sizes.
 - **Strict form library 3.1.0**: conditional questions, repeated rows, choices from the application, totals, character counts, notices, live messages, side-by-side fields, field sizes, saving for later and a confirmation. Forms sit in a centered column with more space between questions. File upload is not in it yet.
 - **`find` and `describe`** need no `--registry` and cover the strict compositions.
+- **Documentation pages**: `forma-doc__nav-fold` folds the navigation on a phone, `data-forma-fit="document"` shows a whole page in `forma-frame`, and prose is accepted on `div`, `section` and `header`. 17 documented custom properties are now in the registry.
+- **Fixed:** a documentation page with no outline kept an empty third column; framed pages kept the browser's border; breadcrumbs shifted inside a site; an eyebrow stood too far from its heading.
+- **Checker:** a policy's asset address is matched by the file it reaches, so one policy serves pages at any depth. A nested page whose address matches the policy's text but reaches another file now fails when a digest is pinned.
 - **Vertical tabs**: `aria-orientation="vertical"` on `forma-tabs__list`. The application still handles the arrow keys.
 - **A menu the application opens**: `forma-menu` without `popover`, inside `forma-menu__host`, is open while it is present and not `hidden`.
 - **`forma-print-only`**: content that is not on the screen and is the whole document on paper.

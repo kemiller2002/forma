@@ -16,7 +16,9 @@ type Context =
       Policy: Policy
       Today: string
       /// Directory that relative asset references resolve against; None skips digest checks.
-      AssetRoot: string option }
+      AssetRoot: string option
+      /// The folder of the page being checked, as a path below AssetRoot, when it lies there.
+      PageFolder: string option }
 
 /// What an element inherits from its ancestors.
 type private Scope =
@@ -269,19 +271,20 @@ let private assetFindings (ctx: Context) (scope: Scope) (el: Element) : Diagnost
                 [ finding "FORMA-P041" Error el.Origin scope.Path "presentation-policy/1#assets" (sprintf "Asset '%s' does not match its pinned digest." reference) "Reinstall the pinned release; do not edit installed assets." ]
             else []
         | _ -> []
+    let names = namesPinned ctx.PageFolder
     match el.Tag with
     | "style" ->
         [ finding "FORMA-P005" Error el.Origin scope.Path "presentation-policy/1#styles" "Style elements are not allowed." "Appearance lives in the pinned stylesheets named by the policy." ]
     | "script" ->
-        match attr "src" el |> Option.bind (fun src -> ctx.Policy.Scripts |> List.tryFind (fun s -> s.Href = src)) with
+        match attr "src" el |> Option.bind (fun src -> ctx.Policy.Scripts |> List.tryFind (fun s -> names src s)) with
         | Some asset -> digest asset asset.Href
         | None ->
             [ finding "FORMA-P006" Error el.Origin scope.Path "presentation-policy/1#scripts" "This script is not named by the policy." "Only the pinned Limen kernel and scripts listed in the policy may load. Behaviour belongs to the application engine." ]
     | "link" when attr "rel" el |> Option.exists (fun rel -> rel.ToLowerInvariant().Split(' ') |> Array.contains "stylesheet") ->
         let href = attr "href" el |> Option.defaultValue ""
-        let fromExtension = extensions ctx |> List.tryFind (fun x -> x.StylesheetHref = href) |> Option.map (fun x -> { Href = x.StylesheetHref; Sha256 = x.StylesheetSha256 })
-        match ctx.Policy.Stylesheets |> List.tryFind (fun s -> s.Href = href) |> Option.orElse fromExtension with
-        | Some asset -> digest asset href
+        let fromExtension = extensions ctx |> List.map (fun x -> { Href = x.StylesheetHref; Sha256 = x.StylesheetSha256 }) |> List.tryFind (names href)
+        match ctx.Policy.Stylesheets |> List.tryFind (fun s -> names href s) |> Option.orElse fromExtension with
+        | Some asset -> digest asset asset.Href
         | None ->
             [ finding "FORMA-P009" Error el.Origin scope.Path "presentation-policy/1#stylesheets" (sprintf "Stylesheet '%s' is not named by the policy." href) "Pages load only the pinned Forma and brand stylesheets."
               |> withAlternatives (ctx.Policy.Stylesheets |> List.map (fun s -> s.Href)) ]
@@ -429,6 +432,8 @@ let private extensionFindings (ctx: Context) (tops: Element list) : Diagnostic l
 let validate (ctx: Context) (nodes: Node list) : Diagnostic list =
     let tops = nodes |> List.choose (function Element e -> Some e | _ -> None)
     let all = tops |> List.collect (fun e -> e :: descendants e)
+    // A base element changes what every address on the page is relative to, so none is resolved from its folder.
+    let ctx = if all |> List.exists (fun e -> e.Tag = "base") then { ctx with PageFolder = None } else ctx
     let doc =
         { Ids = all |> List.choose (attr "id") |> List.countBy id |> Map.ofList
           LabelTargets = all |> List.filter (fun e -> e.Tag = "label") |> List.choose (attr "for") |> Set.ofList
