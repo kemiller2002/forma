@@ -94,7 +94,9 @@
 
   :where(button, .forma-button) {
     min-block-size: 2.75rem;
-    padding: 0.65rem 1rem;
+    /* The share of the window holds the sides back when large text meets a
+       narrow screen, so they never take the room a word needs. */
+    padding: 0.65rem min(1rem, 5vw);
     border: 1px solid var(--forma-color-border-functional, #555555);
     border-radius: var(--forma-primitive-radius-none, 0);
     background: var(--forma-color-surface-primary, #fafafa);

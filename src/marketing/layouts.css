@@ -50,7 +50,7 @@
      edge. Inside the site shell, an application shell or another container
      the parent already supplies it. */
   :where(body, main:not(.forma-site__main, .forma-app-shell__main)) > .forma-container {
-    inline-size: min(100% - 2 * var(--forma-layout-gutter), var(--forma-container-width, var(--forma-layout-width-standard)));
+    inline-size: min(100% - 2 * min(8%, var(--forma-layout-gutter)), var(--forma-container-width, var(--forma-layout-width-standard)));
   }
   /* Under a plain main the first and last container also stay off the top
      and bottom edges. Containers between them are spaced by their own
@@ -76,7 +76,7 @@
     padding-block: var(--forma-layout-gutter);
     /* Outside a page shell nothing supplies an inline gutter, so the fill
        keeps one itself and the content never touches the viewport edge. */
-    inline-size: min(100% - 2 * var(--forma-layout-gutter), var(--forma-container-width, var(--forma-layout-width-standard)));
+    inline-size: min(100% - 2 * min(8%, var(--forma-layout-gutter)), var(--forma-container-width, var(--forma-layout-width-standard)));
   }
 
   @media print {

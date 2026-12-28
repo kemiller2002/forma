@@ -221,7 +221,7 @@ Two smaller points. The shell fills the window's height only as a direct child o
 
 ### After the gaps were filled in Forma (2026-12-28)
 
-Twelve of the fifteen gaps above were filled in Forma 2.2.0 and used in the same trial page. Vertical tabs, a menu the application opens, and print-only content are listed in `requirements/planned` work and are not built.
+Twelve of the fifteen gaps above were filled in Forma 2.2.0 and used in the same trial page. Vertical tabs, a menu the application opens, and print-only content are listed as planned in `catalog/planned.json` and are not built.
 
 | | Before | After |
 | --- | --- | --- |

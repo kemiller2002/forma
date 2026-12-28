@@ -35,6 +35,7 @@ What the Forma Studio editor and HelixNote pilots found missing (FCR-003, FCR-00
 - **App shell**: `forma-app-shell__header-end` puts controls at the end of the bar, and `data-forma-fill="viewport"` fills the window when the shell is not directly in `body`.
 - **Smaller**: `data-forma-grow` lets an input take the rest of its row; `data-forma-arrange="grid"` sets a key-value list in columns; a `forma-turn` needs no visible speaker.
 - **Fixed: a toolbar shrank its title.** An `h1`, `h2` or `h3` title now keeps the size of its heading level, so existing toolbar titles may grow.
+- **Fixed: page margins and button padding took the room of words** in a narrow column and with enlarged text. The page container's side margin is now at most 8% of its width, and a button's side padding at most 5% of the window's. Nothing changes at ordinary sizes.
 - **`img.forma-icon`** shows an icon from its file, for a page that chooses the icon while it runs.
 - **Fixed: a choice card's supporting text was read as part of the option's name.** The patterns now name each option by its label alone. A `--when-invalid` message now works inside a choice group. A link to a field keeps its label, or the group's question, in view.
 - **`forma-presentation check --known FILE`** holds a page that still has old findings to having no new ones. The list must match exactly and give a reason for each; it cannot excuse a pin or an approval. **`forma-presentation pin`** records the digests of the files a policy names after an upgrade.

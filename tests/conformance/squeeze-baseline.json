@@ -17,9 +17,6 @@
     "column-240",
     "phone-200"
   ],
-  "conversation": [
-    "phone-200"
-  ],
   "cta": [
     "column-240",
     "phone-200"
@@ -40,9 +37,6 @@
     "wide-200"
   ],
   "marketing-shell": [
-    "phone-200"
-  ],
-  "master-detail": [
     "phone-200"
   ],
   "multi-choice": [
@@ -108,9 +102,6 @@
     "wide-200"
   ],
   "wizard": [
-    "phone-200"
-  ],
-  "work-queue": [
     "phone-200"
   ]
 }

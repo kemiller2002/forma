@@ -7190,9 +7190,11 @@
   /* Directly under the page body or a plain main nothing supplies an inline
      gutter, so the container keeps one and content never touches the viewport
      edge. Inside the site shell, an application shell or another container
-     the parent already supplies it. */
+     the parent already supplies it. The share caps it in a narrow column
+     and with large text, where the gutter alone could take the room that
+     an ordinary word needs. */
   :where(body, main:not(.forma-site__main, .forma-app-shell__main)) > .forma-container {
-    inline-size: min(100% - 2 * var(--forma-layout-gutter, var(--forma-primitive-size-fluid-gutter)), var(--forma-container-width, var(--forma-layout-width-standard, var(--forma-primitive-size-container-standard))));
+    inline-size: min(100% - 2 * min(8%, var(--forma-layout-gutter, var(--forma-primitive-size-fluid-gutter))), var(--forma-container-width, var(--forma-layout-width-standard, var(--forma-primitive-size-container-standard))));
   }
   /* Under a plain main the first and last container also stay off the top
      and bottom edges. Containers between them are spaced by their own
@@ -7218,7 +7220,7 @@
     padding-block: var(--forma-layout-gutter, var(--forma-primitive-size-fluid-gutter));
     /* Outside a page shell nothing supplies an inline gutter, so the fill
        keeps one itself and the content never touches the viewport edge. */
-    inline-size: min(100% - 2 * var(--forma-layout-gutter, var(--forma-primitive-size-fluid-gutter)), var(--forma-container-width, var(--forma-layout-width-standard, var(--forma-primitive-size-container-standard))));
+    inline-size: min(100% - 2 * min(8%, var(--forma-layout-gutter, var(--forma-primitive-size-fluid-gutter))), var(--forma-container-width, var(--forma-layout-width-standard, var(--forma-primitive-size-container-standard))));
   }
 
   @media print {
@@ -8411,7 +8413,7 @@
     color: var(--forma-color-text-on-secondary-surface);
   }
   :is(:where(.forma-toolbar, .forma-toolbar__group, .forma-command-group__commands, .forma-actions, .forma-item-list__trailing) > :where(button, .forma-button), :where(.forma-toolbar, .forma-toolbar__group, .forma-command-group__commands, .forma-actions, .forma-item-list__trailing) > :where(.forma-component-tag) > :where(button, .forma-button), .forma-item-list__action):is([aria-pressed="true"], [aria-current]:not([aria-current="false"], [aria-current=""])):where(:not([class*="forma-tile"])):where(:not([class*="forma-icon-button"])) {
-    padding: calc(0.65rem - 2px) calc(var(--forma-command-inline, 1rem) - 2px);
+    padding: calc(0.65rem - 2px) calc(var(--forma-command-inline, min(1rem, 5vw)) - 2px);
   }
   @media (forced-colors: active) {
     :is(:where(.forma-toolbar, .forma-toolbar__group, .forma-command-group__commands, .forma-actions, .forma-item-list__trailing) > :where(button, .forma-button), :where(.forma-toolbar, .forma-toolbar__group, .forma-command-group__commands, .forma-actions, .forma-item-list__trailing) > :where(.forma-component-tag) > :where(button, .forma-button), .forma-item-list__action, :where(button, a).forma-metric-card):is([aria-pressed="true"], [aria-current]:not([aria-current="false"], [aria-current=""])):where(:not([class*="forma-tile"])) {
