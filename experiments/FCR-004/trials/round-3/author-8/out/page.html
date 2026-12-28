@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Apply for a student travel pass</title>
+<link rel="stylesheet" href="all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1 tabindex="-1" data-focus-target="title">Apply for a student travel pass</h1><p class="forma-secondary-text">Step 1 of 5: About you</p><p data-bind-hidden="notEligible">Get a third off bus and tram fares if you are 16 to 25 and studying full time or doing an apprenticeship. The pass is free. It takes about 10 minutes to apply.</p><p class="forma-secondary-text" data-bind-hidden="notEligible">Questions marked with an asterisk (*) must be answered.</p><div class="forma-stack forma-form-lead" data-bind-hidden="notEligible">
+<p>You will need:</p>
+
+<ul class="forma-form-list">
+    
+<li>a photo of your face, taken in the last 6 months</li>
+
+    
+<li>proof of your course or apprenticeship, such as an enrolment letter</li>
+
+  </ul>
+</div></header>
+<template data-if="notEligible">
+<section class="forma-stack" id="not-eligible-region" tabindex="-1" data-focus-target="not-eligible" aria-labelledby="not-eligible"><div role="status"><h2 id="not-eligible">You cannot get a student travel pass</h2><p data-text="notEligibleText"></p></div>
+    
+<p><a class="forma-form-link" href="child-pass.html">Child pass</a></p>
+
+    
+<p><a class="forma-form-link" href="other-tickets.html">Other tickets</a></p>
+
+    
+<p><a class="forma-form-link" href="page.html">Change your date of birth</a></p>
+
+  </section>
+</template>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="about:continue" data-bind-hidden="notEligible">
+
+  
+  
+  
+  
+<template data-if="hasProblems"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="problems" aria-labelledby="problems"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="problems">There is a problem</h2><ul class="forma-validation-summary__list">
+    
+<template data-if="firstNameRefused"><li><a href="#first-name"><span data-text="firstNameError"></span></a></li></template>
+
+    
+<template data-if="lastNameRefused"><li><a href="#last-name"><span data-text="lastNameError"></span></a></li></template>
+
+    
+<template data-if="birthDayRefused"><li><a href="#birth-day"><span data-text="birthDayError"></span></a></li></template>
+
+    
+<template data-if="birthMonthRefused"><li><a href="#birth-month"><span data-text="birthMonthError"></span></a></li></template>
+
+    
+<template data-if="birthYearRefused"><li><a href="#birth-year"><span data-text="birthYearError"></span></a></li></template>
+
+    
+<template data-if="emailRefused"><li><a href="#email"><span data-text="emailError"></span></a></li></template>
+
+    
+<template data-if="hadPassRefused"><li><a href="#had-pass-yes"><span data-text="hadPassError"></span></a></li></template>
+
+    
+<template data-if="previousNumberRefused"><li><a href="#previous-number"><span data-text="previousNumberError"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  
+<section class="forma-stack" aria-labelledby="your-name"><h2 id="your-name">Your name</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="first-name">First name</label><span class="forma-field__description" id="first-name-description">As you want it printed on your pass</span><input id="first-name" name="firstName" data-event="about:first-name" data-on="input" data-bind-value="firstName" autocomplete="given-name" aria-required="true" aria-describedby="first-name-description first-name-refused" data-bind-aria-invalid="firstNameRefused"><template data-if="firstNameRefused"><p class="forma-validation-message" id="first-name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="firstNameError"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="last-name">Last name</label><input id="last-name" name="lastName" data-event="about:last-name" data-on="input" data-bind-value="lastName" autocomplete="family-name" aria-required="true" aria-describedby="last-name-refused" data-bind-aria-invalid="lastNameRefused"><template data-if="lastNameRefused"><p class="forma-validation-message" id="last-name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="lastNameError"></span></p></template></div>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="date-of-birth"><h2 id="date-of-birth">Date of birth</h2>
+
+    
+<div class="forma-form-row">
+      
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="birth-day">Day of birth</label><span class="forma-field__description" id="birth-day-description">For example, 27 3 2008</span><input inputmode="numeric" id="birth-day" name="birthDay" data-event="about:birth-day" data-on="input" data-bind-value="birthDay" aria-required="true" aria-describedby="birth-day-description birth-day-refused" data-bind-aria-invalid="birthDayRefused"><template data-if="birthDayRefused"><p class="forma-validation-message" id="birth-day-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="birthDayError"></span></p></template></div>
+
+      
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="birth-month">Month of birth</label><input inputmode="numeric" id="birth-month" name="birthMonth" data-event="about:birth-month" data-on="input" data-bind-value="birthMonth" aria-required="true" aria-describedby="birth-month-refused" data-bind-aria-invalid="birthMonthRefused"><template data-if="birthMonthRefused"><p class="forma-validation-message" id="birth-month-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="birthMonthError"></span></p></template></div>
+
+      
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="birth-year">Year of birth</label><input inputmode="numeric" id="birth-year" name="birthYear" data-event="about:birth-year" data-on="input" data-bind-value="birthYear" aria-required="true" aria-describedby="birth-year-refused" data-bind-aria-invalid="birthYearRefused"><template data-if="birthYearRefused"><p class="forma-validation-message" id="birth-year-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="birthYearError"></span></p></template></div>
+
+    </div>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="contact"><h2 id="contact">Email and previous pass</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="email">Email address</label><span class="forma-field__description" id="email-description">We'll send updates about your application here</span><input type="text" inputmode="email" id="email" name="email" data-event="about:email" data-on="input" data-bind-value="email" autocomplete="email" aria-required="true" aria-describedby="email-description email-refused" data-bind-aria-invalid="emailRefused"><template data-if="emailRefused"><p class="forma-validation-message" id="email-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="emailError"></span></p></template></div>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="had-pass" aria-required="true" aria-labelledby="had-pass-legend" aria-describedby="had-pass-refused" data-bind-aria-invalid="hadPassRefused"><legend class="forma-choice-group__legend" id="had-pass-legend">Have you had a student travel pass before?</legend>
+      
+<label class="forma-choice"><input type="radio" id="had-pass-yes" name="hadPass" data-event="about:had-pass" data-bind-checked="hadPassYes" value="yes" aria-labelledby="had-pass-yes-label"><span class="forma-choice__content"><strong id="had-pass-yes-label">Yes</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="had-pass-no" name="hadPass" data-event="about:had-pass" data-bind-checked="hadPassNo" value="no" aria-labelledby="had-pass-no-label"><span class="forma-choice__content"><strong id="had-pass-no-label">No</strong></span></label>
+
+    <template data-if="hadPassRefused"><p class="forma-validation-message" id="had-pass-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="hadPassError"></span></p></template></fieldset>
+
+    
+<template data-if="hadPassYes"><div class="forma-stack">
+      
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="previous-number">Previous pass number (optional)</label><span class="forma-field__description" id="previous-number-description">8 digits, on the front of the pass. Leave blank if you no longer have it.</span><input inputmode="numeric" id="previous-number" name="previousNumber" data-event="about:previous-number" data-on="input" data-bind-value="previousNumber" aria-describedby="previous-number-description previous-number-refused" data-bind-aria-invalid="previousNumberRefused"><template data-if="previousNumberRefused"><p class="forma-validation-message" id="previous-number-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="previousNumberError"></span></p></template></div>
+
+    </div></template>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+    
+<button type="submit" data-forma-variant="primary">Continue</button>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>

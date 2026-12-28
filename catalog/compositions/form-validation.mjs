@@ -47,12 +47,12 @@ export default {
     <fieldset class="forma-choice-group">
       <legend class="forma-choice-group__legend">Access level</legend>
       <label class="forma-choice">
-        <input type="radio" name="request-level" value="read" checked>
-        <span class="forma-choice__content"><strong>Read only</strong><span>View logs and dashboards.</span></span>
+        <input type="radio" name="request-level" value="read" checked aria-labelledby="request-level-read-label" aria-describedby="request-level-read-description">
+        <span class="forma-choice__content"><strong id="request-level-read-label">Read only</strong><span id="request-level-read-description">View logs and dashboards.</span></span>
       </label>
       <label class="forma-choice">
-        <input type="radio" name="request-level" value="operate">
-        <span class="forma-choice__content"><strong>Operate</strong><span>Restart services and run approved runbooks.</span></span>
+        <input type="radio" name="request-level" value="operate" aria-labelledby="request-level-operate-label" aria-describedby="request-level-operate-description">
+        <span class="forma-choice__content"><strong id="request-level-operate-label">Operate</strong><span id="request-level-operate-description">Restart services and run approved runbooks.</span></span>
       </label>
     </fieldset>
   </forma-choice-group>

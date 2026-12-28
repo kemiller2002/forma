@@ -3,14 +3,15 @@ export default {
   category: "utilities",
   behavior: "Native CSS",
   summary: "Eyebrow, lead, statement and component kicker text roles that express hierarchy through type, not new semantics.",
-  owns: ["forma-eyebrow","forma-lead","forma-statement","forma-component-kicker", "forma-tabular-figures"],
+  owns: ["forma-eyebrow","forma-lead","forma-statement","forma-component-kicker", "forma-secondary-text", "forma-tabular-figures", "forma-preserved-text"],
   purpose: {
     description: "Text roles are typographic treatments for text that frames other content. They change size, family, case and color only; the element you put them on keeps its own meaning. Three belong to the marketing layer and are used inside a MarketingShell (`.forma-site`): the eyebrow (a small uppercase label above a heading), the lead (the larger introductory paragraph under a heading) and the statement (a display-size pull statement with an accent rule). The fourth, the component kicker, belongs to the application layer: a small monospaced uppercase label that names the kind of panel or workflow above its heading.",
     useWhen: [
       "A marketing or documentation section needs a category label above its heading: `forma-eyebrow`.",
       "The first paragraph of a section summarizes it and should read first: `forma-lead`.",
       "One sentence of a page deserves display-size emphasis as a pull statement: `forma-statement`.",
-      "An application panel needs a small label naming its kind or context above the heading: `forma-component-kicker`."
+      "An application panel needs a small label naming its kind or context above the heading: `forma-component-kicker`.",
+      "A supporting line in an application, such as \"No documents yet.\", should recede: `forma-secondary-text`."
     ],
     avoidWhen: [
       "Headings: use real `h1`-`h6` elements; an eyebrow or kicker is never the heading.",
@@ -26,6 +27,19 @@ export default {
     ]
   },
   examples: [
+    {
+      id: "generated-report",
+      title: "Text whose line breaks matter",
+      description: "A generated report arrives as plain text. `forma-preserved-text` keeps its line breaks and spaces, sets it in the reading font and wraps long lines.",
+      html: `<forma-text-roles class="forma-component-tag">
+  <pre class="forma-preserved-text">SUMMARY
+
+A moderate headache since 1 September 2026, with light sensitivity. One medication is recorded.
+
+QUESTIONS
+  1. Is a preventive medication worth trying?</pre>
+</forma-text-roles>`
+    },
     {
       id: "section-introduction",
       title: "Section introduction",
@@ -96,10 +110,12 @@ export default {
       { name: "aria-labelledby", on: "section / article", values: "id of the heading", default: "—", description: "Names the region by its heading, not by the eyebrow or kicker." }
     ],
     hooks: {
+      "forma-preserved-text": "Application layer. Keeps line breaks and spaces, wraps, and reads in the text font. For a `pre`, or a paragraph whose text the application supplies. For code use [[code-sample]].",
       "forma-tabular-figures": "Figures of equal width, in the text face, so numbers line up in a column or do not shift as they change. For the mono face use `.forma-identifier`.",
       "forma-eyebrow": "Marketing layer. Small (`--forma-type-size-label`) uppercase monospaced label in `--forma-tone-label`, with label weight and tracking and a bottom margin. Use inside `.forma-site`.",
       "forma-lead": "Marketing layer. Introductory paragraph at `--forma-type-size-lead` (fluid, 1.125-1.5rem) with lead line height, limited to the narrow measure (62ch), in `--forma-tone-text`.",
       "forma-statement": "Marketing layer. Display-face pull statement at `--forma-type-size-statement` (fluid, 1.5-2.4rem) with an accent rule above; nested paragraphs inherit its color and drop the measure limit.",
+      "forma-secondary-text": "Application layer. Supporting text such as an empty-list sentence or a date: the secondary text color, which every surface re-pairs for contrast, and no margin. Works on any element; a plain `p` already has the color.",
       "forma-component-kicker": "Application layer. 0.6875rem monospaced uppercase label with 0.08em tracking in the secondary accent color."
     },
     keyboard: [

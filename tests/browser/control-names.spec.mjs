@@ -1,4 +1,4 @@
-// A control is named by its label's words. Forma's select, checkbox and switch patterns wrap the control and
+// A control is named by its label's words. Forma's select, checkbox, switch and choice patterns wrap the control and
 // its description in one <label>; before 2026-12-23 the description was read as part of the name and then
 // again as the description. Each pattern is loaded as shipped and asked for its controls by role and name.
 import { readFileSync } from "node:fs";
@@ -7,7 +7,11 @@ import { expect, test } from "@playwright/test";
 const CASES = [
   ["select", "combobox", "Deployment region", "Choose where this workload will run."],
   ["checkbox", "checkbox", "Record audit events", "Include this action in the audit trail."],
-  ["switch", "switch", "Notifications", "Receive operational updates."]
+  ["switch", "switch", "Notifications", "Receive operational updates."],
+  // The choice card's supporting text was read as part of each option's name until 2.2.0.
+  ["choice-group", "radio", "Hybrid", "Cloud and on-premises infrastructure."],
+  ["image-choice", "radio", "Spacious layout", "More separation and larger grouping regions."],
+  ["multi-choice", "checkbox", "None of these", "Exclusive option"]
 ];
 
 for (const [pattern, role, name, description] of CASES) {

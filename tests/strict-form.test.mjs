@@ -15,6 +15,8 @@ const VIEW = readFileSync(path.join(root, "experiments/strict/form/form.view.jso
 // The form's behaviour is the application's, so every workspace names the Limen view contract its bindings are checked against.
 const bound = { extra: { "form.view.json": VIEW }, policy: { viewContract: "form.view.json" } };
 const page = change => ({ library: LIBRARY, source: change(SOURCE), ...bound });
+const REQUEST = readFileSync(path.join(root, "experiments/strict/form/source/request.forma"), "utf8");
+const request = change => ({ library: LIBRARY, source: change(REQUEST), ...bound });
 const same = text => text;
 
 test("the sectioned form compiles under the strict profile, verifies, and is written as Forma's components", () => {
@@ -33,10 +35,10 @@ test("the sectioned form compiles under the strict profile, verifies, and is wri
   assert.doesNotMatch(html, /first-name-description/);
   assert.match(html, /<option value="eu" selected>Europe<\/option>/);
   // The form and its submit are the application's: an event, and a state the engine projects.
-  assert.match(html, /<form class="forma-form forma-stack" method="post" data-event="settings:save">/);
+  assert.match(html, /<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="settings:save">/);
   assert.match(html, /<button type="submit" data-forma-variant="primary" data-bind-disabled="saving">Save changes<\/button>/);
-  assert.match(html, /<template data-if="refused"><div class="forma-alert" data-state="blocked" role="alert">/);
-  assert.match(html, /<template data-if="saved"><div class="forma-alert" data-state="ok" role="status">/);
+  assert.match(html, /<template data-if="refused"><div class="forma-alert" data-state="blocked" role="alert" tabindex="-1" data-focus-target="refused">/);
+  assert.match(html, /<template data-if="saved"><div class="forma-alert" data-state="ok" role="status" tabindex="-1" data-focus-target="saved">/);
 });
 
 test("a control comes from a composition, and a parameter takes only what the composition lists", () => {
@@ -52,7 +54,7 @@ test("a control comes from a composition, and a parameter takes only what the co
     ["a file upload", "FORMA-C011", /is 'file'/, onField('type="file"')],
     ["a type in capitals", "FORMA-C011", /is 'PASSWORD'/, onField('type="PASSWORD"')],
     ["a flag given a value", "FORMA-C011", /'required' on <form-field> is a flag/, page(replace('error="Enter your first name." required', 'error="Enter your first name." required="no"'))],
-    ["an autocomplete value not listed", "FORMA-C011", /'autocomplete' on <form-field>/, page(replace('autocomplete="given-name"', 'autocomplete="cc-number"'))],
+    ["an autocomplete value not listed", "FORMA-C011", /'autocomplete' on <form-field>/, page(replace('autocomplete="given-name"', 'autocomplete="impp"'))],
     ["a handler on a field", "FORMA-C003", /'onfocus' is not a parameter/, onField('onfocus="x()"')],
     ["a binding on a field", "FORMA-S003", /'data-event' may not be set/, onField('data-event="save"')],
     ["a field outside a section", "FORMA-S001", /<form-field> is not a composition/, page(replace("<form-actions>", '<form-field id="x" label="X" name="x" event="settings:email"></form-field><form-actions>'))],
@@ -92,7 +94,7 @@ test("Limen's view-contract check passes the compiled form, and its contract par
   const { parseViewContract, checkPage } = await import("@echelon-foundry/limen/dist/tooling/view-contract.js").catch(() => import(path.join(root, "node_modules/@echelon-foundry/limen/dist/tooling/view-contract.js")));
   const parsed = parseViewContract(JSON.parse(VIEW));
   assert.equal(parsed.ok, true, JSON.stringify(parsed.errors));
-  ["index", "saved"].forEach(name => {
+  ["index", "saved", "request"].forEach(name => {
     const html = readFileSync(path.join(root, `experiments/strict/form/out/${name}.html`), "utf8");
     assert.deepEqual(checkPage(`${name}.html`, html, parsed.contract), []);
   });
@@ -120,8 +122,8 @@ test("the family's contract holds the form's own regions: sections that open wit
     ["actions with no button", "FORMA-P062", /holds 0 <button>/, page(replace('<form-submit pending-from="saving" label="Save changes"></form-submit>', ""))],
     ["no section", "FORMA-P062", /0 'section' region/, page(text => text.slice(0, text.indexOf("<form-section ")) + actions + "</form-sectioned>")],
     ["a library whose section has no heading", "FORMA-P064", /'section' region has no heading/, library(replace('<h2 id="{id}">{heading}</h2>', '<p id="{id}">{heading}</p>'))],
-    ["a library that puts a stranger in the form", "FORMA-P063", /<p> is not a region of LAY-FORM-SECTIONED in the 'form' region/, library(replace('<slot content="components" allow="form-alert form-outcome form-section form-actions"></slot>', '<p>Note</p><slot content="components" allow="form-alert form-outcome form-section form-actions"></slot>'))],
-    ["three messages", "FORMA-P062", /3 'message' region/, page(text => text.replace(/(<form-alert [^>]*><\/form-alert>)/, "$1$1"))],
+    ["a library that puts a stranger in the form", "FORMA-P063", /<p> is not a region of LAY-FORM-SECTIONED in the 'form' region/, library(replace('<slot content="components" allow="form-alert form-summary form-outcome form-section form-actions"></slot>', '<p>Note</p><slot content="components" allow="form-alert form-summary form-outcome form-section form-actions"></slot>'))],
+    ["the same message twice", "FORMA-P050", /Two messages of this form show for 'refused'/, page(text => text.replace(/(<form-alert [^>]*><\/form-alert>)/, "$1$1"))],
     ["an outcome among the actions", "FORMA-S001", /<form-outcome> is not a composition/, page(replace("<form-actions>", '<form-actions><form-outcome when-from="saved" title="Saved" text-from="savedMessage"></form-outcome>'))],
     ["an alert after the sections", "FORMA-P062", /'message' region must come first/, page(text => { const alert = text.match(/<form-alert [^>]*><\/form-alert>/)[0]; return text.replace(alert, "").replace("<form-actions>", `${alert}<form-actions>`); })],
     ["a library with a second form", "FORMA-P062", /2 'form' region/, library(replace("</form>\n</div>", "</form><form></form>\n</div>"))]
@@ -169,4 +171,43 @@ test("a field's message belongs to the field: its words are authored, and a refu
   const html = readFileSync(path.join(compile(page(replace('error="Enter your first name."', 'error="&lt;b&gt;Enter&lt;/b&gt;"'))).dir, "out/index.html"), "utf8");
   assert.match(html, /id="first-name-error">.*?&lt;b&gt;Enter&lt;\/b&gt;<\/p>/);
   assert.doesNotMatch(html, /<b>Enter/);
+});
+
+test("a radio group, a text area, a checkbox group and a summary are written as Forma's components", () => {
+  const built = compile(request(same));
+  assert.equal(built.code, 0, built.text);
+  assert.equal(run(built.dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict").code, 0);
+  const html = readFileSync(path.join(built.dir, "out/index.html"), "utf8");
+  assert.match(html, /<fieldset class="forma-choice-group" role="radiogroup" id="topic" aria-labelledby="topic-legend" aria-describedby="topic-description topic-error topic-refused" data-bind-aria-invalid="topicRefused">/);
+  // An option is named by its label's words and described by its supporting text; one with none refers to none.
+  assert.match(html, /<input type="radio" id="topic-access" name="topic" data-event="request:topic" value="access" required aria-labelledby="topic-access-label" aria-describedby="topic-access-description">/);
+  assert.match(html, /<input type="radio" id="topic-fault" name="topic" data-event="request:topic" value="fault" aria-labelledby="topic-fault-label">/);
+  assert.match(html, /<textarea id="details" name="details" data-event="request:details" rows="6" required aria-describedby="details-description details-error details-refused" data-bind-aria-invalid="detailsRefused"><\/textarea>/);
+  // aria-invalid is not a state of a plain group, so the checkbox group carries its refusal in words alone.
+  assert.match(html, /<fieldset class="forma-choice-group" id="channel" aria-describedby="channel-description channel-refused">/);
+  assert.match(html, /<template data-if="detailsRefused"><li><a href="#details"><span data-text="detailsMessage"><\/span><\/a><\/li><\/template>/);
+  const { fields, groups } = { fields: [...html.matchAll(/id="([\w-]+)-refused"/g)].map(match => match[1]), groups: [...html.matchAll(/data-if="(\w+Refused)"/g)].map(match => match[1]) };
+  assert.deepEqual(fields.sort(), ["channel", "details", "topic"]);
+  assert.equal(groups.filter(key => key === "topicRefused").length, 2, "the summary and the field share one key");
+});
+
+test("the new fields take only what their compositions list, and a summary points only at what is on the page", () => {
+  const radio = '<form-radio id="topic-billing"';
+  assert.deepEqual(refused([
+    ["a radio among fields", "FORMA-S001", /<form-radio> is not a composition/, request(replace('<form-textarea id="details"', '<form-radio id="x" name="x" event="request:topic" value="x" label="X"></form-radio><form-textarea id="details"'))],
+    ["a checkbox among radios", "FORMA-S001", /<form-checkbox> is not a composition/, request(replace(radio, `<form-checkbox id="x" name="x" event="request:topic" label="X"></form-checkbox>${radio}`))],
+    ["a radio among checkboxes", "FORMA-S001", /<form-radio> is not a composition/, request(replace('<form-checkbox id="channel-phone"', '<form-radio id="x" name="x" event="request:topic" value="x" label="X"></form-radio><form-checkbox id="channel-phone"'))],
+    ["a radio with no event", "FORMA-C004", /<form-radio> needs 'event'/, request(replace(`${radio} event="request:topic"`, radio))],
+    ["a radio with no value", "FORMA-C004", /<form-radio> needs 'value'/, request(replace(' value="billing"', ""))],
+    ["a text area's rows not listed", "FORMA-C011", /'rows' on <form-textarea> is '900'/, request(replace('rows="6"', 'rows="900"'))],
+    ["a text area whose value starts with a line break", "FORMA-S001", /begins with a line break/, request(replace('rows="6"', 'rows="6" value="&#10;first"'))],
+    ["a message for the browser on a group it never checks", "FORMA-C003", /'error' is not a parameter of <form-checkbox-group>/, request(replace('<form-checkbox-group id="channel"', '<form-checkbox-group id="channel" error="Choose one."'))],
+    ["a summary that names no field on the page", "FORMA-P023", /'nowhere', which does not exist/, request(replace('for="details"', 'for="nowhere"'))],
+    ["a summary fed by an undeclared key", "FORMA-P034", /nobodyDeclared/, request(replace('for="details" when-from="detailsRefused"', 'for="details" when-from="nobodyDeclared"'))],
+    ["a summary item written by hand", "FORMA-S001", /<li> is not allowed/, request(replace('<form-summary-item for="details"', '<li>Details</li><form-summary-item for="details"'))],
+    ["a summary among the fields", "FORMA-S001", /<form-summary> is not a composition/, request(replace('<form-textarea id="details"', '<form-summary id="s" when-from="requestRefused" title="S"></form-summary><form-textarea id="details"'))]
+  ]), []);
+  // What a text area is given is words, never the end of the text area.
+  const html = readFileSync(path.join(compile(request(replace('rows="6"', 'rows="6" value="&lt;/textarea&gt;&lt;b&gt;x&lt;/b&gt; &amp;amp; y"'))).dir, "out/index.html"), "utf8");
+  assert.match(html, /<textarea [^>]*>&lt;\/textarea&gt;&lt;b&gt;x&lt;\/b&gt; &amp;amp; y<\/textarea>/);
 });

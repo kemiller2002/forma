@@ -10,5 +10,5 @@ repin({
   sheets: ["all.css", "brands/example-harbor.css"],
   view: "form.view.json",
   scripts: ["app/main.js"],
-  sources: ["source/index.forma", "source/saved.forma"]
+  sources: ["source/index.forma", "source/saved.forma", "source/request.forma", "source/visit.forma", "source/trip.forma", "source/archive.forma", "source/plot.forma"]
 });

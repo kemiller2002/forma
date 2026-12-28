@@ -1,0 +1,39 @@
+<form-sectioned lang="en-GB" title="Your details" event="step-1:submit" done-from="homeLet" summary="Step 1 of 6: Your details" required-note="You must answer the questions marked *." description="Apply to rent Flat 3, 28 Mariner Street, Portsea.">
+  <form-note slot="notice" text="You are applying for: Flat 3, 28 Mariner Street, Portsea, PO1 3XX. £1,150 a month. Available from 1 February 2027."></form-note>
+  <form-link slot="notice" label="Back" href="page.html"></form-link>
+  <form-confirmation slot="confirmation" id="home-let" heading="This home is no longer available" text-from="homeLetText">
+    <form-link label="See available homes" href="homes.html"></form-link>
+  </form-confirmation>
+  <form-summary id="step-1-problem" when-from="step1Problem" title="There is a problem">
+    <form-summary-item for="full-name" when-from="fullNameRefused" text-from="fullNameMessage"></form-summary-item>
+    <form-summary-item for="date-of-birth" when-from="dateOfBirthRefused" text-from="dateOfBirthMessage"></form-summary-item>
+    <form-summary-item for="email" when-from="emailRefused" text-from="emailMessage"></form-summary-item>
+    <form-summary-item for="mobile" when-from="mobileRefused" text-from="mobileMessage"></form-summary-item>
+    <form-summary-item for="contact-by-email" when-from="contactByRefused" text-from="contactByMessage"></form-summary-item>
+    <form-summary-item for="save-email" when-from="saveEmailRefused" text-from="saveEmailMessage"></form-summary-item>
+  </form-summary>
+  <form-section id="you" heading="About you">
+    <form-field id="full-name" label="Full name" name="full-name" event="step-1:full-name" size="medium" type="text" autocomplete="name" description="As it appears on your passport or driving licence" error-when="fullNameRefused" error-from="fullNameMessage" app-required></form-field>
+    <form-field id="date-of-birth" label="Date of birth" name="date-of-birth" event="step-1:date-of-birth" size="short" type="text" autocomplete="bday" description="For example, 27 3 1991" error-when="dateOfBirthRefused" error-from="dateOfBirthMessage" app-required></form-field>
+  </form-section>
+  <form-section id="contact" heading="How we can contact you">
+    <form-field id="email" label="Email address" name="email" event="step-1:email" size="medium" type="text" inputmode="email" autocomplete="email" error-when="emailRefused" error-from="emailMessage" app-required></form-field>
+    <form-field id="mobile" label="Mobile number" name="mobile" event="step-1:mobile" size="medium" type="text" inputmode="tel" autocomplete="tel" description="We may text you to arrange a call" error-when="mobileRefused" error-from="mobileMessage" app-required></form-field>
+    <form-checkbox-group id="contact-by" legend="How should we contact you? (choose at least one)" description="Select all that suit you" error-when="contactByRefused" error-from="contactByMessage">
+      <form-checkbox id="contact-by-email" label="Email" name="contact-by-email" event="step-1:contact-by-email" value="email"></form-checkbox>
+      <form-checkbox id="contact-by-phone" label="Phone call" name="contact-by-phone" event="step-1:contact-by-phone" value="phone"></form-checkbox>
+      <form-checkbox id="contact-by-text" label="Text message" name="contact-by-text" event="step-1:contact-by-text" value="text"></form-checkbox>
+    </form-checkbox-group>
+    <form-when when-from="saveNeedsEmail">
+      <form-note text="Tell us where to send the link to your saved application."></form-note>
+      <form-field id="save-email" label="Email address" name="save-email" event="step-1:save-email" size="medium" type="text" inputmode="email" autocomplete="email" error-when="saveEmailRefused" error-from="saveEmailMessage" app-required></form-field>
+      <form-button label="Email me a link" event="application:email-link"></form-button>
+    </form-when>
+  </form-section>
+  <form-actions>
+    <form-submit label="Save and continue" name="continue" pending-from="saving"></form-submit>
+    <form-save label="Save and finish later" event="application:save-for-later" pending-from="saving"></form-save>
+    <form-message when-from="saveFailed" announce="alert" tone="blocked" text="We could not save your answers. Check your connection and try again."></form-message>
+    <form-message when-from="savedForLater" announce="status" tone="ok" text="Your application is saved" text-from="savedText"></form-message>
+  </form-actions>
+</form-sectioned>

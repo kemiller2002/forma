@@ -7,6 +7,52 @@ published as GitHub release tarballs
 and to npm. Earlier releases are described in `docs/CONSUMING-FORMA.md` and
 `HANDOFF.md`.
 
+## 2.2.0
+
+What the Forma Studio editor and HelixNote pilots found missing (FCR-003, FCR-002). Additive: no class, attribute or token is removed or renamed.
+
+- **Side navigation (`forma-side-nav`).** A vertical list of destinations with groups, folding levels, counts and unavailable entries. The current destination has a bar and heavier text, not color alone.
+- **Toolbar (`forma-toolbar`)**: a wrapping row of commands with a title, named groups and separators. Native tab order.
+- **Item list (`forma-item-list`)**: rows that are full-width buttons or links, or are only read, with optional trailing controls and a second line of supporting text; `data-forma-arrange="grid"` makes an icon picker.
+- **A selected state for ordinary buttons.** A button with `aria-pressed="true"` or `aria-current` in `forma-actions`, a command group, a toolbar or an item list has a 3px border and a tint. **Changed look** for such buttons in `forma-actions` and command groups.
+- **`forma-secondary-text`**: supporting text on any element.
+- **Fixed: the workspace shell kept space for a part that is absent or hidden**, and stacked by the window's width, not its own.
+- **Fixed: a key-value row did not stack in a narrow column** that is not a layout region. It now stacks below 16rem anywhere.
+- **Diagram editing affordances**, off unless the figure has `data-forma-editing`: selection, connection source, dragging, resize and endpoint handles with a 44px target at any zoom, alignment guides and zoom. Forma paints them; the application owns the behavior (ADR-0004, addendum M3). Print never shows them. Also a node icon slot and a wire layer for each connector. Diagram contract 2.2.0.
+- **Diagram geometry and colors as attributes** (`data-forma-diagram-x` and the rest), for renderers that may not write inline styles. An inline custom property still wins.
+- **The page frame works without the marketing layer.** `.forma-container` is now in `components.css` too. Before, a page that loaded only `components.css` passed FORMA-P026 with a frame that no stylesheet defined.
+- **Workflow documents have a page frame**, so their content no longer touches the edge of the screen. **Exported markup changes:** the figure sits inside a `forma-container`.
+- **Fixed: exported workflows named Forma 0.4.0** as the release they need, whatever release made them, and `forma-workflow` 1.2.0. They now name the real ones. `@echelon-foundry/forma-workflow` is 2.1.0.
+- **The strict form library** takes radio groups, checkbox groups, text areas and a validation summary whose links go to the fields it names. The compiler is unchanged; `LAY-FORM-SECTIONED` admits a third message above the sections.
+- **The strict form library after an independent attack.** New: `form-consent`, `form-note`, `form-link`; time, month and date-time fields; `inputmode`; more `autocomplete` tokens; `dir`; a name for a submit button. **`form-sectioned` 3.0.0 requires `lang`.**
+- **Required controls can be marked**: `data-forma-required="marked"` on a `forma-form` draws an asterisk beside each required label. Screen readers are not told twice.
+- **Fixed: right-to-left pages.** The mark of a choice card covered its words, and the arrows of a select and of the folding site header menu pointed sideways.
+- **Fixed: a long word in a link button** (`a.forma-button` in `forma-actions` or `forma-cluster`) ran off a narrow screen.
+- **Side navigation folds** in a `forma-app-shell` narrower than 48rem: with `forma-side-nav__toggle`, where the application sets `aria-expanded`, or with `forma-side-nav__fold`, a `details` that needs no script. Its links may be buttons and its labels paragraphs. Elsewhere it always shows.
+- **`forma-preserved-text`** keeps the line breaks of a text, wraps it, and sets it in the reading font.
+- **Item lists**: `data-forma-rows="separated"` draws a line between rows, and `forma-item-list__body` holds a main line of text below the title. A status in the trailing part keeps its own height beside buttons.
+- **`forma-metric-card` works on buttons and links**, with pressed and current states.
+- **App shell**: `forma-app-shell__header-end` puts controls at the end of the bar, and `data-forma-fill="viewport"` fills the window when the shell is not directly in `body`.
+- **Smaller**: `data-forma-grow` lets an input take the rest of its row; `data-forma-arrange="grid"` sets a key-value list in columns; a `forma-turn` needs no visible speaker.
+- **A toolbar title keeps the size of its heading level**; one that is not a heading is 1.25rem.
+- **Fixed: page margins and button padding took the room of words** in a narrow column and with enlarged text. The page container's side margin is now at most 8% of its width, and a button's side padding at most 5% of the window's. Nothing changes at ordinary sizes.
+- **Strict form library 3.1.0**: conditional questions, repeated rows, choices from the application, totals, character counts, notices, live messages, side-by-side fields, field sizes, saving for later and a confirmation. Forms can ask for files, show stored answers, run in steps and put counts or names in titles. Files need Limen's files and transfer capabilities. Forms sit in a centered column with more space between questions. Known: a half-typed optional date still blocks sending, because Limen validates the whole form. The library is not qualified yet: see `experiments/FCR-004/REPORT.md`.
+- **New rules for strict forms**: FORMA-P056 reports files that never reach the application. FORMA-P057 refuses a field that the application overwrites while someone types.
+- **`find` and `describe`** need no `--registry` and cover the strict compositions.
+- **Documentation pages**: `forma-doc__nav-fold` folds the navigation on a phone, `data-forma-fit="document"` shows a whole page in `forma-frame`, and prose is accepted on `div`, `section` and `header`. 17 documented custom properties are now in the registry.
+- **Fixed:** a documentation page with no outline kept an empty third column; framed pages kept the browser's border; breadcrumbs shifted inside a site; an eyebrow stood too far from its heading.
+- **Fixed:** inside `forma-site`, component lists (grid, item list, timeline, pagination and others) keep their own indent, gaps and width. Plain lists are unchanged.
+- **Fixed:** in Firefox a click aimed at the radio or checkbox inside a choice card, as test tools and agents make, could miss it. The unseen control now has the size and place of its mark.
+- **Checker:** a policy's asset address is matched by the file it reaches, so one policy serves pages at any depth. A nested page whose address matches the policy's text but reaches another file now fails when a digest is pinned.
+- **Vertical tabs**: `aria-orientation="vertical"` on `forma-tabs__list`. The application still handles the arrow keys.
+- **A menu the application opens**: `forma-menu` without `popover`, inside `forma-menu__host`, is open while it is present and not `hidden`.
+- **`forma-print-only`**: content that is not on the screen and is the whole document on paper.
+- **Fixed:** notice text broke inside words at 200% text on a phone; header controls did not share their edges; the folded navigation button had no space after it. Known: in Firefox an open menu that opens upward keeps its old surface color when the theme changes.
+- **`img.forma-icon`** shows an icon from its file, for a page that chooses the icon while it runs.
+- **Fixed: a choice card's supporting text was read as part of the option's name.** The patterns now name each option by its label alone. A `--when-invalid` message now works inside a choice group. A link to a field keeps its label, or the group's question, in view.
+- **`forma-presentation check --known FILE`** holds a page that still has old findings to having no new ones. The list must match exactly and give a reason for each; it cannot excuse a pin or an approval. **`forma-presentation pin`** records the digests of the files a policy names after an upgrade.
+- **Checker.** New: FORMA-P029 refuses a radio group whose radios have different names, or none, since a browser then takes two answers; a name shared by two groups; and two radios marked as chosen. FORMA-P039 finds answers the engine cannot tell apart, P050 messages that can never be read, P051 summary links to the wrong field, and P052 questions that cannot be answered as asked. P039, P050 to P052, P054 and P055 are errors in a strict page and warnings elsewhere. FORMA-P053 refuses a control named after a form part Limen uses. FORMA-P054 finds a right-to-left language with no `dir`, and P055 a number field that asks for a code. FORMA-P028 also reads times, months and date-times. FORMA-P004 accepts every custom property a component's own rules read. It used to credit a property only to the class it is named after, so it refused `--forma-diagram-h` on Forma's own workflow output. FORMA-P021 accepts a bound `aria-label` on a form control, and asks for no label on a control that is both `aria-hidden` and out of the tab order. FORMA-P026 also warns when `<main>` has only a class that arranges its content, such as `forma-stack`: the content still touches the edge of the screen. FORMA-P012 accepts any flow container for the classes that only arrange content (stack, cluster, grid, container, surface).
+
 ## 2.1.1
 
 - `forma-presentation` reports when it cannot start (no `dotnet` on PATH) and exits 6. It used to exit 1 and print nothing, which a build script could not tell from findings in a page. Exit codes: 0 clean, 2 invalid arguments, 3 findings, 6 the tool did not run. Found by the Forma Studio pilot (FCR-003).

@@ -151,6 +151,19 @@ test("the package carries the presentation tool, its registry, the layout contra
   assert.equal(pkg.bin["forma-presentation"], "./tools/Presentation/cli.mjs");
   assert.equal(pkg.exports["./presentation/registry.json"], "./dist/presentation/registry.json");
   assert.equal(JSON.parse(fs.readFileSync("dist/presentation/registry.json", "utf8")).forma, pkg.version);
+  // What `find` and `describe` read when no registry is named.
+  assert.ok(Object.keys(JSON.parse(fs.readFileSync("dist/presentation/guide.json", "utf8"))).length > 0);
+  assert.ok(fs.existsSync("compositions/form-sectioned.forma"));
+});
+
+test("every file the strict profile's guide names is in the package, or is a link to the repository", () => {
+  const files = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { encoding: "utf8" }))[0].files.map(file => file.path);
+  const guide = fs.readFileSync("docs/STRICT-PROFILE.md", "utf8");
+  const named = [...guide.replace(/\[[^\]]*\]\(https:[^)]*\)/g, "").matchAll(/`((?:compositions|contracts|catalog|dist\/presentation|docs|examples|experiments|patterns|tests|tools)\/[^`\s*]+)`/g)].map(match => match[1]);
+  const linked = [...guide.matchAll(/github\.com\/kemiller2002\/forma\/blob\/main\/([^)]+)\)/g)].map(match => match[1]);
+  assert.ok(named.length > 5);
+  assert.deepEqual(named.filter(name => !files.some(file => file === name || file.startsWith(`${name.replace(/\/$/, "")}/`))), []);
+  assert.deepEqual(linked.filter(name => !fs.existsSync(name)), []);
 });
 
 test("package version is the newest documented release and its notes are final", () => {

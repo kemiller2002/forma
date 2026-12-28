@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application gaps</title>
+  <link rel="stylesheet" href="/dist/all.css">
+</head>
+<body>
+<div id="root">
+<div class="forma-app-shell" id="shell" data-forma-fill="viewport">
+  <header class="forma-app-shell__header">
+    <p><strong>Record</strong></p>
+    <div class="forma-app-shell__header-end" id="header-end"><button type="button">Dark theme</button><a class="forma-button" href="#account">Account</a></div>
+  </header>
+  <aside class="forma-app-shell__nav" aria-label="Primary">
+    <button type="button" class="forma-side-nav__toggle" id="toggle" aria-expanded="false" aria-controls="sections">Browse sections</button>
+    <nav class="forma-side-nav" id="sections" aria-label="Sections">
+      <div class="forma-side-nav__group">
+        <p class="forma-side-nav__label" id="group-label">Record</p>
+        <ul class="forma-side-nav__list" aria-labelledby="group-label">
+          <li><button type="button" class="forma-side-nav__link" aria-current="true">Overview</button></li>
+          <li><a class="forma-side-nav__link" href="#symptoms">Symptoms</a></li>
+        </ul>
+      </div>
+    </nav>
+    <details class="forma-side-nav__fold" id="fold"><summary>More</summary><nav class="forma-side-nav" id="more" aria-label="More"><ul class="forma-side-nav__list"><li><a class="forma-side-nav__link" href="#people">People</a></li></ul></nav></details>
+  </aside>
+  <main class="forma-app-shell__main">
+    <h1 id="plain-title">Overview</h1>
+    <header class="forma-toolbar"><h1 class="forma-toolbar__title" id="bar-title">Symptoms</h1><button type="button">Record</button></header>
+    <div class="forma-toolbar"><p class="forma-toolbar__title" id="bar-text">Notes</p><button type="button">Add</button></div>
+    <div class="forma-responsive-grid" id="cards">
+      <button type="button" class="forma-metric-card" id="card-on" aria-pressed="true"><span class="forma-metric-card__label">Open</span> <span class="forma-metric-card__value">12</span></button>
+      <button type="button" class="forma-metric-card" id="card-off" aria-pressed="false"><span class="forma-metric-card__label">Waiting for a clinician</span> <span class="forma-metric-card__value">3</span></button>
+      <a class="forma-metric-card" id="card-link" href="#closed"><span class="forma-metric-card__label">Closed</span> <span class="forma-metric-card__value">48</span> <span class="forma-metric-card__context">This month</span></a>
+      <article class="forma-metric-card" id="card-plain"><div class="forma-metric-card__label">Total</div><div class="forma-metric-card__value">63</div></article>
+    </div>
+    <ul class="forma-item-list" id="plain-list" role="list"><li><span class="forma-item-list__text">One</span></li><li><span class="forma-item-list__text">Two</span></li></ul>
+    <ul class="forma-item-list" id="records" data-forma-rows="separated" role="list" aria-label="Symptoms">
+      <li class="forma-item-list__row"><div class="forma-item-list__text"><h2 class="forma-item-list__title">Headache</h2><p class="forma-item-list__body">Worse in the morning</p><p class="forma-item-list__meta">Since 1 March</p></div><div class="forma-item-list__trailing"><span class="forma-badge" id="status">Approved</span><button type="button" id="correct">Correct</button><button type="button" id="remove">Remove</button></div></li>
+      <li class="forma-item-list__row"><div class="forma-item-list__text"><p class="forma-item-list__title">Nausea</p></div></li>
+    </ul>
+    <section class="forma-surface" id="surface"><ul class="forma-item-list" data-forma-rows="separated" role="list" aria-label="On a surface"><li><span class="forma-item-list__text">One</span></li><li><span class="forma-item-list__text">Two</span></li></ul></section>
+    <pre class="forma-preserved-text" id="preserved">SUMMARY
+
+Alex reports a moderate headache since 1 September, with light sensitivity, and one medication is recorded: ibuprofen 400 mg daily.
+  1. Averyveryveryveryveryveryveryveryveryveryveryveryveryveryverylongreference?</pre>
+    <div class="forma-cluster" id="grow-row"><input data-forma-grow type="text" aria-label="Message"><button type="button">Send</button></div>
+    <dl class="forma-key-value-list" id="counts" data-forma-arrange="grid"><div><dt>Symptoms</dt><dd>3</dd></div><div><dt>Medications</dt><dd>2</dd></div></dl>
+    <ol class="forma-conversation__turns">
+      <li class="forma-turn" id="turn-bare"><div class="forma-turn__content"><p>You: fatigue</p></div></li>
+      <li class="forma-turn" id="turn-named"><p class="forma-turn__speaker">Assistant</p><div class="forma-turn__content"><p>Noted.</p></div></li>
+    </ol>
+  </main>
+</div>
+</div>
+</body>
+</html>

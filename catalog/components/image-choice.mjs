@@ -31,25 +31,25 @@ export default {
   <fieldset class="forma-choice-group">
     <legend class="forma-choice-group__legend">Which charts should the dashboard include?</legend>
     <label class="forma-choice forma-choice--media">
-      <input type="checkbox" name="image-choice-chart-type-checkboxes" value="line" checked>
+      <input type="checkbox" name="image-choice-chart-type-checkboxes" value="line" checked aria-labelledby="image-choice-chart-type-checkboxes-line-label" aria-describedby="image-choice-chart-type-checkboxes-line-description">
       <span class="forma-choice__media">
         <svg viewBox="0 0 120 90" width="120" height="90" aria-hidden="true" focusable="false"><polyline points="10,70 40,45 65,55 110,20" fill="none" stroke="currentColor" stroke-width="4"/></svg>
       </span>
-      <span class="forma-choice__content"><strong>Line chart</strong><span>Change over time for one or two measures.</span></span>
+      <span class="forma-choice__content"><strong id="image-choice-chart-type-checkboxes-line-label">Line chart</strong><span id="image-choice-chart-type-checkboxes-line-description">Change over time for one or two measures.</span></span>
     </label>
     <label class="forma-choice forma-choice--media">
-      <input type="checkbox" name="image-choice-chart-type-checkboxes" value="bar" checked>
+      <input type="checkbox" name="image-choice-chart-type-checkboxes" value="bar" checked aria-labelledby="image-choice-chart-type-checkboxes-bar-label" aria-describedby="image-choice-chart-type-checkboxes-bar-description">
       <span class="forma-choice__media">
         <svg viewBox="0 0 120 90" width="120" height="90" aria-hidden="true" focusable="false"><rect x="15" y="40" width="18" height="40" fill="currentColor"/><rect x="45" y="20" width="18" height="60" fill="currentColor"/><rect x="75" y="50" width="18" height="30" fill="currentColor"/></svg>
       </span>
-      <span class="forma-choice__content"><strong>Bar chart</strong><span>Compare totals across categories.</span></span>
+      <span class="forma-choice__content"><strong id="image-choice-chart-type-checkboxes-bar-label">Bar chart</strong><span id="image-choice-chart-type-checkboxes-bar-description">Compare totals across categories.</span></span>
     </label>
     <label class="forma-choice forma-choice--media">
-      <input type="checkbox" name="image-choice-chart-type-checkboxes" value="table">
+      <input type="checkbox" name="image-choice-chart-type-checkboxes" value="table" aria-labelledby="image-choice-chart-type-checkboxes-table-label" aria-describedby="image-choice-chart-type-checkboxes-table-description">
       <span class="forma-choice__media">
         <svg viewBox="0 0 120 90" width="120" height="90" aria-hidden="true" focusable="false"><rect x="10" y="15" width="100" height="60" fill="none" stroke="currentColor" stroke-width="3"/><line x1="10" y1="35" x2="110" y2="35" stroke="currentColor" stroke-width="3"/><line x1="10" y1="55" x2="110" y2="55" stroke="currentColor" stroke-width="3"/><line x1="50" y1="15" x2="50" y2="75" stroke="currentColor" stroke-width="3"/></svg>
       </span>
-      <span class="forma-choice__content"><strong>Table</strong><span>Exact values with sorting.</span></span>
+      <span class="forma-choice__content"><strong id="image-choice-chart-type-checkboxes-table-label">Table</strong><span id="image-choice-chart-type-checkboxes-table-description">Exact values with sorting.</span></span>
     </label>
   </fieldset>
 </forma-image-choice>`
@@ -62,25 +62,25 @@ export default {
   <fieldset class="forma-choice-group">
     <legend class="forma-choice-group__legend">Workspace theme</legend>
     <label class="forma-choice forma-choice--media">
-      <input type="radio" name="image-choice-theme-preselected" value="light" checked>
+      <input type="radio" name="image-choice-theme-preselected" value="light" checked aria-labelledby="image-choice-theme-preselected-light-label" aria-describedby="image-choice-theme-preselected-light-description">
       <span class="forma-choice__media">
         <svg viewBox="0 0 120 90" width="120" height="90" aria-hidden="true" focusable="false"><rect x="8" y="8" width="104" height="74" fill="none" stroke="currentColor" stroke-width="3"/><rect x="8" y="8" width="30" height="74" fill="currentColor" opacity="0.2"/></svg>
       </span>
-      <span class="forma-choice__content"><strong>Light</strong><span>Current theme. Dark text on a pale surface.</span></span>
+      <span class="forma-choice__content"><strong id="image-choice-theme-preselected-light-label">Light</strong><span id="image-choice-theme-preselected-light-description">Current theme. Dark text on a pale surface.</span></span>
     </label>
     <label class="forma-choice forma-choice--media">
-      <input type="radio" name="image-choice-theme-preselected" value="dark">
+      <input type="radio" name="image-choice-theme-preselected" value="dark" aria-labelledby="image-choice-theme-preselected-dark-label" aria-describedby="image-choice-theme-preselected-dark-description">
       <span class="forma-choice__media">
         <svg viewBox="0 0 120 90" width="120" height="90" aria-hidden="true" focusable="false"><rect x="8" y="8" width="104" height="74" fill="currentColor"/></svg>
       </span>
-      <span class="forma-choice__content"><strong>Dark</strong><span>Pale text on a dark surface.</span></span>
+      <span class="forma-choice__content"><strong id="image-choice-theme-preselected-dark-label">Dark</strong><span id="image-choice-theme-preselected-dark-description">Pale text on a dark surface.</span></span>
     </label>
     <label class="forma-choice forma-choice--media">
-      <input type="radio" name="image-choice-theme-preselected" value="brand" disabled>
+      <input type="radio" name="image-choice-theme-preselected" value="brand" disabled aria-labelledby="image-choice-theme-preselected-brand-label" aria-describedby="image-choice-theme-preselected-brand-description">
       <span class="forma-choice__media">
         <svg viewBox="0 0 120 90" width="120" height="90" aria-hidden="true" focusable="false"><circle cx="60" cy="45" r="28" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/></svg>
       </span>
-      <span class="forma-choice__content"><strong>Organization brand</strong><span>Unavailable: your administrator has not published a brand yet.</span></span>
+      <span class="forma-choice__content"><strong id="image-choice-theme-preselected-brand-label">Organization brand</strong><span id="image-choice-theme-preselected-brand-description">Unavailable: your administrator has not published a brand yet.</span></span>
     </label>
   </fieldset>
 </forma-image-choice>`
@@ -102,18 +102,18 @@ export default {
   <fieldset class="forma-choice-group">
     <legend class="forma-choice-group__legend">Which layout is easiest to scan?</legend>
     <label class="forma-choice forma-choice--media">
-      <input type="radio" name="image-choice-mobile-stacked-media" value="list" required>
+      <input type="radio" name="image-choice-mobile-stacked-media" value="list" required aria-labelledby="image-choice-mobile-stacked-media-list-label" aria-describedby="image-choice-mobile-stacked-media-list-description">
       <span class="forma-choice__media">
         <svg viewBox="0 0 120 90" width="120" height="90" aria-hidden="true" focusable="false"><rect x="10" y="12" width="100" height="14" fill="currentColor"/><rect x="10" y="38" width="100" height="14" fill="currentColor"/><rect x="10" y="64" width="100" height="14" fill="currentColor"/></svg>
       </span>
-      <span class="forma-choice__content"><strong>List</strong><span>One item per row with the most detail.</span></span>
+      <span class="forma-choice__content"><strong id="image-choice-mobile-stacked-media-list-label">List</strong><span id="image-choice-mobile-stacked-media-list-description">One item per row with the most detail.</span></span>
     </label>
     <label class="forma-choice forma-choice--media">
-      <input type="radio" name="image-choice-mobile-stacked-media" value="grid">
+      <input type="radio" name="image-choice-mobile-stacked-media" value="grid" aria-labelledby="image-choice-mobile-stacked-media-grid-label" aria-describedby="image-choice-mobile-stacked-media-grid-description">
       <span class="forma-choice__media">
         <svg viewBox="0 0 120 90" width="120" height="90" aria-hidden="true" focusable="false"><rect x="10" y="10" width="45" height="32" fill="currentColor"/><rect x="65" y="10" width="45" height="32" fill="currentColor"/><rect x="10" y="50" width="45" height="32" fill="currentColor"/><rect x="65" y="50" width="45" height="32" fill="currentColor"/></svg>
       </span>
-      <span class="forma-choice__content"><strong>Grid</strong><span>Cards with a thumbnail and title.</span></span>
+      <span class="forma-choice__content"><strong id="image-choice-mobile-stacked-media-grid-label">Grid</strong><span id="image-choice-mobile-stacked-media-grid-description">Cards with a thumbnail and title.</span></span>
     </label>
   </fieldset>
 </forma-image-choice>`

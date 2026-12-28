@@ -1,0 +1,95 @@
+<form-sectioned lang="en-GB" title="Your income" event="step-3:submit" done-from="homeLet" summary="Step 3 of 6: Your income" required-note="You must answer the questions marked *." description="Apply to rent Flat 3, 28 Mariner Street, Portsea.">
+  <form-note slot="notice" text="You are applying for: Flat 3, 28 Mariner Street, Portsea, PO1 3XX. £1,150 a month. Available from 1 February 2027."></form-note>
+  <form-link slot="notice" label="Back" href="step-2.html"></form-link>
+  <form-confirmation slot="confirmation" id="home-let" heading="This home is no longer available" text-from="homeLetText">
+    <form-link label="See available homes" href="homes.html"></form-link>
+  </form-confirmation>
+  <form-summary id="step-3-problem" when-from="step3Problem" title="There is a problem">
+    <form-summary-item for="work-situation-employed" when-from="workSituationRefused" text-from="workSituationMessage"></form-summary-item>
+    <form-summary-item for="employer" when-from="employerRefused" text-from="employerMessage"></form-summary-item>
+    <form-summary-item for="job-title" when-from="jobTitleRefused" text-from="jobTitleMessage"></form-summary-item>
+    <form-summary-item for="contract-permanent" when-from="contractRefused" text-from="contractMessage"></form-summary-item>
+    <form-summary-item for="contract-end" when-from="contractEndRefused" text-from="contractEndMessage"></form-summary-item>
+    <form-summary-item for="salary" when-from="salaryRefused" text-from="salaryMessage"></form-summary-item>
+    <form-summary-item for="business" when-from="businessRefused" text-from="businessMessage"></form-summary-item>
+    <form-summary-item for="trading-time-under-1" when-from="tradingTimeRefused" text-from="tradingTimeMessage"></form-summary-item>
+    <form-summary-item for="profit" when-from="profitRefused" text-from="profitMessage"></form-summary-item>
+    <form-summary-item for="university" when-from="universityRefused" text-from="universityMessage"></form-summary-item>
+    <form-summary-item for="course-end" when-from="courseEndRefused" text-from="courseEndMessage"></form-summary-item>
+    <form-summary-item for="pension" when-from="pensionRefused" text-from="pensionMessage"></form-summary-item>
+    <form-summary-item for="other-income-yes" when-from="otherIncomeRefused" text-from="otherIncomeMessage"></form-summary-item>
+    <form-summary-item for="other-income-amount" when-from="otherIncomeAmountRefused" text-from="otherIncomeAmountMessage"></form-summary-item>
+    <form-summary-item for="other-income-source" when-from="otherIncomeSourceRefused" text-from="otherIncomeSourceMessage"></form-summary-item>
+    <form-summary-item for="guarantor-yes" when-from="guarantorRefused" text-from="guarantorMessage"></form-summary-item>
+    <form-summary-item for="guarantor-name" when-from="guarantorNameRefused" text-from="guarantorNameMessage"></form-summary-item>
+    <form-summary-item for="guarantor-email" when-from="guarantorEmailRefused" text-from="guarantorEmailMessage"></form-summary-item>
+    <form-summary-item for="guarantor-relationship" when-from="guarantorRelationshipRefused" text-from="guarantorRelationshipMessage"></form-summary-item>
+  </form-summary>
+  <form-section id="work" heading="Your work">
+    <form-radio-group id="work-situation" legend="What is your work situation?" error-when="workSituationRefused" error-from="workSituationMessage" app-required>
+      <form-radio id="work-situation-employed" label="Employed" name="work-situation" event="step-3:work-situation" value="employed"></form-radio>
+      <form-radio id="work-situation-self-employed" label="Self-employed" name="work-situation" event="step-3:work-situation" value="self-employed"></form-radio>
+      <form-radio id="work-situation-student" label="Student" name="work-situation" event="step-3:work-situation" value="student"></form-radio>
+      <form-radio id="work-situation-retired" label="Retired" name="work-situation" event="step-3:work-situation" value="retired"></form-radio>
+      <form-radio id="work-situation-not-working" label="Not working at the moment" name="work-situation" event="step-3:work-situation" value="not-working"></form-radio>
+    </form-radio-group>
+    <form-when when-from="isEmployed">
+      <form-field id="employer" label="Employer&#x27;s name" name="employer" event="step-3:employer" size="medium" type="text" autocomplete="organization" error-when="employerRefused" error-from="employerMessage" app-required></form-field>
+      <form-field id="job-title" label="Job title" name="job-title" event="step-3:job-title" size="medium" type="text" autocomplete="organization-title" error-when="jobTitleRefused" error-from="jobTitleMessage" app-required></form-field>
+      <form-radio-group id="contract" legend="Type of contract" error-when="contractRefused" error-from="contractMessage" app-required>
+        <form-radio id="contract-permanent" label="Permanent" name="contract" event="step-3:contract" value="permanent"></form-radio>
+        <form-radio id="contract-fixed" label="Fixed term" name="contract" event="step-3:contract" value="fixed"></form-radio>
+        <form-radio id="contract-casual" label="Zero hours or casual" name="contract" event="step-3:contract" value="casual"></form-radio>
+      </form-radio-group>
+      <form-when when-from="isFixedTerm">
+        <form-field id="contract-end" label="When does your contract end?" name="contract-end" event="step-3:contract-end" size="short" type="text" description="For example, 31 8 2027" error-when="contractEndRefused" error-from="contractEndMessage" app-required></form-field>
+      </form-when>
+      <form-field id="salary" label="Yearly salary before tax, in pounds (£)" name="salary" event="step-3:salary" size="short" type="text" inputmode="decimal" error-when="salaryRefused" error-from="salaryMessage" app-required></form-field>
+    </form-when>
+    <form-when when-from="isSelfEmployed">
+      <form-field id="business" label="What does your business do?" name="business" event="step-3:business" size="medium" type="text" error-when="businessRefused" error-from="businessMessage" app-required></form-field>
+      <form-radio-group id="trading-time" legend="How long have you been self-employed?" error-when="tradingTimeRefused" error-from="tradingTimeMessage" app-required>
+        <form-radio id="trading-time-under-1" label="Less than 1 year" name="trading-time" event="step-3:trading-time" value="under-1"></form-radio>
+        <form-radio id="trading-time-1-to-2" label="1 to 2 years" name="trading-time" event="step-3:trading-time" value="1-to-2"></form-radio>
+        <form-radio id="trading-time-over-2" label="More than 2 years" name="trading-time" event="step-3:trading-time" value="over-2"></form-radio>
+      </form-radio-group>
+      <form-field id="profit" label="Average yearly profit before tax, in pounds (£)" name="profit" event="step-3:profit" size="short" type="text" inputmode="decimal" description="Use your last tax return if you have one" error-when="profitRefused" error-from="profitMessage" app-required></form-field>
+    </form-when>
+    <form-when when-from="isStudent">
+      <form-field id="university" label="University or college" name="university" event="step-3:university" size="medium" type="text" error-when="universityRefused" error-from="universityMessage" app-required></form-field>
+      <form-field id="course-end" label="When does your course end?" name="course-end" event="step-3:course-end" size="short" type="text" description="Month and year, for example 6 2028" error-when="courseEndRefused" error-from="courseEndMessage" app-required></form-field>
+    </form-when>
+    <form-when when-from="isRetired">
+      <form-field id="pension" label="Yearly pension income before tax, in pounds (£)" name="pension" event="step-3:pension" size="short" type="text" inputmode="decimal" description="Include state and private pensions" error-when="pensionRefused" error-from="pensionMessage" app-required></form-field>
+    </form-when>
+  </form-section>
+  <form-section id="other" heading="Other income">
+    <form-radio-group id="other-income" legend="Do you have any other income?" description="For example benefits, maintenance or savings interest" error-when="otherIncomeRefused" error-from="otherIncomeMessage" app-required>
+      <form-radio id="other-income-yes" label="Yes" name="other-income" event="step-3:other-income" value="yes"></form-radio>
+      <form-radio id="other-income-no" label="No" name="other-income" event="step-3:other-income" value="no"></form-radio>
+    </form-radio-group>
+    <form-when when-from="hasOtherIncome">
+      <form-field id="other-income-amount" label="Other income each month, in pounds (£)" name="other-income-amount" event="step-3:other-income-amount" size="short" type="text" inputmode="decimal" error-when="otherIncomeAmountRefused" error-from="otherIncomeAmountMessage" app-required></form-field>
+      <form-field id="other-income-source" label="Where does it come from?" name="other-income-source" event="step-3:other-income-source" size="medium" type="text" error-when="otherIncomeSourceRefused" error-from="otherIncomeSourceMessage" app-required></form-field>
+    </form-when>
+    <form-when when-from="asksGuarantor">
+      <form-radio-group id="guarantor" legend="Do you have someone who could be your guarantor?" description="A guarantor agrees to pay the rent if you cannot. They must live in the UK." error-when="guarantorRefused" error-from="guarantorMessage" app-required>
+        <form-radio id="guarantor-yes" label="Yes" name="guarantor" event="step-3:guarantor" value="yes"></form-radio>
+        <form-radio id="guarantor-no" label="No" name="guarantor" event="step-3:guarantor" value="no"></form-radio>
+        <form-radio id="guarantor-not-sure" label="Not sure yet" name="guarantor" event="step-3:guarantor" value="not-sure"></form-radio>
+      </form-radio-group>
+      <form-when when-from="hasGuarantor">
+        <form-field id="guarantor-name" label="Guarantor&#x27;s full name" name="guarantor-name" event="step-3:guarantor-name" size="medium" type="text" error-when="guarantorNameRefused" error-from="guarantorNameMessage" app-required></form-field>
+        <form-field id="guarantor-email" label="Guarantor&#x27;s email address" name="guarantor-email" event="step-3:guarantor-email" size="medium" type="text" inputmode="email" error-when="guarantorEmailRefused" error-from="guarantorEmailMessage" app-required></form-field>
+        <form-field id="guarantor-relationship" label="Relationship to you" name="guarantor-relationship" event="step-3:guarantor-relationship" size="medium" type="text" error-when="guarantorRelationshipRefused" error-from="guarantorRelationshipMessage" app-required></form-field>
+      </form-when>
+      <form-message when-from="noGuarantor" announce="status" tone="ok" text="You can still apply. We may suggest other options, and will talk them through with you."></form-message>
+    </form-when>
+  </form-section>
+  <form-actions>
+    <form-submit label="Save and continue" name="continue" pending-from="saving"></form-submit>
+    <form-save label="Save and finish later" event="application:save-for-later" pending-from="saving"></form-save>
+    <form-message when-from="saveFailed" announce="alert" tone="blocked" text="We could not save your answers. Check your connection and try again."></form-message>
+    <form-message when-from="savedForLater" announce="status" tone="ok" text="Your application is saved" text-from="savedText"></form-message>
+  </form-actions>
+</form-sectioned>

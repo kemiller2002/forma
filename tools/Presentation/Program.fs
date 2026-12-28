@@ -23,7 +23,11 @@ let private pagesIn (root: string) : string list =
     |> List.ofArray
 
 let private checkFile (ctx: Context) (path: string) : Diagnostic list =
-    let ctx = { ctx with AssetRoot = ctx.AssetRoot |> Option.orElse (Path.GetDirectoryName(Path.GetFullPath path) |> Option.ofObj) }
+    let folder = Path.GetDirectoryName(Path.GetFullPath path) |> Option.ofObj
+    let root = ctx.AssetRoot |> Option.orElse folder |> Option.map (Path.GetFullPath >> Path.TrimEndingDirectorySeparator)
+    // A page outside the asset root says nothing about where its site will sit, so its addresses are read as written.
+    let below = Option.map2 (fun (root: string) (folder: string) -> Path.GetRelativePath(root, folder) |> slashed) root folder
+    let ctx = { ctx with AssetRoot = root; PageFolder = below |> Option.filter (fun path -> path <> ".." && not (path.StartsWith "../") && not (Path.IsPathRooted path)) }
     validate ctx (parse path (Files.readText path))
 
 /// A deploy directory: every HTML file is checked and every stylesheet must be named by the policy.
@@ -56,7 +60,23 @@ let private runCheck (args: Args) : int =
                 [ finding "FORMA-S007" Error (origin (args.Positional |> List.tryHead |> Option.defaultValue "")) "" Strict.profile "check validates authored HTML. It cannot establish the strict profile, whatever it finds."
                       "Compile the page from strict source with `compile`, then `verify --profile strict` the build manifest." ]
             else []
-        emit args (pins @ notStrict @ findings)
+        let all = pins @ notStrict @ findings
+        match one args "--known" with
+        | None -> emit args all
+        | Some list ->
+            let remaining, known = Known.apply list args.Positional all
+            let code = emit args remaining
+            eprintfn "%d known finding(s), listed with a reason in %s." known list
+            code
+
+let private runPin (args: Args) : int =
+    match args.Positional, one args "--registry" with
+    | [ policy ], Some registry ->
+        let changes = Pin.write (Registry.load registry) (one args "--asset-root") policy
+        changes |> List.iter (fun (name, before, after) -> printfn "%s: %s -> %s" name (if before = "" then "none" else before) after)
+        printfn "%s: %d digest(s) changed." policy changes.Length
+        0
+    | _ -> eprintfn "pin takes one policy and --registry."; 2
 
 let private assetElements (policy: Policy) (nodes: Node list) : Node list =
     let synthetic tag attrs = Element { Tag = tag; Attrs = attrs; Children = []; Origin = origin policy.Path }
@@ -420,6 +440,7 @@ let main argv =
           | "check" -> runCheck args
           | "compile" -> runCompile args
           | "verify" -> runVerify args
+          | "pin" -> runPin args
           | "probe" -> runProbe args
           | "describe" -> runDescribe args
           | "find" -> runFind args

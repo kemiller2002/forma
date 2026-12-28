@@ -160,7 +160,7 @@ export default {
       "forma-conversation__header": "Padded header with a bottom rule for kicker and heading.",
       "forma-conversation__turns": "The ordered list of turns, unstyled and gapless; turns are separated by their own rules.",
       "forma-turn": "One turn: a two-column grid of speaker label and content with a bottom rule.",
-      "forma-turn__speaker": "Visible speaker name in small mono uppercase. Required on every turn.",
+      "forma-turn__speaker": "Speaker name in small mono uppercase. Without a visible one the content takes the full row; then say who spoke in the text, or keep the name with [[visually-hidden]].",
       "forma-turn__content": "Flow content of the turn; any structured HTML, allowed to shrink.",
       "forma-turn__actions": "Wrapping row of application-supplied actions under the content; full-width buttons below 48rem.",
       "data-forma-speaker": "Presentation hook. `assistant` gives the turn the secondary surface background so application turns are distinguishable at a glance; it implies nothing about correctness or authority."

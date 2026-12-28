@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Add your photo</title>
+<link rel="stylesheet" href="all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1 tabindex="-1" data-focus-target="title">Add your photo</h1><p class="forma-secondary-text">Step 3 of 5: Your photo</p><p class="forma-secondary-text">Questions marked with an asterisk (*) must be answered.</p><div class="forma-stack forma-form-lead">
+<p>This photo will be printed on your pass. It should:</p>
+
+<ul class="forma-form-list">
+    
+<li>show your whole face, looking straight at the camera</li>
+
+    
+<li>have a plain, light background</li>
+
+    
+<li>have no hat or sunglasses, unless you wear a head covering for religious or medical reasons</li>
+
+  </ul>
+</div></header>
+
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="photo:continue">
+
+  
+  
+  
+<template data-if="hasProblems"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="problems" aria-labelledby="problems"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="problems">There is a problem</h2><ul class="forma-validation-summary__list">
+    
+<template data-if="photoRefused"><li><a href="#photo"><span data-text="photoError"></span></a></li></template>
+
+    
+<template data-if="recentRefused"><li><a href="#photo-recent"><span data-text="recentError"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  
+<section class="forma-stack" aria-labelledby="your-photo"><h2 id="your-photo">Your photo</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="photo">Photo of your face</label><span class="forma-field__description" id="photo-description">JPG or PNG, up to 10 MB. To change your photo, choose another one.</span><div class="forma-file-upload"><label class="forma-button forma-file-upload__choose">Take or choose a photo<input type="file" id="photo" accept="image/jpeg,image/png" data-files-input="photo" data-focus-target="photo" data-bind-value="photoClear" aria-required="true" aria-describedby="photo-description photo-refused" data-bind-aria-invalid="photoRefused"></label><ul class="forma-file-upload__queue" aria-label="Photo of your face"><template data-each="photos" data-key="id"><li><div><strong data-text="name"></strong><small data-text="size"></small><span class="forma-status-lozenge" data-bind-data-state="tone" data-text="state"></span><template data-if="sending"><progress max="100" data-bind-value="progress" data-bind-aria-label="name"></progress></template><template data-if="failed"><p class="forma-validation-message"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="error"></span></p></template></div><div class="forma-actions"><template data-if="canRetry"><button type="button" data-event="photo:retry">Try again<span class="forma-visually-hidden"> <span data-text="name"></span></span></button></template><button type="button" data-event="photo:remove">Remove photo<span class="forma-visually-hidden"> <span data-text="name"></span></span></button></div></li></template></ul></div><p class="forma-visually-hidden" role="status" data-text="photoStatus"></p><template data-if="photoRefused"><p class="forma-validation-message" id="photo-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="photoError"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="photo-recent" name="photoRecent" data-event="photo:recent" data-bind-checked="photoRecent" value="yes" aria-required="true" aria-labelledby="photo-recent-label" aria-describedby="photo-recent-refused" data-bind-aria-invalid="recentRefused"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="photo-recent-label">This is a photo of me, taken in the last 6 months</span></span></label><template data-if="recentRefused"><p class="forma-validation-message" id="photo-recent-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="recentError"></span></p></template></div>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+    
+<button type="submit" data-forma-variant="primary">Continue</button>
+
+    
+<a class="forma-button" href="step-2.html">Back</a>
+
+    
+<button type="button" data-event="photo:save" data-bind-disabled="saving">Save and finish later</button>
+
+    
+<template data-if="saved"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p><strong>Your application is saved</strong></p><p>Use the link in our email to continue within 14 days.</p><p data-text="savedText"></p></div></div></template>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>

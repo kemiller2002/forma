@@ -9,6 +9,27 @@ open System.Text.Json.Nodes
 
 type Asset = { Href: string; Sha256: string }
 
+/// Whether an address written in a page names the file a policy pins. Pages of one site sit at different depths and
+/// reach the same file by different relative addresses, so both are resolved: the page's from its own folder (its
+/// path below the site's root), the policy's from the root. Only a plain relative path is resolved, and one that
+/// climbs above the root names nothing. Anything a browser could read differently (a scheme, a leading or doubled
+/// slash, an escape, a query, a backslash, a space) must match letter for letter. From a page below the root an
+/// address that leads elsewhere is another file even when the letters match, unless the policy pins no contents.
+let namesPinned (folder: string option) (address: string) (pinned: Asset) : bool =
+    let plain (value: string) = value <> "" && value.[0] <> '/' && not (value.Contains "//") && value |> Seq.forall (fun c -> c > ' ' && c < '\127' && not ("\\%?#:".Contains c))
+    let step (path: string list option) (segment: string) =
+        match path, segment with
+        | None, _ | Some [], ".." -> None
+        | Some(_ :: above), ".." -> Some above
+        | Some path, ("" | ".") -> Some path
+        | Some path, name -> Some(name :: path)
+    let resolve (start: string) (value: string) = Array.append (start.Split '/') (value.Split '/') |> Array.fold step (Some [])
+    match folder with
+    | Some folder when plain address && plain pinned.Href && (pinned.Sha256 <> "" || address <> pinned.Href) ->
+        let file = resolve folder address
+        file.IsSome && file = resolve "" pinned.Href
+    | _ -> address = pinned.Href
+
 type Exception =
     { Class: string
       Rule: string

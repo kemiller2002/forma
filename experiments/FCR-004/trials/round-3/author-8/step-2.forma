@@ -1,0 +1,57 @@
+<form-sectioned lang="en-GB" title="Study or training" step="Step 2 of 5: Study or training" event="study:continue" required-note="Questions marked with an asterisk (*) must be answered.">
+  <form-summary id="problems" when-from="hasProblems" title="There is a problem">
+    <form-summary-item for="study" when-from="studyRefused" text-from="studyError"></form-summary-item>
+    <form-summary-item for="school-name" when-from="schoolNameRefused" text-from="schoolNameError"></form-summary-item>
+    <form-summary-item for="year-11" when-from="yearGroupRefused" text-from="yearGroupError"></form-summary-item>
+    <form-summary-item for="school-proof" when-from="schoolProofRefused" text-from="schoolProofError"></form-summary-item>
+    <form-summary-item for="college-name" when-from="collegeNameRefused" text-from="collegeNameError"></form-summary-item>
+    <form-summary-item for="course-end-month" when-from="courseEndMonthRefused" text-from="courseEndMonthError"></form-summary-item>
+    <form-summary-item for="course-end-year" when-from="courseEndYearRefused" text-from="courseEndYearError"></form-summary-item>
+    <form-summary-item for="college-proof" when-from="collegeProofRefused" text-from="collegeProofError"></form-summary-item>
+    <form-summary-item for="employer-name" when-from="employerNameRefused" text-from="employerNameError"></form-summary-item>
+    <form-summary-item for="training-provider" when-from="trainingProviderRefused" text-from="trainingProviderError"></form-summary-item>
+    <form-summary-item for="apprenticeship-end-month" when-from="apprenticeshipEndMonthRefused" text-from="apprenticeshipEndMonthError"></form-summary-item>
+    <form-summary-item for="apprenticeship-end-year" when-from="apprenticeshipEndYearRefused" text-from="apprenticeshipEndYearError"></form-summary-item>
+    <form-summary-item for="apprenticeship-proof" when-from="apprenticeshipProofRefused" text-from="apprenticeshipProofError"></form-summary-item>
+  </form-summary>
+  <form-section id="course" heading="Your course or apprenticeship">
+    <form-radio-list id="study" legend="What are you doing?" description="The questions that follow depend on your answer." name="study" event="study:kind" each="studyKinds" key="id" value-from="value" label-from="label" checked-from="chosen" app-required error-when="studyRefused" error-from="studyError"></form-radio-list>
+    <form-when when-from="confirmChange">
+      <form-message when-from="confirmChange" announce="alert" tone="attention" text="Changing this will remove the proof you added." action-label="Change and remove proof" action-event="study:change-confirm"></form-message>
+      <form-button label="Keep my answer" event="study:change-cancel"></form-button>
+    </form-when>
+    <form-when when-from="isSchool">
+      <form-field id="school-name" label="School name" name="schoolName" event="study:school-name" autocomplete="organization" app-required value-from="schoolName" error-when="schoolNameRefused" error-from="schoolNameError"></form-field>
+      <form-radio-group id="year-group" legend="Year group" app-required error-when="yearGroupRefused" error-from="yearGroupError">
+        <form-radio id="year-11" label="Year 11" name="yearGroup" event="study:year-group" value="11" checked-from="year11"></form-radio>
+        <form-radio id="year-12" label="Year 12" name="yearGroup" event="study:year-group" value="12" checked-from="year12"></form-radio>
+        <form-radio id="year-13" label="Year 13" name="yearGroup" event="study:year-group" value="13" checked-from="year13"></form-radio>
+      </form-radio-group>
+      <form-files id="school-proof" label="Proof that you attend this school" choose-label="Choose files" description="A letter from the school dated in the last 3 months. PDF, JPG or PNG, up to 10 MB each. You can add 2 files." accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple clear-from="schoolProofClear" off-from="schoolProofFull" each="schoolProofFiles" key="id" name-from="name" size-from="size" state-from="state" tone-from="tone" sending-when="sending" progress-from="progress" file-error-when="failed" file-error-from="error" retry-when="canRetry" retry-label="Try again" retry-event="study:school-proof-retry" remove-label="Remove" remove-event="study:school-proof-remove" status-from="schoolProofStatus" app-required error-when="schoolProofRefused" error-from="schoolProofError"></form-files>
+    </form-when>
+    <form-when when-from="isCollege">
+      <form-field id="college-name" label="College or university name" name="collegeName" event="study:college-name" autocomplete="organization" app-required value-from="collegeName" error-when="collegeNameRefused" error-from="collegeNameError"></form-field>
+      <form-pair>
+        <form-field id="course-end-month" label="Course end month" name="courseEndMonth" event="study:course-end-month" inputmode="numeric" size="short" description="For example, 6 2028. Your pass will last until then, or until you turn 26 if that is sooner." app-required value-from="courseEndMonth" error-when="courseEndMonthRefused" error-from="courseEndMonthError"></form-field>
+        <form-field id="course-end-year" label="Course end year" name="courseEndYear" event="study:course-end-year" inputmode="numeric" size="short" app-required value-from="courseEndYear" error-when="courseEndYearRefused" error-from="courseEndYearError"></form-field>
+      </form-pair>
+      <form-field id="student-id" label="Student ID number (optional)" name="studentId" event="study:student-id" value-from="studentId"></form-field>
+      <form-files id="college-proof" label="Proof of enrolment" choose-label="Choose files" description="An enrolment letter or a photo of your current student card. PDF, JPG or PNG, up to 10 MB each. You can add 2 files." accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple clear-from="collegeProofClear" off-from="collegeProofFull" each="collegeProofFiles" key="id" name-from="name" size-from="size" state-from="state" tone-from="tone" sending-when="sending" progress-from="progress" file-error-when="failed" file-error-from="error" retry-when="canRetry" retry-label="Try again" retry-event="study:college-proof-retry" remove-label="Remove" remove-event="study:college-proof-remove" status-from="collegeProofStatus" app-required error-when="collegeProofRefused" error-from="collegeProofError"></form-files>
+    </form-when>
+    <form-when when-from="isApprentice">
+      <form-field id="employer-name" label="Employer name" name="employerName" event="study:employer-name" autocomplete="organization" app-required value-from="employerName" error-when="employerNameRefused" error-from="employerNameError"></form-field>
+      <form-field id="training-provider" label="Training provider" name="trainingProvider" event="study:training-provider" app-required value-from="trainingProvider" error-when="trainingProviderRefused" error-from="trainingProviderError"></form-field>
+      <form-pair>
+        <form-field id="apprenticeship-end-month" label="Apprenticeship end month" name="apprenticeshipEndMonth" event="study:apprenticeship-end-month" inputmode="numeric" size="short" description="For example, 6 2028. Your pass will last until then, or until you turn 26 if that is sooner." app-required value-from="apprenticeshipEndMonth" error-when="apprenticeshipEndMonthRefused" error-from="apprenticeshipEndMonthError"></form-field>
+        <form-field id="apprenticeship-end-year" label="Apprenticeship end year" name="apprenticeshipEndYear" event="study:apprenticeship-end-year" inputmode="numeric" size="short" app-required value-from="apprenticeshipEndYear" error-when="apprenticeshipEndYearRefused" error-from="apprenticeshipEndYearError"></form-field>
+      </form-pair>
+      <form-files id="apprenticeship-proof" label="Proof of apprenticeship" choose-label="Choose files" description="Your apprenticeship agreement or a letter from your employer. PDF, JPG or PNG, up to 10 MB each. You can add 2 files." accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple clear-from="apprenticeshipProofClear" off-from="apprenticeshipProofFull" each="apprenticeshipProofFiles" key="id" name-from="name" size-from="size" state-from="state" tone-from="tone" sending-when="sending" progress-from="progress" file-error-when="failed" file-error-from="error" retry-when="canRetry" retry-label="Try again" retry-event="study:apprenticeship-proof-retry" remove-label="Remove" remove-event="study:apprenticeship-proof-remove" status-from="apprenticeshipProofStatus" app-required error-when="apprenticeshipProofRefused" error-from="apprenticeshipProofError"></form-files>
+    </form-when>
+  </form-section>
+  <form-actions>
+    <form-submit label="Continue"></form-submit>
+    <form-cancel label="Back" href="page.html"></form-cancel>
+    <form-save label="Save and finish later" event="study:save" pending-from="saving"></form-save>
+    <form-message when-from="saved" announce="status" tone="ok" title="Your application is saved" text="Use the link in our email to continue within 14 days." text-from="savedText"></form-message>
+  </form-actions>
+</form-sectioned>

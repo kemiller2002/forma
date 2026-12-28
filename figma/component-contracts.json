@@ -1061,6 +1061,16 @@
       }
     },
     {
+      "id": "side-nav",
+      "figmaName": "Forma / Side Navigation",
+      "source": "patterns/side-nav.html",
+      "codeConnect": {
+        "id": "Forma/side-nav",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
       "id": "navigation-shell",
       "figmaName": "Forma / Navigation Shell",
       "source": "patterns/navigation-shell.html",
@@ -1946,6 +1956,36 @@
       "source": "patterns/mode-banner.html",
       "codeConnect": {
         "id": "Forma/mode-banner",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
+      "id": "toolbar",
+      "figmaName": "Forma / Toolbar",
+      "source": "patterns/toolbar.html",
+      "codeConnect": {
+        "id": "Forma/toolbar",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
+      "id": "item-list",
+      "figmaName": "Forma / Item List",
+      "source": "patterns/item-list.html",
+      "codeConnect": {
+        "id": "Forma/item-list",
+        "nodeUrl": null,
+        "status": "requires-published-figma-component"
+      }
+    },
+    {
+      "id": "print-only",
+      "figmaName": "Forma / Print-only content",
+      "source": "patterns/print-only.html",
+      "codeConnect": {
+        "id": "Forma/print-only",
         "nodeUrl": null,
         "status": "requires-published-figma-component"
       }

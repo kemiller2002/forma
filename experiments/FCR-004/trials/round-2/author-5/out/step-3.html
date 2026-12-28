@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Apply to rent Flat 3, 28 Mariner Street, Portsea.">
+<title>Your income</title>
+<link rel="stylesheet" href="forma/all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1>Your income</h1><p>Step 3 of 6: Your income</p><p class="forma-secondary-text">You must answer the questions marked *.</p><div class="forma-stack forma-form-lead">
+<p>You are applying for: Flat 3, 28 Mariner Street, Portsea, PO1 3XX. £1,150 a month. Available from 1 February 2027.</p>
+
+<p><a class="forma-form-link" href="step-2.html">Back</a></p>
+</div></header>
+<template data-if="homeLet">
+<section class="forma-stack" id="home-let-region" tabindex="-1" data-focus-target="home-let" aria-labelledby="home-let"><div role="status"><h2 id="home-let">This home is no longer available</h2><p data-text="homeLetText"></p></div>
+    
+<p><a class="forma-form-link" href="homes.html">See available homes</a></p>
+
+  </section>
+</template>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="step-3:submit" data-bind-hidden="homeLet">
+
+  
+  
+  
+  
+<template data-if="step3Problem"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="step-3-problem" aria-labelledby="step-3-problem"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="step-3-problem">There is a problem</h2><ul class="forma-validation-summary__list">
+    
+<template data-if="workSituationRefused"><li><a href="#work-situation-employed"><span data-text="workSituationMessage"></span></a></li></template>
+
+    
+<template data-if="employerRefused"><li><a href="#employer"><span data-text="employerMessage"></span></a></li></template>
+
+    
+<template data-if="jobTitleRefused"><li><a href="#job-title"><span data-text="jobTitleMessage"></span></a></li></template>
+
+    
+<template data-if="contractRefused"><li><a href="#contract-permanent"><span data-text="contractMessage"></span></a></li></template>
+
+    
+<template data-if="contractEndRefused"><li><a href="#contract-end"><span data-text="contractEndMessage"></span></a></li></template>
+
+    
+<template data-if="salaryRefused"><li><a href="#salary"><span data-text="salaryMessage"></span></a></li></template>
+
+    
+<template data-if="businessRefused"><li><a href="#business"><span data-text="businessMessage"></span></a></li></template>
+
+    
+<template data-if="tradingTimeRefused"><li><a href="#trading-time-under-1"><span data-text="tradingTimeMessage"></span></a></li></template>
+
+    
+<template data-if="profitRefused"><li><a href="#profit"><span data-text="profitMessage"></span></a></li></template>
+
+    
+<template data-if="universityRefused"><li><a href="#university"><span data-text="universityMessage"></span></a></li></template>
+
+    
+<template data-if="courseEndRefused"><li><a href="#course-end"><span data-text="courseEndMessage"></span></a></li></template>
+
+    
+<template data-if="pensionRefused"><li><a href="#pension"><span data-text="pensionMessage"></span></a></li></template>
+
+    
+<template data-if="otherIncomeRefused"><li><a href="#other-income-yes"><span data-text="otherIncomeMessage"></span></a></li></template>
+
+    
+<template data-if="otherIncomeAmountRefused"><li><a href="#other-income-amount"><span data-text="otherIncomeAmountMessage"></span></a></li></template>
+
+    
+<template data-if="otherIncomeSourceRefused"><li><a href="#other-income-source"><span data-text="otherIncomeSourceMessage"></span></a></li></template>
+
+    
+<template data-if="guarantorRefused"><li><a href="#guarantor-yes"><span data-text="guarantorMessage"></span></a></li></template>
+
+    
+<template data-if="guarantorNameRefused"><li><a href="#guarantor-name"><span data-text="guarantorNameMessage"></span></a></li></template>
+
+    
+<template data-if="guarantorEmailRefused"><li><a href="#guarantor-email"><span data-text="guarantorEmailMessage"></span></a></li></template>
+
+    
+<template data-if="guarantorRelationshipRefused"><li><a href="#guarantor-relationship"><span data-text="guarantorRelationshipMessage"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  
+<section class="forma-stack" aria-labelledby="work"><h2 id="work">Your work</h2>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="work-situation" aria-required="true" aria-labelledby="work-situation-legend" aria-describedby="work-situation-refused" data-bind-aria-invalid="workSituationRefused"><legend class="forma-choice-group__legend" id="work-situation-legend">What is your work situation?</legend>
+      
+<label class="forma-choice"><input type="radio" id="work-situation-employed" name="work-situation" data-event="step-3:work-situation" value="employed" aria-labelledby="work-situation-employed-label"><span class="forma-choice__content"><strong id="work-situation-employed-label">Employed</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="work-situation-self-employed" name="work-situation" data-event="step-3:work-situation" value="self-employed" aria-labelledby="work-situation-self-employed-label"><span class="forma-choice__content"><strong id="work-situation-self-employed-label">Self-employed</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="work-situation-student" name="work-situation" data-event="step-3:work-situation" value="student" aria-labelledby="work-situation-student-label"><span class="forma-choice__content"><strong id="work-situation-student-label">Student</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="work-situation-retired" name="work-situation" data-event="step-3:work-situation" value="retired" aria-labelledby="work-situation-retired-label"><span class="forma-choice__content"><strong id="work-situation-retired-label">Retired</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="work-situation-not-working" name="work-situation" data-event="step-3:work-situation" value="not-working" aria-labelledby="work-situation-not-working-label"><span class="forma-choice__content"><strong id="work-situation-not-working-label">Not working at the moment</strong></span></label>
+
+    <template data-if="workSituationRefused"><p class="forma-validation-message" id="work-situation-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="workSituationMessage"></span></p></template></fieldset>
+
+    
+<template data-if="isEmployed"><div class="forma-stack">
+      
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="employer">Employer's name</label><input type="text" id="employer" name="employer" data-event="step-3:employer" autocomplete="organization" aria-required="true" aria-describedby="employer-refused" data-bind-aria-invalid="employerRefused"><template data-if="employerRefused"><p class="forma-validation-message" id="employer-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="employerMessage"></span></p></template></div>
+
+      
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="job-title">Job title</label><input type="text" id="job-title" name="job-title" data-event="step-3:job-title" autocomplete="organization-title" aria-required="true" aria-describedby="job-title-refused" data-bind-aria-invalid="jobTitleRefused"><template data-if="jobTitleRefused"><p class="forma-validation-message" id="job-title-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="jobTitleMessage"></span></p></template></div>
+
+      
+<fieldset class="forma-choice-group" role="radiogroup" id="contract" aria-required="true" aria-labelledby="contract-legend" aria-describedby="contract-refused" data-bind-aria-invalid="contractRefused"><legend class="forma-choice-group__legend" id="contract-legend">Type of contract</legend>
+        
+<label class="forma-choice"><input type="radio" id="contract-permanent" name="contract" data-event="step-3:contract" value="permanent" aria-labelledby="contract-permanent-label"><span class="forma-choice__content"><strong id="contract-permanent-label">Permanent</strong></span></label>
+
+        
+<label class="forma-choice"><input type="radio" id="contract-fixed" name="contract" data-event="step-3:contract" value="fixed" aria-labelledby="contract-fixed-label"><span class="forma-choice__content"><strong id="contract-fixed-label">Fixed term</strong></span></label>
+
+        
+<label class="forma-choice"><input type="radio" id="contract-casual" name="contract" data-event="step-3:contract" value="casual" aria-labelledby="contract-casual-label"><span class="forma-choice__content"><strong id="contract-casual-label">Zero hours or casual</strong></span></label>
+
+      <template data-if="contractRefused"><p class="forma-validation-message" id="contract-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="contractMessage"></span></p></template></fieldset>
+
+      
+<template data-if="isFixedTerm"><div class="forma-stack">
+        
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="contract-end">When does your contract end?</label><span class="forma-field__description" id="contract-end-description">For example, 31 8 2027</span><input type="text" id="contract-end" name="contract-end" data-event="step-3:contract-end" aria-required="true" aria-describedby="contract-end-description contract-end-refused" data-bind-aria-invalid="contractEndRefused"><template data-if="contractEndRefused"><p class="forma-validation-message" id="contract-end-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="contractEndMessage"></span></p></template></div>
+
+      </div></template>
+
+      
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="salary">Yearly salary before tax, in pounds (£)</label><input type="text" inputmode="decimal" id="salary" name="salary" data-event="step-3:salary" aria-required="true" aria-describedby="salary-refused" data-bind-aria-invalid="salaryRefused"><template data-if="salaryRefused"><p class="forma-validation-message" id="salary-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="salaryMessage"></span></p></template></div>
+
+    </div></template>
+
+    
+<template data-if="isSelfEmployed"><div class="forma-stack">
+      
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="business">What does your business do?</label><input type="text" id="business" name="business" data-event="step-3:business" aria-required="true" aria-describedby="business-refused" data-bind-aria-invalid="businessRefused"><template data-if="businessRefused"><p class="forma-validation-message" id="business-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="businessMessage"></span></p></template></div>
+
+      
+<fieldset class="forma-choice-group" role="radiogroup" id="trading-time" aria-required="true" aria-labelledby="trading-time-legend" aria-describedby="trading-time-refused" data-bind-aria-invalid="tradingTimeRefused"><legend class="forma-choice-group__legend" id="trading-time-legend">How long have you been self-employed?</legend>
+        
+<label class="forma-choice"><input type="radio" id="trading-time-under-1" name="trading-time" data-event="step-3:trading-time" value="under-1" aria-labelledby="trading-time-under-1-label"><span class="forma-choice__content"><strong id="trading-time-under-1-label">Less than 1 year</strong></span></label>
+
+        
+<label class="forma-choice"><input type="radio" id="trading-time-1-to-2" name="trading-time" data-event="step-3:trading-time" value="1-to-2" aria-labelledby="trading-time-1-to-2-label"><span class="forma-choice__content"><strong id="trading-time-1-to-2-label">1 to 2 years</strong></span></label>
+
+        
+<label class="forma-choice"><input type="radio" id="trading-time-over-2" name="trading-time" data-event="step-3:trading-time" value="over-2" aria-labelledby="trading-time-over-2-label"><span class="forma-choice__content"><strong id="trading-time-over-2-label">More than 2 years</strong></span></label>
+
+      <template data-if="tradingTimeRefused"><p class="forma-validation-message" id="trading-time-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="tradingTimeMessage"></span></p></template></fieldset>
+
+      
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="profit">Average yearly profit before tax, in pounds (£)</label><span class="forma-field__description" id="profit-description">Use your last tax return if you have one</span><input type="text" inputmode="decimal" id="profit" name="profit" data-event="step-3:profit" aria-required="true" aria-describedby="profit-description profit-refused" data-bind-aria-invalid="profitRefused"><template data-if="profitRefused"><p class="forma-validation-message" id="profit-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="profitMessage"></span></p></template></div>
+
+    </div></template>
+
+    
+<template data-if="isStudent"><div class="forma-stack">
+      
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="university">University or college</label><input type="text" id="university" name="university" data-event="step-3:university" aria-required="true" aria-describedby="university-refused" data-bind-aria-invalid="universityRefused"><template data-if="universityRefused"><p class="forma-validation-message" id="university-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="universityMessage"></span></p></template></div>
+
+      
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="course-end">When does your course end?</label><span class="forma-field__description" id="course-end-description">Month and year, for example 6 2028</span><input type="text" id="course-end" name="course-end" data-event="step-3:course-end" aria-required="true" aria-describedby="course-end-description course-end-refused" data-bind-aria-invalid="courseEndRefused"><template data-if="courseEndRefused"><p class="forma-validation-message" id="course-end-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="courseEndMessage"></span></p></template></div>
+
+    </div></template>
+
+    
+<template data-if="isRetired"><div class="forma-stack">
+      
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="pension">Yearly pension income before tax, in pounds (£)</label><span class="forma-field__description" id="pension-description">Include state and private pensions</span><input type="text" inputmode="decimal" id="pension" name="pension" data-event="step-3:pension" aria-required="true" aria-describedby="pension-description pension-refused" data-bind-aria-invalid="pensionRefused"><template data-if="pensionRefused"><p class="forma-validation-message" id="pension-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="pensionMessage"></span></p></template></div>
+
+    </div></template>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="other"><h2 id="other">Other income</h2>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="other-income" aria-required="true" aria-labelledby="other-income-legend" aria-describedby="other-income-description other-income-refused" data-bind-aria-invalid="otherIncomeRefused"><legend class="forma-choice-group__legend" id="other-income-legend">Do you have any other income?</legend><p class="forma-selection-guidance" id="other-income-description">For example benefits, maintenance or savings interest</p>
+      
+<label class="forma-choice"><input type="radio" id="other-income-yes" name="other-income" data-event="step-3:other-income" value="yes" aria-labelledby="other-income-yes-label"><span class="forma-choice__content"><strong id="other-income-yes-label">Yes</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="other-income-no" name="other-income" data-event="step-3:other-income" value="no" aria-labelledby="other-income-no-label"><span class="forma-choice__content"><strong id="other-income-no-label">No</strong></span></label>
+
+    <template data-if="otherIncomeRefused"><p class="forma-validation-message" id="other-income-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="otherIncomeMessage"></span></p></template></fieldset>
+
+    
+<template data-if="hasOtherIncome"><div class="forma-stack">
+      
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="other-income-amount">Other income each month, in pounds (£)</label><input type="text" inputmode="decimal" id="other-income-amount" name="other-income-amount" data-event="step-3:other-income-amount" aria-required="true" aria-describedby="other-income-amount-refused" data-bind-aria-invalid="otherIncomeAmountRefused"><template data-if="otherIncomeAmountRefused"><p class="forma-validation-message" id="other-income-amount-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="otherIncomeAmountMessage"></span></p></template></div>
+
+      
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="other-income-source">Where does it come from?</label><input type="text" id="other-income-source" name="other-income-source" data-event="step-3:other-income-source" aria-required="true" aria-describedby="other-income-source-refused" data-bind-aria-invalid="otherIncomeSourceRefused"><template data-if="otherIncomeSourceRefused"><p class="forma-validation-message" id="other-income-source-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="otherIncomeSourceMessage"></span></p></template></div>
+
+    </div></template>
+
+    
+<template data-if="asksGuarantor"><div class="forma-stack">
+      
+<fieldset class="forma-choice-group" role="radiogroup" id="guarantor" aria-required="true" aria-labelledby="guarantor-legend" aria-describedby="guarantor-description guarantor-refused" data-bind-aria-invalid="guarantorRefused"><legend class="forma-choice-group__legend" id="guarantor-legend">Do you have someone who could be your guarantor?</legend><p class="forma-selection-guidance" id="guarantor-description">A guarantor agrees to pay the rent if you cannot. They must live in the UK.</p>
+        
+<label class="forma-choice"><input type="radio" id="guarantor-yes" name="guarantor" data-event="step-3:guarantor" value="yes" aria-labelledby="guarantor-yes-label"><span class="forma-choice__content"><strong id="guarantor-yes-label">Yes</strong></span></label>
+
+        
+<label class="forma-choice"><input type="radio" id="guarantor-no" name="guarantor" data-event="step-3:guarantor" value="no" aria-labelledby="guarantor-no-label"><span class="forma-choice__content"><strong id="guarantor-no-label">No</strong></span></label>
+
+        
+<label class="forma-choice"><input type="radio" id="guarantor-not-sure" name="guarantor" data-event="step-3:guarantor" value="not-sure" aria-labelledby="guarantor-not-sure-label"><span class="forma-choice__content"><strong id="guarantor-not-sure-label">Not sure yet</strong></span></label>
+
+      <template data-if="guarantorRefused"><p class="forma-validation-message" id="guarantor-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="guarantorMessage"></span></p></template></fieldset>
+
+      
+<template data-if="hasGuarantor"><div class="forma-stack">
+        
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="guarantor-name">Guarantor's full name</label><input type="text" id="guarantor-name" name="guarantor-name" data-event="step-3:guarantor-name" aria-required="true" aria-describedby="guarantor-name-refused" data-bind-aria-invalid="guarantorNameRefused"><template data-if="guarantorNameRefused"><p class="forma-validation-message" id="guarantor-name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="guarantorNameMessage"></span></p></template></div>
+
+        
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="guarantor-email">Guarantor's email address</label><input type="text" inputmode="email" id="guarantor-email" name="guarantor-email" data-event="step-3:guarantor-email" aria-required="true" aria-describedby="guarantor-email-refused" data-bind-aria-invalid="guarantorEmailRefused"><template data-if="guarantorEmailRefused"><p class="forma-validation-message" id="guarantor-email-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="guarantorEmailMessage"></span></p></template></div>
+
+        
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="guarantor-relationship">Relationship to you</label><input type="text" id="guarantor-relationship" name="guarantor-relationship" data-event="step-3:guarantor-relationship" aria-required="true" aria-describedby="guarantor-relationship-refused" data-bind-aria-invalid="guarantorRelationshipRefused"><template data-if="guarantorRelationshipRefused"><p class="forma-validation-message" id="guarantor-relationship-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="guarantorRelationshipMessage"></span></p></template></div>
+
+      </div></template>
+
+      
+<template data-if="noGuarantor"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>You can still apply. We may suggest other options, and will talk them through with you.</p></div></div></template>
+
+    </div></template>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+    
+<button type="submit" name="continue" data-forma-variant="primary" data-bind-disabled="saving">Save and continue</button>
+
+    
+<button type="button" data-event="application:save-for-later" data-bind-disabled="saving">Save and finish later</button>
+
+    
+<template data-if="saveFailed"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>We could not save your answers. Check your connection and try again.</p></div></div></template>
+
+    
+<template data-if="savedForLater"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>Your application is saved</p><p data-text="savedText"></p></div></div></template>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>

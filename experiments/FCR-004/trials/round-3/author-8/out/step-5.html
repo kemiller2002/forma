@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Check your answers before you apply</title>
+<link rel="stylesheet" href="all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1 tabindex="-1" data-focus-target="title">Check your answers before you apply</h1><p class="forma-secondary-text">Step 5 of 5: Check your answers</p><p class="forma-secondary-text" data-bind-hidden="submitted">Questions marked with an asterisk (*) must be answered.</p></header>
+<template data-if="submitted">
+<section class="forma-stack" id="application-submitted-region" tabindex="-1" data-focus-target="application-submitted" aria-labelledby="application-submitted"><div role="status"><h2 id="application-submitted">Application submitted</h2><p data-text="submittedText"></p></div>
+    
+<dl class="forma-key-value-list">
+      
+<div><dt>Your reference</dt><dd data-text="reference"></dd></div>
+
+    </dl>
+
+    
+<h3>What happens next</h3>
+
+    
+<template data-if="toHome"><div class="forma-stack">
+      
+<p>We'll check your photo and proof within 5 working days. If everything is in order, your pass will be posted to your home address.</p>
+
+    </div></template>
+
+    
+<template data-if="toCentre"><div class="forma-stack">
+      
+<p>We'll check your photo and proof within 5 working days. If everything is in order, your pass will be ready to collect from the travel centre below. We'll email you when it arrives.</p>
+
+      
+<dl class="forma-key-value-list">
+      
+<div><dt>Travel centre</dt><dd data-text="travelCentreName"></dd></div>
+
+      </dl>
+
+    </div></template>
+
+  </section>
+</template>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="check:submit" data-bind-hidden="submitted">
+
+  
+  
+<template data-if="hasProblems"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="problems" aria-labelledby="problems"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="problems">There is a problem</h2><ul class="forma-validation-summary__list">
+    
+<template data-if="declarationRefused"><li><a href="#declaration"><span data-text="declarationError"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  
+<section class="forma-stack" aria-labelledby="about-you"><h2 id="about-you">About you</h2>
+
+    
+<dl class="forma-key-value-list">
+      
+<div><dt>First name</dt><dd data-text="firstName"></dd></div>
+
+      
+<div><dt>Last name</dt><dd data-text="lastName"></dd></div>
+
+      
+<div><dt>Date of birth</dt><dd data-text="birthDate"></dd></div>
+
+      
+<div><dt>Email address</dt><dd data-text="email"></dd></div>
+
+      
+<div><dt>Have you had a student travel pass before?</dt><dd data-text="hadPass"></dd></div>
+
+      
+<template data-if="hadPassYes"><div><dt>Previous pass number</dt><dd data-text="previousNumber"></dd></div></template>
+
+    </dl>
+
+    
+<p><a class="forma-form-link" href="page.html">Change About you</a></p>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="study-or-training"><h2 id="study-or-training">Study or training</h2>
+
+    
+<dl class="forma-key-value-list">
+      
+<div><dt>What are you doing?</dt><dd data-text="study"></dd></div>
+
+      
+<template data-if="isSchool"><div><dt>School name</dt><dd data-text="schoolName"></dd></div></template>
+
+      
+<template data-if="isSchool"><div><dt>Year group</dt><dd data-text="yearGroup"></dd></div></template>
+
+      
+<template data-if="isCollege"><div><dt>College or university name</dt><dd data-text="collegeName"></dd></div></template>
+
+      
+<template data-if="isCollege"><div><dt>Course end date</dt><dd data-text="courseEnd"></dd></div></template>
+
+      
+<template data-if="isCollege"><div><dt>Student ID number</dt><dd data-text="studentId"></dd></div></template>
+
+      
+<template data-if="isApprentice"><div><dt>Employer name</dt><dd data-text="employerName"></dd></div></template>
+
+      
+<template data-if="isApprentice"><div><dt>Training provider</dt><dd data-text="trainingProvider"></dd></div></template>
+
+      
+<template data-if="isApprentice"><div><dt>Apprenticeship end date</dt><dd data-text="apprenticeshipEnd"></dd></div></template>
+
+      
+<template data-if="isSchool"><div><dt>Proof that you attend this school</dt><dd data-text="proofNames"></dd></div></template>
+
+      
+<template data-if="isCollege"><div><dt>Proof of enrolment</dt><dd data-text="proofNames"></dd></div></template>
+
+      
+<template data-if="isApprentice"><div><dt>Proof of apprenticeship</dt><dd data-text="proofNames"></dd></div></template>
+
+    </dl>
+
+    
+<p><a class="forma-form-link" href="step-2.html">Change Study or training</a></p>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="your-photo"><h2 id="your-photo">Your photo</h2>
+
+    
+<dl class="forma-key-value-list">
+      
+<div><dt>Photo of your face</dt><dd data-text="photoName"></dd></div>
+
+      
+<div><dt>This is a photo of me, taken in the last 6 months</dt><dd data-text="photoRecent"></dd></div>
+
+    </dl>
+
+    
+<p><a class="forma-form-link" href="step-3.html">Change Your photo</a></p>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="delivery"><h2 id="delivery">Delivery</h2>
+
+    
+<dl class="forma-key-value-list">
+      
+<div><dt>Where should we send your pass?</dt><dd data-text="delivery"></dd></div>
+
+      
+<template data-if="toHome"><div><dt>Address line 1</dt><dd data-text="address1"></dd></div></template>
+
+      
+<template data-if="toHome"><div><dt>Address line 2</dt><dd data-text="address2"></dd></div></template>
+
+      
+<template data-if="toHome"><div><dt>Town or city</dt><dd data-text="town"></dd></div></template>
+
+      
+<template data-if="toHome"><div><dt>Postcode</dt><dd data-text="postcode"></dd></div></template>
+
+      
+<template data-if="toCentre"><div><dt>Travel centre</dt><dd data-text="travelCentreName"></dd></div></template>
+
+      
+<template data-if="under18"><div><dt>Parent or guardian's full name</dt><dd data-text="guardianName"></dd></div></template>
+
+      
+<template data-if="under18"><div><dt>Parent or guardian's phone number</dt><dd data-text="guardianPhone"></dd></div></template>
+
+    </dl>
+
+    
+<p><a class="forma-form-link" href="step-4.html">Change Delivery</a></p>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="declare"><h2 id="declare">Declaration</h2>
+
+    
+<div class="forma-field"><label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="declaration" name="declaration" data-event="check:declaration" data-bind-checked="declared" value="yes" aria-required="true" aria-labelledby="declaration-label" aria-describedby="declaration-refused" data-bind-aria-invalid="declarationRefused"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="declaration-label">The information I have given is correct. I understand my pass can be cancelled if it is not.</span></span></label><template data-if="declarationRefused"><p class="forma-validation-message" id="declaration-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="declarationError"></span></p></template></div>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+    
+<button type="submit" data-forma-variant="primary" data-bind-disabled="submitting" data-text="submitLabel">Submit application</button>
+
+    
+<a class="forma-button" href="step-4.html">Back</a>
+
+    
+<button type="button" data-event="check:save" data-bind-disabled="saving">Save and finish later</button>
+
+    
+<template data-if="saved"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p><strong>Your application is saved</strong></p><p>Use the link in our email to continue within 14 days.</p><p data-text="savedText"></p></div></div></template>
+
+    
+<template data-if="submitFailed"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>We could not submit your application. Your answers are saved. Try again in a few minutes.</p></div></div></template>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>

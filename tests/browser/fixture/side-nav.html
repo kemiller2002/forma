@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Side navigation</title>
+  <link rel="stylesheet" href="/dist/all.css">
+</head>
+<body>
+<div class="forma-container">
+  <h1>Side navigation</h1>
+  <div class="forma-responsive-grid">
+    <nav class="forma-side-nav" id="grouped" aria-label="Health record">
+      <div class="forma-side-nav__group">
+        <h2 class="forma-side-nav__label" id="g1">Record</h2>
+        <ul class="forma-side-nav__list" aria-labelledby="g1">
+          <li><a class="forma-side-nav__link" href="#overview" aria-current="page">Overview</a></li>
+          <li><a class="forma-side-nav__link" href="#topics">Results waiting for a clinician's review <span class="forma-side-nav__meta">1,204</span></a></li>
+          <li>
+            <details class="forma-side-nav__nested" open>
+              <summary>Reports</summary>
+              <ul class="forma-side-nav__list"><li><a class="forma-side-nav__link" href="#visit">Visit summary</a></li></ul>
+            </details>
+          </li>
+        </ul>
+      </div>
+      <div class="forma-side-nav__group">
+        <h2 class="forma-side-nav__label" id="g2">Planned</h2>
+        <ul class="forma-side-nav__list" aria-labelledby="g2">
+          <li><span class="forma-side-nav__unavailable">Care team <span class="forma-badge">Not available yet</span></span></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="forma-side-nav" id="buttons" aria-label="Editor surfaces">
+      <ul class="forma-side-nav__list">
+        <li><button type="button" class="forma-side-nav__link" aria-current="true">Flow diagram</button></li>
+        <li><button type="button" class="forma-side-nav__link" aria-current="false">Layout pages <span class="forma-side-nav__meta">3</span></button></li>
+        <li>
+          <details class="forma-side-nav__nested" id="folded">
+            <summary>Settings</summary>
+            <ul class="forma-side-nav__list"><li><a class="forma-side-nav__link" href="#billing" aria-current="page">Billing</a></li></ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+    <section class="forma-surface">
+      <nav class="forma-side-nav" id="surface" aria-label="Inside a surface">
+        <ul class="forma-side-nav__list">
+          <li><a class="forma-side-nav__link" href="#a" aria-current="page">Current on a surface</a></li>
+          <li><a class="forma-side-nav__link" href="#b">Other</a></li>
+          <li><span class="forma-side-nav__unavailable">Not yet</span></li>
+        </ul>
+      </nav>
+    </section>
+  </div>
+</div>
+</body>
+</html>

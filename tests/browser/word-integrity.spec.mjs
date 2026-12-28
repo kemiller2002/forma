@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
+import { sharesOf } from "./pattern-shares.mjs";
 
 // Word integrity (LRP-001): containment must not be bought by splitting words
 // that fit. A word that renders on two lines although its unbroken width fits
@@ -25,7 +26,9 @@ export const splitWordsThatFit = page => page.evaluate(() => {
     // item's width comes from its content's minimum, which is exactly what an
     // inherited overflow-wrap: anywhere shrinks, so its own width is not a fair
     // reference. Grid items keep their track's width, which authors size.
-    const sizedByParent = element => element.parentElement && /flex/.test(getComputedStyle(element.parentElement).display);
+    // So do a key-value row's label and value: its flex bases are the label and value track widths, not content.
+    const authoredColumn = element => element.matches(".forma-key-value-list > div > :is(dt, dd)");
+    const sizedByParent = element => element.parentElement && !authoredColumn(element) && /flex/.test(getComputedStyle(element.parentElement).display);
     let block = owner;
     while (block.parentElement && (getComputedStyle(block).display.startsWith("inline") || sizedByParent(block))) block = block.parentElement;
     const style = getComputedStyle(block);
@@ -53,16 +56,23 @@ export const splitWordsThatFit = page => page.evaluate(() => {
   return found;
 });
 
+const shares = sharesOf(patterns);
+
+test("the shares hold every canonical pattern once", () => {
+  expect(patterns.length).toBeGreaterThan(0);
+  expect(shares.flat()).toEqual(patterns);
+});
+
 for (const width of [320, 375]) {
-  test(`no canonical pattern splits a word that fits its box at ${width}px`, async ({ page }) => {
+  shares.forEach((share, index) => test(`no canonical pattern splits a word that fits its box at ${width}px (${index + 1}/${shares.length})`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    const failures = [];
-    for (const file of patterns) {
+    const failures = await share.reduce(async (before, file) => {
+      const found = await before;
       await page.setContent(documentFor(fs.readFileSync(path.join(root, "patterns", file), "utf8")));
-      failures.push(...(await splitWordsThatFit(page)).map(entry => `${file}: ${entry}`));
-    }
+      return [...found, ...(await splitWordsThatFit(page)).map(entry => `${file}: ${entry}`)];
+    }, Promise.resolve([]));
     expect(failures, failures.join("\n")).toEqual([]);
-  });
+  }));
 }
 
 test("the layout reliability fixtures split only words wider than their box", async ({ page }) => {

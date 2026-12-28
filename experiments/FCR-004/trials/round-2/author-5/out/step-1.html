@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Apply to rent Flat 3, 28 Mariner Street, Portsea.">
+<title>Your details</title>
+<link rel="stylesheet" href="forma/all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1>Your details</h1><p>Step 1 of 6: Your details</p><p class="forma-secondary-text">You must answer the questions marked *.</p><div class="forma-stack forma-form-lead">
+<p>You are applying for: Flat 3, 28 Mariner Street, Portsea, PO1 3XX. £1,150 a month. Available from 1 February 2027.</p>
+
+<p><a class="forma-form-link" href="page.html">Back</a></p>
+</div></header>
+<template data-if="homeLet">
+<section class="forma-stack" id="home-let-region" tabindex="-1" data-focus-target="home-let" aria-labelledby="home-let"><div role="status"><h2 id="home-let">This home is no longer available</h2><p data-text="homeLetText"></p></div>
+    
+<p><a class="forma-form-link" href="homes.html">See available homes</a></p>
+
+  </section>
+</template>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="step-1:submit" data-bind-hidden="homeLet">
+
+  
+  
+  
+  
+<template data-if="step1Problem"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="step-1-problem" aria-labelledby="step-1-problem"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="step-1-problem">There is a problem</h2><ul class="forma-validation-summary__list">
+    
+<template data-if="fullNameRefused"><li><a href="#full-name"><span data-text="fullNameMessage"></span></a></li></template>
+
+    
+<template data-if="dateOfBirthRefused"><li><a href="#date-of-birth"><span data-text="dateOfBirthMessage"></span></a></li></template>
+
+    
+<template data-if="emailRefused"><li><a href="#email"><span data-text="emailMessage"></span></a></li></template>
+
+    
+<template data-if="mobileRefused"><li><a href="#mobile"><span data-text="mobileMessage"></span></a></li></template>
+
+    
+<template data-if="contactByRefused"><li><a href="#contact-by-email"><span data-text="contactByMessage"></span></a></li></template>
+
+    
+<template data-if="saveEmailRefused"><li><a href="#save-email"><span data-text="saveEmailMessage"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  
+<section class="forma-stack" aria-labelledby="you"><h2 id="you">About you</h2>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="full-name">Full name</label><span class="forma-field__description" id="full-name-description">As it appears on your passport or driving licence</span><input type="text" id="full-name" name="full-name" data-event="step-1:full-name" autocomplete="name" aria-required="true" aria-describedby="full-name-description full-name-refused" data-bind-aria-invalid="fullNameRefused"><template data-if="fullNameRefused"><p class="forma-validation-message" id="full-name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="fullNameMessage"></span></p></template></div>
+
+    
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="date-of-birth">Date of birth</label><span class="forma-field__description" id="date-of-birth-description">For example, 27 3 1991</span><input type="text" id="date-of-birth" name="date-of-birth" data-event="step-1:date-of-birth" autocomplete="bday" aria-required="true" aria-describedby="date-of-birth-description date-of-birth-refused" data-bind-aria-invalid="dateOfBirthRefused"><template data-if="dateOfBirthRefused"><p class="forma-validation-message" id="date-of-birth-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="dateOfBirthMessage"></span></p></template></div>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="contact"><h2 id="contact">How we can contact you</h2>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="email">Email address</label><input type="text" inputmode="email" id="email" name="email" data-event="step-1:email" autocomplete="email" aria-required="true" aria-describedby="email-refused" data-bind-aria-invalid="emailRefused"><template data-if="emailRefused"><p class="forma-validation-message" id="email-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="emailMessage"></span></p></template></div>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="mobile">Mobile number</label><span class="forma-field__description" id="mobile-description">We may text you to arrange a call</span><input type="text" inputmode="tel" id="mobile" name="mobile" data-event="step-1:mobile" autocomplete="tel" aria-required="true" aria-describedby="mobile-description mobile-refused" data-bind-aria-invalid="mobileRefused"><template data-if="mobileRefused"><p class="forma-validation-message" id="mobile-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="mobileMessage"></span></p></template></div>
+
+    
+<fieldset class="forma-choice-group" id="contact-by" aria-describedby="contact-by-description contact-by-refused"><legend class="forma-choice-group__legend">How should we contact you? (choose at least one)</legend><p class="forma-selection-guidance" id="contact-by-description">Select all that suit you</p>
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="contact-by-email" name="contact-by-email" data-event="step-1:contact-by-email" value="email" aria-labelledby="contact-by-email-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="contact-by-email-label">Email</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="contact-by-phone" name="contact-by-phone" data-event="step-1:contact-by-phone" value="phone" aria-labelledby="contact-by-phone-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="contact-by-phone-label">Phone call</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="contact-by-text" name="contact-by-text" data-event="step-1:contact-by-text" value="text" aria-labelledby="contact-by-text-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="contact-by-text-label">Text message</span></span></label>
+
+    <template data-if="contactByRefused"><p class="forma-validation-message" id="contact-by-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="contactByMessage"></span></p></template></fieldset>
+
+    
+<template data-if="saveNeedsEmail"><div class="forma-stack">
+      
+<p>Tell us where to send the link to your saved application.</p>
+
+      
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="save-email">Email address</label><input type="text" inputmode="email" id="save-email" name="save-email" data-event="step-1:save-email" autocomplete="email" aria-required="true" aria-describedby="save-email-refused" data-bind-aria-invalid="saveEmailRefused"><template data-if="saveEmailRefused"><p class="forma-validation-message" id="save-email-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="saveEmailMessage"></span></p></template></div>
+
+      
+<div class="forma-actions"><button type="button" data-event="application:email-link">Email me a link</button></div>
+
+    </div></template>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+    
+<button type="submit" name="continue" data-forma-variant="primary" data-bind-disabled="saving">Save and continue</button>
+
+    
+<button type="button" data-event="application:save-for-later" data-bind-disabled="saving">Save and finish later</button>
+
+    
+<template data-if="saveFailed"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>We could not save your answers. Check your connection and try again.</p></div></div></template>
+
+    
+<template data-if="savedForLater"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>Your application is saved</p><p data-text="savedText"></p></div></div></template>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>

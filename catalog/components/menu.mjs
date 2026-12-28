@@ -64,6 +64,25 @@ export default {
 </forma-menu>`
     },
     {
+      id: "opened-by-the-application",
+      interaction: { kind: "static", reasons: ["application-behavior"] },
+      title: "Opened by the application",
+      description: "The menu has no `popover`, because the application holds the open state. It adds the menu, or takes `hidden` off it, and sets `aria-expanded` on the button. `forma-menu__host` ties the two together, so the menu opens under its button and flips at the edge of the window. Shown open. The application also closes it: on Escape, on a press outside and after a command.",
+      html: `<forma-menu class="forma-component-tag">
+  <div style="min-block-size: 11rem;">
+    <div class="forma-menu__host">
+      <button type="button" aria-expanded="true" aria-controls="menu-application-owned">Account</button>
+      <div class="forma-menu" id="menu-application-owned">
+        <ul class="forma-menu__list" aria-label="Account">
+          <li><button type="button">Switch person</button></li>
+          <li><button type="button">Sign out</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</forma-menu>`
+    },
+    {
       id: "unavailable-and-long-labels",
       interaction: {
         kind: "live",
@@ -129,7 +148,8 @@ export default {
   ],
   api: {
     attributes: [
-      { name: "popover", on: ".forma-menu", values: "auto (empty) | manual", default: "auto", description: "Makes the menu a popover. Keep auto so outside click and Escape close it." },
+      { name: "popover", on: ".forma-menu", values: "auto (empty) | manual | absent", default: "auto", description: "Makes the menu a popover. Keep auto so outside click and Escape close it. Leave it out only when the application holds the open state; the menu is then open whenever it is in the page and not `hidden`." },
+      { name: "aria-expanded", on: "trigger button, with no popover", values: "true | false", default: "—", description: "Set by the application with the menu. The browser sets it for a popover." },
       { name: "popovertarget", on: "trigger button", values: "id of the menu", default: "—", description: "Connects the trigger to the menu; toggles it." },
       { name: "aria-label", on: ".forma-menu__list", values: "string", default: "—", description: "Optional name for the list, usually the trigger's label." },
       { name: "disabled", on: "item button", values: "boolean", default: "absent", description: "Native disabled command: skipped by Tab and not activatable. No additional styling is applied." },
@@ -137,6 +157,7 @@ export default {
     ],
     hooks: {
       "forma-menu": "The popover surface for an action list: shares the [[popover]] surface, entry/exit transition and viewport bounds, with a 14rem minimum width and tighter 0.4rem padding.",
+      "forma-menu__host": "Wraps the button and a menu with no `popover`, so the menu opens under the button.",
       "forma-menu__list": "Unstyled list (no markers or padding) in a grid with a small gap. Its buttons and links become full-width, 44px, borderless, start-aligned rows with a secondary-surface hover.",
       "data-forma-motion-weight": "Presentation-only perceived mass: light (default for menus), standard or heavy."
     },
@@ -167,6 +188,7 @@ export default {
     ],
     consumer: [
       "Label the trigger with what the menu is for, including the object for repeated menus.",
+      "With no `popover`, close the menu on Escape and on a press outside it, and return focus to the button.",
       "Do not add `role=\"menu\"`/`menuitem` unless you also implement the full ARIA menu keyboard model in Limen/application code.",
       "Close the menu after a command runs if that is the expected behavior (for example by hiding the popover in application code).",
       "Explain unavailable items in their labels, and confirm destructive actions with a [[dialog]].",

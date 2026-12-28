@@ -33,6 +33,16 @@ for (const file of documents) {
   });
 }
 
+for (const width of [320, 1440]) {
+  test(`at ${width}px a document's content stays off the edge of the screen`, async ({ page }) => {
+    await open(page, "static-export.document.html", width);
+    const figure = await page.locator("figure.forma-diagram").boundingBox();
+    expect(figure.x).toBeGreaterThanOrEqual(16);
+    expect(figure.y).toBeGreaterThanOrEqual(16);
+    expect(figure.x + figure.width).toBeLessThanOrEqual(width - 16);
+  });
+}
+
 test("static export has no script and every connector has a relationship sentence", async ({ page }) => {
   await open(page, "swimlanes.document.html");
   expect(await page.locator("script").count()).toBe(0);

@@ -2,10 +2,10 @@ export default {
   name: "Container",
   category: "layout",
   behavior: "Native CSS",
-  summary: "Marketing-layer width container (narrow, default, wide, max) with a breakout escape for full-bleed media.",
+  summary: "Page frame and width container (narrow, default, wide, max) with a breakout escape for full-bleed media.",
   owns: ["forma-container","forma-breakout"],
   purpose: {
-    description: "A container centers a region and caps its width at one of four token-defined sizes: narrow (45rem) for reading, standard (64rem, the default) for mixed content, wide (75rem) for grids, and max (90rem) for the full page frame. The page background and any tonal band stay full width while the content inside lines up on a shared set of widths. `forma-breakout` is the companion for regions that should use the full available width, such as a wide figure or table placed between narrow text containers. Both are marketing-layer primitives whose widths come from the site's layout role tokens, so place them inside `.forma-site`.",
+    description: "A container centers a region and caps its width at one of four token-defined sizes: narrow (45rem) for reading, standard (64rem, the default) for mixed content, wide (75rem) for grids, and max (90rem) for the full page frame. The page background and any tonal band stay full width while the content inside lines up on a shared set of widths. `forma-breakout` is the companion for regions that should use the full available width, such as a wide figure or table placed between narrow text containers. The container is in both `components.css` and the marketing layer, so an application page or an exported document can use it as its page frame: directly under a plain `<main>` it also supplies the gutter that keeps content off the edge of the screen. `forma-breakout` belongs to the marketing layer.",
     useWhen: [
       "Regions of a site page should align to a small set of consistent content widths.",
       "Reading content (legal text, articles, forms) should stay narrow while the page background runs edge to edge.",
@@ -14,11 +14,11 @@ export default {
     avoidWhen: [
       "You only need to cap line length of text inside a panel: use [[measure]].",
       "The content is long-form article text: use [[prose]], which includes the reading measure and rhythm.",
-      "You are laying out an application view: containers are a site-page tool; use the application's shell such as [[workspace-shell]]."
+      "You are laying out an application view with its own header, navigation or panels: use the application's shell such as [[workspace-shell]]."
     ],
     characteristics: [
       "Width is `min(100%, var(--forma-container-width))`, centered with automatic inline margins.",
-      "The container adds no padding; the page gutter comes from `.forma-site__main` in the [[marketing-shell]].",
+      "The container adds no padding. Directly under `<body>` or a plain `<main>` it keeps a gutter; inside [[marketing-shell]] or [[workspace-shell]] that frame supplies it.",
       "`forma-breakout` widens only relative to its own parent: use it as a sibling of containers, not inside one."
     ]
   },

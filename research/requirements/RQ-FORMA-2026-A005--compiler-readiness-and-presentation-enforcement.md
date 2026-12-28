@@ -6,7 +6,7 @@ version: 0.4.0
 owners:
   - design-system
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-28
 related_documents:
   - research/requirements/RQ-FORMA-2026-A001--design-by-construction.md
   - research/experiments/EX-FORMA-2026-0005--fcr-001-three-arm-presentation-enforcement.md
@@ -75,6 +75,13 @@ only, no rewriter), R37 (HelixNote sign-in states rendered by the Limen kernel w
 required states are met by hand, not enforced). Not started: the remaining requirements, including
 R35, R36 and R39. Evidence and limits are in `experiments/FCR-001/REPORT.md`,
 `experiments/FCR-001/DECISIONS.md` and `experiments/FCR-002/REPORT.md`.
+
+**Corrected on 2026-12-28.** The current status of all 132 requirements, with the evidence for each, is
+`experiments/READINESS-AUDIT-2026-12-28.md`: 14 met, 74 partly met, 39 open, 5 outside the reduced scope as
+the auditor reads `DF-FORMA-2026-0007`. Of the list above, R15, R38, R42, R43 and R44 are only partly met:
+markup written while a page runs is invisible to the tool, the tool has grown since its size was measured,
+some screenshots were not kept, and token count and round trip were never compared. The next paragraph
+describes 2026-12-21; five breadth rounds have been run since (`experiments/breadth`).
 
 FCR-R47 to FCR-R50 were added by the owner on 2026-12-21 (`INPUT-4a419c7372f52526`) and are preserved
 verbatim below. None is addressed yet. Coverage so far is two archetypes in part: marketing/landing

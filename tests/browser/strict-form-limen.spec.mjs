@@ -1,11 +1,13 @@
 // The strict form, run. The page compiled from compositions/form-sectioned.forma is loaded as built, with the
 // real Limen kernel (the installed package) and the fixture's test engine. Nothing here is simulated: what the
 // engine receives is what the kernel sent, and what the page shows is what the engine projected.
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const url = "/experiments/strict/form/out/index.html";
-const ready = async page => {
-  await page.goto(url, { waitUntil: "load" });
+const requestUrl = "/experiments/strict/form/out/request.html";
+const ready = async (page, address = url) => {
+  await page.goto(address, { waitUntil: "load" });
   await expect.poll(() => page.evaluate(() => globalThis.formaFixture?.ready ?? globalThis.formaFixture?.error)).toBe(true);
 };
 const crossed = page => page.evaluate(() => globalThis.formaFixture.crossed.map(({ event }) => [event.name, event.checked ?? event.value ?? null]));
@@ -118,3 +120,75 @@ test("a select's message is shown once a submit finds the select invalid, and hi
   await select.blur();
   await expect(message).toBeHidden();
 });
+
+test("a radio, a text area and a group of checkboxes each reach the engine as what they are", async ({ page }) => {
+  await ready(page, requestUrl);
+  await page.getByRole("radio", { name: "Billing", exact: true }).check();
+  await page.getByRole("radio", { name: "Access", exact: true }).check();
+  await expect(page.getByRole("radio", { name: "Billing", exact: true })).not.toBeChecked();
+  await page.getByLabel("What happened", { exact: true }).fill("I signed in.\nNothing came up.");
+  await page.getByLabel("Since when", { exact: true }).fill("2026-12-01");
+  await page.getByRole("checkbox", { name: "Telephone", exact: true }).check();
+  await page.getByRole("button", { name: "Send request" }).click();
+  await expect(page.getByRole("status")).toContainText("Your request was sent.");
+  const state = await lastState(page);
+  expect(state.fields).toEqual({ "request:topic": "access", "request:details": "I signed in.\nNothing came up.", "request:since": "2026-12-01", "request:channel-phone": true });
+  expect(state.saves).toBe(1);
+});
+
+test("a group's own message is hidden until a submit finds no choice made, and hidden again once one is", async ({ page }) => {
+  await ready(page, requestUrl);
+  const message = page.locator("#topic-error");
+  await expect(message).toBeHidden();
+  await page.getByRole("button", { name: "Send request" }).click();
+  await expect(message).toBeVisible();
+  await expect(page.getByRole("radiogroup", { name: "What is it about?", exact: true })).toHaveAccessibleDescription(/Choose what your request is about\./);
+  await expect(page.locator("#details-error")).toBeVisible();
+  await page.getByRole("radio", { name: "Billing", exact: true }).check();
+  await expect(message).toBeHidden();
+  expect((await crossed(page)).filter(([name]) => name === "request:send")).toEqual([]);
+});
+
+for (const scheme of ["light", "dark"]) {
+  test(`in ${scheme}, the summary names the refused fields and no others, and each link puts focus on its field`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+    await ready(page, requestUrl);
+    await expect(page.getByRole("alert")).toHaveCount(0);
+    // Limen asks the browser's own check first, whatever the form says, so a required field never reaches the
+    // engine empty. Lift `required` so that the engine is the one that refuses.
+    await page.locator("[required]").evaluateAll(controls => controls.forEach(control => { control.required = false; }));
+    await page.getByLabel("What happened", { exact: true }).fill("Broken");
+    await page.getByRole("button", { name: "Send request" }).click();
+    const summary = page.getByRole("alert", { name: "Some answers need your attention" });
+    await expect(summary).toBeVisible();
+    await expect(summary.getByRole("link")).toHaveText(["Choose what your request is about.", "Say what happened in at least ten characters.", "Choose at least one way for us to answer."]);
+    // Each field says the same thing beside itself, and the groups and the text area are described by it.
+    await expect(page.locator("#details-refused")).toHaveText(/at least ten characters/);
+    await expect(page.locator("#topic")).toHaveAttribute("aria-invalid", "true");
+    await expect(page.locator("#channel")).toHaveAccessibleDescription(/Choose at least one way for us to answer\./);
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(violations.map(violation => `${violation.id}: ${violation.nodes.map(node => node.target).join(" ")}`)).toEqual([]);
+    for (const [words, id] of [["Say what happened", "details"], ["Choose what your request", "topic-access"], ["Choose at least one way", "channel-email"]]) {
+      await summary.getByRole("link", { name: words }).click();
+      await expect(page.locator(`#${id}`)).toBeFocused();
+      // What names it is in view too: the label above a field, the question above a group's first choice.
+      const view = await page.locator(`#${id}`).evaluate(control => {
+        const named = (control.closest("fieldset")?.querySelector("legend") ?? control.labels[0]).getBoundingClientRect();
+        return { named: named.top, control: control.getBoundingClientRect().bottom, height: innerHeight };
+      });
+      expect(view.named, `what names ${id} is in view`).toBeGreaterThanOrEqual(0);
+      expect(view.control).toBeLessThanOrEqual(view.height);
+    }
+    // One field put right leaves the summary on the next submit; the others stay.
+    await page.getByRole("radio", { name: "Access", exact: true }).check();
+    await page.getByRole("button", { name: "Send request" }).click();
+    await expect(summary.getByRole("link")).toHaveCount(2);
+    await expect(page.locator("#topic-refused")).toHaveCount(0);
+    await page.getByLabel("What happened", { exact: true }).fill("It does not open any more.");
+    await page.getByRole("checkbox", { name: "Email", exact: true }).check();
+    await page.getByRole("button", { name: "Send request" }).click();
+    await expect(summary).toHaveCount(0);
+    await expect(page.getByRole("status")).toContainText("Your request was sent.");
+  });
+}

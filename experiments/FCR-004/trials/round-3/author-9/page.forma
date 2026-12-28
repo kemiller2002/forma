@@ -1,0 +1,99 @@
+<form-sectioned title="Register with Millbrook Vets" lang="en-GB" event="register:send" done-from="registered" summary="Tell us about you and your pet. It takes about 5 minutes. We'll call you within 2 working days to arrange your first visit." description="Register yourself and your pet with Millbrook Vets before your first visit.">
+  <form-notice slot="notice" tone="attention" title="Is your pet ill or injured now?" text="Do not use this form.">
+    <form-link href="tel:+441632960184" label="Call us on 01632 960 184, day or night."></form-link>
+  </form-notice>
+  <form-note slot="notice" text="Fill in every field unless it is marked optional."></form-note>
+  <form-confirmation slot="confirmation" id="registered" heading="Thank you, you're registered" text-from="registeredText">
+    <form-subheading text="What happens next"></form-subheading>
+    <form-facts>
+      <form-fact label="Your mobile number" value-from="mobileGiven"></form-fact>
+    </form-facts>
+    <form-list>
+      <form-list-item text="We'll call you within 2 working days to arrange your first visit."></form-list-item>
+      <form-list-item text="If you gave a previous vet, we'll ask them for your pet's records."></form-list-item>
+      <form-list-item text="Bring any vaccination or microchip paperwork to your first visit."></form-list-item>
+    </form-list>
+    <form-link href="index.html" label="Back to the Millbrook Vets home page"></form-link>
+  </form-confirmation>
+  <form-summary id="problems" when-from="refused" title="Please check your answers" intro-from="problemCount">
+    <form-summary-item for="full-name" when-from="nameRefused" text-from="nameMessage"></form-summary-item>
+    <form-summary-item for="email" when-from="emailRefused" text-from="emailMessage"></form-summary-item>
+    <form-summary-item for="mobile" when-from="mobileRefused" text-from="mobileMessage"></form-summary-item>
+    <form-summary-item for="address" when-from="addressRefused" text-from="addressMessage"></form-summary-item>
+    <form-summary-item for="pet-name" when-from="petNameRefused" text-from="petNameMessage"></form-summary-item>
+    <form-summary-item for="animal" when-from="animalRefused" text-from="animalMessage"></form-summary-item>
+    <form-summary-item for="sex-female" when-from="sexRefused" text-from="sexMessage"></form-summary-item>
+    <form-summary-item for="age" when-from="ageRefused" text-from="ageMessage"></form-summary-item>
+    <form-summary-item for="weight" when-from="weightRefused" text-from="weightMessage"></form-summary-item>
+    <form-summary-item for="neutered-yes" when-from="neuteredRefused" text-from="neuteredMessage"></form-summary-item>
+    <form-summary-item for="microchip" when-from="microchipRefused" text-from="microchipMessage"></form-summary-item>
+    <form-summary-item for="vaccinated-recent" when-from="vaccinatedRefused" text-from="vaccinatedMessage"></form-summary-item>
+    <form-summary-item for="owner" when-from="ownerRefused" text-from="ownerMessage"></form-summary-item>
+  </form-summary>
+  <form-alert when-from="emailKnown" title="We already have a client with this email address." text-from="emailKnownText"></form-alert>
+  <form-alert when-from="sendFailed" title="We couldn't send your registration." text-from="sendFailedText"></form-alert>
+  <form-section id="your-details" heading="Your details">
+    <form-field id="full-name" name="full-name" event="register:name" label="Full name" autocomplete="name" error-when="nameRefused" error-from="nameMessage" app-required></form-field>
+    <form-field id="email" name="email" event="register:email" type="text" inputmode="email" label="Email address" autocomplete="email" error-when="emailRefused" error-from="emailMessage" app-required></form-field>
+    <form-field id="mobile" name="mobile" event="register:mobile" type="tel" label="Mobile number" description="We'll text appointment reminders to this number" autocomplete="tel" size="medium" error-when="mobileRefused" error-from="mobileMessage" app-required></form-field>
+    <form-textarea id="address" name="address" event="register:address" label="Address" description="Include your postcode" rows="3" autocomplete="street-address" error-when="addressRefused" error-from="addressMessage" app-required></form-textarea>
+    <form-radio-group id="call-time" legend="Best time to call you" description="We're open 8am to 6:30pm, Monday to Friday" app-required>
+      <form-radio id="call-morning" name="call-time" event="register:call-time" value="morning" label="Morning"></form-radio>
+      <form-radio id="call-afternoon" name="call-time" event="register:call-time" value="afternoon" label="Afternoon"></form-radio>
+      <form-radio id="call-any" name="call-time" event="register:call-time" value="any" label="Any time" checked></form-radio>
+    </form-radio-group>
+  </form-section>
+  <form-section id="your-pet" heading="Your pet">
+    <form-note text="You can add more pets when we call you."></form-note>
+    <form-field id="pet-name" name="pet-name" event="register:pet-name" label="Pet's name" autocomplete="off" error-when="petNameRefused" error-from="petNameMessage" app-required></form-field>
+    <form-select id="animal" name="animal" event="register:animal" label="Type of animal" size="medium" error-when="animalRefused" error-from="animalMessage" app-required>
+      <option value="">Choose an animal</option>
+      <option value="dog">Dog</option>
+      <option value="cat">Cat</option>
+      <option value="rabbit">Rabbit</option>
+      <option value="small-rodent">Guinea pig or hamster</option>
+      <option value="bird">Bird</option>
+      <option value="other">Other</option>
+    </form-select>
+    <form-field id="breed" name="breed" event="register:breed" label="Breed (optional)" description="If you're not sure, put your best guess or &quot;mixed&quot;" autocomplete="off"></form-field>
+    <form-radio-group id="sex" legend="Sex" error-when="sexRefused" error-from="sexMessage" app-required>
+      <form-radio id="sex-female" name="sex" event="register:sex" value="female" label="Female"></form-radio>
+      <form-radio id="sex-male" name="sex" event="register:sex" value="male" label="Male"></form-radio>
+      <form-radio id="sex-unsure" name="sex" event="register:sex" value="unsure" label="Not sure"></form-radio>
+    </form-radio-group>
+    <form-field id="age" name="age" event="register:age" type="text" inputmode="numeric" label="Age in years" description="Your best guess is fine. For a pet under 1, enter 0." autocomplete="off" size="short" error-when="ageRefused" error-from="ageMessage" app-required></form-field>
+    <form-field id="weight" name="weight" event="register:weight" type="text" inputmode="decimal" label="Weight in kilograms (optional)" description="For example, 4.5" autocomplete="off" size="short" error-when="weightRefused" error-from="weightMessage"></form-field>
+    <form-radio-group id="neutered" legend="Has your pet been neutered?" error-when="neuteredRefused" error-from="neuteredMessage" app-required>
+      <form-radio id="neutered-yes" name="neutered" event="register:neutered" value="yes" label="Yes"></form-radio>
+      <form-radio id="neutered-no" name="neutered" event="register:neutered" value="no" label="No"></form-radio>
+      <form-radio id="neutered-unsure" name="neutered" event="register:neutered" value="unsure" label="Not sure"></form-radio>
+    </form-radio-group>
+    <form-field id="microchip" name="microchip" event="register:microchip" type="text" inputmode="numeric" label="Microchip number (optional)" description="15 digits. You can find it on your pet's microchip paperwork." autocomplete="off" size="medium" error-when="microchipRefused" error-from="microchipMessage"></form-field>
+  </form-section>
+  <form-section id="health" heading="Health and history">
+    <form-radio-group id="vaccinated" legend="When were your pet's last vaccinations?" error-when="vaccinatedRefused" error-from="vaccinatedMessage" app-required>
+      <form-radio id="vaccinated-recent" name="vaccinated" event="register:vaccinated" value="within-12-months" label="In the last 12 months"></form-radio>
+      <form-radio id="vaccinated-older" name="vaccinated" event="register:vaccinated" value="over-12-months" label="More than 12 months ago"></form-radio>
+      <form-radio id="vaccinated-never" name="vaccinated" event="register:vaccinated" value="never" label="Never"></form-radio>
+      <form-radio id="vaccinated-unsure" name="vaccinated" event="register:vaccinated" value="unsure" label="Not sure"></form-radio>
+    </form-radio-group>
+    <form-field id="previous-vet" name="previous-vet" event="register:previous-vet" label="Previous vet practice (optional)" description="Name and town. We'll ask them for your pet's records." autocomplete="off"></form-field>
+    <form-textarea id="health-notes" name="health-notes" event="register:health-notes" label="Health problems, medicines or allergies (optional)" description="Tell us about anything we should know before the first visit" rows="4" autocomplete="off"></form-textarea>
+    <form-select id="heard" name="heard" event="register:heard" label="How did you hear about us? (optional)" size="medium">
+      <option value="">Choose an answer</option>
+      <option value="friend">Friend or family</option>
+      <option value="search">Online search</option>
+      <option value="social">Social media</option>
+      <option value="passing">Walked or drove past</option>
+      <option value="vet">Another vet</option>
+      <option value="other">Other</option>
+    </form-select>
+    <form-agreement id="owner" name="owner" event="register:owner" value="yes" label="I am the owner of this pet, or have the owner's permission to register it" error-when="ownerRefused" error-from="ownerMessage"></form-agreement>
+    <form-checkbox id="tips" name="tips" event="register:tips" value="yes" label="Send me pet care tips and offers by email. You can stop these at any time."></form-checkbox>
+    <form-note text="We use your details to look after your pet and contact you about their care."></form-note>
+    <form-link href="privacy.html" label="Read our privacy notice."></form-link>
+  </form-section>
+  <form-actions>
+    <form-submit label="Register" pending-from="sending" label-from="registerWords"></form-submit>
+  </form-actions>
+</form-sectioned>

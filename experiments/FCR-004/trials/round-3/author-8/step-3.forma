@@ -1,0 +1,22 @@
+<form-sectioned lang="en-GB" title="Add your photo" step="Step 3 of 5: Your photo" event="photo:continue" required-note="Questions marked with an asterisk (*) must be answered.">
+  <form-note slot="notice" text="This photo will be printed on your pass. It should:"></form-note>
+  <form-list slot="notice">
+    <form-list-item text="show your whole face, looking straight at the camera"></form-list-item>
+    <form-list-item text="have a plain, light background"></form-list-item>
+    <form-list-item text="have no hat or sunglasses, unless you wear a head covering for religious or medical reasons"></form-list-item>
+  </form-list>
+  <form-summary id="problems" when-from="hasProblems" title="There is a problem">
+    <form-summary-item for="photo" when-from="photoRefused" text-from="photoError"></form-summary-item>
+    <form-summary-item for="photo-recent" when-from="recentRefused" text-from="recentError"></form-summary-item>
+  </form-summary>
+  <form-section id="your-photo" heading="Your photo">
+    <form-files id="photo" label="Photo of your face" choose-label="Take or choose a photo" description="JPG or PNG, up to 10 MB. To change your photo, choose another one." accept="image/jpeg,image/png" clear-from="photoClear" each="photos" key="id" name-from="name" size-from="size" state-from="state" tone-from="tone" sending-when="sending" progress-from="progress" file-error-when="failed" file-error-from="error" retry-when="canRetry" retry-label="Try again" retry-event="photo:retry" remove-label="Remove photo" remove-event="photo:remove" status-from="photoStatus" app-required error-when="photoRefused" error-from="photoError"></form-files>
+    <form-agreement id="photo-recent" label="This is a photo of me, taken in the last 6 months" name="photoRecent" event="photo:recent" value="yes" checked-from="photoRecent" error-when="recentRefused" error-from="recentError"></form-agreement>
+  </form-section>
+  <form-actions>
+    <form-submit label="Continue"></form-submit>
+    <form-cancel label="Back" href="step-2.html"></form-cancel>
+    <form-save label="Save and finish later" event="photo:save" pending-from="saving"></form-save>
+    <form-message when-from="saved" announce="status" tone="ok" title="Your application is saved" text="Use the link in our email to continue within 14 days." text-from="savedText"></form-message>
+  </form-actions>
+</form-sectioned>

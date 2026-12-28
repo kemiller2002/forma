@@ -1,0 +1,102 @@
+{
+  "view": {
+    "areaNotCovered": "boolean",
+    "companyRefused": "boolean",
+    "eircodeRefused": "boolean",
+    "emailRefused": "boolean",
+    "frequencyRefused": "boolean",
+    "messageRefused": "boolean",
+    "personRefused": "boolean",
+    "phoneRefused": "boolean",
+    "refused": "boolean",
+    "regularCleaning": "boolean",
+    "sendFailed": "boolean",
+    "sending": "boolean",
+    "sent": "boolean",
+    "servicesRefused": "boolean",
+    "sizeRefused": "boolean",
+    "startRefused": "boolean",
+    "toiletsRefused": "boolean",
+    "workplaceRefused": "boolean",
+    "areaText": "string",
+    "companyError": "string",
+    "eircodeError": "string",
+    "emailError": "string",
+    "frequencyError": "string",
+    "messageCount": "string",
+    "messageCountSaid": "string",
+    "messageError": "string",
+    "personError": "string",
+    "phoneError": "string",
+    "sendFailedText": "string",
+    "sendLabel": "string",
+    "sentFrequency": "string",
+    "sentServices": "string",
+    "sentSize": "string",
+    "sentStart": "string",
+    "sentText": "string",
+    "sentWorkplace": "string",
+    "servicesError": "string",
+    "sizeError": "string",
+    "startError": "string",
+    "toiletsError": "string",
+    "workplaceError": "string"
+  },
+  "events": {
+    "quote:send": {},
+    "quote:workplace": {
+      "value": true
+    },
+    "quote:eircode": {
+      "value": true
+    },
+    "quote:size": {
+      "value": true
+    },
+    "quote:toilets": {
+      "value": true
+    },
+    "quote:service-regular": {
+      "value": true
+    },
+    "quote:service-deep": {
+      "value": true
+    },
+    "quote:service-window": {
+      "value": true
+    },
+    "quote:service-carpet": {
+      "value": true
+    },
+    "quote:service-washroom": {
+      "value": true
+    },
+    "quote:often": {
+      "value": true
+    },
+    "quote:time": {
+      "value": true
+    },
+    "quote:start": {
+      "value": true
+    },
+    "quote:message": {
+      "value": true
+    },
+    "quote:person": {
+      "value": true
+    },
+    "quote:company": {
+      "value": true
+    },
+    "quote:email": {
+      "value": true
+    },
+    "quote:phone": {
+      "value": true
+    },
+    "quote:offers": {
+      "value": true
+    }
+  }
+}

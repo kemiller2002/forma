@@ -1,0 +1,91 @@
+<form-sectioned lang="de" event="abholungAnmelden" title="Sperrmüll abholen lassen" summary="Melden Sie hier Ihren Sperrmüll an. Wir holen ihn kostenlos an der Straße ab. Pro Haushalt sind zwei Abholungen im Jahr möglich." required-note="Alle Angaben sind erforderlich, außer sie sind mit „freiwillig“ gekennzeichnet.">
+
+  <form-summary id="pruefen-titel" when-from="angabenPruefen" title="Bitte prüfen Sie Ihre Angaben">
+    <form-summary-item for="strasse" when-from="strasseFehlt" text-from="strasseMeldung"></form-summary-item>
+    <form-summary-item for="hausnummer" when-from="hausnummerFalsch" text-from="hausnummerMeldung"></form-summary-item>
+    <form-summary-item for="plz" when-from="plzFalsch" text-from="plzMeldung"></form-summary-item>
+    <form-summary-item for="rolle-mieter" when-from="rolleFehlt" text-from="rolleMeldung"></form-summary-item>
+    <form-summary-item for="anzahl-sofas" when-from="sofasFalsch" text-from="sofasMeldung"></form-summary-item>
+    <form-summary-item for="anzahl-betten" when-from="bettenFalsch" text-from="bettenMeldung"></form-summary-item>
+    <form-summary-item for="anzahl-schraenke" when-from="schraenkeFalsch" text-from="schraenkeMeldung"></form-summary-item>
+    <form-summary-item for="anzahl-tische" when-from="tischeFalsch" text-from="tischeMeldung"></form-summary-item>
+    <form-summary-item for="anzahl-teppiche" when-from="teppicheFalsch" text-from="teppicheMeldung"></form-summary-item>
+    <form-summary-item for="anzahl-geraete" when-from="geraeteFalsch" text-from="geraeteMeldung"></form-summary-item>
+    <form-summary-item for="anzahl-andere" when-from="andereFalsch" text-from="andereMeldung"></form-summary-item>
+    <form-summary-item for="bemerkung" when-from="bemerkungZuLang" text-from="bemerkungMeldung"></form-summary-item>
+    <form-summary-item for="termin-1" when-from="terminFalsch" text-from="terminMeldung"></form-summary-item>
+    <form-summary-item for="stellplatz-gehweg" when-from="stellplatzFehlt" text-from="stellplatzMeldung"></form-summary-item>
+    <form-summary-item for="name" when-from="nameFehlt" text-from="nameMeldung"></form-summary-item>
+    <form-summary-item for="email" when-from="emailFalsch" text-from="emailMeldung"></form-summary-item>
+    <form-summary-item for="telefon" when-from="telefonFalsch" text-from="telefonMeldung"></form-summary-item>
+    <form-summary-item for="gelesen" when-from="gelesenFehlt" text-from="gelesenMeldung"></form-summary-item>
+  </form-summary>
+  <!-- The layout takes three messages in all, so the three refusals share one alert: its fixed title is the technical
+       fault's; for the other two the application puts their own heading and text, in order, in ablehnungText. -->
+  <form-alert when-from="anmeldungAbgelehnt" title="Ihre Anmeldung wurde nicht gesendet" text-from="ablehnungText"></form-alert>
+  <form-outcome when-from="angemeldet" title="Ihre Abholung ist angemeldet." text-from="angemeldetText"></form-outcome>
+
+  <form-section id="nicht-mitgenommen" heading="Das nehmen wir nicht mit">
+    <form-note text="Bauschutt und Renovierungsabfälle"></form-note>
+    <form-note text="Farben, Lacke und andere Schadstoffe"></form-note>
+    <form-note text="Autoreifen und Autoteile"></form-note>
+    <form-note text="Müllsäcke und Kartons mit Kleinteilen"></form-note>
+    <form-note text="Diese Abfälle können Sie am Wertstoffhof in der Industriestraße 12 abgeben."></form-note>
+  </form-section>
+
+  <form-section id="abholadresse" heading="Abholadresse">
+    <form-field id="strasse" name="strasse" type="text" label="Straße" event="strasseGeaendert" error-when="strasseFehlt" error-from="strasseMeldung"></form-field>
+    <form-field id="hausnummer" name="hausnummer" type="text" label="Hausnummer" description="Zum Beispiel 14 oder 14 a" event="hausnummerGeaendert" error-when="hausnummerFalsch" error-from="hausnummerMeldung"></form-field>
+    <form-field id="plz" name="plz" type="text" inputmode="numeric" autocomplete="postal-code" label="Postleitzahl" description="Fünf Ziffern, zum Beispiel 48231" event="plzGeaendert" error-when="plzFalsch" error-from="plzMeldung"></form-field>
+    <form-note text="Ort: Auental"></form-note>
+    <form-radio-group id="rolle" legend="Sie melden den Sperrmüll an als" error-when="rolleFehlt" error-from="rolleMeldung">
+      <form-radio id="rolle-mieter" name="rolle" event="rolleGewaehlt" value="mieter" label="Mieterin oder Mieter"></form-radio>
+      <form-radio id="rolle-eigentuemer" name="rolle" event="rolleGewaehlt" value="eigentuemer" label="Eigentümerin oder Eigentümer"></form-radio>
+      <form-radio id="rolle-verwaltung" name="rolle" event="rolleGewaehlt" value="verwaltung" label="Hausverwaltung"></form-radio>
+    </form-radio-group>
+  </form-section>
+
+  <form-section id="sperrmuell" heading="Ihr Sperrmüll">
+    <form-note text="Was sollen wir abholen?"></form-note>
+    <form-note text="Geben Sie für jede Art die Anzahl der Stücke an. Insgesamt sind höchstens 12 Stücke möglich."></form-note>
+    <form-field id="anzahl-sofas" name="anzahl-sofas" type="text" inputmode="numeric" value="0" label="Sofas und Sessel" event="sofasGeaendert" error-when="sofasFalsch" error-from="sofasMeldung"></form-field>
+    <form-field id="anzahl-betten" name="anzahl-betten" type="text" inputmode="numeric" value="0" label="Matratzen und Bettgestelle" event="bettenGeaendert" error-when="bettenFalsch" error-from="bettenMeldung"></form-field>
+    <form-field id="anzahl-schraenke" name="anzahl-schraenke" type="text" inputmode="numeric" value="0" label="Schränke und Regale" event="schraenkeGeaendert" error-when="schraenkeFalsch" error-from="schraenkeMeldung"></form-field>
+    <form-field id="anzahl-tische" name="anzahl-tische" type="text" inputmode="numeric" value="0" label="Tische und Stühle" event="tischeGeaendert" error-when="tischeFalsch" error-from="tischeMeldung"></form-field>
+    <form-field id="anzahl-teppiche" name="anzahl-teppiche" type="text" inputmode="numeric" value="0" label="Teppiche" event="teppicheGeaendert" error-when="teppicheFalsch" error-from="teppicheMeldung"></form-field>
+    <form-field id="anzahl-geraete" name="anzahl-geraete" type="text" inputmode="numeric" value="0" label="Große Elektrogeräte, zum Beispiel Waschmaschinen" event="geraeteGeaendert" error-when="geraeteFalsch" error-from="geraeteMeldung"></form-field>
+    <form-field id="anzahl-andere" name="anzahl-andere" type="text" inputmode="numeric" value="0" label="Andere Möbel" event="andereGeaendert" error-when="andereFalsch" error-from="andereMeldung"></form-field>
+    <form-textarea id="bemerkung" name="bemerkung" rows="4" label="Bemerkung (freiwillig)" description="Zum Beispiel: Das Sofa ist länger als zwei Meter." event="bemerkungGeaendert" error-when="bemerkungZuLang" error-from="bemerkungMeldung"></form-textarea>
+  </form-section>
+
+  <form-section id="termin" heading="Termin">
+    <!-- Example data: the library has no repeated choice, so the service's dates have to be written at compile time. -->
+    <form-radio-group id="abholtag" legend="Wählen Sie einen Abholtag" description="Wir kommen zwischen 6 und 15 Uhr." error-when="terminFalsch" error-from="terminMeldung">
+      <form-radio id="termin-1" name="abholtag" event="terminGewaehlt" value="2027-01-12" label="Dienstag, 12. Januar 2027"></form-radio>
+      <form-radio id="termin-2" name="abholtag" event="terminGewaehlt" value="2027-01-14" label="Donnerstag, 14. Januar 2027"></form-radio>
+      <form-radio id="termin-3" name="abholtag" event="terminGewaehlt" value="2027-01-19" label="Dienstag, 19. Januar 2027"></form-radio>
+      <form-radio id="termin-4" name="abholtag" event="terminGewaehlt" value="2027-01-21" label="Donnerstag, 21. Januar 2027"></form-radio>
+      <form-radio id="termin-5" name="abholtag" event="terminGewaehlt" value="2027-01-26" label="Dienstag, 26. Januar 2027"></form-radio>
+    </form-radio-group>
+    <form-radio-group id="stellplatz" legend="Wo stellen Sie den Sperrmüll hin?" description="Stellen Sie den Sperrmüll frühestens am Vorabend ab 18 Uhr hinaus. Der Gehweg muss frei bleiben." error-when="stellplatzFehlt" error-from="stellplatzMeldung">
+      <form-radio id="stellplatz-gehweg" name="stellplatz" event="stellplatzGewaehlt" value="gehweg" label="Am Gehweg direkt vor dem Haus"></form-radio>
+      <form-radio id="stellplatz-strasse" name="stellplatz" event="stellplatzGewaehlt" value="strasse" label="An der nächsten befahrbaren Straße"></form-radio>
+    </form-radio-group>
+  </form-section>
+
+  <form-section id="kontakt" heading="Kontakt">
+    <form-field id="name" name="name" type="text" autocomplete="name" label="Vor- und Nachname" event="nameGeaendert" error-when="nameFehlt" error-from="nameMeldung"></form-field>
+    <form-field id="email" name="email" type="text" inputmode="email" autocomplete="email" label="E-Mail-Adresse" description="An diese Adresse senden wir die Bestätigung." event="emailGeaendert" error-when="emailFalsch" error-from="emailMeldung"></form-field>
+    <form-field id="telefon" name="telefon" type="tel" autocomplete="tel" label="Telefonnummer (freiwillig)" description="Nur für Rückfragen am Abholtag" event="telefonGeaendert" error-when="telefonFalsch" error-from="telefonMeldung"></form-field>
+    <form-checkbox id="erinnerung" name="erinnerung" value="ja" label="Erinnern Sie mich am Tag vor der Abholung per E-Mail" event="erinnerungGeaendert"></form-checkbox>
+    <form-checkbox-group id="gelesen-gruppe" legend="Das nehmen wir nicht mit" error-when="gelesenFehlt" error-from="gelesenMeldung">
+      <form-checkbox id="gelesen" name="gelesen" value="gelesen" label="Ich habe gelesen, was nicht mitgenommen wird" event="gelesenGeaendert"></form-checkbox>
+    </form-checkbox-group>
+    <form-note text="Wir nutzen Ihre Angaben nur für diese Abholung und löschen sie nach 12 Monaten."></form-note>
+    <form-link label="Datenschutzerklärung" href="datenschutz.html"></form-link>
+  </form-section>
+
+  <form-actions>
+    <form-submit label="Abholung verbindlich anmelden" pending-from="wirdGesendet"></form-submit>
+  </form-actions>
+</form-sectioned>

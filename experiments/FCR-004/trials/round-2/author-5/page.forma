@@ -1,0 +1,18 @@
+<form-sectioned lang="en-GB" title="Apply to rent this home" event="application:start" done-from="homeLet" summary="This takes about 15 minutes. You can save your application and come back to it within 14 days." description="Apply to rent Flat 3, 28 Mariner Street, Portsea.">
+  <form-note slot="notice" text="You are applying for: Flat 3, 28 Mariner Street, Portsea, PO1 3XX. £1,150 a month. Available from 1 February 2027."></form-note>
+  <form-confirmation slot="confirmation" id="home-let" heading="This home is no longer available" text-from="homeLetText">
+    <form-link label="See available homes" href="homes.html"></form-link>
+  </form-confirmation>
+  <form-section id="before" heading="Before you start">
+    <form-note text="You will need:"></form-note>
+    <form-list>
+      <form-list-item text="your addresses for the last 3 years"></form-list-item>
+      <form-list-item text="your income, and your employer&#x27;s details if you have one"></form-list-item>
+      <form-list-item text="contact details for your current landlord or agent, if you rent"></form-list-item>
+    </form-list>
+    <form-note text="Applying is free and does not commit you to renting the home. Every adult who will live there must fill in their own application."></form-note>
+  </form-section>
+  <form-actions>
+    <form-submit label="Start application"></form-submit>
+  </form-actions>
+</form-sectioned>

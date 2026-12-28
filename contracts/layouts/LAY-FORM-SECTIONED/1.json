@@ -47,6 +47,16 @@
       "description": "The form's title and an optional summary."
     },
     {
+      "name": "confirmation",
+      "elements": [
+        "template"
+      ],
+      "min": 0,
+      "max": 1,
+      "firstHeading": "h2",
+      "description": "What takes the form's place when it is over, mounted by the application while the form is hidden."
+    },
+    {
       "name": "form",
       "elements": [
         "form"
@@ -63,9 +73,9 @@
             "template"
           ],
           "min": 0,
-          "max": 2,
+          "max": 8,
           "position": "first",
-          "description": "What the application says of the form as a whole, mounted by the application above the first section: that it was refused, or that it was saved."
+          "description": "What the application says of the form as a whole, mounted by the application above the first section: that it was refused and why, which fields need attention, or that it was saved. One for each distinct state (FORMA-P050)."
         },
         {
           "name": "section",
@@ -109,6 +119,10 @@
   "limits": [
     "One form per claim.",
     "Label and control ownership is every page's rule (FORMA-P021), not this contract's.",
+    "The radios of a group are each given its name by their author; FORMA-P029 refuses a group whose names differ, and a name two groups use.",
+    "The mark on a required control needs explaining in the page's own words (required-note); nothing checks that it is.",
+    "A state that means something else (a refusal used as 'pending', or one state for both 'saved' and 'not saved') is the application's to get right.",
+    "What words say is not judged: two fields with one label, a label that does not fit its field's type, or a field that shows another field's text.",
     "No behaviour of its own: the form and every control name an event, and what is pending or refused is projected by the application through Limen.",
     "A field's own message belongs to the field, not to a region of the form."
   ],
@@ -128,7 +142,7 @@
     {
       "id": "FS-S3",
       "kind": "static",
-      "statement": "Exactly one form follows the title, and nothing else is a child of the root.",
+      "statement": "Exactly one form follows the title, with at most one confirmation between them, and nothing else is a child of the root.",
       "enforcedBy": "FORMA-P062, FORMA-P063"
     },
     {

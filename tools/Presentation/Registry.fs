@@ -96,6 +96,7 @@ let build (hooksPath: string) (patternsDirs: string list) : JsonNode =
     let classUses = observed |> List.choose (function ClassUse(n, t, p, inside) -> Some(n, (t, p, inside)) | _ -> None) |> List.groupBy fst |> Map.ofList
     let cssClasses = items hooks.["classes"] |> List.map str
     let classNames = cssClasses @ (classUses |> Map.toList |> List.map fst) |> List.distinct |> List.sort
+    let declaredTags = items hooks.["elements"] |> List.map (fun e -> str e.["class"], items e.["tags"] |> List.map str) |> Map.ofList
     let classes = JsonObject()
     classNames
     |> List.iter (fun name ->
@@ -104,7 +105,7 @@ let build (hooksPath: string) (patternsDirs: string list) : JsonNode =
         o.["kind"] <- JsonValue.Create(kindOf name)
         o.["root"] <- JsonValue.Create(rootOf name)
         o.["source"] <- JsonValue.Create(if List.contains name cssClasses then "css" else "pattern")
-        o.["tags"] <- Json.strings (seen |> List.map (fun (t, _, _) -> t) |> List.distinct |> List.sort)
+        o.["tags"] <- Json.strings (seen |> List.map (fun (t, _, _) -> t) |> List.append (declaredTags |> Map.tryFind name |> Option.defaultValue []) |> List.distinct |> List.sort)
         o.["patterns"] <- Json.strings (seen |> List.map (fun (_, p, _) -> p) |> List.distinct |> List.sort |> List.truncate 3)
         if seen |> List.exists (fun (_, _, inside) -> not inside) then o.["detached"] <- JsonValue.Create true
         classes.[name] <- o)

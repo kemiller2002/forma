@@ -1,5 +1,5 @@
 {
-  "doc": "The sectioned form fixture. Checked against the compiled pages by Forma (FORMA-P034) and by Limen's own view-contract tooling, and against app/engine.js in tests/browser/strict-form-limen.spec.mjs.",
+  "doc": "Shipped as an example. The sectioned form fixture. Checked against the compiled pages by Forma (FORMA-P034) and by Limen's own view-contract tooling, and against app/engine.js in tests/browser/strict-form-limen.spec.mjs.",
   "view": {
     "saving": "boolean",
     "refused": "boolean",
@@ -7,7 +7,144 @@
     "emailRefused": "boolean",
     "emailMessage": "string",
     "saved": "boolean",
-    "savedMessage": "string"
+    "savedMessage": "string",
+    "requestRefused": "boolean",
+    "topicRefused": "boolean",
+    "topicMessage": "string",
+    "detailsRefused": "boolean",
+    "detailsMessage": "string",
+    "channelRefused": "boolean",
+    "channelMessage": "string",
+    "sending": "boolean",
+    "booked": "boolean",
+    "tripRefused": "boolean",
+    "full": "boolean",
+    "closed": "boolean",
+    "broken": "boolean",
+    "kept": "boolean",
+    "teacherRefused": "boolean",
+    "dayRefused": "boolean",
+    "stopRefused": "boolean",
+    "walkRefused": "boolean",
+    "seatsRefused": "boolean",
+    "rulesRefused": "boolean",
+    "noDays": "boolean",
+    "byCoach": "boolean",
+    "onFoot": "boolean",
+    "longWalk": "boolean",
+    "groupsFull": "boolean",
+    "sendWords": "string",
+    "bookedText": "string",
+    "reference": "string",
+    "seats": "string",
+    "fullText": "string",
+    "closedText": "string",
+    "brokenText": "string",
+    "keptText": "string",
+    "teacherMessage": "string",
+    "dayMessage": "string",
+    "stopMessage": "string",
+    "walkMessage": "string",
+    "seatsMessage": "string",
+    "rulesMessage": "string",
+    "groupNews": "string",
+    "remarksCount": "string",
+    "remarksSaid": "string",
+    "days": {
+      "list": {
+        "id": "string",
+        "words": "string",
+        "chosen": "boolean"
+      }
+    },
+    "stops": {
+      "list": {
+        "id": "string",
+        "words": "string"
+      }
+    },
+    "groups": {
+      "list": {
+        "id": "string",
+        "title": "string",
+        "name": "string",
+        "nameId": "string",
+        "countId": "string",
+        "lunchId": "string",
+        "countMessage": "string",
+        "countMessageId": "string",
+        "only": "boolean",
+        "countRefused": "boolean"
+      }
+    },
+    "groupProblems": {
+      "list": {
+        "id": "string",
+        "address": "string",
+        "words": "string"
+      }
+    },
+    "lent": "boolean",
+    "archiveRefused": "boolean",
+    "placeRefused": "boolean",
+    "picturesRefused": "boolean",
+    "permissionRefused": "boolean",
+    "othersPictures": "boolean",
+    "picturesFull": "boolean",
+    "lentText": "string",
+    "noFile": "string",
+    "placeMessage": "string",
+    "picturesMessage": "string",
+    "permissionMessage": "string",
+    "picturesNews": "string",
+    "lettersNews": "string",
+    "pictures": {
+      "list": {
+        "id": "string",
+        "name": "string",
+        "size": "string",
+        "words": "string",
+        "tone": "string",
+        "problem": "string",
+        "sending": "boolean",
+        "wrong": "boolean",
+        "again": "boolean",
+        "progress": "number"
+      }
+    },
+    "letters": {
+      "list": {
+        "id": "string",
+        "name": "string",
+        "size": "string",
+        "words": "string",
+        "tone": "string",
+        "problem": "string",
+        "sending": "boolean",
+        "wrong": "boolean",
+        "again": "boolean",
+        "progress": "number"
+      }
+    },
+    "problemCount": "string",
+    "bookedHeading": "string",
+    "coachWords": "string",
+    "plotName": "string",
+    "plotPhone": "string",
+    "plotStart": "string",
+    "plotNotes": "string",
+    "plotArea": "string",
+    "plotSpade": "boolean",
+    "plotOwn": "boolean",
+    "plotNews": "boolean",
+    "plotRules": "boolean",
+    "neighbours": {
+      "list": {
+        "id": "string",
+        "words": "string",
+        "chosen": "boolean"
+      }
+    }
   },
   "events": {
     "settings:save": {},
@@ -42,6 +179,146 @@
       "value": true
     },
     "settings:accord": {
+      "value": true
+    },
+    "settings:statut": {
+      "value": true
+    },
+    "settings:remarques": {
+      "value": true
+    },
+    "request:send": {},
+    "request:topic": {
+      "value": true
+    },
+    "request:details": {
+      "value": true
+    },
+    "request:since": {
+      "value": true
+    },
+    "request:channel-email": {
+      "value": true
+    },
+    "request:channel-phone": {
+      "value": true
+    },
+    "visit:send": {},
+    "visit:name": {
+      "value": true
+    },
+    "visit:street": {
+      "value": true
+    },
+    "visit:code": {
+      "value": true
+    },
+    "visit:month": {
+      "value": true
+    },
+    "visit:time": {
+      "value": true
+    },
+    "visit:office": {
+      "value": true
+    },
+    "visit:kind": {
+      "value": true
+    },
+    "visit:consent": {
+      "value": true
+    },
+    "trip:send": {},
+    "trip:teacher": {
+      "value": true
+    },
+    "trip:room": {
+      "value": true
+    },
+    "trip:planned": {
+      "value": true
+    },
+    "trip:day": {
+      "item": "days",
+      "value": true
+    },
+    "trip:days-again": {},
+    "trip:travel": {
+      "value": true
+    },
+    "trip:stop": {
+      "value": true
+    },
+    "trip:walk": {
+      "value": true
+    },
+    "trip:group-add": {},
+    "trip:group-remove": {
+      "item": "groups"
+    },
+    "trip:group-name": {
+      "item": "groups",
+      "value": true
+    },
+    "trip:group-count": {
+      "item": "groups",
+      "value": true
+    },
+    "trip:group-lunch": {
+      "item": "groups",
+      "value": true
+    },
+    "trip:remarks": {
+      "value": true
+    },
+    "trip:rules": {
+      "value": true
+    },
+    "trip:keep": {},
+    "archive:send": {},
+    "archive:place": {
+      "value": true
+    },
+    "archive:owner": {
+      "value": true
+    },
+    "archive:again": {
+      "item": "pictures"
+    },
+    "archive:remove": {
+      "item": "pictures"
+    },
+    "archive:remove-letter": {
+      "item": "letters"
+    },
+    "trip:forget": {},
+    "plot:next": {},
+    "plot:forget": {},
+    "plot:name": {
+      "value": true
+    },
+    "plot:phone": {
+      "value": true
+    },
+    "plot:start": {
+      "value": true
+    },
+    "plot:notes": {
+      "value": true
+    },
+    "plot:area": {
+      "value": true
+    },
+    "plot:neighbour": {
+      "value": true
+    },
+    "plot:tools": {
+      "value": true
+    },
+    "plot:news": {
+      "value": true
+    },
+    "plot:rules": {
       "value": true
     }
   }

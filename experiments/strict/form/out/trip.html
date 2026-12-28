@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A class outing request that uses conditional questions, repeated rows, projected choices and a total.">
+<title>Plan a class outing</title>
+<link rel="stylesheet" href="../../../../dist/all.css"><link rel="stylesheet" href="../../../../dist/brands/example-harbor.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-forma-align="center" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1 tabindex="-1" data-focus-target="title">Plan a class outing</h1><p data-bind-hidden="booked">Tell us who is coming and how you will travel.</p><p class="forma-secondary-text" data-bind-hidden="booked">Questions marked * need an answer before we can book.</p><div class="forma-stack forma-form-lead" data-bind-hidden="booked">
+<div class="forma-alert" data-state="unknown"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p><strong>Before you begin</strong></p><p>Have these to hand:</p>
+    
+<ul class="forma-form-list">
+      
+<li>the class list</li>
+
+      
+<li>the name of an adult who can be reached on the day</li>
+
+    </ul>
+
+    
+<p><a class="forma-form-link" href="tel:+15550100">Rather talk? Call the outings desk</a></p>
+
+  </div></div>
+</div></header>
+<template data-if="booked">
+<section class="forma-stack" id="booked-region" tabindex="-1" data-focus-target="booked" aria-labelledby="booked"><div role="status"><h2 id="booked" data-text="bookedHeading">Your outing is booked</h2><p data-text="bookedText"></p></div>
+    
+<dl class="forma-key-value-list">
+      
+<div><dt>Reference</dt><dd data-text="reference"></dd></div>
+
+      
+<div><dt>Seats</dt><dd data-text="seats"></dd></div>
+
+      
+<template data-if="byCoach"><div><dt>Coach</dt><dd data-text="coachWords"></dd></div></template>
+
+    </dl>
+
+    
+<h3>What happens next</h3>
+
+    
+<ol class="forma-form-list">
+      
+<template data-if="byCoach"><li>We send the coach times two days before.</li></template>
+
+      
+<li>Bring the reference with you.</li>
+
+    </ol>
+
+    
+<p><a class="forma-form-link" href="index.html">Go to your settings</a></p>
+
+  </section>
+</template>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="trip:send" data-bind-hidden="booked">
+
+  
+  
+  
+<template data-if="tripRefused"><div class="forma-validation-summary" role="alert" tabindex="-1" data-focus-target="trip-problems" aria-labelledby="trip-problems"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="trip-problems" data-text="problemCount">Some answers need another look</h2><p>Each line leads to its question.</p><ul class="forma-validation-summary__list">
+    
+<template data-if="teacherRefused"><li><a href="#teacher"><span data-text="teacherMessage"></span></a></li></template>
+
+    
+<template data-if="dayRefused"><li><a href="#day"><span data-text="dayMessage"></span></a></li></template>
+
+    
+<template data-if="stopRefused"><li><a href="#coach-stop"><span data-text="stopMessage"></span></a></li></template>
+
+    
+<template data-if="walkRefused"><li><a href="#walk-minutes"><span data-text="walkMessage"></span></a></li></template>
+
+    
+<template data-each="groupProblems" data-key="id"><li><a data-bind-href="address"><span data-text="words"></span></a></li></template>
+
+    
+<template data-if="seatsRefused"><li><a href="#seats"><span data-text="seatsMessage"></span></a></li></template>
+
+    
+<template data-if="rulesRefused"><li><a href="#rules"><span data-text="rulesMessage"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  
+<template data-if="full"><div class="forma-alert" data-state="blocked" role="alert" tabindex="-1" data-focus-target="full"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">That day is full</h2><p data-text="fullText"></p></div></div></template>
+
+  
+<template data-if="closed"><div class="forma-alert" data-state="blocked" role="alert" tabindex="-1" data-focus-target="closed"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">Bookings are closed</h2><p data-text="closedText"></p></div></div></template>
+
+  
+<template data-if="broken"><div class="forma-alert" data-state="blocked" role="alert" tabindex="-1" data-focus-target="broken"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">We could not reach the booking desk</h2><p data-text="brokenText"></p></div></div></template>
+
+  
+<section class="forma-stack" aria-labelledby="who"><h2 id="who">Who is asking</h2>
+
+    
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="teacher">Your name</label><input id="teacher" name="teacher" data-event="trip:teacher" autocomplete="name" aria-required="true" aria-describedby="teacher-refused" data-bind-aria-invalid="teacherRefused"><template data-if="teacherRefused"><p class="forma-validation-message" id="teacher-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="teacherMessage"></span></p></template></div>
+
+    
+<div class="forma-form-row">
+      
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="room">Room</label><input inputmode="numeric" id="room" name="room" data-event="trip:room"></div>
+
+      
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="planned">Date you asked the parents</label><input type="date" id="planned" name="planned" data-event="trip:planned"></div>
+
+    </div>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="when"><h2 id="when">When and how</h2>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="day" tabindex="-1" data-focus-target="day" aria-required="true" aria-labelledby="day-legend" aria-describedby="day-refused" data-bind-aria-invalid="dayRefused"><legend class="forma-choice-group__legend" id="day-legend">Which day suits you?</legend><template data-if="noDays"><p role="status">No day is free just now.</p></template><template data-each="days" data-key="id"><label class="forma-choice"><input type="radio" name="day" data-event="trip:day" data-bind-value="id" data-bind-checked="chosen"><span class="forma-choice__content"><strong data-text="words"></strong></span></label></template><template data-if="dayRefused"><p class="forma-validation-message" id="day-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="dayMessage"></span></p></template></fieldset>
+
+    
+<div class="forma-actions"><button type="button" data-event="trip:days-again" data-bind-disabled="sending">Look for days again</button></div>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="travel" aria-labelledby="travel-legend"><legend class="forma-choice-group__legend" id="travel-legend">How will you get there?</legend>
+      
+<label class="forma-choice"><input type="radio" id="travel-coach" name="travel" data-event="trip:travel" value="coach" aria-labelledby="travel-coach-label"><span class="forma-choice__content"><strong id="travel-coach-label">By coach</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="travel-foot" name="travel" data-event="trip:travel" value="foot" aria-labelledby="travel-foot-label"><span class="forma-choice__content"><strong id="travel-foot-label">On foot</strong></span></label>
+
+    </fieldset>
+
+    
+<template data-if="byCoach"><div class="forma-stack">
+      
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" for="coach-stop">Where should the coach stop?</label><span class="forma-select"><select class="forma-select__input" id="coach-stop" name="coach-stop" data-event="trip:stop" aria-required="true" aria-describedby="coach-stop-refused" data-bind-aria-invalid="stopRefused"><option value="">Choose a stop</option><template data-each="stops" data-key="id"><option data-bind-value="id" data-text="words"></option></template></select><span class="forma-select__indicator" aria-hidden="true"></span></span><template data-if="stopRefused"><p class="forma-validation-message" id="coach-stop-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="stopMessage"></span></p></template></div>
+
+    </div></template>
+
+    
+<template data-if="onFoot"><div class="forma-stack">
+      
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" for="walk-minutes">Minutes on foot</label><input inputmode="numeric" id="walk-minutes" name="walk-minutes" data-event="trip:walk" aria-required="true" aria-describedby="walk-minutes-refused" data-bind-aria-invalid="walkRefused"><template data-if="walkRefused"><p class="forma-validation-message" id="walk-minutes-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="walkMessage"></span></p></template></div>
+
+      
+<template data-if="longWalk"><div class="forma-alert" data-state="attention" role="alert"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>That is a long way for small legs. Please speak to us before you set out.</p><p><a class="forma-form-link" href="tel:+15550100">Call the outings desk</a></p></div></div></template>
+
+    </div></template>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="groups"><h2 id="groups">The groups</h2>
+
+    
+<div class="forma-form-sets forma-stack"><template data-each="groups" data-key="id"><fieldset class="forma-form-set forma-stack" data-focus-target="groups-item" data-bind-data-focus-key="id"><legend class="forma-form-set__title" data-text="title"></legend>
+      
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" data-bind-for="nameId">Group name</label><input name="group-name" data-bind-value="name" data-on="input" data-event="trip:group-name" data-bind-id="nameId"></div>
+
+      
+<div class="forma-field" data-forma-size="short"><label class="forma-field__label" data-bind-for="countId">Children</label><input inputmode="numeric" name="group-count" data-event="trip:group-count" data-bind-id="countId" aria-required="true" data-bind-aria-describedby="countMessageId" data-bind-aria-invalid="countRefused"><template data-if="countRefused"><p class="forma-validation-message" data-bind-id="countMessageId"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="countMessage"></span></p></template></div>
+
+      
+<div class="forma-field" data-forma-size="medium"><label class="forma-field__label" data-bind-for="lunchId">Lunch</label><span class="forma-select"><select class="forma-select__input" name="group-lunch" data-event="trip:group-lunch" data-bind-id="lunchId">
+        <option value="own">They bring their own</option>
+        <option value="ours">We provide it</option>
+      </select><span class="forma-select__indicator" aria-hidden="true"></span></span></div>
+
+    <div class="forma-actions"><button type="button" data-event="trip:group-remove" data-bind-disabled="only">Remove<span class="forma-visually-hidden"> <span data-text="title"></span></span></button></div></fieldset></template><p class="forma-visually-hidden" role="status" data-text="groupNews"></p><div class="forma-actions"><button type="button" data-focus-target="groups-add" data-event="trip:group-add" data-bind-disabled="groupsFull">Add a group</button></div></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="seats">Seats needed</label><span class="forma-field__description" id="seats-description">At most 60 for one outing.</span><output class="forma-field__figure" id="seats" tabindex="-1" data-focus-target="seats" data-text="seats" aria-describedby="seats-description seats-refused"></output><template data-if="seatsRefused"><p class="forma-validation-message" id="seats-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="seatsMessage"></span></p></template></div>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="last"><h2 id="last">Anything else</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="remarks">Remarks</label><textarea id="remarks" name="remarks" data-event="trip:remarks" data-on="input" rows="3" aria-describedby="remarks-count"></textarea><span class="forma-field__description" id="remarks-count" data-text="remarksCount"></span><span class="forma-visually-hidden" role="status" data-text="remarksSaid"></span></div>
+
+    
+<div class="forma-field"><label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="rules" name="rules" data-event="trip:rules" value="yes" aria-required="true" aria-labelledby="rules-label" aria-describedby="rules-refused" data-bind-aria-invalid="rulesRefused"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="rules-label">An adult stays with every group</span></span></label><template data-if="rulesRefused"><p class="forma-validation-message" id="rules-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="rulesMessage"></span></p></template></div>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+    
+<template data-if="kept"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p><strong>Kept for later</strong></p><p>Your answers are kept for a week.</p><p data-text="keptText"></p><p><button type="button" data-event="trip:forget">Forget them</button></p></div></div></template>
+
+    
+<template data-if="closed"><div class="forma-alert" data-state="attention" role="status"><div class="forma-alert__icon" aria-hidden="true">!</div><div class="forma-stack"><p>Bookings are closed, so this cannot be sent.</p></div></div></template>
+
+    
+<button type="submit" data-forma-variant="primary" data-bind-disabled="sending" data-bind-hidden="closed" data-text="sendWords">Book the outing</button>
+
+    
+<button type="button" data-event="trip:keep" data-bind-disabled="sending">Keep for later</button>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+<script type="module" src="../app/main.js"></script>
+</body>
+</html>

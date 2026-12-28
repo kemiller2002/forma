@@ -4,7 +4,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { buildHookIndex } from "../catalog/css-hooks.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -32,8 +32,21 @@ const listedTags = [...css.matchAll(new RegExp(String.raw`:(?:where|is)\(([^()]*
 const bareTags = [...css.matchAll(new RegExp(String.raw`(?<![\w.#:-])([a-z][a-z0-9]*)` + attributePattern, "g"))].map(match => tagUse(match[1], match));
 const elementAttributes = [...listedTags, ...bareTags];
 
+// An input can carry a shorter name than its class (--forma-key-value-min on forma-key-value-list). The catalog
+// says which ones a component takes: one it documents, its own rules read, and no design token shares the name of.
+const catalog = path.join(root, "catalog/components");
+const documented = (await Promise.all(fs.readdirSync(catalog).filter(file => file.endsWith(".mjs")).map(file => import(pathToFileURL(path.join(catalog, file))))))
+  .map(module => Object.keys(module.default.api?.hooks ?? {}));
+const documentedInputs = entry =>
+  documented.filter(hooks => hooks.includes(entry.root)).flat()
+    .filter(name => name.startsWith("--") && entry.reads.includes(name) && !index.tokens.has(name));
+
 const properties = [...index.byRoot.values()].flatMap(entry =>
-  entry.customProperties.map(property => ({ root: entry.root, name: property.name })));
+  [...new Set([...entry.customProperties.map(property => property.name), ...entry.inputs, ...documentedInputs(entry)])].map(name => ({ root: entry.root, name })));
+
+// Elements declared for classes that only arrange content (layout-elements.json gives the reason for each).
+const layout = JSON.parse(read("tools/presentation-registry/layout-elements.json"));
+const elements = layout.classes.map(item => ({ class: item.class, tags: layout.elements }));
 
 const document = {
   schema: "forma.presentation-hooks/1",
@@ -41,7 +54,8 @@ const document = {
   sources: sources.map(file => ({ path: file, sha256: digest(read(file)) })),
   classes: [...index.classes].sort(),
   attributes: [...attributes, ...globalAttributes, ...elementAttributes],
-  properties
+  properties,
+  elements
 };
 
 fs.writeFileSync(process.argv[2], `${JSON.stringify(document, null, 2)}\n`);
