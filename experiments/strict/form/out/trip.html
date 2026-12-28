@@ -91,13 +91,13 @@
   </ul></div></div></template>
 
   
-<template data-if="full"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">That day is full</h2><p data-text="fullText"></p></div></div></template>
+<template data-if="full"><div class="forma-alert" data-state="blocked" role="alert" tabindex="-1" data-focus-target="full"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">That day is full</h2><p data-text="fullText"></p></div></div></template>
 
   
-<template data-if="closed"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">Bookings are closed</h2><p data-text="closedText"></p></div></div></template>
+<template data-if="closed"><div class="forma-alert" data-state="blocked" role="alert" tabindex="-1" data-focus-target="closed"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">Bookings are closed</h2><p data-text="closedText"></p></div></div></template>
 
   
-<template data-if="broken"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">We could not reach the booking desk</h2><p data-text="brokenText"></p></div></div></template>
+<template data-if="broken"><div class="forma-alert" data-state="blocked" role="alert" tabindex="-1" data-focus-target="broken"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">We could not reach the booking desk</h2><p data-text="brokenText"></p></div></div></template>
 
   
 <section class="forma-stack" aria-labelledby="who"><h2 id="who">Who is asking</h2>

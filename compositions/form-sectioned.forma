@@ -265,12 +265,14 @@
 <a class="forma-button" href="{href}">{label}</a>
 </composition>
 
-<composition name="form-alert" version="1.1.0" params="when-from title text-from title-from?">
-<template data-if="{when-from}"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title" data-text="{title-from}">{title}</h2><p data-text="{text-from}"></p></div></div></template>
+<!-- What happened to the whole form. It stands above the first section, so on a long page it is out of sight of the button:
+     the application moves focus to it by the name of its state (`when-from`). -->
+<composition name="form-alert" version="1.2.0" params="when-from title text-from title-from?">
+<template data-if="{when-from}"><div class="forma-alert" data-state="blocked" role="alert" tabindex="-1" data-focus-target="{when-from}"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title" data-text="{title-from}">{title}</h2><p data-text="{text-from}"></p></div></div></template>
 </composition>
 
-<composition name="form-outcome" version="1.1.0" params="when-from title text-from title-from?">
-<template data-if="{when-from}"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">✓</div><div><h2 class="forma-alert__title" data-text="{title-from}">{title}</h2><p data-text="{text-from}"></p></div></div></template>
+<composition name="form-outcome" version="1.2.0" params="when-from title text-from title-from?">
+<template data-if="{when-from}"><div class="forma-alert" data-state="ok" role="status" tabindex="-1" data-focus-target="{when-from}"><div class="forma-alert__icon" aria-hidden="true">✓</div><div><h2 class="forma-alert__title" data-text="{title-from}">{title}</h2><p data-text="{text-from}"></p></div></div></template>
 </composition>
 
 <!-- The refused fields, above the first section, each a link to its control. An item takes the same two keys as

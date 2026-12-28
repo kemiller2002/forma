@@ -163,6 +163,9 @@ test("each refusal has a heading of its own, and the answers stay", async ({ pag
     await book(page).click();
     await expect(page.getByRole("alert")).toHaveCount(1);
     await expect(page.getByRole("alert").getByRole("heading", { name: heading })).toBeVisible();
+    // The button is at the end of a long page and the message at its top: focus brings the reader to it.
+    await expect(page.getByRole("alert")).toBeFocused();
+    await expect(page.getByRole("alert")).toBeInViewport();
     await expect(page.getByLabel("Your name")).toHaveValue("Ida Holm");
   }
 });

@@ -77,7 +77,7 @@ export const project = state => {
 // Pure: where focus goes after an event, as a request to Limen's focus capability. The view is shown before it runs.
 const to = (name, key) => ({ target: { name, ...(key ? { key } : {}) } });
 const moves = {
-  "trip:send": ({ outcome }) => outcome === "refused" ? { operation: "focus", ...to("trip-problems"), preventScroll: false } : outcome === "booked" ? { operation: "focus", ...to("booked"), preventScroll: false } : null,
+  "trip:send": ({ outcome }) => outcome === "refused" ? { operation: "focus", ...to("trip-problems"), preventScroll: false } : outcome === "sending" ? null : { operation: "focus", ...to(outcome), preventScroll: false },
   "trip:group-add": ({ groups }) => ({ operation: "focusFirst", scope: to("groups-item", groups.at(-1).id).target }),
   "trip:group-remove": () => ({ operation: "focus", ...to("groups-add"), preventScroll: false })
 };
