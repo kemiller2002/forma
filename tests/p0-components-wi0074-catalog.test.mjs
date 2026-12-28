@@ -54,7 +54,7 @@ test("every application shell region is a landmark and the pattern has one main 
   assert.equal((pattern.match(/<main\b/g) ?? []).length, 1);
   assert.match(pattern, /<main class="forma-app-shell__main" id="app-shell-main"/);
   for (const html of everyHtml("app-shell")) {
-    assert.doesNotMatch(html, /<div class="forma-app-shell__(header|nav|main|rail|footer|alerts)/, "regions are landmarks, not divs");
+    assert.doesNotMatch(html, /<div class="forma-app-shell__(header|nav|main|rail|footer|alerts)(?![-\w])/, "regions are landmarks, not divs");
     for (const [region] of html.matchAll(/<(nav|aside) class="forma-app-shell__[a-z]+"[^>]*>/g)) assert.match(region, /aria-label="/, `${region} is named`);
     for (const [alerts] of html.matchAll(/<section class="forma-app-shell__alerts"[^>]*>/g)) assert.match(alerts, /aria-label="Notifications" aria-live="polite"/);
   }
