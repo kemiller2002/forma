@@ -844,7 +844,7 @@
     opacity: 1;
   }
 
-  .forma-menu__host { position: relative; display: inline-block; max-inline-size: 100%; }
+  .forma-menu__host { position: relative; display: inline-grid; max-inline-size: 100%; }
 
   @supports (anchor-scope: all) and (position-area: block-end) {
     .forma-menu__host { position: static; anchor-scope: --forma-menu-host; }
@@ -1579,6 +1579,7 @@
     gap: var(--forma-primitive-spacing-4, 1rem) var(--forma-primitive-spacing-5, 1.5rem);
   }
   .forma-tabs:has(> .forma-tabs__list[aria-orientation="vertical"]) > * { flex: 1 0 100%; min-inline-size: 0; max-inline-size: 100%; }
+  .forma-tabs:has(> .forma-tabs__list[aria-orientation="vertical"]) > :where(h2, h3, h4, h5, h6, p) { margin-block-end: 0; }
   .forma-tabs:has(> .forma-tabs__list[aria-orientation="vertical"]) > .forma-tabs__list { flex: 1 1 12rem; }
   .forma-tabs:has(> .forma-tabs__list[aria-orientation="vertical"]) > .forma-tabs__panel { flex: 999 1 min(100%, 20rem); padding-block: 0 1.25rem; }
   .forma-tabs:has(> .forma-tabs__list[aria-orientation="vertical"]) > .forma-tabs__panel > :first-child { margin-block-start: 0; }
@@ -1956,12 +1957,16 @@
     }
   }
 
+  /* The button goes under the message where the two do not fit, so enlarged
+     text keeps whole words. */
   .forma-toast__header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.5rem 1rem;
     align-items: start;
   }
+  .forma-toast__header > :first-child { flex: 1 1 min(100%, 10rem); min-inline-size: 0; }
 
   .forma-toast__title { margin: 0; }
   .forma-toast p { margin-block: 0.35rem 0; }
@@ -7434,6 +7439,9 @@
     margin-inline-start: auto;
   }
 
+  /* Controls in one group share their top and bottom edges. */
+  .forma-app-shell__header-end > :where(button, .forma-button, .forma-menu__host) { align-self: stretch; }
+
   .forma-app-shell__footer {
     grid-area: footer;
     border-block-start: 1px solid var(--forma-color-border-functional);
@@ -8324,6 +8332,8 @@
   .forma-side-nav__fold[open] > summary::after { rotate: 225deg; }
   @container forma-nav-frame (width < 48rem) {
     .forma-side-nav__toggle { display: flex; }
+    .forma-side-nav__toggle,
+    .forma-side-nav__fold { margin-block-end: var(--forma-primitive-spacing-2, 0.5rem); }
     .forma-side-nav__toggle[aria-expanded="false"] ~ .forma-side-nav { display: none; }
     .forma-side-nav__toggle + .forma-side-nav,
     .forma-side-nav__fold > .forma-side-nav { margin-block-start: var(--forma-primitive-spacing-2, 0.5rem); }
@@ -8473,6 +8483,7 @@
     /* Ink on paper, whatever theme the screen has. */
     .forma-print-only {
       color-scheme: light;
+      --forma-color-text-heading: CanvasText;
       --forma-color-text-primary: CanvasText;
       --forma-color-text-secondary: CanvasText;
       --forma-color-text-muted: CanvasText;

@@ -107,19 +107,50 @@ test("the print-only block is not on the screen, and is all there is on paper", 
   expect(Math.round(paper.x - body.x), "the boxes around it give up their padding").toBe(0);
   expect(Math.round(paper.width - body.width)).toBe(0);
   await page.evaluate(() => document.documentElement.setAttribute("data-forma-theme", "dark"));
-  const ink = await page.evaluate(() => ["#paper-title", "#paper-text"].map(id => getComputedStyle(document.querySelector(id)).color));
-  expect(ink, "dark text on paper from a dark screen").toEqual(["rgb(0, 0, 0)", "rgb(0, 0, 0)"]);
+  await page.evaluate(() => document.documentElement.style.setProperty("--forma-color-text-heading", "#d8d6cc"));
+  const ink = await page.evaluate(() => ["#paper-title", "#paper-text", "#paper-plain"].map(id => getComputedStyle(document.querySelector(id)).color));
+  expect(ink, "dark text on paper from a dark screen").toEqual(["rgb(0, 0, 0)", "rgb(0, 0, 0)", "rgb(0, 0, 0)"]);
   expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight), "no full-height shell is left behind").toBeLessThanOrEqual(0);
 });
 
 test("a hidden print-only block, or none, leaves the page to print as usual", async ({ page }) => {
   await open(page);
+  await page.evaluate(() => document.querySelector("#paper-plain").parentElement.remove());
   await page.emulateMedia({ media: "print" });
   for (const change of [() => { document.querySelector("#paper").hidden = true; }, () => { document.querySelector("#paper").hidden = false; document.querySelector("#holder").hidden = true; }, () => { document.querySelector("#paper").remove(); }]) {
     await page.evaluate(change);
     await expect(page.locator("#screen-title")).toBeVisible();
     await expect(page.locator("#paper-text")).toBeHidden();
   }
+});
+
+test("controls at the end of the header share their top and bottom edges", async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await open(page, { width });
+    const [theme, account] = [await box(page, "#theme"), await box(page, "#account")];
+    expect(Math.abs(theme.y - account.y), `top at ${width}px`).toBeLessThanOrEqual(1);
+    expect(Math.abs(theme.height - account.height), `height at ${width}px`).toBeLessThanOrEqual(1);
+  }
+});
+
+test("a notice keeps whole words with text at 200% on a phone", async ({ page }) => {
+  await open(page, { width: 390 });
+  const measure = () => page.evaluate(() => {
+    const range = document.createRange(), text = document.querySelector("#toast-text").firstChild;
+    const lines = word => { const at = text.data.indexOf(word); range.setStart(text, at); range.setEnd(text, at + word.length); return range.getClientRects().length; };
+    const dismiss = document.querySelector("#toast-dismiss").getBoundingClientRect(), toast = document.querySelector("#toast").getBoundingClientRect();
+    return { lines: ["Report", "generated", "successfully"].map(lines), inside: dismiss.right <= toast.right && dismiss.bottom <= toast.bottom, below: dismiss.top >= document.querySelector("#toast-text").getBoundingClientRect().bottom };
+  });
+  await page.locator("#toast").evaluate(el => el.showPopover());
+  expect(await measure(), "one row at the normal size").toEqual({ lines: [1, 1, 1], inside: true, below: false });
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  expect(await measure()).toEqual({ lines: [1, 1, 1], inside: true, below: true });
+});
+
+test("what follows the folded navigation does not touch its button", async ({ page }) => {
+  await open(page, { width: 390 });
+  const [fold, next] = [await box(page, "#fold"), await box(page, "#after-fold")];
+  expect(Math.round(next.y - fold.y - fold.height)).toBeGreaterThanOrEqual(8);
 });
 
 for (const theme of ["light", "dark"]) for (const width of [390, 1280]) {

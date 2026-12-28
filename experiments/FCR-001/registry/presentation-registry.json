@@ -4,7 +4,7 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "881ef7d282729bf0deb4a7f0299fd1b9aca181896e63e4c57a17b347fe589f3f"
+      "sha256": "7fe111154915ad3190da406fcd222b06a0c0150dbf2a077423c25d2da6f0837d"
     },
     {
       "path": "dist/marketing.css",
@@ -4710,9 +4710,12 @@
       "root": "forma-print-only",
       "source": "css",
       "tags": [
-        "article"
+        "article",
+        "div",
+        "section"
       ],
       "patterns": [
+        "print-only-elements.html",
         "print-only.html"
       ]
     },

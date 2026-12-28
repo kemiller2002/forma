@@ -11,13 +11,14 @@
   <header class="forma-app-shell__header">
     <p><strong>Record</strong></p>
     <div class="forma-app-shell__header-end">
+      <button type="button" id="theme" aria-label="Dark theme">T</button>
       <div class="forma-menu__host" id="host">
-        <button type="button" id="account" aria-expanded="true" aria-controls="account-menu">Account</button>
+        <button type="button" id="account" aria-expanded="true" aria-controls="account-menu"><span class="forma-avatar" aria-hidden="true">A</span> Account</button>
         <div class="forma-menu" id="account-menu"><ul class="forma-menu__list" aria-label="Account"><li><button type="button" id="first-item">Switch person</button></li><li><button type="button">Sign out</button></li></ul></div>
       </div>
     </div>
   </header>
-  <aside class="forma-app-shell__nav" aria-label="Topic"><div class="forma-tabs__list" id="side" role="tablist" aria-orientation="vertical" aria-label="Topic sections">
+  <aside class="forma-app-shell__nav" aria-label="Topic"><button type="button" class="forma-side-nav__toggle" id="fold" aria-expanded="false" aria-controls="fold-sections">Browse sections</button><nav class="forma-side-nav" id="fold-sections" aria-label="Sections"></nav><p id="after-fold" class="forma-secondary-text">Topic sections</p><div class="forma-tabs__list" id="side" role="tablist" aria-orientation="vertical" aria-label="Topic sections">
     <button type="button" role="tab" id="side-a" aria-selected="true" aria-controls="panel-a">Overview</button>
     <button type="button" role="tab" id="side-b" aria-selected="false" aria-controls="panel-a" tabindex="-1">Extracted from documents and waiting for a review</button>
   </div></aside>
@@ -37,7 +38,9 @@
       <p id="beside">Ready to print.</p>
       <article class="forma-print-only" id="paper"><h2 id="paper-title">Visit report</h2><p id="paper-text">Prepared for Dr Okafor.</p></article>
     </section>
+    <div class="forma-print-only"><h2 id="paper-plain">Enclosure</h2></div>
   </main>
 </div>
+<div class="forma-toast" id="toast" popover="manual" role="status"><div class="forma-toast__header"><p id="toast-text">Report generated successfully</p><button type="button" id="toast-dismiss">Dismiss</button></div></div>
 </body>
 </html>
