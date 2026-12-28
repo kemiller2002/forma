@@ -1,0 +1,100 @@
+<form-sectioned lang="en-IE" event="quote:send" done-from="sent"
+  title="Get a quote for office cleaning"
+  description="Tell Brightwell Cleaning about your workplace and get a price within one working day."
+  summary="Tell us about your workplace and we will send you a price within one working day. It takes about 3 minutes and there is no obligation."
+  required-note="Fields are required unless marked &quot;optional&quot;.">
+
+  <form-note slot="notice" text="Prefer to talk? Call 01 555 0148, Monday to Friday, 8am to 6pm."></form-note>
+  <form-link slot="notice" label="Call 01 555 0148" href="tel:+35315550148"></form-link>
+
+  <form-confirmation slot="confirmation" id="request-sent" heading="Thanks. We've got your request" text-from="sentText">
+    <form-note text="What you asked for"></form-note>
+    <form-facts>
+      <form-fact label="Type of workplace" value-from="sentWorkplace"></form-fact>
+      <form-fact label="Approximate size" value-from="sentSize"></form-fact>
+      <form-fact label="Services" value-from="sentServices"></form-fact>
+      <form-fact label="How often" value-from="sentFrequency"></form-fact>
+      <form-fact label="Ideal start date" value-from="sentStart"></form-fact>
+    </form-facts>
+    <form-link label="Send another request" href="page.html"></form-link>
+  </form-confirmation>
+
+  <form-summary id="check-answers" when-from="refused" title="Check your answers. Every field listed here needs your attention.">
+    <form-summary-item for="workplace" when-from="workplaceRefused" text-from="workplaceError"></form-summary-item>
+    <form-summary-item for="eircode" when-from="eircodeRefused" text-from="eircodeError"></form-summary-item>
+    <form-summary-item for="size-100" when-from="sizeRefused" text-from="sizeError"></form-summary-item>
+    <form-summary-item for="toilets" when-from="toiletsRefused" text-from="toiletsError"></form-summary-item>
+    <form-summary-item for="service-regular" when-from="servicesRefused" text-from="servicesError"></form-summary-item>
+    <form-summary-item for="often-weekday" when-from="frequencyRefused" text-from="frequencyError"></form-summary-item>
+    <form-summary-item for="start" when-from="startRefused" text-from="startError"></form-summary-item>
+    <form-summary-item for="message" when-from="messageRefused" text-from="messageError"></form-summary-item>
+    <form-summary-item for="person" when-from="personRefused" text-from="personError"></form-summary-item>
+    <form-summary-item for="company" when-from="companyRefused" text-from="companyError"></form-summary-item>
+    <form-summary-item for="email" when-from="emailRefused" text-from="emailError"></form-summary-item>
+    <form-summary-item for="phone" when-from="phoneRefused" text-from="phoneError"></form-summary-item>
+  </form-summary>
+  <form-alert when-from="areaNotCovered" title="We don't cover your area yet" text-from="areaText"></form-alert>
+  <form-alert when-from="sendFailed" title="We couldn't send your request" text-from="sendFailedText"></form-alert>
+
+  <form-section id="your-workplace" heading="Your workplace">
+    <form-select id="workplace" name="workplace" label="Type of workplace" event="quote:workplace" size="medium" app-required error-when="workplaceRefused" error-from="workplaceError">
+      <option value="">Select a type</option>
+      <option value="office">Office</option>
+      <option value="practice">Medical or dental practice</option>
+      <option value="shop">Shop or showroom</option>
+      <option value="school">School or childcare</option>
+      <option value="warehouse">Warehouse or light industrial</option>
+      <option value="other">Other</option>
+    </form-select>
+    <form-field id="eircode" name="eircode" label="Eircode" event="quote:eircode" size="short" autocomplete="postal-code" description="For example, D02 X285. We use this to check we cover your area" app-required error-when="eircodeRefused" error-from="eircodeError"></form-field>
+    <form-radio-group id="size" legend="Approximate size" description="A typical two-bedroom apartment is about 75 m²" app-required error-when="sizeRefused" error-from="sizeError">
+      <form-radio id="size-100" name="size" event="quote:size" value="up-to-100" label="Up to 100 m²"></form-radio>
+      <form-radio id="size-300" name="size" event="quote:size" value="101-300" label="101 to 300 m²"></form-radio>
+      <form-radio id="size-1000" name="size" event="quote:size" value="301-1000" label="301 to 1,000 m²"></form-radio>
+      <form-radio id="size-over" name="size" event="quote:size" value="over-1000" label="Over 1,000 m²"></form-radio>
+      <form-radio id="size-unsure" name="size" event="quote:size" value="unsure" label="I'm not sure"></form-radio>
+    </form-radio-group>
+    <form-field id="toilets" name="toilets" label="Number of toilets" event="quote:toilets" size="short" inputmode="numeric" app-required error-when="toiletsRefused" error-from="toiletsError"></form-field>
+  </form-section>
+
+  <form-section id="what-you-need" heading="What you need">
+    <form-checkbox-group id="services" legend="Which services do you need?" description="Select all that apply" error-when="servicesRefused" error-from="servicesError">
+      <form-checkbox id="service-regular" name="service-regular" event="quote:service-regular" value="yes" label="Regular cleaning"></form-checkbox>
+      <form-checkbox id="service-deep" name="service-deep" event="quote:service-deep" value="yes" label="One-off deep clean"></form-checkbox>
+      <form-checkbox id="service-window" name="service-window" event="quote:service-window" value="yes" label="Window cleaning"></form-checkbox>
+      <form-checkbox id="service-carpet" name="service-carpet" event="quote:service-carpet" value="yes" label="Carpet cleaning"></form-checkbox>
+      <form-checkbox id="service-washroom" name="service-washroom" event="quote:service-washroom" value="yes" label="Washroom supplies"></form-checkbox>
+    </form-checkbox-group>
+    <form-when when-from="regularCleaning">
+      <form-radio-group id="often" legend="How often do you need cleaning?" app-required error-when="frequencyRefused" error-from="frequencyError">
+        <form-radio id="often-weekday" name="often" event="quote:often" value="weekday" label="Every weekday"></form-radio>
+        <form-radio id="often-2-3" name="often" event="quote:often" value="2-3-weekly" label="2 or 3 times a week"></form-radio>
+        <form-radio id="often-week" name="often" event="quote:often" value="weekly" label="Once a week"></form-radio>
+        <form-radio id="often-fortnight" name="often" event="quote:often" value="fortnightly" label="Once every two weeks"></form-radio>
+      </form-radio-group>
+    </form-when>
+    <form-radio-group id="time" legend="Best time for cleaning" app-required>
+      <form-radio id="time-before" name="time" event="quote:time" value="before-8" label="Before 8am"></form-radio>
+      <form-radio id="time-day" name="time" event="quote:time" value="day" label="During the day"></form-radio>
+      <form-radio id="time-after" name="time" event="quote:time" value="after-6" label="After 6pm"></form-radio>
+      <form-radio id="time-any" name="time" event="quote:time" value="any" label="No preference" checked></form-radio>
+    </form-radio-group>
+    <form-field id="start" name="start" type="date" label="Ideal start date (optional)" event="quote:start" size="short" error-when="startRefused" error-from="startError"></form-field>
+    <form-textarea id="message" name="message" label="Anything else we should know? (optional)" event="quote:message" rows="4" description="For example parking, alarms or areas that need special care" count-from="messageCount" count-said-from="messageCountSaid" error-when="messageRefused" error-from="messageError"></form-textarea>
+  </form-section>
+
+  <form-section id="your-details" heading="Your details">
+    <form-field id="person" name="person" label="Your name" event="quote:person" autocomplete="name" app-required error-when="personRefused" error-from="personError"></form-field>
+    <form-field id="company" name="company" label="Company name" event="quote:company" autocomplete="organization" app-required error-when="companyRefused" error-from="companyError"></form-field>
+    <form-field id="email" name="email" label="Work email" event="quote:email" inputmode="email" autocomplete="email" description="We will send your quote here" app-required error-when="emailRefused" error-from="emailError"></form-field>
+    <form-field id="phone" name="phone" type="tel" label="Phone number (optional)" event="quote:phone" size="medium" autocomplete="tel" description="Only if you are happy for us to call" error-when="phoneRefused" error-from="phoneError"></form-field>
+    <form-checkbox id="offers" name="offers" event="quote:offers" value="yes" label="Email me cleaning tips and offers, about once a month (optional)"></form-checkbox>
+    <form-note text="We use your details to prepare your quote."></form-note>
+    <form-link label="Read our privacy notice" href="privacy.html"></form-link>
+  </form-section>
+
+  <form-actions>
+    <form-submit label="Get my quote" pending-from="sending" label-from="sendLabel"></form-submit>
+    <form-message when-from="sending" announce="status" tone="attention" text="Sending your request"></form-message>
+  </form-actions>
+</form-sectioned>

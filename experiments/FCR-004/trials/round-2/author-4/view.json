@@ -1,0 +1,84 @@
+{
+  "view": {
+    "prenomRefuse": "boolean",
+    "prenomErreur": "string",
+    "nomRefuse": "boolean",
+    "nomErreur": "string",
+    "emailRefuse": "boolean",
+    "emailErreur": "string",
+    "telephoneRefuse": "boolean",
+    "telephoneErreur": "string",
+    "rueRefuse": "boolean",
+    "rueErreur": "string",
+    "codePostalRefuse": "boolean",
+    "codePostalErreur": "string",
+    "zoneRefuse": "boolean",
+    "zoneErreur": "string",
+    "emmenagementRefuse": "boolean",
+    "emmenagementErreur": "string",
+    "immatriculationRefuse": "boolean",
+    "immatriculationErreur": "string",
+    "modeleRefuse": "boolean",
+    "modeleErreur": "string",
+    "proprietaireRefuse": "boolean",
+    "proprietaireErreur": "string",
+    "declarationRefuse": "boolean",
+    "declarationErreur": "string",
+    "envoyee": "boolean",
+    "refusee": "boolean",
+    "vehiculeEmployeur": "boolean",
+    "dejaCarte": "boolean",
+    "panne": "boolean",
+    "envoiEnCours": "boolean",
+    "commune": "string",
+    "confirmationTexte": "string",
+    "dejaCarteTexte": "string",
+    "panneTexte": "string",
+    "envoyerLibelle": "string"
+  },
+  "events": {
+    "demande:envoyer": {},
+    "demande:civilite": {
+      "value": true
+    },
+    "demande:prenom": {
+      "value": true
+    },
+    "demande:nom": {
+      "value": true
+    },
+    "demande:email": {
+      "value": true
+    },
+    "demande:telephone": {
+      "value": true
+    },
+    "demande:rue": {
+      "value": true
+    },
+    "demande:complement": {
+      "value": true
+    },
+    "demande:code-postal": {
+      "value": true
+    },
+    "demande:zone": {
+      "value": true
+    },
+    "demande:emmenagement": {
+      "value": true
+    },
+    "demande:immatriculation": {
+      "value": true
+    },
+    "demande:modele": {
+      "value": true
+    },
+    "demande:proprietaire": {
+      "value": true
+    },
+    "demande:declaration": {
+      "value": true
+    }
+  }
+}
