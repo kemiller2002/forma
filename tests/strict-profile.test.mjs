@@ -375,3 +375,9 @@ test("the committed strict fixture still verifies against the current registry a
   const verified = run(dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict");
   assert.deepEqual([verified.code, verified.ids], [0, []], `${verified.text}\nRun experiments/FCR-001/harness/rebuild.sh after changing the registry or the library.`);
 });
+
+test("the library's own compositions give the author of a form nothing to warn about", () => {
+  const dir = path.join(root, "experiments/strict/form");
+  const verified = run(dir, "verify", "--manifest", "out/forma.build.json", "--profile", "strict");
+  assert.deepEqual([verified.code, verified.ids], [0, []], verified.text);
+});

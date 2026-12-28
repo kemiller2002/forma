@@ -1,0 +1,14 @@
+<!-- A file question in a form: the field's label names it, so the upload is a plain container and not a section of the page. -->
+<div class="forma-field">
+  <label class="forma-field__label" for="upload-field-input">Proof of address</label>
+  <span class="forma-field__description" id="upload-field-hint">PDF or JPEG, up to 5 MB.</span>
+  <div class="forma-file-upload">
+    <label class="forma-button forma-file-upload__choose">Choose a file<input type="file" id="upload-field-input" name="proof" accept="application/pdf,image/jpeg" aria-describedby="upload-field-hint"></label>
+    <ul class="forma-file-upload__queue" aria-label="Proof of address">
+      <li>
+        <div><strong>letter.pdf</strong><small>212 KB</small><span class="forma-status-lozenge" data-state="ok">Received</span></div>
+        <div class="forma-actions"><button type="button">Remove<span class="forma-visually-hidden"> letter.pdf</span></button></div>
+      </li>
+    </ul>
+  </div>
+</div>

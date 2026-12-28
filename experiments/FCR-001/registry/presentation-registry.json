@@ -2930,8 +2930,8 @@
       ],
       "patterns": [
         "date-time-field.html",
-        "form-required-marked.html",
-        "form-row.html"
+        "file-upload-field.html",
+        "form-required-marked.html"
       ]
     },
     "forma-field__affix": {
@@ -2989,8 +2989,8 @@
       ],
       "patterns": [
         "date-time-field.html",
-        "form-required-marked.html",
-        "form-row.html"
+        "file-upload-field.html",
+        "form-required-marked.html"
       ],
       "detached": true
     },
@@ -2999,9 +2999,11 @@
       "root": "forma-file-upload",
       "source": "css",
       "tags": [
+        "div",
         "section"
       ],
       "patterns": [
+        "file-upload-field.html",
         "file-upload.html"
       ]
     },
@@ -3009,8 +3011,12 @@
       "kind": "element",
       "root": "forma-file-upload",
       "source": "css",
-      "tags": [],
-      "patterns": []
+      "tags": [
+        "label"
+      ],
+      "patterns": [
+        "file-upload-field.html"
+      ]
     },
     "forma-file-upload__drop": {
       "kind": "element",
@@ -3031,6 +3037,7 @@
         "ul"
       ],
       "patterns": [
+        "file-upload-field.html",
         "file-upload.html"
       ]
     },
