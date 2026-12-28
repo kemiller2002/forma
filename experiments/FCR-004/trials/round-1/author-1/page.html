@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Report water damage to your home</title>
+<link rel="stylesheet" href="../node_modules/@echelon-foundry/design-system/dist/all.css">
+</head>
+<body>
+<main>
+<div class="forma-container">
+<div class="forma-measure forma-stack" data-layout-id="LAY-FORM-SECTIONED" data-layout-version="1">
+<header><h1>Report water damage to your home</h1><p>Tell us what happened and what was damaged. It takes about 10 minutes. You do not need every detail or receipt now: you can send more later.</p><p class="forma-secondary-text">Answer every question unless it is marked "optional".</p></header>
+<form class="forma-form forma-stack" data-forma-required="marked" method="post" data-event="claimSubmitted">
+
+  
+<template data-if="showProblems"><div class="forma-validation-summary" role="alert" tabindex="-1" aria-labelledby="problems"><div class="forma-validation-summary__icon" aria-hidden="true">!</div><div><h2 class="forma-validation-summary__title" id="problems">There is a problem.</h2><ul class="forma-validation-summary__list">
+    
+<template data-if="policyNumberRefused"><li><a href="#policy-number"><span data-text="policyNumberMessage"></span></a></li></template>
+
+    
+<template data-if="policyholderRefused"><li><a href="#policyholder-yes"><span data-text="policyholderMessage"></span></a></li></template>
+
+    
+<template data-if="yourNameRefused"><li><a href="#your-name"><span data-text="yourNameMessage"></span></a></li></template>
+
+    
+<template data-if="relationshipRefused"><li><a href="#relationship"><span data-text="relationshipMessage"></span></a></li></template>
+
+    
+<template data-if="policyholderNameRefused"><li><a href="#policyholder-name"><span data-text="policyholderNameMessage"></span></a></li></template>
+
+    
+<template data-if="policyholderBirthDateRefused"><li><a href="#policyholder-birth-date"><span data-text="policyholderBirthDateMessage"></span></a></li></template>
+
+    
+<template data-if="noticedDateRefused"><li><a href="#noticed-date"><span data-text="noticedDateMessage"></span></a></li></template>
+
+    
+<template data-if="waterSourceRefused"><li><a href="#water-source-pipe"><span data-text="waterSourceMessage"></span></a></li></template>
+
+    
+<template data-if="neighbourAddressRefused"><li><a href="#neighbour-address"><span data-text="neighbourAddressMessage"></span></a></li></template>
+
+    
+<template data-if="waterStoppedRefused"><li><a href="#water-stopped-yes"><span data-text="waterStoppedMessage"></span></a></li></template>
+
+    
+<template data-if="whatHappenedRefused"><li><a href="#what-happened"><span data-text="whatHappenedMessage"></span></a></li></template>
+
+    
+<template data-if="roomsRefused"><li><a href="#rooms-kitchen"><span data-text="roomsMessage"></span></a></li></template>
+
+    
+<template data-if="damageRefused"><li><a href="#damage-building"><span data-text="damageMessage"></span></a></li></template>
+
+    
+<template data-if="belongingsListRefused"><li><a href="#belongings-list"><span data-text="belongingsListMessage"></span></a></li></template>
+
+    
+<template data-if="livingRefused"><li><a href="#living-yes"><span data-text="livingMessage"></span></a></li></template>
+
+    
+<template data-if="stayingRefused"><li><a href="#staying"><span data-text="stayingMessage"></span></a></li></template>
+
+    
+<template data-if="supportRefused"><li><a href="#support"><span data-text="supportMessage"></span></a></li></template>
+
+    
+<template data-if="emailRefused"><li><a href="#email"><span data-text="emailMessage"></span></a></li></template>
+
+    
+<template data-if="phoneRefused"><li><a href="#phone"><span data-text="phoneMessage"></span></a></li></template>
+
+    
+<template data-if="callTimeRefused"><li><a href="#call-time-morning"><span data-text="callTimeMessage"></span></a></li></template>
+
+    
+<template data-if="declarationRefused"><li><a href="#declaration-confirmed"><span data-text="declarationMessage"></span></a></li></template>
+
+  </ul></div></div></template>
+
+  
+<template data-if="claimNotSent"><div class="forma-alert" data-state="blocked" role="alert"><div class="forma-alert__icon" aria-hidden="true">×</div><div><h2 class="forma-alert__title">Your claim has not been sent.</h2><p data-text="claimNotSentMessage"></p></div></div></template>
+
+  
+<template data-if="answersSaved"><div class="forma-alert" data-state="ok" role="status"><div class="forma-alert__icon" aria-hidden="true">✓</div><div><h2 class="forma-alert__title">Your answers are saved.</h2><p data-text="answersSavedMessage"></p></div></div></template>
+
+  
+<section class="forma-stack" aria-labelledby="still-coming-in"><h2 id="still-coming-in">If water is still coming in</h2>
+
+    
+<p>Turn off your stopcock if it is safe to. If water is near electrics, do not touch them.</p>
+
+    
+<p><a href="tel:08005550142">Call our 24-hour emergency line on 0800 555 0142.</a></p>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="your-policy"><h2 id="your-policy">Your policy</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="policy-number">Policy number</label><span class="forma-field__description" id="policy-number-description">It starts with HH and has 8 digits, for example HH20481736. It is on your policy letter and emails from us.</span><input type="text" id="policy-number" name="policy-number" data-event="policyNumberChanged" autocomplete="off" aria-describedby="policy-number-description policy-number-refused" data-bind-aria-invalid="policyNumberRefused"><template data-if="policyNumberRefused"><p class="forma-validation-message" id="policy-number-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="policyNumberMessage"></span></p></template></div>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="policyholder" aria-labelledby="policyholder-legend" aria-describedby="policyholder-refused" data-bind-aria-invalid="policyholderRefused"><legend class="forma-choice-group__legend" id="policyholder-legend">Are you the policyholder?</legend>
+      
+<label class="forma-choice"><input type="radio" id="policyholder-yes" name="policyholder" data-event="policyholderChanged" value="yes" aria-labelledby="policyholder-yes-label"><span class="forma-choice__content"><strong id="policyholder-yes-label">Yes</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="policyholder-no" name="policyholder" data-event="policyholderChanged" value="no" aria-labelledby="policyholder-no-label"><span class="forma-choice__content"><strong id="policyholder-no-label">No, I am reporting for someone else</strong></span></label>
+
+    <template data-if="policyholderRefused"><p class="forma-validation-message" id="policyholder-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="policyholderMessage"></span></p></template></fieldset>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="your-name">Your full name</label><span class="forma-field__description" id="your-name-description">Only if you are reporting for someone else.</span><input type="text" id="your-name" name="your-name" data-event="yourNameChanged" autocomplete="name" aria-describedby="your-name-description your-name-refused" data-bind-aria-invalid="yourNameRefused"><template data-if="yourNameRefused"><p class="forma-validation-message" id="your-name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="yourNameMessage"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="relationship">Your relationship to the policyholder</label><span class="forma-field__description" id="relationship-description">Only if you are reporting for someone else.</span><span class="forma-select"><select class="forma-select__input" id="relationship" name="relationship" data-event="relationshipChanged" aria-describedby="relationship-description relationship-refused" data-bind-aria-invalid="relationshipRefused">
+      <option value="">Choose one</option>
+      <option value="husband-wife-or-partner">Husband, wife or partner</option>
+      <option value="son-or-daughter">Son or daughter</option>
+      <option value="other-relative">Other relative</option>
+      <option value="friend-or-carer">Friend or carer</option>
+      <option value="letting-agent">Letting agent</option>
+      <option value="solicitor-or-attorney">Solicitor or attorney</option>
+    </select><span class="forma-select__indicator" aria-hidden="true"></span></span><template data-if="relationshipRefused"><p class="forma-validation-message" id="relationship-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="relationshipMessage"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="policyholder-name">Policyholder's full name</label><span class="forma-field__description" id="policyholder-name-description">As it appears on the policy</span><input type="text" id="policyholder-name" name="policyholder-name" data-event="policyholderNameChanged" aria-describedby="policyholder-name-description policyholder-name-refused" data-bind-aria-invalid="policyholderNameRefused"><template data-if="policyholderNameRefused"><p class="forma-validation-message" id="policyholder-name-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="policyholderNameMessage"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="policyholder-birth-date">Policyholder's date of birth</label><span class="forma-field__description" id="policyholder-birth-date-description">For example, 27 3 1974</span><input type="date" id="policyholder-birth-date" name="policyholder-birth-date" data-event="policyholderBirthDateChanged" aria-describedby="policyholder-birth-date-description policyholder-birth-date-refused" data-bind-aria-invalid="policyholderBirthDateRefused"><template data-if="policyholderBirthDateRefused"><p class="forma-validation-message" id="policyholder-birth-date-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="policyholderBirthDateMessage"></span></p></template></div>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="what-happened-section"><h2 id="what-happened-section">What happened</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="noticed-date">When did you first notice the damage?</label><span class="forma-field__description" id="noticed-date-description">If you are not sure, give your best estimate.</span><input type="date" id="noticed-date" name="noticed-date" data-event="noticedDateChanged" aria-describedby="noticed-date-description noticed-date-refused" data-bind-aria-invalid="noticedDateRefused"><template data-if="noticedDateRefused"><p class="forma-validation-message" id="noticed-date-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="noticedDateMessage"></span></p></template></div>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="water-source" aria-labelledby="water-source-legend" aria-describedby="water-source-refused" data-bind-aria-invalid="waterSourceRefused"><legend class="forma-choice-group__legend" id="water-source-legend">Where did the water come from?</legend>
+      
+<label class="forma-choice"><input type="radio" id="water-source-pipe" name="water-source" data-event="waterSourceChanged" value="pipe" aria-labelledby="water-source-pipe-label"><span class="forma-choice__content"><strong id="water-source-pipe-label">A burst or leaking pipe</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="water-source-appliance" name="water-source" data-event="waterSourceChanged" value="appliance" aria-labelledby="water-source-appliance-label"><span class="forma-choice__content"><strong id="water-source-appliance-label">A washing machine, dishwasher or other appliance</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="water-source-bathroom" name="water-source" data-event="waterSourceChanged" value="bathroom" aria-labelledby="water-source-bathroom-label"><span class="forma-choice__content"><strong id="water-source-bathroom-label">A bath, shower, sink or toilet</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="water-source-outside" name="water-source" data-event="waterSourceChanged" value="outside" aria-labelledby="water-source-outside-label"><span class="forma-choice__content"><strong id="water-source-outside-label">The roof, a window or a door</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="water-source-neighbour" name="water-source" data-event="waterSourceChanged" value="neighbour" aria-labelledby="water-source-neighbour-label"><span class="forma-choice__content"><strong id="water-source-neighbour-label">A neighbour's property</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="water-source-unknown" name="water-source" data-event="waterSourceChanged" value="unknown" aria-labelledby="water-source-unknown-label"><span class="forma-choice__content"><strong id="water-source-unknown-label">I do not know</strong></span></label>
+
+    <template data-if="waterSourceRefused"><p class="forma-validation-message" id="water-source-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="waterSourceMessage"></span></p></template></fieldset>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="neighbour-address">Neighbour's address</label><span class="forma-field__description" id="neighbour-address-description">Only if the water came from a neighbour's property. We will not contact them without telling you first.</span><textarea id="neighbour-address" name="neighbour-address" data-event="neighbourAddressChanged" rows="3" aria-describedby="neighbour-address-description neighbour-address-refused" data-bind-aria-invalid="neighbourAddressRefused"></textarea><template data-if="neighbourAddressRefused"><p class="forma-validation-message" id="neighbour-address-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="neighbourAddressMessage"></span></p></template></div>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="water-stopped" aria-labelledby="water-stopped-legend" aria-describedby="water-stopped-refused" data-bind-aria-invalid="waterStoppedRefused"><legend class="forma-choice-group__legend" id="water-stopped-legend">Has the water stopped?</legend>
+      
+<label class="forma-choice"><input type="radio" id="water-stopped-yes" name="water-stopped" data-event="waterStoppedChanged" value="yes" aria-labelledby="water-stopped-yes-label"><span class="forma-choice__content"><strong id="water-stopped-yes-label">Yes</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="water-stopped-no" name="water-stopped" data-event="waterStoppedChanged" value="no" aria-labelledby="water-stopped-no-label" aria-describedby="water-stopped-no-description"><span class="forma-choice__content"><strong id="water-stopped-no-label">No</strong><span id="water-stopped-no-description">Call our emergency line now on 0800 555 0142. You can finish this form afterwards.</span></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="water-stopped-unsure" name="water-stopped" data-event="waterStoppedChanged" value="unsure" aria-labelledby="water-stopped-unsure-label"><span class="forma-choice__content"><strong id="water-stopped-unsure-label">I am not sure</strong></span></label>
+
+    <template data-if="waterStoppedRefused"><p class="forma-validation-message" id="water-stopped-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="waterStoppedMessage"></span></p></template></fieldset>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="what-happened">Describe what happened</label><span class="forma-field__description" id="what-happened-description">For example, what you saw first and anything you did to stop the water. Up to 1,500 characters.</span><textarea id="what-happened" name="what-happened" data-event="whatHappenedChanged" rows="6" aria-describedby="what-happened-description what-happened-refused" data-bind-aria-invalid="whatHappenedRefused"></textarea><template data-if="whatHappenedRefused"><p class="forma-validation-message" id="what-happened-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="whatHappenedMessage"></span></p></template></div>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="what-was-damaged"><h2 id="what-was-damaged">What was damaged</h2>
+
+    
+<fieldset class="forma-choice-group" id="rooms" aria-describedby="rooms-description rooms-refused"><legend class="forma-choice-group__legend">Which rooms are affected?</legend><p class="forma-selection-guidance" id="rooms-description">Select all that apply.</p>
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="rooms-kitchen" name="rooms" data-event="roomsChanged" value="kitchen" aria-labelledby="rooms-kitchen-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="rooms-kitchen-label">Kitchen</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="rooms-bathroom" name="rooms" data-event="roomsChanged" value="bathroom" aria-labelledby="rooms-bathroom-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="rooms-bathroom-label">Bathroom or toilet</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="rooms-living-room" name="rooms" data-event="roomsChanged" value="living-room" aria-labelledby="rooms-living-room-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="rooms-living-room-label">Living room</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="rooms-bedroom" name="rooms" data-event="roomsChanged" value="bedroom" aria-labelledby="rooms-bedroom-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="rooms-bedroom-label">Bedroom</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="rooms-hallway" name="rooms" data-event="roomsChanged" value="hallway" aria-labelledby="rooms-hallway-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="rooms-hallway-label">Hallway or stairs</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="rooms-loft" name="rooms" data-event="roomsChanged" value="loft" aria-labelledby="rooms-loft-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="rooms-loft-label">Loft</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="rooms-garage" name="rooms" data-event="roomsChanged" value="garage" aria-labelledby="rooms-garage-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="rooms-garage-label">Garage or outbuilding</span></span></label>
+
+    <template data-if="roomsRefused"><p class="forma-validation-message" id="rooms-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="roomsMessage"></span></p></template></fieldset>
+
+    
+<fieldset class="forma-choice-group" id="damage" aria-describedby="damage-description damage-refused"><legend class="forma-choice-group__legend">What is damaged?</legend><p class="forma-selection-guidance" id="damage-description">Select all that apply.</p>
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="damage-building" name="damage" data-event="damageChanged" value="building" aria-labelledby="damage-building-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="damage-building-label">The building, such as walls, floors or ceilings</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="damage-fitted" name="damage" data-event="damageChanged" value="fitted" aria-labelledby="damage-fitted-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="damage-fitted-label">Fitted units, such as a kitchen or bathroom</span></span></label>
+
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="damage-belongings" name="damage" data-event="damageChanged" value="belongings" aria-labelledby="damage-belongings-label"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="damage-belongings-label">Belongings, such as furniture or electronics</span></span></label>
+
+    <template data-if="damageRefused"><p class="forma-validation-message" id="damage-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="damageMessage"></span></p></template></fieldset>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="belongings-list">Damaged belongings</label><span class="forma-field__description" id="belongings-list-description">Only if belongings are damaged. List up to 10 items, one on each line: the item, its rough age in years and its rough cost to replace in pounds. List the most valuable items first. Estimates are fine.</span><textarea id="belongings-list" name="belongings-list" data-event="belongingsListChanged" rows="6" aria-describedby="belongings-list-description belongings-list-refused" data-bind-aria-invalid="belongingsListRefused"></textarea><template data-if="belongingsListRefused"><p class="forma-validation-message" id="belongings-list-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="belongingsListMessage"></span></p></template></div>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="living-in-the-home"><h2 id="living-in-the-home">Living in the home</h2>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="living" aria-labelledby="living-legend" aria-describedby="living-refused" data-bind-aria-invalid="livingRefused"><legend class="forma-choice-group__legend" id="living-legend">Can people still live in the home safely?</legend>
+      
+<label class="forma-choice"><input type="radio" id="living-yes" name="living" data-event="livingChanged" value="yes" aria-labelledby="living-yes-label"><span class="forma-choice__content"><strong id="living-yes-label">Yes</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="living-limited" name="living" data-event="livingChanged" value="limited" aria-labelledby="living-limited-label"><span class="forma-choice__content"><strong id="living-limited-label">Yes, but without a working kitchen or bathroom</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="living-no" name="living" data-event="livingChanged" value="no" aria-labelledby="living-no-label"><span class="forma-choice__content"><strong id="living-no-label">No</strong></span></label>
+
+    <template data-if="livingRefused"><p class="forma-validation-message" id="living-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="livingMessage"></span></p></template></fieldset>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="staying">Where is everyone staying?</label><span class="forma-field__description" id="staying-description">Only if people cannot live in the home safely. For example, with family or in a hotel. Tell us if you need help finding somewhere.</span><textarea id="staying" name="staying" data-event="stayingChanged" rows="3" aria-describedby="staying-description staying-refused" data-bind-aria-invalid="stayingRefused"></textarea><template data-if="stayingRefused"><p class="forma-validation-message" id="staying-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="stayingMessage"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="support">Is there anything we should know to support you or someone in the home? (optional)</label><span class="forma-field__description" id="support-description">For example, a health condition, a young baby, or a need for information in large print. Up to 500 characters.</span><textarea id="support" name="support" data-event="supportChanged" rows="4" aria-describedby="support-description support-refused" data-bind-aria-invalid="supportRefused"></textarea><template data-if="supportRefused"><p class="forma-validation-message" id="support-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="supportMessage"></span></p></template></div>
+
+  
+</section>
+
+  
+<section class="forma-stack" aria-labelledby="how-to-reach-you"><h2 id="how-to-reach-you">How to reach you</h2>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="email">Email address</label><span class="forma-field__description" id="email-description">We will send your claim number here.</span><input type="text" inputmode="email" id="email" name="email" data-event="emailChanged" autocomplete="email" aria-describedby="email-description email-refused" data-bind-aria-invalid="emailRefused"><template data-if="emailRefused"><p class="forma-validation-message" id="email-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="emailMessage"></span></p></template></div>
+
+    
+<div class="forma-field"><label class="forma-field__label" for="phone">Phone number</label><span class="forma-field__description" id="phone-description">Include the country code if it is not a UK number.</span><input type="tel" id="phone" name="phone" data-event="phoneChanged" autocomplete="tel" aria-describedby="phone-description phone-refused" data-bind-aria-invalid="phoneRefused"><template data-if="phoneRefused"><p class="forma-validation-message" id="phone-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="phoneMessage"></span></p></template></div>
+
+    
+<fieldset class="forma-choice-group" role="radiogroup" id="call-time" aria-labelledby="call-time-legend" aria-describedby="call-time-refused" data-bind-aria-invalid="callTimeRefused"><legend class="forma-choice-group__legend" id="call-time-legend">Best time to call</legend>
+      
+<label class="forma-choice"><input type="radio" id="call-time-morning" name="call-time" data-event="callTimeChanged" value="morning" aria-labelledby="call-time-morning-label"><span class="forma-choice__content"><strong id="call-time-morning-label">Morning, 8am to 12pm</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="call-time-afternoon" name="call-time" data-event="callTimeChanged" value="afternoon" aria-labelledby="call-time-afternoon-label"><span class="forma-choice__content"><strong id="call-time-afternoon-label">Afternoon, 12pm to 5pm</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="call-time-evening" name="call-time" data-event="callTimeChanged" value="evening" aria-labelledby="call-time-evening-label"><span class="forma-choice__content"><strong id="call-time-evening-label">Evening, 5pm to 8pm</strong></span></label>
+
+      
+<label class="forma-choice"><input type="radio" id="call-time-any" name="call-time" data-event="callTimeChanged" value="any" aria-labelledby="call-time-any-label"><span class="forma-choice__content"><strong id="call-time-any-label">Any time</strong></span></label>
+
+    <template data-if="callTimeRefused"><p class="forma-validation-message" id="call-time-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="callTimeMessage"></span></p></template></fieldset>
+
+    
+<fieldset class="forma-choice-group" id="declaration" aria-describedby="declaration-refused"><legend class="forma-choice-group__legend">Declaration</legend>
+      
+<label class="forma-checkbox"><input class="forma-checkbox__input" type="checkbox" id="declaration-confirmed" name="declaration" data-event="declarationChanged" value="confirmed" aria-labelledby="declaration-confirmed-label" aria-describedby="declaration-confirmed-description"><span class="forma-checkbox__box" aria-hidden="true"></span><span class="forma-checkbox__text"><span class="forma-checkbox__label" id="declaration-confirmed-label">The information I have given is true as far as I know</span><span class="forma-checkbox__description" id="declaration-confirmed-description">Giving false information on purpose could mean we do not pay your claim.</span></span></label>
+
+    <template data-if="declarationRefused"><p class="forma-validation-message" id="declaration-refused"><span class="forma-validation-message__mark" aria-hidden="true">!</span><span data-text="declarationMessage"></span></p></template></fieldset>
+
+  
+</section>
+
+  
+<div class="forma-actions">
+    
+<button type="submit" name="send-claim" data-forma-variant="primary" data-bind-disabled="sending">Send claim</button>
+
+    
+<button type="submit" name="save-for-later" data-forma-variant="primary" data-bind-disabled="sending">Save and finish later</button>
+
+  </div>
+
+
+</form>
+</div>
+</div>
+</main>
+
+</body>
+</html>

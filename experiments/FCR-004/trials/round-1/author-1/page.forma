@@ -1,0 +1,111 @@
+<form-sectioned title="Report water damage to your home" event="claimSubmitted" lang="en-GB" summary="Tell us what happened and what was damaged. It takes about 10 minutes. You do not need every detail or receipt now: you can send more later." required-note="Answer every question unless it is marked &quot;optional&quot;.">
+  <form-summary id="problems" when-from="showProblems" title="There is a problem.">
+    <form-summary-item for="policy-number" when-from="policyNumberRefused" text-from="policyNumberMessage"></form-summary-item>
+    <form-summary-item for="policyholder-yes" when-from="policyholderRefused" text-from="policyholderMessage"></form-summary-item>
+    <form-summary-item for="your-name" when-from="yourNameRefused" text-from="yourNameMessage"></form-summary-item>
+    <form-summary-item for="relationship" when-from="relationshipRefused" text-from="relationshipMessage"></form-summary-item>
+    <form-summary-item for="policyholder-name" when-from="policyholderNameRefused" text-from="policyholderNameMessage"></form-summary-item>
+    <form-summary-item for="policyholder-birth-date" when-from="policyholderBirthDateRefused" text-from="policyholderBirthDateMessage"></form-summary-item>
+    <form-summary-item for="noticed-date" when-from="noticedDateRefused" text-from="noticedDateMessage"></form-summary-item>
+    <form-summary-item for="water-source-pipe" when-from="waterSourceRefused" text-from="waterSourceMessage"></form-summary-item>
+    <form-summary-item for="neighbour-address" when-from="neighbourAddressRefused" text-from="neighbourAddressMessage"></form-summary-item>
+    <form-summary-item for="water-stopped-yes" when-from="waterStoppedRefused" text-from="waterStoppedMessage"></form-summary-item>
+    <form-summary-item for="what-happened" when-from="whatHappenedRefused" text-from="whatHappenedMessage"></form-summary-item>
+    <form-summary-item for="rooms-kitchen" when-from="roomsRefused" text-from="roomsMessage"></form-summary-item>
+    <form-summary-item for="damage-building" when-from="damageRefused" text-from="damageMessage"></form-summary-item>
+    <form-summary-item for="belongings-list" when-from="belongingsListRefused" text-from="belongingsListMessage"></form-summary-item>
+    <form-summary-item for="living-yes" when-from="livingRefused" text-from="livingMessage"></form-summary-item>
+    <form-summary-item for="staying" when-from="stayingRefused" text-from="stayingMessage"></form-summary-item>
+    <form-summary-item for="support" when-from="supportRefused" text-from="supportMessage"></form-summary-item>
+    <form-summary-item for="email" when-from="emailRefused" text-from="emailMessage"></form-summary-item>
+    <form-summary-item for="phone" when-from="phoneRefused" text-from="phoneMessage"></form-summary-item>
+    <form-summary-item for="call-time-morning" when-from="callTimeRefused" text-from="callTimeMessage"></form-summary-item>
+    <form-summary-item for="declaration-confirmed" when-from="declarationRefused" text-from="declarationMessage"></form-summary-item>
+  </form-summary>
+  <form-alert when-from="claimNotSent" title="Your claim has not been sent." text-from="claimNotSentMessage"></form-alert>
+  <form-outcome when-from="answersSaved" title="Your answers are saved." text-from="answersSavedMessage"></form-outcome>
+  <form-section id="still-coming-in" heading="If water is still coming in">
+    <form-note text="Turn off your stopcock if it is safe to. If water is near electrics, do not touch them."></form-note>
+    <form-link label="Call our 24-hour emergency line on 0800 555 0142." href="tel:08005550142"></form-link>
+  </form-section>
+  <form-section id="your-policy" heading="Your policy">
+    <form-field id="policy-number" label="Policy number" name="policy-number" event="policyNumberChanged" description="It starts with HH and has 8 digits, for example HH20481736. It is on your policy letter and emails from us." type="text" autocomplete="off" error-when="policyNumberRefused" error-from="policyNumberMessage"></form-field>
+    <form-radio-group id="policyholder" legend="Are you the policyholder?" error-when="policyholderRefused" error-from="policyholderMessage">
+      <form-radio id="policyholder-yes" label="Yes" name="policyholder" event="policyholderChanged" value="yes"></form-radio>
+      <form-radio id="policyholder-no" label="No, I am reporting for someone else" name="policyholder" event="policyholderChanged" value="no"></form-radio>
+    </form-radio-group>
+    <form-field id="your-name" label="Your full name" name="your-name" event="yourNameChanged" description="Only if you are reporting for someone else." type="text" autocomplete="name" error-when="yourNameRefused" error-from="yourNameMessage"></form-field>
+    <form-select id="relationship" label="Your relationship to the policyholder" name="relationship" event="relationshipChanged" description="Only if you are reporting for someone else." error-when="relationshipRefused" error-from="relationshipMessage">
+      <option value="">Choose one</option>
+      <option value="husband-wife-or-partner">Husband, wife or partner</option>
+      <option value="son-or-daughter">Son or daughter</option>
+      <option value="other-relative">Other relative</option>
+      <option value="friend-or-carer">Friend or carer</option>
+      <option value="letting-agent">Letting agent</option>
+      <option value="solicitor-or-attorney">Solicitor or attorney</option>
+    </form-select>
+    <form-field id="policyholder-name" label="Policyholder's full name" name="policyholder-name" event="policyholderNameChanged" description="As it appears on the policy" type="text" error-when="policyholderNameRefused" error-from="policyholderNameMessage"></form-field>
+    <form-field id="policyholder-birth-date" label="Policyholder's date of birth" name="policyholder-birth-date" event="policyholderBirthDateChanged" description="For example, 27 3 1974" type="date" error-when="policyholderBirthDateRefused" error-from="policyholderBirthDateMessage"></form-field>
+  </form-section>
+  <form-section id="what-happened-section" heading="What happened">
+    <form-field id="noticed-date" label="When did you first notice the damage?" name="noticed-date" event="noticedDateChanged" description="If you are not sure, give your best estimate." type="date" error-when="noticedDateRefused" error-from="noticedDateMessage"></form-field>
+    <form-radio-group id="water-source" legend="Where did the water come from?" error-when="waterSourceRefused" error-from="waterSourceMessage">
+      <form-radio id="water-source-pipe" label="A burst or leaking pipe" name="water-source" event="waterSourceChanged" value="pipe"></form-radio>
+      <form-radio id="water-source-appliance" label="A washing machine, dishwasher or other appliance" name="water-source" event="waterSourceChanged" value="appliance"></form-radio>
+      <form-radio id="water-source-bathroom" label="A bath, shower, sink or toilet" name="water-source" event="waterSourceChanged" value="bathroom"></form-radio>
+      <form-radio id="water-source-outside" label="The roof, a window or a door" name="water-source" event="waterSourceChanged" value="outside"></form-radio>
+      <form-radio id="water-source-neighbour" label="A neighbour's property" name="water-source" event="waterSourceChanged" value="neighbour"></form-radio>
+      <form-radio id="water-source-unknown" label="I do not know" name="water-source" event="waterSourceChanged" value="unknown"></form-radio>
+    </form-radio-group>
+    <form-textarea id="neighbour-address" label="Neighbour's address" name="neighbour-address" event="neighbourAddressChanged" description="Only if the water came from a neighbour's property. We will not contact them without telling you first." rows="3" error-when="neighbourAddressRefused" error-from="neighbourAddressMessage"></form-textarea>
+    <form-radio-group id="water-stopped" legend="Has the water stopped?" error-when="waterStoppedRefused" error-from="waterStoppedMessage">
+      <form-radio id="water-stopped-yes" label="Yes" name="water-stopped" event="waterStoppedChanged" value="yes"></form-radio>
+      <form-radio id="water-stopped-no" label="No" name="water-stopped" event="waterStoppedChanged" value="no" description="Call our emergency line now on 0800 555 0142. You can finish this form afterwards."></form-radio>
+      <form-radio id="water-stopped-unsure" label="I am not sure" name="water-stopped" event="waterStoppedChanged" value="unsure"></form-radio>
+    </form-radio-group>
+    <form-textarea id="what-happened" label="Describe what happened" name="what-happened" event="whatHappenedChanged" description="For example, what you saw first and anything you did to stop the water. Up to 1,500 characters." rows="6" error-when="whatHappenedRefused" error-from="whatHappenedMessage"></form-textarea>
+  </form-section>
+  <form-section id="what-was-damaged" heading="What was damaged">
+    <form-checkbox-group id="rooms" legend="Which rooms are affected?" description="Select all that apply." error-when="roomsRefused" error-from="roomsMessage">
+      <form-checkbox id="rooms-kitchen" label="Kitchen" name="rooms" event="roomsChanged" value="kitchen"></form-checkbox>
+      <form-checkbox id="rooms-bathroom" label="Bathroom or toilet" name="rooms" event="roomsChanged" value="bathroom"></form-checkbox>
+      <form-checkbox id="rooms-living-room" label="Living room" name="rooms" event="roomsChanged" value="living-room"></form-checkbox>
+      <form-checkbox id="rooms-bedroom" label="Bedroom" name="rooms" event="roomsChanged" value="bedroom"></form-checkbox>
+      <form-checkbox id="rooms-hallway" label="Hallway or stairs" name="rooms" event="roomsChanged" value="hallway"></form-checkbox>
+      <form-checkbox id="rooms-loft" label="Loft" name="rooms" event="roomsChanged" value="loft"></form-checkbox>
+      <form-checkbox id="rooms-garage" label="Garage or outbuilding" name="rooms" event="roomsChanged" value="garage"></form-checkbox>
+    </form-checkbox-group>
+    <form-checkbox-group id="damage" legend="What is damaged?" description="Select all that apply." error-when="damageRefused" error-from="damageMessage">
+      <form-checkbox id="damage-building" label="The building, such as walls, floors or ceilings" name="damage" event="damageChanged" value="building"></form-checkbox>
+      <form-checkbox id="damage-fitted" label="Fitted units, such as a kitchen or bathroom" name="damage" event="damageChanged" value="fitted"></form-checkbox>
+      <form-checkbox id="damage-belongings" label="Belongings, such as furniture or electronics" name="damage" event="damageChanged" value="belongings"></form-checkbox>
+    </form-checkbox-group>
+    <form-textarea id="belongings-list" label="Damaged belongings" name="belongings-list" event="belongingsListChanged" description="Only if belongings are damaged. List up to 10 items, one on each line: the item, its rough age in years and its rough cost to replace in pounds. List the most valuable items first. Estimates are fine." rows="6" error-when="belongingsListRefused" error-from="belongingsListMessage"></form-textarea>
+  </form-section>
+  <form-section id="living-in-the-home" heading="Living in the home">
+    <form-radio-group id="living" legend="Can people still live in the home safely?" error-when="livingRefused" error-from="livingMessage">
+      <form-radio id="living-yes" label="Yes" name="living" event="livingChanged" value="yes"></form-radio>
+      <form-radio id="living-limited" label="Yes, but without a working kitchen or bathroom" name="living" event="livingChanged" value="limited"></form-radio>
+      <form-radio id="living-no" label="No" name="living" event="livingChanged" value="no"></form-radio>
+    </form-radio-group>
+    <form-textarea id="staying" label="Where is everyone staying?" name="staying" event="stayingChanged" description="Only if people cannot live in the home safely. For example, with family or in a hotel. Tell us if you need help finding somewhere." rows="3" error-when="stayingRefused" error-from="stayingMessage"></form-textarea>
+    <form-textarea id="support" label="Is there anything we should know to support you or someone in the home? (optional)" name="support" event="supportChanged" description="For example, a health condition, a young baby, or a need for information in large print. Up to 500 characters." rows="4" error-when="supportRefused" error-from="supportMessage"></form-textarea>
+  </form-section>
+  <form-section id="how-to-reach-you" heading="How to reach you">
+    <form-field id="email" label="Email address" name="email" event="emailChanged" description="We will send your claim number here." type="text" inputmode="email" autocomplete="email" error-when="emailRefused" error-from="emailMessage"></form-field>
+    <form-field id="phone" label="Phone number" name="phone" event="phoneChanged" description="Include the country code if it is not a UK number." type="tel" autocomplete="tel" error-when="phoneRefused" error-from="phoneMessage"></form-field>
+    <form-radio-group id="call-time" legend="Best time to call" error-when="callTimeRefused" error-from="callTimeMessage">
+      <form-radio id="call-time-morning" label="Morning, 8am to 12pm" name="call-time" event="callTimeChanged" value="morning"></form-radio>
+      <form-radio id="call-time-afternoon" label="Afternoon, 12pm to 5pm" name="call-time" event="callTimeChanged" value="afternoon"></form-radio>
+      <form-radio id="call-time-evening" label="Evening, 5pm to 8pm" name="call-time" event="callTimeChanged" value="evening"></form-radio>
+      <form-radio id="call-time-any" label="Any time" name="call-time" event="callTimeChanged" value="any"></form-radio>
+    </form-radio-group>
+    <form-checkbox-group id="declaration" legend="Declaration" error-when="declarationRefused" error-from="declarationMessage">
+      <form-checkbox id="declaration-confirmed" label="The information I have given is true as far as I know" name="declaration" event="declarationChanged" value="confirmed" description="Giving false information on purpose could mean we do not pay your claim."></form-checkbox>
+    </form-checkbox-group>
+  </form-section>
+  <form-actions>
+    <form-submit label="Send claim" name="send-claim" pending-from="sending"></form-submit>
+    <form-submit label="Save and finish later" name="save-for-later" pending-from="sending"></form-submit>
+  </form-actions>
+</form-sectioned>

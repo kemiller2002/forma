@@ -1,0 +1,120 @@
+{
+  "view": {
+    "showProblems": "bool",
+    "policyNumberRefused": "bool",
+    "policyNumberMessage": "text",
+    "policyholderRefused": "bool",
+    "policyholderMessage": "text",
+    "yourNameRefused": "bool",
+    "yourNameMessage": "text",
+    "relationshipRefused": "bool",
+    "relationshipMessage": "text",
+    "policyholderNameRefused": "bool",
+    "policyholderNameMessage": "text",
+    "policyholderBirthDateRefused": "bool",
+    "policyholderBirthDateMessage": "text",
+    "noticedDateRefused": "bool",
+    "noticedDateMessage": "text",
+    "waterSourceRefused": "bool",
+    "waterSourceMessage": "text",
+    "neighbourAddressRefused": "bool",
+    "neighbourAddressMessage": "text",
+    "waterStoppedRefused": "bool",
+    "waterStoppedMessage": "text",
+    "whatHappenedRefused": "bool",
+    "whatHappenedMessage": "text",
+    "roomsRefused": "bool",
+    "roomsMessage": "text",
+    "damageRefused": "bool",
+    "damageMessage": "text",
+    "belongingsListRefused": "bool",
+    "belongingsListMessage": "text",
+    "livingRefused": "bool",
+    "livingMessage": "text",
+    "stayingRefused": "bool",
+    "stayingMessage": "text",
+    "supportRefused": "bool",
+    "supportMessage": "text",
+    "emailRefused": "bool",
+    "emailMessage": "text",
+    "phoneRefused": "bool",
+    "phoneMessage": "text",
+    "callTimeRefused": "bool",
+    "callTimeMessage": "text",
+    "declarationRefused": "bool",
+    "declarationMessage": "text",
+    "claimNotSent": "bool",
+    "claimNotSentMessage": "text",
+    "answersSaved": "bool",
+    "answersSavedMessage": "text",
+    "sending": "bool"
+  },
+  "events": {
+    "claimSubmitted": {
+      "button": "text"
+    },
+    "policyNumberChanged": {
+      "value": "text"
+    },
+    "policyholderChanged": {
+      "value": "text"
+    },
+    "yourNameChanged": {
+      "value": "text"
+    },
+    "relationshipChanged": {
+      "value": "text"
+    },
+    "policyholderNameChanged": {
+      "value": "text"
+    },
+    "policyholderBirthDateChanged": {
+      "value": "text"
+    },
+    "noticedDateChanged": {
+      "value": "text"
+    },
+    "waterSourceChanged": {
+      "value": "text"
+    },
+    "neighbourAddressChanged": {
+      "value": "text"
+    },
+    "waterStoppedChanged": {
+      "value": "text"
+    },
+    "whatHappenedChanged": {
+      "value": "text"
+    },
+    "roomsChanged": {
+      "value": "text"
+    },
+    "damageChanged": {
+      "value": "text"
+    },
+    "belongingsListChanged": {
+      "value": "text"
+    },
+    "livingChanged": {
+      "value": "text"
+    },
+    "stayingChanged": {
+      "value": "text"
+    },
+    "supportChanged": {
+      "value": "text"
+    },
+    "emailChanged": {
+      "value": "text"
+    },
+    "phoneChanged": {
+      "value": "text"
+    },
+    "callTimeChanged": {
+      "value": "text"
+    },
+    "declarationChanged": {
+      "value": "text"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "forma.build-manifest/1",
+  "profile": "forma-strict-source/1",
+  "compiler": "0.1.0",
+  "forma": "2.2.0",
+  "registrySha256": "e02a6370dea5cc14c880e1c971fe2d3160e6afcbe3c3c5f7573670015cdc9acb",
+  "policySha256": "a5293b1b813e45a6b1897b8c41ae99a26795bc5a6e823a6e6e9f9b6bd74a3854",
+  "libraries": [
+    {
+      "path": "node_modules/@echelon-foundry/design-system/compositions/form-sectioned.forma",
+      "sha256": "cc7f1e23db8bba89c623e3f57efb8caaa923509d2e6af1c985535594749de253"
+    }
+  ],
+  "sources": [
+    {
+      "path": "page.forma",
+      "sha256": "d8b67d31960edd3e5c136168c8a942176c7070c0e5a335e376c74006b550dd99"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "page.html",
+      "sha256": "9eb04f32833f75f1eb6b622ddb9f18d56569a3b2bd33bebdde75602ca99e1d8e"
+    }
+  ],
+  "assets": []
+}
