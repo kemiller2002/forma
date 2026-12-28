@@ -1,6 +1,6 @@
 {
   "name": "@echelon-foundry/forma-conformance",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": false,
   "type": "module",
   "description": "Dev-only Playwright helpers for visual-engineering/UI-LAYOUT-INTERACTION@1.0.0: declared alignment groups, action outcomes, overflow, label integrity, corner and element containment, and focus visibility. Never part of the zero-runtime @echelon-foundry/design-system package.",
