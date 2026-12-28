@@ -20,7 +20,9 @@ Exit codes:
 
 - `0`: compliant
 - `1`: findings
-- `2`: usage error
+- `2`: usage error, or a file that does not exist (a site stylesheet or the `--forma` file)
+
+Without `--forma`, `PALETTE-COPY` is not checked.
 
 ## Interfaces
 

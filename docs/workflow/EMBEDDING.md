@@ -58,7 +58,24 @@ page.
 
 The contract is small and versioned. Hosts never see the engine's internal state.
 
-**Attributes:** `mode`, `instance` (optional stable id), `engine` (optional URL of the engine directory).
+**Attributes:** `mode`, `instance` (optional stable id; the element's `id` is used without it), `engine` (optional URL of the engine directory).
+
+The engine uses the instance id, and every id inside the editor starts with it.
+An id is used as it is when it starts with a letter, holds only letters, digits,
+`-` and `_`, is at most 64 characters long and is not in use by another
+`<forma-workflow>` on the page. Otherwise the element gets a generated id
+(`fw1`, `fw2`, …), and its own `id` attribute does not change.
+
+**Moving and removing the element.** Moving the element within the page keeps
+the document, history and selection, and does not send `forma-workflow-ready` again. When
+the element is taken out and put back later, it starts again with the edited
+document, not the inline one, and without its history or runtime state. If the text of
+the inline document has changed since the last start, that document is shown instead;
+`forma-workflow-load` and `forma-workflow-ready` are sent as on any start. Call
+`load` to show another document; while the element is out of the page, `load`
+stores the document for its return and other commands are refused. If the engine
+cannot return the document when the element is taken out, `forma-workflow-error` is
+sent on the element and the inline document is used at the next start.
 
 **Methods** (each returns a promise):
 
@@ -85,7 +102,7 @@ The contract is small and versioned. Hosts never see the engine's internal state
 | `forma-workflow-intent` | `object`, `action`, `target`, `command`, `label`, `parameters`. The host decides what to do. |
 | `forma-workflow-pick` | `objects`. |
 | `forma-workflow-refused` | `message`. A command was refused and nothing changed. |
-| `forma-workflow-error` | `message` (the engine failed to start). |
+| `forma-workflow-error` | `message` (the engine failed to start, or failed to return or free the document when the element was taken out). |
 
 A command that would introduce a new validation error is refused. Examples are a
 dangling connection, a port over its limit, or a blank name. Unknown metadata
@@ -98,6 +115,7 @@ and extensions survive every edit.
 - **Touch and mobile.** Tap selects. No operation needs dragging: "Connect" then tap a target, the Connect form, the Move buttons and the Position and size fields all work without it. Handles have a 44px hit area. Below 64rem the layout stacks, with the canvas first, and the canvas scrolls inside its own region.
 - **Zoom and pan.** Use the zoom buttons. Pan by scrolling the canvas. Zoom is view state and is never saved.
 - **Announcements.** A polite live region reports each change, refusal and selection.
+- **Typing and place.** A redraw keeps focus, the cursor, open sections and typing in progress, also when the host sends an update. When the focused control is gone or disabled, focus moves to its section title, its toolbar group or the inspector heading. A name or other field is saved when the person leaves it. A form such as "Add reference" keeps its fields until it is accepted; selecting another object or loading another document clears it. A refusal is announced but not shown, so a host should also show the `message` of `forma-workflow-refused`.
 
 ## .NET hosts
 

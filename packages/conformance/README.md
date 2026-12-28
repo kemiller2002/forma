@@ -143,7 +143,11 @@ detector.
 - `measureOverflow(page)` / `expectNoOverflow(page)`: page-level horizontal
   overflow, plus text clipped by an `overflow: hidden | clip` container.
   Content inside a scroll container (`auto | scroll`) is reachable. It is the
-  contract's permitted contained scroller, so it is not reported.
+  contract's permitted contained scroller, so it is not reported. A page that
+  answered with an HTTP error (status 400 or above) or that shows nothing is
+  `UNKNOWN`. A page of images only is measured. To measure an error page on
+  purpose, pass `{ errorPage: true }`. Safari versions that do not report the
+  response status cannot detect the HTTP error.
 - `measureLabelIntegrity(locator)` / `expectLabelIntact(locator)`: the label's
   content fits its box and the box is on screen. An inline label has no
   measurable box and reports `UNKNOWN`; measure its block container instead.

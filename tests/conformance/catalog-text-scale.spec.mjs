@@ -35,6 +35,8 @@ const BASE_DOCUMENT = `<!doctype html><html lang="en"><head><meta charset="utf-8
 
 const renderExample = (page, html) => page.evaluate(markup => {
   document.body.innerHTML = /<main\b/.test(markup) ? markup : `<main>${markup}</main>`;
+  // The theme choice ships hidden. Show it as the theme bootstrap does, or there is nothing to measure.
+  for (const control of document.querySelectorAll("[data-forma-theme-choice]")) control.hidden = false;
   window.scrollTo(0, 0);
 }, html);
 

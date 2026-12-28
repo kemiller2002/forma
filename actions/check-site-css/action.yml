@@ -9,8 +9,8 @@ inputs:
     description: Space-separated site stylesheet paths (no Forma files).
     required: true
   forma:
-    description: Installed Forma stylesheet used to detect copied palette values.
-    default: assets/forma/forma-echelon-marketing.css
+    description: Installed Forma stylesheet used to detect copied palette values. The check fails if the file does not exist. Set it to an empty string to skip the palette check.
+    default: assets/forma/forma-marketing.css
   working-directory:
     description: Directory the paths are relative to.
     default: .
@@ -28,4 +28,9 @@ runs:
         FORMA_CSS: ${{ inputs.forma }}
       run: |
         read -r -a files <<< "$SITE_CSS"
-        dotnet run --project "$GITHUB_ACTION_PATH/../../tools/SiteCssPolicy/SiteCssPolicy.fsproj" -- --forma "$FORMA_CSS" "${files[@]}"
+        palette=(--forma "$FORMA_CSS")
+        if [ -z "$FORMA_CSS" ]; then
+          palette=()
+          echo "::notice::The forma input is empty, so copied palette values are not checked."
+        fi
+        dotnet run --project "$GITHUB_ACTION_PATH/../../tools/SiteCssPolicy/SiteCssPolicy.fsproj" -- "${palette[@]}" "${files[@]}"

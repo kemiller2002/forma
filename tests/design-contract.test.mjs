@@ -77,6 +77,22 @@ test("the CLI returns no rendered output for an invalid contract", () => {
   assert.match(result.stderr, /DBC_VERSION_UNSUPPORTED \$\.schemaVersion/);
 });
 
+test("textarea rows outside the published range are refused, whatever their type", () => {
+  const withRows = rows => {
+    const document = structuredClone(valid);
+    document.root.children[0].children[0].control = { kind: "textarea", rows };
+    return document;
+  };
+  const { minimum, maximum } = read("schemas/design/1.0/forma-design.schema.json").$defs.control.properties.rows;
+  for (const rows of ['4" onfocus="void 0', "4", null, 2.5, minimum - 1, maximum + 1]) {
+    const document = withRows(rows);
+    assert.ok(validateDesignContract(document).some(item => item.code === "DBC_CONTROL_ROWS" && item.path.endsWith(".control.rows")), JSON.stringify(rows));
+    assert.throws(() => renderDesignContract(document), /DBC_CONTROL_ROWS/);
+  }
+  for (const rows of [minimum, maximum]) assert.match(renderDesignContract(withRows(rows)), new RegExp(`<textarea [^>]*rows="${rows}">`));
+  assert.match(renderDesignContract(withRows(undefined)), /<textarea [^>]*rows="4">/);
+});
+
 test("published schema and capabilities pin the same supported version", () => {
   const schema = read("schemas/design/1.0/forma-design.schema.json");
   const capabilities = read("contracts/design-capabilities.json");

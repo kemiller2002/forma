@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 // Rendered gate. The presentation checker reads a page's vocabulary; this runs the page. It loads the page with
 // the real Limen kernel once per state file and viewport, and fails on what a reader would see as broken:
+//   - the page does not load, or a style sheet answers with an HTTP error, cannot be reached, or has a type
+//     the browser refuses (a style sheet refused for another reason, such as its integrity value, is not seen);
+//   - the page shows nothing after the kernel has run: no text and no element with a size (an empty box that
+//     has a size counts as something);
 //   - the kernel stops or reports a diagnostic (a binding to a key the state does not provide, for example);
 //   - the page scrolls sideways (the elements that cause it are named);
 //   - a word that fits its line is split across lines;
@@ -18,6 +22,7 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { showsSomething } from "../../packages/conformance/src/visibility.mjs";
 import { clippedText, escapes, lowContrast, splitWords } from "./measures.mjs";
 
 const require = createRequire(import.meta.url);
@@ -57,7 +62,7 @@ const serve = (roots, view) => new Promise(resolve => {
     if (request.url === "/__kernel.js") return response.writeHead(200, { "content-type": TYPES[".js"] }).end(kernelModule(view));
     const file = resolveFile(roots, request.url);
     const body = file ? await readFile(file).catch(() => null) : null;
-    return body ? response.writeHead(200, { "content-type": TYPES[path.extname(file)] ?? "application/octet-stream" }).end(body) : response.writeHead(404).end();
+    return body ? response.writeHead(200, { "content-type": TYPES[path.extname(file)] ?? "application/octet-stream" }).end(body) : response.writeHead(404).end("Not found");
   });
   server.listen(0, "127.0.0.1", () => resolve(server));
 });
@@ -90,12 +95,36 @@ export const applyTextScale = async (context, page, scale) => {
   return { measured, blocked: scaleMismatch(measured, scale, base) };
 };
 
+// Pure: why a style sheet that answered is not applied, or null. In standards mode the browser refuses any
+// type but text/css; a page without a doctype may use another type from its own origin.
+export const styleSheetProblem = ({ status, type, sameOrigin }, standardsMode) => {
+  const essence = type.split(";")[0].trim().toLowerCase();
+  if (status >= 400) return `answered HTTP ${status}`;
+  return status >= 300 || essence === "" || essence === "text/css" || (sameOrigin && !standardsMode) ? null : `was refused: its type is ${essence}, not text/css`;
+};
+
 // One state at one viewport: a list of { kind, detail }.
 const findingsFor = async (context, origin, variant) => {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", error => errors.push(String(error).slice(0, 240)));
-  await page.goto(origin);
+  const isSheet = request => request.resourceType() === "stylesheet";
+  const answered = [];
+  const unreachable = [];
+  page.on("response", response => {
+    if (isSheet(response.request())) answered.push({ url: response.url(), status: response.status(), type: response.headers()["content-type"] ?? "", sameOrigin: response.url().startsWith(origin) });
+  });
+  page.on("requestfailed", request => {
+    // An aborted request either answered with an error, which is reported above, or is no longer wanted.
+    const reason = request.failure()?.errorText ?? "no answer";
+    if (isSheet(request) && reason !== "net::ERR_ABORTED") unreachable.push({ url: request.url(), problem: `could not be reached (${reason})` });
+  });
+  const response = await page.goto(origin);
+  if (!response.ok()) {
+    // There is no page to measure.
+    await page.close();
+    return [{ kind: "not loaded", detail: `the page answered HTTP ${response.status()}` }];
+  }
   await page.addScriptTag({ type: "module", url: "/__kernel.js" });
   await page.waitForFunction(() => document.documentElement.dataset.kernel !== undefined, null, { timeout: 10_000 }).catch(() => null);
   const scale = await applyTextScale(context, page, variant.scale);
@@ -105,7 +134,11 @@ const findingsFor = async (context, origin, variant) => {
     return [scale.blocked];
   }
   const kernel = await page.evaluate(kernelFacts);
+  const standardsMode = await page.evaluate(() => document.compatMode === "CSS1Compat");
+  const sheets = [...answered.map(sheet => ({ url: sheet.url, problem: styleSheetProblem(sheet, standardsMode) })).filter(({ problem }) => problem), ...unreachable];
   const found = [
+    ...sheets.map(({ url, problem }) => ({ kind: "not loaded", detail: `style sheet ${url.replace(origin, "/")} ${problem}` })),
+    ...(await page.evaluate(showsSomething) ? [] : [{ kind: "nothing shown", detail: "the page shows no text and no element with a size" }]),
     ...(kernel.status === "running" ? [] : [{ kind: "kernel", detail: `the Limen kernel is "${kernel.status}", not running` }]),
     ...kernel.diagnostics.map(detail => ({ kind: "kernel", detail })),
     ...errors.map(detail => ({ kind: "script error", detail })),

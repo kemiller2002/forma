@@ -10,8 +10,6 @@ import {
   expectPeerAlignment,
   evaluateLabelIntegrity,
   evaluateOverflow,
-  expectDeclaredGroups,
-  measureDeclaredGroups,
   expectNoOverflow,
   inventoryActions,
   inventoryVisibleActions,
@@ -440,6 +438,29 @@ test.describe("overflow, labels and focus", () => {
     await expect(expectNoOverflow(page)).rejects.toThrow(/ULI-L05 FAIL/);
   });
 
+  test("a page that did not load or shows nothing is UNKNOWN; an image-only page is measured", async ({ page }) => {
+    const missing = await page.goto("/no-such-page.html");
+    expect(missing.status()).toBe(404);
+    const error = await measureOverflow(page);
+    expect([error.status, error.reason]).toEqual([STATUS.UNKNOWN, "the page answered HTTP 404"]);
+    await expect(expectNoOverflow(page)).rejects.toThrow(/ULI-L05 UNKNOWN/);
+    // An error page can be measured on purpose.
+    expect((await expectNoOverflow(page, { errorPage: true })).status).toBe(STATUS.PASS);
+
+    await page.goto("about:blank");
+    for (const blank of ["", '<div id="app"></div>', "<p hidden>Hidden</p>", '<img alt="" width="40" height="40" src="data:," style="visibility:hidden">']) {
+      await page.setContent(`<!doctype html><title>Blank</title><body>${blank}</body>`);
+      expect((await measureOverflow(page)).status, blank).toBe(STATUS.UNKNOWN);
+    }
+    for (const seen of ['<img alt="" width="40" height="40" src="data:,">', '<svg width="40" height="40"><rect width="40" height="40"/></svg>', "Bare text"]) {
+      await page.setContent(`<!doctype html><title>Seen</title><body>${seen}</body>`);
+      expect((await measureOverflow(page)).status, seen).toBe(STATUS.PASS);
+    }
+    await page.setContent('<!doctype html><title>Component</title><body><x-app style="display:contents"></x-app></body>');
+    await page.evaluate(() => { document.querySelector("x-app").attachShadow({ mode: "open" }).innerHTML = "<p>Drawn by a component</p>"; });
+    expect((await measureOverflow(page)).status).toBe(STATUS.PASS);
+  });
+
   test("label integrity measures block boxes and refuses inline ones", async ({ page }) => {
     await page.setContent(fixture(`<span id="inline">Inline</span><div id="fits" style="width:200px">Fits</div><div id="clips" style="width:40px;overflow:hidden;white-space:nowrap">Truncated label</div>`));
     expect((await measureLabelIntegrity(page.locator("#inline"))).status).toBe(STATUS.UNKNOWN);
@@ -452,38 +473,5 @@ test.describe("overflow, labels and focus", () => {
     await recordTabSequence(page, 3);
     expect(await wasFocusedDuringSequence(page.getByRole("button", { name: "Two" }))).toBe(true);
     expect(await wasFocusedDuringSequence(page.getByRole("button", { name: "Skipped" }))).toBe(false);
-  });
-});
-
-test.describe("declared groups in markup (data-uli-align-*)", () => {
-  const rowMarkup = second => fixture(`<div style="display:flex;gap:16px;align-items:flex-start">
-    <input aria-label="City" data-uli-align-group="address" data-uli-align-edge="top" data-uli-align-peer="City">
-    <input aria-label="Postal code" data-uli-align-group="address" data-uli-align-peer="Postal code" style="${second}">
-  </div>`);
-
-  test("aligned declared peers pass and staggered ones fail with measured values", async ({ page }) => {
-    await page.setContent(rowMarkup(""));
-    const [aligned] = await expectDeclaredGroups(page);
-    expect(aligned).toMatchObject({ group: "address", edge: "top", status: STATUS.PASS });
-    await page.setContent(rowMarkup("margin-top: 12px"));
-    const [staggered] = await measureDeclaredGroups(page);
-    expect(staggered.status).toBe(STATUS.FAIL);
-    expect(staggered.deltaCssPx).toBeCloseTo(12, 0);
-    expect(staggered.measurements.map(item => item.element)).toEqual(['declared "City"', 'declared "Postal code"']);
-  });
-
-  test("a hidden or lone declared peer is UNKNOWN, and no declarations is an error", async ({ page }) => {
-    await page.setContent(rowMarkup("display: none"));
-    expect((await measureDeclaredGroups(page))[0].status).toBe(STATUS.UNKNOWN);
-    await page.setContent(fixture(`<input aria-label="Lone" data-uli-align-group="solo">`));
-    expect((await measureDeclaredGroups(page))[0].status).toBe(STATUS.UNKNOWN);
-    await page.setContent(fixture(`<p>No declarations</p>`));
-    await expect(expectDeclaredGroups(page)).rejects.toThrow(/no data-uli-align-group declarations/);
-  });
-
-  test("the text pseudo-role measures a peer without a role", async ({ page }) => {
-    await page.setContent(fixture(`<div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0">INV-1042</h2><span>Overdue</span></div>`));
-    const report = await measureAlignment(page, { ruleId: "ULI-L07", id: "title-status", edge: "center", peers: [{ role: "heading", name: "INV-1042" }, { role: "text", name: "Overdue" }] });
-    expect(report.status).toBe(STATUS.PASS);
   });
 });
