@@ -123,7 +123,7 @@ test("the family's contract holds the form's own regions: sections that open wit
     ["no section", "FORMA-P062", /0 'section' region/, page(text => text.slice(0, text.indexOf("<form-section ")) + actions + "</form-sectioned>")],
     ["a library whose section has no heading", "FORMA-P064", /'section' region has no heading/, library(replace('<h2 id="{id}">{heading}</h2>', '<p id="{id}">{heading}</p>'))],
     ["a library that puts a stranger in the form", "FORMA-P063", /<p> is not a region of LAY-FORM-SECTIONED in the 'form' region/, library(replace('<slot content="components" allow="form-alert form-summary form-outcome form-section form-actions"></slot>', '<p>Note</p><slot content="components" allow="form-alert form-summary form-outcome form-section form-actions"></slot>'))],
-    ["four messages", "FORMA-P062", /4 'message' region/, page(text => text.replace(/(<form-alert [^>]*><\/form-alert>)/, "$1$1$1"))],
+    ["the same message twice", "FORMA-P050", /Two messages of this form show for 'refused'/, page(text => text.replace(/(<form-alert [^>]*><\/form-alert>)/, "$1$1"))],
     ["an outcome among the actions", "FORMA-S001", /<form-outcome> is not a composition/, page(replace("<form-actions>", '<form-actions><form-outcome when-from="saved" title="Saved" text-from="savedMessage"></form-outcome>'))],
     ["an alert after the sections", "FORMA-P062", /'message' region must come first/, page(text => { const alert = text.match(/<form-alert [^>]*><\/form-alert>/)[0]; return text.replace(alert, "").replace("<form-actions>", `${alert}<form-actions>`); })],
     ["a library with a second form", "FORMA-P062", /2 'form' region/, library(replace("</form>\n</div>", "</form><form></form>\n</div>"))]

@@ -37,7 +37,7 @@ The compiled page runs with the real Limen kernel (0.9.1) and a test engine in C
 ## Not covered
 
 - The engine is JavaScript test code. The initiative's rule is F# compiled to WebAssembly for application authority; none has driven this form.
-- Effects (saving over HTTP), a pending state that lasts, and focus moving to the alert.
+- Effects such as saving over HTTP.
 
 - A field's `type` and `autocomplete` can disagree (`type="email"` with `autocomplete="current-password"`), and a field that collects personal data may omit `autocomplete`. Neither is checked.
 - `min`, `max`, `step`, `pattern`, `maxlength` and `placeholder` are not offered (see the 2026-12-27 section for why).
@@ -153,3 +153,16 @@ Among the hostile ones it found pages that still lost an answer or hid a message
 Two false alarms are gone: a select that a script fills, and a hidden field, on pages written by hand. The same 21 ordinary forms still compile.
 
 Still compile: choices or labels with the same words, an empty option label, and a second submit button that stays enabled while the first saves.
+
+## Parts the held-out forms lacked (2026-12-28)
+
+Two authors of FCR-004's held-out forms could not say conditional questions, repeated rows, a running total, a notice, keeping an unfinished form or what follows it; a third lacked choices supplied by the application. `source/trip.forma` is a fifth page, written for this, that uses compositions for all of them. It runs with Limen 0.9.1 and a test engine in three browsers (`tests/browser/strict-form-parts.spec.mjs`).
+
+| Found | Done |
+|---|---|
+| Limen checks a form's validity before its submit event, whatever `novalidate` or `formnovalidate` say | Neither is offered. `app-required` leaves the check to the application; `form-save` is an event of its own, so a half-typed date does not hold it |
+| Limen writes every bound value at each answer, over what is being typed in a field that reports on leaving it | `form-row-field` with `value-from` reports at every key |
+| A label in a row cannot name its control in the source | Limen binds `for` and `id`; FORMA-P021 reads the bound pair |
+| Two conditional parts on one state were not compared with each other | FORMA-P029, P039 and P050 compare what is on the page together, and leave exclusive branches alone |
+
+Not covered: a file upload, a character limit the browser enforces, a description on a question in a row, and hyphenation, which was not checked in a browser.
