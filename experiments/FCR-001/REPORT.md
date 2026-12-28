@@ -85,7 +85,7 @@ validator, replacing its hand-mirrored catalog with the generated registry. That
 
 | Page | Errors | Foreign class uses (distinct) | Other findings |
 |------|-------:|------------------------------:|----------------|
-| HelixNote `index.html` | 231 | 221 (44); `hn-muted` alone is 92 | 2 unlabelled inputs, 6 stylesheets and 2 scripts outside policy, no view contract |
+| HelixNote `index.html` | 231 | 221 (44); one class for muted text is 92 | 2 unlabelled inputs, 6 stylesheets and 2 scripts outside policy, no view contract |
 | Aevor Virtual `index.html` | 580 | 557 (75); buttons, fields and hints duplicate Forma controls | 4 inline styles, 8 `data:,` placeholder URLs, 1 multi-root Limen template, 1 dead button |
 | Forma Studio site (built) | 54 | 49 (28) | 5 stylesheets outside policy |
 
@@ -107,7 +107,7 @@ performance run was made for this slice.
 3. A toned section was inset, not full-bleed. **Closed by WI-0081:** `data-forma-bleed="full"` (see the
    addendum). Three other items first listed here were wrong; see correction C1.
 4. Nested `data-forma-theme` on a section gives an unreadable heading. Static validation passes it.
-5. No centred single-task layout: HelixNote needs a local `hn-auth`. No muted text class (92 uses in
+5. No centred single-task layout: HelixNote needs a local class. No muted text class (92 uses in
    HelixNote). No danger button variant.
 6. Forma has no content model, so required child elements are unknown to the validator.
 7. The F2 validation message is visible before any input. Cause not investigated.

@@ -7,8 +7,8 @@
     "checking": false,
     "signedOut": true,
     "signedIn": false,
-    "loginGoogleUrl": "http://localhost:5002/auth/login-google",
-    "loginMicrosoftUrl": "http://localhost:5002/auth/login-microsoft"
+    "signInUrlA": "http://localhost:5002/auth/sign-in-a",
+    "signInUrlB": "http://localhost:5002/auth/sign-in-b"
   },
   "browser": "chromium 158.0.8127.88",
   "modes": {

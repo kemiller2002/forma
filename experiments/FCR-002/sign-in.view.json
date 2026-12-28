@@ -4,8 +4,8 @@
     "signedOut": "boolean",
     "signedIn": "boolean",
     "announcement": "string",
-    "loginGoogleUrl": "string",
-    "loginMicrosoftUrl": "string"
+    "signInUrlA": "string",
+    "signInUrlB": "string"
   },
   "events": {
     "key": {}

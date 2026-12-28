@@ -29,5 +29,5 @@
     }
   ],
   "exceptions": [],
-  "viewContract": "helixnote-auth.view.json"
+  "viewContract": "sign-in.view.json"
 }
