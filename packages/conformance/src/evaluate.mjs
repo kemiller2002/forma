@@ -199,9 +199,12 @@ export const evaluateActionOutcome = ({ ruleId, action, outcome, pre, post, cont
 // container that clips (overflow hidden/clip), FAILS even when clipping hides
 // it. Content inside a scroll container (overflow auto/scroll) is reachable
 // and is the contract's permitted contained scroller, so callers must not
-// report it as an escape.
-export const evaluateOverflow = ({ scrollWidth, clientWidth, escapes = [] }) => {
+// report it as an escape. A page that answered with an HTTP error, or that shows
+// nothing, is not evidence about the page that was meant.
+export const evaluateOverflow = ({ scrollWidth, clientWidth, escapes = [], httpStatus = 0, visible = true }) => {
+  if (httpStatus >= 400) return { ruleId: "ULI-L05", status: STATUS.UNKNOWN, reason: `the page answered HTTP ${httpStatus}`, escapes: [] };
   if (!(clientWidth > 0)) return { ruleId: "ULI-L05", status: STATUS.UNKNOWN, reason: "no viewport width observed", escapes: [] };
+  if (!visible) return { ruleId: "ULI-L05", status: STATUS.UNKNOWN, reason: "the page shows nothing", escapes: [] };
   const pageOverflow = scrollWidth - clientWidth;
   const failed = pageOverflow > 0 || escapes.length > 0;
   return {

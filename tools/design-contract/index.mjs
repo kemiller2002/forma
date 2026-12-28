@@ -112,6 +112,7 @@ export const validateDesignContract = document => {
         if (!text(field.label)) findings.push(diagnostic("DBC_FIELD_LABEL", `${fieldPath}.label`, "field needs a visible programmatic label"));
         rejectUnknown(field.control, `${fieldPath}.control`, new Set(["kind", "value", "checked", "required", "readonly", "disabled", "autocomplete", "inputmode", "rows", "options"]));
         if (!CONTROL_KINDS.has(field.control?.kind)) findings.push(diagnostic("DBC_CONTROL_KIND", `${fieldPath}.control.kind`, "control kind is not supported by the 1.0 form renderer"));
+        if (field.control?.rows !== undefined && !(Number.isInteger(field.control.rows) && field.control.rows >= 2 && field.control.rows <= 20)) findings.push(diagnostic("DBC_CONTROL_ROWS", `${fieldPath}.control.rows`, "rows must be a whole number from 2 to 20"));
         if (new Set(["select", "radio-group"]).has(field.control?.kind) && !array(field.control?.options).length) findings.push(diagnostic("DBC_CONTROL_OPTIONS", `${fieldPath}.control.options`, `${field.control.kind} needs at least one option`));
         for (const [optionIndex, option] of array(field.control?.options).entries()) rejectUnknown(option, `${fieldPath}.control.options[${optionIndex}]`, new Set(["value", "label", "selected", "disabled"]));
         rejectUnknown(field.validation, `${fieldPath}.validation`, new Set(["kind", "message"]));
@@ -162,7 +163,7 @@ const requiredLabel = field => `${field.label}${field.control.required && !/\bre
 
 const renderNativeControl = field => {
   const kind = field.control.kind;
-  if (kind === "textarea") return `<textarea ${inputAttributes(field)} rows="${field.control.rows ?? 4}">${escapeHtml(field.control.value ?? "")}</textarea>`;
+  if (kind === "textarea") return `<textarea ${inputAttributes(field)} ${attrs([["rows", field.control.rows ?? 4]])}>${escapeHtml(field.control.value ?? "")}</textarea>`;
   if (kind === "select") return `<span class="forma-select"><select class="forma-select__input" ${inputAttributes(field)}>${array(field.control.options).map(option => `<option ${attrs([["value", option.value], ["selected", option.selected], ["disabled", option.disabled]])}>${escapeHtml(option.label)}</option>`).join("")}</select><span class="forma-select__indicator" aria-hidden="true"></span></span>`;
   return `<input ${attrs([["type", kind], ["id", field.id], ["name", field.name], ["required", field.control.required], ["readonly", field.control.readonly], ["disabled", field.control.disabled], ["autocomplete", field.control.autocomplete], ["inputmode", field.control.inputmode], ["value", field.control.value], ["aria-describedby", fieldDescriptionIds(field) || undefined]])}>`;
 };

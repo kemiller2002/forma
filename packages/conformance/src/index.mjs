@@ -27,6 +27,7 @@ import {
 // below only observe. Missing evidence is UNKNOWN, never PASS.
 
 import { pageOf, settleFontsAndFrames } from "./settle.mjs";
+import { showsSomething } from "./visibility.mjs";
 
 export * from "./evaluate.mjs";
 export * from "./geometry.mjs";
@@ -338,8 +339,9 @@ export { CONTRACT_WIDTHS };
 
 // Observe horizontal overflow of the page. Only containers that clip
 // (overflow hidden or clip) count as hiding text; scroll containers keep
-// their content reachable and are skipped.
-export const measureOverflow = async page => {
+// their content reachable and are skipped. Pass { errorPage: true } to measure a
+// page that is meant to answer with an HTTP error, such as a site's 404 page.
+export const measureOverflow = async (page, { errorPage = false } = {}) => {
   await settleFontsAndFrames(page);
   const observation = await page.evaluate(() => {
     const viewport = document.documentElement.clientWidth;
@@ -371,13 +373,15 @@ export const measureOverflow = async page => {
         (rect.right > viewport + 0.5 || rect.left < -0.5 || (clip?.rect && (rect.right > clip.rect.right + 0.5 || rect.left < clip.rect.left - 0.5))));
       return escaped ? [`${element.tagName.toLowerCase()} "${text.textContent.trim().slice(0, 40)}" ${escaped.left.toFixed(1)}..${escaped.right.toFixed(1)}`] : [];
     });
-    return { scrollWidth: document.documentElement.scrollWidth, clientWidth: viewport, escapes };
+    const httpStatus = performance.getEntriesByType("navigation")[0]?.responseStatus ?? 0;
+    return { scrollWidth: document.documentElement.scrollWidth, clientWidth: viewport, escapes, httpStatus };
   });
-  return evaluateOverflow(observation);
+  const visible = await page.evaluate(showsSomething);
+  return evaluateOverflow({ ...observation, visible, ...(errorPage ? { httpStatus: 0 } : {}) });
 };
 
-export const expectNoOverflow = async page => {
-  const report = await measureOverflow(page);
+export const expectNoOverflow = async (page, options) => {
+  const report = await measureOverflow(page, options);
   expect(report.status, `${report.ruleId} ${report.status}: ${report.reason}\n${report.escapes.join("\n")}`).toBe(STATUS.PASS);
   return report;
 };

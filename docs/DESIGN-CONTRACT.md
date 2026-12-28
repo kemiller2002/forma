@@ -10,7 +10,7 @@ node tools/design-contract/cli.mjs validate examples/design/valid/customer-form.
 node tools/design-contract/cli.mjs render examples/design/valid/customer-form.forma-design.json
 ```
 
-`validate` exits nonzero and prints stable diagnostic codes and JSON paths when a document is invalid. `render` validates first and emits no HTML on failure. The published JSON Schema supplies structural validation; the CLI adds contextual rules such as parent-child legality, ID references, standard-mode alignment, action binding, and feedback targets.
+`validate` exits nonzero and prints stable diagnostic codes and JSON paths when a document is invalid. `render` validates first and emits no HTML on failure. The published JSON Schema supplies structural validation; the CLI adds contextual rules such as parent-child legality, ID references, standard-mode alignment, action binding, and feedback targets. A `rows` value must be a whole number from 2 to 20 (`DBC_CONTROL_ROWS`).
 
 ## Modes
 

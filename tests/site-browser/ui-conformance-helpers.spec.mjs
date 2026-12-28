@@ -440,6 +440,29 @@ test.describe("overflow, labels and focus", () => {
     await expect(expectNoOverflow(page)).rejects.toThrow(/ULI-L05 FAIL/);
   });
 
+  test("a page that did not load or shows nothing is UNKNOWN; an image-only page is measured", async ({ page }) => {
+    const missing = await page.goto("/no-such-page.html");
+    expect(missing.status()).toBe(404);
+    const error = await measureOverflow(page);
+    expect([error.status, error.reason]).toEqual([STATUS.UNKNOWN, "the page answered HTTP 404"]);
+    await expect(expectNoOverflow(page)).rejects.toThrow(/ULI-L05 UNKNOWN/);
+    // An error page can be measured on purpose.
+    expect((await expectNoOverflow(page, { errorPage: true })).status).toBe(STATUS.PASS);
+
+    await page.goto("about:blank");
+    for (const blank of ["", '<div id="app"></div>', "<p hidden>Hidden</p>", '<img alt="" width="40" height="40" src="data:," style="visibility:hidden">']) {
+      await page.setContent(`<!doctype html><title>Blank</title><body>${blank}</body>`);
+      expect((await measureOverflow(page)).status, blank).toBe(STATUS.UNKNOWN);
+    }
+    for (const seen of ['<img alt="" width="40" height="40" src="data:,">', '<svg width="40" height="40"><rect width="40" height="40"/></svg>', "Bare text"]) {
+      await page.setContent(`<!doctype html><title>Seen</title><body>${seen}</body>`);
+      expect((await measureOverflow(page)).status, seen).toBe(STATUS.PASS);
+    }
+    await page.setContent('<!doctype html><title>Component</title><body><x-app style="display:contents"></x-app></body>');
+    await page.evaluate(() => { document.querySelector("x-app").attachShadow({ mode: "open" }).innerHTML = "<p>Drawn by a component</p>"; });
+    expect((await measureOverflow(page)).status).toBe(STATUS.PASS);
+  });
+
   test("label integrity measures block boxes and refuses inline ones", async ({ page }) => {
     await page.setContent(fixture(`<span id="inline">Inline</span><div id="fits" style="width:200px">Fits</div><div id="clips" style="width:40px;overflow:hidden;white-space:nowrap">Truncated label</div>`));
     expect((await measureLabelIntegrity(page.locator("#inline"))).status).toBe(STATUS.UNKNOWN);

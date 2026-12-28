@@ -407,6 +407,13 @@ Run these checks in CI:
 - **Local-CSS policy:** use `kemiller2002/forma/actions/check-site-css@v<version>`
   with `files: site.css`, or run
   `dotnet run --project <forma>/tools/SiteCssPolicy/SiteCssPolicy.fsproj -- --forma assets/forma/forma-marketing.css site.css`.
+  The palette check compares against `assets/forma/forma-marketing.css`. Set the
+  action's `forma` input if the file is installed elsewhere; the check fails if
+  the file does not exist. An empty `forma` input skips the palette check, with a
+  notice in the log. In releases 1.0.0 to 2.1.1 the action's default named
+  a file that Forma no longer ships, so copied palette values were not reported
+  unless `forma` was set. After upgrading, a site may see `PALETTE-COPY`
+  findings for the first time.
 - **Structure:** at least the checks in Forma's
   `tests/marketing-structure.test.mjs`:
   - skip link first;

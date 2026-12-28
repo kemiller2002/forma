@@ -7,11 +7,11 @@ import { spawnSync } from "node:child_process";
 
 const forma = "dist/marketing/forma-marketing.css";
 
-function check(css) {
+function check(css, options = ["--forma", forma]) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "forma-policy-"));
   const file = path.join(dir, "site.css");
   fs.writeFileSync(file, css);
-  const result = spawnSync("dotnet", ["run", "--project", "tools/SiteCssPolicy/SiteCssPolicy.fsproj", "--", "--forma", forma, file], { encoding: "utf8" });
+  const result = spawnSync("dotnet", ["run", "--project", "tools/SiteCssPolicy/SiteCssPolicy.fsproj", "--", ...options, file], { encoding: "utf8" });
   return { status: result.status, output: result.stdout + result.stderr };
 }
 
@@ -78,6 +78,39 @@ test("copying Forma palette values instead of using tokens is a violation", () =
   const result = check(".dk-panel { background: #FAFAFA; }");
   assert.equal(result.status, 1);
   assert.match(result.output, /PALETTE-COPY/);
+});
+
+test("the action's default palette file is one the current release installs", () => {
+  const action = fs.readFileSync("actions/check-site-css/action.yml", "utf8");
+  const palette = action.match(/^  forma:\n(?:    .*\n)*?    default: (\S+)/m)[1];
+  const release = path.join("dist/marketing", path.basename(palette));
+  assert.ok(fs.existsSync(release), `${palette} is not a release asset`);
+  assert.match(check(".dk-panel { background: #FAFAFA; }", ["--forma", release]).output, /PALETTE-COPY/);
+});
+
+test("a named palette file that does not exist is an input error; leaving the option out is allowed", () => {
+  const css = ".dk-panel { background: #FAFAFA; }";
+  const missing = check(css, ["--forma", "no-such-forma.css"]);
+  assert.equal(missing.status, 2, missing.output);
+  assert.match(missing.output, /no-such-forma\.css does not exist/);
+  assert.equal(check(css, []).status, 0);
+});
+
+test("the action skips the palette check, and says so, when its forma input is empty", () => {
+  const script = fs.readFileSync("actions/check-site-css/action.yml", "utf8").split("      run: |\n")[1].replace(/^ {8}/gm, "");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "forma-policy-"));
+  const file = path.join(dir, "site.css");
+  fs.writeFileSync(file, ".dk-panel { background: #FAFAFA; }");
+  const act = palette => {
+    const env = { ...process.env, GITHUB_ACTION_PATH: path.resolve("actions/check-site-css"), SITE_CSS: file, FORMA_CSS: palette };
+    const run = spawnSync("bash", ["--noprofile", "--norc", "-eo", "pipefail", "-c", script], { encoding: "utf8", env });
+    return { status: run.status, output: run.stdout + run.stderr };
+  };
+  const empty = act("");
+  assert.equal(empty.status, 0, empty.output);
+  assert.match(empty.output, /::notice::.*palette/);
+  assert.match(act(path.resolve(forma)).output, /PALETTE-COPY/);
+  assert.equal(act("no-such-forma.css").status, 2);
 });
 
 test("a documented forma-exception exempts a rule and is counted", () => {

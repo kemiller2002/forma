@@ -10,6 +10,9 @@
 // the reason should name the Forma capability gap (for example GAP-MKT-03 or
 // an issue URL) so the exception can be promoted into Forma later.
 //
+// Without --forma, copied palette values are not checked. A --forma file that
+// does not exist is an input error, so the check cannot be off by mistake.
+//
 // Exit codes: 0 compliant, 1 violations found, 2 usage or input error.
 
 open System
@@ -219,14 +222,13 @@ let main argv =
         eprintfn "usage: SiteCssPolicy [--forma <forma.css>] <site.css>..."
         2
     else
-        match files |> List.tryFind (File.Exists >> not) with
+        match Option.toList forma @ files |> List.tryFind (File.Exists >> not) with
         | Some missing ->
             eprintfn "ERROR %s does not exist" missing
             2
         | None ->
             let palette =
                 forma
-                |> Option.filter File.Exists
                 |> Option.map (File.ReadAllText >> paletteOf)
                 |> Option.defaultValue Set.empty
             let results = files |> List.map (fun f -> check palette f (parse (File.ReadAllText f)))
