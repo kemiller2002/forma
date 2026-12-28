@@ -61,6 +61,11 @@ const attributesIn = compound =>
   [...compound.replace(/:(?:not|has)\((?:[^()]|\([^()]*\))*\)/g, "").matchAll(attributePattern)]
     .map(match => ({ name: match[1], value: /^[$^*]/.test(match[2] ?? "") ? null : match[3] ?? match[4] ?? match[5] ?? null }));
 
+// A Forma attribute on any child of a component (.forma-cluster > [data-forma-grow]) belongs to no one class.
+const childAttributes = css =>
+  selectorPreludes(css).flatMap(selectorsOf).flatMap(compoundsOf)
+    .flatMap(attributesIn).map(attribute => attribute.name).filter(name => name.startsWith("data-forma-"));
+
 const hookRecords = css =>
   selectorPreludes(css)
     .flatMap(selectorsOf)
@@ -149,7 +154,7 @@ export const buildHookIndex = css => {
   return Object.freeze({
     roots,
     classes: new Set(records.filter(record => record.kind === "class").map(record => record.name)),
-    attributeNames: new Set(records.filter(record => record.kind === "attribute").map(record => record.name)),
+    attributeNames: new Set([...records.filter(record => record.kind === "attribute").map(record => record.name), ...childAttributes(css)]),
     customProperties: new Set(propertyNames),
     byRoot: new Map(entries)
   });

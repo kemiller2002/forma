@@ -218,3 +218,16 @@ Two smaller points. The shell fills the window's height only as a direct child o
 - Screens not in the 17. The checker read their markup; nobody looked at them.
 - Whether the engine accepts each event name.
 - By eye: 11 of the 17 views were looked at, not in every width and theme.
+
+### After the gaps were filled in Forma (2026-12-28)
+
+Twelve of the fifteen gaps above were filled in Forma 2.2.0 and used in the same trial page. Vertical tabs, a menu the application opens, and print-only content are listed in `requirements/planned` work and are not built.
+
+| | Before | After |
+| --- | --- | --- |
+| Findings | 16 | 6 |
+| Phone: where the main content starts | 1,567px | 429px, 503px on topic screens |
+| Sideways overflow, 68 renders | the report, 990px | none |
+| axe, renders with a finding | 28 | 28 (heading order, HelixNote's own, and the print document) |
+
+The six left are ids repeated across branches (4), the inline theme script (1) and a validation title on an `h3` (1). What "Not checked" lists above is still not checked, so this is evidence that Forma has the parts, not that HelixNote is ready to change over.

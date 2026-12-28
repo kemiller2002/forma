@@ -431,6 +431,7 @@ Additive. Check these when upgrading:
 - A policy that pins the strict form library needs its new SHA-256. Its pages must give `lang`, and mark their required fields; say what the mark means with `required-note`.
 - A strict form may now be refused for answers, messages and summary links that never worked (FORMA-P039, P050 to P052), for a right-to-left language with no `dir` (P054) and for a number field that asks for a code (P055). In other pages these warn.
 - The checker refuses a `role="radiogroup"` whose radios have different names, or none, two groups of one form that share a name, and two radios marked as chosen (FORMA-P029). It refuses a control in a Limen form named after a part of the form, such as `reportValidity` (FORMA-P053).
+- A toolbar title that is an `h1`, `h2` or `h3` keeps its heading level's size, so it may be larger than before.
 - If you moved the padding of `forma-choice` with `padding-left`, use `padding-inline-start`.
 - An editor that draws its own diagram selection, handles or guides can use Forma's: put `data-forma-editing` on the figure. Leave it, the handles and the guides out of an export. `patterns/variants/diagram-editing.html` shows every part.
 - `data-forma-diagram-x` and its siblings rely on typed `attr()`. In a browser without it the nodes stack at the canvas origin, though the relationship list still reads correctly. Exports keep inline custom properties and do not depend on it.

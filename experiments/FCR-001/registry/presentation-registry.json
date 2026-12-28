@@ -4,7 +4,7 @@
   "sources": [
     {
       "path": "dist/all.css",
-      "sha256": "2354959eaae6077638e7e52969dd0bde68179cce8175e31fcb48d12b296bbce4"
+      "sha256": "f3f71c100420c9f26518507f2c6e85bdad28861f760b5842461e34d1198d3c88"
     },
     {
       "path": "dist/marketing.css",
@@ -296,6 +296,7 @@
         "div"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "app-shell.html"
       ]
     },
@@ -329,7 +330,19 @@
         "header"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "app-shell.html"
+      ]
+    },
+    "forma-app-shell__header-end": {
+      "kind": "element",
+      "root": "forma-app-shell",
+      "source": "css",
+      "tags": [
+        "div"
+      ],
+      "patterns": [
+        "app-shell-navigation.html"
       ]
     },
     "forma-app-shell__main": {
@@ -340,6 +353,7 @@
         "main"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "app-shell.html"
       ]
     },
@@ -348,9 +362,11 @@
       "root": "forma-app-shell",
       "source": "css",
       "tags": [
+        "aside",
         "nav"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "app-shell.html"
       ]
     },
@@ -520,9 +536,9 @@
         "span"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "badge.html",
-        "index.html",
-        "product.html"
+        "index.html"
       ]
     },
     "forma-badge-list": {
@@ -764,9 +780,9 @@
         "label"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "button.html",
-        "cta.html",
-        "docs.html"
+        "cta.html"
       ]
     },
     "forma-button-stepper": {
@@ -1308,9 +1324,9 @@
         "ul"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "attention-path.html",
-        "avatar.html",
-        "button-stepper.html"
+        "avatar.html"
       ]
     },
     "forma-code": {
@@ -1780,8 +1796,10 @@
         "ol"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "conversation.html"
-      ]
+      ],
+      "detached": true
     },
     "forma-critical-value": {
       "kind": "root",
@@ -3273,6 +3291,7 @@
         "ul"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "grid.html"
       ]
     },
@@ -3562,6 +3581,7 @@
         "ul"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "item-list-forms.html",
         "item-list.html"
       ]
@@ -3577,6 +3597,18 @@
       "patterns": [
         "item-list-forms.html",
         "item-list.html"
+      ]
+    },
+    "forma-item-list__body": {
+      "kind": "element",
+      "root": "forma-item-list",
+      "source": "css",
+      "tags": [
+        "p",
+        "span"
+      ],
+      "patterns": [
+        "app-shell-navigation.html"
       ]
     },
     "forma-item-list__icon": {
@@ -3600,6 +3632,7 @@
         "span"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "item-list-forms.html"
       ]
     },
@@ -3611,6 +3644,7 @@
         "li"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "item-list-forms.html",
         "item-list.html"
       ]
@@ -3625,6 +3659,7 @@
         "span"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "item-list-forms.html"
       ]
     },
@@ -3633,12 +3668,14 @@
       "root": "forma-item-list",
       "source": "css",
       "tags": [
+        "h2",
         "h3",
         "p",
         "span",
         "strong"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "item-list-forms.html"
       ]
     },
@@ -3651,6 +3688,7 @@
         "span"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "item-list-forms.html",
         "item-list.html"
       ]
@@ -3663,9 +3701,9 @@
         "dl"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "identifier.html",
-        "key-value-list.html",
-        "master-detail.html"
+        "key-value-list.html"
       ]
     },
     "forma-landmark-region": {
@@ -3918,12 +3956,14 @@
       "root": "forma-metric-card",
       "source": "css",
       "tags": [
-        "article"
+        "a",
+        "article",
+        "button"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "dashboard-grid.html",
-        "metric-card.html",
-        "metric-value-change.html"
+        "metric-card.html"
       ]
     },
     "forma-metric-card__context": {
@@ -3931,9 +3971,11 @@
       "root": "forma-metric-card",
       "source": "pattern",
       "tags": [
-        "div"
+        "div",
+        "span"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "metric-card.html",
         "metric-value-change.html"
       ]
@@ -3943,12 +3985,13 @@
       "root": "forma-metric-card",
       "source": "css",
       "tags": [
-        "div"
+        "div",
+        "span"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "dashboard-grid.html",
-        "metric-card.html",
-        "metric-value-change.html"
+        "metric-card.html"
       ]
     },
     "forma-metric-card__value": {
@@ -3956,12 +3999,13 @@
       "root": "forma-metric-card",
       "source": "css",
       "tags": [
-        "div"
+        "div",
+        "span"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "dashboard-grid.html",
-        "metric-card.html",
-        "metric-value-change.html"
+        "metric-card.html"
       ]
     },
     "forma-mobile-action-bar": {
@@ -4532,6 +4576,19 @@
       ],
       "patterns": [
         "popover.html"
+      ]
+    },
+    "forma-preserved-text": {
+      "kind": "root",
+      "root": "forma-preserved-text",
+      "source": "css",
+      "tags": [
+        "div",
+        "p",
+        "pre"
+      ],
+      "patterns": [
+        "app-shell-navigation.html"
       ]
     },
     "forma-preview-surface": {
@@ -5722,11 +5779,25 @@
       "root": "forma-side-nav",
       "source": "css",
       "tags": [
+        "div",
         "nav"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "side-nav.html"
       ]
+    },
+    "forma-side-nav__fold": {
+      "kind": "element",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "details"
+      ],
+      "patterns": [
+        "app-shell-navigation.html"
+      ],
+      "detached": true
     },
     "forma-side-nav__group": {
       "kind": "element",
@@ -5736,6 +5807,7 @@
         "div"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "side-nav.html"
       ]
     },
@@ -5744,9 +5816,11 @@
       "root": "forma-side-nav",
       "source": "css",
       "tags": [
-        "h2"
+        "h2",
+        "p"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "side-nav.html"
       ]
     },
@@ -5755,9 +5829,11 @@
       "root": "forma-side-nav",
       "source": "css",
       "tags": [
-        "a"
+        "a",
+        "button"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "side-nav.html"
       ]
     },
@@ -5769,6 +5845,7 @@
         "ul"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "side-nav.html"
       ]
     },
@@ -5780,6 +5857,7 @@
         "span"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "side-nav.html"
       ]
     },
@@ -5793,6 +5871,18 @@
       "patterns": [
         "side-nav.html"
       ]
+    },
+    "forma-side-nav__toggle": {
+      "kind": "element",
+      "root": "forma-side-nav",
+      "source": "css",
+      "tags": [
+        "button"
+      ],
+      "patterns": [
+        "app-shell-navigation.html"
+      ],
+      "detached": true
     },
     "forma-side-nav__unavailable": {
       "kind": "element",
@@ -6132,9 +6222,9 @@
         "a"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "app-shell.html",
-        "docs.html",
-        "index.html"
+        "docs.html"
       ]
     },
     "forma-slider": {
@@ -7186,6 +7276,7 @@
         "section"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "toolbar-regions.html",
         "toolbar.html"
       ]
@@ -7270,6 +7361,7 @@
         "li"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "conversation.html"
       ]
     },
@@ -7292,6 +7384,7 @@
         "div"
       ],
       "patterns": [
+        "app-shell-navigation.html",
         "conversation.html"
       ]
     },
@@ -7742,6 +7835,9 @@
       "source": "css",
       "on": {
         "forma-item-list": [
+          "grid"
+        ],
+        "forma-key-value-list": [
           "grid"
         ]
       }
@@ -8333,6 +8429,9 @@
       "source": "css",
       "on": {
         "*": [],
+        "forma-app-shell": [
+          "viewport"
+        ],
         "forma-container": [
           "viewport"
         ]
@@ -8351,6 +8450,14 @@
       "on": {
         "forma-diagram-group": [
           "lane"
+        ]
+      }
+    },
+    "data-forma-grow": {
+      "source": "css",
+      "on": {
+        "*": [
+          ""
         ]
       }
     },
@@ -9161,6 +9268,9 @@
           "7",
           "8",
           "9"
+        ],
+        "forma-item-list": [
+          "separated"
         ]
       }
     },
@@ -9877,6 +9987,7 @@
       "forma-section"
     ],
     "--forma-side-nav-indent": [
+      "forma-app-shell",
       "forma-side-nav"
     ],
     "--forma-sidebar-content-min": [

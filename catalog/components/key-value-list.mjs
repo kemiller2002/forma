@@ -25,6 +25,19 @@ export default {
   },
   examples: [
     {
+      id: "counts",
+      title: "Counts in columns",
+      description: "Short values read faster side by side. Each label sits over its value, and the columns are as many as fit.",
+      html: `<forma-key-value-list class="forma-component-tag">
+  <dl class="forma-key-value-list" data-forma-arrange="grid" aria-label="Record counts">
+    <div><dt>Symptoms</dt><dd>3</dd></div>
+    <div><dt>Medications</dt><dd>2</dd></div>
+    <div><dt>Allergies</dt><dd>1</dd></div>
+    <div><dt>Documents</dt><dd>14</dd></div>
+  </dl>
+</forma-key-value-list>`
+    },
+    {
       id: "record-details",
       interaction: { kind: "static", reasons: ["placeholder-navigation"] },
       title: "Record details with status and links",
@@ -82,10 +95,13 @@ export default {
   ],
   api: {
     attributes: [
+      { name: "data-forma-arrange", on: ".forma-key-value-list", values: "grid", default: "absent", description: "Short values in columns, such as counts." },
       { name: "datetime", on: "time", values: "ISO date or date-time", default: "—", description: "Machine-readable form of a date value; the visible text stays human-formatted." },
       { name: "aria-labelledby", on: "wrapping section", values: "id of a heading", default: "—", description: "Names the section that contains the list when the list has a visible heading." }
     ],
     hooks: {
+      "data-forma-arrange": "`grid` puts each label over its value, in equal columns.",
+      "--forma-key-value-min": "Smallest column width in the grid. Default 8rem.",
       "forma-key-value-list": "The native `dl`. Each direct `div` child is a label/value row laid out as a two-column grid with a subtle bottom rule."
     },
     keyboard: [

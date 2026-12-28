@@ -44,8 +44,9 @@ test("the current destination has a bar, weight and a ground; a false aria-curre
   expect(bar).not.toBe(transparent);
   expect(Number(weight)).toBeGreaterThanOrEqual(700);
   expect(ground).not.toBe(transparent);
-  const [otherBar, otherWeight, otherGround] = await style(other, "border-left-color", "font-weight", "background-color");
-  expect(otherBar).toBe(transparent);
+  // The border color of a button fades when the page loads, so wait for its end value.
+  await expect.poll(async () => (await style(other, "border-left-color"))[0]).toBe(transparent);
+  const [otherWeight, otherGround] = await style(other, "font-weight", "background-color");
   expect(Number(otherWeight)).toBeLessThan(700);
   expect(otherGround).toBe(transparent);
 });

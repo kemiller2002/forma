@@ -44,6 +44,18 @@ export default {
   basicInteraction: still,
   examples: [
     {
+      id: "separated-records",
+      interaction: { kind: "static", reasons: ["application-behavior"] },
+      title: "Records with a rule between them",
+      description: "A longer list of records to read. `data-forma-rows` draws a rule between rows. The body line is the main text of the record; the date stays secondary.",
+      html: `<forma-item-list class="forma-component-tag">
+  <ul class="forma-item-list" data-forma-rows="separated" role="list" aria-label="Symptoms">
+    <li class="forma-item-list__row"><div class="forma-item-list__text"><h3 class="forma-item-list__title">Headache</h3><p class="forma-item-list__body">Worse in the morning, better after coffee.</p><p class="forma-item-list__meta">Since 1 March 2027</p></div><div class="forma-item-list__trailing"><span class="forma-badge">Approved</span><button type="button" aria-label="Correct Headache">Correct</button></div></li>
+    <li class="forma-item-list__row"><div class="forma-item-list__text"><h3 class="forma-item-list__title">Light sensitivity</h3><p class="forma-item-list__meta">Since 4 March 2027</p></div><div class="forma-item-list__trailing"><button type="button" aria-label="Correct Light sensitivity">Correct</button></div></li>
+  </ul>
+</forma-item-list>`
+    },
+    {
       id: "outline",
       interaction: still,
       title: "Workflow outline with a selection control",
@@ -135,6 +147,7 @@ ${["Summary", "Findings and evidence", "Recommendations"].map((label, index) => 
   ],
   api: {
     attributes: [
+      { name: "data-forma-rows", on: ".forma-item-list", values: "separated", default: "absent", description: "A rule between rows." },
       { name: "aria-current", on: ".forma-item-list__action", values: "true | page | step", default: "absent", description: "Marks the one item that is open or shown elsewhere. `page` for a link to the current page." },
       { name: "aria-pressed", on: ".forma-item-list__action or a trailing button", values: "true | false", default: "absent", description: "Marks an item or control that is switched on. More than one may be pressed." },
       { name: "aria-label", on: ".forma-item-list, trailing buttons", values: "text", default: "—", description: "Names the list. On a trailing button, names the action and its item." },
@@ -143,6 +156,8 @@ ${["Summary", "Findings and evidence", "Recommendations"].map((label, index) => 
       { name: "disabled", on: "button", values: "boolean", default: "absent", description: "The item or control is unavailable and leaves the tab order." }
     ],
     hooks: {
+      "data-forma-rows": "`separated` draws a rule between rows, for records that are read.",
+      "forma-item-list__body": "Inside the text part: the main text of the record, on its own line under the title.",
       "forma-item-list": "The `ul` or `ol`. Removes markers and spacing and stacks the rows.",
       "forma-item-list__row": "On an `li` that holds an item and trailing controls. Not needed for an item on its own.",
       "forma-item-list__action": "The full-width, start-aligned `button`, or an `a.forma-button`.",
