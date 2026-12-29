@@ -4,7 +4,7 @@
   "repository": "echelon-design-system",
   "actor": "claude-code",
   "startedAt": "2026-09-22T05:56:29.390Z",
-  "updatedAt": "2026-12-28T23:32:00Z",
+  "updatedAt": "2026-12-29T02:48:18Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -4867,6 +4867,48 @@
       },
       "completedAt": "2026-12-28T23:32:00Z",
       "conclusion": "Delete and Backspace act only while an object has focus; browser tests pass"
+    },
+    {
+      "id": "WI-0099",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tests/browser/round-4-capabilities.spec.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/round-4-capabilities.spec.mjs"
+        }
+      ],
+      "updatedAt": "2026-12-29T02:48:18Z",
+      "telemetryExecutionIds": [
+        "EXE-20261229T024813956Z-41fcd77b"
+      ],
+      "latestCheckpoint": {
+        "id": "30d2745d092780fa55c7c93a",
+        "recordedAt": "2026-12-29T02:48:16Z",
+        "executionId": "EXE-20261229T024813956Z-41fcd77b",
+        "repository": "echelon-design-system",
+        "branch": "claude/settled-colours",
+        "commit": "eca0966d4ca47d2dd9f47d779e35ea08bca7dee7",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma"
+        },
+        "remoteBranch": "claude/settled-colours",
+        "remoteCommit": "eca0966d4ca47d2dd9f47d779e35ea08bca7dee7",
+        "summary": "The test waits for page fades to finish; 100 of 100 repeats pass, 9 of 60 failed before",
+        "nextAction": "Complete",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-29T02:48:18Z",
+      "conclusion": "The test waits for page fades to finish; 100 of 100 repeats pass, 9 of 60 failed before"
     }
   ]
 }
