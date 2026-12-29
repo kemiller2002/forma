@@ -153,3 +153,4 @@
 | WI-0095 | Add the components holdout rounds 1 to 3 found missing (chart, stacked-record table, input affix, aligned card rows, timetable bands, drawn fork, toggle tile, frame size, step states, lozenge tones, row detail, total row, entry list, figures utility) and retest on fresh briefs | active |  | medium |
 | WI-0097 | Keep half-filled forms, and stop checks passing pages that show nothing | complete |  | medium |
 | WI-0098 | Delete does nothing on ordinary buttons in the workflow editor | complete |  | medium |
+| WI-0099 | Measure colours after the page's fades have finished | ready |  | medium |

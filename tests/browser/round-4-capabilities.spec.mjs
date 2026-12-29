@@ -10,7 +10,14 @@ const wide = { width: 1280, height: 800 };
 const box = (page, id) => page.locator(`#${id}`).boundingBox();
 const style = (page, id, property, pseudo = null) =>
   page.locator(`#${id}`).evaluate((el, [name, part]) => getComputedStyle(el, part)[name], [property, pseudo]);
-const open = async (page, viewport) => { await page.setViewportSize(viewport); await page.goto(fixture); };
+// Buttons fade from the browser's own colours to Forma's when the page first
+// draws. Measure what the page settles on, not a frame part way through: let
+// one frame render, so that every fade has begun, then wait for each to end.
+const settled = page => page.evaluate(async () => {
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  await Promise.all(document.getAnimations().filter(animation => animation.effect.getComputedTiming().endTime !== Infinity).map(animation => animation.finished.catch(() => null)));
+});
+const open = async (page, viewport) => { await page.setViewportSize(viewport); await page.goto(fixture); await settled(page); };
 const pageOverflow = page => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 // Pixels in a horizontal strip of an element that are darker than mid grey,
 // as the fractions of the element's width where dark runs start and end.
