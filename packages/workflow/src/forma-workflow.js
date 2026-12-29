@@ -312,6 +312,8 @@ export class FormaWorkflowElement extends HTMLElement {
       if (!control || e.target.matches("input, select, textarea")) return;
       if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Delete", "Backspace", "Escape"].includes(e.key)) return;
       if (e.key.startsWith("Arrow") && this.mode !== "edit") return;
+      // Delete removes the selection only while an object has focus, never from another button or a link.
+      if (["Delete", "Backspace"].includes(e.key) && !e.target.matches("[data-fw-event=select]")) return;
       e.preventDefault();
       this.#event("key", { key: control.dataset.fwKey, value: e.key, shift: e.shiftKey });
     });

@@ -110,7 +110,7 @@ and extensions survive every edit.
 
 ## Interaction model
 
-- **Keyboard.** Every object is a button in the Objects list. Arrow keys move the selected steps (Shift moves further). Delete removes them. Escape cancels. All inspector fields are native form controls.
+- **Keyboard.** Every object is a button in the Objects list. Arrow keys move the selected steps (Shift moves further). Delete or Backspace removes everything selected, but only while an object has focus: its button in the Objects list, its connection button below the canvas, or a step on the canvas. On any other button, such as "Remove owner", and on links these two keys do nothing. Undo brings the objects back. Escape cancels. All inspector fields are native form controls.
 - **Pointer.** Click selects. Ctrl, Cmd or Shift-click adds to the selection. Drag a selected step to move it; it is one change when released. Drag the corner handle to resize. Drag the round handle onto another step to connect.
 - **Touch and mobile.** Tap selects. No operation needs dragging: "Connect" then tap a target, the Connect form, the Move buttons and the Position and size fields all work without it. Handles have a 44px hit area. Below 64rem the layout stacks, with the canvas first, and the canvas scrolls inside its own region.
 - **Zoom and pan.** Use the zoom buttons. Pan by scrolling the canvas. Zoom is view state and is never saved.
